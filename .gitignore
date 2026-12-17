@@ -4,3 +4,5 @@
 *.translation
 export_presets.cfg
 export/
+*.blend1
+__pycache__/

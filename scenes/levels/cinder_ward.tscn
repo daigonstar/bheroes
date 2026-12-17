@@ -1,0 +1,211 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
+[ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="4_hero"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="5_trooper"]
+[ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="8_pickup"]
+[ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="9_menu"]
+
+[sub_resource type="Environment" id="Environment_rain"]
+background_mode = 1
+background_color = Color(0.045, 0.04, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.4, 0.62, 1)
+ambient_light_energy = 0.9
+fog_enabled = true
+fog_light_color = Color(0.1, 0.085, 0.16, 1)
+fog_density = 0.006
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_relay"]
+size = Vector2(90, 120)
+
+[node name="CinderWard" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Set3D"]
+environment = SubResource("Environment_rain")
+
+[node name="Moon" type="DirectionalLight3D" parent="Set3D"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 20, 0)
+light_color = Color(0.55, 0.6, 0.85, 1)
+light_energy = 0.45
+
+[node name="Camera3D" type="Camera3D" parent="Set3D"]
+current = true
+fov = 41.1
+near = 0.5
+far = 700.0
+
+[node name="Ward" type="Node3D" parent="Set3D"]
+script = ExtResource("2_set")
+
+[node name="CinderWardSet" parent="Set3D/Ward" instance=ExtResource("3_glb")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="StreetTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(880, 0)
+respawn_time = -1.0
+
+[node name="StreetTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(1280, 0)
+respawn_time = -1.0
+
+[node name="YardTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(1900, 0)
+respawn_time = -1.0
+
+[node name="YardTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(2350, 0)
+respawn_time = -1.0
+drop_item = &"kindred_ring"
+
+[node name="YardTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(2620, 0)
+respawn_time = -1.0
+
+[node name="MouthTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(3200, 0)
+respawn_time = -1.0
+
+[node name="TunnelTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(3700, 150)
+respawn_time = -1.0
+
+[node name="TunnelTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(4250, 150)
+respawn_time = -1.0
+
+[node name="TunnelTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(4420, 150)
+respawn_time = -1.0
+
+[node name="TunnelTrooper4" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(4820, 150)
+respawn_time = -1.0
+
+[node name="EscortSergeant" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(5020, 150)
+max_hp = 220
+walk_speed = 70.0
+sight_range = 280.0
+attack_cooldown = 0.9
+respawn_time = -1.0
+tint = Color(1, 0.55, 0.5, 1)
+xp_reward = 100
+
+[node name="Label" type="Label" parent="Enemies/EscortSergeant"]
+offset_left = -50.0
+offset_top = -84.0
+offset_right = 50.0
+offset_bottom = -74.0
+theme_override_colors/font_color = Color(1, 0.6, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.06, 1)
+theme_override_constants/outline_size = 2
+text = "escort sergeant"
+horizontal_alignment = 1
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stormfang" parent="Items" groups=["cinder_item"] instance=ExtResource("8_pickup")]
+position = Vector2(1380, -258)
+item_id = &"stormfang"
+
+[node name="WardCoat" parent="Items" groups=["cinder_item"] instance=ExtResource("8_pickup")]
+position = Vector2(2500, -150)
+item_id = &"ward_coat"
+
+[node name="Relay" type="Area2D" parent="."]
+position = Vector2(6150, -235)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Relay"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_relay")
+
+[node name="Hero" parent="." instance=ExtResource("4_hero")]
+position = Vector2(80, 0)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("6_camera")
+
+[node name="Rain" type="CanvasLayer" parent="."]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Particles" type="CPUParticles2D" parent="Rain"]
+amount = 260
+lifetime = 0.75
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(420, 20)
+direction = Vector2(-0.22, 1)
+spread = 2.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 560.0
+initial_velocity_max = 660.0
+particle_flag_align_y = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="HUD" parent="UI" instance=ExtResource("7_hud")]
+hero_path = NodePath("../../Hero")
+
+[node name="ZoneTitle" type="Label" parent="UI"]
+offset_left = 120.0
+offset_top = 44.0
+offset_right = 520.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 0.78, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="ZoneSub" type="Label" parent="UI"]
+offset_left = 120.0
+offset_top = 66.0
+offset_right = 520.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.75, 0.78, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.06, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+
+[node name="ClearPanel" type="ColorRect" parent="UI"]
+offset_left = 190.0
+offset_top = 90.0
+offset_right = 450.0
+offset_bottom = 270.0
+color = Color(0.03, 0.02, 0.06, 0.88)
+
+[node name="Text" type="Label" parent="UI/ClearPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EquipMenu" type="Control" parent="UI"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_menu")
