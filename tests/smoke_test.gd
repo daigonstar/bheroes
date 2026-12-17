@@ -19,6 +19,14 @@ func frames(n: int) -> void:
 		await get_tree().physics_frame
 
 
+func press_ui(action: StringName) -> void:
+	Input.action_press(action)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	Input.action_release(action)
+	await get_tree().process_frame
+
+
 func check(ok: bool, what: String) -> void:
 	print(("  ok    " if ok else "  FAIL  ") + what)
 	if not ok:
@@ -129,6 +137,56 @@ func _run() -> void:
 		input.tap(&"attack_light" if i % 4 != 3 else &"attack_heavy")
 		await frames(12)
 	check(trooper.state == Trooper.State.DEAD, "trooper can be defeated")
+	await frames(5)
+
+	# Equipment: the trooper drops a ring, a katana waits on the high ledge.
+	var ring_pickup: ItemPickup = null
+	for child in room.get_children():
+		if child is ItemPickup and child.item_id == &"kindred_ring":
+			ring_pickup = child
+	check(ring_pickup != null, "trooper drops the Kindred Ring")
+	if ring_pickup:
+		hero.global_position = ring_pickup.global_position
+		await frames(5)
+	check(party.owned.has(&"kindred_ring"), "walking over the ring picks it up")
+	hero.global_position = room.get_node("Stormfang").global_position
+	await frames(5)
+	check(party.owned.has(&"stormfang"), "Stormfang can be picked up")
+	check(party.equipped(&"renji", &"weapon").id == &"ember_katana", "Renji keeps the Ember Katana until he changes it")
+
+	# Equip through the pause menu, as a player would.
+	var menu = room.get_node("UI/EquipMenu")
+	await press_ui(&"pause")
+	check(menu.is_open and get_tree().paused, "Start / Esc opens the equip menu and pauses")
+	await press_ui(&"ui_accept")      # Weapon slot
+	var choice: int = menu._options.find(party.get_item(&"stormfang"))
+	for i in choice - menu.item_index:
+		await press_ui(&"ui_down")
+	await press_ui(&"ui_accept")
+	check(party.equipped(&"renji", &"weapon").id == &"stormfang", "menu equips Stormfang")
+	await press_ui(&"ui_down")        # Body
+	await press_ui(&"ui_down")        # Head
+	await press_ui(&"ui_down")        # Accessory 1
+	await press_ui(&"ui_accept")
+	await press_ui(&"ui_accept")      # first owned ring
+	check(party.equipped(&"renji", &"acc1") != null and party.equipped(&"renji", &"acc1").id == &"kindred_ring", "menu equips the ring")
+	await press_ui(&"pause")
+	check(not menu.is_open and not get_tree().paused, "menu closes and unpauses")
+	check(hero.stats.attack == 4 and hero.stats.lifesteal > 0.0, "equipment changes the hero's stats")
+	var mat := hero.sprite.material as ShaderMaterial
+	check(mat.get_shader_parameter(&"blade_tint").a > 0.0, "Stormfang recolours the blade")
+
+	# Stronger hits, and the ring drains life.
+	party.set_hp(&"renji", 50)
+	hero.hp = 50
+	hero.global_position = dummy.global_position + Vector2(-34, 0)
+	hero.facing = 1
+	await frames(90)
+	var dummy_hp := dummy.hp
+	input.tap(&"attack_light")
+	await frames(16)
+	check(dummy_hp - dummy.hp == 10, "Stormfang light hit deals 6 + 4 (%d)" % (dummy_hp - dummy.hp))
+	check(hero.hp == 51, "Kindred Ring heals on hit (hp %d)" % hero.hp)
 	await frames(60)
 
 	# Hero switching.

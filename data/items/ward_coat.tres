@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_lbifb"]
+
+[resource]
+script = ExtResource("1_lbifb")
+id = &"ward_coat"
+display_name = "Ward Coat"
+description = "A patrol coat lined with Aegis weave."
+slot = 1
+icon_color = Color(0.47843137, 0.54901963, 1, 1)
+defense = 3
+max_hp = 20

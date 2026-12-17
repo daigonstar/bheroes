@@ -8,6 +8,7 @@ signal defeated(enemy: Trooper)
 enum State { IDLE, CHASE, WINDUP, ATTACK, HURT, LAUNCHED, DOWN, DEAD }
 
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
+const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
 
 @export var passive := false
 @export var max_hp := 60
@@ -20,6 +21,8 @@ const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 @export var respawn_time := 3.0
 @export var attack: AttackData
 @export var tint := Color.WHITE
+## Item dropped the first time this enemy is beaten (empty for none).
+@export var drop_item: StringName = &""
 
 var state := State.IDLE
 var facing := -1
@@ -168,6 +171,7 @@ func take_hit(hit: HitInfo) -> bool:
 		velocity.y = minf(velocity.y, -200.0)
 		_enter(State.DEAD)
 		defeated.emit(self)
+		_drop()
 	elif hit.launches or state in [State.LAUNCHED, State.DOWN]:
 		velocity.y = minf(velocity.y, -200.0)
 		_enter(State.LAUNCHED)
@@ -176,6 +180,16 @@ func take_hit(hit: HitInfo) -> bool:
 		_enter(State.HURT)
 		_play(&"hurt", true)
 	return true
+
+
+func _drop() -> void:
+	if drop_item == &"" or Party.owned.has(drop_item):
+		return
+	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
+	pickup.item_id = drop_item
+	pickup.position = position
+	get_parent().add_child.call_deferred(pickup)
+	drop_item = &""
 
 
 func _revive() -> void:

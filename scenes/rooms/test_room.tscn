@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/test_room.gd" id="1_room"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/cinder_ward_placeholder.png" id="2_bg"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="5_trooper"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6_camera"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="8_pickup"]
+[ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="9_menu"]
 
 [node name="TestRoom" type="Node2D"]
 script = ExtResource("1_room")
@@ -94,6 +96,15 @@ horizontal_alignment = 1
 
 [node name="Trooper" parent="." instance=ExtResource("5_trooper")]
 position = Vector2(1060, 320)
+drop_item = &"kindred_ring"
+
+[node name="Stormfang" parent="." instance=ExtResource("8_pickup")]
+position = Vector2(620, 150)
+item_id = &"stormfang"
+
+[node name="WardCoat" parent="." instance=ExtResource("8_pickup")]
+position = Vector2(1420, 176)
+item_id = &"ward_coat"
 
 [node name="Hero" parent="." instance=ExtResource("4_hero")]
 position = Vector2(80, 320)
@@ -109,3 +120,14 @@ script = ExtResource("6_camera")
 
 [node name="HUD" parent="UI" instance=ExtResource("7_hud")]
 hero_path = NodePath("../../Hero")
+
+[node name="EquipMenu" type="Control" parent="UI"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_menu")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_8jxpf"]
+
+[resource]
+script = ExtResource("1_8jxpf")
+id = &"stormfang"
+display_name = "Stormfang"
+description = "A katana forged in a lightning strike. Hits harder and arcs blue."
+hero_id = &"renji"
+icon_color = Color(0.34901962, 0.78431374, 1, 1)
+attack = 4
+blade_tint = Color(0.34901962, 0.78431374, 1, 1)
+element = &"lightning"
+element_color = Color(0.49803922, 0.84705883, 1, 1)

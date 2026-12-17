@@ -39,6 +39,7 @@ var _flash := 0.0
 var _was_on_floor := true
 var _land_time := 0.0
 var _debug_rect := Rect2()
+var stats := EquipStats.new()
 
 @onready var body_shape: CollisionShape2D = $Body
 @onready var visual: Node2D = $Visual
@@ -57,6 +58,7 @@ func _ready() -> void:
 		Party.lead_changed.connect(_on_lead_changed)
 		if Party.lead:
 			hero = Party.lead
+	Party.equipment_changed.connect(_refresh_equipment)
 	if hero:
 		apply_hero(hero)
 
@@ -76,6 +78,7 @@ func apply_hero(data: HeroData) -> void:
 	hurt_shape.shape = hurt
 	hurt_shape.position = Vector2(0, -hurt.size.y / 2.0)
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
+	_refresh_equipment()
 	current_attack = null
 	if state == State.ATTACK:
 		state = State.MOVE
@@ -131,7 +134,7 @@ func _state_move(delta: float) -> void:
 	if absf(axis) > 0.2:
 		facing = 1 if axis > 0.0 else -1
 	var on_floor := is_on_floor()
-	var target := axis * hero.run_speed
+	var target := axis * hero.run_speed * stats.speed_mult
 	var accel := hero.ground_accel if on_floor else hero.air_accel
 	if on_floor and absf(axis) < 0.2:
 		accel = hero.ground_decel
@@ -256,12 +259,18 @@ func _do_hits(move: AttackData) -> void:
 	for box in Combat.query(get_world_2d(), rect, Combat.LAYER_ENEMY_HURTBOX, _hit_this_attack):
 		_hit_this_attack.append(box)
 		var hit := move.make_hit(facing, self)
+		hit.damage += stats.attack
 		if box.receive(hit):
 			hit_landed.emit(box.get_parent(), hit)
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
 			var at := rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5)
-			GameFeel.spark(get_parent(), at, hero.accent, 8 + hit.damage / 2)
+			var color := stats.element_color if stats.element_color.a > 0.0 else hero.accent
+			GameFeel.spark(get_parent(), at, color, 8 + hit.damage / 2)
+			if stats.lifesteal > 0.0:
+				var heal := maxi(1, roundi(hit.damage * stats.lifesteal))
+				hp = mini(hp + heal, Party.max_hp_of(hero.id))
+				Party.set_hp(hero.id, hp)
 
 
 # --- Taking hits --------------------------------------------------------
@@ -271,13 +280,14 @@ var _hurt_time := 0.3
 func take_hit(hit: HitInfo) -> bool:
 	if state == State.DEAD or _invulnerable > 0.0:
 		return false
-	hp = maxi(hp - hit.damage, 0)
+	var damage := maxi(1, hit.damage - stats.defense)
+	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
 	_flash = 1.0
 	velocity = hit.knockback
 	if hit.facing != 0:
 		facing = -hit.facing
-	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), hit.damage, Color(1, 0.4, 0.35))
+	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35))
 	if hp <= 0:
 		_enter(State.DEAD)
 		_play(&"knockdown", true)
@@ -296,7 +306,7 @@ func take_hit(hit: HitInfo) -> bool:
 func respawn(at: Vector2) -> void:
 	global_position = at
 	velocity = Vector2.ZERO
-	Party.reset()
+	Party.restore_hp()
 	if hero:
 		hp = Party.get_hp(hero.id)
 	_invulnerable = 1.0
@@ -326,6 +336,17 @@ func _play(anim: StringName, restart := false) -> void:
 func _on_animation_finished() -> void:
 	if state == State.ATTACK:
 		_enter(State.MOVE)
+
+
+func _refresh_equipment() -> void:
+	if hero == null:
+		return
+	stats = Party.stats_for(hero.id)
+	hp = Party.get_hp(hero.id)
+	var mat := sprite.material as ShaderMaterial
+	mat.set_shader_parameter(&"blade_tint", stats.blade_tint)
+	mat.set_shader_parameter(&"key_hue", hero.blade_key_hue)
+	mat.set_shader_parameter(&"key_width", hero.blade_key_width)
 
 
 func _on_lead_changed(data: HeroData) -> void:

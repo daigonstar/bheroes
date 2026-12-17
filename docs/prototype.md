@@ -22,6 +22,8 @@ old Lodestone sheets in `references/lodestone-beacon/`.
 | Light attack | J | X |
 | Heavy attack | L | Y |
 | Switch hero | Tab or Q | RB |
+| Pause / equip menu | Esc or P | Start |
+| Menu: move, choose, back | Arrows, Enter, Esc | D-pad or stick, A, B |
 | Reset room | R | Back |
 | Show hitboxes | F1 | |
 
@@ -32,6 +34,18 @@ launcher. Light in the air is an air slash.
 The dummy never fights back and heals when left alone. The trooper chases,
 flashes before it swings its baton, staggers when hit, gets knocked down by
 launchers and respawns a few seconds after it's beaten.
+
+## Equipment
+
+Three items are hidden in the room: **Stormfang**, a lightning katana for Renji, on the high ledge; the **Kindred Ring**, dropped by the trooper the first time you beat it; and the **Ward Coat** on top of the far pillar. Open the pause menu to equip them. Stormfang adds 4 attack, turns hit sparks blue and recolours Renji's blade and slash glow; the ring heals 10% of the damage you deal; the coat adds defence and max HP.
+
+![The equip menu](images/prototype-6_equip_menu.png)
+
+- Items are `EquipmentData` resources in `data/items/`. Every file there is picked up automatically.
+- Weapons belong to one hero and stay within that hero's weapon type. Body, head and the two accessory slots are shared by the whole crew.
+- `Party` holds the inventory and what's equipped, and combines it into `EquipStats` (attack, defence, max HP, speed, lifesteal, blade tint, element colour).
+- Blade recolouring is a shader: it shifts bright, saturated pixels near the hero's `blade_key_hue` (orange for Renji) to the weapon's tint, so weapon variants reuse the same animations. New sheets that keep the blade glow in one distinct colour get this for free.
+- Drop an item into the world with `scenes/items/item_pickup.tscn` (set `item_id`), or give an enemy a `drop_item`.
 
 ## Look
 
@@ -57,6 +71,9 @@ scenes/heroes/hero.tscn    the one hero scene every hero uses
 scenes/enemies/trooper.tscn
 scenes/rooms/test_room.tscn
 scripts/heroes/            HeroController, HeroData, Party, input sources
+data/items/*.tres          EquipmentData: weapons, armour, accessories
+scripts/items/             EquipmentData, EquipStats, ItemPickup
+scripts/ui/                HUD, equip menu, damage numbers
 scripts/combat/            AttackData, HitInfo, Hurtbox, Combat (hit queries)
 scripts/core/              SpriteSheet loader, GameFeel (hit-stop, shake, sparks)
 tests/smoke_test.tscn      headless test that plays the room
@@ -128,7 +145,7 @@ godot --headless --path . res://tests/smoke_test.tscn
 ```
 
 It walks, jumps, short-hops, runs both combos and an air attack on the dummy,
-lets the trooper land a hit, beats the trooper and switches heroes, then exits
+lets the trooper land a hit, beats the trooper, picks up and equips gear through the menu (checking the extra damage and lifesteal), and switches heroes, then exits
 with code 1 if anything failed. GitHub Actions runs it on every pull request.
 
 ## Placeholder credits

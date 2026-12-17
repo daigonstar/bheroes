@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_6gjex"]
+
+[resource]
+script = ExtResource("1_6gjex")
+id = &"kindred_ring"
+display_name = "Kindred Ring"
+description = "A ring shared between old friends. Drinks a little life from every hit."
+slot = 3
+icon_color = Color(0.8784314, 0.3529412, 0.47843137, 1)
+lifesteal = 0.1

@@ -10,6 +10,10 @@ extends Resource
 ## anims.json for the sprite sheet (see SpriteSheet for the layout).
 @export_file("*.json") var sprite_sheet := "res://assets/heroes/renji/anims.json"
 @export var portrait: Texture2D
+## Hue (0-1) of the blade and slash glow on this hero's sheet. Weapon tints
+## recolour pixels near it. Renji's blade glows orange.
+@export_range(0.0, 1.0) var blade_key_hue := 0.05
+@export_range(0.0, 0.5) var blade_key_width := 0.09
 
 @export_group("Stats")
 @export var max_hp := 100

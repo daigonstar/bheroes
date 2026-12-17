@@ -6,11 +6,13 @@ extends Control
 var _hero: HeroController
 var _combo := 0
 var _combo_timer := 0.0
+var _toast_timer := 0.0
 
 @onready var name_label: Label = $NameLabel
 @onready var bench_label: Label = $BenchLabel
 @onready var combo_label: Label = $ComboLabel
 @onready var help_label: Label = $HelpLabel
+@onready var toast_label: Label = $ToastLabel
 
 
 func _ready() -> void:
@@ -20,7 +22,10 @@ func _ready() -> void:
 		_hero.hero_applied.connect(func(_h: HeroData) -> void: _refresh())
 	Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh())
 	Party.hp_changed.connect(func(_id: StringName, _hp: int, _max: int) -> void: queue_redraw())
+	Party.item_received.connect(_on_item_received)
+	Party.equipment_changed.connect(queue_redraw)
 	combo_label.visible = false
+	toast_label.visible = false
 	_refresh()
 
 
@@ -30,7 +35,17 @@ func _process(delta: float) -> void:
 		if _combo_timer <= 0.0:
 			_combo = 0
 			combo_label.visible = false
+	if _toast_timer > 0.0:
+		_toast_timer -= delta
+		toast_label.visible = _toast_timer > 0.0
 	queue_redraw()
+
+
+func _on_item_received(item: EquipmentData) -> void:
+	toast_label.text = "Found %s.  Equip it from the pause menu (Esc / Start)" % item.display_name
+	toast_label.add_theme_color_override(&"font_color", item.icon_color.lightened(0.3))
+	toast_label.visible = true
+	_toast_timer = 3.5
 
 
 func _refresh() -> void:
@@ -58,8 +73,9 @@ func _draw() -> void:
 	if lead == null:
 		return
 	var hp := Party.get_hp(lead.id)
+	var max_hp := maxi(Party.max_hp_of(lead.id), 1)
 	var bar := Rect2(8, 20, 120, 6)
 	draw_rect(bar.grow(1), Color(0.02, 0.02, 0.05))
 	draw_rect(bar, Color(0.2, 0.12, 0.18))
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / float(lead.max_hp), bar.size.y)), lead.accent)
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / float(lead.max_hp), 2)), lead.accent.lightened(0.4))
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / float(max_hp), bar.size.y)), lead.accent)
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / float(max_hp), 2)), lead.accent.lightened(0.4))

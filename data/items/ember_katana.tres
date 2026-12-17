@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_vfhrd"]
+
+[resource]
+script = ExtResource("1_vfhrd")
+id = &"ember_katana"
+display_name = "Ember Katana"
+description = "Renji's own blade. The edge never quite cools."
+hero_id = &"renji"
+icon_color = Color(1, 0.5176471, 0.14901961, 1)
+element = &"fire"
+element_color = Color(1, 0.5176471, 0.14901961, 1)
