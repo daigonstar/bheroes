@@ -1,0 +1,42 @@
+class_name AttackData
+extends Resource
+## One attack in a hero's or enemy's moveset. Timing follows the animation:
+## the hitbox is live from active_start to active_end (animation frames).
+
+@export var id: StringName = &"light"
+@export var animation: StringName = &"light"
+@export_group("Hit")
+@export var damage := 10
+## Hitbox relative to the feet, facing right (x forward, y up is negative).
+@export var hitbox := Rect2(8, -48, 40, 32)
+@export var active_start := 1
+@export var active_end := 1
+@export var knockback := Vector2(120, -40)
+@export var hitstun := 0.3
+## Sends the target flying into a knockdown.
+@export var launches := false
+@export var hitstop := 0.06
+@export var shake := 1.5
+@export_group("Movement")
+## Forward speed added when the attack starts.
+@export var lunge := 0.0
+## Keep falling under gravity (air attacks).
+@export var airborne := false
+@export_group("Chaining")
+## Attack that light can chain into, and the frame from which it may.
+@export var next_light: StringName = &""
+@export var next_heavy: StringName = &""
+@export var cancel_frame := 2
+
+
+func make_hit(facing: int, source: Node2D) -> HitInfo:
+	var hit := HitInfo.new()
+	hit.damage = damage
+	hit.knockback = Vector2(knockback.x * facing, knockback.y)
+	hit.hitstun = hitstun
+	hit.launches = launches
+	hit.hitstop = hitstop
+	hit.shake = shake
+	hit.source = source
+	hit.facing = facing
+	return hit

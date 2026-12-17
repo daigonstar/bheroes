@@ -1,3 +1,13 @@
+# Beacon Heroes
+
+Story-driven action Metroidvania in Godot 4, PC first.
+
+**Playable prototype:** open `project.godot` in Godot 4.5 and press F5. Controls, structure and how to drop in new sprite sheets are in [docs/prototype.md](docs/prototype.md).
+
+**Systems design** (equipment, Time Fractures endgame, levelling and progression across all five seasons): [docs/design/systems.md](docs/design/systems.md).
+
+---
+
 # Beacon Games asset pack
 
 Snapshot of the Beacon Games assets from `daigonstar/lodestone` main (9a59df9, Lodestone 0.3.3-rc.11 / Beacon rc.11), plus the working art from the project shared folder. Packaged 2026-12-17.
