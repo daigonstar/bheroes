@@ -55,10 +55,9 @@ func _run() -> void:
 
 	var solids: Array = level.layout["solids"]
 	check(level.get_node("Level").get_child_count() == solids.size(), "builds %d colliders from layout.json" % solids.size())
-	var meshes := level.find_children("*", "MeshInstance3D", true, false).size()
-	var lamps := level.find_children("*", "OmniLight3D", true, false).size()
-	check(meshes >= 20, "loads the 3D set (%d meshes)" % meshes)
-	check(lamps >= 20, "turns set markers into lights (%d)" % lamps)
+	var tiles := level.dressing.find_children("*", "Sprite2D", true, false).size()
+	check(tiles >= 500, "skins the level with 2D tiles (%d sprites)" % tiles)
+	check(level.dressing.lights.size() >= 20, "places the lamps (%d)" % level.dressing.lights.size())
 	check(level.camera_3d.current, "3D camera is live behind the 2D layer")
 	check(hero.is_on_floor() and absf(hero.global_position.y) < 1.0, "hero starts on the street")
 	check(level.enemies_total == 11, "11 troopers placed (%d)" % level.enemies_total)

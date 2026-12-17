@@ -1,10 +1,11 @@
 class_name CinderWardLevel
 extends Node2D
-## Cinder Ward blockout: a playable 5-minute run from the noodle shop, through
+## Cinder Ward: a playable 5-minute run from the noodle shop, through
 ## the transformer yard and the transit tunnel, up the service shaft to the
 ## Beacon relay. The solid shapes come from levels/cinder_ward/layout.json,
-## the same file the Blender script builds the 3D set from, so collision and
-## the 3D set always line up. 40 game pixels = 1 metre.
+## and WardDressing skins the same shapes with the 2D tile set, so collision
+## and art always line up. Only a few big pieces are still 3D: the Archon
+## Spire behind the city and the mag van. 40 game pixels = 1 metre.
 
 const LAYOUT_PATH := "res://levels/cinder_ward/layout.json"
 const CAMERA_DISTANCE := 12.0
@@ -31,6 +32,7 @@ var _blocks: Array[SolidBlock] = []
 @onready var camera: GameCamera = $Camera
 @onready var camera_3d: Camera3D = $Set3D/Camera3D
 @onready var level_root: Node2D = $Level
+@onready var dressing: WardDressing = $Dressing
 @onready var rain: CPUParticles2D = $Rain/Particles
 @onready var zone_title: Label = $UI/ZoneTitle
 @onready var zone_sub: Label = $UI/ZoneSub
@@ -42,6 +44,7 @@ func _ready() -> void:
 	layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
 	px_per_metre = layout.get("px_per_metre", 40.0)
 	_build_solids()
+	dressing.build(layout)
 	_setup_camera()
 	_checkpoints = layout.get("checkpoints", [])
 	_zones = layout.get("zones", [])

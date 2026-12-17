@@ -1,24 +1,28 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
-[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/kit/archon_spire.glb" id="3_glb"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="4_hero"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="5_trooper"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6_camera"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="8_pickup"]
 [ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="9_menu"]
+[ext_resource type="Script" path="res://scripts/world/ward_dressing.gd" id="10_dress"]
+[ext_resource type="Script" path="res://scripts/world/skyline.gd" id="11_sky"]
+[ext_resource type="Script" path="res://scripts/world/prop_3d.gd" id="12_prop"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/kit/mag_van.glb" id="13_van"]
 
 [sub_resource type="Environment" id="Environment_rain"]
 background_mode = 1
-background_color = Color(0.045, 0.04, 0.08, 1)
+background_color = Color(0.17, 0.13, 0.27, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.42, 0.4, 0.62, 1)
 ambient_light_energy = 0.9
 fog_enabled = true
-fog_light_color = Color(0.1, 0.085, 0.16, 1)
-fog_density = 0.006
+fog_light_color = Color(0.17, 0.13, 0.27, 1)
+fog_density = 0.0016
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_relay"]
 size = Vector2(90, 120)
@@ -45,9 +49,26 @@ far = 700.0
 [node name="Ward" type="Node3D" parent="Set3D"]
 script = ExtResource("2_set")
 
-[node name="CinderWardSet" parent="Set3D/Ward" instance=ExtResource("3_glb")]
+[node name="ArchonSpire" parent="Set3D/Ward" instance=ExtResource("3_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, -70, -330)
+
+[node name="Skyline" type="Node2D" parent="."]
+script = ExtResource("11_sky")
+
+[node name="Night" type="CanvasModulate" parent="."]
+color = Color(0.62, 0.62, 0.82, 1)
 
 [node name="Level" type="Node2D" parent="."]
+
+[node name="Dressing" type="Node2D" parent="."]
+script = ExtResource("10_dress")
+
+[node name="MagVan" type="Sprite2D" parent="."]
+z_index = -8
+position = Vector2(4590, 152)
+script = ExtResource("12_prop")
+model = ExtResource("13_van")
+centre_x = 2.25
 
 [node name="Enemies" type="Node2D" parent="."]
 
