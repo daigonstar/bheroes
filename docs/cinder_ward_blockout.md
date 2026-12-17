@@ -6,7 +6,7 @@ A playable, 3 to 5 minute run through Cinder Ward with a low-poly 3D set behind 
 
 ## Play it
 
-Open the project in Godot 4.5 and press **F5**: Cinder Ward is now the main scene. The old test room is still at `scenes/rooms/test_room.tscn` (open it and press F6).
+Open the project in Godot 4.5 and press **F5**, then choose New Game on the [title screen](title_screen.md). The old test room is still at `scenes/rooms/test_room.tscn` (open it and press F6).
 
 The route: Noodle Street, the Sector 4 transformer yard, down the steps into the transit tunnel, past the van wreck and the escort sergeant, up the service shaft, and onto the rooftop with the Beacon relay. Touching the relay clears the mission and shows your time, troopers beaten and gear found. R restarts, F1 shows hitboxes and the collision shapes.
 

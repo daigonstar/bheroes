@@ -10,7 +10,7 @@ old Lodestone sheets in `references/lodestone-beacon/`.
 
 1. Install [Godot 4.5](https://godotengine.org/download) (standard build, not .NET).
 2. In the project manager, **Import** and pick `project.godot` at the repo root.
-3. Press **F5** to play Cinder Ward. To play the test room, open `scenes/rooms/test_room.tscn` and press **F6**.
+3. Press **F5**: the game boots to the [title screen](title_screen.md), and New Game starts Cinder Ward. To play the test room, open `scenes/rooms/test_room.tscn` and press **F6**.
 
 ## Controls
 
