@@ -59,6 +59,7 @@ func _ready() -> void:
 		if Party.lead:
 			hero = Party.lead
 	Party.equipment_changed.connect(_refresh_equipment)
+	Party.leveled_up.connect(_on_leveled_up)
 	if hero:
 		apply_hero(hero)
 
@@ -347,6 +348,12 @@ func _refresh_equipment() -> void:
 	mat.set_shader_parameter(&"blade_tint", stats.blade_tint)
 	mat.set_shader_parameter(&"key_hue", hero.blade_key_hue)
 	mat.set_shader_parameter(&"key_width", hero.blade_key_width)
+
+
+func _on_leveled_up(hero_id: StringName, _level: int) -> void:
+	if hero and hero_id == hero.id:
+		_flash = 0.8
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -30), Color(1, 0.9, 0.5), 30)
 
 
 func _on_lead_changed(data: HeroData) -> void:

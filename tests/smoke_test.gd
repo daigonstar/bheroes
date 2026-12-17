@@ -189,6 +189,22 @@ func _run() -> void:
 	check(hero.hp == 51, "Kindred Ring heals on hit (hp %d)" % hero.hp)
 	await frames(60)
 
+	# Levelling: the trooper's XP went to the lead in full, 75% to the bench.
+	check(party.get_xp(&"renji") == 25 and party.get_xp(&"sakura") == 18, "trooper XP: lead 25, bench 18 (%d, %d)" % [party.get_xp(&"renji"), party.get_xp(&"sakura")])
+	var atk_before: int = party.stats_for(&"renji").attack
+	var max_before: int = party.max_hp_of(&"renji")
+	var hp_before: int = party.get_hp(&"renji")
+	party.gain_xp(400)
+	await frames(2)
+	var lvl: int = party.get_level(&"renji")
+	check(lvl >= 4, "XP levels Renji up (Lv %d)" % lvl)
+	check(party.get_level(&"sakura") >= 3 and party.get_level(&"sakura") <= lvl, "Sakura levels from the bench share (Lv %d)" % party.get_level(&"sakura"))
+	check(party.stats_for(&"renji").attack > atk_before and party.max_hp_of(&"renji") > max_before, "levels raise attack and max HP")
+	check(party.get_hp(&"renji") - hp_before == party.max_hp_of(&"renji") - max_before, "levelling adds the new max HP")
+	check(hero.stats.attack == party.stats_for(&"renji").attack, "hero picks up the new stats")
+	party.gain_xp(10000000)
+	check(party.get_level(&"renji") == party.LEVEL_CAP, "Season 1 caps at level %d" % party.LEVEL_CAP)
+
 	# Hero switching.
 	input.tap(&"switch_hero")
 	await frames(5)

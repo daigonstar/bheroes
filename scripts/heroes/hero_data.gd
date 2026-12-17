@@ -27,6 +27,10 @@ extends Resource
 @export var fall_gravity_scale := 1.5
 @export var max_fall_speed := 520.0
 @export var body_size := Vector2(16, 46)
+@export_group("Growth per level")
+@export var hp_growth := 6.0
+@export var attack_growth := 0.5
+@export var defense_growth := 0.34
 
 @export_group("Moves")
 @export var moves: Array[AttackData] = []

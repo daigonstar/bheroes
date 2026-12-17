@@ -23,7 +23,9 @@ func _ready() -> void:
 	Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh())
 	Party.hp_changed.connect(func(_id: StringName, _hp: int, _max: int) -> void: queue_redraw())
 	Party.item_received.connect(_on_item_received)
+	Party.leveled_up.connect(_on_leveled_up)
 	Party.equipment_changed.connect(queue_redraw)
+	Party.leveled_up.connect(func(_id: StringName, _l: int) -> void: _refresh())
 	combo_label.visible = false
 	toast_label.visible = false
 	_refresh()
@@ -41,6 +43,17 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func _on_leveled_up(hero_id: StringName, level: int) -> void:
+	var hero := Party.get_hero(hero_id)
+	if hero == null:
+		return
+	if hero == Party.lead:
+		toast_label.text = "%s reached level %d" % [hero.display_name, level]
+		toast_label.add_theme_color_override(&"font_color", Color(1, 0.9, 0.5))
+		toast_label.visible = true
+		_toast_timer = 2.5
+
+
 func _on_item_received(item: EquipmentData) -> void:
 	toast_label.text = "Found %s.  Equip it from the pause menu (Esc / Start)" % item.display_name
 	toast_label.add_theme_color_override(&"font_color", item.icon_color.lightened(0.3))
@@ -52,7 +65,7 @@ func _refresh() -> void:
 	var lead := Party.lead
 	if lead == null:
 		return
-	name_label.text = lead.display_name
+	name_label.text = "%s  Lv %d" % [lead.display_name, Party.get_level(lead.id)]
 	name_label.add_theme_color_override(&"font_color", lead.accent)
 	var bench: PackedStringArray = []
 	for h in Party.available():
@@ -79,3 +92,9 @@ func _draw() -> void:
 	draw_rect(bar, Color(0.2, 0.12, 0.18))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / float(max_hp), bar.size.y)), lead.accent)
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / float(max_hp), 2)), lead.accent.lightened(0.4))
+	# XP toward the next level.
+	var level := Party.get_level(lead.id)
+	var xp_frac := 1.0 if level >= Party.LEVEL_CAP else Party.get_xp(lead.id) / float(Party.xp_to_next(level))
+	var xp_bar := Rect2(8, 28, 120, 2)
+	draw_rect(xp_bar, Color(0.12, 0.1, 0.2))
+	draw_rect(Rect2(xp_bar.position, Vector2(xp_bar.size.x * xp_frac, 2)), Color(1, 0.88, 0.45))

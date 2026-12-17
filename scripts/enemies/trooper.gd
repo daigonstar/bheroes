@@ -23,6 +23,7 @@ const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
 @export var tint := Color.WHITE
 ## Item dropped the first time this enemy is beaten (empty for none).
 @export var drop_item: StringName = &""
+@export var xp_reward := 25
 
 var state := State.IDLE
 var facing := -1
@@ -172,6 +173,8 @@ func take_hit(hit: HitInfo) -> bool:
 		_enter(State.DEAD)
 		defeated.emit(self)
 		_drop()
+		if not passive:
+			Party.gain_xp(xp_reward)
 	elif hit.launches or state in [State.LAUNCHED, State.DOWN]:
 		velocity.y = minf(velocity.y, -200.0)
 		_enter(State.LAUNCHED)

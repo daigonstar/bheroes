@@ -174,7 +174,7 @@ func _draw_menu() -> void:
 	var origin := PANEL.position + Vector2(12, 10)
 
 	_text(origin, "EQUIPMENT", lead.accent, 16)
-	_text(origin + Vector2(150, 6), lead.display_name.to_upper(), Color.WHITE)
+	_text(origin + Vector2(150, 6), "%s  LV %d" % [lead.display_name.to_upper(), Party.get_level(lead.id)], Color.WHITE)
 	if Party.available().size() > 1:
 		_text(origin + Vector2(330, 6), "RB / Tab  next hero", Color(0.6, 0.58, 0.7))
 

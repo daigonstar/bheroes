@@ -47,6 +47,10 @@ Three items are hidden in the room: **Stormfang**, a lightning katana for Renji,
 - Blade recolouring is a shader: it shifts bright, saturated pixels near the hero's `blade_key_hue` (orange for Renji) to the weapon's tint, so weapon variants reuse the same animations. New sheets that keep the blade glow in one distinct colour get this for free.
 - Drop an item into the world with `scenes/items/item_pickup.tscn` (set `item_id`), or give an enemy a `drop_item`.
 
+## Levelling
+
+Beating the trooper gives 25 XP. The lead gets it all and benched heroes get 75%, so switching never leaves anyone behind. Each level raises attack, defence and max HP using the growth rates on the hero's `HeroData`, and tops up HP by the new max. Season 1 caps at level 40 (`Party.LEVEL_CAP`). The HUD shows the level and an XP bar under the health bar. The plan for levels and gear across all five seasons is in [design/systems.md](design/systems.md).
+
 ## Look
 
 - Renders at **640x360** and scales up by whole numbers only (1280x720,
@@ -145,7 +149,7 @@ godot --headless --path . res://tests/smoke_test.tscn
 ```
 
 It walks, jumps, short-hops, runs both combos and an air attack on the dummy,
-lets the trooper land a hit, beats the trooper, picks up and equips gear through the menu (checking the extra damage and lifesteal), and switches heroes, then exits
+lets the trooper land a hit, beats the trooper, picks up and equips gear through the menu (checking the extra damage and lifesteal), checks XP sharing, level-ups and the cap, and switches heroes, then exits
 with code 1 if anything failed. GitHub Actions runs it on every pull request.
 
 ## Placeholder credits

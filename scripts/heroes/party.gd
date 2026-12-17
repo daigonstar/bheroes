@@ -7,6 +7,15 @@ signal lead_changed(hero: HeroData)
 signal hp_changed(hero_id: StringName, hp: int, max_hp: int)
 signal equipment_changed
 signal item_received(item: EquipmentData)
+signal xp_changed(hero_id: StringName)
+signal leveled_up(hero_id: StringName, level: int)
+
+## Levelling: each hero has a level, fed from a shared pool. The lead gets
+## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
+const LEVEL_CAP := 40
+const BENCH_XP_SHARE := 0.75
+var levels := {}
+var xp := {}
 
 ## Every hero the game knows about, in switch order.
 const ROSTER_PATHS := [
@@ -48,6 +57,9 @@ func reset() -> void:
 	owned.clear()
 	weapons.clear()
 	gear.clear()
+	for hero in roster:
+		levels[hero.id] = 1
+		xp[hero.id] = 0
 	for item_id in STARTING_ITEMS:
 		give(item_id, false)
 	restore_hp()
@@ -171,6 +183,12 @@ func equip(hero_id: StringName, slot_key: StringName, item_id: StringName) -> bo
 
 func stats_for(hero_id: StringName) -> EquipStats:
 	var stats := EquipStats.new()
+	var hero := get_hero(hero_id)
+	if hero:
+		var gained := get_level(hero_id) - 1
+		stats.attack += floori(gained * hero.attack_growth)
+		stats.defense += floori(gained * hero.defense_growth)
+		stats.max_hp += floori(gained * hero.hp_growth)
 	stats.add(get_item(weapons.get(hero_id, &"")))
 	for slot_key in SHARED_SLOTS:
 		stats.add(get_item(gear.get(slot_key, &"")))
@@ -190,3 +208,47 @@ func _fits(item: EquipmentData, hero_id: StringName, slot_key: StringName) -> bo
 		&"acc1", &"acc2":
 			return item.slot == EquipmentData.Slot.ACCESSORY
 	return false
+
+
+# --- Levelling ----------------------------------------------------------
+
+func get_level(hero_id: StringName) -> int:
+	return levels.get(hero_id, 1)
+
+
+func get_xp(hero_id: StringName) -> int:
+	return xp.get(hero_id, 0)
+
+
+## XP needed to go from this level to the next.
+static func xp_to_next(level: int) -> int:
+	return int(30.0 * pow(level, 1.5))
+
+
+## Award XP from a kill: full to the lead, a share to everyone on the bench.
+func gain_xp(amount: int) -> void:
+	if amount <= 0:
+		return
+	for hero in roster:
+		if not unlocked.has(hero.id):
+			continue
+		var share := amount if hero == lead else int(amount * BENCH_XP_SHARE)
+		_add_xp(hero.id, share)
+
+
+func _add_xp(hero_id: StringName, amount: int) -> void:
+	if get_level(hero_id) >= LEVEL_CAP:
+		return
+	xp[hero_id] = get_xp(hero_id) + amount
+	while get_level(hero_id) < LEVEL_CAP and xp[hero_id] >= xp_to_next(get_level(hero_id)):
+		xp[hero_id] -= xp_to_next(get_level(hero_id))
+		var old_max := max_hp_of(hero_id)
+		levels[hero_id] = get_level(hero_id) + 1
+		# The new max HP comes with the HP to fill it.
+		_hp[hero_id] = get_hp(hero_id) + (max_hp_of(hero_id) - old_max)
+		leveled_up.emit(hero_id, levels[hero_id])
+		hp_changed.emit(hero_id, _hp[hero_id], max_hp_of(hero_id))
+		equipment_changed.emit()
+	if get_level(hero_id) >= LEVEL_CAP:
+		xp[hero_id] = 0
+	xp_changed.emit(hero_id)
