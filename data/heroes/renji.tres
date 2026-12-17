@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_8ssjd"]
 [ext_resource type="Texture2D" path="res://assets/heroes/renji/portrait.png" id="2_58xd6"]
@@ -117,9 +117,97 @@ hitstop = 0.06
 shake = 1.2
 airborne = true
 
+[sub_resource type="Resource" id="Resource_fember"]
+resource_name = "falling_ember"
+script = ExtResource("1_8ssjd")
+id = &"falling_ember"
+animation = &"falling_ember"
+damage = 14
+hitbox = Rect2(-20, -40, 60, 48)
+active_start = 2
+active_end = 7
+knockback = Vector2(140, -160)
+hitstun = 0.45
+launches = true
+hitstop = 0.08
+shake = 3.0
+rise = 520.0
+airborne = true
+until_landing = true
+
+[sub_resource type="Resource" id="Resource_rflame"]
+resource_name = "rising_flame"
+script = ExtResource("1_8ssjd")
+id = &"rising_flame"
+animation = &"rising_flame"
+damage = 13
+hitbox = Rect2(-6, -100, 56, 96)
+active_start = 2
+active_end = 6
+knockback = Vector2(40, -330)
+hitstun = 0.6
+launches = true
+hitstop = 0.08
+shake = 2.2
+lunge = 40.0
+rise = -400.0
+airborne = true
+next_heavy = &"falling_ember"
+cancel_frame = 6
+
+[sub_resource type="Resource" id="Resource_ecounter"]
+resource_name = "ember_counter"
+script = ExtResource("1_8ssjd")
+id = &"ember_counter"
+animation = &"ember_counter"
+damage = 22
+hitbox = Rect2(0, -64, 74, 56)
+active_start = 2
+active_end = 4
+knockback = Vector2(260, -150)
+hitstun = 0.6
+launches = true
+hitstop = 0.14
+shake = 4.0
+lunge = 160.0
+
+[sub_resource type="Resource" id="Resource_fdash"]
+resource_name = "flame_dash"
+script = ExtResource("1_8ssjd")
+id = &"flame_dash"
+animation = &"flame_dash"
+damage = 8
+hitbox = Rect2(-10, -50, 52, 44)
+active_start = 1
+active_end = 6
+knockback = Vector2(120, -60)
+hitstun = 0.35
+hitstop = 0.04
+shake = 1.0
+
+[sub_resource type="Resource" id="Resource_ashfall"]
+resource_name = "ashfall"
+script = ExtResource("1_8ssjd")
+id = &"ashfall"
+animation = &"super"
+damage = 34
+hitbox = Rect2(-110, -120, 220, 124)
+active_start = 9
+active_end = 13
+knockback = Vector2(240, -260)
+hitstun = 0.8
+launches = true
+hitstop = 0.18
+shake = 6.0
+
 [resource]
 script = ExtResource("3_4jlsk")
 accent = Color(1, 0.5176471, 0.14901961, 1)
 portrait = ExtResource("2_58xd6")
 body_size = Vector2(18, 54)
-moves = Array[ExtResource("1_8ssjd")]([SubResource("Resource_m3yrm"), SubResource("Resource_f5kd6"), SubResource("Resource_rpsto"), SubResource("Resource_elcqa"), SubResource("Resource_nerde"), SubResource("Resource_8h8ax"), SubResource("Resource_air2r")])
+moves = Array[ExtResource("1_8ssjd")]([SubResource("Resource_m3yrm"), SubResource("Resource_f5kd6"), SubResource("Resource_rpsto"), SubResource("Resource_elcqa"), SubResource("Resource_nerde"), SubResource("Resource_8h8ax"), SubResource("Resource_air2r"), SubResource("Resource_fember"), SubResource("Resource_rflame"), SubResource("Resource_ecounter"), SubResource("Resource_fdash"), SubResource("Resource_ashfall")])
+air_heavy = &"falling_ember"
+up_heavy = &"rising_flame"
+counter_move = &"ember_counter"
+super_move = &"ashfall"
+dash_move = &"flame_dash"

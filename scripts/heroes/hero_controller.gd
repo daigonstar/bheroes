@@ -2,12 +2,18 @@ class_name HeroController
 extends CharacterBody2D
 ## The hero the player controls. One scene serves every hero: the look,
 ## stats and moveset come from a HeroData resource, swapped on hero switch.
+##
+## Beyond running, jumping and attack chains, a hero can (if its HeroData
+## allows and its sheet has the animation): dash-attack, dodge-roll, guard and
+## parry into a counter, grab and climb ledges, dive from the air, launch
+## upward, and spend a full ember meter on a super.
 
 signal died
 signal hero_applied(hero: HeroData)
 signal hit_landed(target: Node, hit: HitInfo)
+signal ember_changed(value: float)
 
-enum State { MOVE, ATTACK, HURT, KNOCKDOWN, DEAD }
+enum State { MOVE, ATTACK, HURT, KNOCKDOWN, DEAD, DASH, DODGE, GUARD, LEDGE, CLIMB, ACTION }
 
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 const COYOTE_TIME := 0.1
@@ -15,6 +21,15 @@ const JUMP_BUFFER := 0.12
 const SWITCH_COOLDOWN := 0.4
 const LAYER_WORLD := 1
 const LAYER_PLATFORM := 1 << 5
+const DASH_COOLDOWN := 0.45
+const DODGE_TIME := 0.3
+const DODGE_SPEED := 240.0
+const PARRY_WINDOW := 0.16
+const COUNTER_WINDOW := 0.6
+const HARD_LANDING_SPEED := 500.0
+const EMBER_MAX := 100.0
+const EMBER_PER_HIT := 5.0
+const EMBER_PER_PARRY := 20.0
 
 @export var hero: HeroData
 ## Follow Party.lead and switch when it changes.
@@ -25,6 +40,8 @@ var state := State.MOVE
 var facing := 1
 var hp := 100
 var current_attack: AttackData
+## Super meter, filled by landing hits and parries.
+var ember := 0.0
 
 var _coyote := 0.0
 var _jump_buffer := 0.0
@@ -38,6 +55,17 @@ var _drop_timer := 0.0
 var _flash := 0.0
 var _was_on_floor := true
 var _land_time := 0.0
+var _land_anim: StringName = &"land"
+var _turn_time := 0.0
+var _stop_time := 0.0
+var _start_time := 0.0
+var _dash_cooldown := 0.0
+var _air_dash_used := false
+var _counter_time := 0.0
+var _regrab_block := 0.0
+var _ledge_point := Vector2.ZERO
+var _last_fall_speed := 0.0
+var _action_anim: StringName = &""
 var _debug_rect := Rect2()
 var stats := EquipStats.new()
 
@@ -66,6 +94,7 @@ func _ready() -> void:
 
 ## Swap in another hero's look, stats and moves, keeping position and momentum.
 func apply_hero(data: HeroData) -> void:
+	var switching := hero != null and hero != data and is_inside_tree() and _state_time > 0.0
 	hero = data
 	var sheet := SpriteSheet.load_sheet(hero.sprite_sheet)
 	if sheet:
@@ -81,10 +110,27 @@ func apply_hero(data: HeroData) -> void:
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
 	_refresh_equipment()
 	current_attack = null
-	if state == State.ATTACK:
-		state = State.MOVE
+	if state in [State.ATTACK, State.DASH, State.DODGE, State.GUARD, State.LEDGE, State.CLIMB, State.ACTION]:
+		_enter(State.MOVE)
 	_play(&"idle")
+	if switching and is_on_floor() and has_anim(&"tag_in"):
+		play_action(&"tag_in")
 	hero_applied.emit(hero)
+
+
+## True if the current hero's sheet has this animation.
+func has_anim(anim: StringName) -> bool:
+	return sprite.sprite_frames != null and sprite.sprite_frames.has_animation(anim)
+
+
+## Play a one-off animation (pick up, victory, interact) that holds the hero
+## still until it ends. Ignored mid-attack or while hurt.
+func play_action(anim: StringName) -> void:
+	if not has_anim(anim) or state not in [State.MOVE, State.ACTION]:
+		return
+	_action_anim = anim
+	_enter(State.ACTION)
+	_play(anim, true)
 
 
 func _physics_process(delta: float) -> void:
@@ -93,6 +139,12 @@ func _physics_process(delta: float) -> void:
 	_switch_cooldown = maxf(_switch_cooldown - delta, 0.0)
 	_drop_timer = maxf(_drop_timer - delta, 0.0)
 	_land_time = maxf(_land_time - delta, 0.0)
+	_turn_time = maxf(_turn_time - delta, 0.0)
+	_stop_time = maxf(_stop_time - delta, 0.0)
+	_start_time = maxf(_start_time - delta, 0.0)
+	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
+	_counter_time = maxf(_counter_time - delta, 0.0)
+	_regrab_block = maxf(_regrab_block - delta, 0.0)
 	collision_mask = LAYER_WORLD | (0 if _drop_timer > 0.0 else LAYER_PLATFORM)
 
 	match state:
@@ -100,6 +152,22 @@ func _physics_process(delta: float) -> void:
 			_state_move(delta)
 		State.ATTACK:
 			_state_attack(delta)
+		State.DASH:
+			_state_dash(delta)
+		State.DODGE:
+			_state_dodge(delta)
+		State.GUARD:
+			_state_guard(delta)
+		State.LEDGE:
+			_state_ledge()
+		State.CLIMB:
+			velocity = Vector2.ZERO
+		State.ACTION:
+			_apply_gravity(delta)
+			velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
+			if _counter_time > 0.0 and input.just_pressed(&"attack_light") and hero.counter_move != &"":
+				_counter_time = 0.0
+				_try_attack(hero.counter_move)
 		State.HURT:
 			_apply_gravity(delta)
 			velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * 0.5 * delta)
@@ -109,17 +177,30 @@ func _physics_process(delta: float) -> void:
 			_apply_gravity(delta)
 			if is_on_floor():
 				velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
-				if _state_time > 0.7:
-					_invulnerable = 0.5
-					_enter(State.MOVE)
+				if _state_time > 0.55 and sprite.animation != &"get_up":
+					if has_anim(&"get_up"):
+						_play(&"get_up", true)
+					else:
+						_invulnerable = 0.5
+						_enter(State.MOVE)
 		State.DEAD:
 			_apply_gravity(delta)
 			velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
 
+	if velocity.y > 0.0:
+		_last_fall_speed = velocity.y
 	move_and_slide()
 	var on_floor := is_on_floor()
-	if on_floor and not _was_on_floor and state == State.MOVE:
-		_land_time = 0.08
+	if on_floor:
+		_air_dash_used = false
+		if not _was_on_floor and state == State.MOVE:
+			var hard := _last_fall_speed >= HARD_LANDING_SPEED and has_anim(&"hard_land")
+			_land_anim = &"hard_land" if hard else &"land"
+			_land_time = 0.3 if hard else 0.08
+			if hard:
+				velocity.x = 0.0
+				GameFeel.shake(1.2)
+		_last_fall_speed = 0.0
 	_was_on_floor = on_floor
 	visual.scale.x = facing
 	_update_flash(delta)
@@ -132,13 +213,22 @@ func _physics_process(delta: float) -> void:
 
 func _state_move(delta: float) -> void:
 	var axis := input.move_axis()
-	if absf(axis) > 0.2:
-		facing = 1 if axis > 0.0 else -1
 	var on_floor := is_on_floor()
+	if absf(axis) > 0.2:
+		var new_facing := 1 if axis > 0.0 else -1
+		if new_facing != facing and on_floor and absf(velocity.x) > 60.0:
+			_turn_time = 0.12
+		if absf(velocity.x) < 12.0 and on_floor:
+			_start_time = 0.1
+		facing = new_facing
+	elif on_floor and absf(velocity.x) > hero.run_speed * 0.7:
+		_stop_time = 0.16
 	var target := axis * hero.run_speed * stats.speed_mult
 	var accel := hero.ground_accel if on_floor else hero.air_accel
 	if on_floor and absf(axis) < 0.2:
 		accel = hero.ground_decel
+	if _land_time > 0.0 and _land_anim == &"hard_land":
+		target = 0.0
 	velocity.x = move_toward(velocity.x, target, accel * delta)
 
 	_coyote = COYOTE_TIME if on_floor else maxf(_coyote - delta, 0.0)
@@ -146,6 +236,7 @@ func _state_move(delta: float) -> void:
 	if _jump_buffer > 0.0 and on_floor and input.is_held(&"move_down") and _on_platform():
 		_drop_timer = 0.2
 		_jump_buffer = 0.0
+		_play(&"drop_through", true)
 	elif _jump_buffer > 0.0 and _coyote > 0.0:
 		velocity.y = -hero.jump_velocity
 		_jump_buffer = 0.0
@@ -158,23 +249,57 @@ func _state_move(delta: float) -> void:
 	_apply_gravity(delta)
 
 	if input.just_pressed(&"attack_light"):
-		_try_attack(hero.ground_light if on_floor else hero.air_light)
+		if _counter_time > 0.0 and hero.counter_move != &"":
+			_counter_time = 0.0
+			_try_attack(hero.counter_move)
+		else:
+			_try_attack(hero.ground_light if on_floor else hero.air_light)
 		return
 	if input.just_pressed(&"attack_heavy"):
-		_try_attack(hero.ground_heavy if on_floor else hero.air_heavy)
+		if on_floor and input.is_held(&"move_up") and hero.up_heavy != &"":
+			_try_attack(hero.up_heavy)
+		else:
+			_try_attack(hero.ground_heavy if on_floor else hero.air_heavy)
+		return
+	if input.just_pressed(&"super") and ember >= EMBER_MAX and hero.super_move != &"":
+		var move := hero.get_move(hero.super_move)
+		if move:
+			_set_ember(0.0)
+			_invulnerable = 1.4
+			GameFeel.shake(2.0)
+			_start_attack(move)
+			return
+	if input.just_pressed(&"dash") and _can_dash(on_floor):
+		_start_dash()
+		return
+	if input.just_pressed(&"dodge") and on_floor and hero.can_dodge and has_anim(&"dodge"):
+		_start_dodge(axis)
+		return
+	if input.is_held(&"guard") and on_floor and hero.can_guard and has_anim(&"block"):
+		_enter(State.GUARD)
+		velocity.x = 0.0
+		_play(&"block", true)
 		return
 	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
 			GameFeel.spark(get_parent(), global_position + Vector2(0, -24), hero.accent, 24)
+	if not on_floor and velocity.y > 0.0 and _try_grab_ledge(axis):
+		return
 
 	if on_floor:
 		if _land_time > 0.0:
-			_play(&"land")
+			_play(_land_anim)
+		elif _turn_time > 0.0 and has_anim(&"turn"):
+			_play(&"turn")
 		elif absf(velocity.x) > 12.0:
-			_play(&"run")
+			_play(&"idle_to_run" if _start_time > 0.0 and has_anim(&"idle_to_run") else &"run")
+		elif _stop_time > 0.0 and has_anim(&"run_stop"):
+			_play(&"run_stop")
 		else:
 			_play(&"idle")
+	elif _drop_timer > 0.0 and sprite.animation == &"drop_through":
+		pass
 	elif velocity.y < -110.0:
 		_play(&"rise")
 	elif velocity.y < 110.0:
@@ -201,6 +326,131 @@ func _on_platform() -> bool:
 	return false
 
 
+# --- Dash, dodge, guard -------------------------------------------------
+
+func _can_dash(on_floor: bool) -> bool:
+	return hero.dash_move != &"" and _dash_cooldown <= 0.0 and (on_floor or not _air_dash_used) \
+		and hero.get_move(hero.dash_move) != null
+
+
+func _start_dash() -> void:
+	var move := hero.get_move(hero.dash_move)
+	var axis := input.move_axis()
+	if absf(axis) > 0.2:
+		facing = 1 if axis > 0.0 else -1
+	current_attack = move
+	_hit_this_attack.clear()
+	_enter(State.DASH)
+	current_attack = move
+	if not is_on_floor():
+		_air_dash_used = true
+	_invulnerable = maxf(_invulnerable, hero.dash_time)
+	velocity = Vector2(hero.dash_speed * facing, 0.0)
+	_play(move.animation, true)
+	GameFeel.spark(get_parent(), global_position + Vector2(-facing * 10, -26), hero.accent, 14)
+
+
+func _state_dash(delta: float) -> void:
+	velocity.y = 0.0
+	if _state_time < hero.dash_time:
+		velocity.x = hero.dash_speed * facing
+		_do_hits(current_attack)
+		if int(_state_time * 60.0) % 3 == 0:
+			GameFeel.spark(get_parent(), global_position + Vector2(-facing * 8, -24), hero.accent, 3)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
+		_debug_rect = Rect2()
+		if _state_time > hero.dash_time + 0.08:
+			_dash_cooldown = DASH_COOLDOWN
+			_enter(State.MOVE)
+
+
+func _start_dodge(axis: float) -> void:
+	if absf(axis) > 0.2:
+		facing = 1 if axis > 0.0 else -1
+	_enter(State.DODGE)
+	_invulnerable = maxf(_invulnerable, DODGE_TIME)
+	velocity.x = DODGE_SPEED * facing
+	_play(&"dodge", true)
+
+
+func _state_dodge(delta: float) -> void:
+	_apply_gravity(delta)
+	velocity.x = move_toward(velocity.x, 0.0, DODGE_SPEED * 2.0 * delta)
+	if _state_time >= DODGE_TIME + 0.06:
+		_enter(State.MOVE)
+
+
+func _state_guard(delta: float) -> void:
+	_apply_gravity(delta)
+	velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
+	if not input.is_held(&"guard") or not is_on_floor():
+		_enter(State.MOVE)
+		return
+	if sprite.animation != &"block_hit" and sprite.animation != &"parry":
+		_play(&"block")
+	if input.just_pressed(&"dodge") and hero.can_dodge:
+		_start_dodge(input.move_axis())
+
+
+# --- Ledges -------------------------------------------------------------
+
+## While falling against a wall, look for a corner within reach of the hands
+## and hang from it.
+func _try_grab_ledge(axis: float) -> bool:
+	if not hero.can_grab_ledges or _regrab_block > 0.0 or not has_anim(&"ledge_grab"):
+		return false
+	if absf(axis) < 0.2 or (1 if axis > 0.0 else -1) != facing:
+		return false
+	var space := get_world_2d().direct_space_state
+	var hand_y := global_position.y - hero.body_size.y - 4.0
+	var probe_x := global_position.x + facing * (hero.body_size.x * 0.5 + 4.0)
+	# Wall at hand height, free space just above it: find the top edge.
+	if not _solid_at(space, Vector2(probe_x, hand_y + 6.0)):
+		return false
+	for up in range(0, 18):
+		var y := hand_y + 6.0 - up
+		if not _solid_at(space, Vector2(probe_x, y)):
+			if _solid_at(space, Vector2(probe_x, y - 10.0)) or _solid_at(space, Vector2(probe_x + facing * 10.0, y - 30.0)):
+				return false
+			_ledge_point = Vector2(probe_x, y + 1.0)
+			global_position.y = _ledge_point.y + hero.body_size.y + 2.0
+			velocity = Vector2.ZERO
+			_enter(State.LEDGE)
+			_play(&"ledge_grab", true)
+			return true
+	return false
+
+
+func _solid_at(space: PhysicsDirectSpaceState2D, p: Vector2) -> bool:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = p
+	q.collision_mask = LAYER_WORLD
+	q.exclude = [get_rid()]
+	return not space.intersect_point(q, 1).is_empty()
+
+
+func _state_ledge() -> void:
+	velocity = Vector2.ZERO
+	if input.just_pressed(&"jump") or input.is_held(&"move_up") or \
+			(absf(input.move_axis()) > 0.2 and (1 if input.move_axis() > 0.0 else -1) == facing and _state_time > 0.25):
+		if has_anim(&"climb_up"):
+			_enter(State.CLIMB)
+			_play(&"climb_up", true)
+		else:
+			_finish_climb()
+	elif input.is_held(&"move_down") or (absf(input.move_axis()) > 0.2 and (1 if input.move_axis() > 0.0 else -1) != facing):
+		_regrab_block = 0.35
+		_enter(State.MOVE)
+
+
+func _finish_climb() -> void:
+	global_position = Vector2(_ledge_point.x + facing * (hero.body_size.x * 0.5 + 2.0), _ledge_point.y - 1.0)
+	velocity = Vector2.ZERO
+	_enter(State.MOVE)
+	_play(&"idle", true)
+
+
 # --- Attacks ------------------------------------------------------------
 
 func _try_attack(move_id: StringName) -> void:
@@ -214,6 +464,7 @@ func _start_attack(move: AttackData) -> void:
 	_hit_this_attack.clear()
 	_buffered_attack = &""
 	_enter(State.ATTACK)
+	current_attack = move
 	var axis := input.move_axis()
 	if absf(axis) > 0.2:
 		facing = 1 if axis > 0.0 else -1
@@ -221,15 +472,28 @@ func _start_attack(move: AttackData) -> void:
 		velocity.x = move.lunge * facing
 	elif is_on_floor():
 		velocity.x *= 0.3
+	if move.rise != 0.0:
+		velocity.y = move.rise
 	_play(move.animation, true)
 
 
 func _state_attack(delta: float) -> void:
 	var move := current_attack
-	if move.airborne:
+	if move.until_landing:
+		velocity.x = move_toward(velocity.x, 0.0, hero.air_accel * delta)
+		velocity.y = maxf(velocity.y, move.rise)
+		if is_on_floor() and _state_time > 0.02:
+			GameFeel.shake(move.shake)
+			GameFeel.spark(get_parent(), global_position + Vector2(0, -6), hero.accent, 26)
+			_do_hits(move)
+			_land_anim = &"hard_land" if has_anim(&"hard_land") else &"land"
+			_land_time = 0.2
+			_enter(State.MOVE)
+			return
+	elif move.airborne:
 		_apply_gravity(delta)
 		velocity.x = move_toward(velocity.x, input.move_axis() * hero.run_speed * 0.6, hero.air_accel * 0.5 * delta)
-		if is_on_floor() and _state_time > 0.05:
+		if is_on_floor() and _state_time > 0.12:
 			_land_time = 0.08
 			_enter(State.MOVE)
 			return
@@ -263,6 +527,8 @@ func _do_hits(move: AttackData) -> void:
 		hit.damage += stats.attack
 		if box.receive(hit):
 			hit_landed.emit(box.get_parent(), hit)
+			if move.id != hero.super_move:
+				_set_ember(ember + EMBER_PER_HIT)
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
 			var at := rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5)
@@ -274,13 +540,20 @@ func _do_hits(move: AttackData) -> void:
 				Party.set_hp(hero.id, hp)
 
 
+func _set_ember(value: float) -> void:
+	ember = clampf(value, 0.0, EMBER_MAX)
+	ember_changed.emit(ember)
+
+
 # --- Taking hits --------------------------------------------------------
 
 var _hurt_time := 0.3
 
 func take_hit(hit: HitInfo) -> bool:
-	if state == State.DEAD or _invulnerable > 0.0:
+	if state in [State.DEAD, State.CLIMB] or _invulnerable > 0.0:
 		return false
+	if state == State.GUARD and (hit.facing == 0 or hit.facing == -facing):
+		return _guard_hit(hit)
 	var damage := maxi(1, hit.damage - stats.defense)
 	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
@@ -291,7 +564,7 @@ func take_hit(hit: HitInfo) -> bool:
 	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35))
 	if hp <= 0:
 		_enter(State.DEAD)
-		_play(&"knockdown", true)
+		_play(&"death" if has_anim(&"death") else &"knockdown", true)
 		died.emit()
 	elif hit.launches:
 		velocity.y = minf(velocity.y, -220.0)
@@ -300,7 +573,31 @@ func take_hit(hit: HitInfo) -> bool:
 	else:
 		_hurt_time = hit.hitstun
 		_enter(State.HURT)
-		_play(&"hurt", true)
+		_play(&"hurt" if is_on_floor() or not has_anim(&"air_hurt") else &"air_hurt", true)
+	return true
+
+
+## A hit from the front while guarding: a parry if guard went up just before
+## it (stagger the attacker, open the counter window), otherwise a block.
+func _guard_hit(hit: HitInfo) -> bool:
+	if _state_time <= PARRY_WINDOW and has_anim(&"parry"):
+		_play(&"parry", true)
+		_counter_time = COUNTER_WINDOW
+		_invulnerable = 0.25
+		_set_ember(ember + EMBER_PER_PARRY)
+		GameFeel.hitstop(0.12)
+		GameFeel.shake(1.5)
+		GameFeel.spark(get_parent(), global_position + Vector2(facing * 14, -36), Color(1, 0.95, 0.7), 24)
+		if hit.source and hit.source.has_method(&"stagger"):
+			hit.source.stagger(0.9)
+		_action_anim = &"parry"
+		_enter(State.ACTION)
+		_play(&"parry", true)
+		return true
+	_play(&"block_hit", true)
+	velocity.x = hit.knockback.x * 0.35
+	GameFeel.spark(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), 10)
+	GameFeel.hitstop(0.04)
 	return true
 
 
@@ -312,6 +609,7 @@ func respawn(at: Vector2) -> void:
 		hp = Party.get_hp(hero.id)
 	_invulnerable = 1.0
 	_enter(State.MOVE)
+	_play(&"idle", true)
 
 
 # --- Helpers ------------------------------------------------------------
@@ -325,7 +623,7 @@ func _enter(new_state: State) -> void:
 
 
 func _play(anim: StringName, restart := false) -> void:
-	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(anim):
+	if not has_anim(anim):
 		return
 	if restart or sprite.animation != anim:
 		sprite.play(anim)
@@ -335,8 +633,20 @@ func _play(anim: StringName, restart := false) -> void:
 
 
 func _on_animation_finished() -> void:
-	if state == State.ATTACK:
-		_enter(State.MOVE)
+	match state:
+		State.ATTACK:
+			if not current_attack or not current_attack.until_landing:
+				_enter(State.MOVE)
+		State.CLIMB:
+			_finish_climb()
+		State.ACTION:
+			_enter(State.MOVE)
+		State.GUARD:
+			_play(&"block", true)
+		State.KNOCKDOWN:
+			if sprite.animation == &"get_up":
+				_invulnerable = 0.5
+				_enter(State.MOVE)
 
 
 func _refresh_equipment() -> void:
@@ -363,7 +673,8 @@ func _on_lead_changed(data: HeroData) -> void:
 
 func _update_flash(delta: float) -> void:
 	_flash = maxf(_flash - delta * 6.0, 0.0)
-	var blink := _invulnerable > 0.0 and int(_invulnerable * 20.0) % 2 == 0
+	var blink := _invulnerable > 0.0 and state in [State.MOVE, State.HURT, State.KNOCKDOWN] \
+		and int(_invulnerable * 20.0) % 2 == 0
 	(sprite.material as ShaderMaterial).set_shader_parameter(&"flash", _flash)
 	sprite.modulate.a = 0.4 if blink else 1.0
 

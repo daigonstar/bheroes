@@ -191,6 +191,7 @@ func _on_relay_entered(body: Node) -> void:
 	if mission_cleared or body != hero:
 		return
 	mission_cleared = true
+	hero.play_action(&"victory")
 	var secs := int(elapsed)
 	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nTroopers beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
 		secs / 60, secs % 60, enemies_beaten, enemies_total, mini(items_found, items_total), items_total]

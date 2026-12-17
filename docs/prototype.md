@@ -21,13 +21,21 @@ old Lodestone sheets in `references/lodestone-beacon/`.
 | Drop through a thin ledge | Down + Jump | Down + A |
 | Light attack | J | X |
 | Heavy attack | L | Y |
+| Rising flame (launch up) | Up + L | Up + Y |
+| Falling ember (dive) | L in the air | Y in the air |
+| Flame Dash (once in the air) | Shift or I | RT |
+| Dodge roll | O | B |
+| Guard (tap just before a hit to parry, then light to counter) | Hold U | Hold LB |
+| Ashfall (super, when the ember meter is full) | H | LT |
 | Switch hero | Tab or Q | RB |
 | Pause / equip menu | Esc or P | Start |
 | Menu: move, choose, back | Arrows, Enter, Esc | D-pad or stick, A, B |
 | Reset room | R | Back |
 | Show hitboxes | F1 | |
 
-Moves: light, light, light is a three-hit chain ending in a flame lunge that
+Moves: falling against a wall's top edge grabs it; press jump or up to climb,
+down or away to let go. Landing hits and parries fills the ember meter under
+the health bar; a full meter lets Ashfall come out. Light, light, light is a three-hit chain ending in a flame lunge that
 knocks down. Heavy is a slow, big swing; press heavy again for a rising
 launcher. Light in the air is an air slash.
 

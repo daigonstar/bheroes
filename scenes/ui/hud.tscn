@@ -64,7 +64,7 @@ grow_vertical = 0
 theme_override_colors/font_color = Color(0.6, 0.58, 0.7, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.06, 1)
 theme_override_constants/outline_size = 2
-text = "Move A/D  Jump Space  Light J  Heavy L  Switch Tab  Menu Esc  Reset R"
+text = "Move A/D  Jump Space  Light J  Heavy L  Dash Shift  Dodge O  Guard U  Super H  Menu Esc"
 horizontal_alignment = 1
 
 [node name="ToastLabel" type="Label" parent="."]

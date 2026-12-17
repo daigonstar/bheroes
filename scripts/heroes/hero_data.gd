@@ -39,6 +39,21 @@ extends Resource
 @export var ground_heavy: StringName = &"heavy"
 @export var air_light: StringName = &"air"
 @export var air_heavy: StringName = &"air"
+## Up + heavy on the ground.
+@export var up_heavy: StringName = &""
+## Hit after a successful parry (press light during the counter window).
+@export var counter_move: StringName = &""
+## Super, spent from a full ember meter.
+@export var super_move: StringName = &""
+
+@export_group("Abilities")
+## Dash attack (the dash button). Empty: the hero has no dash.
+@export var dash_move: StringName = &""
+@export var dash_speed := 360.0
+@export var dash_time := 0.22
+@export var can_dodge := true
+@export var can_guard := true
+@export var can_grab_ledges := true
 
 
 func get_move(move_id: StringName) -> AttackData:

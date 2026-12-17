@@ -98,3 +98,12 @@ func _draw() -> void:
 	var xp_bar := Rect2(8, 28, 120, 2)
 	draw_rect(xp_bar, Color(0.12, 0.1, 0.2))
 	draw_rect(Rect2(xp_bar.position, Vector2(xp_bar.size.x * xp_frac, 2)), Color(1, 0.88, 0.45))
+	# Ember meter: full means the super is ready (it pulses).
+	if _hero and _hero.hero and _hero.hero.super_move != &"":
+		var frac := _hero.ember / HeroController.EMBER_MAX
+		var ember_bar := Rect2(8, 32, 80, 3)
+		draw_rect(ember_bar.grow(1), Color(0.02, 0.02, 0.05))
+		var c := Color(1.0, 0.42, 0.12)
+		if frac >= 1.0:
+			c = c.lerp(Color(1, 0.95, 0.6), 0.5 + 0.5 * sin(Time.get_ticks_msec() / 90.0))
+		draw_rect(Rect2(ember_bar.position, Vector2(ember_bar.size.x * frac, ember_bar.size.y)), c)

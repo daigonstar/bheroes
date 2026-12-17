@@ -20,8 +20,13 @@ extends Resource
 @export_group("Movement")
 ## Forward speed added when the attack starts.
 @export var lunge := 0.0
+## Vertical speed set when the attack starts (negative rises, positive dives).
+## Zero leaves the hero's vertical speed alone.
+@export var rise := 0.0
 ## Keep falling under gravity (air attacks).
 @export var airborne := false
+## A dive: the attack lasts until the hero lands (falling ember).
+@export var until_landing := false
 @export_group("Chaining")
 ## Attack that light can chain into, and the frame from which it may.
 @export var next_light: StringName = &""
