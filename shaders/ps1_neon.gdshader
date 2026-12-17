@@ -4,7 +4,7 @@ shader_type spatial;
 render_mode unshaded, cull_back;
 
 uniform float snap_lines = 180.0;
-uniform float brightness = 1.0;
+uniform float brightness = 1.7;
 
 void vertex() {
 	POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);

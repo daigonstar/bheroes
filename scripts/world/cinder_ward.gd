@@ -8,6 +8,7 @@ extends Node2D
 
 const LAYOUT_PATH := "res://levels/cinder_ward/layout.json"
 const CAMERA_DISTANCE := 12.0
+const RIM := Color(0.6, 0.78, 1.0, 0.6)
 
 @export var show_collision := false
 
@@ -26,6 +27,7 @@ var _zones: Array = []
 var _zone_index := -1
 var _toast_time := 0.0
 var _blocks: Array[SolidBlock] = []
+var _ambient_target := Color.WHITE
 
 @onready var hero: HeroController = $Hero
 @onready var camera: GameCamera = $Camera
@@ -36,6 +38,7 @@ var _blocks: Array[SolidBlock] = []
 @onready var zone_sub: Label = $UI/ZoneSub
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
+@onready var ambient: CanvasModulate = $Ambient
 
 
 func _ready() -> void:
@@ -52,7 +55,10 @@ func _ready() -> void:
 	camera.target = hero
 	camera.snap_to_target()
 	_setup_rain()
+	_build_2d_zones()
+	_set_rim(hero)
 	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		_set_rim(enemy)
 		enemies_total += 1
 		enemy.defeated.connect(func(_e: Node) -> void: enemies_beaten += 1)
 	for pickup in get_tree().get_nodes_in_group(&"cinder_item"):
@@ -79,6 +85,7 @@ func _process(delta: float) -> void:
 		zone_title.modulate.a = a
 		zone_sub.modulate.a = a
 	rain.global_position = camera.get_screen_center_position() + Vector2(-60, -200)
+	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 2.5))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -107,6 +114,24 @@ func _build_solids() -> void:
 		block.visible = show_collision
 		level_root.add_child(block)
 		_blocks.append(block)
+
+
+## Zones listed under zones_2d in the layout get Street2D: 2D street,
+## platforms, shopfronts, signs, lamps and lights over the 3D buildings.
+func _build_2d_zones() -> void:
+	for z in layout.get("zones_2d", []):
+		var street := Street2D.new()
+		street.name = "Street2D"
+		street.solids = layout.get("solids", [])
+		street.x_end = float(z["x1"])
+		add_child(street)
+		move_child(street, level_root.get_index())
+
+
+func _set_rim(node: Node) -> void:
+	var spr := node.get("sprite") as CanvasItem
+	if spr and spr.material is ShaderMaterial:
+		(spr.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
 
 
 func _setup_camera() -> void:
@@ -140,6 +165,7 @@ func _update_progress() -> void:
 		_zone_index = zi
 		var z: Dictionary = _zones[zi]
 		rain.emitting = z.get("rain", true)
+		_ambient_target = Color.html(z.get("ambient", "ffffff"))
 		if String(z.get("name", "")) != "":
 			zone_title.text = z["name"]
 			zone_sub.text = z.get("sub", "")

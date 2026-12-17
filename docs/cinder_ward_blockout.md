@@ -1,6 +1,6 @@
 # Cinder Ward blockout
 
-A playable, 3 to 5 minute run through Cinder Ward with a low-poly 3D set behind the 2D heroes. It's the first step of the [Cinder Ward vertical slice plan](https://claude.ai/artifact/Vs3p43vPKw1YVjwjsX1zHm): it checks scale, camera, jump distances and the 3D-behind-2D look before any final art is made. All geometry is blockout quality: vertex colours, no textures. Heroes and troopers are still the placeholder sprites.
+A playable, 3 to 5 minute run through Cinder Ward with a low-poly 3D set behind the 2D heroes. It's the first step of the [Cinder Ward vertical slice plan](https://claude.ai/artifact/Vs3p43vPKw1YVjwjsX1zHm): it checks scale, camera, jump distances and the 3D-behind-2D look before any final art is made. Noodle Street (the first 1500 px) now uses Robb's Cinder Ward tile set: 3D buildings behind, 2D pixel art for everything the hero stands on or passes in front of. The rest of the ward is still blockout geometry. Heroes and troopers are still the placeholder sprites.
 
 ![Noodle Street](images/cinder_ward/01_street.png)
 
@@ -38,12 +38,23 @@ tools/godot/capture_level.gd          screenshots of the level from given positi
 - **One layout, two builders.** `layout.json` lists every floor, ledge and wall in game pixels (y grows downward, the street is y = 0). Godot builds invisible colliders from it and the Blender script builds the 3D geometry from the same numbers, so what you see is what you stand on.
 - **Scale.** 40 game pixels = 1 metre, so a 72 px hero is 1.8 m tall. The gameplay plane is Blender Y = 0 (Godot z = 0); scenery sits behind it at positive Blender Y.
 - **Camera.** The 3D camera follows the 2D camera and looks straight ahead from 12 m, with a field of view worked out so the z = 0 plane lines up pixel for pixel with the 2D layer. Scenery further back moves slower on its own, so the depth is real parallax.
-- **Look.** Two materials only. `lit` surfaces use the vertex colours with per-vertex lighting and screen-snapped vertices (the PS1 wobble). `neon` surfaces are unlit glow for signs, windows and lamps. Empties named `lamp_RRGGBB_<range>_<energy>_<n>` become omni lights in Godot. Fog and a dim moon come from the scene's `WorldEnvironment`.
+- **Look.** `lit` surfaces use the vertex colours with per-pixel lighting and screen-snapped vertices (the PS1 wobble). `neon` surfaces are unlit glow for signs, windows and lamps. Empties named `lamp_RRGGBB_<range>_<energy>_<n>` become omni lights in Godot. Fog and a dim moon come from the scene's `WorldEnvironment`.
 - **Rain** is a 2D particle layer in front of everything, and stops inside the tunnel.
+
+## Noodle Street: 2D play layer and the tile set
+
+Background buildings stay 3D. The pavement, road, every platform, shopfronts, signs, props, lamps and cables are 2D. `layout.json` marks the 2D stretch under `zones_2d`; inside it the Blender script skips the street, awning, AC, balcony, skybridge, dumpster and wall blocks, and `scripts/world/street_2d.gd` draws them in 2D instead.
+
+![The noodle shop](images/cinder_ward/07_noodle_shop.png)
+
+- **The tile set.** Robb's four sheets live in `art_source/tilesets/cinder_ward/` (street, industrial, tunnel, rooftop). `python tools/slice_cinder_tiles.py` removes the guide grid, scales each sheet so one art pixel is one pixel (40 px cells), then writes the pieces at 2x into `assets/tiles/cinder_ward/` (80 px cells, so one art pixel is 2 game pixels next to the 72 px heroes), plus a 2x atlas of each sheet and `pieces.json` with sizes. Add a piece by naming its cells in `PIECES` and rerunning.
+- **Layers.** `Street2D` builds a facade layer (shopfronts, signs, lanterns, wall clutter) that scrolls at the 3D wall's parallax rate so it stays glued to the buildings, the play layer (kerb tiles with the lip on y = 0, road below, awning, AC, fire escapes, skybridge catwalk, props, lamps) and a foreground layer of cables.
+- **Lighting.** A `CanvasModulate` tints the 2D layers to the night colour (`ambient` in the zone entry). Signs, lanterns, lamps and the shop add `PointLight2D` lights plus additive glow sprites, so heroes and enemies pick up the colours; heroes and enemies also get a cool rim light from `hit_flash.gdshader`.
+- **3D textures.** Building walls carry box-projected UVs and material slots named `tex_<name>`. Godot fills each with `assets/textures/cinder_ward/<name>.png` (brick, concrete, metal, corrugated, all cut from the tile set) at the same texel density as the 2D tiles. Swap a texture by replacing the PNG; a missing file falls back to plain vertex colour. Untextured surfaces still use `lit`.
 
 ## Change the level
 
-1. Edit `levels/cinder_ward/layout.json` (move a ledge, add a crate). Kinds the Blender script knows: `street`, `wall`, `awning`, `ac`, `balcony`, `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`, `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain concrete block.
+1. Edit `levels/cinder_ward/layout.json` (move a ledge, add a crate). Kinds the Blender script knows (inside a `zones_2d` stretch the playable kinds are drawn in 2D instead): `street`, `wall`, `awning`, `ac`, `balcony`, `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`, `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain concrete block.
 2. Rebuild the set: `blender --background --python tools/blender/build_cinder_ward.py` (Blender 4.2 or newer), or `pip install bpy` and `python tools/blender/build_cinder_ward.py`.
 3. Back in Godot, the new `.glb` reimports by itself. Troopers and items are ordinary nodes in `cinder_ward.tscn`; move them in the editor.
 

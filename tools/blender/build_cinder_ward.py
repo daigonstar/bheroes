@@ -1,7 +1,9 @@
 """Build the Cinder Ward blockout set and its kit pieces in Blender.
 
-Low-poly, PS1-style geometry with vertex colours only (no textures yet), so the
-3D background can be judged for scale, depth and mood before final art.
+Low-poly, PS1-style geometry with vertex colours. Building walls also carry
+box-projected UVs and a texture slot (materials named tex_<name>), filled in
+Godot from assets/textures/cinder_ward/<name>.png (sliced from Robb's tile set
+by tools/slice_cinder_tiles.py).
 
 Run with Blender 4.2+ (or the `bpy` Python module):
     blender --background --python tools/blender/build_cinder_ward.py
@@ -15,7 +17,10 @@ Writes assets/3d/cinder_ward/cinder_ward_set.glb    the whole ward, ready for Go
 Conventions (match scripts/world/ps1_set.gd):
   * 40 game pixels = 1 metre. Game x -> Blender X, game y (down) -> Blender -Z.
   * The gameplay plane is Blender Y = 0; +Y goes away from the camera.
-  * Material "lit" = vertex-lit surface, material "neon" = unlit, glowing colour.
+  * Material "lit" = vertex-lit surface, material "neon" = unlit, glowing colour,
+    materials "tex_<name>" = lit surface multiplied by a tiling texture.
+  * UVs are in texture pixels (one art pixel = 0.05 m, the 2D tiles' density);
+    the shader divides by the texture size, so any texture tiles at that density.
   * Empties named  lamp_RRGGBB_<range m>_<energy>  become OmniLight3D in Godot.
 """
 import json
@@ -36,6 +41,8 @@ BLEND_DIR = os.path.join(ROOT, "art_source", "blender")
 PPM = 40.0
 FY = 2.5  # facade line: building fronts sit this far behind the gameplay plane
 CHUNK = 16.0  # metres per mesh chunk, so each mesh only meets nearby lights
+TEXEL_M = 0.05  # metres per texture pixel (2 game pixels, like the 2D tiles)
+TEXTURES = ("brick", "concrete", "metal", "corrugated")
 
 
 def X(px):
@@ -71,6 +78,29 @@ C = {
 }
 
 
+def box_uv(co, n):
+    """Box projection in texture pixels: the face's dominant axis picks the plane."""
+    ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+    if az >= ax and az >= ay:
+        u, v = co.x, co.y
+    elif ay >= ax:
+        u, v = co.x, -co.z
+    else:
+        u, v = co.y, -co.z
+    return (u / TEXEL_M, v / TEXEL_M)
+
+
+def wall_texture(col):
+    """Default texture for a building of this colour."""
+    if col in (C["brick"], C["brick_dk"]):
+        return "tex_brick"
+    if col in (C["plaster"], C["plaster_pu"]):
+        return "tex_concrete"
+    if col == C["teal_grey"]:
+        return "tex_metal"
+    return "lit"
+
+
 class Builder:
     """Collects geometry into one bmesh per (chunk, material) and turns them into objects."""
 
@@ -86,6 +116,7 @@ class Builder:
         if key not in self.meshes:
             bm = bmesh.new()
             bm.loops.layers.color.new("Col")
+            bm.loops.layers.uv.new("UVMap")
             self.meshes[key] = bm
         return self.meshes[key]
 
@@ -94,6 +125,7 @@ class Builder:
         cx = sum(c[0] for c in corners) / 8.0
         bm = self._bm(cx, mat)
         cl = bm.loops.layers.color["Col"]
+        uv = bm.loops.layers.uv["UVMap"]
         vs = [bm.verts.new(c) for c in corners]
         faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
         for idx in faces:
@@ -104,11 +136,12 @@ class Builder:
             f.normal_update()
             n = f.normal
             k = 1.0
-            if shade and mat == "lit":
+            if shade and mat != "neon":
                 k = 1.0 if n.z > 0.5 else (0.55 if n.z < -0.5 else (0.85 if n.y < -0.5 else 0.72))
             for loop in f.loops:
-                g = 1.0 - self.rng.random() * grime if mat == "lit" else 1.0
+                g = 1.0 - self.rng.random() * grime if mat != "neon" else 1.0
                 loop[cl] = (col[0] * k * g, col[1] * k * g, col[2] * k * g, 1.0)
+                loop[uv].uv = box_uv(loop.vert.co, n)
 
     def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08):
         x0, x1 = min(x0, x1), max(x0, x1)
@@ -142,7 +175,7 @@ class Builder:
             faces.append(bm.faces.new([ring0[i], ring0[j], ring1[j], ring1[i]]))
         for f in faces:
             f.normal_update()
-            k = 1.0 if mat != "lit" else (0.75 + 0.25 * max(f.normal.z, -f.normal.y, 0.0))
+            k = 1.0 if mat == "neon" else (0.75 + 0.25 * max(f.normal.z, -f.normal.y, 0.0))
             for loop in f.loops:
                 loop[cl] = (col[0] * k, col[1] * k, col[2] * k, 1.0)
         bmesh.ops.recalc_face_normals(bm, faces=faces)
@@ -214,9 +247,10 @@ def windows(b, x0, x1, z0, z1, y, lit_chance=0.35, cols=("n_window", "n_window_c
         z += gap_z
 
 
-def building(b, x0, x1, height, col, y=FY, depth=8.0, base=0.0, win_from=3.0, ac=True, lit=0.35):
-    b.box(x0, x1, y, y + depth, base, base + height, col)
-    b.box(x0 - 0.15, x1 + 0.15, y - 0.25, y + depth, base + height, base + height + 0.35, C["concrete_dk"])
+def building(b, x0, x1, height, col, y=FY, depth=8.0, base=0.0, win_from=3.0, ac=True, lit=0.35, tex=None):
+    b.box(x0, x1, y, y + depth, base, base + height, col, tex or wall_texture(col))
+    b.box(x0 - 0.15, x1 + 0.15, y - 0.25, y + depth, base + height, base + height + 0.35, C["concrete_dk"],
+          "tex_concrete")
     windows(b, x0, x1, base + win_from, base + height, y, lit)
     if ac:
         for _ in range(int((x1 - x0) // 5)):
@@ -385,8 +419,8 @@ def skyline(b, x0, x1, y0, y1, hmin, hmax, col, seed, gap=None):
 
 
 def overpass(b, x0, x1, z, y=10.0, depth=8.0):
-    b.box(x0, x1, y, y + depth, z - 1.4, z, C["concrete"])
-    b.box(x0, x1, y - 0.2, y + 0.2, z, z + 1.0, C["concrete_dk"])  # parapet
+    b.box(x0, x1, y, y + depth, z - 1.4, z, C["concrete"], "tex_concrete")
+    b.box(x0, x1, y - 0.2, y + 0.2, z, z + 1.0, C["concrete_dk"], "tex_concrete")  # parapet
     b.box(x0, x1, y - 0.25, y - 0.2, z + 0.5, z + 0.6, C["n_orange"], "neon")
     x = x0 + 4
     while x < x1 - 2:
@@ -451,8 +485,17 @@ def street_section(b, x0, x1, z0, z1, y=-1.5):
         x += 6.0
 
 
-def build_solid(b, s):
+TWO_D_KINDS = {"street", "awning", "ac", "balcony", "skybridge", "dumpster", "wall"}
+
+
+def build_solid(b, s, zones_2d=()):
     x0, x1 = X(s["x"]), X(s["x"] + s["w"])
+    if s["kind"] in TWO_D_KINDS:  # parts inside a 2D zone are drawn as sprites in Godot
+        for z0, z1 in zones_2d:
+            if x0 >= z0 and x1 <= z1:
+                return
+            if x0 < z1 < x1:
+                x0 = z1
     z1, z0 = Z(s["y"]), Z(s["y"] + s["h"])
     k = s["kind"]
     if k == "street":
@@ -546,34 +589,17 @@ def build_solid(b, s):
 # ---------------------------------------------------------------- set dressing per zone
 
 def dress_street(b):
-    # Noodle Street, x 0 to 37.5 m
+    """Noodle Street, x 0 to 37.5 m. Only the buildings are 3D here: the street,
+    platforms, shopfronts, signs and lamps are 2D sprites in Godot. The lamp
+    markers stay, so the 3D walls still catch the colour of the 2D signs."""
     building(b, -1.6, 8.0, 14.0, C["brick"])
-    shutter_front(b, 1.0, 6.0)
     building(b, 8.0, 15.5, 12.0, C["brick_dk"], win_from=4.0)
-    # the noodle shop: lit window, counter, lanterns, stools (the awning comes from the layout)
-    b.box(10.6, 13.9, FY - 0.15, FY, 0.18, 3.0, C["wood"])
-    b.box(10.9, 13.0, FY - 0.2, FY - 0.15, 1.0, 2.6, C["n_window"], "neon")
-    b.box(13.2, 13.8, FY - 0.2, FY - 0.15, 0.2, 2.4, C["n_warm"], "neon")
-    b.box(10.8, 13.1, FY - 0.9, FY - 0.2, 0.9, 1.05, C["wood"])
-    for sx in (11.2, 11.9, 12.6):
-        b.cyl((sx, FY - 1.25, 0.6), 0.18, 0.08, "z", C["n_red"], 8, "neon")
-        b.box(sx - 0.03, sx + 0.03, FY - 1.28, FY - 1.22, 0.18, 0.56, C["steel_dk"])
-    for lx in (10.7, 13.8):
-        b.cyl((lx, -0.4, Z(-60) - 0.5), 0.2, 0.45, "z", C["n_red"], 8, "neon")
-    b.lamp(12.2, 0.6, 1.8, "ffc46b", 8.0, 1.6)
-    neon_sign(b, 9.0, 4.5, 0.7, 2.6, "n_orange")
     building(b, 15.5, 22.6, 18.0, C["plaster_pu"])
-    shutter_front(b, 16.0, 22.0)
-    neon_sign(b, 21.6, 7.5, 0.8, 3.2, "n_cyan")
-    # alley gap with a fence and the overpass beyond
-    chain_fence(b, 22.6, 24.2, FY + 2.0)
     building(b, 24.2, 31.0, 16.0, C["teal_grey"])
-    shutter_front(b, 25.0, 30.0)
-    neon_sign(b, 27.5, 9.0, 0.7, 2.8, "n_violet")
     building(b, 31.0, 38.6, 20.0, C["plaster"])
-    neon_sign(b, 36.5, 5.0, 0.8, 3.0, "n_pink")
-    for lx in (4.0, 19.0, 33.0):
-        street_lamp(b, lx)
+    b.box(22.6, 24.2, FY + 6.0, FY + 7.0, 0.0, 12.0, C["concrete_dk"])  # back of the alley
+    for x, col in ((3.6, "ff7a2e"), (12.2, "ffc46b"), (21.6, "3ff0ff"), (27.5, "b45cff"), (36.5, "ff4fa8")):
+        b.lamp(x, FY - 1.6, 4.0, col, 8.0, 1.4)
     # second row and the overpass
     building(b, -2.0, 14.0, 26.0, C["brick_dk"], y=14.0, ac=False, lit=0.25)
     building(b, 16.0, 30.0, 32.0, C["far"], y=16.0, ac=False, lit=0.2)
@@ -648,8 +674,9 @@ def dress_shaft_and_exit(b):
 
 def build_set(layout):
     b = Builder("cinder_ward")
+    zones_2d = [(X(z["x0"]), X(z["x1"])) for z in layout.get("zones_2d", [])]
     for s in layout["solids"]:
-        build_solid(b, s)
+        build_solid(b, s, zones_2d)
     dress_street(b)
     dress_yard(b)
     dress_tunnel(b)
@@ -690,7 +717,7 @@ KIT = {
 
 def make_materials():
     mats = {}
-    for name, emit in (("lit", False), ("neon", True)):
+    for name, emit in [("lit", False), ("neon", True)] + [(f"tex_{t}", False) for t in TEXTURES]:
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
         nt = m.node_tree

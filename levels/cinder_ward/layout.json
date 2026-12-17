@@ -3,6 +3,7 @@
   "px_per_metre": 40,
   "bounds": {"left": 0, "right": 6400, "top": -700, "bottom": 260},
   "spawn": [80, 0],
+  "zones_2d": [{"x0": -64, "x1": 1500, "comment": "Noodle Street: street, platforms and props are 2D sprites; only the buildings are 3D"}],
   "solids": [
     {"id": "street", "kind": "street", "x": -64, "y": 0, "w": 3384, "h": 400},
     {"id": "wall_left", "kind": "wall", "x": -64, "y": -800, "w": 64, "h": 800},
@@ -48,7 +49,7 @@
     {"x": 5500, "spawn": [5540, -235]}
   ],
   "zones": [
-    {"x": 0, "name": "Cinder-Ward", "sub": "Noodle Street", "rain": true},
+    {"x": 0, "name": "Cinder-Ward", "sub": "Noodle Street", "rain": true, "ambient": "5e5880"},
     {"x": 1500, "name": "Sector 4", "sub": "Transformer Yard", "rain": true},
     {"x": 3000, "name": "Transit Tunnel", "sub": "Courier line", "rain": true},
     {"x": 3700, "name": "", "sub": "", "rain": false},

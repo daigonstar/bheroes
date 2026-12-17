@@ -4,6 +4,7 @@ shader_type canvas_item;
 // - blade_tint: recolours the bright, saturated pixels whose hue sits near
 //   key_hue (Renji's orange blade and slash glow), so weapon variants can
 //   reuse the same animations. Off while blade_tint's alpha is 0.
+// - rim_color: a lit edge on the outline (set by night levels).
 
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
@@ -12,6 +13,9 @@ uniform float key_hue = 0.05;
 uniform float key_width = 0.09;
 uniform float key_min_sat = 0.55;
 uniform float key_min_val = 0.5;
+// Thin cool edge on the outline so dark coats read against night scenes.
+// Off while rim_color's alpha is 0.
+uniform vec4 rim_color : source_color = vec4(0.6, 0.78, 1.0, 0.0);
 
 vec3 rgb2hsv(vec3 c) {
 	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
@@ -36,6 +40,13 @@ void fragment() {
 			vec3 tint = rgb2hsv(blade_tint.rgb);
 			c.rgb = mix(c.rgb, hsv2rgb(vec3(tint.x, min(1.0, hsv.y * tint.y * 1.1), hsv.z)), blade_tint.a);
 		}
+	}
+	if (rim_color.a > 0.0 && c.a > 0.5) {
+		vec2 px = TEXTURE_PIXEL_SIZE;
+		float open_up = 1.0 - texture(TEXTURE, UV + vec2(0.0, -px.y)).a;
+		float open_side = max(1.0 - texture(TEXTURE, UV + vec2(-px.x, 0.0)).a, 1.0 - texture(TEXTURE, UV + vec2(px.x, 0.0)).a);
+		float edge = clamp(max(open_up, open_side * 0.7), 0.0, 1.0);
+		c.rgb = mix(c.rgb, rim_color.rgb, edge * rim_color.a);
 	}
 	c.rgb = mix(c.rgb, flash_color.rgb, flash * c.a);
 	COLOR = c;
