@@ -1,0 +1,518 @@
+class_name TitleScreen
+extends Node2D
+## Title screen. The Cinder Ward 3D set sits behind, the camera drifting down
+## the street in the rain while the Beacon's searchlight sweeps the sky. Renji
+## watches from a rooftop in the foreground. The logo flickers on like a neon
+## sign, then "Press start" opens the menu.
+##
+## Controller first: d-pad or stick to move, A to choose, B to go back.
+## Keyboard: arrows or W/S, Enter, Esc. Left/right change options.
+##
+## Hooks for Robb's own assets. Drop a file at any of these paths and it is
+## used instead of the placeholder:
+##   assets/music/title_theme.ogg (or .mp3 / .wav)  looping title music
+##   assets/ui/title_logo.png                        logo art, centred
+##   assets/ui/title_foreground.png                  640x360 rooftop layer with Renji
+##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds
+
+enum State { INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
+
+const MUSIC_PATHS := ["res://assets/music/title_theme.ogg", "res://assets/music/title_theme.mp3", "res://assets/music/title_theme.wav"]
+const LOGO_PATH := "res://assets/ui/title_logo.png"
+const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
+const SFX_PATHS := {&"move": "res://assets/sfx/ui_move.wav", &"accept": "res://assets/sfx/ui_accept.wav", &"back": "res://assets/sfx/ui_back.wav"}
+const FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
+const RENJI_SHEET := preload("res://assets/heroes/renji/sheet.png")
+const NEW_GAME_SCENE := "res://scenes/levels/cinder_ward.tscn"
+
+const AMBER := Color("ff8426")
+const AMBER_HOT := Color("ffc46b")
+const STEEL := Color("bfe0ff")
+const INK := Color(0.035, 0.03, 0.065)
+const DIM := Color(0.45, 0.42, 0.55)
+
+const MENU := [&"new_game", &"continue", &"options", &"quit"]
+const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
+const OPTIONS := [&"fullscreen", &"music", &"sfx", &"back"]
+const OPTIONS_TEXT := {&"fullscreen": "Fullscreen", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+
+const INTRO_TIME := 3.2
+const CAMERA_FROM := Vector3(10.0, 3.0, 32.0)  ## metres; the street plane is z = 0
+const CAMERA_TRAVEL := 24.0  ## metres along the street
+const CAMERA_TRIP := 70.0  ## seconds for one pass down the street
+
+var state := State.INTRO
+var time := 0.0
+var state_time := 0.0
+var cursor := 0
+var option_cursor := 0
+var using_pad := false
+var has_save := false  ## No save system yet: Continue stays locked.
+
+var _logo_tex: Texture2D
+var _foreground_tex: Texture2D
+var _sfx := {}
+var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicker
+
+@onready var camera_3d: Camera3D = $Set3D/Camera3D
+@onready var beam_pivot: Node3D = $Set3D/BeaconTower/BeamPivot
+@onready var lamp: MeshInstance3D = $Set3D/BeaconTower/Lamp
+@onready var foreground: Control = $Foreground/Canvas
+@onready var ui: Control = $UI/Canvas
+@onready var fade: ColorRect = $Fade/Black
+@onready var music: AudioStreamPlayer = $Music
+@onready var sfx_player: AudioStreamPlayer = $Sfx
+
+
+func _ready() -> void:
+	foreground.draw.connect(_draw_foreground)
+	ui.draw.connect(_draw_ui)
+	if ResourceLoader.exists(LOGO_PATH):
+		_logo_tex = load(LOGO_PATH)
+	if ResourceLoader.exists(FOREGROUND_PATH):
+		_foreground_tex = load(FOREGROUND_PATH)
+	for key in SFX_PATHS:
+		if ResourceLoader.exists(SFX_PATHS[key]):
+			_sfx[key] = load(SFX_PATHS[key])
+	# Each letter of BEACON lights at its own moment during the intro.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 6:
+		_letters_on.append(0.6 + rng.randf() * 1.6)
+	var img := Image.create(1, 7, false, Image.FORMAT_RGBA8)
+	for y in 7:
+		img.set_pixel(0, y, Color(0.75, 0.82, 1.0, 0.12 + 0.06 * y))
+	$Rain/Particles.texture = ImageTexture.create_from_image(img)
+	fade.modulate.a = 1.0
+	_start_music()
+	_update_camera()
+
+
+func _process(delta: float) -> void:
+	time += delta
+	state_time += delta
+	match state:
+		State.INTRO:
+			fade.modulate.a = clampf(1.0 - state_time / 1.4, 0.0, 1.0)
+			if state_time >= INTRO_TIME:
+				_set_state(State.PRESS_START)
+		State.MENU:
+			_menu_input()
+		State.OPTIONS:
+			_options_input()
+		State.LEAVING:
+			fade.modulate.a = clampf(state_time / 0.9, 0.0, 1.0)
+			music.volume_db = linear_to_db(maxf(1.0 - state_time / 0.9, 0.001))
+	_update_camera()
+	foreground.queue_redraw()
+	ui.queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
+		using_pad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		using_pad = false
+	if not _is_press(event):
+		return
+	if state == State.INTRO:
+		# Any button skips the intro straight to the lit logo.
+		_set_state(State.PRESS_START)
+		fade.modulate.a = 0.0
+		get_viewport().set_input_as_handled()
+	elif state == State.PRESS_START and state_time > 0.15:
+		_play(&"accept")
+		_set_state(State.MENU)
+		cursor = 0
+		get_viewport().set_input_as_handled()
+
+
+func _is_press(event: InputEvent) -> bool:
+	if event is InputEventKey:
+		return event.pressed and not event.echo
+	if event is InputEventJoypadButton or event is InputEventMouseButton:
+		return event.pressed
+	return false
+
+
+func _set_state(s: State) -> void:
+	state = s
+	state_time = 0.0
+
+
+# --- Menu -------------------------------------------------------------------
+
+func _menu_input() -> void:
+	if state_time < 0.1:
+		return
+	if _pressed_up():
+		_move_cursor(-1)
+	elif _pressed_down():
+		_move_cursor(1)
+	elif _pressed_accept():
+		choose(MENU[cursor])
+	elif Input.is_action_just_pressed(&"ui_cancel"):
+		_play(&"back")
+		_set_state(State.PRESS_START)
+
+
+func _move_cursor(step: int) -> void:
+	var next := cursor
+	for i in MENU.size():
+		next = wrapi(next + step, 0, MENU.size())
+		if is_enabled(MENU[next]):
+			break
+	if next != cursor:
+		cursor = next
+		_play(&"move")
+
+
+func is_enabled(item: StringName) -> bool:
+	return item != &"continue" or has_save
+
+
+## Run a menu entry. Public so tests can drive it.
+func choose(item: StringName) -> void:
+	if not is_enabled(item):
+		return
+	match item:
+		&"new_game":
+			_play(&"accept")
+			_set_state(State.LEAVING)
+			_leave_to(NEW_GAME_SCENE)
+		&"options":
+			_play(&"accept")
+			option_cursor = 0
+			_set_state(State.OPTIONS)
+		&"quit":
+			_play(&"back")
+			get_tree().quit()
+
+
+func _leave_to(path: String) -> void:
+	await get_tree().create_timer(1.0).timeout
+	if is_inside_tree():
+		get_tree().change_scene_to_file(path)
+
+
+func _options_input() -> void:
+	if state_time < 0.1:
+		return
+	var item: StringName = OPTIONS[option_cursor]
+	if _pressed_up():
+		option_cursor = wrapi(option_cursor - 1, 0, OPTIONS.size())
+		_play(&"move")
+	elif _pressed_down():
+		option_cursor = wrapi(option_cursor + 1, 0, OPTIONS.size())
+		_play(&"move")
+	elif _pressed_left():
+		change_option(item, -1)
+	elif _pressed_right():
+		change_option(item, 1)
+	elif _pressed_accept():
+		if item == &"back":
+			_close_options()
+		else:
+			change_option(item, 1, true)
+	elif Input.is_action_just_pressed(&"ui_cancel"):
+		_close_options()
+
+
+func change_option(item: StringName, step: int, wrap := false) -> void:
+	match item:
+		&"fullscreen":
+			Settings.fullscreen = not Settings.fullscreen
+		&"music":
+			Settings.music_volume = _step_volume(Settings.music_volume, step, wrap)
+		&"sfx":
+			Settings.sfx_volume = _step_volume(Settings.sfx_volume, step, wrap)
+		_:
+			return
+	Settings.apply()
+	Settings.save_settings()
+	_play(&"move")
+
+
+func _step_volume(v: int, step: int, wrap: bool) -> int:
+	if wrap:
+		return wrapi(v + step, 0, Settings.STEPS + 1)
+	return clampi(v + step, 0, Settings.STEPS)
+
+
+func _close_options() -> void:
+	_play(&"back")
+	_set_state(State.MENU)
+
+
+func _pressed_up() -> bool:
+	return Input.is_action_just_pressed(&"ui_up") or Input.is_action_just_pressed(&"move_up")
+
+
+func _pressed_down() -> bool:
+	return Input.is_action_just_pressed(&"ui_down") or Input.is_action_just_pressed(&"move_down")
+
+
+func _pressed_left() -> bool:
+	return Input.is_action_just_pressed(&"ui_left") or Input.is_action_just_pressed(&"move_left")
+
+
+func _pressed_right() -> bool:
+	return Input.is_action_just_pressed(&"ui_right") or Input.is_action_just_pressed(&"move_right")
+
+
+func _pressed_accept() -> bool:
+	return Input.is_action_just_pressed(&"ui_accept") or Input.is_action_just_pressed(&"jump")
+
+
+# --- Audio ------------------------------------------------------------------
+
+func _start_music() -> void:
+	for path in MUSIC_PATHS:
+		if ResourceLoader.exists(path):
+			var stream: AudioStream = load(path)
+			if "loop" in stream:
+				stream.loop = true
+			music.stream = stream
+			music.play()
+			return
+
+
+func _play(key: StringName) -> void:
+	if _sfx.has(key):
+		sfx_player.stream = _sfx[key]
+		sfx_player.play()
+
+
+# --- Camera -----------------------------------------------------------------
+
+## Slow dolly down Noodle Street, ping-ponging, looking up at the skyline
+## where the Beacon tower stands. 1 unit = 1 metre.
+func _update_camera() -> void:
+	var t := fmod(time / CAMERA_TRIP, 2.0)
+	var k := t if t < 1.0 else 2.0 - t
+	k = k * k * (3.0 - 2.0 * k)
+	camera_3d.position = CAMERA_FROM + Vector3(CAMERA_TRAVEL * k, 0.0, 0.0)
+	camera_3d.rotation = Vector3(deg_to_rad(16.0), deg_to_rad(-6.0 + 6.0 * k), 0.0)
+	# The Beacon's searchlight sweeps the clouds; its lamp pulses.
+	var sway := sin(time * 0.31) * 0.5 + sin(time * 0.11) * 0.15
+	beam_pivot.rotation = Vector3(-0.25 + sin(time * 0.23) * 0.12, 0.0, sway)
+	lamp.scale = Vector3.ONE * (0.85 + 0.15 * sin(time * 2.4))
+
+
+# --- Drawing ----------------------------------------------------------------
+
+## A 2D rooftop in the foreground with Renji on the ledge, watching the light.
+func _draw_foreground() -> void:
+	if _foreground_tex:
+		foreground.draw_texture(_foreground_tex, Vector2.ZERO)
+	else:
+		_draw_placeholder_rooftop()
+	# Bottom vignette so the menu reads over the street.
+	var top := Color(0, 0, 0, 0)
+	var bot := Color(0.02, 0.015, 0.04, 0.85)
+	foreground.draw_polygon(PackedVector2Array([Vector2(0, 200), Vector2(640, 200), Vector2(640, 360), Vector2(0, 360)]), PackedColorArray([top, top, bot, bot]))
+	var vtop := Color(0.02, 0.015, 0.04, 0.6)
+	foreground.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(640, 0), Vector2(640, 90), Vector2(0, 90)]), PackedColorArray([vtop, vtop, top, top]))
+
+
+func _draw_placeholder_rooftop() -> void:
+	var roof := PackedVector2Array([
+		Vector2(0, 360), Vector2(0, 300), Vector2(40, 300), Vector2(40, 292), Vector2(70, 292),
+		Vector2(70, 300), Vector2(168, 300), Vector2(168, 306), Vector2(186, 306), Vector2(186, 360),
+	])
+	foreground.draw_colored_polygon(roof, INK)
+	# Rooftop clutter: vent unit, railing posts, antenna with a red blinker.
+	foreground.draw_rect(Rect2(96, 286, 26, 14), INK)
+	foreground.draw_rect(Rect2(100, 282, 18, 4), INK)
+	for x in [8, 26, 44, 62]:
+		foreground.draw_rect(Rect2(x, 288, 2, 12), INK)
+	foreground.draw_rect(Rect2(6, 288, 60, 2), INK)
+	foreground.draw_rect(Rect2(150, 244, 2, 56), INK)
+	foreground.draw_rect(Rect2(144, 256, 14, 1), INK)
+	foreground.draw_rect(Rect2(146, 266, 10, 1), INK)
+	var blink := 1.0 if fmod(time, 2.0) < 0.12 else 0.15
+	foreground.draw_rect(Rect2(150, 242, 2, 2), Color(1.0, 0.2, 0.25, blink))
+	foreground.draw_circle(Vector2(151, 243), 4.0, Color(1.0, 0.2, 0.25, blink * 0.25))
+	# Rim light along the roof edge from the city glow.
+	foreground.draw_line(Vector2(70, 300), Vector2(168, 300), Color(AMBER, 0.35))
+	foreground.draw_line(Vector2(168, 306), Vector2(186, 306), Color(AMBER, 0.35))
+	foreground.draw_line(Vector2(186, 306), Vector2(186, 360), Color(AMBER, 0.18))
+	# Renji: idle frames from his sheet, as a dark silhouette with a warm rim.
+	var frame := int(time * 7.0) % 4
+	var cell := Vector2(94, 74)
+	var src := Rect2(Vector2(frame * cell.x, 0), cell)
+	var feet := Vector2(150 - 46, 300 - 72)
+	foreground.draw_texture_rect_region(RENJI_SHEET, Rect2(feet + Vector2(1, 0), cell), src, Color(AMBER, 0.85))
+	foreground.draw_texture_rect_region(RENJI_SHEET, Rect2(feet, cell), src, Color(0.06, 0.05, 0.1))
+
+
+func _draw_ui() -> void:
+	_draw_logo(Vector2(320, 92))
+	if state == State.MENU or state == State.OPTIONS:
+		_draw_band(206, 104)
+	match state:
+		State.PRESS_START:
+			if fmod(state_time, 1.1) < 0.75:
+				_text_centered("PRESS START", Vector2(320, 262), 8, STEEL)
+		State.MENU:
+			_draw_list(MENU, MENU_TEXT, cursor, Vector2(320, 228))
+		State.OPTIONS:
+			_draw_options(Vector2(320, 220))
+	_draw_footer()
+
+
+## A soft dark band behind the menu so it reads over the lit windows.
+func _draw_band(y: float, h: float) -> void:
+	var clear := Color(INK, 0.0)
+	var solid := Color(INK, 0.78)
+	var inner := PackedVector2Array([Vector2(200, y), Vector2(440, y), Vector2(440, y + h), Vector2(200, y + h)])
+	ui.draw_colored_polygon(inner, solid)
+	ui.draw_polygon(PackedVector2Array([Vector2(120, y), Vector2(200, y), Vector2(200, y + h), Vector2(120, y + h)]), PackedColorArray([clear, solid, solid, clear]))
+	ui.draw_polygon(PackedVector2Array([Vector2(440, y), Vector2(520, y), Vector2(520, y + h), Vector2(440, y + h)]), PackedColorArray([solid, clear, clear, solid]))
+	ui.draw_rect(Rect2(200, y, 240, 1), Color(AMBER, 0.35))
+	ui.draw_rect(Rect2(200, y + h - 1, 240, 1), Color(AMBER, 0.35))
+
+
+func _draw_logo(center: Vector2) -> void:
+	var lit_all := state != State.INTRO
+	if _logo_tex:
+		var a := 1.0 if lit_all else clampf((state_time - 0.6) / 1.2, 0.0, 1.0)
+		ui.draw_texture(_logo_tex, (center - _logo_tex.get_size() * 0.5).round(), Color(1, 1, 1, a))
+		return
+	var word := "BEACON"
+	var size := 40
+	var spacing := 4.0
+	var widths: Array[float] = []
+	var total := 0.0
+	for c in word:
+		var w := FONT.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		widths.append(w)
+		total += w + spacing
+	total -= spacing
+	var x := roundf(center.x - total * 0.5)
+	var base_y := center.y + 14.0
+	for i in word.length():
+		var on := _letter_level(i, lit_all)
+		var pos := Vector2(x, base_y)
+		var c := word[i]
+		# Shadow, glow, outline, then the fill.
+		ui.draw_string(FONT, pos + Vector2(3, 3), c, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(0, 0, 0, 0.7))
+		if on > 0.0:
+			ui.draw_string_outline(FONT, pos, c, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 10, Color(AMBER, 0.12 * on))
+			ui.draw_string_outline(FONT, pos, c, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color(AMBER, 0.22 * on))
+		ui.draw_string_outline(FONT, pos, c, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 2, INK)
+		var dead := Color(0.22, 0.13, 0.1)
+		ui.draw_string(FONT, pos, c, HORIZONTAL_ALIGNMENT_LEFT, -1, size, dead.lerp(AMBER, on))
+		x += widths[i] + spacing
+	# HEROES, wide-spaced, between two rules.
+	var sub_a := clampf((state_time - 2.3) / 0.5, 0.0, 1.0) if not lit_all else 1.0
+	var sub_y := base_y + 22.0
+	var sub := "H E R O E S"
+	var sw := FONT.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	var sx := roundf(center.x - sw * 0.5)
+	ui.draw_string_outline(FONT, Vector2(sx, sub_y), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 2, Color(INK, sub_a))
+	ui.draw_string(FONT, Vector2(sx, sub_y), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(STEEL, sub_a))
+	var rule_y := sub_y - 6.0
+	ui.draw_rect(Rect2(roundf(center.x - total * 0.5), rule_y, sx - 10 - roundf(center.x - total * 0.5), 1), Color(AMBER, 0.7 * sub_a))
+	ui.draw_rect(Rect2(sx + sw + 10, rule_y, roundf(center.x + total * 0.5) - (sx + sw + 10), 1), Color(AMBER, 0.7 * sub_a))
+	_text_centered("SEASON ONE", Vector2(center.x, sub_y + 16), 8, Color(DIM, sub_a))
+
+
+## 0 = dark tube, 1 = fully lit. Letters stutter on during the intro, and one
+## letter keeps a faint flicker afterwards, like a tired sign.
+func _letter_level(i: int, lit_all: bool) -> float:
+	if not lit_all:
+		var t := state_time - _letters_on[i]
+		if t < 0.0:
+			return 0.0
+		if t < 0.35:
+			return 1.0 if fmod(t * 23.0 + i, 2.0) < 1.0 else 0.15
+		return 1.0
+	if i == 4:
+		var f := fmod(time, 7.3)
+		if f > 6.9 and fmod(f * 30.0, 2.0) < 1.0:
+			return 0.3
+	return 1.0
+
+
+func _draw_list(items: Array, texts: Dictionary, selected: int, top_center: Vector2) -> void:
+	var y := top_center.y
+	for i in items.size():
+		var item: StringName = items[i]
+		var enabled := is_enabled(item)
+		var col := AMBER if i == selected else (STEEL if enabled else Color(DIM, 0.6))
+		_text_centered(texts[item].to_upper(), Vector2(top_center.x, y), 8, col)
+		if i == selected:
+			var w := FONT.get_string_size(texts[item].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+			var bob := 1.0 if fmod(time, 0.8) < 0.4 else 0.0
+			_marker(Vector2(top_center.x - w * 0.5 - 12 - bob, y - 4), 1)
+			_marker(Vector2(top_center.x + w * 0.5 + 8 + bob, y - 4), -1)
+		y += 16.0
+	if items == MENU and not has_save:
+		_text_centered("No save yet", Vector2(top_center.x, y + 6), 8, Color(DIM, 0.8))
+
+
+func _draw_options(top_center: Vector2) -> void:
+	var y := top_center.y
+	var label_x := top_center.x - 90
+	var value_x := top_center.x + 30
+	for i in OPTIONS.size():
+		var item: StringName = OPTIONS[i]
+		var col := AMBER if i == option_cursor else STEEL
+		if item == &"back":
+			_text_centered("BACK", Vector2(top_center.x, y + 6), 8, col)
+		else:
+			ui.draw_string(FONT, Vector2(label_x, y), OPTIONS_TEXT[item].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+			match item:
+				&"fullscreen":
+					ui.draw_string(FONT, Vector2(value_x, y), "ON" if Settings.fullscreen else "OFF", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+				&"music":
+					_volume_bar(Vector2(value_x, y - 6), Settings.music_volume, col)
+				&"sfx":
+					_volume_bar(Vector2(value_x, y - 6), Settings.sfx_volume, col)
+		if i == option_cursor and item != &"back":
+			_marker(Vector2(label_x - 12, y - 4), 1)
+		y += 16.0
+
+
+func _volume_bar(pos: Vector2, steps: int, col: Color) -> void:
+	for s in Settings.STEPS:
+		var filled := s < steps
+		ui.draw_rect(Rect2(pos + Vector2(s * 6, 0), Vector2(4, 6)), col if filled else Color(DIM, 0.35))
+
+
+func _marker(pos: Vector2, facing: int) -> void:
+	var pts := PackedVector2Array([pos, pos + Vector2(0, 6), pos + Vector2(4 * facing, 3)])
+	if facing < 0:
+		pts = PackedVector2Array([pos + Vector2(4, 0), pos + Vector2(4, 6), pos + Vector2(0, 3)])
+	ui.draw_colored_polygon(pts, AMBER)
+
+
+func _draw_footer() -> void:
+	var version := "v" + str(ProjectSettings.get_setting("application/config/version", ""))
+	ui.draw_string(FONT, Vector2(8, 352), version, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(DIM, 0.7))
+	if state != State.MENU and state != State.OPTIONS:
+		return
+	var hints: Array = [["A", "ENTER", "Select"], ["B", "ESC", "Back"]]
+	if state == State.OPTIONS:
+		hints.push_front(["<>", "<>", "Change"])
+	var x := 632.0
+	for i in range(hints.size() - 1, -1, -1):
+		var h: Array = hints[i]
+		var key: String = h[0] if using_pad else h[1]
+		var label: String = h[2].to_upper()
+		var lw := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		x -= lw
+		ui.draw_string(FONT, Vector2(x, 352), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(STEEL, 0.75))
+		var kw := FONT.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		x -= kw + 10
+		ui.draw_rect(Rect2(x - 3, 343, kw + 6, 11), Color(AMBER, 0.85), false)
+		ui.draw_string(FONT, Vector2(x, 352), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, AMBER)
+		x -= 14
+
+
+func _text_centered(text: String, pos: Vector2, size: int, col: Color) -> void:
+	var w := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var p := Vector2(roundf(pos.x - w * 0.5), pos.y)
+	ui.draw_string_outline(FONT, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 2, Color(INK, col.a))
+	ui.draw_string(FONT, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
