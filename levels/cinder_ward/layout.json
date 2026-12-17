@@ -3,6 +3,12 @@
   "px_per_metre": 40,
   "bounds": {"left": 0, "right": 6400, "top": -700, "bottom": 260},
   "spawn": [80, 0],
+  "art_zones": [
+    {"x0": -64, "x1": 1500, "style": "street", "ground": 0, "comment": "Detailed textured 3D replaces the blockout blocks in every art zone; Godot adds the 2D foreground per style"},
+    {"x0": 1500, "x1": 3000, "style": "yard", "ground": 0},
+    {"x0": 3000, "x1": 5480, "style": "tunnel", "ground": 150},
+    {"x0": 5480, "x1": 6464, "style": "rooftop", "ground": -235}
+  ],
   "solids": [
     {"id": "street", "kind": "street", "x": -64, "y": 0, "w": 3384, "h": 400},
     {"id": "wall_left", "kind": "wall", "x": -64, "y": -800, "w": 64, "h": 800},
@@ -48,12 +54,12 @@
     {"x": 5500, "spawn": [5540, -235]}
   ],
   "zones": [
-    {"x": 0, "name": "Cinder-Ward", "sub": "Noodle Street", "rain": true},
-    {"x": 1500, "name": "Sector 4", "sub": "Transformer Yard", "rain": true},
-    {"x": 3000, "name": "Transit Tunnel", "sub": "Courier line", "rain": true},
-    {"x": 3700, "name": "", "sub": "", "rain": false},
-    {"x": 5200, "name": "Service Shaft", "sub": "", "rain": false},
-    {"x": 5480, "name": "Tunnel Exit", "sub": "Beacon relay", "rain": true}
+    {"x": 0, "name": "Cinder-Ward", "sub": "Noodle Street", "rain": true, "ambient": "5e5880"},
+    {"x": 1500, "name": "Sector 4", "sub": "Transformer Yard", "rain": true, "ambient": "646484"},
+    {"x": 3000, "name": "Transit Tunnel", "sub": "Courier line", "rain": true, "ambient": "5e5880"},
+    {"x": 3700, "name": "", "sub": "", "rain": false, "ambient": "6e5c52"},
+    {"x": 5200, "name": "Service Shaft", "sub": "", "rain": false, "ambient": "5a6470"},
+    {"x": 5480, "name": "Tunnel Exit", "sub": "Beacon relay", "rain": true, "ambient": "5e5880"}
   ],
   "relay": {"x": 6150, "y": -235}
 }

@@ -1,119 +1,257 @@
 {
   "id": "renji",
-  "source": "references/lodestone-beacon/games/sprites/renji.png (placeholder art)",
+  "source": "art_source/heroes/renji/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 94,
-  "cell_h": 74,
-  "anchor_x": 46,
-  "anchor_y": 72,
+  "cell_w": 160,
+  "cell_h": 112,
+  "anchor_x": 80,
+  "anchor_y": 108,
   "animations": {
     "idle": {
       "row": 0,
-      "frames": 4,
-      "fps": 7,
+      "frames": 10,
+      "fps": 10,
       "loop": true
+    },
+    "idle_to_run": {
+      "row": 1,
+      "frames": 3,
+      "fps": 20,
+      "loop": false
     },
     "run": {
-      "row": 1,
-      "frames": 6,
-      "fps": 12,
+      "row": 2,
+      "frames": 10,
+      "fps": 15,
       "loop": true
     },
+    "run_stop": {
+      "row": 3,
+      "frames": 4,
+      "fps": 20,
+      "loop": false
+    },
+    "turn": {
+      "row": 4,
+      "frames": 3,
+      "fps": 20,
+      "loop": false
+    },
     "jump_squat": {
-      "row": 2,
-      "frames": 1,
+      "row": 5,
+      "frames": 2,
       "fps": 30,
       "loop": false
     },
     "rise": {
-      "row": 3,
-      "frames": 1,
-      "fps": 10,
+      "row": 6,
+      "frames": 2,
+      "fps": 12,
       "loop": true
     },
     "apex": {
-      "row": 4,
-      "frames": 1,
-      "fps": 10,
+      "row": 7,
+      "frames": 2,
+      "fps": 12,
       "loop": true
     },
     "fall": {
-      "row": 5,
-      "frames": 1,
-      "fps": 10,
+      "row": 8,
+      "frames": 2,
+      "fps": 12,
       "loop": true
     },
     "land": {
-      "row": 6,
-      "frames": 1,
+      "row": 9,
+      "frames": 3,
       "fps": 20,
       "loop": false
     },
-    "light": {
-      "row": 7,
+    "hard_land": {
+      "row": 10,
+      "frames": 5,
+      "fps": 15,
+      "loop": false
+    },
+    "ledge_grab": {
+      "row": 11,
       "frames": 3,
-      "fps": 16,
+      "fps": 12,
+      "loop": false
+    },
+    "drop_through": {
+      "row": 12,
+      "frames": 3,
+      "fps": 15,
+      "loop": false
+    },
+    "climb_up": {
+      "row": 13,
+      "frames": 6,
+      "fps": 15,
+      "loop": false
+    },
+    "light1": {
+      "row": 14,
+      "frames": 6,
+      "fps": 22,
+      "loop": false
+    },
+    "light2": {
+      "row": 15,
+      "frames": 6,
+      "fps": 22,
+      "loop": false
+    },
+    "light3": {
+      "row": 16,
+      "frames": 9,
+      "fps": 20,
       "loop": false
     },
     "heavy": {
-      "row": 8,
-      "frames": 4,
-      "fps": 12,
+      "row": 17,
+      "frames": 11,
+      "fps": 18,
       "loop": false
     },
-    "special": {
-      "row": 9,
-      "frames": 4,
-      "fps": 12,
+    "rising": {
+      "row": 18,
+      "frames": 9,
+      "fps": 18,
+      "loop": false
+    },
+    "air1": {
+      "row": 19,
+      "frames": 5,
+      "fps": 22,
+      "loop": false
+    },
+    "air2": {
+      "row": 20,
+      "frames": 6,
+      "fps": 22,
+      "loop": false
+    },
+    "falling_ember": {
+      "row": 21,
+      "frames": 8,
+      "fps": 18,
+      "loop": false
+    },
+    "flame_dash": {
+      "row": 22,
+      "frames": 8,
+      "fps": 20,
+      "loop": false
+    },
+    "rising_flame": {
+      "row": 23,
+      "frames": 9,
+      "fps": 18,
       "loop": false
     },
     "block": {
-      "row": 10,
-      "frames": 1,
-      "fps": 10,
+      "row": 24,
+      "frames": 2,
+      "fps": 8,
       "loop": true
     },
+    "block_hit": {
+      "row": 25,
+      "frames": 3,
+      "fps": 20,
+      "loop": false
+    },
+    "parry": {
+      "row": 26,
+      "frames": 5,
+      "fps": 24,
+      "loop": false
+    },
+    "ember_counter": {
+      "row": 27,
+      "frames": 7,
+      "fps": 22,
+      "loop": false
+    },
+    "dodge": {
+      "row": 28,
+      "frames": 6,
+      "fps": 24,
+      "loop": false
+    },
     "hurt": {
-      "row": 11,
-      "frames": 2,
-      "fps": 10,
+      "row": 29,
+      "frames": 3,
+      "fps": 15,
+      "loop": false
+    },
+    "air_hurt": {
+      "row": 30,
+      "frames": 3,
+      "fps": 15,
       "loop": false
     },
     "knockdown": {
-      "row": 12,
-      "frames": 2,
-      "fps": 8,
+      "row": 31,
+      "frames": 6,
+      "fps": 15,
       "loop": false
     },
-    "air": {
-      "row": 13,
-      "frames": 3,
-      "fps": 14,
-      "loop": false
-    },
-    "sweep": {
-      "row": 14,
-      "frames": 4,
-      "fps": 16,
-      "loop": false
-    },
-    "special2": {
-      "row": 15,
-      "frames": 4,
-      "fps": 12,
-      "loop": false
-    },
-    "super": {
-      "row": 16,
+    "get_up": {
+      "row": 32,
       "frames": 5,
+      "fps": 15,
+      "loop": false
+    },
+    "death": {
+      "row": 33,
+      "frames": 8,
       "fps": 10,
       "loop": false
     },
+    "super": {
+      "row": 34,
+      "frames": 18,
+      "fps": 15,
+      "loop": false
+    },
+    "interact": {
+      "row": 35,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "use_item": {
+      "row": 36,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "pick_up": {
+      "row": 37,
+      "frames": 4,
+      "fps": 15,
+      "loop": false
+    },
+    "tag_out": {
+      "row": 38,
+      "frames": 4,
+      "fps": 15,
+      "loop": false
+    },
+    "tag_in": {
+      "row": 39,
+      "frames": 8,
+      "fps": 18,
+      "loop": false
+    },
     "victory": {
-      "row": 17,
-      "frames": 2,
-      "fps": 4,
-      "loop": true
+      "row": 40,
+      "frames": 10,
+      "fps": 10,
+      "loop": false
     }
   }
 }

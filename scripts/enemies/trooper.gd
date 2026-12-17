@@ -189,6 +189,17 @@ func take_hit(hit: HitInfo) -> bool:
 	return true
 
 
+## Knocked off balance by a parry: no attack for a moment.
+func stagger(time: float) -> void:
+	if state == State.DEAD:
+		return
+	_hurt_time = time
+	_cooldown = maxf(_cooldown, attack_cooldown)
+	_flash = 0.6
+	_enter(State.HURT)
+	_play(&"hurt", true)
+
+
 func _drop() -> void:
 	if drop_item == &"" or Party.owned.has(drop_item):
 		return

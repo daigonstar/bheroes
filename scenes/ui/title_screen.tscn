@@ -1,0 +1,148 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
+
+[ext_resource type="Shader" path="res://shaders/beacon_beam.gdshader" id="4_beam"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower"]
+size = Vector3(5, 48, 5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tower"]
+albedo_color = Color(0.07, 0.06, 0.11, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+top_radius = 16.0
+bottom_radius = 0.35
+height = 160.0
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="Mat_beam"]
+render_priority = 1
+shader = ExtResource("4_beam")
+shader_parameter/beam_color = Color(1, 0.62, 0.3, 1)
+shader_parameter/intensity = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.9
+height = 1.8
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_lamp"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.6, 1)
+
+[sub_resource type="Environment" id="Environment_title"]
+background_mode = 1
+background_color = Color(0.045, 0.04, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.4, 0.62, 1)
+ambient_light_energy = 0.9
+fog_enabled = true
+fog_light_color = Color(0.1, 0.085, 0.16, 1)
+fog_density = 0.012
+
+[node name="TitleScreen" type="Node2D"]
+script = ExtResource("1_title")
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Set3D"]
+environment = SubResource("Environment_title")
+
+[node name="Moon" type="DirectionalLight3D" parent="Set3D"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 20, 0)
+light_color = Color(0.55, 0.6, 0.85, 1)
+light_energy = 0.45
+
+[node name="Camera3D" type="Camera3D" parent="Set3D"]
+current = true
+fov = 55.0
+near = 0.3
+far = 400.0
+
+[node name="Ward" type="Node3D" parent="Set3D"]
+script = ExtResource("2_set")
+
+[node name="CinderWardSet" parent="Set3D/Ward" instance=ExtResource("3_glb")]
+
+[node name="BeaconTower" type="Node3D" parent="Set3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -45)
+
+[node name="Tower" type="MeshInstance3D" parent="Set3D/BeaconTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Mat_tower")
+
+[node name="Lamp" type="MeshInstance3D" parent="Set3D/BeaconTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49, 0)
+mesh = SubResource("SphereMesh_lamp")
+surface_material_override/0 = SubResource("Mat_lamp")
+
+[node name="BeamPivot" type="Node3D" parent="Set3D/BeaconTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="Set3D/BeaconTower/BeamPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 80, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_beam")
+surface_material_override/0 = SubResource("Mat_beam")
+
+[node name="Rain" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Particles" type="CPUParticles2D" parent="Rain"]
+position = Vector2(360, -20)
+amount = 260
+lifetime = 0.75
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(420, 20)
+direction = Vector2(-0.22, 1)
+spread = 2.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 560.0
+initial_velocity_max = 660.0
+scale_amount_min = 1.0
+scale_amount_max = 1.0
+particle_flag_align_y = true
+
+[node name="Foreground" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Canvas" type="Control" parent="Foreground"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Canvas" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Black" type="ColorRect" parent="Fade"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"

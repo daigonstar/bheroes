@@ -8,6 +8,7 @@ extends Node2D
 
 const LAYOUT_PATH := "res://levels/cinder_ward/layout.json"
 const CAMERA_DISTANCE := 12.0
+const RIM := Color(0.6, 0.78, 1.0, 0.6)
 
 @export var show_collision := false
 
@@ -26,6 +27,7 @@ var _zones: Array = []
 var _zone_index := -1
 var _toast_time := 0.0
 var _blocks: Array[SolidBlock] = []
+var _ambient_target := Color.WHITE
 
 @onready var hero: HeroController = $Hero
 @onready var camera: GameCamera = $Camera
@@ -36,6 +38,7 @@ var _blocks: Array[SolidBlock] = []
 @onready var zone_sub: Label = $UI/ZoneSub
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
+@onready var ambient: CanvasModulate = $Ambient
 
 
 func _ready() -> void:
@@ -52,7 +55,10 @@ func _ready() -> void:
 	camera.target = hero
 	camera.snap_to_target()
 	_setup_rain()
+	_build_art_zones()
+	_set_rim(hero)
 	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		_set_rim(enemy)
 		enemies_total += 1
 		enemy.defeated.connect(func(_e: Node) -> void: enemies_beaten += 1)
 	for pickup in get_tree().get_nodes_in_group(&"cinder_item"):
@@ -79,6 +85,7 @@ func _process(delta: float) -> void:
 		zone_title.modulate.a = a
 		zone_sub.modulate.a = a
 	rain.global_position = camera.get_screen_center_position() + Vector2(-60, -200)
+	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 2.5))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -107,6 +114,29 @@ func _build_solids() -> void:
 		block.visible = show_collision
 		level_root.add_child(block)
 		_blocks.append(block)
+
+
+## Zones listed under art_zones in the layout are detailed 3D (from the
+## Blender build); Street2D adds the 2D foreground and lights the heroes with
+## the set's lamps.
+func _build_art_zones() -> void:
+	var ward := $Set3D/Ward as Ps1Set
+	for z in layout.get("art_zones", []):
+		var street := Street2D.new()
+		street.name = "Street2D"
+		street.x_start = float(z["x0"])
+		street.x_end = float(z["x1"])
+		street.style = String(z.get("style", "street"))
+		street.ground = float(z.get("ground", 0.0))
+		street.lamps = ward.lamps if ward else []
+		add_child(street)
+		move_child(street, level_root.get_index())
+
+
+func _set_rim(node: Node) -> void:
+	var spr := node.get("sprite") as CanvasItem
+	if spr and spr.material is ShaderMaterial:
+		(spr.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
 
 
 func _setup_camera() -> void:
@@ -140,6 +170,7 @@ func _update_progress() -> void:
 		_zone_index = zi
 		var z: Dictionary = _zones[zi]
 		rain.emitting = z.get("rain", true)
+		_ambient_target = Color.html(z.get("ambient", "ffffff"))
 		if String(z.get("name", "")) != "":
 			zone_title.text = z["name"]
 			zone_sub.text = z.get("sub", "")
@@ -163,6 +194,7 @@ func _on_relay_entered(body: Node) -> void:
 	if mission_cleared or body != hero:
 		return
 	mission_cleared = true
+	hero.play_action(&"victory")
 	var secs := int(elapsed)
 	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nTroopers beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
 		secs / 60, secs % 60, enemies_beaten, enemies_total, mini(items_found, items_total), items_total]
