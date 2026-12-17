@@ -3,7 +3,7 @@
   "px_per_metre": 40,
   "bounds": {"left": 0, "right": 6400, "top": -700, "bottom": 260},
   "spawn": [80, 0],
-  "zones_2d": [{"x0": -64, "x1": 1500, "comment": "Noodle Street: street, platforms and props are 2D sprites; only the buildings are 3D"}],
+  "art_zones": [{"x0": -64, "x1": 1500, "comment": "Noodle Street: detailed textured 3D (dress_street) replaces the blockout blocks here; Godot adds the 2D foreground"}],
   "solids": [
     {"id": "street", "kind": "street", "x": -64, "y": 0, "w": 3384, "h": 400},
     {"id": "wall_left", "kind": "wall", "x": -64, "y": -800, "w": 64, "h": 800},

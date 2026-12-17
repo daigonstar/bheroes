@@ -55,7 +55,7 @@ func _ready() -> void:
 	camera.target = hero
 	camera.snap_to_target()
 	_setup_rain()
-	_build_2d_zones()
+	_build_art_zones()
 	_set_rim(hero)
 	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
 		_set_rim(enemy)
@@ -116,14 +116,16 @@ func _build_solids() -> void:
 		_blocks.append(block)
 
 
-## Zones listed under zones_2d in the layout get Street2D: 2D street,
-## platforms, shopfronts, signs, lamps and lights over the 3D buildings.
-func _build_2d_zones() -> void:
-	for z in layout.get("zones_2d", []):
+## Zones listed under art_zones in the layout are detailed 3D (from the
+## Blender build); Street2D adds the 2D foreground and lights the heroes with
+## the set's lamps.
+func _build_art_zones() -> void:
+	var ward := $Set3D/Ward as Ps1Set
+	for z in layout.get("art_zones", []):
 		var street := Street2D.new()
 		street.name = "Street2D"
-		street.solids = layout.get("solids", [])
 		street.x_end = float(z["x1"])
+		street.lamps = ward.lamps if ward else []
 		add_child(street)
 		move_child(street, level_root.get_index())
 

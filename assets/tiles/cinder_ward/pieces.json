@@ -129,6 +129,26 @@
    80
   ]
  },
+ "canopy_orange": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   80,
+   44
+  ]
+ },
+ "canopy_teal": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   80,
+   44
+  ]
+ },
  "catwalk_1": {
   "cell_offset": [
    0,

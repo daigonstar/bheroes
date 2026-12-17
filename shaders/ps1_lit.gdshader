@@ -14,7 +14,9 @@ uniform float albedo_gain = 2.2;
 uniform bool use_texture = false;
 uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
 // Textures already carry their own colour, so the tint is brightened.
-uniform float texture_gain = 7.0;
+uniform float texture_gain = 11.0;
+// Cut-out cards (railings, shutters, props from the tile set): drop clear pixels.
+uniform bool cutout = false;
 
 void vertex() {
 	POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
@@ -24,8 +26,11 @@ void vertex() {
 
 void fragment() {
 	if (use_texture) {
-		vec3 t = texture(tex, UV / vec2(textureSize(tex, 0))).rgb;
-		ALBEDO = t * COLOR.rgb * texture_gain;
+		vec4 t = texture(tex, UV / vec2(textureSize(tex, 0)));
+		if (cutout && t.a < 0.5) {
+			discard;
+		}
+		ALBEDO = t.rgb * COLOR.rgb * texture_gain;
 	} else {
 		ALBEDO = COLOR.rgb * albedo_gain;
 	}

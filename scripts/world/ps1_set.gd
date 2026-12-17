@@ -1,21 +1,30 @@
 class_name Ps1Set
 extends Node3D
-## Dresses an imported low-poly set (a .glb from tools/blender/) for the game:
-## swaps its "lit" and "neon" materials for the PS1-style shaders, gives
-## "tex_<name>" materials the tiling texture assets/textures/cinder_ward/<name>.png
-## (plain lit if that file is missing), and turns
-## empties named lamp_RRGGBB_<range>_<energy>_<n> into omni lights.
+## Dresses an imported low-poly set (a .glb from tools/blender/) for the game.
+## Materials by name:
+##   lit           vertex colour, lit (PS1 look)
+##   neon          vertex colour, unlit glow
+##   tex_<name>    lit, tiling texture assets/textures/cinder_ward/<name>.png
+##   cut_<name>    lit, fitted texture with clear pixels cut out (tile-set cards)
+##   glow_<name>   unlit, fitted texture with clear pixels cut out (signs)
+## A missing texture falls back to plain lit or neon. Empties named
+## lamp_RRGGBB_<range>_<energy>_<n> become omni lights, listed in `lamps`.
 
 const LIT_SHADER := preload("res://shaders/ps1_lit.gdshader")
 const NEON_SHADER := preload("res://shaders/ps1_neon.gdshader")
 const TEXTURE_DIR := "res://assets/textures/cinder_ward/"
+## Tiling textures sit on the set's dark vertex colours; cards are drawn white.
+const CARD_GAIN := 2.3
 
 @export var snap_lines := 180.0
 @export var light_energy_scale := 1.0
 
+## Every lamp made from a marker, so 2D layers can light the heroes to match.
+var lamps: Array[OmniLight3D] = []
+
 var _lit := ShaderMaterial.new()
 var _neon := ShaderMaterial.new()
-var _textured := {}  # material name -> ShaderMaterial
+var _textured := {}  # material name -> Material
 
 
 func _ready() -> void:
@@ -43,29 +52,35 @@ func _apply_materials(mi: MeshInstance3D) -> void:
 	for i in mesh.get_surface_count():
 		var mat := mesh.surface_get_material(i)
 		var name := mat.resource_name if mat else ""
-		var use: Material = _lit
-		if name.begins_with("neon"):
-			use = _neon
-		elif name.begins_with("tex_"):
-			use = _textured_material(name)
-		mi.set_surface_override_material(i, use)
+		mi.set_surface_override_material(i, _material_for(name))
 
 
-func _textured_material(name: String) -> Material:
+func _material_for(name: String) -> Material:
 	# glTF import may suffix duplicate names (tex_brick.001), so strip that.
 	var key := name.get_slice(".", 0)
-	if not _textured.has(key):
-		var path := TEXTURE_DIR + key.trim_prefix("tex_") + ".png"
-		if ResourceLoader.exists(path):
-			var mat := ShaderMaterial.new()
-			mat.shader = LIT_SHADER
-			mat.set_shader_parameter(&"snap_lines", snap_lines)
-			mat.set_shader_parameter(&"use_texture", true)
-			mat.set_shader_parameter(&"tex", load(path))
-			_textured[key] = mat
-		else:
-			_textured[key] = _lit
-	return _textured[key]
+	if key.begins_with("neon"):
+		return _neon
+	var mode := key.get_slice("_", 0)
+	if not mode in ["tex", "cut", "glow"]:
+		return _lit
+	if _textured.has(key):
+		return _textured[key]
+	var path := TEXTURE_DIR + key.trim_prefix(mode + "_") + ".png"
+	var result: Material = _neon if mode == "glow" else _lit
+	if ResourceLoader.exists(path):
+		var mat := ShaderMaterial.new()
+		mat.shader = NEON_SHADER if mode == "glow" else LIT_SHADER
+		mat.set_shader_parameter(&"snap_lines", snap_lines)
+		mat.set_shader_parameter(&"use_texture", true)
+		mat.set_shader_parameter(&"tex", load(path))
+		if mode == "cut":
+			mat.set_shader_parameter(&"cutout", true)
+			mat.set_shader_parameter(&"texture_gain", CARD_GAIN)
+		elif mode == "glow":
+			mat.set_shader_parameter(&"brightness", 1.25)
+		result = mat
+	_textured[key] = result
+	return result
 
 
 func _make_lamp(marker: Node3D) -> void:
@@ -79,3 +94,4 @@ func _make_lamp(marker: Node3D) -> void:
 	light.omni_attenuation = 1.2
 	light.shadow_enabled = false
 	marker.add_child(light)
+	lamps.append(light)

@@ -42,7 +42,9 @@ PPM = 40.0
 FY = 2.5  # facade line: building fronts sit this far behind the gameplay plane
 CHUNK = 16.0  # metres per mesh chunk, so each mesh only meets nearby lights
 TEXEL_M = 0.05  # metres per texture pixel (2 game pixels, like the 2D tiles)
-TEXTURES = ("brick", "concrete", "metal", "corrugated")
+TEXTURES = ("brick", "concrete", "metal", "corrugated", "asphalt", "paving", "kerb")
+PIECES_JSON = os.path.join(ROOT, "assets", "tiles", "cinder_ward", "pieces.json")
+WHITE = (1.0, 1.0, 1.0)
 
 
 def X(px):
@@ -90,6 +92,23 @@ def box_uv(co, n):
     return (u / TEXEL_M, v / TEXEL_M)
 
 
+_PIECES = None
+
+
+def piece_size(name):
+    """Size of a tile-set piece in art pixels (1x), from pieces.json."""
+    global _PIECES
+    if _PIECES is None:
+        with open(PIECES_JSON) as f:
+            _PIECES = json.load(f)
+    w, h = _PIECES[name]["size"]
+    return w / 2.0, h / 2.0
+
+
+def is_glow(mat):
+    return mat == "neon" or mat.startswith("glow_")
+
+
 def wall_texture(col):
     """Default texture for a building of this colour."""
     if col in (C["brick"], C["brick_dk"]):
@@ -110,6 +129,13 @@ class Builder:
         self.meshes = {}
         self.lamps = []
         self.rng = random.Random(7)
+        self.ao_ground = None  # when set, darken surfaces near this height (baked contact shade)
+
+    def _ao(self, z):
+        if self.ao_ground is None:
+            return 1.0
+        t = (z - self.ao_ground) / 1.4
+        return 0.5 + 0.5 * min(1.0, max(0.0, t)) if t < 1.0 and t > -0.2 else 1.0
 
     def _bm(self, x_centre, mat):
         key = (int(math.floor(x_centre / CHUNK)) if self.chunked else 0, mat)
@@ -136,12 +162,29 @@ class Builder:
             f.normal_update()
             n = f.normal
             k = 1.0
-            if shade and mat != "neon":
+            if shade and not is_glow(mat):
                 k = 1.0 if n.z > 0.5 else (0.55 if n.z < -0.5 else (0.85 if n.y < -0.5 else 0.72))
             for loop in f.loops:
-                g = 1.0 - self.rng.random() * grime if mat != "neon" else 1.0
+                g = 1.0 - self.rng.random() * grime if not is_glow(mat) else 1.0
+                g *= self._ao(loop.vert.co.z) if not is_glow(mat) else 1.0
                 loop[cl] = (col[0] * k * g, col[1] * k * g, col[2] * k * g, 1.0)
                 loop[uv].uv = box_uv(loop.vert.co, n)
+
+    def card(self, x0, x1, z0, z1, y, piece, mode="cut", col=WHITE, flip=False):
+        """A quad facing the camera (-Y) with a whole texture piece fitted onto it.
+        mode: "cut" (lit, alpha cut-out), "glow" (unlit, alpha cut-out) or "tex"."""
+        w, h = piece_size(piece)
+        mat = f"{mode}_{piece}"
+        bm = self._bm((x0 + x1) / 2, mat)
+        cl = bm.loops.layers.color["Col"]
+        uv = bm.loops.layers.uv["UVMap"]
+        vs = [bm.verts.new(c) for c in ((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1))]
+        f = bm.faces.new(vs)
+        u0, u1 = (w, 0.0) if flip else (0.0, w)
+        for loop, (u, v) in zip(f.loops, ((u0, h), (u1, h), (u1, 0.0), (u0, 0.0))):
+            ao = self._ao(loop.vert.co.z) if mode != "glow" else 1.0
+            loop[cl] = (col[0] * ao, col[1] * ao, col[2] * ao, 1.0)
+            loop[uv].uv = (u, v)
 
     def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08):
         x0, x1 = min(x0, x1), max(x0, x1)
@@ -175,7 +218,7 @@ class Builder:
             faces.append(bm.faces.new([ring0[i], ring0[j], ring1[j], ring1[i]]))
         for f in faces:
             f.normal_update()
-            k = 1.0 if mat == "neon" else (0.75 + 0.25 * max(f.normal.z, -f.normal.y, 0.0))
+            k = 1.0 if is_glow(mat) else (0.75 + 0.25 * max(f.normal.z, -f.normal.y, 0.0))
             for loop in f.loops:
                 loop[cl] = (col[0] * k, col[1] * k, col[2] * k, 1.0)
         bmesh.ops.recalc_face_normals(bm, faces=faces)
@@ -207,6 +250,8 @@ class Builder:
             me = bpy.data.meshes.new(f"{self.name}_{chunk:02d}_{mat}")
             bm.to_mesh(me)
             bm.free()
+            if mat not in mats:
+                mats[mat] = make_material(mat, is_glow(mat))
             me.materials.append(mats[mat])
             if me.color_attributes:
                 me.color_attributes.active_color = me.color_attributes[0]
@@ -485,13 +530,14 @@ def street_section(b, x0, x1, z0, z1, y=-1.5):
         x += 6.0
 
 
-TWO_D_KINDS = {"street", "awning", "ac", "balcony", "skybridge", "dumpster", "wall"}
+# Inside an art zone these blocks are replaced by detailed set dressing (dress_street).
+DETAILED_KINDS = {"street", "awning", "ac", "balcony", "skybridge", "dumpster", "wall"}
 
 
-def build_solid(b, s, zones_2d=()):
+def build_solid(b, s, art_zones=()):
     x0, x1 = X(s["x"]), X(s["x"] + s["w"])
-    if s["kind"] in TWO_D_KINDS:  # parts inside a 2D zone are drawn as sprites in Godot
-        for z0, z1 in zones_2d:
+    if s["kind"] in DETAILED_KINDS:
+        for z0, z1 in art_zones:
             if x0 >= z0 and x1 <= z1:
                 return
             if x0 < z1 < x1:
@@ -588,23 +634,262 @@ def build_solid(b, s, zones_2d=()):
 
 # ---------------------------------------------------------------- set dressing per zone
 
+SF = 0.6  # Noodle Street shopfront line: the street-level walls sit just behind the play plane
+
+
 def dress_street(b):
-    """Noodle Street, x 0 to 37.5 m. Only the buildings are 3D here: the street,
-    platforms, shopfronts, signs and lamps are 2D sprites in Godot. The lamp
-    markers stay, so the 3D walls still catch the colour of the 2D signs."""
-    building(b, -1.6, 8.0, 14.0, C["brick"])
-    building(b, 8.0, 15.5, 12.0, C["brick_dk"], win_from=4.0)
-    building(b, 15.5, 22.6, 18.0, C["plaster_pu"])
-    building(b, 24.2, 31.0, 16.0, C["teal_grey"])
-    building(b, 31.0, 38.6, 20.0, C["plaster"])
-    b.box(22.6, 24.2, FY + 6.0, FY + 7.0, 0.0, 12.0, C["concrete_dk"])  # back of the alley
-    for x, col in ((3.6, "ff7a2e"), (12.2, "ffc46b"), (21.6, "3ff0ff"), (27.5, "b45cff"), (36.5, "ff4fa8")):
-        b.lamp(x, FY - 1.6, 4.0, col, 8.0, 1.4)
+    """Noodle Street, x 0 to 37.5 m, in textured 32-bit-style 3D built from
+    Robb's tile set: kerb, pavement, shopfronts, noodle shop, awning, wall AC,
+    fire escapes, skybridge, lamps, signs and props. Only the foreground
+    (cables, things passing in front of the hero) stays 2D in Godot."""
+    b.ao_ground = 0.0
+    street3d(b, -4.0, 37.6)
+    # the building corner the hero starts against
+    b.box(-3.0, 0.0, -1.2, SF, 0.0, 16.0, C["brick"], "tex_brick")
+    b.box(-3.1, 0.1, -1.4, SF, 16.0, 16.4, C["concrete_dk"], "tex_concrete")
+    tenement(b, -1.6, 8.0, 14.0, C["brick"], "tex_brick", lit=0.4)
+    tenement(b, 8.0, 15.5, 12.0, C["brick_dk"], "tex_brick", lit=0.45)
+    tenement(b, 15.5, 22.6, 18.0, C["plaster_pu"], "tex_concrete", lit=0.3)
+    tenement(b, 24.2, 31.0, 16.0, C["teal_grey"], "tex_metal", lit=0.3)
+    tenement(b, 31.0, 38.6, 20.0, C["plaster"], "tex_concrete", lit=0.35)
+    # alley between C and D: back wall, side walls, bins and a sign glowing in the dark
+    b.box(22.6, 24.2, 6.0, 7.0, 0.0, 12.0, C["brick_dk"], "tex_brick")
+    b.box(22.6, 22.7, SF, 6.0, 0.0, 12.0, C["plaster_pu"], "tex_concrete")
+    b.box(24.1, 24.2, SF, 6.0, 0.0, 12.0, C["teal_grey"], "tex_metal")
+    b.box(22.6, 24.2, SF, 6.0, -0.02, 0.0, C["sidewalk"], "tex_paving")
+    sign(b, "sign_cyan_pink", 23.4, 2.4, 5.94, "3ff0ff")
+    prop_card(b, "trash_can", 23.0, y=4.6, scale=0.7, back=C["steel_dk"])
+    prop_card(b, "crates", 23.7, y=5.2, scale=0.8)
+
+    # ground floors
+    shutter_bays(b, 0.2, 8.0, ("shutter_1", "shutter_2", "shutter_4"))
+    b.box(8.0, 9.5, SF - 0.12, SF, 0.0, 2.9, C["concrete_dk"], "tex_concrete")  # pier beside the shop
+    noodle_shop(b, 9.5, 15.5)
+    shutter_bays(b, 15.5, 22.6, ("shutter_3", "shutter_4", "shutter_1"))
+    shutter_bays(b, 24.2, 31.0, ("shutter_2", "shutter_1", "shutter_3"))
+    shutter_bays(b, 31.0, 38.6, ("shutter_4", "shutter_2", "shutter_1"))
+
+    # signs (glowing cards with a light in front)
+    sign(b, "sign_kanji_orange", 3.3, 3.5, SF - 0.06, "ff7a2e")
+    sign(b, "lanterns", 12.5, 2.35, SF - 0.3, "ff9a50", scale=0.7)
+    sign(b, "sign_neon_red_cyan", 17.0, 3.4, SF - 0.06, "ff4a58")
+    sign(b, "sign_vent_pink", 25.6, 3.4, SF - 0.06, "ff5cb8")
+    sign(b, "neon_frame", 28.6, 3.5, SF - 0.06, "6fe8ff")
+    sign(b, "sign_neon_orange", 36.2, 3.5, SF - 0.06, "ff8a3a")
+    for piece, x, z in (("junction_a", 7.2, 3.4), ("junction_b", 31.9, 3.5), ("ac_2", 5.2, 7.4),
+                        ("ac_3", 19.2, 9.4), ("ac_4", 34.0, 10.4), ("ac_2", 26.8, 10.4)):
+        decal(b, piece, x, z, SF - 0.06)
+    decal(b, "pipes", 27.6, 12.0, SF - 0.05, scale=0.8)
+
+    # the climbable route (matches the colliders in layout.json)
+    awning3d(b, 10.5, 14.0, 1.5)
+    wall_ac(b, 14.75, 16.0, 2.8)
+    fire_escape(b, 17.5, 21.0, 3.5, "rail_mesh_a", ladder=(20.2, 1.9, 3.5))
+    fire_escape(b, 19.0, 22.5, 5.0, "rail_bars_a", ladder=(21.6, 3.5, 5.0))
+    skybridge3d(b, 22.5, 35.5, 6.45)
+    prop_card(b, "crates", 25.75, scale=0.85)  # the crate stack (collider "dumpster")
+    prop_card(b, "trash_can", 7.5, scale=0.7, back=C["steel_dk"])
+    prop_card(b, "trash_can", 16.5, scale=0.7, back=C["steel_dk"])
+    prop_card(b, "stall_a", 28.8, y=-0.1, back=C["wood"], depth=0.5)
+    prop_card(b, "crates", 31.0, scale=0.85)
+    for x in (4.25, 19.0, 33.25):
+        street_lamp3d(b, x)
+    b.lamp(12.5, SF + 0.3, 1.6, "ffb070", 6.0, 2.2)  # noodle shop interior
+    water_tank(b, 4.0, 14.0, 4.0)
+    b.ao_ground = None
+
     # second row and the overpass
     building(b, -2.0, 14.0, 26.0, C["brick_dk"], y=14.0, ac=False, lit=0.25)
     building(b, 16.0, 30.0, 32.0, C["far"], y=16.0, ac=False, lit=0.2)
     building(b, 31.0, 46.0, 24.0, C["teal_grey"], y=14.0, ac=False, lit=0.25)
     overpass(b, -4.0, 40.0, 9.0, y=10.0)
+
+
+def street3d(b, x0, x1):
+    """Pavement (hero walks on its top at z 0), a tall kerb, and the wet road in front."""
+    b.box(x0, x1, -0.5, SF + 0.4, -0.04, 0.0, C["concrete"], "tex_paving")
+    b.box(x0, x1, -0.5, -0.45, -0.5, 0.0, C["concrete"], "tex_kerb")
+    b.box(x0, x1, -9.0, -0.5, -2.0, -0.5, C["sidewalk"], "tex_asphalt")
+
+
+def tenement(b, x0, x1, height, col, tex, y=SF, ground=3.0, lit=0.35):
+    """A detailed walk-up: textured walls, corner pilasters, fascia, framed and
+    recessed windows with sills, string courses, stepped cornice, parapet, drainpipe."""
+    dk = tuple(c * 0.82 for c in col)
+    b.box(x0, x1, y, y + 8.0, 0.0, height, col, tex)
+    for px in (x0, x1 - 0.4):
+        b.box(px, px + 0.4, y - 0.14, y, ground, height, dk, tex)
+    b.box(x0, x1, y - 0.16, y, ground - 0.1, ground + 0.35, C["concrete_dk"], "tex_concrete")
+    b.box(x0 - 0.1, x1 + 0.1, y - 0.22, y + 8.0, height, height + 0.25, C["concrete"], "tex_concrete")
+    b.box(x0 - 0.2, x1 + 0.2, y - 0.36, y + 8.0, height + 0.25, height + 0.45, C["concrete_dk"], "tex_concrete")
+    b.box(x0, x1, y - 0.12, y + 0.2, height + 0.45, height + 1.1, col, tex)
+    detailed_windows(b, x0 + 0.5, x1 - 0.5, ground + 1.3, height, y, lit)
+    b.cyl((x1 - 0.6, y - 0.12, height / 2), 0.07, height, "z", C["steel_dk"], 6)
+    for zz in (ground + 0.6, height * 0.5, height - 1.0):  # pipe clamps
+        b.box(x1 - 0.7, x1 - 0.5, y - 0.22, y, zz, zz + 0.08, C["steel"])
+
+
+def detailed_windows(b, x0, x1, z0, z1, y, lit_chance):
+    w, hgt, gap_x, gap_z = 0.8, 1.3, 1.9, 3.0
+    n = max(1, int((x1 - x0 - 0.6) // gap_x))
+    start = x0 + ((x1 - x0) - (n - 1) * gap_x) / 2
+    fc = C["concrete_dk"]
+    z = z0
+    while z + hgt < z1 - 0.6:
+        b.box(x0 - 0.3, x1 + 0.3, y - 0.08, y, z - 0.5, z - 0.38, fc, "tex_concrete")  # string course
+        for i in range(n):
+            cx = start + i * gap_x
+            l, r = cx - w / 2, cx + w / 2
+            b.box(l - 0.12, r + 0.12, y - 0.1, y, z + hgt, z + hgt + 0.14, fc, "tex_concrete")  # lintel
+            b.box(l - 0.16, r + 0.16, y - 0.2, y, z - 0.12, z, fc, "tex_concrete")  # sill
+            b.box(l - 0.1, l, y - 0.08, y, z, z + hgt, fc)
+            b.box(r, r + 0.1, y - 0.08, y, z, z + hgt, fc)
+            if b.rng.random() < lit_chance:
+                col = C[b.rng.choice(("n_window", "n_window", "n_window_c"))]
+                b.box(l, r, y - 0.01, y + 0.01, z, z + hgt, tuple(c * 0.85 for c in col), "neon")
+                if b.rng.random() < 0.5:  # a blind half down
+                    b.box(l, r, y - 0.02, y - 0.01, z + hgt * 0.5, z + hgt, tuple(c * 0.4 for c in col), "neon")
+            else:
+                b.box(l, r, y - 0.01, y + 0.01, z, z + hgt, C["glass_dk"])
+            b.box(cx - 0.03, cx + 0.03, y - 0.05, y - 0.01, z, z + hgt, fc)  # mullion
+            b.box(l, r, y - 0.05, y - 0.01, z + hgt * 0.5 - 0.03, z + hgt * 0.5 + 0.03, fc)
+        z += gap_z
+
+
+def shutter_bays(b, x0, x1, names, y=SF):
+    """Roller-shutter shopfronts: 2 m bays from the tile set, with piers between them."""
+    bay = 2.0
+    n = int((x1 - x0 - 0.4) // (bay + 0.25))
+    start = x0 + ((x1 - x0) - n * bay - (n - 1) * 0.25) / 2
+    for i in range(n):
+        bx = start + i * (bay + 0.25)
+        b.card(bx, bx + bay, 0.0, 2.0, y - 0.04, names[i % len(names)], "cut")
+        b.box(bx - 0.04, bx + bay + 0.04, y - 0.03, y, 0.0, 2.05, C["black"])  # the dark behind it
+        if i < n - 1:
+            b.box(bx + bay, bx + bay + 0.25, y - 0.14, y, 0.0, 2.9, C["concrete_dk"], "tex_concrete")
+    b.box(x0, x1, y - 0.1, y, 2.0, 2.15, C["steel_dk"])  # shutter boxes
+
+
+def noodle_shop(b, x0, x1, y=SF):
+    """An open counter in a recess, lit warm from inside."""
+    depth = 0.9
+    b.box(x0, x1, y + depth, y + depth + 0.1, 0.0, 2.6, C["wood"])
+    for i, n in enumerate(("counter_1", "counter_2", "counter_3")):
+        b.card(x0 + i * 2.0, x0 + (i + 1) * 2.0, 0.0, 2.0, y + depth - 0.02, n, "cut")
+    b.box(x0, x1, y, y + depth, 2.0, 2.15, C["wood"])  # soffit
+    b.box(x0, x0 + 0.12, y - 0.1, y + depth, 0.0, 2.9, C["concrete_dk"], "tex_concrete")
+    b.box(x1 - 0.12, x1, y - 0.1, y + depth, 0.0, 2.9, C["concrete_dk"], "tex_concrete")
+    b.box(x0, x1, y - 0.1, y, 2.15, 2.9, C["wood"])  # name board under the lanterns
+    b.box(x0 + 0.3, x1 - 0.3, y - 0.12, y - 0.1, 2.72, 2.78, C["n_warm"], "neon")  # strip light
+
+
+def awning3d(b, x0, x1, z, y_front=-0.35, y_wall=SF):
+    """Striped canopy on wall brackets: tile-set valance in front, sloped top behind."""
+    cx = (x0 + x1) / 2
+    for piece, a in (("canopy_orange", cx - 2.0), ("canopy_teal", cx)):
+        w, h = piece_size(piece)
+        b.card(a, a + 2.0, z + 0.05 - h * TEXEL_M, z + 0.05, y_front, piece, "cut")
+    n = 10
+    for i in range(n):
+        sx = (cx - 2.0) + i * 4.0 / n
+        col = (C["awning_r"] if i < n // 2 else C["awning_t"]) if i % 2 == 0 else hexcol("c9b89a")
+        b.hull([(sx, y_front + 0.02, z), (sx + 0.4, y_front + 0.02, z), (sx + 0.4, y_wall, z + 0.7),
+                (sx, y_wall, z + 0.7), (sx, y_front + 0.02, z + 0.05), (sx + 0.4, y_front + 0.02, z + 0.05),
+                (sx + 0.4, y_wall, z + 0.75), (sx, y_wall, z + 0.75)], col)
+    for bx in (cx - 1.8, cx + 1.75):  # brackets back to the wall
+        b.hull([(bx, y_front + 0.1, z - 0.02), (bx + 0.05, y_front + 0.1, z - 0.02), (bx + 0.05, y_wall, z + 0.95),
+                (bx, y_wall, z + 0.95), (bx, y_front + 0.1, z + 0.02), (bx + 0.05, y_front + 0.1, z + 0.02),
+                (bx + 0.05, y_wall, z + 1.0), (bx, y_wall, z + 1.0)], C["steel_dk"])
+
+
+def wall_ac(b, x0, x1, ztop, y_wall=SF, piece="ac_1"):
+    """An AC unit hung on the wall on two L brackets, its top at ztop (the platform)."""
+    w, h = piece_size(piece)
+    z0 = ztop - (x1 - x0) * h / w
+    b.box(x0 + 0.06, x1 - 0.06, -0.04, 0.42, z0 + 0.06, ztop - 0.03, C["concrete"], "tex_metal")
+    b.card(x0, x1, z0, ztop, -0.05, piece, "cut")
+    for bx in (x0 + 0.2, x1 - 0.28):
+        b.box(bx, bx + 0.08, -0.08, y_wall, z0 - 0.08, z0, C["steel_dk"])
+        b.box(bx, bx + 0.08, y_wall - 0.08, y_wall, z0 - 0.7, z0, C["steel_dk"])
+        b.hull([(bx, y_wall - 0.08, z0 - 0.65), (bx + 0.08, y_wall - 0.08, z0 - 0.65), (bx + 0.08, y_wall, z0 - 0.65),
+                (bx, y_wall, z0 - 0.65), (bx, 0.0, z0 - 0.08), (bx + 0.08, 0.0, z0 - 0.08),
+                (bx + 0.08, 0.08, z0 - 0.08), (bx, 0.08, z0 - 0.08)], C["steel_dk"])
+    b.box(x1 - 0.3, x1 - 0.25, 0.3, 0.35, z0 - 1.4, z0, C["steel_dk"])  # condensate pipe
+
+
+def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
+    """Grated deck on wall brackets with a tile-set railing card; the deck in the
+    railing art sits 1 m below its top."""
+    b.box(x0, x1, -0.45, y_wall, z - 0.1, z, C["rust"], "tex_metal")
+    w, h = piece_size(rail)
+    b.card(x0 - 0.1, x1 + 0.1, z + 1.0 - h * TEXEL_M, z + 1.0, -0.47, rail, "cut")
+    for bx in (x0 + 0.3, x1 - 0.4):
+        b.hull([(bx, y_wall - 0.06, z - 0.9), (bx + 0.06, y_wall - 0.06, z - 0.9), (bx + 0.06, y_wall, z - 0.9),
+                (bx, y_wall, z - 0.9), (bx, -0.4, z - 0.12), (bx + 0.06, -0.4, z - 0.12),
+                (bx + 0.06, -0.34, z - 0.12), (bx, -0.34, z - 0.12)], C["rust"])
+    if ladder:
+        lx, lz0, lz1 = ladder
+        b.card(lx - 0.45, lx + 0.45, lz0, lz1 + 0.9, 0.2, "ladder_long", "cut")
+
+
+def skybridge3d(b, x0, x1, z):
+    """Catwalk deck between the buildings: tile-set catwalk cards (deck 0.55 m below
+    their rail tops) in front and behind, struts to the wall, a neon strip under it."""
+    b.box(x0, x1, -0.6, SF, z - 0.3, z, C["steel_dk"], "tex_metal")
+    names = ("catwalk_1", "catwalk_2", "catwalk_ladder", "catwalk_1", "catwalk_3", "catwalk_2")
+    for y, tint in ((-0.62, WHITE), (SF - 0.08, (0.55, 0.55, 0.6))):
+        x = x0 - 0.2
+        i = 0
+        while x < x1 + 0.1:
+            n = names[i % len(names)]
+            w, h = piece_size(n)
+            W = w * TEXEL_M
+            b.card(x, x + W, z + 0.55 - h * TEXEL_M, z + 0.55, y, n, "cut", col=tint)
+            x += W
+            i += 1
+    x = x0 + 1.5
+    while x < x1:
+        b.hull([(x, SF - 0.06, z - 1.6), (x + 0.08, SF - 0.06, z - 1.6), (x + 0.08, SF, z - 1.6),
+                (x, SF, z - 1.6), (x, -0.5, z - 0.3), (x + 0.08, -0.5, z - 0.3),
+                (x + 0.08, -0.44, z - 0.3), (x, -0.44, z - 0.3)], C["steel_dk"])
+        x += 3.2
+    x = x0 + 2.0
+    i = 0
+    while x < x1 - 2.5:
+        b.box(x, x + 2.2, -0.63, -0.6, z - 0.26, z - 0.18, C["n_pink"] if i % 2 == 0 else C["n_cyan"], "neon")
+        x += 4.5
+        i += 1
+
+
+def street_lamp3d(b, x, y=-0.25):
+    b.box(x - 0.14, x + 0.14, y - 0.14, y + 0.14, 0.0, 0.35, C["steel_dk"])
+    b.cyl((x, y, 1.75), 0.06, 3.4, "z", C["steel_dk"], 6)
+    b.box(x - 0.04, x + 0.62, y - 0.04, y + 0.04, 3.28, 3.36, C["steel_dk"])
+    b.box(x + 0.3, x + 0.78, y - 0.13, y + 0.13, 3.14, 3.3, C["steel"])
+    b.box(x + 0.34, x + 0.74, y - 0.11, y + 0.11, 3.11, 3.14, C["n_warm"], "neon")
+    b.lamp(x + 0.55, y - 0.5, 2.8, "ffc46b", 7.0, 1.3)
+
+
+def sign(b, piece, cx, zb, y, light_hex, scale=1.0):
+    """A glowing sign from the tile set on a dark backing board, lighting the wall."""
+    w, h = piece_size(piece)
+    W, H = w * TEXEL_M * scale, h * TEXEL_M * scale
+    b.card(cx - W / 2, cx + W / 2, zb, zb + H, y, piece, "glow")
+    b.lamp(cx, y - 0.9, zb + H / 2, light_hex, 6.0, 1.2)
+
+
+def decal(b, piece, cx, zb, y, scale=1.0):
+    w, h = piece_size(piece)
+    W, H = w * TEXEL_M * scale, h * TEXEL_M * scale
+    b.card(cx - W / 2, cx + W / 2, zb, zb + H, y, piece, "cut")
+
+
+def prop_card(b, piece, cx, y=-0.3, scale=1.0, back=None, depth=0.6):
+    """A street prop: tile-set front on a solid body, so it reads as an object."""
+    w, h = piece_size(piece)
+    W, H = w * TEXEL_M * scale, h * TEXEL_M * scale
+    b.box(cx - W / 2 + 0.1, cx + W / 2 - 0.1, y + 0.02, y + depth, 0.0, H * 0.8, back or C["wood"])
+    b.card(cx - W / 2, cx + W / 2, 0.0, H, y, piece, "cut")
 
 
 def dress_yard(b):
@@ -674,9 +959,9 @@ def dress_shaft_and_exit(b):
 
 def build_set(layout):
     b = Builder("cinder_ward")
-    zones_2d = [(X(z["x0"]), X(z["x1"])) for z in layout.get("zones_2d", [])]
+    art_zones = [(X(z["x0"]), X(z["x1"])) for z in layout.get("art_zones", [])]
     for s in layout["solids"]:
-        build_solid(b, s, zones_2d)
+        build_solid(b, s, art_zones)
     dress_street(b)
     dress_yard(b)
     dress_tunnel(b)
@@ -718,24 +1003,28 @@ KIT = {
 def make_materials():
     mats = {}
     for name, emit in [("lit", False), ("neon", True)] + [(f"tex_{t}", False) for t in TEXTURES]:
-        m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
-        m.use_nodes = True
-        nt = m.node_tree
-        nt.nodes.clear()
-        out = nt.nodes.new("ShaderNodeOutputMaterial")
-        attr = nt.nodes.new("ShaderNodeVertexColor")
-        attr.layer_name = "Col"
-        if emit:
-            sh = nt.nodes.new("ShaderNodeEmission")
-            nt.links.new(attr.outputs["Color"], sh.inputs["Color"])
-            nt.links.new(sh.outputs["Emission"], out.inputs["Surface"])
-        else:
-            sh = nt.nodes.new("ShaderNodeBsdfPrincipled")
-            nt.links.new(attr.outputs["Color"], sh.inputs["Base Color"])
-            sh.inputs["Roughness"].default_value = 0.9
-            nt.links.new(sh.outputs["BSDF"], out.inputs["Surface"])
-        mats[name] = m
+        mats[name] = make_material(name, emit)
     return mats
+
+
+def make_material(name, emit):
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    attr = nt.nodes.new("ShaderNodeVertexColor")
+    attr.layer_name = "Col"
+    if emit:
+        sh = nt.nodes.new("ShaderNodeEmission")
+        nt.links.new(attr.outputs["Color"], sh.inputs["Color"])
+        nt.links.new(sh.outputs["Emission"], out.inputs["Surface"])
+    else:
+        sh = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        nt.links.new(attr.outputs["Color"], sh.inputs["Base Color"])
+        sh.inputs["Roughness"].default_value = 0.9
+        nt.links.new(sh.outputs["BSDF"], out.inputs["Surface"])
+    return m
 
 
 def clear_scene():

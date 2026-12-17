@@ -7,8 +7,9 @@ baked in). This script:
   2. scales every sheet down so one art pixel is one pixel (cells become 40 px),
   3. writes 2x versions (one art pixel = 2 game pixels, cells 80 px, which
      matches the 72 px heroes) as named pieces in assets/tiles/cinder_ward/,
-  4. writes 1x tileable textures for the 3D buildings in
-     assets/textures/cinder_ward/,
+  4. writes every piece at 1x into assets/textures/cinder_ward/ (with alpha,
+     for the textured 3D set: cutout cards, glowing signs, fitted panels),
+     plus opaque tileable textures for walls, pavement, kerb and road,
   5. writes pieces.json with each piece's size and opaque bounding box.
 
     python tools/slice_cinder_tiles.py      (needs Pillow and numpy)
@@ -71,6 +72,8 @@ PIECES = {
     "awning_teal": ("street", 5, 3, 1, 1),
     "awning_cloth": ("street", 6, 3, 1, 1),
     "awning_red": ("street", 7, 3, 1, 1),
+    "canopy_orange": ("street", 4, 3, 1, 0.55),
+    "canopy_teal": ("street", 5, 3, 1, 0.55),
     "lanterns": ("street", 8, 3, 2, 1),
     "pipes": ("street", 0, 4, 4, 2),
     "ac_1": ("street", 4, 4, 1, 1),
@@ -108,12 +111,15 @@ PIECES = {
     "rivet_plate": ("industrial", 0, 0, 1, 1),
 }
 
-# 3D building textures (1x art pixels): name: piece.
+# Opaque tiling textures for the 3D set (1x art pixels): name: (piece, rows or None).
 TEXTURES = {
-    "brick": "brick_wall",
-    "concrete": "concrete_wall",
-    "metal": "rivet_plate",
-    "corrugated": "corrugated_sheet",
+    "brick": ("brick_wall", None),
+    "concrete": ("concrete_wall", None),
+    "metal": ("rivet_plate", None),
+    "corrugated": ("corrugated_sheet", None),
+    "asphalt": ("asphalt_puddles", None),
+    "paving": ("curb_a", (0, 12)),
+    "kerb": ("curb_a", (12, 22)),
 }
 
 
@@ -165,17 +171,19 @@ def main():
     manifest = {}
     art = {}
     for name, (sheet, c, r, w, h) in PIECES.items():
-        a = sheets[sheet][r * CELL:(r + h) * CELL, c * CELL:(c + w) * CELL]
+        a = sheets[sheet][round(r * CELL):round((r + h) * CELL), round(c * CELL):round((c + w) * CELL)]
         art[name] = a
         img = Image.fromarray(a, "RGBA")
         bbox = img.getbbox() or (0, 0, 1, 1)
         img = img.crop(bbox)
+        img.save(os.path.join(TEX, f"{name}.png"))
         img.resize((img.width * GAME_SCALE, img.height * GAME_SCALE), Image.NEAREST).save(
             os.path.join(OUT, f"{name}.png"))
         manifest[name] = {"size": [img.width * GAME_SCALE, img.height * GAME_SCALE],
                           "cell_offset": [bbox[0] * GAME_SCALE, bbox[1] * GAME_SCALE]}
-    for tex, piece in TEXTURES.items():
-        img = Image.fromarray(art[piece], "RGBA")
+    for tex, (piece, rows) in TEXTURES.items():
+        a = art[piece] if rows is None else art[piece][rows[0]:rows[1]]
+        img = Image.fromarray(a, "RGBA")
         img = img.crop(img.getbbox())
         # Textures must be opaque: fill any holes with the average colour.
         a = np.asarray(img).astype(np.int32)
