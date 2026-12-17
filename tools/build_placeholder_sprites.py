@@ -62,7 +62,6 @@ TROOPER_ANIMS = {
 
 JOBS = [
     # (kind, id, source sheet, frame-data file, key in it, anims, scale)
-    ("heroes", "renji", "games/sprites/renji.png", "streets_heroes.json", "renji", HERO_ANIMS, 0.5),
     ("heroes", "sakura", "games/sprites/sakura.png", "streets_heroes.json", "sakura", HERO_ANIMS, 0.5),
     ("enemies", "trooper", "games/streets/assets/enemies/s1_trooper.png", "streets_enemies.json", "s1_trooper", TROOPER_ANIMS, 0.4),
 ]

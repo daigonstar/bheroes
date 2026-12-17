@@ -1,0 +1,381 @@
+{
+  "id": "renji",
+  "output": "assets/heroes/renji",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    108
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "renji_01_locomotion.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 10,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "idle_to_run",
+            "frames": 3,
+            "fps": 20
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 10,
+            "fps": 15,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "run_stop",
+            "frames": 4,
+            "fps": 20
+          }
+        ],
+        [
+          {
+            "name": "turn",
+            "frames": 3,
+            "fps": 20
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_02_air_ledges.png",
+      "ref": [
+        1,
+        7
+      ],
+      "rows": [
+        [
+          {
+            "name": "jump_squat",
+            "frames": 2,
+            "fps": 30
+          },
+          {
+            "name": "rise",
+            "frames": 2,
+            "fps": 12,
+            "loop": true
+          },
+          {
+            "name": "apex",
+            "frames": 2,
+            "fps": 12,
+            "loop": true
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 12,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "land",
+            "frames": 3,
+            "fps": 20
+          },
+          {
+            "name": "hard_land",
+            "frames": 5,
+            "fps": 15
+          }
+        ],
+        [
+          {
+            "name": "ledge_grab",
+            "frames": 3,
+            "fps": 12,
+            "align": "row"
+          },
+          {
+            "name": "drop_through",
+            "frames": 3,
+            "fps": 15,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "climb_up",
+            "frames": 6,
+            "fps": 15,
+            "align": "row"
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_03_ground_attacks.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "light1",
+            "frames": 6,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "light2",
+            "frames": 6,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "light3",
+            "frames": 9,
+            "fps": 20
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 11,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "rising",
+            "frames": 9,
+            "fps": 18
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_04_air_specials.png",
+      "ref": [
+        3,
+        7
+      ],
+      "rows": [
+        [
+          {
+            "name": "air1",
+            "frames": 5,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "air2",
+            "frames": 6,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "falling_ember",
+            "frames": 8,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "flame_dash",
+            "frames": 8,
+            "fps": 20
+          }
+        ],
+        [
+          {
+            "name": "rising_flame",
+            "frames": 9,
+            "fps": 18,
+            "align": "row"
+          }
+        ]
+      ],
+      "scale_fix": 0.686
+    },
+    {
+      "file": "renji_05_defence.png",
+      "ref": [
+        3,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "block",
+            "frames": 2,
+            "fps": 8,
+            "loop": true
+          },
+          {
+            "name": "block_hit",
+            "frames": 3,
+            "fps": 20
+          }
+        ],
+        [
+          {
+            "name": "parry",
+            "frames": 5,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "ember_counter",
+            "frames": 7,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "dodge",
+            "frames": 6,
+            "fps": 24
+          }
+        ]
+      ],
+      "scale_fix": 0.91
+    },
+    {
+      "file": "renji_06_damage.png",
+      "ref": [
+        2,
+        4
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 3,
+            "fps": 15
+          },
+          {
+            "name": "air_hurt",
+            "frames": 3,
+            "fps": 15
+          }
+        ],
+        [
+          {
+            "name": "knockdown",
+            "frames": 6,
+            "fps": 15,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "get_up",
+            "frames": 5,
+            "fps": 15
+          }
+        ],
+        [
+          {
+            "name": "death",
+            "frames": 8,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_07_super.png",
+      "ref": [
+        1,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "super",
+            "frames": 9,
+            "fps": 15
+          }
+        ],
+        [
+          {
+            "name": "super",
+            "frames": 9,
+            "fps": 15
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_08_field_crew.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "interact",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "use_item",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "pick_up",
+            "frames": 4,
+            "fps": 15
+          },
+          {
+            "name": "tag_out",
+            "frames": 4,
+            "fps": 15,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "tag_in",
+            "frames": 8,
+            "fps": 18,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "victory",
+            "frames": 10,
+            "fps": 10
+          }
+        ]
+      ]
+    }
+  ]
+}
