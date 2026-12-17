@@ -1,7 +1,7 @@
 # Renji prototype
 
 First playable build of Beacon Heroes. The main scene is now the [Cinder Ward blockout](cinder_ward_blockout.md), a 3 to 5 minute level with a low-poly 3D set. This page covers the hero, combat and equipment systems, first built for Renji in one test room with a training
-dummy and an Archon Syndicate trooper. All art is **placeholder**, cut from the
+dummy and an Archon Syndicate trooper. Renji uses his new full sheet (see [Renji's sheet](#renjis-sheet) below); the rest of the art is **placeholder**, cut from the
 old Lodestone sheets in `references/lodestone-beacon/`.
 
 ![Renji's light combo on the dummy](images/prototype-2_combo.png)
@@ -82,6 +82,7 @@ scripts/combat/            AttackData, HitInfo, Hurtbox, Combat (hit queries)
 scripts/core/              SpriteSheet loader, GameFeel (hit-stop, shake, sparks)
 tests/smoke_test.tscn      headless test that plays the room
 tools/build_placeholder_sprites.py   cuts the old sheets into the new layout
+tools/pack_hero_sheets.py            packs generated hero sheets (Renji) into the game layout
 ```
 
 ### Hero switching
@@ -127,12 +128,44 @@ like; just update the numbers. Animation names the hero scene uses: `idle`,
 `run`, `rise`, `apex`, `fall`, `land`, `hurt`, `knockdown`, plus whatever the
 moveset names (`light`, `sweep`, `special`, `heavy`, `special2`, `air` today).
 
-Characters are about 60 px tall on the 640x360 screen (the old sheets at half
-size). Draw the new sheets at the size they'll show in game, rather than
+Placeholder characters are about 60 px tall on the 640x360 screen (the old sheets at half
+size); new heroes are 72 px, like Renji. Draw the new sheets at the size they'll show in game, rather than
 large and scaled down, to get the cleanest pixels.
 
-`tools/build_placeholder_sprites.py` rebuilds the placeholder sheets from the
+`tools/build_placeholder_sprites.py` rebuilds the placeholder sheets (Sakura and the trooper) from the
 references (needs Python and Pillow). It isn't needed for new art.
+
+### Renji's sheet
+
+Renji is 72 px tall in 160x112 cells, feet at (80, 108): 41 animations, 239
+frames, one 32-colour palette. The sources are eight Nano Banana 3 sheets in
+`art_source/heroes/renji/` (locomotion, air and ledges, ground attacks, air
+attacks and specials, defence, damage, the Ashfall super, field and crew),
+generated from the prompts in the project files. `manifest.json` next to them
+lists every row: animation names, frame counts, fps, loop, and how each one is
+aligned.
+
+To rebuild after changing or regenerating a source sheet:
+
+```
+pip install pillow numpy scipy
+python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json --debug /tmp/renji_debug
+```
+
+The script finds each sprite on the loose sheet, checks the count in every row
+against the manifest (and stops if one is off), scales each sheet so a standing
+pose is 72 px, puts the torso centre on the anchor and the feet on the ground
+line, snaps everything to one palette and writes `assets/heroes/renji/sheet.png`
+and `anims.json`. `--debug` saves an overlay per source sheet with a numbered
+box on every sprite it found. If a reference pose gives the wrong size, set
+`scale_fix` on that sheet in the manifest. `align: "row"` keeps a frame's height
+within its row (climbs, knockdowns, leaps); the default puts the feet on the
+ground line.
+
+The prototype plays idle, run, the jump set, land, the light chain, heavy,
+rising launcher, two air slashes, hurt and knockdown. The rest (Flame Dash,
+rising flame, falling ember, block and parry, dodge, ledges, death, super,
+field and crew moves) are in the sheet, ready for their gameplay.
 
 ### Co-op later
 

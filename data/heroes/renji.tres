@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_8ssjd"]
 [ext_resource type="Texture2D" path="res://assets/heroes/renji/portrait.png" id="2_58xd6"]
@@ -8,7 +8,7 @@
 resource_name = "light"
 script = ExtResource("1_8ssjd")
 damage = 6
-hitbox = Rect2(6, -44, 42, 30)
+hitbox = Rect2(7, -53, 50, 36)
 knockback = Vector2(70, -20)
 hitstun = 0.28
 hitstop = 0.05
@@ -16,37 +16,43 @@ shake = 0.8
 lunge = 40.0
 next_light = &"light2"
 next_heavy = &"heavy"
-cancel_frame = 1
+cancel_frame = 4
+animation = &"light1"
+active_start = 3
+active_end = 4
 
 [sub_resource type="Resource" id="Resource_f5kd6"]
 resource_name = "light2"
 script = ExtResource("1_8ssjd")
 id = &"light2"
-animation = &"sweep"
+animation = &"light2"
 damage = 7
-hitbox = Rect2(4, -30, 48, 26)
-active_end = 2
+hitbox = Rect2(5, -36, 58, 31)
+active_end = 3
 knockback = Vector2(80, -20)
 hitstop = 0.05
 shake = 1.0
 lunge = 60.0
 next_light = &"light3"
 next_heavy = &"heavy"
+active_start = 2
+cancel_frame = 4
 
 [sub_resource type="Resource" id="Resource_rpsto"]
 resource_name = "light3"
 script = ExtResource("1_8ssjd")
 id = &"light3"
-animation = &"special"
+animation = &"light3"
 damage = 12
-hitbox = Rect2(0, -46, 58, 36)
-active_end = 2
+hitbox = Rect2(0, -55, 70, 43)
+active_end = 4
 knockback = Vector2(200, -170)
 hitstun = 0.5
 launches = true
 hitstop = 0.09
 shake = 2.5
 lunge = 190.0
+active_start = 2
 
 [sub_resource type="Resource" id="Resource_elcqa"]
 resource_name = "heavy"
@@ -54,47 +60,66 @@ script = ExtResource("1_8ssjd")
 id = &"heavy"
 animation = &"heavy"
 damage = 16
-hitbox = Rect2(4, -58, 54, 50)
-active_start = 2
-active_end = 3
+hitbox = Rect2(5, -70, 65, 60)
+active_start = 5
+active_end = 7
 knockback = Vector2(230, -90)
 hitstun = 0.45
 hitstop = 0.1
 shake = 3.0
 lunge = 90.0
 next_heavy = &"rising"
-cancel_frame = 3
+cancel_frame = 8
 
 [sub_resource type="Resource" id="Resource_nerde"]
 resource_name = "rising"
 script = ExtResource("1_8ssjd")
 id = &"rising"
-animation = &"special2"
+animation = &"rising"
 damage = 12
-hitbox = Rect2(-4, -76, 46, 70)
-active_end = 2
+hitbox = Rect2(-5, -91, 55, 84)
+active_end = 4
 knockback = Vector2(40, -320)
 hitstun = 0.6
 launches = true
 hitstop = 0.08
 shake = 2.0
 lunge = 30.0
+active_start = 3
 
 [sub_resource type="Resource" id="Resource_8h8ax"]
 resource_name = "air"
 script = ExtResource("1_8ssjd")
 id = &"air"
-animation = &"air"
+animation = &"air1"
 damage = 8
-hitbox = Rect2(-6, -52, 50, 46)
-active_end = 2
+hitbox = Rect2(-7, -62, 60, 55)
+active_end = 3
 knockback = Vector2(90, -60)
 hitstop = 0.05
 shake = 1.0
+airborne = true
+active_start = 2
+next_light = &"air2"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="Resource_air2r"]
+resource_name = "air2"
+script = ExtResource("1_8ssjd")
+id = &"air2"
+animation = &"air2"
+damage = 9
+hitbox = Rect2(-4, -60, 60, 60)
+active_start = 2
+active_end = 3
+knockback = Vector2(110, -40)
+hitstop = 0.06
+shake = 1.2
 airborne = true
 
 [resource]
 script = ExtResource("3_4jlsk")
 accent = Color(1, 0.5176471, 0.14901961, 1)
 portrait = ExtResource("2_58xd6")
-moves = Array[ExtResource("1_8ssjd")]([SubResource("Resource_m3yrm"), SubResource("Resource_f5kd6"), SubResource("Resource_rpsto"), SubResource("Resource_elcqa"), SubResource("Resource_nerde"), SubResource("Resource_8h8ax")])
+body_size = Vector2(18, 54)
+moves = Array[ExtResource("1_8ssjd")]([SubResource("Resource_m3yrm"), SubResource("Resource_f5kd6"), SubResource("Resource_rpsto"), SubResource("Resource_elcqa"), SubResource("Resource_nerde"), SubResource("Resource_8h8ax"), SubResource("Resource_air2r")])
