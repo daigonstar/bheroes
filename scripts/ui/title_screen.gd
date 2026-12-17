@@ -20,6 +20,7 @@ enum State { INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
 const MUSIC_PATHS := ["res://assets/music/title_theme.ogg", "res://assets/music/title_theme.mp3", "res://assets/music/title_theme.wav"]
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
+const FOREGROUND_OFFSET_X := -80.0
 const SFX_PATHS := {&"move": "res://assets/sfx/ui_move.wav", &"accept": "res://assets/sfx/ui_accept.wav", &"back": "res://assets/sfx/ui_back.wav"}
 const FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
 const RENJI_SHEET := preload("res://assets/heroes/renji/sheet.png")
@@ -303,16 +304,17 @@ func _update_camera() -> void:
 
 ## A 2D rooftop in the foreground with Renji on the ledge, watching the light.
 func _draw_foreground() -> void:
-	if _foreground_tex:
-		foreground.draw_texture(_foreground_tex, Vector2.ZERO)
-	else:
-		_draw_placeholder_rooftop()
-	# Bottom vignette so the menu reads over the street.
+	# Vignettes first so the 2D art in front stays at full strength.
 	var top := Color(0, 0, 0, 0)
 	var bot := Color(0.02, 0.015, 0.04, 0.85)
 	foreground.draw_polygon(PackedVector2Array([Vector2(0, 200), Vector2(640, 200), Vector2(640, 360), Vector2(0, 360)]), PackedColorArray([top, top, bot, bot]))
 	var vtop := Color(0.02, 0.015, 0.04, 0.6)
 	foreground.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(640, 0), Vector2(640, 90), Vector2(0, 90)]), PackedColorArray([vtop, vtop, top, top]))
+	if _foreground_tex:
+		# Shifted left so Renji stands clear of the menu.
+		foreground.draw_texture(_foreground_tex, Vector2(FOREGROUND_OFFSET_X, 0))
+	else:
+		_draw_placeholder_rooftop()
 
 
 func _draw_placeholder_rooftop() -> void:
@@ -365,19 +367,21 @@ func _draw_ui() -> void:
 func _draw_band(y: float, h: float) -> void:
 	var clear := Color(INK, 0.0)
 	var solid := Color(INK, 0.78)
-	var inner := PackedVector2Array([Vector2(200, y), Vector2(440, y), Vector2(440, y + h), Vector2(200, y + h)])
-	ui.draw_colored_polygon(inner, solid)
-	ui.draw_polygon(PackedVector2Array([Vector2(120, y), Vector2(200, y), Vector2(200, y + h), Vector2(120, y + h)]), PackedColorArray([clear, solid, solid, clear]))
-	ui.draw_polygon(PackedVector2Array([Vector2(440, y), Vector2(520, y), Vector2(520, y + h), Vector2(440, y + h)]), PackedColorArray([solid, clear, clear, solid]))
-	ui.draw_rect(Rect2(200, y, 240, 1), Color(AMBER, 0.35))
-	ui.draw_rect(Rect2(200, y + h - 1, 240, 1), Color(AMBER, 0.35))
+	ui.draw_colored_polygon(PackedVector2Array([Vector2(250, y), Vector2(390, y), Vector2(390, y + h), Vector2(250, y + h)]), solid)
+	ui.draw_polygon(PackedVector2Array([Vector2(205, y), Vector2(250, y), Vector2(250, y + h), Vector2(205, y + h)]), PackedColorArray([clear, solid, solid, clear]))
+	ui.draw_polygon(PackedVector2Array([Vector2(390, y), Vector2(435, y), Vector2(435, y + h), Vector2(390, y + h)]), PackedColorArray([solid, clear, clear, solid]))
+	ui.draw_rect(Rect2(250, y, 140, 1), Color(AMBER, 0.35))
+	ui.draw_rect(Rect2(250, y + h - 1, 140, 1), Color(AMBER, 0.35))
 
 
 func _draw_logo(center: Vector2) -> void:
 	var lit_all := state != State.INTRO
 	if _logo_tex:
 		var a := 1.0 if lit_all else clampf((state_time - 0.6) / 1.2, 0.0, 1.0)
-		ui.draw_texture(_logo_tex, (center - _logo_tex.get_size() * 0.5).round(), Color(1, 1, 1, a))
+		var pos := (center - _logo_tex.get_size() * 0.5).round() + Vector2(0, 6)
+		ui.draw_texture(_logo_tex, pos, Color(1, 1, 1, a))
+		var sub_a := 1.0 if lit_all else clampf((state_time - 2.3) / 0.5, 0.0, 1.0)
+		_text_centered("SEASON ONE", Vector2(center.x, pos.y + _logo_tex.get_size().y + 12), 8, Color(DIM, sub_a))
 		return
 	var word := "BEACON"
 	var size := 40
