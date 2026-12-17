@@ -1,9 +1,10 @@
 class_name Street2D
 extends Node2D
-## The 2D part of a detailed 3D zone (Noodle Street): only the foreground,
-## plus the light the 2D heroes need.
-##  - Foreground: cables overhead and dark street clutter along the bottom
-##    edge, from Robb's tile set, scrolling faster than the play plane.
+## The 2D part of a detailed 3D zone: only the foreground, plus the light the
+## 2D heroes need.
+##  - Foreground: things overhead and dark clutter along the bottom edge, from
+##    Robb's tile set, scrolling faster than the play plane. Each style
+##    (street, yard, tunnel, rooftop) picks its own pieces.
 ##  - Lights: a PointLight2D for every 3D lamp near the play plane, so heroes
 ##    and enemies pick up the same colours as the walls; soft cones under the
 ##    street lamps.
@@ -13,7 +14,19 @@ const PPM := 40.0
 ## Only lamps this close to the play plane (metres) light the 2D layer.
 const LAMP_DEPTH := 2.0
 
+@export var x_start := -64.0
 @export var x_end := 1500.0
+## Which set of foreground pieces to use: street, yard, tunnel or rooftop.
+@export var style := "street"
+## Floor height of the zone (game pixels); foreground pieces sit around it.
+@export var ground := 0.0
+
+const STYLES := {
+	"street": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "debris", "fence_chain", "crates"]},
+	"yard": {"top": ["cables_a", "cables_b"], "bottom": ["fence_barbed", "crates", "debris", "insulators_b"]},
+	"tunnel": {"top": ["pipe_run", "tunnel_cables", "cables_hang"], "bottom": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"]},
+	"rooftop": {"top": [], "bottom": ["parapet_a", "cabinets", "smoke_vent", "parapet_b"]},
+}
 
 var lamps: Array = []
 
@@ -38,7 +51,7 @@ func _build_lights() -> void:
 			continue
 		var p := l.global_position
 		var at := Vector2(p.x * PPM, -p.y * PPM)
-		if absf(p.z) > LAMP_DEPTH or at.x < -100 or at.x > x_end + 100:
+		if absf(p.z) > LAMP_DEPTH or at.x < x_start - 60 or at.x >= x_end + 60:
 			continue
 		var light := PointLight2D.new()
 		light.texture = _light_tex
@@ -69,36 +82,32 @@ func _build_foreground() -> void:
 	fg.scroll_scale = Vector2(1.25, 1.1)
 	fg.z_index = 20
 	add_child(fg)
+	var pieces: Dictionary = STYLES.get(style, STYLES["street"])
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 11
-	# cables overhead
-	var x := -40.0
-	while x < x_end * 1.25:
-		var spr := _sprite("cables_a" if rng.randf() < 0.5 else "cables_b")
-		spr.position = Vector2(x, rng.randf_range(-310, -230)).round()
+	rng.seed = hash(style)
+	# The foreground layer scrolls 1.25x, so its x range is scaled to match.
+	var fx0 := x_start * 1.25
+	var fx1 := x_end * 1.25
+	var top: Array = pieces["top"]
+	var x := fx0 + rng.randf_range(0, 80)
+	while not top.is_empty() and x < fx1:
+		var spr := _sprite(top[rng.randi() % top.size()])
+		spr.position = Vector2(x, ground * 1.1 + rng.randf_range(-310, -240)).round()
 		spr.flip_h = rng.randf() < 0.5
 		spr.modulate = Color(0.3, 0.28, 0.34)
 		fg.add_child(spr)
 		x += spr.texture.get_width() + rng.randf_range(40, 220)
-	# clutter along the bottom edge, nearly black against the lit street
-	var clutter := ["trash_can", "crates", "debris", "fence_chain", "crates", "trash_can"]
-	x = 120.0
+	var bottom: Array = pieces["bottom"]
+	x = fx0 + 120.0
 	var i := 0
-	while x < x_end * 1.25:
-		var spr := _sprite(clutter[i % clutter.size()])
-		spr.position = Vector2(x, 196 - spr.texture.get_height() * 0.8).round()
+	while x < fx1 - 40.0:
+		var spr := _sprite(bottom[i % bottom.size()])
+		spr.position = Vector2(x, ground * 1.1 + 196 - spr.texture.get_height() * 0.8).round()
 		spr.flip_h = rng.randf() < 0.5
 		spr.modulate = Color(0.16, 0.15, 0.2)
 		fg.add_child(spr)
 		x += rng.randf_range(260, 480)
 		i += 1
-	# A dark building edge where Noodle Street meets the yard hides the seam.
-	var edge := ColorRect.new()
-	edge.color = Color(0.05, 0.045, 0.08)
-	edge.position = Vector2(x_end - 18, -700)
-	edge.size = Vector2(44, 1000)
-	edge.z_index = 15
-	add_child(edge)
 
 
 # ------------------------------------------------------------------ helpers

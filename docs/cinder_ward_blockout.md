@@ -57,6 +57,22 @@ Robb's direction after the 2D test: the environment is 3D and has to look 32-bit
 - **2D foreground.** `scripts/world/street_2d.gd` adds cables overhead and dark clutter along the bottom edge from the 2D tiles, and a `PointLight2D` for every 3D lamp near the play plane, so heroes and enemies are lit by the same colours as the walls. Street lamps also get a soft light cone.
 - **Lighting.** Per-pixel 3D lighting, fog and glow from the `WorldEnvironment`; a `CanvasModulate` night tint on the 2D layer (`ambient` in the zone entry); a cool rim light on heroes and enemies from `hit_flash.gdshader`.
 
+## The rest of the ward: yard, tunnel, shaft and rooftop
+
+The whole level now uses the tile set the same way as Noodle Street. `art_zones` in `layout.json` covers all four stretches (street, yard, tunnel, rooftop), each with its own ground line, and `detailed_solid` builds every collision block in that stretch as textured 3D.
+
+| | |
+|---|---|
+| ![Substation yard](images/cinder_ward/03_yard.png) | ![Gantry catwalks](images/cinder_ward/09_gantry.png) |
+| ![Maglev tunnel](images/cinder_ward/04_tunnel.png) | ![Wrecked mag-van](images/cinder_ward/10_mag_van.png) |
+| ![Service shaft](images/cinder_ward/05_shaft.png) | ![Rooftop relay](images/cinder_ward/06_relay.png) |
+
+- **Substation yard** (`dress_yard3d`): riveted transformers with hazard trim and insulators, fence panels with barbed wire, junction boxes, control panels and cable trays from the industrial sheet. Concrete slab ground.
+- **Maglev tunnel** (`dress_tunnel3d`): arch ribs, tiled walls, vault and hazard doors, graffiti and leak stains, cage and red lamps, rail track and pipe runs along the floor, fluorescent strips in the ceiling. Steps get hazard edges.
+- **Mag-van wreck**: riveted plate body and armour bands, hazard trim, rubble either side, a work lamp over it.
+- **Service shaft** (`dress_shaft3d`) and **rooftop** (`dress_rooftop3d`): framed catwalk platforms, parapets and roof edges, antennas, dishes, tarps, cabinets, smoke vents and the Tesla coils either side of the Beacon relay.
+- Each zone has its own `ambient` tint for the 2D layer, and `street_2d.gd` picks foreground pieces by zone `style`.
+
 ## Change the level
 
 1. Edit `levels/cinder_ward/layout.json` (move a ledge, add a crate). Kinds the Blender script knows (inside an `art_zones` stretch, the street-level kinds are built by that zone's detailed dressing instead): `street`, `wall`, `awning`, `ac`, `balcony`, `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`, `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain concrete block.

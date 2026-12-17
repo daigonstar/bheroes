@@ -39,6 +39,56 @@
    60
   ]
  },
+ "alarm_light": {
+  "cell_offset": [
+   8,
+   12
+  ],
+  "size": [
+   64,
+   68
+  ]
+ },
+ "antenna_a": {
+  "cell_offset": [
+   16,
+   4
+  ],
+  "size": [
+   48,
+   76
+  ]
+ },
+ "antenna_b": {
+  "cell_offset": [
+   14,
+   0
+  ],
+  "size": [
+   52,
+   80
+  ]
+ },
+ "antenna_c": {
+  "cell_offset": [
+   18,
+   6
+  ],
+  "size": [
+   44,
+   74
+  ]
+ },
+ "antenna_d": {
+  "cell_offset": [
+   14,
+   4
+  ],
+  "size": [
+   52,
+   76
+  ]
+ },
  "asphalt_puddles": {
   "cell_offset": [
    0,
@@ -89,6 +139,16 @@
    80
   ]
  },
+ "beacons_red": {
+  "cell_offset": [
+   8,
+   12
+  ],
+  "size": [
+   66,
+   68
+  ]
+ },
  "brick_wall": {
   "cell_offset": [
    0,
@@ -97,6 +157,26 @@
   "size": [
    160,
    80
+  ]
+ },
+ "cabinets": {
+  "cell_offset": [
+   8,
+   32
+  ],
+  "size": [
+   64,
+   48
+  ]
+ },
+ "cable_tray": {
+  "cell_offset": [
+   2,
+   6
+  ],
+  "size": [
+   78,
+   38
   ]
  },
  "cables_a": {
@@ -127,6 +207,16 @@
   "size": [
    80,
    80
+  ]
+ },
+ "cage_lamps": {
+  "cell_offset": [
+   8,
+   2
+  ],
+  "size": [
+   62,
+   42
   ]
  },
  "canopy_orange": {
@@ -187,6 +277,66 @@
   "size": [
    78,
    68
+  ]
+ },
+ "coil_blue": {
+  "cell_offset": [
+   12,
+   6
+  ],
+  "size": [
+   56,
+   74
+  ]
+ },
+ "coil_cyan": {
+  "cell_offset": [
+   12,
+   6
+  ],
+  "size": [
+   56,
+   74
+  ]
+ },
+ "coil_pink": {
+  "cell_offset": [
+   12,
+   6
+  ],
+  "size": [
+   56,
+   74
+  ]
+ },
+ "coil_red": {
+  "cell_offset": [
+   6,
+   6
+  ],
+  "size": [
+   68,
+   74
+  ]
+ },
+ "concrete_cracked": {
+  "cell_offset": [
+   0,
+   2
+  ],
+  "size": [
+   80,
+   76
+  ]
+ },
+ "concrete_slab": {
+  "cell_offset": [
+   4,
+   2
+  ],
+  "size": [
+   76,
+   76
   ]
  },
  "concrete_wall": {
@@ -329,6 +479,76 @@
    72
   ]
  },
+ "dish_a": {
+  "cell_offset": [
+   20,
+   30
+  ],
+  "size": [
+   44,
+   48
+  ]
+ },
+ "dish_b": {
+  "cell_offset": [
+   12,
+   12
+  ],
+  "size": [
+   56,
+   68
+  ]
+ },
+ "dish_c": {
+  "cell_offset": [
+   14,
+   14
+  ],
+  "size": [
+   52,
+   64
+  ]
+ },
+ "door_grey": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   76,
+   64
+  ]
+ },
+ "door_hazard": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   78,
+   64
+  ]
+ },
+ "door_orange": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   78,
+   64
+  ]
+ },
+ "door_vault": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   78,
+   64
+  ]
+ },
  "duct": {
   "cell_offset": [
    10,
@@ -339,6 +559,16 @@
    144
   ]
  },
+ "fence_barbed": {
+  "cell_offset": [
+   0,
+   4
+  ],
+  "size": [
+   80,
+   76
+  ]
+ },
  "fence_chain": {
   "cell_offset": [
    0,
@@ -346,6 +576,16 @@
   ],
   "size": [
    160,
+   76
+  ]
+ },
+ "fence_panel": {
+  "cell_offset": [
+   2,
+   4
+  ],
+  "size": [
+   78,
    76
   ]
  },
@@ -359,6 +599,36 @@
    74
   ]
  },
+ "fluoro": {
+  "cell_offset": [
+   6,
+   2
+  ],
+  "size": [
+   64,
+   22
+  ]
+ },
+ "fluoro_warm": {
+  "cell_offset": [
+   6,
+   2
+  ],
+  "size": [
+   66,
+   26
+  ]
+ },
+ "girder": {
+  "cell_offset": [
+   0,
+   20
+  ],
+  "size": [
+   78,
+   60
+  ]
+ },
  "girders": {
   "cell_offset": [
    0,
@@ -367,6 +637,76 @@
   "size": [
    160,
    160
+  ]
+ },
+ "graffiti_a": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   76,
+   64
+  ]
+ },
+ "graffiti_b": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   76,
+   64
+  ]
+ },
+ "graffiti_c": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   78,
+   64
+  ]
+ },
+ "hazard_edge": {
+  "cell_offset": [
+   4,
+   10
+  ],
+  "size": [
+   76,
+   44
+  ]
+ },
+ "hazard_frame": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   78,
+   80
+  ]
+ },
+ "insulators_a": {
+  "cell_offset": [
+   6,
+   4
+  ],
+  "size": [
+   72,
+   76
+  ]
+ },
+ "insulators_b": {
+  "cell_offset": [
+   14,
+   4
+  ],
+  "size": [
+   66,
+   76
   ]
  },
  "junction_a": {
@@ -387,6 +727,26 @@
   "size": [
    80,
    80
+  ]
+ },
+ "junction_box": {
+  "cell_offset": [
+   0,
+   22
+  ],
+  "size": [
+   80,
+   58
+  ]
+ },
+ "junction_spark": {
+  "cell_offset": [
+   0,
+   2
+  ],
+  "size": [
+   80,
+   78
   ]
  },
  "ladder_long": {
@@ -419,6 +779,26 @@
    72
   ]
  },
+ "leak_wall": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   78,
+   60
+  ]
+ },
+ "neon_circuit": {
+  "cell_offset": [
+   6,
+   2
+  ],
+  "size": [
+   74,
+   78
+  ]
+ },
  "neon_frame": {
   "cell_offset": [
    6,
@@ -429,6 +809,56 @@
    80
   ]
  },
+ "panel_ctrl": {
+  "cell_offset": [
+   0,
+   2
+  ],
+  "size": [
+   80,
+   78
+  ]
+ },
+ "panel_valve": {
+  "cell_offset": [
+   0,
+   2
+  ],
+  "size": [
+   80,
+   78
+  ]
+ },
+ "parapet_a": {
+  "cell_offset": [
+   0,
+   12
+  ],
+  "size": [
+   78,
+   68
+  ]
+ },
+ "parapet_b": {
+  "cell_offset": [
+   2,
+   12
+  ],
+  "size": [
+   76,
+   68
+  ]
+ },
+ "pipe_fan": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   78,
+   46
+  ]
+ },
  "pipe_frame": {
   "cell_offset": [
    10,
@@ -437,6 +867,16 @@
   "size": [
    140,
    68
+  ]
+ },
+ "pipe_run": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   76,
+   42
   ]
  },
  "pipes": {
@@ -459,6 +899,16 @@
    106
   ]
  },
+ "plate_frame": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   80,
+   78
+  ]
+ },
  "puddle_decals": {
   "cell_offset": [
    8,
@@ -467,6 +917,16 @@
   "size": [
    144,
    66
+  ]
+ },
+ "radar": {
+  "cell_offset": [
+   8,
+   24
+  ],
+  "size": [
+   66,
+   54
   ]
  },
  "rail_bars_a": {
@@ -489,6 +949,16 @@
    68
   ]
  },
+ "rail_bumper": {
+  "cell_offset": [
+   2,
+   6
+  ],
+  "size": [
+   78,
+   72
+  ]
+ },
  "rail_mesh_a": {
   "cell_offset": [
    0,
@@ -509,6 +979,16 @@
    68
   ]
  },
+ "rail_track": {
+  "cell_offset": [
+   0,
+   6
+  ],
+  "size": [
+   78,
+   60
+  ]
+ },
  "rain": {
   "cell_offset": [
    30,
@@ -517,6 +997,16 @@
   "size": [
    272,
    72
+  ]
+ },
+ "red_lamps": {
+  "cell_offset": [
+   8,
+   2
+  ],
+  "size": [
+   62,
+   46
   ]
  },
  "rivet_plate": {
@@ -529,6 +1019,26 @@
    78
   ]
  },
+ "roof_edge": {
+  "cell_offset": [
+   2,
+   8
+  ],
+  "size": [
+   76,
+   72
+  ]
+ },
+ "roof_stairs": {
+  "cell_offset": [
+   2,
+   10
+  ],
+  "size": [
+   70,
+   68
+  ]
+ },
  "roof_zigzag": {
   "cell_offset": [
    0,
@@ -537,6 +1047,46 @@
   "size": [
    320,
    54
+  ]
+ },
+ "rubble_a": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   78,
+   52
+  ]
+ },
+ "rubble_b": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   78,
+   52
+  ]
+ },
+ "rubble_c": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   76,
+   52
+  ]
+ },
+ "rubble_d": {
+  "cell_offset": [
+   2,
+   28
+  ],
+  "size": [
+   60,
+   20
   ]
  },
  "scaffold": {
@@ -639,6 +1189,16 @@
    72
   ]
  },
+ "smoke_vent": {
+  "cell_offset": [
+   8,
+   12
+  ],
+  "size": [
+   64,
+   68
+  ]
+ },
  "stairs_down": {
   "cell_offset": [
    0,
@@ -679,6 +1239,16 @@
    108
   ]
  },
+ "tarp": {
+  "cell_offset": [
+   0,
+   2
+  ],
+  "size": [
+   78,
+   78
+  ]
+ },
  "trash_can": {
   "cell_offset": [
    10,
@@ -687,6 +1257,126 @@
   "size": [
    60,
    50
+  ]
+ },
+ "tunnel_arch": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   158,
+   78
+  ]
+ },
+ "tunnel_cables": {
+  "cell_offset": [
+   2,
+   2
+  ],
+  "size": [
+   158,
+   58
+  ]
+ },
+ "tunnel_catwalk": {
+  "cell_offset": [
+   0,
+   10
+  ],
+  "size": [
+   78,
+   50
+  ]
+ },
+ "tunnel_catwalk_ladder": {
+  "cell_offset": [
+   2,
+   10
+  ],
+  "size": [
+   76,
+   68
+  ]
+ },
+ "tunnel_junction": {
+  "cell_offset": [
+   10,
+   2
+  ],
+  "size": [
+   68,
+   58
+  ]
+ },
+ "tunnel_pipes": {
+  "cell_offset": [
+   2,
+   12
+  ],
+  "size": [
+   70,
+   48
+  ]
+ },
+ "tunnel_wall_a": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   158,
+   78
+  ]
+ },
+ "tunnel_wall_b": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   158,
+   78
+  ]
+ },
+ "vent_grille": {
+  "cell_offset": [
+   0,
+   18
+  ],
+  "size": [
+   80,
+   60
+  ]
+ },
+ "warn_wall": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   78,
+   64
+  ]
+ },
+ "xbrace": {
+  "cell_offset": [
+   0,
+   2
+  ],
+  "size": [
+   80,
+   78
+  ]
+ },
+ "xframe": {
+  "cell_offset": [
+   2,
+   0
+  ],
+  "size": [
+   76,
+   80
   ]
  }
 }

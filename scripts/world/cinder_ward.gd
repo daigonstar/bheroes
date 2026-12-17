@@ -124,7 +124,10 @@ func _build_art_zones() -> void:
 	for z in layout.get("art_zones", []):
 		var street := Street2D.new()
 		street.name = "Street2D"
+		street.x_start = float(z["x0"])
 		street.x_end = float(z["x1"])
+		street.style = String(z.get("style", "street"))
+		street.ground = float(z.get("ground", 0.0))
 		street.lamps = ward.lamps if ward else []
 		add_child(street)
 		move_child(street, level_root.get_index())
