@@ -1,0 +1,617 @@
+path,kind,width,height,frames,fps,seconds,kb,notes
+games/bgm/bgm_arena.mp3,music,,,,,173.7,2036,
+games/bgm/bgm_bomber.mp3,music,,,,,115.1,1349,
+games/bgm/bgm_boss.mp3,music,,,,,173.1,2029,
+games/bgm/bgm_cards.mp3,music,,,,,180.7,2118,
+games/bgm/bgm_cinder.mp3,music,,,,,182.0,2133,
+games/bgm/bgm_foundry.mp3,music,,,,,165.2,1937,
+games/bgm/bgm_lobby.mp3,music,,,,,177.7,2083,
+games/bgm/bgm_lobby_bomber.mp3,music,,,,,173.9,2038,
+games/bgm/bgm_lobby_brawl.mp3,music,,,,,170.7,2001,
+games/bgm/bgm_lobby_fighter.mp3,music,,,,,179.0,2098,
+games/bgm/bgm_lobby_streets.mp3,music,,,,,164.3,1926,
+games/bgm/bgm_select.mp3,music,,,,,174.4,2044,
+games/bgm/bgm_shrine.mp3,music,,,,,168.3,1973,
+games/bgm/bgm_timescar.mp3,music,,,,,176.6,2070,
+games/bgm/bgm_vault.mp3,music,,,,,176.8,2073,
+games/bgm/bgm_victory.mp3,music,,,,,163.7,1919,
+games/bgm/bgm_voss.mp3,music,,,,,159.8,1874,
+games/bomber/bomber-atlas.png,still image,352,768,,,,92,
+games/bomber/bomber-parts.png,still image,256,3584,,,,52,
+games/bomber/bombs/beacon.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,46,fuse 4; blast 4
+games/bomber/bombs/chrono_bomb.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,63,fuse 4; blast 4
+games/bomber/bombs/crown_bomb.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,62,fuse 4; blast 4
+games/bomber/bombs/cyber.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,55,fuse 4; blast 4
+games/bomber/bombs/kunai.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,62,fuse 5; blast 3
+games/bomber/bombs/magma.png,sprite sheet,400,160,9,"fuse 4.5, 11.1 when about to blow",,55,fuse 5; blast 4
+games/bomber/bombs/sakura.png,sprite sheet,400,160,9,"fuse 4.5, 11.1 when about to blow",,56,fuse 5; blast 4
+games/bomber/bombs/storm_bomb.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,78,fuse 4; blast 4
+games/bomber/bombs/void.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,39,fuse 5; blast 3
+games/bomber/bombs/voss_bomb.png,sprite sheet,400,160,8,"fuse 4.5, 11.1 when about to blow",,70,fuse 4; blast 4
+games/bomber/stages/airship.jpg,background,384,384,,,,41,
+games/bomber/stages/cyber_roof.jpg,background,384,384,,,,50,
+games/bomber/stages/lab.jpg,background,384,384,,,,52,
+games/bomber/stages/military.jpg,background,384,384,,,,35,
+games/bomber/stages/volcano.jpg,background,384,384,,,,60,
+games/brawl/brawl-atlas.png,still image,480,640,,,,227,
+games/brawl/stages/airship.jpg,background,960,540,,,,124,
+games/brawl/stages/cyber_roof.jpg,background,960,540,,,,121,
+games/brawl/stages/lab.jpg,background,960,540,,,,131,
+games/brawl/stages/military.jpg,background,960,540,,,,83,
+games/brawl/stages/volcano.jpg,background,960,540,,,,133,
+games/cards/callout.jpg,still image,2752,1536,,,,698,
+games/cards/card_back.jpg,still image,2752,1536,,,,902,
+games/cards/cards.jpg,still image,2752,1536,,,,1111,
+games/cards/chips.jpg,still image,2752,1536,,,,817,
+games/cards/core_ui.jpg,still image,2752,1536,,,,432,
+games/cards/ignis.jpg,still image,1376,768,,,,123,
+games/cards/portraits.jpg,portrait,2752,1536,,,,690,
+games/cards/props.jpg,still image,2752,1536,,,,619,
+games/cards/table_astrella.jpg,still image,1376,768,,,,144,
+games/cards/table_base.jpg,still image,1376,768,,,,139,
+games/cards/table_chrono.jpg,still image,1376,768,,,,120,
+games/cards/table_kuro.jpg,still image,1376,768,,,,98,
+games/cards/table_renji.jpg,still image,1376,768,,,,149,
+games/cards/table_sakura.jpg,still image,1376,768,,,,131,
+games/cards/table_volt.jpg,still image,1376,768,,,,136,
+games/cosmetics/disc_arcade.png,still image,160,160,,,,39,
+games/cosmetics/disc_boss.png,still image,160,160,,,,33,
+games/cosmetics/disc_chrono.png,still image,160,160,,,,43,
+games/cosmetics/disc_cyber.png,still image,160,160,,,,45,
+games/cosmetics/disc_foundry.png,still image,160,160,,,,44,
+games/cosmetics/disc_sakura.png,still image,160,160,,,,41,
+games/cosmetics/disc_vault.png,still image,160,160,,,,45,
+games/cosmetics/disc_voss.png,still image,160,160,,,,42,
+games/cosmetics/frame_ace.png,still image,160,160,,,,32,
+games/cosmetics/frame_astral.png,still image,160,160,,,,26,
+games/cosmetics/frame_chip.png,still image,160,160,,,,33,
+games/cosmetics/frame_chrono.png,still image,160,160,,,,31,
+games/cosmetics/frame_cyber.png,still image,160,160,,,,25,
+games/cosmetics/frame_ember.png,still image,160,160,,,,28,
+games/cosmetics/frame_royal.png,still image,160,160,,,,31,
+games/cosmetics/frame_sakura.png,still image,160,160,,,,28,
+games/cosmetics/frame_sovereign.png,still image,160,160,,,,29,
+games/cosmetics/frame_velvet.png,still image,160,160,,,,31,
+games/cosmetics/vfx_classic.png,still image,192,192,,,,44,
+games/cosmetics/vfx_glitch.png,still image,192,192,,,,43,
+games/cosmetics/vfx_lightning.png,still image,192,192,,,,50,
+games/cosmetics/vfx_sakura.png,still image,192,192,,,,46,
+games/cosmetics/vfx_solar.png,still image,192,192,,,,56,
+games/cosmetics/vfx_starfall.png,still image,192,192,,,,46,
+games/cosmetics/vfx_void.png,still image,192,192,,,,51,
+games/fighter/ASTRELLA-SPRITE-PROMPTS.md,document,,,,,,12,
+games/fighter/CHRONO-SPRITE-PROMPTS.md,document,,,,,,10,
+games/fighter/COSTUMES-PROMPTS.md,document,,,,,,10,
+games/fighter/IGNIS-SPRITE-PROMPTS.md,document,,,,,,10,
+games/fighter/KURO-SPRITE-PROMPTS.md,document,,,,,,10,
+games/fighter/PROJECTILES-SPRITE-PROMPTS.md,document,,,,,,5,
+games/fighter/RENJI-SPRITE-PROMPTS.md,document,,,,,,9,
+games/fighter/SAKURA-SPRITE-PROMPTS.md,document,,,,,,9,
+games/fighter/STAGES-PROMPTS.md,document,,,,,,9,
+games/fighter/VOLT-SPRITE-PROMPTS.md,document,,,,,,11,
+games/fighter/VOSS-SPRITE-PROMPTS.md,document,,,,,,12,
+games/fighter/preview.html,document,,,,,,15,
+games/fighter/previews/astrella_air_slash.gif,animation preview,534,504,3,9.1,0.33,69,
+games/fighter/previews/astrella_astral_comet.gif,animation preview,612,480,4,10.0,0.4,103,
+games/fighter/previews/astrella_block.gif,animation preview,480,480,1,4.0,0.25,27,
+games/fighter/previews/astrella_celestial_pillar.gif,animation preview,528,519,4,9.1,0.44,112,
+games/fighter/previews/astrella_crouch.gif,animation preview,492,480,1,4.0,0.25,20,
+games/fighter/previews/astrella_crouch_block.gif,animation preview,558,480,1,4.0,0.25,25,
+games/fighter/previews/astrella_heavy.gif,animation preview,600,492,4,8.3,0.48,103,
+games/fighter/previews/astrella_hitstun.gif,animation preview,480,480,2,6.2,0.32,43,
+games/fighter/previews/astrella_idle.gif,animation preview,480,480,4,6.2,0.64,89,
+games/fighter/previews/astrella_intro.gif,animation preview,480,489,2,4.0,0.5,50,
+games/fighter/previews/astrella_jump.gif,animation preview,480,492,3,6.2,0.48,66,
+games/fighter/previews/astrella_knockdown.gif,animation preview,558,480,1,4.0,0.25,16,
+games/fighter/previews/astrella_launched.gif,animation preview,510,480,1,6.2,0.16,22,
+games/fighter/previews/astrella_light.gif,animation preview,582,480,3,10.0,0.3,73,
+games/fighter/previews/astrella_super_art.gif,animation preview,1038,507,5,8.3,0.6,188,
+games/fighter/previews/astrella_sweep.gif,animation preview,570,480,4,9.1,0.44,83,
+games/fighter/previews/astrella_throw.gif,animation preview,630,480,2,6.2,0.32,51,
+games/fighter/previews/astrella_victory.gif,animation preview,594,480,2,3.0,0.66,51,
+games/fighter/previews/astrella_walk.gif,animation preview,552,480,6,10.0,0.6,132,
+games/fighter/previews/chrono_air_slash.gif,animation preview,570,480,3,9.1,0.33,55,
+games/fighter/previews/chrono_block.gif,animation preview,480,486,1,4.0,0.25,16,
+games/fighter/previews/chrono_crouch.gif,animation preview,480,480,1,4.0,0.25,14,
+games/fighter/previews/chrono_crouch_block.gif,animation preview,480,480,1,4.0,0.25,14,
+games/fighter/previews/chrono_heavy.gif,animation preview,624,480,4,8.3,0.48,79,
+games/fighter/previews/chrono_hitstun.gif,animation preview,480,480,2,6.2,0.32,30,
+games/fighter/previews/chrono_idle.gif,animation preview,480,480,4,6.2,0.64,70,
+games/fighter/previews/chrono_intro.gif,animation preview,480,492,2,4.0,0.5,42,
+games/fighter/previews/chrono_jump.gif,animation preview,528,480,3,6.2,0.48,47,
+games/fighter/previews/chrono_knockdown.gif,animation preview,522,480,1,4.0,0.25,13,
+games/fighter/previews/chrono_launched.gif,animation preview,480,480,1,6.2,0.16,14,
+games/fighter/previews/chrono_light.gif,animation preview,576,480,3,10.0,0.3,55,
+games/fighter/previews/chrono_phase_rewind.gif,animation preview,570,501,4,9.1,0.44,72,
+games/fighter/previews/chrono_super_art.gif,animation preview,672,480,5,8.3,0.6,124,
+games/fighter/previews/chrono_sweep.gif,animation preview,582,480,4,9.1,0.44,62,
+games/fighter/previews/chrono_throw.gif,animation preview,678,480,2,6.2,0.32,40,
+games/fighter/previews/chrono_time_rift.gif,animation preview,630,486,4,10.0,0.4,82,
+games/fighter/previews/chrono_victory.gif,animation preview,588,483,2,3.0,0.66,34,
+games/fighter/previews/chrono_walk.gif,animation preview,480,480,6,10.0,0.6,91,
+games/fighter/previews/ignis_air_slash.gif,animation preview,480,480,3,9.1,0.33,48,
+games/fighter/previews/ignis_block.gif,animation preview,480,480,1,4.0,0.25,15,
+games/fighter/previews/ignis_crouch.gif,animation preview,480,480,1,4.0,0.25,13,
+games/fighter/previews/ignis_crouch_block.gif,animation preview,480,480,1,4.0,0.25,13,
+games/fighter/previews/ignis_heavy.gif,animation preview,480,480,4,8.3,0.48,66,
+games/fighter/previews/ignis_hitstun.gif,animation preview,480,480,2,6.2,0.32,29,
+games/fighter/previews/ignis_idle.gif,animation preview,480,480,4,6.2,0.64,65,
+games/fighter/previews/ignis_inferno_rush.gif,animation preview,582,480,4,10.0,0.4,75,
+games/fighter/previews/ignis_intro.gif,animation preview,480,480,2,4.0,0.5,30,
+games/fighter/previews/ignis_jump.gif,animation preview,480,480,3,6.2,0.48,41,
+games/fighter/previews/ignis_knockdown.gif,animation preview,528,480,1,4.0,0.25,13,
+games/fighter/previews/ignis_launched.gif,animation preview,480,480,1,6.2,0.16,15,
+games/fighter/previews/ignis_light.gif,animation preview,480,480,3,10.0,0.3,51,
+games/fighter/previews/ignis_super_art.gif,animation preview,672,489,5,8.3,0.6,127,
+games/fighter/previews/ignis_sweep.gif,animation preview,516,480,4,9.1,0.44,58,
+games/fighter/previews/ignis_throw.gif,animation preview,480,480,2,6.2,0.32,34,
+games/fighter/previews/ignis_victory.gif,animation preview,480,492,2,3.0,0.66,31,
+games/fighter/previews/ignis_volcano_fist.gif,animation preview,480,495,4,9.1,0.44,66,
+games/fighter/previews/ignis_walk.gif,animation preview,480,480,6,10.0,0.6,87,
+games/fighter/previews/kuro_air_slash.gif,animation preview,522,480,3,9.1,0.33,44,
+games/fighter/previews/kuro_block.gif,animation preview,480,486,1,4.0,0.25,12,
+games/fighter/previews/kuro_crouch.gif,animation preview,480,480,1,4.0,0.25,11,
+games/fighter/previews/kuro_crouch_block.gif,animation preview,480,480,1,4.0,0.25,11,
+games/fighter/previews/kuro_heavy.gif,animation preview,660,480,4,8.3,0.48,61,
+games/fighter/previews/kuro_hitstun.gif,animation preview,480,480,2,6.2,0.32,24,
+games/fighter/previews/kuro_idle.gif,animation preview,480,480,4,6.2,0.64,55,
+games/fighter/previews/kuro_intro.gif,animation preview,480,480,2,4.0,0.5,28,
+games/fighter/previews/kuro_jump.gif,animation preview,528,480,3,6.2,0.48,41,
+games/fighter/previews/kuro_knockdown.gif,animation preview,516,480,1,4.0,0.25,10,
+games/fighter/previews/kuro_launched.gif,animation preview,480,480,1,6.2,0.16,11,
+games/fighter/previews/kuro_light.gif,animation preview,582,480,3,10.0,0.3,42,
+games/fighter/previews/kuro_shadow_blink.gif,animation preview,636,489,4,9.1,0.44,62,
+games/fighter/previews/kuro_shuriken_fan.gif,animation preview,564,480,4,10.0,0.4,58,
+games/fighter/previews/kuro_super_art.gif,animation preview,588,495,5,8.3,0.6,104,
+games/fighter/previews/kuro_sweep.gif,animation preview,582,480,4,9.1,0.44,52,
+games/fighter/previews/kuro_throw.gif,animation preview,498,480,2,6.2,0.32,26,
+games/fighter/previews/kuro_victory.gif,animation preview,480,480,2,3.0,0.66,27,
+games/fighter/previews/kuro_walk.gif,animation preview,480,480,6,10.0,0.6,72,
+games/fighter/previews/renji_air_slash.gif,animation preview,522,480,3,9.1,0.33,51,
+games/fighter/previews/renji_block.gif,animation preview,480,486,1,4.0,0.25,14,
+games/fighter/previews/renji_crouch.gif,animation preview,480,480,1,4.0,0.25,13,
+games/fighter/previews/renji_crouch_block.gif,animation preview,480,480,1,4.0,0.25,13,
+games/fighter/previews/renji_flame_dash.gif,animation preview,576,480,4,10.0,0.4,71,
+games/fighter/previews/renji_heavy.gif,animation preview,630,480,4,8.3,0.48,73,
+games/fighter/previews/renji_hitstun.gif,animation preview,480,480,2,6.2,0.32,28,
+games/fighter/previews/renji_idle.gif,animation preview,480,480,4,6.2,0.64,62,
+games/fighter/previews/renji_intro.gif,animation preview,534,480,2,4.0,0.5,27,
+games/fighter/previews/renji_jump.gif,animation preview,528,480,3,6.2,0.48,45,
+games/fighter/previews/renji_knockdown.gif,animation preview,522,480,1,4.0,0.25,11,
+games/fighter/previews/renji_launched.gif,animation preview,480,480,1,6.2,0.16,13,
+games/fighter/previews/renji_light.gif,animation preview,648,480,3,10.0,0.3,50,
+games/fighter/previews/renji_rising_ember.gif,animation preview,480,495,4,9.1,0.44,69,
+games/fighter/previews/renji_super_art.gif,animation preview,630,507,5,8.3,0.6,120,
+games/fighter/previews/renji_sweep.gif,animation preview,552,480,4,9.1,0.44,56,
+games/fighter/previews/renji_throw.gif,animation preview,588,480,2,6.2,0.32,32,
+games/fighter/previews/renji_victory.gif,animation preview,582,480,2,3.0,0.66,30,
+games/fighter/previews/renji_walk.gif,animation preview,480,480,6,10.0,0.6,84,
+games/fighter/previews/sakura_air_slash.gif,animation preview,558,492,3,9.1,0.33,62,
+games/fighter/previews/sakura_block.gif,animation preview,480,483,1,4.0,0.25,19,
+games/fighter/previews/sakura_blossom_spiral.gif,animation preview,564,504,4,9.1,0.44,84,
+games/fighter/previews/sakura_crouch.gif,animation preview,480,480,1,4.0,0.25,17,
+games/fighter/previews/sakura_crouch_block.gif,animation preview,480,480,1,4.0,0.25,17,
+games/fighter/previews/sakura_heavy.gif,animation preview,660,486,4,8.3,0.48,92,
+games/fighter/previews/sakura_hitstun.gif,animation preview,480,480,2,6.2,0.32,34,
+games/fighter/previews/sakura_idle.gif,animation preview,480,480,4,6.2,0.64,73,
+games/fighter/previews/sakura_intro.gif,animation preview,516,480,2,4.0,0.5,36,
+games/fighter/previews/sakura_jump.gif,animation preview,534,480,3,6.2,0.48,57,
+games/fighter/previews/sakura_knockdown.gif,animation preview,534,480,1,4.0,0.25,13,
+games/fighter/previews/sakura_launched.gif,animation preview,480,480,1,6.2,0.16,18,
+games/fighter/previews/sakura_light.gif,animation preview,672,480,3,10.0,0.3,63,
+games/fighter/previews/sakura_sakura_wave.gif,animation preview,702,480,4,10.0,0.4,99,
+games/fighter/previews/sakura_super_art.gif,animation preview,642,552,5,8.3,0.6,155,
+games/fighter/previews/sakura_sweep.gif,animation preview,678,480,4,9.1,0.44,77,
+games/fighter/previews/sakura_throw.gif,animation preview,624,480,2,6.2,0.32,44,
+games/fighter/previews/sakura_victory.gif,animation preview,588,480,3,3.0,0.99,62,
+games/fighter/previews/sakura_walk.gif,animation preview,480,480,6,10.0,0.6,109,
+games/fighter/previews/vfx_astrella_comet_impact.gif,animation preview,336,324,2,8.3,0.24,25,
+games/fighter/previews/vfx_astrella_comet_travel.gif,animation preview,424,320,2,10.0,0.2,28,
+games/fighter/previews/vfx_block_spark.gif,animation preview,320,320,1,6.2,0.16,10,
+games/fighter/previews/vfx_chrono_rift_impact.gif,animation preview,364,342,2,8.3,0.24,28,
+games/fighter/previews/vfx_chrono_rift_travel.gif,animation preview,348,346,3,10.0,0.3,43,
+games/fighter/previews/vfx_hit_spark.gif,animation preview,320,320,1,6.2,0.16,11,
+games/fighter/previews/vfx_kuro_shuriken_impact.gif,animation preview,320,320,1,8.3,0.12,8,
+games/fighter/previews/vfx_kuro_shuriken_travel.gif,animation preview,336,320,2,14.3,0.14,14,
+games/fighter/previews/vfx_sakura_wave_impact.gif,animation preview,328,320,2,8.3,0.24,22,
+games/fighter/previews/vfx_sakura_wave_travel.gif,animation preview,332,320,3,10.0,0.3,32,
+games/fighter/previews/vfx_volt_arc_impact.gif,animation preview,356,336,1,8.3,0.12,19,
+games/fighter/previews/vfx_volt_arc_travel.gif,animation preview,428,320,2,12.5,0.16,29,
+games/fighter/previews/vfx_voss_lance_impact.gif,animation preview,516,496,2,8.3,0.24,59,
+games/fighter/previews/vfx_voss_lance_travel.gif,animation preview,568,320,2,12.5,0.16,28,
+games/fighter/previews/volt_air_slash.gif,animation preview,516,480,3,9.1,0.33,57,
+games/fighter/previews/volt_arc_pulse.gif,animation preview,636,480,4,10.0,0.4,76,
+games/fighter/previews/volt_block.gif,animation preview,480,480,1,4.0,0.25,15,
+games/fighter/previews/volt_crouch.gif,animation preview,480,480,1,4.0,0.25,14,
+games/fighter/previews/volt_crouch_block.gif,animation preview,480,480,1,4.0,0.25,15,
+games/fighter/previews/volt_heavy.gif,animation preview,498,480,4,8.3,0.48,80,
+games/fighter/previews/volt_hitstun.gif,animation preview,480,480,2,6.2,0.32,31,
+games/fighter/previews/volt_idle.gif,animation preview,480,498,4,6.2,0.64,66,
+games/fighter/previews/volt_intro.gif,animation preview,480,486,2,4.0,0.5,32,
+games/fighter/previews/volt_jump.gif,animation preview,480,528,3,6.2,0.48,51,
+games/fighter/previews/volt_knockdown.gif,animation preview,522,480,1,4.0,0.25,13,
+games/fighter/previews/volt_launched.gif,animation preview,480,480,1,6.2,0.16,15,
+games/fighter/previews/volt_light.gif,animation preview,534,498,3,10.0,0.3,56,
+games/fighter/previews/volt_super_art.gif,animation preview,666,480,5,8.3,0.6,104,
+games/fighter/previews/volt_sweep.gif,animation preview,552,480,4,9.1,0.44,64,
+games/fighter/previews/volt_throw.gif,animation preview,546,480,2,6.2,0.32,36,
+games/fighter/previews/volt_valkyrie_rise.gif,animation preview,480,543,4,9.1,0.44,71,
+games/fighter/previews/volt_victory.gif,animation preview,480,480,2,3.0,0.66,31,
+games/fighter/previews/volt_walk.gif,animation preview,480,480,6,10.0,0.6,95,
+games/fighter/previews/voss_air_slash.gif,animation preview,480,480,3,9.1,0.33,40,
+games/fighter/previews/voss_block.gif,animation preview,480,480,1,4.0,0.25,18,
+games/fighter/previews/voss_crouch.gif,animation preview,480,480,1,4.0,0.25,12,
+games/fighter/previews/voss_crouch_block.gif,animation preview,486,480,1,4.0,0.25,15,
+games/fighter/previews/voss_heavy.gif,animation preview,570,480,4,8.3,0.48,56,
+games/fighter/previews/voss_hitstun.gif,animation preview,480,480,2,6.2,0.32,26,
+games/fighter/previews/voss_idle.gif,animation preview,480,480,4,6.2,0.64,53,
+games/fighter/previews/voss_intro.gif,animation preview,480,480,2,4.0,0.5,37,
+games/fighter/previews/voss_jump.gif,animation preview,480,480,3,6.2,0.48,39,
+games/fighter/previews/voss_knockdown.gif,animation preview,516,480,1,4.0,0.25,9,
+games/fighter/previews/voss_launched.gif,animation preview,480,480,1,6.2,0.16,12,
+games/fighter/previews/voss_light.gif,animation preview,618,480,3,10.0,0.3,41,
+games/fighter/previews/voss_loom_spire.gif,animation preview,546,507,4,9.1,0.44,80,
+games/fighter/previews/voss_phase_lance.gif,animation preview,600,480,4,10.0,0.4,63,
+games/fighter/previews/voss_super_art.gif,animation preview,1038,495,5,8.3,0.6,146,
+games/fighter/previews/voss_sweep.gif,animation preview,540,480,4,9.1,0.44,47,
+games/fighter/previews/voss_throw.gif,animation preview,552,480,2,6.2,0.32,33,
+games/fighter/previews/voss_victory.gif,animation preview,480,480,2,3.0,0.66,27,
+games/fighter/previews/voss_walk.gif,animation preview,480,480,6,10.0,0.6,70,
+games/fighter/sprites/astrella_frames.json,frame data,,,,,,12,
+games/fighter/sprites/astrella_move.png,sprite sheet,1024,576,20,see notes,,562,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/astrella_normals.png,sprite sheet,1024,576,16,see notes,,499,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/astrella_specials.png,sprite sheet,1024,576,17,see notes,,712,astral_comet 4 @ 10; celestial_pillar 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/chrono_frames.json,frame data,,,,,,12,
+games/fighter/sprites/chrono_move.png,sprite sheet,1024,576,20,see notes,,378,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/chrono_normals.png,sprite sheet,1024,576,16,see notes,,364,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/chrono_specials.png,sprite sheet,1024,576,17,see notes,,452,time_rift 4 @ 10; phase_rewind 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/ignis_frames.json,frame data,,,,,,12,
+games/fighter/sprites/ignis_move.png,sprite sheet,1024,576,20,see notes,,324,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/ignis_normals.png,sprite sheet,1024,576,16,see notes,,292,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/ignis_specials.png,sprite sheet,1024,576,17,see notes,,355,inferno_rush 4 @ 10; volcano_fist 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/kuro_frames.json,frame data,,,,,,11,
+games/fighter/sprites/kuro_move.png,sprite sheet,1024,576,20,see notes,,323,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/kuro_normals.png,sprite sheet,1024,576,16,see notes,,319,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/kuro_specials.png,sprite sheet,1024,576,17,see notes,,422,shuriken_fan 4 @ 10; shadow_blink 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/projectiles_core.png,sprite sheet,1024,576,22,see notes,,936,sakura_wave_travel 3 @ 10; sakura_wave_impact 2 @ 8; kuro_shuriken_travel 2 @ 14; kuro_shuriken_impact 1 @ 8; volt_arc_travel 2 @ 12; volt_arc_impact 1 @ 8; chrono_rift_travel 3 @ 10; chrono_rift_impact 2 @ 8; astrella_comet_travel 2 @ 10; astrella_comet_impact 2 @ 8; hit_spark 1 @ 6; block_spark 1 @ 6
+games/fighter/sprites/renji_frames.json,frame data,,,,,,12,
+games/fighter/sprites/renji_move.png,sprite sheet,1024,576,20,see notes,,329,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/renji_normals.png,sprite sheet,1024,576,16,see notes,,334,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/renji_specials.png,sprite sheet,1024,576,17,see notes,,409,flame_dash 4 @ 10; rising_ember 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/renji_walk.json,frame data,,,,,,1,
+games/fighter/sprites/renji_walk.png,sprite sheet,1184,140,8,10,,110,walk 8 @ 10 (smoother trial cycle; data in renji_walk.json)
+games/fighter/sprites/renji_walk_keyframe.png,still image,1280,720,,,,28,
+games/fighter/sprites/renji_walk_preview.gif,animation preview,444,420,8,10.0,0.8,109,
+games/fighter/sprites/sakura_frames.json,frame data,,,,,,12,
+games/fighter/sprites/sakura_move.png,sprite sheet,1024,576,20,see notes,,395,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/sakura_normals.png,sprite sheet,1024,576,16,see notes,,391,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/sakura_specials.png,sprite sheet,1024,576,18,see notes,,478,sakura_wave 4 @ 10; blossom_spiral 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 3 @ 3
+games/fighter/sprites/vfx_frames.json,frame data,,,,,,7,
+games/fighter/sprites/volt_frames.json,frame data,,,,,,11,
+games/fighter/sprites/volt_move.png,sprite sheet,1024,576,20,see notes,,354,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/volt_normals.png,sprite sheet,1024,576,16,see notes,,346,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/volt_specials.png,sprite sheet,1024,576,17,see notes,,343,arc_pulse 4 @ 10; valkyrie_rise 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/voss_frames.json,frame data,,,,,,11,
+games/fighter/sprites/voss_move.png,sprite sheet,1024,576,20,see notes,,326,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/voss_normals.png,sprite sheet,1024,576,16,see notes,,301,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/voss_projectile.png,sprite sheet,1024,576,4,see notes,,358,voss_lance_travel 2 @ 12; voss_lance_impact 2 @ 8
+games/fighter/sprites/voss_specials.png,sprite sheet,1024,576,17,see notes,,498,phase_lance 4 @ 10; loom_spire 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/astrella_move.png,sprite sheet,1024,576,20,see notes,,524,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/astrella_normals.png,sprite sheet,1024,576,16,see notes,,455,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/astrella_specials.png,sprite sheet,1024,576,17,see notes,,634,astral_comet 4 @ 10; celestial_pillar 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/chrono_move.png,sprite sheet,1024,576,20,see notes,,330,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/chrono_normals.png,sprite sheet,1024,576,16,see notes,,319,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/chrono_specials.png,sprite sheet,1024,576,17,see notes,,414,time_rift 4 @ 10; phase_rewind 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/ignis_move.png,sprite sheet,1024,576,20,see notes,,328,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/ignis_normals.png,sprite sheet,1024,576,16,see notes,,296,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/ignis_specials.png,sprite sheet,1024,576,17,see notes,,355,inferno_rush 4 @ 10; volcano_fist 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/kuro_move.png,sprite sheet,1024,576,20,see notes,,335,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/kuro_normals.png,sprite sheet,1024,576,16,see notes,,326,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/kuro_specials.png,sprite sheet,1024,576,17,see notes,,420,shuriken_fan 4 @ 10; shadow_blink 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/renji_move.png,sprite sheet,1024,576,20,see notes,,320,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/renji_normals.png,sprite sheet,1024,576,16,see notes,,290,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/renji_specials.png,sprite sheet,1024,576,17,see notes,,362,flame_dash 4 @ 10; rising_ember 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/sakura_move.png,sprite sheet,1024,576,20,see notes,,405,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/sakura_normals.png,sprite sheet,1024,576,16,see notes,,390,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/sakura_specials.png,sprite sheet,1024,576,18,see notes,,464,sakura_wave 4 @ 10; blossom_spiral 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 3 @ 3
+games/fighter/sprites/skins/beach/volt_move.png,sprite sheet,1024,576,20,see notes,,332,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/volt_normals.png,sprite sheet,1024,576,16,see notes,,317,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/volt_specials.png,sprite sheet,1024,576,17,see notes,,351,arc_pulse 4 @ 10; valkyrie_rise 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/beach/voss_move.png,sprite sheet,1024,576,20,see notes,,298,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/beach/voss_normals.png,sprite sheet,1024,576,16,see notes,,278,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/beach/voss_specials.png,sprite sheet,1024,576,17,see notes,,451,phase_lance 4 @ 10; loom_spire 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/cyber/astrella_move.png,sprite sheet,1024,576,20,see notes,,503,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/astrella_normals.png,sprite sheet,1024,576,16,see notes,,456,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/astrella_specials.png,sprite sheet,1024,576,17,see notes,,646,astral_comet 4 @ 10; celestial_pillar 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/cyber/chrono_move.png,sprite sheet,1024,576,20,see notes,,355,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/chrono_normals.png,sprite sheet,1024,576,16,see notes,,331,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/chrono_specials.png,sprite sheet,1024,576,17,see notes,,432,time_rift 4 @ 10; phase_rewind 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/cyber/ignis_move.png,sprite sheet,1024,576,20,see notes,,361,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/ignis_normals.png,sprite sheet,1024,576,16,see notes,,325,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/ignis_specials.png,sprite sheet,1024,576,17,see notes,,380,inferno_rush 4 @ 10; volcano_fist 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/cyber/kuro_move.png,sprite sheet,1024,576,20,see notes,,332,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/kuro_normals.png,sprite sheet,1024,576,16,see notes,,324,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/kuro_specials.png,sprite sheet,1024,576,17,see notes,,420,shuriken_fan 4 @ 10; shadow_blink 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/cyber/renji_move.png,sprite sheet,1024,576,20,see notes,,375,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/renji_normals.png,sprite sheet,1024,576,16,see notes,,286,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/renji_specials.png,sprite sheet,1024,576,17,see notes,,360,flame_dash 4 @ 10; rising_ember 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/cyber/sakura_move.png,sprite sheet,1024,576,20,see notes,,426,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/sakura_normals.png,sprite sheet,1024,576,16,see notes,,369,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/sakura_specials.png,sprite sheet,1024,576,18,see notes,,460,sakura_wave 4 @ 10; blossom_spiral 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 3 @ 3
+games/fighter/sprites/skins/cyber/volt_move.png,sprite sheet,1024,576,20,see notes,,367,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/cyber/volt_normals.png,sprite sheet,1024,576,16,see notes,,400,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/cyber/volt_specials.png,sprite sheet,1024,576,17,see notes,,410,arc_pulse 4 @ 10; valkyrie_rise 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/festival/astrella_move.png,sprite sheet,1024,576,20,see notes,,492,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/astrella_normals.png,sprite sheet,1024,576,16,see notes,,436,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/astrella_specials.png,sprite sheet,1024,576,17,see notes,,596,astral_comet 4 @ 10; celestial_pillar 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/festival/chrono_move.png,sprite sheet,1024,576,20,see notes,,354,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/chrono_normals.png,sprite sheet,1024,576,16,see notes,,335,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/chrono_specials.png,sprite sheet,1024,576,17,see notes,,432,time_rift 4 @ 10; phase_rewind 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/festival/ignis_move.png,sprite sheet,1024,576,20,see notes,,347,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/ignis_normals.png,sprite sheet,1024,576,16,see notes,,314,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/ignis_specials.png,sprite sheet,1024,576,17,see notes,,368,inferno_rush 4 @ 10; volcano_fist 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/festival/kuro_move.png,sprite sheet,1024,576,20,see notes,,342,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/kuro_normals.png,sprite sheet,1024,576,16,see notes,,327,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/kuro_specials.png,sprite sheet,1024,576,17,see notes,,415,shuriken_fan 4 @ 10; shadow_blink 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/festival/renji_move.png,sprite sheet,1024,576,20,see notes,,351,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/renji_normals.png,sprite sheet,1024,576,16,see notes,,336,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/renji_specials.png,sprite sheet,1024,576,17,see notes,,404,flame_dash 4 @ 10; rising_ember 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/festival/sakura_move.png,sprite sheet,1024,576,20,see notes,,450,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/sakura_normals.png,sprite sheet,1024,576,16,see notes,,412,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/sakura_specials.png,sprite sheet,1024,576,18,see notes,,478,sakura_wave 4 @ 10; blossom_spiral 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 3 @ 3
+games/fighter/sprites/skins/festival/volt_move.png,sprite sheet,1024,576,20,see notes,,366,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/festival/volt_normals.png,sprite sheet,1024,576,16,see notes,,345,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/festival/volt_specials.png,sprite sheet,1024,576,17,see notes,,374,arc_pulse 4 @ 10; valkyrie_rise 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/astrella_move.png,sprite sheet,1024,576,20,see notes,,489,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/astrella_normals.png,sprite sheet,1024,576,16,see notes,,434,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/astrella_specials.png,sprite sheet,1024,576,17,see notes,,607,astral_comet 4 @ 10; celestial_pillar 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/chrono_move.png,sprite sheet,1024,576,20,see notes,,349,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/chrono_normals.png,sprite sheet,1024,576,16,see notes,,341,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/chrono_specials.png,sprite sheet,1024,576,17,see notes,,421,time_rift 4 @ 10; phase_rewind 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/ignis_move.png,sprite sheet,1024,576,20,see notes,,331,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/ignis_normals.png,sprite sheet,1024,576,16,see notes,,306,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/ignis_specials.png,sprite sheet,1024,576,17,see notes,,365,inferno_rush 4 @ 10; volcano_fist 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/kuro_move.png,sprite sheet,1024,576,20,see notes,,336,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/kuro_normals.png,sprite sheet,1024,576,16,see notes,,332,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/kuro_specials.png,sprite sheet,1024,576,17,see notes,,418,shuriken_fan 4 @ 10; shadow_blink 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/renji_move.png,sprite sheet,1024,576,20,see notes,,325,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/renji_normals.png,sprite sheet,1024,576,16,see notes,,301,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/renji_specials.png,sprite sheet,1024,576,17,see notes,,362,flame_dash 4 @ 10; rising_ember 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/sakura_move.png,sprite sheet,1024,576,20,see notes,,382,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/sakura_normals.png,sprite sheet,1024,576,16,see notes,,368,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/sakura_specials.png,sprite sheet,1024,576,18,see notes,,449,sakura_wave 4 @ 10; blossom_spiral 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 3 @ 3
+games/fighter/sprites/skins/streetwear/volt_move.png,sprite sheet,1024,576,20,see notes,,339,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/volt_normals.png,sprite sheet,1024,576,16,see notes,,336,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/volt_specials.png,sprite sheet,1024,576,17,see notes,,356,arc_pulse 4 @ 10; valkyrie_rise 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/streetwear/voss_move.png,sprite sheet,1024,576,20,see notes,,343,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/streetwear/voss_normals.png,sprite sheet,1024,576,16,see notes,,309,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/streetwear/voss_specials.png,sprite sheet,1024,576,17,see notes,,489,phase_lance 4 @ 10; loom_spire 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/ultimate/astrella_move.png,sprite sheet,1024,576,20,see notes,,715,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/astrella_normals.png,sprite sheet,1024,576,16,see notes,,602,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/astrella_specials.png,sprite sheet,1024,576,17,see notes,,696,astral_comet 4 @ 10; celestial_pillar 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/ultimate/chrono_move.png,sprite sheet,1024,576,20,see notes,,503,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/chrono_normals.png,sprite sheet,1024,576,16,see notes,,425,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/chrono_specials.png,sprite sheet,1024,576,17,see notes,,529,time_rift 4 @ 10; phase_rewind 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/ultimate/ignis_move.png,sprite sheet,1024,576,20,see notes,,349,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/ignis_normals.png,sprite sheet,1024,576,16,see notes,,314,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/ignis_specials.png,sprite sheet,1024,576,17,see notes,,375,inferno_rush 4 @ 10; volcano_fist 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/ultimate/kuro_move.png,sprite sheet,1024,576,20,see notes,,337,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/kuro_normals.png,sprite sheet,1024,576,16,see notes,,353,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/kuro_specials.png,sprite sheet,1024,576,17,see notes,,432,shuriken_fan 4 @ 10; shadow_blink 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/ultimate/renji_move.png,sprite sheet,1024,576,20,see notes,,412,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/renji_normals.png,sprite sheet,1024,576,16,see notes,,356,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/renji_specials.png,sprite sheet,1024,576,17,see notes,,411,flame_dash 4 @ 10; rising_ember 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/sprites/skins/ultimate/sakura_move.png,sprite sheet,1024,576,20,see notes,,576,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/sakura_normals.png,sprite sheet,1024,576,16,see notes,,506,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/sakura_specials.png,sprite sheet,1024,576,18,see notes,,570,sakura_wave 4 @ 10; blossom_spiral 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 3 @ 3
+games/fighter/sprites/skins/ultimate/volt_move.png,sprite sheet,1024,576,20,see notes,,461,idle 4 @ 6; walk 6 @ 10; crouch 1 @ 4; crouch_block 1 @ 4; jump 3 @ 6; block 1 @ 4; hitstun 2 @ 6; launched 1 @ 6; knockdown 1 @ 4
+games/fighter/sprites/skins/ultimate/volt_normals.png,sprite sheet,1024,576,16,see notes,,445,light 3 @ 10; heavy 4 @ 8; sweep 4 @ 9; air_slash 3 @ 9; throw 2 @ 6
+games/fighter/sprites/skins/ultimate/volt_specials.png,sprite sheet,1024,576,17,see notes,,449,arc_pulse 4 @ 10; valkyrie_rise 4 @ 9; super_art 5 @ 8; intro 2 @ 4; victory 2 @ 3
+games/fighter/stages/stage_ash_veil_roofs.jpg,background,1024,576,,,,324,
+games/fighter/stages/stage_cinder_ward.jpg,background,1024,576,,,,334,
+games/fighter/stages/stage_dockyard.jpg,background,1024,571,,,,314,
+games/fighter/stages/stage_foundry_pit.jpg,background,1024,576,,,,353,
+games/fighter/stages/stage_kurogane_dojo.jpg,background,1024,576,,,,352,
+games/fighter/stages/stage_lantern_bunker.jpg,background,1024,576,,,,314,
+games/fighter/stages/stage_monorail.jpg,background,1024,571,,,,373,
+games/fighter/stages/stage_the_loom.jpg,background,1024,576,,,,355,
+games/fighter/stages/stage_time_scar.jpg,background,1024,576,,,,347,
+games/fighter/stages/stage_transit_tunnel.jpg,background,1024,571,,,,293,
+games/menu/menu_bomber_bg.jpg,background,1280,720,,,,226,
+games/menu/menu_brawl_bg.jpg,background,1280,720,,,,202,
+games/menu/menu_streets_bg.jpg,background,1280,720,,,,176,
+games/menu/ui_bomber_hud.png,still image,768,419,,,,196,
+games/menu/ui_brawl_hud.png,still image,768,419,,,,125,
+games/menu/ui_hud_kit.png,still image,768,419,,,,205,
+games/menu/ui_menu_kit.png,background,768,419,,,,209,
+games/menu/ui_selectors_kit.png,still image,768,419,,,,111,
+games/menu/ui_shop_bg.jpg,still image,1280,720,,,,146,
+games/menu/kit/arrow_left.png,still image,91,101,,,,10,
+games/menu/kit/arrow_right.png,still image,92,100,,,,10,
+games/menu/kit/btn_cyan.png,still image,467,64,,,,25,
+games/menu/kit/btn_grey.png,still image,467,63,,,,24,
+games/menu/kit/btn_red.png,still image,212,63,,,,12,
+games/menu/kit/go_arrow.png,still image,165,128,,,,21,
+games/menu/kit/header.png,still image,467,102,,,,49,
+games/menu/kit/hud_boss_empty.png,still image,701,124,,,,75,
+games/menu/kit/hud_player_empty.png,still image,439,107,,,,35,
+games/menu/kit/icon_gear.png,still image,99,100,,,,13,
+games/menu/kit/icon_mute.png,still image,99,86,,,,8,
+games/menu/kit/icon_pad.png,still image,124,98,,,,14,
+games/menu/kit/icon_pause.png,still image,90,93,,,,10,
+games/menu/kit/icon_sound.png,still image,99,86,,,,9,
+games/menu/kit/icon_trophy.png,still image,96,101,,,,11,
+games/menu/kit/pu_bomb.png,still image,92,86,,,,16,
+games/menu/kit/pu_boots.png,still image,92,90,,,,17,
+games/menu/kit/pu_chain.png,still image,141,79,,,,21,
+games/menu/kit/pu_fire.png,still image,92,87,,,,13,
+games/menu/kit/pu_glove.png,still image,91,86,,,,17,
+games/menu/kit/pu_remote.png,still image,92,86,,,,14,
+games/menu/kit/pu_shield.png,still image,104,86,,,,18,
+games/menu/kit/pu_skull.png,still image,91,89,,,,16,
+games/menu/kit/sel_cyan.png,still image,159,146,,,,19,
+games/menu/kit/star.png,still image,111,112,,,,17,
+games/menu/kit/warn.png,still image,137,121,,,,19,
+games/portraits/arch_cantor.png,portrait,384,384,,,,201,
+games/portraits/archon_commander.png,portrait,384,384,,,,291,
+games/portraits/astrella.png,portrait,384,384,,,,264,
+games/portraits/chrono.png,portrait,384,384,,,,251,
+games/portraits/exo_captain.png,portrait,384,384,,,,257,
+games/portraits/ignis.png,portrait,384,384,,,,280,
+games/portraits/kuro.png,portrait,384,384,,,,203,
+games/portraits/lantern.png,portrait,384,384,,,,252,
+games/portraits/pyro_juggernaut.png,portrait,384,384,,,,251,
+games/portraits/renji.png,portrait,384,384,,,,237,
+games/portraits/sakura.png,portrait,384,384,,,,294,
+games/portraits/shadow_captain.png,portrait,384,384,,,,207,
+games/portraits/takeda.png,portrait,384,384,,,,265,
+games/portraits/vex.png,portrait,384,384,,,,251,
+games/portraits/volt.png,portrait,384,384,,,,233,
+games/portraits/voss.png,portrait,384,384,,,,253,
+games/sprites/astrella.png,sprite sheet,1138,1498,49,idle 5.6; walk 7.8-9.1,,1339,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/astrella_beach.png,sprite sheet,1138,1498,49,idle 5.6; walk 7.8-9.1,,1287,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/astrella_cyber.png,sprite sheet,1138,1498,49,idle 5.6; walk 7.8-9.1,,1302,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/astrella_legend.png,sprite sheet,1138,1498,49,idle 5.6; walk 7.8-9.1,,1572,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/astrella_street.png,sprite sheet,1138,1498,49,idle 5.6; walk 7.8-9.1,,1212,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/astrella_yukata.png,sprite sheet,1138,1498,49,idle 5.6; walk 7.8-9.1,,1216,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/base_frames_packed.json,frame data,,,,,,8,
+games/sprites/chrono.png,sprite sheet,1112,1448,49,idle 5.6; walk 7.8-9.1,,944,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/chrono_beach.png,sprite sheet,1112,1448,49,idle 5.6; walk 7.8-9.1,,858,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/chrono_cyber.png,sprite sheet,1112,1448,49,idle 5.6; walk 7.8-9.1,,911,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/chrono_legend.png,sprite sheet,1112,1448,49,idle 5.6; walk 7.8-9.1,,1147,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/chrono_street.png,sprite sheet,1112,1448,49,idle 5.6; walk 7.8-9.1,,890,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/chrono_yukata.png,sprite sheet,1112,1448,49,idle 5.6; walk 7.8-9.1,,894,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/ignis.png,sprite sheet,853,1420,49,idle 5.6; walk 7.8-9.1,,775,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/ignis_beach.png,sprite sheet,853,1420,49,idle 5.6; walk 7.8-9.1,,791,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/ignis_cyber.png,sprite sheet,853,1420,49,idle 5.6; walk 7.8-9.1,,864,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/ignis_legend.png,sprite sheet,853,1420,49,idle 5.6; walk 7.8-9.1,,835,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/ignis_street.png,sprite sheet,853,1420,49,idle 5.6; walk 7.8-9.1,,805,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/ignis_yukata.png,sprite sheet,853,1420,49,idle 5.6; walk 7.8-9.1,,829,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/kuro.png,sprite sheet,1133,1403,49,idle 5.6; walk 7.8-9.1,,849,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/kuro_beach.png,sprite sheet,1133,1403,49,idle 5.6; walk 7.8-9.1,,867,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/kuro_cyber.png,sprite sheet,1133,1403,49,idle 5.6; walk 7.8-9.1,,867,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/kuro_legend.png,sprite sheet,1133,1403,49,idle 5.6; walk 7.8-9.1,,902,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/kuro_street.png,sprite sheet,1133,1403,49,idle 5.6; walk 7.8-9.1,,866,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/kuro_yukata.png,sprite sheet,1133,1403,49,idle 5.6; walk 7.8-9.1,,865,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/projectiles_core.png,effect sheet,1024,576,,,,936,
+games/sprites/renji.png,sprite sheet,1109,1442,49,idle 5.6; walk 7.8-9.1,,893,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/renji_beach.png,sprite sheet,1109,1442,49,idle 5.6; walk 7.8-9.1,,786,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/renji_cyber.png,sprite sheet,1109,1442,49,idle 5.6; walk 7.8-9.1,,830,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/renji_legend.png,sprite sheet,1109,1442,49,idle 5.6; walk 7.8-9.1,,954,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/renji_street.png,sprite sheet,1109,1442,49,idle 5.6; walk 7.8-9.1,,792,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/renji_yukata.png,sprite sheet,1109,1442,49,idle 5.6; walk 7.8-9.1,,874,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/sakura.png,sprite sheet,1107,1470,50,idle 5.6; walk 7.8-9.1,,1043,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 3
+games/sprites/sakura_beach.png,sprite sheet,1107,1470,50,idle 5.6; walk 7.8-9.1,,1044,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 3
+games/sprites/sakura_cyber.png,sprite sheet,1107,1470,50,idle 5.6; walk 7.8-9.1,,1040,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 3
+games/sprites/sakura_legend.png,sprite sheet,1107,1470,50,idle 5.6; walk 7.8-9.1,,1286,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 3
+games/sprites/sakura_street.png,sprite sheet,1107,1470,50,idle 5.6; walk 7.8-9.1,,993,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 3
+games/sprites/sakura_yukata.png,sprite sheet,1107,1470,50,idle 5.6; walk 7.8-9.1,,1112,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 3
+games/sprites/takeda.png,sprite sheet,1360,2295,53,idle 5.6; walk 7.8-9.1,,1754,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 4; sweep 5; special2 4; super 5; victory 4
+games/sprites/takeda_defeat.png,sprite sheet,824,206,6,idle 5.6; walk 7.8-9.1,,185,defeat 6
+games/sprites/takeda_hollow.png,sprite sheet,1360,2295,53,idle 5.6; walk 7.8-9.1,,1884,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 4; sweep 5; special2 4; super 5; victory 4
+games/sprites/volt.png,sprite sheet,831,1486,49,idle 5.6; walk 7.8-9.1,,854,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/volt_beach.png,sprite sheet,831,1486,49,idle 5.6; walk 7.8-9.1,,808,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/volt_cyber.png,sprite sheet,831,1486,49,idle 5.6; walk 7.8-9.1,,950,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/volt_legend.png,sprite sheet,831,1486,49,idle 5.6; walk 7.8-9.1,,1003,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/volt_street.png,sprite sheet,831,1486,49,idle 5.6; walk 7.8-9.1,,823,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/volt_yukata.png,sprite sheet,831,1486,49,idle 5.6; walk 7.8-9.1,,873,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/voss.png,sprite sheet,793,1391,49,idle 5.6; walk 7.8-9.1,,858,idle 4; walk 6; light 3; heavy 4; special 4; jump 5; hurt/block 5; air 3; sweep 4; special2 4; super 5; victory 2
+games/sprites/voss_projectile.png,effect sheet,1024,576,,,,358,
+games/sprites/retired-armor/astrella_armor.png,sprite sheet,930,780,15,,,480,idle+walk 7; light 3; heavy 2; special 3
+games/sprites/retired-armor/chrono_armor.png,sprite sheet,898,537,16,,,455,idle+walk 6; light 3; heavy 3; special 4
+games/sprites/retired-armor/ignis_armor.png,sprite sheet,818,547,16,,,519,idle+walk 6; light 4; heavy 3; special 3
+games/sprites/retired-armor/kuro_armor.png,sprite sheet,1192,701,17,,,659,idle+walk 6; light 5; heavy 3; special 3
+games/sprites/retired-armor/renji_armor.png,sprite sheet,905,574,15,,,414,idle+walk 5; light 4; heavy 3; special 3
+games/sprites/retired-armor/sakura_armor.png,sprite sheet,928,709,18,,,501,idle+walk 6; light 5; heavy 4; special 3
+games/sprites/retired-armor/volt_armor.png,sprite sheet,1094,574,15,,,421,idle+walk 6; light 3; heavy 3; special 3
+games/streets/BOSS-ART-PROMPTS.md,document,,,,,,8,
+games/streets/BOSS-SHEET-REDESIGN-PROMPTS.md,document,,,,,,4,
+games/streets/SEASON1-ASSETS-PROMPTS.md,document,,,,,,12,
+games/streets/SPRITE-PROMPTS.md,document,,,,,,11,
+games/streets/assets/backgrounds/s1_cinder_ward_25d.jpg,background,1344,756,,,,790,
+games/streets/assets/backgrounds/s1_dockyard_25d.jpg,background,1344,756,,,,815,
+games/streets/assets/backgrounds/s1_foundry_25d.jpg,background,1344,756,,,,855,
+games/streets/assets/backgrounds/s1_loom_25d.jpg,background,1024,571,,,,379,
+games/streets/assets/backgrounds/s1_monorail_25d.jpg,background,1024,571,,,,366,
+games/streets/assets/backgrounds/s1_rooftops_25d.jpg,background,1024,571,,,,296,
+games/streets/assets/backgrounds/s1_temple_25d.jpg,background,1024,571,,,,359,
+games/streets/assets/backgrounds/s1_time_scar_25d.jpg,background,1024,571,,,,373,
+games/streets/assets/backgrounds/s1_transit_tunnel_25d.jpg,background,1344,756,,,,743,
+games/streets/assets/backgrounds/s1_vault_25d.jpg,background,1024,571,,,,329,
+games/streets/assets/backgrounds/stage1_rooftop_bg.jpg,background,1280,720,,,,185,
+games/streets/assets/backgrounds/stage1_rooftop_floor.jpg,background,1280,720,,,,148,
+games/streets/assets/backgrounds/stage2_volcano_bg.jpg,background,1280,720,,,,196,
+games/streets/assets/backgrounds/stage2_volcano_floor.jpg,background,1280,720,,,,191,
+games/streets/assets/backgrounds/stage3_military_bg.jpg,background,1280,720,,,,209,
+games/streets/assets/backgrounds/stage3_military_floor.jpg,background,1280,720,,,,207,
+games/streets/assets/backgrounds/stage4_lab_bg.jpg,background,1280,720,,,,218,
+games/streets/assets/backgrounds/stage4_lab_floor.jpg,background,1280,720,,,,224,
+games/streets/assets/enemies/s1_boss_bruiser.png,sprite sheet,1360,765,14,walk 7.5,,1300,walk 6; attack (used twice) 4; hurt/fall 4
+games/streets/assets/enemies/s1_boss_choir.png,sprite sheet,1360,765,14,walk 7.5,,886,walk 6; attack (used twice) 4; hurt/fall 4
+games/streets/assets/enemies/s1_boss_pyro.png,sprite sheet,1360,765,14,walk 7.5,,1177,walk 6; attack (used twice) 4; hurt/fall 4
+games/streets/assets/enemies/s1_boss_shinobi.png,sprite sheet,1360,765,14,walk 7.5,,681,walk 6; attack (used twice) 4; hurt/fall 4
+games/streets/assets/enemies/s1_boss_takeda.png,sprite sheet,1024,576,15,walk 7.5,,427,"walk 6; attack (used twice) 5; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/s1_boss_vex.png,sprite sheet,1024,576,15,walk 7.5,,444,"walk 6; attack (used twice) 5; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/s1_bruiser.png,sprite sheet,1024,576,14,walk 7.5,,638,"walk 6; attack (used twice) 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/s1_choir.png,sprite sheet,1024,576,14,walk 7.5,,437,"walk 6; attack (used twice) 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/s1_hollow.png,sprite sheet,1024,576,14,walk 7.5,,414,"walk 6; attack (used twice) 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/s1_shinobi.png,sprite sheet,1024,576,14,walk 7.5,,298,"walk 6; attack (used twice) 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/s1_trooper.png,sprite sheet,1024,576,14,walk 7.5,,394,"walk 6; attack (used twice) 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage1_boss_enforcer.png,sprite sheet,1024,559,14,walk 7.5,,313,"walk 5; attack 1 3; attack 2 3; hurt/fall 3; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage1_sprinter.png,sprite sheet,1024,559,18,walk 7.5,,267,"walk 6; attack 1 4; attack 2 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage1_thug.png,sprite sheet,1024,559,13,walk 7.5,,226,"walk 5; attack 1 3; attack 2 3; hurt/fall 2; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage2_boss_golem.png,sprite sheet,1024,559,14,walk 7.5,,341,"walk 5; attack 1 3; attack 2 3; hurt/fall 3; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage2_magma_hound.png,sprite sheet,1024,559,15,walk 7.5,,413,"walk 5; attack 1 3; attack 2 4; hurt/fall 3; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage2_magma_trooper.png,sprite sheet,1024,559,16,walk 7.5,,276,"walk 6; attack 1 3; attack 2 3; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage3_boss_commander.png,sprite sheet,1024,559,15,walk 7.5,,422,"walk 5; attack 1 3; attack 2 3; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage3_commando.png,sprite sheet,1024,559,14,walk 7.5,,300,"walk 5; attack 1 3; attack 2 3; hurt/fall 3; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage3_riot_trooper.png,sprite sheet,1024,559,18,walk 7.5,,274,"walk 6; attack 1 4; attack 2 4; hurt/fall 4; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage4_boss_dr_apex.png,sprite sheet,1024,559,13,walk 7.5,,400,"walk 5; attack 1 2; attack 2 3; hurt/fall 3; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/enemies/stage4_hazmat.png,sprite sheet,1024,559,15,walk 7.5,,293,walk 7; attack 1 3; attack 2 3; hurt/fall 2
+games/streets/assets/enemies/stage4_mutant.png,sprite sheet,1024,559,16,walk 7.5,,362,"walk 6; attack 1 4; attack 2 3; hurt/fall 3; game plays only the last 3 walk frames, as a 4-step ping-pong"
+games/streets/assets/props/pickups.png,prop sheet,512,512,,,,157,16 cut items
+games/streets/assets/props/s1_props_cinder.png,prop sheet,1024,576,,,,445,12 cut items
+games/streets/assets/props/s1_props_foundry.png,prop sheet,1024,576,,,,541,12 cut items
+games/streets/assets/props/s1_props_loom.png,prop sheet,1024,576,,,,497,12 cut items
+games/streets/assets/props/s1_props_monorail.png,prop sheet,1024,576,,,,547,12 cut items
+games/streets/assets/props/s1_props_shrine.png,prop sheet,1024,571,,,,469,12 cut items
+games/streets/assets/props/stage1_rooftop_props.png,prop sheet,512,512,,,,93,20 cut items
+games/streets/assets/props/stage2_volcano_props.png,prop sheet,512,512,,,,250,16 cut items
+games/streets/assets/props/stage3_military_props.png,prop sheet,512,512,,,,164,16 cut items
+games/streets/assets/props/stage4_lab_props.png,prop sheet,512,512,,,,298,16 cut items
+server-portraits/astrella.png,portrait,256,256,,,,138,
+server-portraits/chrono.png,portrait,256,256,,,,121,
+server-portraits/ignis.png,portrait,256,256,,,,141,
+server-portraits/kuro.png,portrait,256,256,,,,104,
+server-portraits/renji.png,portrait,256,256,,,,119,
+server-portraits/sakura.png,portrait,256,256,,,,147,
+server-portraits/volt.png,portrait,256,256,,,,123,
+server-portraits/voss.png,portrait,256,256,,,,123,
+story/image-prompts-6-12.md,document,,,,,,14,
+story/image-prompts.md,document,,,,,,12,
+story/season-1-episodes-1-5.md,document,,,,,,19,
+story/season-1-episodes-6-12.md,document,,,,,,17,
+story/images/ep10a-two-flames-one-blade.jpg,story art,1024,571,,,,403,
+story/images/ep10b-takeda-goodbye.jpg,story art,1024,571,,,,331,
+story/images/ep11a-spire-assault.jpg,story art,1024,571,,,,421,
+story/images/ep11b-renji-vs-chrono.jpg,story art,1024,571,,,,401,
+story/images/ep12a-kaelen-voss.jpg,story art,1024,571,,,,358,
+story/images/ep12b-shattering-the-loom.jpg,story art,1024,571,,,,413,
+story/images/ep1a-rain-over-cinder-ward.jpg,story art,1024,571,,,,361,
+story/images/ep1b-takeda-hollowing.jpg,story art,1024,571,,,,426,
+story/images/ep2a-kuro-rooftop.jpg,story art,1024,571,,,,372,
+story/images/ep2b-volt-arrival.jpg,story art,1024,571,,,,388,
+story/images/ep3a-glass-choir.jpg,story art,1024,571,,,,342,
+story/images/ep3b-astrella-descent.jpg,story art,1024,571,,,,352,
+story/images/ep4a-dockyard-clash.jpg,story art,1024,571,,,,436,
+story/images/ep4b-ignis-flustered.jpg,story art,1024,571,,,,383,
+story/images/ep5a-time-scar.jpg,story art,1024,571,,,,368,
+story/images/ep5b-chrono-confrontation.jpg,story art,1024,571,,,,399,
+story/images/ep6a-kuro-vs-vex.jpg,story art,1024,571,,,,435,
+story/images/ep6b-breaking-the-collar.jpg,story art,1024,571,,,,366,
+story/images/ep7a-lantern-bunker.jpg,story art,1024,571,,,,364,
+story/images/ep7b-astrella-confronts-lantern.jpg,story art,1024,571,,,,350,
+story/images/ep8a-seraphine-escape.jpg,story art,1024,571,,,,415,
+story/images/ep8b-vault-projection.jpg,story art,1024,571,,,,381,
+story/images/ep9a-cinder-ward-vault.jpg,story art,1024,571,,,,348,
+story/images/ep9b-takeda-hollow-awakens.jpg,story art,1024,571,,,,364,
