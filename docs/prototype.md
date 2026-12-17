@@ -1,6 +1,6 @@
 # Renji prototype
 
-First playable build of Beacon Heroes: Renji in one test room with a training
+First playable build of Beacon Heroes. The main scene is now the [Cinder Ward blockout](cinder_ward_blockout.md), a 3 to 5 minute level with a low-poly 3D set. This page covers the hero, combat and equipment systems, first built for Renji in one test room with a training
 dummy and an Archon Syndicate trooper. All art is **placeholder**, cut from the
 old Lodestone sheets in `references/lodestone-beacon/`.
 
@@ -10,7 +10,7 @@ old Lodestone sheets in `references/lodestone-beacon/`.
 
 1. Install [Godot 4.5](https://godotengine.org/download) (standard build, not .NET).
 2. In the project manager, **Import** and pick `project.godot` at the repo root.
-3. Press **F5**. The test room is the main scene.
+3. Press **F5** to play Cinder Ward. To play the test room, open `scenes/rooms/test_room.tscn` and press **F6**.
 
 ## Controls
 

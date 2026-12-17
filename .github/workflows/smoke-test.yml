@@ -21,3 +21,5 @@ jobs:
         run: timeout 300 ./godot --headless --path . --import || true
       - name: Run smoke test
         run: timeout 300 ./godot --headless --path . res://tests/smoke_test.tscn
+      - name: Run Cinder Ward test
+        run: timeout 300 ./godot --headless --path . res://tests/cinder_ward_test.tscn

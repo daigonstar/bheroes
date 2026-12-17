@@ -18,6 +18,7 @@ const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
 @export var attack_range := 40.0
 @export var attack_cooldown := 1.2
 @export var windup_time := 0.35
+## Seconds before a beaten trooper comes back. Negative: it stays down.
 @export var respawn_time := 3.0
 @export var attack: AttackData
 @export var tint := Color.WHITE
@@ -101,7 +102,10 @@ func _physics_process(delta: float) -> void:
 			_play(&"ko")
 			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
 			sprite.modulate.a = clampf(1.5 - _state_time, 0.0, 1.0) if not passive else 1.0
-			if _state_time >= (1.5 if passive else respawn_time):
+			if not passive and respawn_time < 0.0:
+				if _state_time >= 1.5:
+					queue_free()
+			elif _state_time >= (1.5 if passive else respawn_time):
 				_revive()
 
 	if passive and state == State.IDLE and _since_hit > 1.5 and hp < max_hp:

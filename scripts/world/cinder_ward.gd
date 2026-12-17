@@ -1,0 +1,169 @@
+class_name CinderWardLevel
+extends Node2D
+## Cinder Ward blockout: a playable 5-minute run from the noodle shop, through
+## the transformer yard and the transit tunnel, up the service shaft to the
+## Beacon relay. The solid shapes come from levels/cinder_ward/layout.json,
+## the same file the Blender script builds the 3D set from, so collision and
+## the 3D set always line up. 40 game pixels = 1 metre.
+
+const LAYOUT_PATH := "res://levels/cinder_ward/layout.json"
+const CAMERA_DISTANCE := 12.0
+
+@export var show_collision := false
+
+var layout: Dictionary
+var px_per_metre := 40.0
+var spawn := Vector2.ZERO
+var mission_cleared := false
+var elapsed := 0.0
+var enemies_total := 0
+var enemies_beaten := 0
+var items_total := 0
+var items_found := 0
+
+var _checkpoints: Array = []
+var _zones: Array = []
+var _zone_index := -1
+var _toast_time := 0.0
+var _blocks: Array[SolidBlock] = []
+
+@onready var hero: HeroController = $Hero
+@onready var camera: GameCamera = $Camera
+@onready var camera_3d: Camera3D = $Set3D/Camera3D
+@onready var level_root: Node2D = $Level
+@onready var rain: CPUParticles2D = $Rain/Particles
+@onready var zone_title: Label = $UI/ZoneTitle
+@onready var zone_sub: Label = $UI/ZoneSub
+@onready var clear_panel: Control = $UI/ClearPanel
+@onready var clear_label: Label = $UI/ClearPanel/Text
+
+
+func _ready() -> void:
+	layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
+	px_per_metre = layout.get("px_per_metre", 40.0)
+	_build_solids()
+	_setup_camera()
+	_checkpoints = layout.get("checkpoints", [])
+	_zones = layout.get("zones", [])
+	var s: Array = layout.get("spawn", [80, 0])
+	spawn = Vector2(s[0], s[1])
+	hero.global_position = spawn
+	hero.died.connect(_on_hero_died)
+	camera.target = hero
+	camera.snap_to_target()
+	_setup_rain()
+	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		enemies_total += 1
+		enemy.defeated.connect(func(_e: Node) -> void: enemies_beaten += 1)
+	for pickup in get_tree().get_nodes_in_group(&"cinder_item"):
+		items_total += 1
+	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		if enemy.drop_item != &"":
+			items_total += 1
+	Party.item_received.connect(func(_item: EquipmentData) -> void: items_found += 1)
+	$Relay.body_entered.connect(_on_relay_entered)
+	clear_panel.visible = false
+	zone_title.modulate.a = 0.0
+	zone_sub.modulate.a = 0.0
+	_sync_3d_camera()
+
+
+func _process(delta: float) -> void:
+	if not mission_cleared:
+		elapsed += delta
+	_sync_3d_camera()
+	_update_progress()
+	if _toast_time > 0.0:
+		_toast_time -= delta
+		var a := clampf(minf(_toast_time, 3.2 - _toast_time) * 2.0, 0.0, 1.0)
+		zone_title.modulate.a = a
+		zone_sub.modulate.a = a
+	rain.global_position = camera.get_screen_center_position() + Vector2(-60, -200)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"reset_room"):
+		Engine.time_scale = 1.0
+		Party.reset()
+		get_tree().reload_current_scene()
+	elif event.is_action_pressed(&"debug_hitboxes"):
+		Combat.debug_draw = not Combat.debug_draw
+		set_collision_visible(Combat.debug_draw)
+
+
+func set_collision_visible(on: bool) -> void:
+	for block in _blocks:
+		block.visible = on
+		block.modulate = Color(1, 1, 1, 0.45)
+
+
+func _build_solids() -> void:
+	for s in layout.get("solids", []):
+		var block := SolidBlock.new()
+		block.name = String(s.get("id", "Solid")).to_pascal_case()
+		block.position = Vector2(s["x"], s["y"])
+		block.size = Vector2(s["w"], s["h"])
+		block.one_way = s.get("one_way", false)
+		block.visible = show_collision
+		level_root.add_child(block)
+		_blocks.append(block)
+
+
+func _setup_camera() -> void:
+	var b: Dictionary = layout.get("bounds", {})
+	camera.limit_left = int(b.get("left", 0))
+	camera.limit_right = int(b.get("right", 6400))
+	camera.limit_top = int(b.get("top", -700))
+	camera.limit_bottom = int(b.get("bottom", 260))
+	var half_height := get_viewport_rect().size.y * 0.5 / px_per_metre
+	camera_3d.fov = rad_to_deg(2.0 * atan(half_height / CAMERA_DISTANCE))
+
+
+## The 3D camera looks straight down -Z from CAMERA_DISTANCE metres, with a
+## field of view chosen so the z = 0 plane maps 1:1 onto the 2D screen.
+func _sync_3d_camera() -> void:
+	var c := camera.get_screen_center_position()
+	camera_3d.position = Vector3(c.x / px_per_metre, -c.y / px_per_metre, CAMERA_DISTANCE)
+
+
+func _update_progress() -> void:
+	var x := hero.global_position.x
+	for cp in _checkpoints:
+		if x >= float(cp["x"]):
+			var sp: Array = cp["spawn"]
+			spawn = Vector2(sp[0], sp[1])
+	var zi := -1
+	for i in _zones.size():
+		if x >= float(_zones[i]["x"]):
+			zi = i
+	if zi != _zone_index and zi >= 0:
+		_zone_index = zi
+		var z: Dictionary = _zones[zi]
+		rain.emitting = z.get("rain", true)
+		if String(z.get("name", "")) != "":
+			zone_title.text = z["name"]
+			zone_sub.text = z.get("sub", "")
+			_toast_time = 3.2
+
+
+func _setup_rain() -> void:
+	var img := Image.create(1, 7, false, Image.FORMAT_RGBA8)
+	for y in 7:
+		img.set_pixel(0, y, Color(0.75, 0.82, 1.0, 0.15 + 0.08 * y))
+	rain.texture = ImageTexture.create_from_image(img)
+
+
+func _on_hero_died() -> void:
+	await get_tree().create_timer(1.5).timeout
+	hero.respawn(spawn)
+	camera.snap_to_target()
+
+
+func _on_relay_entered(body: Node) -> void:
+	if mission_cleared or body != hero:
+		return
+	mission_cleared = true
+	var secs := int(elapsed)
+	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nTroopers beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
+		secs / 60, secs % 60, enemies_beaten, enemies_total, mini(items_found, items_total), items_total]
+	clear_panel.visible = true
