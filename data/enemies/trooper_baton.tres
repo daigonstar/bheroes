@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_dmwot"]
+
+[resource]
+resource_name = "baton"
+script = ExtResource("1_dmwot")
+id = &"baton"
+animation = &"attack"
+hitbox = Rect2(4, -50, 40, 36)
+active_start = 2
+active_end = 2
+knockback = Vector2(160, -80)
+hitstun = 0.35
+hitstop = 0.07
+shake = 2.0

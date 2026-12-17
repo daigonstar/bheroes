@@ -1,0 +1,137 @@
+# Renji prototype
+
+First playable build of Beacon Heroes: Renji in one test room with a training
+dummy and an Archon Syndicate trooper. All art is **placeholder**, cut from the
+old Lodestone sheets in `references/lodestone-beacon/`.
+
+![Renji's light combo on the dummy](images/prototype-2_combo.png)
+
+## Run it
+
+1. Install [Godot 4.5](https://godotengine.org/download) (standard build, not .NET).
+2. In the project manager, **Import** and pick `project.godot` at the repo root.
+3. Press **F5**. The test room is the main scene.
+
+## Controls
+
+| Action | Keyboard | Gamepad |
+|---|---|---|
+| Move | A / D or arrows | Left stick, d-pad |
+| Jump (hold for higher) | Space or K | A |
+| Drop through a thin ledge | Down + Jump | Down + A |
+| Light attack | J | X |
+| Heavy attack | L | Y |
+| Switch hero | Tab or Q | RB |
+| Reset room | R | Back |
+| Show hitboxes | F1 | |
+
+Moves: light, light, light is a three-hit chain ending in a flame lunge that
+knocks down. Heavy is a slow, big swing; press heavy again for a rising
+launcher. Light in the air is an air slash.
+
+The dummy never fights back and heals when left alone. The trooper chases,
+flashes before it swings its baton, staggers when hit, gets knocked down by
+launchers and respawns a few seconds after it's beaten.
+
+## Look
+
+- Renders at **640x360** and scales up by whole numbers only (1280x720,
+  1920x1080, 2560x1440), so every pixel stays square and crisp.
+- Nearest-neighbour filtering and pixel-snapped transforms.
+- GL Compatibility renderer, so it runs on older PCs and integrated graphics.
+- Game feel: hit-stop, screen shake, white hit flash, ember sparks, damage
+  numbers, camera look-ahead, coyote time and jump buffering.
+- 3D later: a low-poly 3D set can render into a `SubViewport` at the same
+  640x360 and sit behind or inside the 2D layers, replacing `Backdrop` in the
+  room. Nothing in the hero or enemy code depends on how the room is drawn.
+
+## How it's put together
+
+```
+project.godot
+data/heroes/*.tres         HeroData: stats, sprite sheet, moveset (one per hero)
+data/enemies/*.tres        enemy attacks
+assets/heroes/<id>/        sheet.png + anims.json per hero
+assets/enemies/<id>/       same for enemies
+scenes/heroes/hero.tscn    the one hero scene every hero uses
+scenes/enemies/trooper.tscn
+scenes/rooms/test_room.tscn
+scripts/heroes/            HeroController, HeroData, Party, input sources
+scripts/combat/            AttackData, HitInfo, Hurtbox, Combat (hit queries)
+scripts/core/              SpriteSheet loader, GameFeel (hit-stop, shake, sparks)
+tests/smoke_test.tscn      headless test that plays the room
+tools/build_placeholder_sprites.py   cuts the old sheets into the new layout
+```
+
+### Hero switching
+
+`Party` (an autoload) holds the roster, who's unlocked, the player's chosen
+main and who's leading. Renji is the default main. Each hero keeps their own
+HP while on the bench. Switching swaps the `HeroData` on the one hero node, so
+position and momentum carry over. Sakura is in the roster only to prove
+switching works: she borrows Renji's move timings for now.
+
+To add a hero: make `assets/heroes/<id>/sheet.png` and `anims.json`, create
+`data/heroes/<id>.tres` (duplicate `renji.tres` in the editor and edit it),
+and add its path to `Party.ROSTER_PATHS`. Hidden heroes like Vex stay out of
+`Party.unlocked` until earned.
+
+### Movesets
+
+Each attack is an `AttackData` resource: which animation it plays, the frames
+its hitbox is live, the hitbox rectangle, damage, knockback, hit-stun, whether
+it launches, hit-stop, shake, lunge, and what light or heavy chains into.
+Everything is editable in the inspector on the hero's `.tres`, so new moves for
+the expanded moveset are data, not code. Press F1 in game to see hitboxes.
+
+### New sprite sheets
+
+The game reads one simple layout: **one animation per row, every cell the same
+size, feet at the same point in every cell.** `anims.json` describes it:
+
+```json
+{
+  "sheet": "sheet.png",
+  "cell_w": 94, "cell_h": 74,
+  "anchor_x": 47, "anchor_y": 72,
+  "animations": {
+    "idle": {"row": 0, "frames": 4, "fps": 7, "loop": true},
+    "run":  {"row": 1, "frames": 6, "fps": 12, "loop": true}
+  }
+}
+```
+
+New, smoother sheets can have any cell size and as many frames per row as you
+like; just update the numbers. Animation names the hero scene uses: `idle`,
+`run`, `rise`, `apex`, `fall`, `land`, `hurt`, `knockdown`, plus whatever the
+moveset names (`light`, `sweep`, `special`, `heavy`, `special2`, `air` today).
+
+Characters are about 60 px tall on the 640x360 screen (the old sheets at half
+size). Draw the new sheets at the size they'll show in game, rather than
+large and scaled down, to get the cleanest pixels.
+
+`tools/build_placeholder_sprites.py` rebuilds the placeholder sheets from the
+references (needs Python and Pillow). It isn't needed for new art.
+
+### Co-op later
+
+Heroes read commands through a `HeroInput` object rather than straight from
+the keyboard. Player one uses `LocalInput`; a second player would get their own
+`LocalInput` bound to one gamepad, and enemies already look for any node in the
+`hero` group. The smoke test drives the hero through `ScriptedInput`.
+
+## Testing
+
+```
+godot --headless --path . --import
+godot --headless --path . res://tests/smoke_test.tscn
+```
+
+It walks, jumps, short-hops, runs both combos and an air attack on the dummy,
+lets the trooper land a hit, beats the trooper and switches heroes, then exits
+with code 1 if anything failed. GitHub Actions runs it on every pull request.
+
+## Placeholder credits
+
+- Sprites and background: Lodestone Beacon art, as reference stand-ins only.
+- Font: [Silkscreen](https://github.com/googlefonts/silkscreen) by Jason Kottke, SIL Open Font License (`assets/fonts/OFL.txt`).
