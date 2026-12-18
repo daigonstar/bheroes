@@ -1,0 +1,137 @@
+# Developer guide
+
+This is the place to start if you're working on Beacon Heroes by hand. It
+assumes you know your way around Godot a little, and explains how this
+project is put together so you can change it without reading every script
+first.
+
+| Page | What's in it |
+|---|---|
+| **This page** | Setting up, running the game, the daily loop, where everything lives |
+| [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
+| [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
+| [art-pipeline.md](art-pipeline.md) | Getting art into the game: hero sheets, the tile set, the Blender set, title art, music and sounds |
+| [conventions.md](conventions.md) | The rules the project sticks to: resolution and pixels, controller support, code style, git and CI |
+| [testing.md](testing.md) | The headless tests, what each covers, and how to write a new one |
+
+Older pages that go deeper on one feature: [prototype.md](../prototype.md)
+(heroes, combat, gear, levelling), [cinder_ward_blockout.md](../cinder_ward_blockout.md)
+(the level and its 3D set), [title_screen.md](../title_screen.md), and the
+game design side in [design/systems.md](../design/systems.md).
+
+## Set up
+
+You need:
+
+- **Godot 4.5 or newer**, standard build (not .NET). The project is tagged
+  4.5 and CI runs 4.5.1. Newer 4.x versions open it fine. See
+  [conventions](conventions.md#godot-version) for the one catch.
+- **Git.**
+- **Python 3.10+** with `pip install pillow numpy scipy`, only if you
+  re-run the art scripts in `tools/`.
+- **Blender 4.2+** (or `pip install bpy` in a Python 3.11 venv), only if you
+  rebuild the Cinder Ward 3D set.
+
+```
+git clone https://github.com/daigonstar/bheroes.git
+cd bheroes
+```
+
+Open Godot, choose **Import**, pick `project.godot` at the repo root. The first
+import takes a minute while Godot builds its `.godot/` cache (never commit that
+folder; it's in `.gitignore`).
+
+On your laptop the repo is already at `~/projects/bheroes` and Godot is at
+`~/Applications/Godot/Godot.x86_64`, so from a terminal:
+
+```
+~/Applications/Godot/Godot.x86_64 --path ~/projects/bheroes        # play
+~/Applications/Godot/Godot.x86_64 -e --path ~/projects/bheroes     # open the editor
+```
+
+## Run it
+
+- **F5** runs the main scene: the title screen, then New Game loads Cinder Ward.
+- **F6** runs whatever scene is open. Useful ones:
+  - `scenes/levels/cinder_ward.tscn`: the level, skipping the title.
+  - `scenes/rooms/test_room.tscn`: a small room with a training dummy and one
+    trooper. The fastest place to try a new move.
+- In game: **F1** shows hitboxes and collision, **R** (or Back on a pad)
+  resets, **Esc / P** opens the equip menu.
+
+Full control list: [prototype.md](../prototype.md#controls).
+
+## The daily loop
+
+1. `git pull` on `main`, then make a branch for what you're doing:
+   `git switch -c robb/flame-dash-gates`.
+2. Make the change in the editor or in a text editor. Godot reloads scripts
+   when you switch back to it.
+3. Play it (F5 / F6). Press F1 if something about hits or collision looks off.
+4. Run the tests (one command, see [testing.md](testing.md)).
+5. Commit, push, and open a pull request. GitHub runs the same tests on it.
+   Merge when it's green.
+
+You can also commit straight to `main` if you prefer; CI runs on pushes to
+`main` too. Branches just make it easy to throw an experiment away.
+
+## Where things live
+
+```
+project.godot             settings, input map, autoloads, main scene
+scenes/                   .tscn files: what's in the game
+  heroes/hero.tscn          the one hero scene every hero uses
+  enemies/trooper.tscn      the trooper (and the escort sergeant, tinted)
+  items/item_pickup.tscn    an item lying in the world
+  levels/cinder_ward.tscn   the Cinder Ward level
+  rooms/test_room.tscn      the small test room
+  ui/                       title screen, HUD
+scripts/                  GDScript, by area
+  heroes/                   HeroController, HeroData, Party, input sources
+  enemies/                  Trooper
+  combat/                   AttackData, HitInfo, Hurtbox, Combat
+  items/                    EquipmentData, EquipStats, ItemPickup
+  world/                    the level, camera, PS1 set materials, 2D foreground
+  ui/                       title screen, HUD, equip menu, damage numbers
+  core/                     SpriteSheet loader, GameFeel, Settings
+data/                     .tres resources: the game's numbers
+  heroes/                   one HeroData per hero, with its moveset inside
+  enemies/                  enemy attacks
+  items/                    one EquipmentData per item (auto-loaded)
+levels/cinder_ward/layout.json   every solid shape in the level (Godot and Blender both read it)
+assets/                   what the game loads at runtime: sheets, tiles, textures, .glb, fonts
+art_source/               source art and the .blend; Godot ignores this folder
+shaders/                  PS1 look, hit flash, beacon beam
+tests/                    headless tests, run by CI
+tools/                    Python art scripts, the Blender build script, Godot capture scripts
+docs/                     these docs, design notes, screenshots
+references/               old Lodestone Beacon art, for reference only
+```
+
+A few things in `docs/` are leftovers from importing the Lodestone references
+(the loose `.png` screenshots, `docs/docs/repo-map.md`,
+`web.rs.reference-music-serving`). They don't describe this game and are safe
+to ignore.
+
+## What's still moving
+
+The prototype is young and some areas are expected to change. Check `git log`
+and the open pull requests before building on these:
+
+- **Hero switching.** A fix for a lock-up when switching back to Renji is
+  waiting in a pull request (it changes `hero_controller.gd` and adds
+  `tests/switch_test`). Pull `main` once it lands.
+- **Enemies and the first boss.** There is one enemy script today
+  (`trooper.gd`); the escort sergeant is a tinted trooper. New enemy types and
+  the Archon Escort boss are being worked on, and are likely to bring a shared
+  enemy base class. Until then, [how-to](how-to.md#add-an-enemy) explains the
+  current way.
+- **Physics engine.** Jolt was approved but isn't switched on in
+  `project.godot` yet. Godot's Jolt only covers 3D physics; the gameplay is all
+  2D, so expect little to change for you.
+- **Sakura** borrows Renji's timings and placeholder art until her sheets are
+  made.
+- **Saving, the map, the safehouse, Flame Dash gates and secrets** don't
+  exist yet. The Cinder Ward slice plan covers them.
+- **Sprite sheets for the other heroes** will be rebuilt with the expanded
+  moveset. The sheet format ([art-pipeline](art-pipeline.md)) is stable.
