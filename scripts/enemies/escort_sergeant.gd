@@ -160,7 +160,7 @@ func _move_started(move: EnemyMove) -> void:
 			walk_speed *= 1.2
 			GameFeel.shake(4.0, 0.4)
 			GameFeel.spark(get_parent(), global_position + Vector2(0, -70), Color(0.5, 0.9, 1), 40)
-			tint = Color(0.8, 0.95, 1.2)
+			tint = Color(0.75, 0.95, 1.3)
 			sprite.self_modulate = tint
 			overcharged.emit()
 			called_reinforcements.emit(global_position)

@@ -1,11 +1,11 @@
 {
   "id": "escort_sergeant",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_trooper.png (placeholder art)",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_boss_bruiser.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 140,
-  "cell_h": 122,
-  "anchor_x": 70,
-  "anchor_y": 120,
+  "cell_w": 220,
+  "cell_h": 129,
+  "anchor_x": 114,
+  "anchor_y": 127,
   "animations": {
     "idle": {
       "row": 0,
@@ -27,54 +27,78 @@
     },
     "baton_1": {
       "row": 3,
-      "frames": 4,
-      "fps": 14,
+      "frames": 2,
+      "fps": 12,
       "loop": false
     },
     "baton_2": {
       "row": 4,
-      "frames": 4,
-      "fps": 14,
+      "frames": 2,
+      "fps": 12,
       "loop": false
     },
     "baton_3": {
       "row": 5,
-      "frames": 4,
+      "frames": 3,
       "fps": 10,
       "loop": false
     },
     "shield_bash": {
       "row": 6,
-      "frames": 1,
+      "frames": 2,
       "fps": 10,
       "loop": false
     },
     "shock_slam": {
       "row": 7,
-      "frames": 4,
-      "fps": 9,
+      "frames": 2,
+      "fps": 8,
       "loop": false
     },
-    "hurt": {
+    "sidearm": {
       "row": 8,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "riposte": {
+      "row": 9,
+      "frames": 2,
+      "fps": 14,
+      "loop": false
+    },
+    "arc_sweep": {
+      "row": 10,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "overcharge": {
+      "row": 11,
+      "frames": 2,
+      "fps": 6,
+      "loop": true
+    },
+    "hurt": {
+      "row": 12,
       "frames": 1,
       "fps": 10,
       "loop": false
     },
     "stagger": {
-      "row": 9,
+      "row": 13,
       "frames": 1,
       "fps": 10,
       "loop": true
     },
     "launched": {
-      "row": 10,
+      "row": 14,
       "frames": 1,
       "fps": 10,
       "loop": true
     },
     "ko": {
-      "row": 11,
+      "row": 15,
       "frames": 1,
       "fps": 10,
       "loop": true

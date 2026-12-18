@@ -161,7 +161,7 @@ Row 3 - idle_c (6): a young factory worker in a stained grey jumpsuit with a har
 
 ## Escort Sergeant, boss phase 2 (`escort_sergeant`, 120 px)
 
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_trooper.png` (the uniform he commands) and, for bulk, `stage1_boss_enforcer.png` (pose and mass reference only, not its design).
+Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_boss_bruiser.png` (his placeholder: bulk, Aegis shield and pose reference) and `s1_trooper.png` (the uniform he commands, for colours).
 
 ```text
 CHARACTER: the Escort Sergeant, commander of an Archon Syndicate mag-van escort. Much bigger and heavier than a trooper: matte-navy heavy armour with crimson command stripes on the shoulders, a full helmet with a single horizontal red visor, a long shock baton crackling with cyan electricity in the right hand, a heavy forearm Aegis projector on the left arm that throws a tall hexagonal cyan Phase-Weave wall, and a pulse sidearm holstered on the right thigh. Professional, merciless, nameless. Accent colours: red visor, cyan baton and Aegis.

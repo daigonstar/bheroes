@@ -92,15 +92,21 @@ HOLLOW_ANIMS = {
     "walk": (0, [0, 1, 2, 3, 4, 5], 6, True),
 }
 
+# The Escort Sergeant borrows the Lodestone Season 1 boss bruiser (heavy
+# armour, Aegis shield) so he reads as his own boss, not a big trooper.
 SERGEANT_ANIMS = {
     "idle": (0, [0], 6, True),
     "walk": (0, [0, 1, 2, 3, 4, 5], 8, True),
     "guard": (3, [0], 6, True),
-    "baton_1": (1, [0, 1, 2, 3], 14, False),
-    "baton_2": (2, [0, 1, 2, 3], 14, False),
-    "baton_3": (1, [0, 1, 2, 3], 10, False),
-    "shield_bash": (3, [0], 10, False),
-    "shock_slam": (2, [0, 1, 2, 3], 9, False),
+    "baton_1": (1, [0, 1], 12, False),
+    "baton_2": (1, [3, 1], 12, False),
+    "baton_3": (1, [0, 1, 3], 10, False),
+    "shield_bash": (1, [0, 3], 10, False),
+    "shock_slam": (1, [0, 2], 8, False),
+    "sidearm": (1, [0, 1], 10, False),
+    "riposte": (1, [3, 1], 14, False),
+    "arc_sweep": (1, [0, 1, 2], 10, False),
+    "overcharge": (3, [0, 1], 6, True),
     "hurt": (3, [1], 10, False),
     "stagger": (3, [1], 10, True),
     "launched": (3, [2], 10, True),
@@ -114,7 +120,7 @@ JOBS = [
     ("enemies", "riot_trooper", "games/streets/assets/enemies/stage3_riot_trooper.png", "streets_enemies.json", "stage3_riot_trooper", RIOT_ANIMS, 0.62),
     ("enemies", "bruiser", "games/streets/assets/enemies/s1_bruiser.png", "streets_enemies.json", "s1_bruiser", BRUISER_ANIMS, 0.56),
     ("enemies", "hollow", "games/streets/assets/enemies/s1_hollow.png", "streets_enemies.json", "s1_hollow", HOLLOW_ANIMS, 0.38),
-    ("enemies", "escort_sergeant", "games/streets/assets/enemies/s1_trooper.png", "streets_enemies.json", "s1_trooper", SERGEANT_ANIMS, 0.7),
+    ("enemies", "escort_sergeant", "games/streets/assets/enemies/s1_boss_bruiser.png", "streets_enemies.json", "s1_boss_bruiser", SERGEANT_ANIMS, 0.5),
 ]
 
 PAD = 2  # empty pixels around each frame inside its cell
@@ -123,6 +129,8 @@ PAD = 2  # empty pixels around each frame inside its cell
 def build(kind, char_id, sheet_path, data_file, key, anims, scale):
     src = Image.open(os.path.join(REF, sheet_path)).convert("RGBA")
     rows = json.load(open(os.path.join(REF, "frame-data", data_file)))[key]
+    if isinstance(rows, dict):  # boss entries wrap their rows
+        rows = rows["rows"]
 
     # Cut and scale every frame we use. Each frame is [x, y, w, h, foot_x];
     # the feet sit on the bottom edge of the rectangle.
