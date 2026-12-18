@@ -6,7 +6,7 @@ rule of thumb: **sources go in `art_source/`, game-ready files go in
 `art_source/` and `tools/` (each has a `.gdignore`), so big sources don't slow
 the editor down.
 
-Python scripts need `pip install pillow numpy scipy`. Run them from the repo root.
+Python scripts need `pip install pillow`. Run them from the repo root.
 
 ## Hero sprite sheets
 
@@ -182,8 +182,10 @@ flag in the Import dock.
 For music and sound in gameplay, play through an `AudioStreamPlayer` with its
 bus set to `Music` or `SFX`, so the Options volume sliders work.
 
-## Placeholder art
+## Legacy placeholder script
 
-Sakura and the trooper still use art cut from the old Lodestone sheets by
-`tools/build_placeholder_sprites.py`. You don't need that script for new art;
-replace their `assets/<...>/sheet.png` and `anims.json` when the real sheets exist.
+Renji, Sakura and the Cinder Ward enemies all use packed Nano Banana 3 sheets
+via `tools/pack_hero_sheets.py` (see [sakura_sprite_prompts.md](../sakura_sprite_prompts.md)
+and [enemy_sprite_prompts.md](../enemy_sprite_prompts.md)). The older
+`tools/build_placeholder_sprites.py` script only cut temporary stand-ins from
+the Lodestone sheets and is no longer needed for current characters.

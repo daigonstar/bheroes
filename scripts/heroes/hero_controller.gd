@@ -63,6 +63,8 @@ var _stop_time := 0.0
 var _start_time := 0.0
 var _dash_cooldown := 0.0
 var _air_dash_used := false
+var _air_jumps_used := 0
+var _air_jump_time := 0.0
 var _counter_time := 0.0
 var _regrab_block := 0.0
 var _ledge_point := Vector2.ZERO
@@ -137,6 +139,7 @@ func play_action(anim: StringName) -> void:
 
 func _physics_process(delta: float) -> void:
 	_state_time += delta
+	_coyote = maxf(_coyote - delta, 0.0)
 	_invulnerable = maxf(_invulnerable - delta, 0.0)
 	_switch_cooldown = maxf(_switch_cooldown - delta, 0.0)
 	_drop_timer = maxf(_drop_timer - delta, 0.0)
@@ -145,6 +148,7 @@ func _physics_process(delta: float) -> void:
 	_stop_time = maxf(_stop_time - delta, 0.0)
 	_start_time = maxf(_start_time - delta, 0.0)
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
+	_air_jump_time = maxf(_air_jump_time - delta, 0.0)
 	_counter_time = maxf(_counter_time - delta, 0.0)
 	_regrab_block = maxf(_regrab_block - delta, 0.0)
 	collision_mask = LAYER_WORLD | (0 if _drop_timer > 0.0 else LAYER_PLATFORM)
@@ -197,6 +201,8 @@ func _physics_process(delta: float) -> void:
 	var on_floor := is_on_floor()
 	if on_floor:
 		_air_dash_used = false
+		_air_jumps_used = 0
+		_air_jump_time = 0.0
 		if not _was_on_floor and state == State.MOVE:
 			var hard := _last_fall_speed >= HARD_LANDING_SPEED and has_anim(&"hard_land")
 			_land_anim = &"hard_land" if hard else &"land"
@@ -235,7 +241,8 @@ func _state_move(delta: float) -> void:
 		target = 0.0
 	velocity.x = move_toward(velocity.x, target, accel * delta)
 
-	_coyote = COYOTE_TIME if on_floor else maxf(_coyote - delta, 0.0)
+	if on_floor:
+		_coyote = COYOTE_TIME
 	_jump_buffer = JUMP_BUFFER if input.just_pressed(&"jump") else maxf(_jump_buffer - delta, 0.0)
 	if _jump_buffer > 0.0 and on_floor and input.is_held(&"move_down") and _on_platform():
 		_drop_timer = 0.2
@@ -246,6 +253,16 @@ func _state_move(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote = 0.0
 		_jump_cut_done = false
+	elif input.just_pressed(&"jump") and not on_floor and _air_jumps_used < hero.air_jumps:
+		_air_jumps_used += 1
+		velocity.y = -hero.air_jump_velocity
+		_jump_buffer = 0.0
+		_jump_cut_done = true
+		if hero.air_jump_anim != &"" and has_anim(hero.air_jump_anim):
+			_air_jump_time = 0.24
+			_play(hero.air_jump_anim, true)
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -6), hero.accent, 14)
+		AttackFx.flash_light(get_parent(), global_position + Vector2(0, -10), hero.accent, 1.1, 56.0, 0.2)
 	# Let go early for a short hop.
 	if not _jump_cut_done and velocity.y < 0.0 and not input.is_held(&"jump"):
 		velocity.y *= 0.45
@@ -306,6 +323,8 @@ func _state_move(delta: float) -> void:
 			_play(&"idle")
 	elif _drop_timer > 0.0 and sprite.animation == &"drop_through":
 		pass
+	elif _air_jump_time > 0.0 and hero.air_jump_anim != &"" and sprite.animation == hero.air_jump_anim:
+		pass
 	elif velocity.y < -110.0:
 		_play(&"rise")
 	elif velocity.y < 110.0:
@@ -348,6 +367,7 @@ func _start_dash() -> void:
 	_hit_this_attack.clear()
 	_enter(State.DASH)
 	current_attack = move
+	_coyote = 0.0
 	if not is_on_floor():
 		_air_dash_used = true
 	_invulnerable = maxf(_invulnerable, hero.dash_time)
@@ -378,13 +398,13 @@ func _start_dodge(axis: float) -> void:
 		facing = 1 if axis > 0.0 else -1
 	_enter(State.DODGE)
 	_invulnerable = maxf(_invulnerable, DODGE_TIME)
-	velocity.x = DODGE_SPEED * facing
+	velocity.x = hero.dodge_speed * facing
 	_play(&"dodge", true)
 
 
 func _state_dodge(delta: float) -> void:
 	_apply_gravity(delta)
-	velocity.x = move_toward(velocity.x, 0.0, DODGE_SPEED * 2.0 * delta)
+	velocity.x = move_toward(velocity.x, 0.0, hero.dodge_speed * 2.0 * delta)
 	if _state_time >= DODGE_TIME + 0.06:
 		_enter(State.MOVE)
 
@@ -424,6 +444,8 @@ func _try_grab_ledge(axis: float) -> bool:
 			_ledge_point = Vector2(probe_x, y + 1.0)
 			global_position.y = _ledge_point.y + hero.body_size.y + 2.0
 			velocity = Vector2.ZERO
+			_air_dash_used = false
+			_air_jumps_used = 0
 			_enter(State.LEDGE)
 			_play(&"ledge_grab", true)
 			return true

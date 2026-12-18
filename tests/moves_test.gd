@@ -69,11 +69,13 @@ func _run() -> void:
 
 	# Dodge roll with i-frames.
 	x0 = hero.global_position.x
+	hero.facing = 1
 	input.tap(&"dodge")
 	await frames(3)
 	check(hero.sprite.animation == &"dodge" and hero._invulnerable > 0.0, "dodge rolls with invulnerability")
 	await frames(20)
-	check(absf(hero.global_position.x - x0) > 30.0, "dodge moves the hero")
+	var renji_dodge_dx := absf(hero.global_position.x - x0)
+	check(renji_dodge_dx > 30.0, "dodge moves the hero")
 	await settle()
 
 	# Guard: a block takes no damage; a hit just after guard goes up is a parry.
@@ -151,6 +153,63 @@ func _run() -> void:
 	await settle()
 
 	# Ashfall from a full ember meter.
+	# Sakura Wave special (Shift / I / RT): particle crescent projectile that hits at range and stops on walls.
+	var dummy: Trooper = room.get_node("Dummy")
+	dummy.process_mode = Node.PROCESS_MODE_INHERIT
+	hero.global_position = start
+	hero.facing = 1
+	dummy.global_position = start + Vector2(180.0, 0.0)
+	var dummy_hp0 := dummy.hp
+	await settle()
+	input.tap(&"dash")
+	await frames(2)
+	check(hero.current_attack != null and hero.current_attack.id == &"sakura_wave", "special button starts Sakura Wave")
+	var wave_node: Node = null
+	var wave_emitters := 0
+	for i in 12:
+		await get_tree().physics_frame
+		var waves := get_tree().get_nodes_in_group(&"hero_projectile")
+		if not waves.is_empty():
+			wave_node = waves[0]
+			for child in wave_node.find_children("*", "CPUParticles2D", true, false):
+				if (child as CPUParticles2D).emitting:
+					wave_emitters += 1
+			break
+	check(wave_node != null, "Sakura Wave spawns a travelling wave projectile")
+	check(wave_emitters >= 2, "Sakura Wave uses particle emitters for the crescent and petals (%d)" % wave_emitters)
+	await frames(35)
+	check(dummy.hp < dummy_hp0, "Sakura Wave damages a target at range (%d -> %d)" % [dummy_hp0, dummy.hp])
+	check(hero.global_position.x < start.x + 80.0, "Sakura Wave is a ranged special, not a full-room dash")
+
+	# Wall blocks Sakura Wave before it reaches a target behind it.
+	var shield_wall := SolidBlock.new()
+	shield_wall.size = Vector2(24, 90)
+	shield_wall.position = Vector2(start.x + 85.0, floor_y - 90.0)
+	room.add_child(shield_wall)
+	hero.global_position = start
+	hero.facing = 1
+	await settle()
+	var dummy_hp_wall := dummy.hp
+	input.tap(&"dash")
+	await frames(40)
+	check(dummy.hp == dummy_hp_wall and get_tree().get_nodes_in_group(&"hero_projectile").is_empty(), "walls stop Sakura Wave")
+	shield_wall.queue_free()
+
+	# Sakura Wave also works in mid-air (like her tunnel catwalk shot).
+	hero.global_position = start
+	await settle()
+	dummy.global_position = start + Vector2(160.0, -55.0)
+	var dummy_hp_air := dummy.hp
+	input.press(&"jump")
+	await frames(10)
+	input.tap(&"dash")
+	await frames(30)
+	input.release(&"jump")
+	check(dummy.hp < dummy_hp_air, "Sakura Wave fires in mid-air")
+	dummy.process_mode = Node.PROCESS_MODE_DISABLED
+	dummy.position.y += 5000.0
+	await settle()
+
 	hero.ember = HeroController.EMBER_MAX
 	input.tap(&"super")
 	await frames(3)
@@ -158,6 +217,206 @@ func _run() -> void:
 	await frames(90)
 	check(hero.state == HeroController.State.MOVE, "Ashfall ends")
 	await settle()
+
+	# Renji has no air jump; Sakura has Petal Jump (one double jump) and a faster dodge.
+	input.press(&"jump")
+	await frames(14)
+	input.release(&"jump")
+	await frames(4)
+	input.tap(&"jump")
+	await frames(2)
+	check(hero.velocity.y > -200.0, "Renji cannot double jump")
+	await settle()
+
+	input.tap(&"switch_hero")
+	await frames(45)
+	check(hero.hero.id == &"sakura", "switched to Sakura")
+	check(hero.hero.run_speed > 175.0, "Sakura runs faster than Renji")
+	check(Party.equipped(&"sakura", &"weapon") != null and Party.equipped(&"sakura", &"weapon").id == &"kurogane_blade", "Sakura starts with the Kurogane Blade")
+
+	# Sakura's 4-hit speed light combo and 3-hit air combo.
+	hero.global_position = start
+	await settle()
+	var seen_light := {}
+	for n in 4:
+		input.tap(&"attack_light")
+		for f in 10:
+			await get_tree().physics_frame
+			if hero.current_attack:
+				seen_light[hero.current_attack.id] = true
+	await settle()
+	check(seen_light.has(&"light2") and seen_light.has(&"light3") and seen_light.has(&"light4"), "Sakura chains a 4-hit rapid light combo %s" % str(seen_light.keys()))
+
+	hero.global_position = start
+	await settle()
+	input.press(&"jump")
+	await frames(10)
+	var seen_air := {}
+	for n in 3:
+		input.tap(&"attack_light")
+		for f in 8:
+			await get_tree().physics_frame
+			if hero.current_attack:
+				seen_air[hero.current_attack.id] = true
+	input.release(&"jump")
+	await settle()
+	check(seen_air.has(&"air") and seen_air.has(&"air2") and seen_air.has(&"air3"), "Sakura chains a 3-hit air combo %s" % str(seen_air.keys()))
+
+	# Blossom Spiral into Petal Dive, parry into Blossom Counter, and Kurogane Storm super.
+	hero.global_position = start
+	await settle()
+	input.press(&"move_up")
+	input.tap(&"attack_heavy")
+	await frames(4)
+	check(hero.sprite.animation == &"blossom_spiral" and hero.velocity.y < 0.0, "Sakura up + heavy launches with Blossom Spiral")
+	input.release(&"move_up")
+	await frames(5)
+	input.tap(&"attack_heavy")
+	var sakura_dove := false
+	for i in 35:
+		await get_tree().physics_frame
+		if hero.current_attack != null and hero.current_attack.id == &"petal_dive":
+			sakura_dove = true
+			break
+	check(sakura_dove, "Blossom Spiral chains into Petal Dive")
+	await frames(50)
+	await settle()
+
+	hero.global_position = start
+	await settle()
+	input.press(&"guard")
+	await frames(2)
+	var s_hit := HitInfo.new()
+	s_hit.damage = 8
+	s_hit.facing = -hero.facing
+	hero.take_hit(s_hit)
+	await frames(2)
+	input.release(&"guard")
+	input.tap(&"attack_light")
+	await frames(3)
+	check(hero.current_attack != null and hero.current_attack.id == &"blossom_counter", "Sakura parries into Blossom Counter")
+	await settle()
+
+	# Sakura Wave special (Shift / I / RT): particle crescent projectile that hits at range and stops on walls.
+	var dummy: Trooper = room.get_node("Dummy")
+	dummy.process_mode = Node.PROCESS_MODE_INHERIT
+	hero.global_position = start
+	hero.facing = 1
+	dummy.global_position = start + Vector2(180.0, 0.0)
+	var dummy_hp0 := dummy.hp
+	await settle()
+	input.tap(&"dash")
+	await frames(2)
+	check(hero.current_attack != null and hero.current_attack.id == &"sakura_wave", "special button starts Sakura Wave")
+	var wave_node: Node = null
+	var wave_emitters := 0
+	for i in 12:
+		await get_tree().physics_frame
+		var waves := get_tree().get_nodes_in_group(&"hero_projectile")
+		if not waves.is_empty():
+			wave_node = waves[0]
+			for child in wave_node.find_children("*", "CPUParticles2D", true, false):
+				if (child as CPUParticles2D).emitting:
+					wave_emitters += 1
+			break
+	check(wave_node != null, "Sakura Wave spawns a travelling wave projectile")
+	check(wave_emitters >= 2, "Sakura Wave uses particle emitters for the crescent and petals (%d)" % wave_emitters)
+	await frames(35)
+	check(dummy.hp < dummy_hp0, "Sakura Wave damages a target at range (%d -> %d)" % [dummy_hp0, dummy.hp])
+	check(hero.global_position.x < start.x + 80.0, "Sakura Wave is a ranged special, not a full-room dash")
+
+	# Wall blocks Sakura Wave before it reaches a target behind it.
+	var shield_wall := SolidBlock.new()
+	shield_wall.size = Vector2(24, 90)
+	shield_wall.position = Vector2(start.x + 85.0, floor_y - 90.0)
+	room.add_child(shield_wall)
+	hero.global_position = start
+	hero.facing = 1
+	await settle()
+	var dummy_hp_wall := dummy.hp
+	input.tap(&"dash")
+	await frames(40)
+	check(dummy.hp == dummy_hp_wall and get_tree().get_nodes_in_group(&"hero_projectile").is_empty(), "walls stop Sakura Wave")
+	shield_wall.queue_free()
+
+	# Sakura Wave also works in mid-air (like her tunnel catwalk shot).
+	hero.global_position = start
+	await settle()
+	dummy.global_position = start + Vector2(160.0, -55.0)
+	var dummy_hp_air := dummy.hp
+	input.press(&"jump")
+	await frames(10)
+	input.tap(&"dash")
+	await frames(30)
+	input.release(&"jump")
+	check(dummy.hp < dummy_hp_air, "Sakura Wave fires in mid-air")
+	dummy.process_mode = Node.PROCESS_MODE_DISABLED
+	dummy.position.y += 5000.0
+	await settle()
+
+	hero.ember = HeroController.EMBER_MAX
+	input.tap(&"super")
+	await frames(3)
+	check(hero.current_attack != null and hero.current_attack.id == &"kurogane_storm" and hero.ember == 0.0, "Sakura unleashes Kurogane Storm from a full meter")
+	await frames(80)
+	await settle()
+
+	hero.global_position = start
+	await settle()
+	x0 = hero.global_position.x
+	hero.facing = 1
+	input.tap(&"dodge")
+	await frames(23)
+	var sakura_dodge_dx := absf(hero.global_position.x - x0)
+	check(sakura_dodge_dx > renji_dodge_dx + 10.0, "Sakura's Petal Step dodge covers more ground than Renji's roll (%.0f vs %.0f px)" % [sakura_dodge_dx, renji_dodge_dx])
+	hero.global_position = start
+	await settle()
+
+	input.press(&"jump")
+	await frames(14)
+	input.release(&"jump")
+	await frames(6)
+	input.tap(&"jump")
+	await frames(2)
+	check(hero.velocity.y < -300.0 and hero.sprite.animation == &"petal_jump", "Sakura Petal Jumps in mid-air")
+	await frames(12)
+	input.tap(&"jump")
+	await frames(2)
+	check(hero.velocity.y > -200.0, "Sakura only gets one Petal Jump per jump")
+	await settle()
+
+	# Chaining traversal abilities: Renji air Flame Dash -> tag Sakura -> Petal Jump,
+	# and switching mid-air after Petal Jump must not refund another air jump.
+	input.tap(&"switch_hero")
+	await frames(45)
+	check(hero.hero.id == &"renji", "switched back to Renji")
+	hero.global_position = Vector2(900.0, floor_y)
+	await settle()
+	hero.global_position = Vector2(900.0, floor_y - 260.0)
+	hero.velocity = Vector2.ZERO
+	await frames(2)
+	input.tap(&"dash")
+	await frames(20)
+	input.tap(&"switch_hero")
+	await frames(2)
+	check(hero.hero.id == &"sakura" and not hero.is_on_floor(), "tagged Sakura in mid-air after Flame Dash")
+	input.tap(&"jump")
+	await frames(2)
+	check(hero.velocity.y < -300.0, "Sakura can Petal Jump after Renji's air Flame Dash")
+	await frames(25)
+	input.tap(&"switch_hero")
+	await frames(26)
+	input.tap(&"switch_hero")
+	await frames(2)
+	check(hero.hero.id == &"sakura" and not hero.is_on_floor(), "switched Renji and back to Sakura while still airborne")
+	input.tap(&"jump")
+	await frames(2)
+	check(hero.velocity.y > -200.0, "mid-air hero switching does not refund Petal Jump")
+	hero.global_position = start
+	await settle()
+	if hero.hero.id != &"renji":
+		input.tap(&"switch_hero")
+		await frames(45)
 
 	# Death animation.
 	hero.hp = 1

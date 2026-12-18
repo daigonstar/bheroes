@@ -1,8 +1,7 @@
 # Renji prototype
 
 First playable build of Beacon Heroes. The main scene is now the [Cinder Ward blockout](cinder_ward_blockout.md), a 3 to 5 minute level with a low-poly 3D set. This page covers the hero, combat and equipment systems, first built for Renji in one test room with a training
-dummy and an Archon Syndicate trooper. Renji uses his new full sheet (see [Renji's sheet](#renjis-sheet) below); the rest of the art is **placeholder**, cut from the
-old Lodestone sheets in `references/lodestone-beacon/`.
+dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-bit sprite sheets (see [Renji's sheet](#renjis-sheet) below and [sakura_sprite_prompts.md](sakura_sprite_prompts.md)).
 
 ![Renji's light combo on the dummy](images/prototype-2_combo.png)
 
@@ -17,7 +16,7 @@ old Lodestone sheets in `references/lodestone-beacon/`.
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | Move | A / D or arrows | Left stick, d-pad |
-| Jump (hold for higher) | Space or K | A |
+| Jump (hold for higher; Sakura can **Petal Jump** once in mid-air) | Space or K | A |
 | Drop through a thin ledge | Down + Jump | Down + A |
 | Light attack | J | X |
 | Heavy attack | L | Y |
@@ -98,8 +97,9 @@ tools/pack_hero_sheets.py            packs generated hero sheets (Renji) into th
 `Party` (an autoload) holds the roster, who's unlocked, the player's chosen
 main and who's leading. Renji is the default main. Each hero keeps their own
 HP while on the bench. Switching swaps the `HeroData` on the one hero node, so
-position and momentum carry over. Sakura is in the roster only to prove
-switching works: she borrows Renji's move timings for now.
+position and momentum carry over. Each hero fills a combat archetype and brings
+their own traversal ability: Renji (Balance, **Flame Dash**) and Sakura (Speed,
+**Petal Jump** double-jump, 4-hit light flurry and 3-hit air combo).
 
 To add a hero: make `assets/heroes/<id>/sheet.png` and `anims.json`, create
 `data/heroes/<id>.tres` (duplicate `renji.tres` in the editor and edit it),
