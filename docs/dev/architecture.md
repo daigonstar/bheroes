@@ -1,5 +1,9 @@
 # How the code fits together
 
+> New to Godot? Read [Godot basics](learn-godot.md) first; it explains nodes,
+> scenes, signals and resources, which this page uses throughout. Unfamiliar
+> words are in the [glossary](glossary.md).
+
 A tour of the moving parts, in the order a frame of gameplay touches them.
 Script paths are relative to the repo root; every script also has `##` doc
 comments at the top, which Godot shows in its built-in help (F1 in the script

@@ -1,12 +1,32 @@
 # Developer guide
 
 This is the place to start if you're working on Beacon Heroes by hand. It
-assumes you know your way around Godot a little, and explains how this
-project is put together so you can change it without reading every script
-first.
+explains how the project is put together so you can change it without reading
+every script first, and it doesn't assume you've used Godot before.
+
+## New to Godot or to coding? Read in this order
+
+1. **[Godot basics](learn-godot.md)**: nodes, scenes, scripts, resources,
+   signals and the editor, each shown with a real example from this game.
+2. **[Your first change](first-change.md)**: a guided half hour. Make Renji
+   jump higher, add a weapon, tweak some code, react to a signal, run the
+   tests, and keep or undo it all with git.
+3. **[Glossary](glossary.md)**: every term in these docs in plain English,
+   plus free courses and references to learn more.
+4. Then the rest below, as you need it. Come back to the glossary whenever a
+   word is unfamiliar.
+
+You don't need to understand everything before you start. Pick something
+small you want to change, find it in [how-to.md](how-to.md), and learn what
+that step needs.
+
+## All pages
 
 | Page | What's in it |
 |---|---|
+| [learn-godot.md](learn-godot.md) | Godot basics, taught through this project |
+| [first-change.md](first-change.md) | A step-by-step first session: four small changes, tests and git |
+| [glossary.md](glossary.md) | Godot, project and git terms; learning resources |
 | **This page** | Setting up, running the game, the daily loop, where everything lives |
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |

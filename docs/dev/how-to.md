@@ -1,5 +1,9 @@
 # How to...
 
+> If you haven't yet, do [your first change](first-change.md) before these:
+> it walks through the editor, the Inspector and git step by step, which
+> these recipes take for granted.
+
 Recipes for the changes you'll make most. Each one ends with what to test.
 For the why behind them, see [architecture.md](architecture.md).
 
