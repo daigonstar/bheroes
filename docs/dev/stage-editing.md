@@ -110,6 +110,9 @@ walks past it. In the Inspector:
   no name (handy for just changing the light).
 - **Rain**: on or off.
 - **Ambient**: the colour the whole scene fades to. Click the swatch to pick.
+- **Music**: the track that crossfades in, by file name in `assets/music/`
+  (e.g. `cinder_yard`). Empty keeps the previous zone's music. The boss arena
+  has a **Music** field too, for the fight. See [music.md](music.md).
 
 Only the line's left/right position matters; drag it up or down to wherever
 is easy to see.

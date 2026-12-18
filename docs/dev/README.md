@@ -32,6 +32,7 @@ that step needs.
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [sound-effects.md](sound-effects.md) | Every sound effect, how to replace one with your own file, and how to add new ones |
+| [music.md](music.md) | Adding your music: the track list, loops and intros, giving a zone or boss its track |
 | [art-pipeline.md](art-pipeline.md) | Getting art into the game: hero sheets, the tile set, the Blender set, title art, music and sounds |
 | [conventions.md](conventions.md) | The rules the project sticks to: resolution and pixels, controller support, code style, git and CI |
 | [testing.md](testing.md) | The headless tests, what each covers, and how to write a new one |

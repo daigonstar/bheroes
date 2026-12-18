@@ -303,6 +303,7 @@ title = "Cinder-Ward"
 subtitle = "Noodle Street"
 rain = true
 ambient = Color(0.368627, 0.345098, 0.501961, 1)
+music = &"cinder_street"
 
 [node name="TransformerYard" type="Node2D" parent="Stage/Zones"]
 position = Vector2(1500, -120)
@@ -311,6 +312,7 @@ title = "Sector 4"
 subtitle = "Transformer Yard"
 rain = true
 ambient = Color(0.392157, 0.392157, 0.517647, 1)
+music = &"cinder_yard"
 
 [node name="CourierLine" type="Node2D" parent="Stage/Zones"]
 position = Vector2(3000, -120)
@@ -319,6 +321,7 @@ title = "Transit Tunnel"
 subtitle = "Courier line"
 rain = true
 ambient = Color(0.368627, 0.345098, 0.501961, 1)
+music = &"cinder_tunnel"
 
 [node name="TunnelDark" type="Node2D" parent="Stage/Zones"]
 position = Vector2(3700, -120)
@@ -343,12 +346,14 @@ title = "Tunnel Exit"
 subtitle = "Beacon relay"
 rain = true
 ambient = Color(0.368627, 0.345098, 0.501961, 1)
+music = &"cinder_rooftop"
 
 [node name="BossArena" type="Node2D" parent="Stage"]
 position = Vector2(3740, 150)
 script = ExtResource("25_arena")
 width = 1260.0
 trigger_offset = 160.0
+music = &"boss_escort"
 
 [node name="Checkpoints" type="Node2D" parent="Stage"]
 

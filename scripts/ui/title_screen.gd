@@ -10,7 +10,8 @@ extends Node2D
 ##
 ## Hooks for Robb's own assets. Drop a file at any of these paths and it is
 ## used instead of the placeholder:
-##   assets/music/title_theme.ogg (or .mp3 / .wav)  looping title music
+##   assets/music/title_theme.ogg (or .mp3 / .wav)  looping title music (the
+##                                                  Music field below; docs/dev/music.md)
 ##   assets/ui/title_logo.png                        logo art, centred
 ##   assets/ui/title_foreground.png                  640x360 rooftop layer with Renji
 ##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds (played
@@ -18,7 +19,6 @@ extends Node2D
 
 enum State { INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
 
-const MUSIC_PATHS := ["res://assets/music/title_theme.ogg", "res://assets/music/title_theme.mp3", "res://assets/music/title_theme.wav"]
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
 const FOREGROUND_OFFSET_X := -80.0
@@ -31,6 +31,9 @@ const AMBER_HOT := Color("ffc46b")
 const STEEL := Color("bfe0ff")
 const INK := Color(0.035, 0.03, 0.065)
 const DIM := Color(0.45, 0.42, 0.55)
+
+## The title track: a file in assets/music/ named this (any of .ogg/.mp3/.wav).
+@export var music: StringName = &"title_theme"
 
 const MENU := [&"new_game", &"continue", &"options", &"quit"]
 const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
@@ -60,7 +63,6 @@ var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicke
 @onready var foreground: Control = $Foreground/Canvas
 @onready var ui: Control = $UI/Canvas
 @onready var fade: ColorRect = $Fade/Black
-@onready var music: AudioStreamPlayer = $Music
 
 
 func _ready() -> void:
@@ -98,7 +100,6 @@ func _process(delta: float) -> void:
 			_options_input()
 		State.LEAVING:
 			fade.modulate.a = clampf(state_time / 0.9, 0.0, 1.0)
-			music.volume_db = linear_to_db(maxf(1.0 - state_time / 0.9, 0.001))
 	_update_camera()
 	foreground.queue_redraw()
 	ui.queue_redraw()
@@ -175,6 +176,7 @@ func choose(item: StringName) -> void:
 		&"new_game":
 			_play(&"accept")
 			_set_state(State.LEAVING)
+			Music.stop(0.9)
 			_leave_to(NEW_GAME_SCENE)
 		&"options":
 			_play(&"accept")
@@ -263,14 +265,7 @@ func _pressed_accept() -> bool:
 # --- Audio ------------------------------------------------------------------
 
 func _start_music() -> void:
-	for path in MUSIC_PATHS:
-		if ResourceLoader.exists(path):
-			var stream: AudioStream = load(path)
-			if "loop" in stream:
-				stream.loop = true
-			music.stream = stream
-			music.play()
-			return
+	Music.play(music, 1.4)
 
 
 ## Menu sounds: move, accept or back, via the Sfx autoload (ui_move etc.).

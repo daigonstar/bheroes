@@ -27,6 +27,7 @@ Autoloads (always present, see project.godot):
   GameFeel  hit-stop, screen shake, sparks, damage numbers
   Settings  fullscreen and volume, saved to user://settings.cfg; makes the Music and SFX buses
   Sfx       sound effects by name: Sfx.play(&"jump"). See sound-effects.md
+  Music     plays the music: one track at a time, crossfades, loops (docs/dev/music.md)
 ```
 
 Gameplay is **2D** (`CharacterBody2D`, `Area2D`, 2D physics). The 3D set is
