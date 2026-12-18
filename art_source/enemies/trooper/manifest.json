@@ -1,0 +1,104 @@
+{
+  "id": "trooper",
+  "output": "assets/enemies/trooper",
+  "cell": [
+    120,
+    88
+  ],
+  "anchor": [
+    60,
+    84
+  ],
+  "height": 64,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "trooper_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 12,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "attack",
+            "frames": 6,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "shoot",
+            "frames": 6,
+            "fps": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "trooper_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 4,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 3,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

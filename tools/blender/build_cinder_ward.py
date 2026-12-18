@@ -623,7 +623,8 @@ def build_solid(b, s, art_zones=()):
             sz = z0 - 0.6 + i * 0.3
             b.box(x0 - 0.85, x0 - 0.8, -1.6, -1.55, sz, sz + 0.15, C["hazard_y"], grime=0)
     elif k == "van":
-        mag_van(b, x0, x1, z0, z1)
+        if not s.get("live"):  # a live van is the boss; Godot places the kit model
+            mag_van(b, x0, x1, z0, z1)
     elif k == "rooftop":
         b.box(x0, x1, -1.5, 7.0, z0, z1, C["plaster_pu"])
         windows(b, x0 + 0.5, x1, z0, z1 - 0.5, -1.5, 0.3)
@@ -1048,8 +1049,9 @@ def detailed_solid(b, s, zx0, zx1):
         b.box(x0 - 0.8, x0, -1.6, TW, z0 - 0.6, z1, C["concrete"], "tex_slab")  # portal frame
         tiled_cards(b, "hazard_edge", x0 - 0.8, x0 + 0.1, z0 - 0.6, -1.62, height=0.5)
     elif k == "van":
-        mag_van(b, x0, x1, z0, z1)
-        tiled_cards(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, -1.08, height=0.3)
+        if not s.get("live"):  # a live van is the boss; Godot places the kit model
+            mag_van(b, x0, x1, z0, z1)
+            tiled_cards(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, -1.08, height=0.3)
         b.lamp((x0 + x1) / 2, -2.6, z1 + 0.6, "ffb070", 4.0, 0.9)  # work lamp over the wreck
         card_at(b, "rubble_c", x0 - 0.6, z0, 0.6, scale=0.8)
         card_at(b, "rubble_a", x1 + 0.7, z0, 0.7, scale=0.8)

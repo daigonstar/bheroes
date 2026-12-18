@@ -1,0 +1,83 @@
+{
+  "id": "escort_sergeant",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_trooper.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 140,
+  "cell_h": 122,
+  "anchor_x": 70,
+  "anchor_y": 120,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "guard": {
+      "row": 2,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "baton_1": {
+      "row": 3,
+      "frames": 4,
+      "fps": 14,
+      "loop": false
+    },
+    "baton_2": {
+      "row": 4,
+      "frames": 4,
+      "fps": 14,
+      "loop": false
+    },
+    "baton_3": {
+      "row": 5,
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    "shield_bash": {
+      "row": 6,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "shock_slam": {
+      "row": 7,
+      "frames": 4,
+      "fps": 9,
+      "loop": false
+    },
+    "hurt": {
+      "row": 8,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 9,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "launched": {
+      "row": 10,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 11,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

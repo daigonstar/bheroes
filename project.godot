@@ -150,6 +150,10 @@ pause={
 2d_physics/layer_4="hero_hurtbox"
 2d_physics/layer_5="enemy_hurtbox"
 
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

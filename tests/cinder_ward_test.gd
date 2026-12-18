@@ -61,10 +61,13 @@ func _run() -> void:
 	check(lamps >= 20, "turns set markers into lights (%d)" % lamps)
 	check(level.camera_3d.current, "3D camera is live behind the 2D layer")
 	check(hero.is_on_floor() and absf(hero.global_position.y) < 1.0, "hero starts on the street")
-	check(level.enemies_total == 11, "11 troopers placed (%d)" % level.enemies_total)
+	check(level.enemies_total == 14, "14 enemies placed (%d)" % level.enemies_total)
+	check(get_tree().get_nodes_in_group(&"hollow").size() == 5, "5 Hollows stand in the ward")
 
-	# Take the enemies out so the route checks only test the level's shapes.
+	# Take the enemies out so the route checks only test the level's shapes,
+	# and skip the boss: its van becomes the wreck in the tunnel.
 	level.get_node("Enemies").queue_free()
+	level.boss.mark_beaten()
 	await frames(2)
 
 	# Rooftop route over Noodle Street to Stormfang.

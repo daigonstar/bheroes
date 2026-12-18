@@ -92,4 +92,6 @@ The capture script needs a real display (on a server, run it under `xvfb-run` wi
 
 ## Not in the blockout yet
 
-The final art pipeline, Sakura's abilities, Flame Dash gates, the Archon Escort boss (the sergeant is a red-tinted trooper with more HP), the safehouse, secrets beyond the three pieces of gear, save and the map. The slice plan covers each of them.
+The final art pipeline, Sakura's abilities, Flame Dash gates, the safehouse, secrets beyond the three pieces of gear, save and the map. The slice plan covers each of them.
+
+Enemies and the Archon Escort boss are in [cinder_ward_enemies.md](cinder_ward_enemies.md).

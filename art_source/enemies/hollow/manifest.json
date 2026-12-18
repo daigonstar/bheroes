@@ -1,0 +1,49 @@
+{
+  "id": "hollow",
+  "output": "assets/enemies/hollow",
+  "cell": [
+    80,
+    88
+  ],
+  "anchor": [
+    40,
+    84
+  ],
+  "height": 64,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "hollows_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 4,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "idle_b",
+            "frames": 6,
+            "fps": 4,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "idle_c",
+            "frames": 6,
+            "fps": 4,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

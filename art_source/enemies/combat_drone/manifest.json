@@ -1,0 +1,63 @@
+{
+  "id": "combat_drone",
+  "output": "assets/enemies/combat_drone",
+  "cell": [
+    64,
+    56
+  ],
+  "anchor": [
+    32,
+    44
+  ],
+  "height": 32,
+  "colours": 32,
+  "origin_lift": 16,
+  "sheets": [
+    {
+      "file": "combat_drone_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hover",
+            "frames": 4,
+            "fps": 12,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "shoot",
+            "frames": 4,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "dive",
+            "frames": 4,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 4,
+            "fps": 10,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@
     {"id": "tunnel_floor", "kind": "tunnel_floor", "x": 3560, "y": 150, "w": 1920, "h": 250},
     {"id": "tunnel_ceiling", "kind": "ceiling", "x": 3700, "y": -400, "w": 1500, "h": 290},
     {"id": "maintenance_ledge", "kind": "catwalk", "x": 3900, "y": 95, "w": 120, "h": 8, "one_way": true},
-    {"id": "van_wreck", "kind": "van", "x": 4500, "y": 90, "w": 180, "h": 60},
+    {"id": "van_wreck", "kind": "van", "x": 4500, "y": 90, "w": 180, "h": 60, "live": true, "comment": "The Archon Escort boss van. Solid only once the boss is beaten; Godot places the 3D model"},
     {"id": "signal_ledge", "kind": "catwalk", "x": 4880, "y": 95, "w": 100, "h": 8, "one_way": true},
 
     {"id": "shaft_wall", "kind": "wall", "x": 5170, "y": -700, "w": 30, "h": 590},
@@ -49,7 +49,7 @@
     {"x": 0, "spawn": [80, 0]},
     {"x": 1500, "spawn": [1540, 0]},
     {"x": 3000, "spawn": [3040, 0]},
-    {"x": 4300, "spawn": [4300, 150]},
+    {"x": 3760, "spawn": [3780, 150]},
     {"x": 5200, "spawn": [5250, 150]},
     {"x": 5500, "spawn": [5540, -235]}
   ],
@@ -61,5 +61,6 @@
     {"x": 5200, "name": "Service Shaft", "sub": "", "rain": false, "ambient": "5a6470"},
     {"x": 5480, "name": "Tunnel Exit", "sub": "Beacon relay", "rain": true, "ambient": "5e5880"}
   ],
-  "relay": {"x": 6150, "y": -235}
+  "relay": {"x": 6150, "y": -235},
+  "boss_arena": {"left": 3740, "right": 5000, "trigger_x": 3900, "floor": 150, "comment": "Archon Escort fight in the rail tunnel. Walls close at left/right when the hero passes trigger_x"}
 }

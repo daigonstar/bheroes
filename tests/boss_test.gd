@@ -1,0 +1,213 @@
+extends Node
+## Headless test of the Archon Escort boss in Cinder Ward: the arena closes,
+## the van arrives and drops troopers, its projector's dome only falls to an
+## Aegis-breaking hit or a ram, Sakura cuts the turret at half health, the van
+## crashes into the wreck, the Escort Sergeant fights (Aegis, overcharge), and
+## beating him opens the arena. Dying resets the fight. Run:
+##   godot --headless --path . res://tests/boss_test.tscn
+
+var failures: Array[String] = []
+var level: CinderWardLevel
+var hero: HeroController
+var boss: ArchonEscort
+var input := ScriptedInput.new()
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func check(ok: bool, what: String) -> void:
+	print(("  ok    " if ok else "  FAIL  ") + what)
+	if not ok:
+		failures.append(what)
+
+
+func hit(damage: int, breaks := false, from_facing := 1) -> HitInfo:
+	var h := HitInfo.new()
+	h.damage = damage
+	h.facing = from_facing
+	h.knockback = Vector2(80 * from_facing, -40)
+	h.hitstun = 0.3
+	h.breaks_aegis = breaks
+	return h
+
+
+func keep_hero_safe() -> void:
+	Party.restore_hp()
+	hero.hp = Party.get_hp(hero.hero.id)
+	hero._invulnerable = 5.0
+
+
+func _run() -> void:
+	level = load("res://scenes/levels/cinder_ward.tscn").instantiate()
+	add_child(level)
+	hero = level.hero
+	hero.input = input
+	boss = level.boss
+	level.get_node("Enemies").queue_free()
+	await frames(10)
+	print("Archon Escort boss test")
+
+	var wreck: SolidBlock = level.get_node("Level/VanWreck")
+	check(wreck.collision_layer == 0, "the wreck's collider is off before the fight")
+	check(boss.phase == 0, "boss waits at the trigger")
+
+	# Walk into the arena.
+	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
+	await frames(3)
+	check(boss.phase == 1 and is_instance_valid(boss.van), "passing the trigger starts the fight")
+	check(boss._walls.size() == 2 and level.camera.limit_right <= int(boss.arena_right + 16.0), "arena walls close and the camera locks")
+	check(boss.bar.visible, "boss bar shows")
+	check(level.get_node("Set3D").find_child("BossVan", true, false) != null, "the 3D van model is in the set")
+	var van := boss.van
+	for i in 300:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		if van.mode == MagVan.Mode.CRUISE:
+			break
+	check(van.mode == MagVan.Mode.CRUISE, "van arrives and starts cruising")
+	await frames(2)
+	check(get_tree().get_nodes_in_group(&"boss_trooper").size() == 2, "van drops two troopers")
+	for t in get_tree().get_nodes_in_group(&"boss_trooper"):
+		t.queue_free()
+
+	# Real moves: land on the roof and Flame Dash the projector's dome.
+	van.set_physics_process(false)
+	van.field_up = true
+	hero.global_position = van.global_position + Vector2(-van.dir * 60.0, -130.0)
+	hero.velocity = Vector2.ZERO
+	var on_roof := false
+	for i in 90:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		if hero.is_on_floor():
+			on_roof = absf(hero.global_position.y - (boss.floor_y - MagVan.HEIGHT + 4.0)) < 3.0
+			break
+	check(on_roof, "hero can stand on the van's roof (y %.0f)" % hero.global_position.y)
+	hero.facing = van.dir
+	input.axis = van.dir
+	await frames(2)
+	input.axis = 0.0
+	input.tap(&"dash")
+	await frames(20)
+	check(not van.field_up, "Flame Dash on the roof breaks the projector's dome")
+	for i in 300:
+		await get_tree().physics_frame
+		if hero.state == HeroController.State.MOVE and not GameFeel.is_frozen():
+			break
+	var proj_x := van.global_position.x + van._projector_local().x
+	hero.global_position.x = proj_x - van.dir * 20.0
+	hero.facing = van.dir
+	await frames(3)
+	input.tap(&"attack_light")
+	await frames(20)
+	check(van.projector_hp < van.projector_max, "then the hero's blade hits the projector (%d)" % van.projector_hp)
+	van.projector_hp = van.projector_max
+	van.set_physics_process(true)
+	hero.global_position = Vector2(boss.arena_left + 40.0, boss.floor_y)
+	await frames(5)
+
+	# The dome.
+	van.field_up = true
+	var hp0 := van.projector_hp
+	van.take_hit(hit(10))
+	check(van.projector_hp == hp0, "the Aegis dome stops a plain hit")
+	van.take_hit(hit(8, true))
+	check(not van.field_up, "Flame Dash (an Aegis-breaking hit) drops the dome")
+	van.take_hit(hit(30))
+	check(van.projector_hp == hp0 - 30, "the bare projector takes damage")
+	van.take_hit(hit(20))
+	var cut := false
+	for i in 400:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		if not van.turret_alive:
+			cut = true
+			break
+	check(cut, "at half health Sakura's Wave cuts the turret")
+
+	# Rams: the van revs, charges, and its dome is down while it's stunned.
+	van.field_up = true
+	van._enter(MagVan.Mode.REV)
+	var rammed := false
+	for i in 400:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		if van.mode == MagVan.Mode.STUNNED:
+			rammed = true
+			break
+	check(rammed and not van.field_up, "a ram ends against the buffer with the dome down")
+
+	# Destroy the projector: phase 2.
+	van.take_hit(hit(200))
+	check(boss.phase == 2, "destroying the projector ends phase 1")
+	var bodies := 0
+	for i in 150:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		bodies = maxi(bodies, level.get_node("Set3D").find_children("*", "RigidBody3D", false, false).size())
+		if is_instance_valid(boss.sergeant):
+			break
+	check(bodies >= 10, "the van sheds 3D debris (%d rigid bodies)" % bodies)
+	check(ProjectSettings.get_setting("physics/3d/physics_engine") == "Jolt Physics", "3D physics runs on Jolt")
+	check(is_equal_approx(van.global_position.x, boss.wreck_center_x), "the van crashes into its wreck position")
+	check(is_instance_valid(boss.sergeant), "the Escort Sergeant kicks out of the van")
+	await frames(3)
+	check(wreck.collision_layer == 1, "the wreck is solid now")
+	var sgt := boss.sergeant
+	await frames(30)
+
+	# Sergeant: front Aegis, stagger on a break, overcharge below 45%.
+	sgt.face(hero)
+	var shp := sgt.hp
+	var from := -sgt.facing
+	sgt.take_hit(hit(10, false, from))
+	check(sgt.hp == shp, "his Aegis wall soaks a frontal hit")
+	sgt.take_hit(hit(12, true, from))
+	check(sgt.state == Enemy.State.STAGGER and sgt.hp < shp, "a heavy breaks it into a long stagger")
+	sgt.hp = int(sgt.max_hp * 0.4)
+	var over := false
+	for i in 300:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		if sgt.overcharge:
+			over = true
+			break
+	check(over, "below 45% he overcharges")
+	var moves := {}
+	for i in 600:
+		keep_hero_safe()
+		hero.global_position.x = sgt.global_position.x - 40.0 - 120.0 * float(i / 200)
+		await get_tree().physics_frame
+		if sgt.current_move:
+			moves[sgt.current_move.id] = true
+	print("    moves seen: ", moves.keys())
+	check(moves.size() >= 3, "he mixes his moves (%d seen)" % moves.size())
+	sgt.take_hit(hit(999, false, sgt.facing))
+	check(boss.phase == 3, "beating the sergeant wins the fight")
+	await frames(200)
+	check(boss._walls.is_empty() and not boss.bar.visible, "the arena opens again")
+
+	# A second run where the hero falls mid-fight resets it.
+	boss.reset_fight()
+	hero.global_position = Vector2(3700, boss.floor_y)
+	await frames(10)
+	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
+	await frames(5)
+	check(boss.phase == 1, "fight starts again")
+	hero._invulnerable = 0.0
+	Party.set_hp(hero.hero.id, 1)
+	hero.hp = 1
+	hero.take_hit(hit(50))
+	await frames(200)
+	check(boss.phase == 0 and not is_instance_valid(boss.van) and boss._walls.is_empty(), "dying resets the fight")
+	check(hero.global_position.x < boss.trigger_x, "hero respawns before the arena (%.0f)" % hero.global_position.x)
+
+	print("%d failure(s)" % failures.size())
+	get_tree().quit(1 if failures.size() > 0 else 0)

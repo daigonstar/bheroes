@@ -24,6 +24,7 @@ Then it snaps every frame to one shared palette and writes the sheet.
 
 Usage:
     python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json [--debug DIR]
+    python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json   (enemies too)
 
 --debug writes an overlay per source sheet showing what was detected.
 Needs Pillow, numpy and scipy.
@@ -298,7 +299,9 @@ def main():
         "source": os.path.relpath(args.manifest, ROOT) + " (built by tools/pack_hero_sheets.py)",
         "sheet": "sheet.png",
         "cell_w": cell_w, "cell_h": cell_h,
-        "anchor_x": ax, "anchor_y": ay,
+        # origin_lift: flying enemies keep their node origin at the body's
+        # centre, so the game anchor sits that many pixels above the feet.
+        "anchor_x": ax, "anchor_y": ay - man.get("origin_lift", 0),
         "animations": {},
     }
     for row, (name, spec, cells) in enumerate(anims):

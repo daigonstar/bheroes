@@ -1,0 +1,79 @@
+class_name BossBar
+extends Control
+## Bottom-centre boss name and HP bar, shown only in boss fights. Follows an
+## Enemy's hp when track() is given one; otherwise set_value() drives it.
+## say() shows one line of dialogue or a status under the bar.
+
+const BAR_SIZE := Vector2(300, 6)
+
+var boss_name := ""
+var subtitle := ""
+var value := 1
+var max_value := 1
+var _shown := 0.0
+var _trail := 1.0
+var _line := ""
+var _line_time := 0.0
+var _tracked: Enemy
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func show_boss(p_name: String, p_sub: String, p_value: int, p_max: int) -> void:
+	boss_name = p_name
+	subtitle = p_sub
+	value = p_value
+	max_value = maxi(p_max, 1)
+	_trail = float(value) / max_value
+	_tracked = null
+	visible = true
+	_shown = 0.0
+
+
+func track(enemy: Enemy) -> void:
+	_tracked = enemy
+
+
+func set_value(v: int, m: int) -> void:
+	value = v
+	max_value = maxi(m, 1)
+
+
+func say(text: String) -> void:
+	_line = text
+	_line_time = 3.0 if text != "" else 0.0
+
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	if is_instance_valid(_tracked):
+		value = _tracked.hp
+		max_value = _tracked.max_hp
+	_shown = minf(_shown + delta * 2.0, 1.0)
+	var frac := float(value) / max_value
+	_trail = move_toward(_trail, frac, delta * 0.4) if _trail > frac else frac
+	_line_time = maxf(_line_time - delta, 0.0)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var font := get_theme_default_font()
+	var vp := get_viewport_rect().size
+	var pos := Vector2((vp.x - BAR_SIZE.x) / 2.0, vp.y - 30.0)
+	var a := _shown
+	var frac := float(value) / max_value
+	draw_string_outline(font, pos + Vector2(0, -5), boss_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0.03, 0.02, 0.06, a))
+	draw_string(font, pos + Vector2(0, -5), boss_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 0.6, 0.5, a))
+	draw_string_outline(font, pos + Vector2(0, -5), subtitle, HORIZONTAL_ALIGNMENT_RIGHT, BAR_SIZE.x, 8, 3, Color(0.03, 0.02, 0.06, a))
+	draw_string(font, pos + Vector2(0, -5), subtitle, HORIZONTAL_ALIGNMENT_RIGHT, BAR_SIZE.x, 8, Color(0.75, 0.72, 0.85, a))
+	draw_rect(Rect2(pos - Vector2(2, 2), BAR_SIZE + Vector2(4, 4)), Color(0.03, 0.02, 0.06, 0.85 * a))
+	draw_rect(Rect2(pos, Vector2(BAR_SIZE.x * _trail, BAR_SIZE.y)), Color(1, 0.9, 0.7, 0.8 * a))
+	draw_rect(Rect2(pos, Vector2(BAR_SIZE.x * frac, BAR_SIZE.y)), Color(0.9, 0.25, 0.3, a))
+	if _line_time > 0.0:
+		var la := clampf(_line_time * 2.0, 0.0, 1.0) * a
+		draw_string_outline(font, pos + Vector2(0, 20), _line, HORIZONTAL_ALIGNMENT_CENTER, BAR_SIZE.x, 10, 3, Color(0.03, 0.02, 0.06, la))
+		draw_string(font, pos + Vector2(0, 20), _line, HORIZONTAL_ALIGNMENT_CENTER, BAR_SIZE.x, 10, Color(1, 0.75, 0.88, la))

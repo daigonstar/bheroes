@@ -552,7 +552,7 @@ var _hurt_time := 0.3
 func take_hit(hit: HitInfo) -> bool:
 	if state in [State.DEAD, State.CLIMB] or _invulnerable > 0.0:
 		return false
-	if state == State.GUARD and (hit.facing == 0 or hit.facing == -facing):
+	if state == State.GUARD and not hit.unblockable and (hit.facing == 0 or hit.facing == -facing):
 		return _guard_hit(hit)
 	var damage := maxi(1, hit.damage - stats.defense)
 	hp = maxi(hp - damage, 0)

@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/riot_trooper.gd" id="1_s"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(22, 60)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(30, 66)
+
+[node name="RiotTrooper" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 33
+script = ExtResource("1_s")
+sprite_sheet = "res://assets/enemies/riot_trooper/anims.json"
+display_name = "Riot trooper"
+max_hp = 80
+walk_speed = 40.0
+xp_reward = 40
+aegis_max = 60
+aegis_regen = 3.0
+aegis_break_stagger = 1.8
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+centered = false
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurt")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -33)
+shape = SubResource("hurt")

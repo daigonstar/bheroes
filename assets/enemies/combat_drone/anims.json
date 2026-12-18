@@ -1,0 +1,41 @@
+{
+  "id": "combat_drone",
+  "source": "drawn by tools/build_placeholder_sprites.py (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 40,
+  "cell_h": 40,
+  "anchor_x": 20,
+  "anchor_y": 20,
+  "animations": {
+    "hover": {
+      "row": 0,
+      "frames": 2,
+      "fps": 8,
+      "loop": true
+    },
+    "shoot": {
+      "row": 1,
+      "frames": 2,
+      "fps": 12,
+      "loop": false
+    },
+    "dive": {
+      "row": 2,
+      "frames": 2,
+      "fps": 12,
+      "loop": false
+    },
+    "hurt": {
+      "row": 3,
+      "frames": 1,
+      "fps": 12,
+      "loop": false
+    },
+    "ko": {
+      "row": 4,
+      "frames": 1,
+      "fps": 12,
+      "loop": true
+    }
+  }
+}
