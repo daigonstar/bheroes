@@ -163,6 +163,13 @@ Screenshots of the level without playing it:
 godot --path . --script res://tools/godot/capture_level.gd -- /tmp/shots 260,0 4350,150
 ```
 
+## In-game UI art
+
+Prompts for the HUD, menus, dialogue, boss bar, shop, save, icons, button
+glyphs, damage numbers and banners are in
+[ui_art_prompts.md](../ui_art_prompts.md). Full-size sheets go in
+`art_source/ui/`.
+
 ## Title screen art, music and sounds
 
 Drop a file in the right place and the game uses it. No code changes:
