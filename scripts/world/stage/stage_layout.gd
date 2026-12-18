@@ -12,6 +12,7 @@ extends RefCounted
 ##   Stage/Zones/      StageZone nodes
 ##   Stage/Checkpoints/ StageCheckpoint nodes
 ##   Hero              where the hero starts
+##   Stage/BossArena   (optional) StageBossArena
 ##   Relay             (optional) the goal
 
 const COMMENT := "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_cinder_ward.py builds the 3D set from it. 40 px = 1 Blender metre."
@@ -41,6 +42,8 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 			"w": _num(b.size.x), "h": _num(b.size.y)}
 		if b.one_way:
 			s["one_way"] = true
+		if b.live:
+			s["live"] = true
 		solids.append(s)
 	out["solids"] = solids
 
@@ -56,6 +59,12 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 			"rain": z.rain, "ambient": z.ambient.to_html(false)})
 	zones.sort_custom(func(a, b): return a["x"] < b["x"])
 	out["zones"] = zones
+
+	var arena := root.get_node_or_null(^"Stage/BossArena") as StageBossArena
+	if arena:
+		var left := arena.global_position.x
+		out["boss_arena"] = {"left": _num(left), "right": _num(left + arena.width),
+			"trigger_x": _num(left + arena.trigger_offset), "floor": _num(arena.global_position.y)}
 
 	var relay := root.get_node_or_null(^"Relay") as Node2D
 	if relay:

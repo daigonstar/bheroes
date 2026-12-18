@@ -1,8 +1,8 @@
 @tool
 extends EditorPlugin
 ## Stage Tools: makes level scenes easy to edit by hand in the 2D editor.
-##  - Select a SolidBlock, StageBounds or StageArtZone and drag the orange
-##    handles to resize it. Moves snap to 4 px; hold Alt for 1 px. Ctrl+Z undoes.
+##  - Select a SolidBlock, StageBounds, StageArtZone or StageBossArena and
+##    drag the orange handles to resize it. Moves snap to 4 px; hold Alt for 1 px. Ctrl+Z undoes.
 ##  - Saving a stage scene (one whose root has a layout_path) rewrites its
 ##    layout.json, so the Blender set builder always sees what you placed.
 ##  - Project > Tools > "Rebuild stage 3D set (Blender)" runs the Blender build
@@ -38,7 +38,7 @@ func _exit_tree() -> void:
 # ------------------------------------------------------------------ handles
 
 func _handles(object: Object) -> bool:
-	return object is SolidBlock or object is StageBounds or object is StageArtZone
+	return object is SolidBlock or object is StageBounds or object is StageArtZone or object is StageBossArena
 
 
 func _edit(object: Object) -> void:
@@ -66,11 +66,16 @@ func _rect() -> Rect2:
 func _handle_points() -> Array[Vector2]:
 	var r := _rect()
 	var mid := r.get_center()
-	if _target is StageArtZone:
+	if _sideways():
 		return [Vector2(r.position.x, mid.y), Vector2(r.end.x, mid.y)]
 	return [r.position, Vector2(mid.x, r.position.y), Vector2(r.end.x, r.position.y),
 		Vector2(r.end.x, mid.y), r.end, Vector2(mid.x, r.end.y),
 		Vector2(r.position.x, r.end.y), Vector2(r.position.x, mid.y)]
+
+
+## Art zones and boss arenas only resize sideways.
+func _sideways() -> bool:
+	return _target is StageArtZone or _target is StageBossArena
 
 
 func _forward_canvas_draw_over_viewport(overlay: Control) -> void:
@@ -88,7 +93,7 @@ func _forward_canvas_draw_over_viewport(overlay: Control) -> void:
 		overlay.draw_circle(p, HANDLE_RADIUS - 2.0, Color(1, 0.6, 0.2) if i != _drag else Color.WHITE)
 	var font := overlay.get_theme_default_font()
 	var info := "%d x %d  at (%d, %d)" % [r.size.x, r.size.y, _target.global_position.x, _target.global_position.y]
-	if _target is StageArtZone:
+	if _sideways():
 		info = "width %d  from x %d" % [r.size.x, _target.global_position.x]
 	overlay.draw_string_outline(font, xf * r.position + Vector2(0, -8), info, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color.BLACK)
 	overlay.draw_string(font, xf * r.position + Vector2(0, -8), info, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
@@ -130,7 +135,7 @@ func _drag_to(mouse: Vector2, fine: bool) -> void:
 	var bottom := r.end.y
 	var hx: float
 	var hy: float
-	if _target is StageArtZone:
+	if _sideways():
 		hx = -1.0 if _drag == 0 else 1.0
 		hy = 0.0
 	else:
@@ -141,9 +146,9 @@ func _drag_to(mouse: Vector2, fine: bool) -> void:
 	if hx > 0: right = maxf(p.x, left + step)
 	if hy < 0: top = minf(p.y, bottom - step)
 	if hy > 0: bottom = maxf(p.y, top + step)
-	var pos := Vector2(left, _target.global_position.y if _target is StageArtZone else top)
+	var pos := Vector2(left, _target.global_position.y if _sideways() else top)
 	_target.global_position = pos
-	_target.size = Vector2(right - left, bottom - top) if not _target is StageArtZone else Vector2(right - left, 16)
+	_target.size = Vector2(right - left, bottom - top) if not _sideways() else Vector2(right - left, 16)
 	update_overlays()
 
 

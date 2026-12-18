@@ -36,6 +36,7 @@ The scene dock is laid out like this:
 | `Stage/ArtZones` | Which art style each stretch uses (coloured bands). |
 | `Stage/Zones` | Where zone names pop up, rain turns on/off, the light changes (green dashed lines). |
 | `Stage/Checkpoints` | Respawn points (yellow flags). |
+| `Stage/BossArena` | (when the stage has a boss) where the fight's walls close (red lines). |
 | `Decor` | Your own 2D sprites. Empty to start with. |
 | `Enemies`, `Items` | Troopers and pickups. |
 | `Hero` | Where the hero starts. |
@@ -124,6 +125,21 @@ in that style.
   the foreground pieces sit around.
 - Drag the **orange dots** on its sides to make it longer or shorter.
 - Change **Style** in the Inspector.
+
+## Boss arena
+
+If the stage has a boss, `Stage/BossArena` marks the fight: the two red lines
+are where the walls close, the red band is the floor, and the dashed line is
+where the fight starts when the hero walks past it.
+
+- Drag the node to move the left wall and the floor.
+- Drag the **orange dots** on its sides to move the walls apart or together.
+- **Trigger Offset** in the Inspector moves the dashed line.
+
+A block that a script brings to life, like the boss's van, has **Live**
+ticked in the Inspector. The Blender build leaves live blocks out of the 3D
+background, because the game places their model itself. Keep the block's
+name as it is, since the boss script finds it by name.
 
 ## Camera bounds
 
@@ -238,7 +254,7 @@ For when you're curious:
 - `scripts/world/solid_block.gd`: a block. Draws itself; makes its collision
   shape when the game starts.
 - `scripts/world/stage/`: the markers (`stage_bounds.gd`, `stage_art_zone.gd`,
-  `stage_zone.gd`, `stage_checkpoint.gd`) and `stage_layout.gd`, which reads
+  `stage_zone.gd`, `stage_checkpoint.gd`, `stage_boss_arena.gd`) and `stage_layout.gd`, which reads
   them all into the layout and writes `layout.json`.
 - `addons/stage_tools/stage_tools.gd`: the resize handles, writing
   `layout.json` on save, and the Blender menu item.

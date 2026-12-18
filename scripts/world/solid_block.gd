@@ -20,6 +20,9 @@ extends StaticBody2D
 	set(v):
 		kind = v
 		queue_redraw()
+## Something a script brings to life (e.g. the boss van): the Blender build
+## leaves it out of the static set.
+@export var live := false
 @export var fill := Color(0.13, 0.11, 0.2):
 	set(v):
 		fill = v
