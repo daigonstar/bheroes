@@ -4,6 +4,8 @@ Story-driven action Metroidvania in Godot 4, PC first.
 
 **Playable prototype:** open `project.godot` in Godot 4.5 and press F5 (boots to the [title screen](docs/title_screen.md)). Controls, structure and how to drop in new sprite sheets are in [docs/prototype.md](docs/prototype.md).
 
+**Working on the game yourself:** start with the [developer guide](docs/dev/README.md): setup, how the code fits together, step-by-step recipes for heroes, moves, enemies, items and levels, the art pipeline, conventions and tests.
+
 **Systems design** (equipment, Time Fractures endgame, levelling and progression across all five seasons): [docs/design/systems.md](docs/design/systems.md).
 
 ---

@@ -1,0 +1,115 @@
+# Testing
+
+The tests are small Godot scenes that load the game, play it with scripted
+input, print `ok` or `FAIL` per check, and quit with exit code 1 if anything
+failed. They run headless (no window) in a few seconds each, and GitHub runs
+all of them on every pull request.
+
+## Run them
+
+From the repo root (use your Godot binary's path in place of `godot`):
+
+```
+godot --headless --path . --import          # once after pulling new assets
+godot --headless --path . res://tests/smoke_test.tscn
+godot --headless --path . res://tests/moves_test.tscn
+godot --headless --path . res://tests/cinder_ward_test.tscn
+godot --headless --path . res://tests/title_screen_test.tscn
+```
+
+All at once, stopping at the first failure:
+
+```
+for t in tests/*_test.tscn; do godot --headless --path . "res://$t" || { echo "FAILED: $t"; break; }; done
+```
+
+You can also open a test scene in the editor and press **F6** to watch it
+play out with a window; the results are printed in the Output panel.
+
+## What each covers
+
+| Test | Scene it loads | Checks |
+|---|---|---|
+| `smoke_test` | test room | walk, jump, short hop, both combos and an air attack on the dummy, taking a hit, beating the trooper, picking up and equipping gear (damage and lifesteal), XP sharing, level-ups and the cap, switching heroes |
+| `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
+| `cinder_ward_test` | Cinder Ward | the stage blocks and layout, the 3D set loads, every jump on the main route and the optional climbs can be made |
+| `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
+| `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up (arriving with the switching fix; may not be on `main` yet) |
+
+When a test fails, the `FAIL` line says what. Run that one test again while
+you fix it.
+
+## Writing a test
+
+Copy the closest existing test (`.gd` and `.tscn`) and rename both. The
+pattern:
+
+```gdscript
+extends Node
+
+var failures: Array[String] = []
+var input := ScriptedInput.new()
+var hero: HeroController
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func check(ok: bool, what: String) -> void:
+	print(("  ok    " if ok else "  FAIL  ") + what)
+	if not ok:
+		failures.append(what)
+
+
+func _run() -> void:
+	var room: Node = load("res://scenes/rooms/test_room.tscn").instantiate()
+	add_child(room)
+	hero = room.get_node("Hero")
+	hero.input = input            # the test now controls the hero
+	await frames(20)
+
+	input.axis = 1.0              # hold right
+	await frames(30)
+	input.axis = 0.0
+	input.tap(&"attack_light")    # one press
+	input.press(&"guard")         # hold until release(&"guard")
+	await frames(10)
+	check(hero.state == HeroController.State.GUARD, "guard goes up")
+
+	print("%d failure(s)" % failures.size())
+	Engine.time_scale = 1.0       # in case a hit-stop was running
+	get_tree().quit(1 if failures.size() > 0 else 0)
+```
+
+Tips:
+
+- Count time in **physics frames** (60 per second).
+- Gameplay input goes through `ScriptedInput` (`axis`, `tap`, `press`,
+  `release`). For **menus**, the safest way is to send real input events with
+  `Input.parse_input_event` (see `title_screen_test.gd`); `Input.action_press`
+  works for some screens but not ones that read `_input` /
+  `_unhandled_input` events.
+- `Party` is global and keeps its state between scenes; call `Party.reset()`
+  at the start if your test depends on a fresh party.
+- Teleport the hero (`hero.global_position = ...`) to skip to the part you're
+  testing, like `cinder_ward_test` does for each jump.
+- Add the new test to `.github/workflows/smoke-test.yml` as another step, so
+  CI runs it.
+
+## Screenshots
+
+For looking at changes without playing, there are capture scripts (need a real
+display, not `--headless`):
+
+```
+godot --path . --script res://tools/godot/capture_level.gd -- /tmp/shots 260,0 4350,150
+godot --path . --rendering-driver opengl3 --script res://tools/godot/capture_title.gd -- /tmp/title
+```
+
+The numbers are hero positions (x,y in game pixels) to take a shot from.
