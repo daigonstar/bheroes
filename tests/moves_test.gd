@@ -153,63 +153,6 @@ func _run() -> void:
 	await settle()
 
 	# Ashfall from a full ember meter.
-	# Sakura Wave special (Shift / I / RT): particle crescent projectile that hits at range and stops on walls.
-	var dummy: Trooper = room.get_node("Dummy")
-	dummy.process_mode = Node.PROCESS_MODE_INHERIT
-	hero.global_position = start
-	hero.facing = 1
-	dummy.global_position = start + Vector2(180.0, 0.0)
-	var dummy_hp0 := dummy.hp
-	await settle()
-	input.tap(&"dash")
-	await frames(2)
-	check(hero.current_attack != null and hero.current_attack.id == &"sakura_wave", "special button starts Sakura Wave")
-	var wave_node: Node = null
-	var wave_emitters := 0
-	for i in 12:
-		await get_tree().physics_frame
-		var waves := get_tree().get_nodes_in_group(&"hero_projectile")
-		if not waves.is_empty():
-			wave_node = waves[0]
-			for child in wave_node.find_children("*", "CPUParticles2D", true, false):
-				if (child as CPUParticles2D).emitting:
-					wave_emitters += 1
-			break
-	check(wave_node != null, "Sakura Wave spawns a travelling wave projectile")
-	check(wave_emitters >= 2, "Sakura Wave uses particle emitters for the crescent and petals (%d)" % wave_emitters)
-	await frames(35)
-	check(dummy.hp < dummy_hp0, "Sakura Wave damages a target at range (%d -> %d)" % [dummy_hp0, dummy.hp])
-	check(hero.global_position.x < start.x + 80.0, "Sakura Wave is a ranged special, not a full-room dash")
-
-	# Wall blocks Sakura Wave before it reaches a target behind it.
-	var shield_wall := SolidBlock.new()
-	shield_wall.size = Vector2(24, 90)
-	shield_wall.position = Vector2(start.x + 85.0, floor_y - 90.0)
-	room.add_child(shield_wall)
-	hero.global_position = start
-	hero.facing = 1
-	await settle()
-	var dummy_hp_wall := dummy.hp
-	input.tap(&"dash")
-	await frames(40)
-	check(dummy.hp == dummy_hp_wall and get_tree().get_nodes_in_group(&"hero_projectile").is_empty(), "walls stop Sakura Wave")
-	shield_wall.queue_free()
-
-	# Sakura Wave also works in mid-air (like her tunnel catwalk shot).
-	hero.global_position = start
-	await settle()
-	dummy.global_position = start + Vector2(160.0, -55.0)
-	var dummy_hp_air := dummy.hp
-	input.press(&"jump")
-	await frames(10)
-	input.tap(&"dash")
-	await frames(30)
-	input.release(&"jump")
-	check(dummy.hp < dummy_hp_air, "Sakura Wave fires in mid-air")
-	dummy.process_mode = Node.PROCESS_MODE_DISABLED
-	dummy.position.y += 5000.0
-	await settle()
-
 	hero.ember = HeroController.EMBER_MAX
 	input.tap(&"super")
 	await frames(3)
@@ -336,13 +279,21 @@ func _run() -> void:
 	var dummy_hp_wall := dummy.hp
 	input.tap(&"dash")
 	await frames(40)
-	check(dummy.hp == dummy_hp_wall and get_tree().get_nodes_in_group(&"hero_projectile").is_empty(), "walls stop Sakura Wave")
+	# >= because the training dummy refills its HP after a while.
+	check(dummy.hp >= dummy_hp_wall and get_tree().get_nodes_in_group(&"hero_projectile").is_empty(), "walls stop Sakura Wave")
 	shield_wall.queue_free()
 
 	# Sakura Wave also works in mid-air (like her tunnel catwalk shot).
 	hero.global_position = start
 	await settle()
-	dummy.global_position = start + Vector2(160.0, -55.0)
+	# The target stands up on a catwalk, as in the tunnel shot.
+	var catwalk := SolidBlock.new()
+	catwalk.size = Vector2(60, 10)
+	catwalk.one_way = true
+	catwalk.position = Vector2(start.x + 130.0, floor_y - 55.0)
+	room.add_child(catwalk)
+	dummy.global_position = start + Vector2(160.0, -56.0)
+	await frames(4)
 	var dummy_hp_air := dummy.hp
 	input.press(&"jump")
 	await frames(10)
@@ -350,6 +301,7 @@ func _run() -> void:
 	await frames(30)
 	input.release(&"jump")
 	check(dummy.hp < dummy_hp_air, "Sakura Wave fires in mid-air")
+	catwalk.queue_free()
 	dummy.process_mode = Node.PROCESS_MODE_DISABLED
 	dummy.position.y += 5000.0
 	await settle()

@@ -360,6 +360,15 @@ func _can_dash(on_floor: bool) -> bool:
 
 func _start_dash() -> void:
 	var move := hero.get_move(hero.dash_move)
+	if move.projectile_speed > 0.0:
+		# A ranged special on the dash button (Sakura Wave): an attack that
+		# fires a wave instead of a dash. Once per jump, like an air dash.
+		if not is_on_floor():
+			_air_dash_used = true
+		_coyote = 0.0
+		_dash_cooldown = DASH_COOLDOWN
+		_start_attack(move)
+		return
 	var axis := input.move_axis()
 	if absf(axis) > 0.2:
 		facing = 1 if axis > 0.0 else -1
@@ -541,9 +550,13 @@ func _state_attack(delta: float) -> void:
 	if frame >= move.active_start and frame <= move.active_end:
 		if not _swing_fx_done:
 			_swing_fx_done = true
-			var heavy := move.breaks_aegis or move.launches or move.id == hero.super_move
-			AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), heavy)
-		_do_hits(move)
+			if move.projectile_speed > 0.0:
+				_fire_wave(move)
+			else:
+				var heavy := move.breaks_aegis or move.launches or move.id == hero.super_move
+				AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), heavy)
+		if move.projectile_speed <= 0.0:
+			_do_hits(move)
 	else:
 		_debug_rect = Rect2()
 
@@ -556,9 +569,26 @@ func _state_attack(delta: float) -> void:
 func _do_hits(move: AttackData) -> void:
 	var rect := Combat.hitbox_rect(move.hitbox, global_position, facing)
 	_debug_rect = rect
-	for box in Combat.query(get_world_2d(), rect, Combat.LAYER_ENEMY_HURTBOX, _hit_this_attack):
-		_hit_this_attack.append(box)
-		var hit := move.make_hit(facing, self)
+	projectile_hits(move, rect, _hit_this_attack, facing)
+
+
+func _fire_wave(move: AttackData) -> void:
+	var wave := HeroWave.new()
+	wave.source = self
+	wave.move = move
+	wave.direction = facing
+	wave.color = _attack_color()
+	wave.position = global_position + Vector2(move.projectile_offset.x * facing, move.projectile_offset.y)
+	get_parent().add_child(wave)
+	GameFeel.shake(move.shake * 0.5)
+
+
+## Hits every enemy hurtbox in rect that isn't in exclude (and adds them to
+## it). Used by the hero's own attacks and by projectiles they fire.
+func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: int) -> void:
+	for box in Combat.query(get_world_2d(), rect, Combat.LAYER_ENEMY_HURTBOX, exclude):
+		exclude.append(box)
+		var hit := move.make_hit(direction, self)
 		hit.damage += stats.attack
 		if box.receive(hit):
 			hit_landed.emit(box.get_parent(), hit)
@@ -567,7 +597,7 @@ func _do_hits(move: AttackData) -> void:
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
 			var at := rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5)
-			AttackFx.impact(get_parent(), at, _attack_color(), float(hit.damage), facing)
+			AttackFx.impact(get_parent(), at, _attack_color(), float(hit.damage), direction)
 			if stats.lifesteal > 0.0:
 				var heal := maxi(1, roundi(hit.damage * stats.lifesteal))
 				hp = mini(hp + heal, Party.max_hp_of(hero.id))

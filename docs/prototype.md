@@ -22,7 +22,7 @@ dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-b
 | Heavy attack | L | Y |
 | Rising flame (launch up) | Up + L | Up + Y |
 | Falling ember (dive) | L in the air | Y in the air |
-| Flame Dash (once in the air) | Shift or I | RT |
+| Special: Renji's Flame Dash, Sakura's Sakura Wave (once in the air) | Shift or I | RT |
 | Dodge roll | O | B |
 | Guard (tap just before a hit to parry, then light to counter) | Hold U | Hold LB |
 | Ashfall (super, when the ember meter is full) | H | LT |
@@ -99,7 +99,10 @@ main and who's leading. Renji is the default main. Each hero keeps their own
 HP while on the bench. Switching swaps the `HeroData` on the one hero node, so
 position and momentum carry over. Each hero fills a combat archetype and brings
 their own traversal ability: Renji (Balance, **Flame Dash**) and Sakura (Speed,
-**Petal Jump** double-jump, 4-hit light flurry and 3-hit air combo).
+**Petal Jump** double-jump, 4-hit light flurry, 3-hit air combo and the
+**Sakura Wave** special: a crescent of compressed air and petals that flies
+about 340 px, hits everything it passes once and breaks on walls; it works in
+mid-air once per jump).
 
 To add a hero: make `assets/heroes/<id>/sheet.png` and `anims.json`, create
 `data/heroes/<id>.tres` (duplicate `renji.tres` in the editor and edit it),

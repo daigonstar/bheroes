@@ -231,6 +231,25 @@ hitstop = 0.16
 shake = 5.5
 lunge = 130.0
 
+[sub_resource type="Resource" id="Resource_swave"]
+resource_name = "sakura_wave"
+script = ExtResource("1_dkuon")
+id = &"sakura_wave"
+animation = &"light4"
+damage = 13
+hitbox = Rect2(4, -56, 84, 46)
+active_start = 3
+active_end = 4
+knockback = Vector2(170, -70)
+hitstun = 0.4
+hitstop = 0.06
+shake = 1.8
+lunge = 30.0
+projectile_speed = 540.0
+projectile_range = 340.0
+projectile_offset = Vector2(26, -36)
+projectile_size = Vector2(40, 56)
+
 [resource]
 script = ExtResource("3_trvmr")
 id = &"sakura"
@@ -250,7 +269,8 @@ body_size = Vector2(16, 52)
 hp_growth = 5.2
 attack_growth = 0.52
 defense_growth = 0.3
-moves = Array[ExtResource("1_dkuon")]([SubResource("Resource_sl1"), SubResource("Resource_sl2"), SubResource("Resource_sl3"), SubResource("Resource_sl4"), SubResource("Resource_shvy"), SubResource("Resource_srise"), SubResource("Resource_sa1"), SubResource("Resource_sa2"), SubResource("Resource_sa3"), SubResource("Resource_pdive"), SubResource("Resource_bspiral"), SubResource("Resource_bcounter"), SubResource("Resource_kstorm")])
+moves = Array[ExtResource("1_dkuon")]([SubResource("Resource_sl1"), SubResource("Resource_sl2"), SubResource("Resource_sl3"), SubResource("Resource_sl4"), SubResource("Resource_shvy"), SubResource("Resource_srise"), SubResource("Resource_sa1"), SubResource("Resource_sa2"), SubResource("Resource_sa3"), SubResource("Resource_pdive"), SubResource("Resource_bspiral"), SubResource("Resource_bcounter"), SubResource("Resource_kstorm"), SubResource("Resource_swave")])
+dash_move = &"sakura_wave"
 air_heavy = &"petal_dive"
 up_heavy = &"blossom_spiral"
 counter_move = &"blossom_counter"
