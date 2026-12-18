@@ -32,6 +32,7 @@ play out with a window; the results are printed in the Output panel.
 |---|---|---|
 | `smoke_test` | test room | walk, jump, short hop, both combos and an air attack on the dummy, taking a hit, beating the trooper, picking up and equipping gear (damage and lifesteal), XP sharing, level-ups and the cap, switching heroes |
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
+| `ledge_test` | test room | for every hero: only ledges right at the hands are grabbed, the hands hang on the ledge top, and `ledge_reach` matches the hand in the `ledge_grab` art |
 | `cinder_ward_test` | Cinder Ward | the stage blocks and layout, the 3D set loads, every jump on the main route and the optional climbs can be made |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up (arriving with the switching fix; may not be on `main` yet) |

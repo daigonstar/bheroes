@@ -432,26 +432,32 @@ func _state_guard(delta: float) -> void:
 
 # --- Ledges -------------------------------------------------------------
 
-## While falling against a wall, look for a corner within reach of the hands
-## and hang from it.
+## While falling against a wall, look for a corner right at the hands and
+## hang from it. The window is small on purpose: the ledge top has to be within
+## LEDGE_ABOVE px above the hands or LEDGE_BELOW px below them, and the wall
+## has to touch the body, so heroes never snatch a ledge out of reach.
+const LEDGE_ABOVE := 6
+const LEDGE_BELOW := 4
+const LEDGE_SIDE_GAP := 2.0
+
 func _try_grab_ledge(axis: float) -> bool:
 	if not hero.can_grab_ledges or _regrab_block > 0.0 or not has_anim(&"ledge_grab"):
 		return false
 	if absf(axis) < 0.2 or (1 if axis > 0.0 else -1) != facing:
 		return false
 	var space := get_world_2d().direct_space_state
-	var hand_y := global_position.y - hero.body_size.y - 4.0
-	var probe_x := global_position.x + facing * (hero.body_size.x * 0.5 + 4.0)
-	# Wall at hand height, free space just above it: find the top edge.
-	if not _solid_at(space, Vector2(probe_x, hand_y + 6.0)):
+	var hand_y := global_position.y - hero.get_ledge_reach()
+	var probe_x := global_position.x + facing * (hero.body_size.x * 0.5 + LEDGE_SIDE_GAP)
+	# Wall just below the hands, free space just above it: find the top edge.
+	if not _solid_at(space, Vector2(probe_x, hand_y + LEDGE_BELOW)):
 		return false
-	for up in range(0, 18):
-		var y := hand_y + 6.0 - up
+	for up in range(0, LEDGE_BELOW + LEDGE_ABOVE + 1):
+		var y := hand_y + LEDGE_BELOW - up
 		if not _solid_at(space, Vector2(probe_x, y)):
 			if _solid_at(space, Vector2(probe_x, y - 10.0)) or _solid_at(space, Vector2(probe_x + facing * 10.0, y - 30.0)):
 				return false
 			_ledge_point = Vector2(probe_x, y + 1.0)
-			global_position.y = _ledge_point.y + hero.body_size.y + 2.0
+			global_position.y = _ledge_point.y + hero.get_ledge_reach()
 			velocity = Vector2.ZERO
 			_air_dash_used = false
 			_air_jumps_used = 0

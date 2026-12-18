@@ -25,6 +25,10 @@ Open `data/heroes/renji.tres` in the inspector.
   `jump_velocity`, `gravity`, `fall_gravity_scale` (snappier falls),
   `max_fall_speed`, `body_size` (collision box).
 - **Abilities**: `dash_speed`, `dash_time`, and the `can_*` switches.
+  `ledge_reach` is how high the hands are above the feet in the last
+  `ledge_grab` frame (the top of the raised hand, minus about 4 px for the
+  grip). The hero hangs with the hands on the ledge, and only grabs ledges
+  right at that height. `ledge_test` tells you if it doesn't match the art.
 
 Constants shared by every hero are at the top of
 `scripts/heroes/hero_controller.gd`: `COYOTE_TIME`, `JUMP_BUFFER`,
@@ -80,8 +84,9 @@ new one (see [testing.md](testing.md)).
    **Duplicate** → `<id>.tres`. The moves inside are copied with it, so
    editing them won't touch Renji. Change `id`, `display_name`, `accent`
    (spark colour), `sprite_sheet`, `portrait`, and `blade_key_hue` (the hue of
-   the weapon glow on the new sheet, 0 to 1, for weapon recolouring). Then
-   rework the moves.
+   the weapon glow on the new sheet, 0 to 1, for weapon recolouring), and
+   `ledge_reach` (see above), then add the hero to `HEROES` in
+   `tests/ledge_test.gd`. Then rework the moves.
 3. **Register**: add the path to `ROSTER_PATHS` in `scripts/heroes/party.gd`.
    Add the id to `unlocked` there if the hero is available from the start.
    Hidden heroes (Vex) stay out of `unlocked` until earned.
