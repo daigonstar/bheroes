@@ -27,3 +27,5 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/title_screen_test.tscn
       - name: Run moveset test
         run: timeout 300 ./godot --headless --path . res://tests/moves_test.tscn
+      - name: Run hero switch test
+        run: timeout 300 ./godot --headless --path . res://tests/switch_test.tscn
