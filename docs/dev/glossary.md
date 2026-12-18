@@ -189,6 +189,9 @@ their favourite (Renji by default).
 **PS1 look / Ps1Set**: the 32-bit style: low-poly 3D, wobbly snapped vertices,
 nearest-pixel textures / the script that applies it to imported 3D sets.
 
+**Sfx**: the autoload that plays sound effects by name, like `Sfx.play(&"jump")`.
+See [sound-effects.md](sound-effects.md).
+
 **SolidBlock**: a rectangle of level collision you place and resize in the
 stage scene. Drawn in the editor, invisible in game.
 

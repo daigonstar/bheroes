@@ -148,7 +148,7 @@ func _move_started(move: EnemyMove) -> void:
 			Bolt.fire(get_parent(), global_position + Vector2(facing * 40, 0), Vector2(facing * 240, 0), {
 				"ground": true, "size": Vector2(24, 30), "damage": 12, "life": 1.6,
 				"color": Color(0.45, 0.9, 1.0), "knockback": Vector2(160, -220), "launches": true,
-				"source": self,
+				"source": self, "sfx": &"shock_slam",
 			})
 			AttackFx.impact(get_parent(), global_position + Vector2(facing * 40, -4), Color(0.5, 0.9, 1), 30)
 		&"sidearm":
@@ -156,6 +156,7 @@ func _move_started(move: EnemyMove) -> void:
 			_shot_timer = 0.0
 		&"overcharge":
 			overcharge = true
+			Sfx.play(&"overcharge")
 			aegis_hp = aegis_max
 			walk_speed *= 1.2
 			GameFeel.shake(4.0, 0.4)

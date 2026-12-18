@@ -379,5 +379,7 @@ func _run() -> void:
 	await frames(2)
 	check(hero.state == HeroController.State.DEAD and hero.sprite.animation == &"death", "losing all HP plays the death animation")
 
+	Sfx.stop_all()  # don't quit with the death sound still playing
+	await frames(5)
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)

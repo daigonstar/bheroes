@@ -207,6 +207,7 @@ func _physics_process(delta: float) -> void:
 			var hard := _last_fall_speed >= HARD_LANDING_SPEED and has_anim(&"hard_land")
 			_land_anim = &"hard_land" if hard else &"land"
 			_land_time = 0.3 if hard else 0.08
+			Sfx.play(&"land_hard" if hard else &"land")
 			if hard:
 				velocity.x = 0.0
 				GameFeel.shake(1.2)
@@ -253,11 +254,13 @@ func _state_move(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote = 0.0
 		_jump_cut_done = false
+		Sfx.play(&"jump")
 	elif input.just_pressed(&"jump") and not on_floor and _air_jumps_used < hero.air_jumps:
 		_air_jumps_used += 1
 		velocity.y = -hero.air_jump_velocity
 		_jump_buffer = 0.0
 		_jump_cut_done = true
+		Sfx.play(&"double_jump")
 		if hero.air_jump_anim != &"" and has_anim(hero.air_jump_anim):
 			_air_jump_time = 0.24
 			_play(hero.air_jump_anim, true)
@@ -286,6 +289,7 @@ func _state_move(delta: float) -> void:
 		var move := hero.get_move(hero.super_move)
 		if move:
 			_set_ember(0.0)
+			Sfx.play(&"swing_super")
 			_invulnerable = 1.4
 			GameFeel.shake(2.0)
 			_start_attack(move)
@@ -304,6 +308,7 @@ func _state_move(delta: float) -> void:
 	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
+			Sfx.play(&"hero_switch")
 			GameFeel.spark(get_parent(), global_position + Vector2(0, -24), hero.accent, 24)
 			if state != State.MOVE:  # the new hero is tagging in; don't play over it
 				return
@@ -382,6 +387,7 @@ func _start_dash() -> void:
 	_invulnerable = maxf(_invulnerable, hero.dash_time)
 	velocity = Vector2(hero.dash_speed * facing, 0.0)
 	_play(move.animation, true)
+	Sfx.play(&"flame_dash")
 	AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), true)
 	# A light that travels with the hero for the length of the dash.
 	AttackFx.flash_light(self, Vector2(0, -28), _attack_color(), 1.6, 80.0, hero.dash_time + 0.15)
@@ -409,6 +415,7 @@ func _start_dodge(axis: float) -> void:
 	_invulnerable = maxf(_invulnerable, DODGE_TIME)
 	velocity.x = hero.dodge_speed * facing
 	_play(&"dodge", true)
+	Sfx.play(&"dodge")
 
 
 func _state_dodge(delta: float) -> void:
@@ -457,6 +464,7 @@ func _try_grab_ledge(axis: float) -> bool:
 			_air_jumps_used = 0
 			_enter(State.LEDGE)
 			_play(&"ledge_grab", true)
+			Sfx.play(&"ledge_grab")
 			return true
 	return false
 
@@ -473,6 +481,7 @@ func _state_ledge() -> void:
 	velocity = Vector2.ZERO
 	if input.just_pressed(&"jump") or input.is_held(&"move_up") or \
 			(absf(input.move_axis()) > 0.2 and (1 if input.move_axis() > 0.0 else -1) == facing and _state_time > 0.25):
+		Sfx.play(&"ledge_climb")
 		if has_anim(&"climb_up"):
 			_enter(State.CLIMB)
 			_play(&"climb_up", true)
@@ -524,6 +533,7 @@ func _state_attack(delta: float) -> void:
 		velocity.y = maxf(velocity.y, move.rise)
 		if is_on_floor() and _state_time > 0.02:
 			GameFeel.shake(move.shake)
+			Sfx.play(&"slam")
 			AttackFx.impact(get_parent(), global_position + Vector2(0, -6), _attack_color(), 30.0)
 			_do_hits(move)
 			_land_anim = &"hard_land" if has_anim(&"hard_land") else &"land"
@@ -554,6 +564,8 @@ func _state_attack(delta: float) -> void:
 				_fire_wave(move)
 			else:
 				var heavy := move.breaks_aegis or move.launches or move.id == hero.super_move
+				if move.id != hero.super_move:  # the super has its own sound
+					Sfx.play(&"swing_heavy" if heavy else &"swing_light")
 				AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), heavy)
 		if move.projectile_speed <= 0.0:
 			_do_hits(move)
@@ -580,6 +592,7 @@ func _fire_wave(move: AttackData) -> void:
 	wave.color = _attack_color()
 	wave.position = global_position + Vector2(move.projectile_offset.x * facing, move.projectile_offset.y)
 	get_parent().add_child(wave)
+	Sfx.play(&"sakura_wave")
 	GameFeel.shake(move.shake * 0.5)
 
 
@@ -612,7 +625,10 @@ func _attack_color() -> Color:
 
 
 func _set_ember(value: float) -> void:
+	var was_full := ember >= EMBER_MAX
 	ember = clampf(value, 0.0, EMBER_MAX)
+	if ember >= EMBER_MAX and not was_full:
+		Sfx.play(&"ember_full")
 	ember_changed.emit(ember)
 
 
@@ -634,14 +650,17 @@ func take_hit(hit: HitInfo) -> bool:
 		facing = -hit.facing
 	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35))
 	if hp <= 0:
+		Sfx.play(&"hero_death")
 		_enter(State.DEAD)
 		_play(&"death" if has_anim(&"death") else &"knockdown", true)
 		died.emit()
 	elif hit.launches:
+		Sfx.play(&"hero_hurt", 2.0)
 		velocity.y = minf(velocity.y, -220.0)
 		_enter(State.KNOCKDOWN)
 		_play(&"knockdown", true)
 	else:
+		Sfx.play(&"hero_hurt")
 		_hurt_time = hit.hitstun
 		_enter(State.HURT)
 		_play(&"hurt" if is_on_floor() or not has_anim(&"air_hurt") else &"air_hurt", true)
@@ -653,6 +672,7 @@ func take_hit(hit: HitInfo) -> bool:
 func _guard_hit(hit: HitInfo) -> bool:
 	if _state_time <= PARRY_WINDOW and has_anim(&"parry"):
 		_play(&"parry", true)
+		Sfx.play(&"parry")
 		_counter_time = COUNTER_WINDOW
 		_invulnerable = 0.25
 		_set_ember(ember + EMBER_PER_PARRY)
@@ -666,6 +686,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 		_play(&"parry", true)
 		return true
 	_play(&"block_hit", true)
+	Sfx.play(&"guard_block")
 	velocity.x = hit.knockback.x * 0.35
 	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
@@ -676,6 +697,7 @@ func respawn(at: Vector2) -> void:
 	global_position = at
 	velocity = Vector2.ZERO
 	Party.restore_hp()
+	Sfx.play(&"heal")
 	if hero:
 		hp = Party.get_hp(hero.id)
 	_invulnerable = 1.0

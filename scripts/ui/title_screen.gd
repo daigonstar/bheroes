@@ -13,7 +13,8 @@ extends Node2D
 ##   assets/music/title_theme.ogg (or .mp3 / .wav)  looping title music
 ##   assets/ui/title_logo.png                        logo art, centred
 ##   assets/ui/title_foreground.png                  640x360 rooftop layer with Renji
-##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds
+##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds (played
+##                                                   through the Sfx autoload)
 
 enum State { INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
 
@@ -21,7 +22,6 @@ const MUSIC_PATHS := ["res://assets/music/title_theme.ogg", "res://assets/music/
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
 const FOREGROUND_OFFSET_X := -80.0
-const SFX_PATHS := {&"move": "res://assets/sfx/ui_move.wav", &"accept": "res://assets/sfx/ui_accept.wav", &"back": "res://assets/sfx/ui_back.wav"}
 const FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
 const RENJI_SHEET := preload("res://assets/heroes/renji/sheet.png")
 const NEW_GAME_SCENE := "res://scenes/levels/cinder_ward.tscn"
@@ -52,7 +52,6 @@ var has_save := false  ## No save system yet: Continue stays locked.
 
 var _logo_tex: Texture2D
 var _foreground_tex: Texture2D
-var _sfx := {}
 var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicker
 
 @onready var camera_3d: Camera3D = $Set3D/Camera3D
@@ -62,7 +61,6 @@ var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicke
 @onready var ui: Control = $UI/Canvas
 @onready var fade: ColorRect = $Fade/Black
 @onready var music: AudioStreamPlayer = $Music
-@onready var sfx_player: AudioStreamPlayer = $Sfx
 
 
 func _ready() -> void:
@@ -72,9 +70,6 @@ func _ready() -> void:
 		_logo_tex = load(LOGO_PATH)
 	if ResourceLoader.exists(FOREGROUND_PATH):
 		_foreground_tex = load(FOREGROUND_PATH)
-	for key in SFX_PATHS:
-		if ResourceLoader.exists(SFX_PATHS[key]):
-			_sfx[key] = load(SFX_PATHS[key])
 	# Each letter of BEACON lights at its own moment during the intro.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -278,10 +273,9 @@ func _start_music() -> void:
 			return
 
 
+## Menu sounds: move, accept or back, via the Sfx autoload (ui_move etc.).
 func _play(key: StringName) -> void:
-	if _sfx.has(key):
-		sfx_player.stream = _sfx[key]
-		sfx_player.play()
+	Sfx.play(StringName("ui_" + key))
 
 
 # --- Camera -----------------------------------------------------------------

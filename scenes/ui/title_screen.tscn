@@ -143,6 +143,3 @@ color = Color(0, 0, 0, 1)
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 bus = &"Music"
-
-[node name="Sfx" type="AudioStreamPlayer" parent="."]
-bus = &"SFX"

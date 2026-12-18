@@ -148,6 +148,7 @@ func _sakura_wave() -> void:
 	wave.position = Vector2(arena_left + 40.0, floor_y - 140.0)
 	wave.target = van
 	get_parent().add_child(wave)
+	Sfx.play(&"sakura_wave")
 	bar.say("SAKURA:  Heads up, rain-coat!")
 
 

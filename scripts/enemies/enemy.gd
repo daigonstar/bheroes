@@ -241,6 +241,7 @@ func _dead_tick(_delta: float) -> void:
 func start_move(move: EnemyMove) -> void:
 	current_move = move
 	_enter(State.WINDUP)
+	Sfx.play_at(&"enemy_windup", global_position)
 	var windup_anim := StringName(String(move.anim) + "_windup")
 	if _has_anim(windup_anim):
 		_play(windup_anim, true)
@@ -315,6 +316,8 @@ func take_hit(hit: HitInfo) -> bool:
 		else:
 			aegis_hp = maxi(aegis_hp - hit.damage, 0)
 			_aegis_glow = 1.0
+			if aegis_hp > 0:
+				Sfx.play_at(&"enemy_block", global_position)
 			velocity.x = hit.knockback.x * 0.25
 			AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -32), AEGIS_COLOR, float(hit.damage))
 			if aegis_hp <= 0:
@@ -327,6 +330,7 @@ func take_hit(hit: HitInfo) -> bool:
 	_flash = 1.0
 	_flash_color = Color.WHITE
 	GameFeel.damage_number(get_parent(), global_position + Vector2(randf_range(-6, 6), -_top_y() - 8), damage)
+	play_hit_sound(hit)
 	if hp <= 0:
 		_die(hit)
 		return true
@@ -350,6 +354,17 @@ func take_hit(hit: HitInfo) -> bool:
 	return true
 
 
+## The smack of a hit that got through: the weapon's impact, then the body.
+static func play_hit_sound(hit: HitInfo, at := Vector2.INF) -> void:
+	var heavy := hit.breaks_aegis or hit.launches or hit.damage >= 20
+	if at == Vector2.INF:
+		Sfx.play(&"hit_heavy" if heavy else &"hit_light")
+		Sfx.play(&"enemy_hit", -2.0)
+	else:
+		Sfx.play_at(&"hit_heavy" if heavy else &"hit_light", at)
+		Sfx.play_at(&"enemy_hit", at, -2.0)
+
+
 ## Hit landed (not blocked) and the enemy is still standing.
 func _on_damaged(_hit: HitInfo) -> void:
 	pass
@@ -361,6 +376,7 @@ func break_aegis() -> void:
 	aegis_hp = 0
 	_aegis_down = 0.0
 	_aegis_glow = 1.0
+	Sfx.play_at(&"aegis_break", global_position)
 	AttackFx.impact(get_parent(), global_position + Vector2(facing * 12, -_top_y() * 0.6), AEGIS_COLOR, 30.0)
 	GameFeel.shake(2.5)
 	GameFeel.hitstop(0.1)
@@ -396,6 +412,7 @@ func _die(hit: HitInfo) -> void:
 	current_move = null
 	_debug_rect = Rect2()
 	_enter(State.DEAD)
+	Sfx.play_at(&"enemy_death", global_position)
 	defeated.emit(self)
 	_drop()
 	if not passive:

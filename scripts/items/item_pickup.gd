@@ -44,5 +44,6 @@ func _draw() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body is HeroController and Party.give(item_id):
 		(body as HeroController).play_action(&"pick_up")
+		Sfx.play(&"pickup")
 		GameFeel.spark(get_parent(), global_position + Vector2(0, -14), _color, 20)
 		queue_free()

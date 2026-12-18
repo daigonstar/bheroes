@@ -39,12 +39,14 @@ func _process(delta: float) -> void:
 			open()
 		return
 	if column == 1 and Input.is_action_just_pressed(&"ui_cancel"):
+		Sfx.play(&"ui_back")
 		column = 0
 	elif Input.is_action_just_pressed(&"pause") or (column == 0 and Input.is_action_just_pressed(&"ui_cancel")):
 		close()
 		return
 	elif Input.is_action_just_pressed(&"switch_hero"):
-		Party.cycle_lead()
+		if Party.cycle_lead():
+			Sfx.play(&"hero_switch")
 		column = 0
 	elif _pressed_up():
 		_move(-1)
@@ -53,6 +55,7 @@ func _process(delta: float) -> void:
 	elif Input.is_action_just_pressed(&"ui_accept") or (column == 0 and Input.is_action_just_pressed(&"ui_right")):
 		_accept()
 	elif column == 1 and Input.is_action_just_pressed(&"ui_left"):
+		Sfx.play(&"ui_back")
 		column = 0
 	queue_redraw()
 
@@ -63,6 +66,7 @@ func open() -> void:
 	column = 0
 	get_tree().paused = true
 	_refresh_options()
+	Sfx.play(&"menu_open")
 	opened.emit()
 	queue_redraw()
 
@@ -71,12 +75,14 @@ func close() -> void:
 	is_open = false
 	visible = false
 	get_tree().paused = false
+	Sfx.play(&"menu_close")
 	closed.emit()
 
 
 ## Choose a slot (column 0) or equip the highlighted item (column 1).
 func _accept() -> void:
 	if column == 0:
+		Sfx.play(&"ui_accept")
 		_refresh_options()
 		column = 1
 		var current := Party.equipped(_hero_id(), SLOTS[slot_index])
@@ -85,12 +91,14 @@ func _accept() -> void:
 	else:
 		var item: EquipmentData = _options[item_index] if item_index < _options.size() else null
 		Party.equip(_hero_id(), SLOTS[slot_index], item.id if item else &"")
+		Sfx.play(&"equip")
 		_notice = ("Equipped " + item.display_name) if item else "Removed"
 		_notice_time = 1.5
 		column = 0
 
 
 func _move(step: int) -> void:
+	Sfx.play(&"ui_move")
 	if column == 0:
 		slot_index = wrapi(slot_index + step, 0, SLOTS.size())
 	elif not _options.is_empty():

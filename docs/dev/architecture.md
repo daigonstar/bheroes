@@ -26,6 +26,7 @@ Autoloads (always present, see project.godot):
   Party     the crew, who's leading, HP, XP and levels, inventory and equipment
   GameFeel  hit-stop, screen shake, sparks, damage numbers
   Settings  fullscreen and volume, saved to user://settings.cfg; makes the Music and SFX buses
+  Sfx       sound effects by name: Sfx.play(&"jump"). See sound-effects.md
 ```
 
 Gameplay is **2D** (`CharacterBody2D`, `Area2D`, 2D physics). The 3D set is
