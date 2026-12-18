@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsumableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1_cons"]
+
+[resource]
+script = ExtResource("1_cons")
+id = &"phoenix_ampoule"
+display_name = "Phoenix Ampoule"
+description = "Brings a fallen hero back on their feet with a little health."
+icon_color = Color(1, 0.85, 0.35, 1)
+price = 250
+drop_weight = 0.0
+heal_amount = 0
+heal_fraction = 0.3
+revives = true

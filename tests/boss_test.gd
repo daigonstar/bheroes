@@ -230,6 +230,11 @@ func _run() -> void:
 	await frames(5)
 	check(boss.phase == 1, "fight starts again")
 	hero._invulnerable = 0.0
+	# The whole party must be down for the checkpoint (a bench hero would
+	# otherwise take over). Everyone but the lead is already out.
+	for h in Party.roster:
+		if h != hero.hero:
+			Party.set_hp(h.id, 0)
 	Party.set_hp(hero.hero.id, 1)
 	hero.hp = 1
 	hero.take_hit(hit(50))

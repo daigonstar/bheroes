@@ -35,6 +35,7 @@ play out with a window; the results are printed in the Output panel.
 | `ledge_test` | test room | for every hero: only ledges right at the hands are grabbed, the hands hang on the ledge top, and `ledge_reach` matches the hand in the `ledge_grab` art |
 | `cinder_ward_test` | Cinder Ward | the stage blocks and layout, the 3D set loads, every jump on the main route and the optional climbs can be made |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
+| `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up (arriving with the switching fix; may not be on `main` yet) |
 
 When a test fails, the `FAIL` line says what. Run that one test again while
