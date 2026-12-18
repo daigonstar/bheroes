@@ -1,0 +1,246 @@
+# Editing a stage in Godot
+
+Every floor, ledge, wall, checkpoint and zone in Cinder Ward is a node you can
+see, drag and resize in Godot's 2D editor. No JSON, no code. This page walks
+through it step by step.
+
+![Noodle Street in the 2D editor: each block is labelled with its name and kind](stage-editor.png)
+
+## First time: check the plugin is on
+
+The orange resize handles come from a small editor plugin in
+`addons/stage_tools/`. It is switched on in the project already. If you don't
+see handles when you select a block:
+
+1. **Project → Project Settings → Plugins**.
+2. Tick **Enable** next to **Stage Tools**.
+
+## Open the stage
+
+1. In the **FileSystem** dock (bottom left), open `scenes/levels/` and
+   double-click `cinder_ward.tscn`.
+2. Click **2D** at the top of the window.
+3. Find your way around:
+   - **Scroll wheel** zooms. **Middle-mouse drag** (or Space + drag) pans.
+   - Select a node in the **Scene** dock and press **F** to jump to it.
+   - The thin grey cross is (0, 0): the street surface at the start of the
+     level. Up is negative y, down is positive y.
+
+The scene dock is laid out like this:
+
+| Node | What it is |
+| --- | --- |
+| `Set3D` | The 3D background (built in Blender). Look at it in the **3D** tab. |
+| `Level` | The **blocks**: everything the hero stands on or bumps into. |
+| `Stage/Bounds` | How far the camera can scroll (light blue box). |
+| `Stage/ArtZones` | Which art style each stretch uses (coloured bands). |
+| `Stage/Zones` | Where zone names pop up, rain turns on/off, the light changes (green dashed lines). |
+| `Stage/Checkpoints` | Respawn points (yellow flags). |
+| `Decor` | Your own 2D sprites. Empty to start with. |
+| `Enemies`, `Items` | Troopers and pickups. |
+| `Hero` | Where the hero starts. |
+| `Relay` | The goal. Touching it clears the mission. |
+
+The blocks and markers are only drawn in the editor. In game they're
+invisible (press **F1** while playing to see the blocks).
+
+## Move or resize a block
+
+1. Click a block in the view, or pick it under `Level` in the Scene dock.
+   Its name and kind are written on it, e.g. `Dumpster (dumpster)`.
+2. **Move it**: drag it with the mouse, or use the arrow keys for small steps.
+3. **Resize it**: drag one of the **orange dots** on its edges and corners.
+   It snaps to 4 px; hold **Alt** while dragging for 1 px steps. The size and
+   position show above the block while it's selected.
+4. Or type exact numbers: in the **Inspector** (right), set **Size**, and
+   **Transform → Position** for the top-left corner.
+5. **Ctrl+Z** undoes anything.
+
+Block settings in the Inspector:
+
+- **Size**: width and height in game pixels.
+- **One Way**: tick it for a platform you can jump up through from below and
+  drop down from (down + jump). Ledges, awnings and catwalks are one way.
+- **Kind**: tells the Blender build what to put there (see
+  [the 3D background](#the-3d-background)). It doesn't change gameplay.
+
+## Add a block
+
+The easy way is to copy one that's close to what you want:
+
+1. Select a block (say `Crate1`) and press **Ctrl+D** to duplicate it.
+2. Drag the copy where you want it and resize it.
+3. Rename it (double-click its name in the Scene dock). Names become ids in
+   `layout.json`, so give each block its own name.
+
+From scratch: right-click `Level` → **Add Child Node** → search
+**SolidBlock** → **Create**. Then set its size and kind.
+
+To delete a block, select it and press **Delete**.
+
+## How high can the hero jump?
+
+So you don't build a ledge nobody can reach:
+
+- A full jump rises about **72 px**.
+- Landing on something **55 px higher**, the hero travels about **80 px**
+  sideways.
+- A short tap of jump is about half the height.
+
+A grid helps: turn it on under **View → Grid**, and set its step (8 or 16 px
+works well) with **Configure Snap** in the **⋮** menu next to the snap buttons.
+
+## Checkpoints
+
+Each yellow flag under `Stage/Checkpoints` is a respawn point.
+
+- Drag the **flag** to where the hero should reappear. Put it on a floor.
+- The **dashed yellow line** is the trigger: once the hero passes it, that
+  flag becomes the respawn point. Move the line with **Trigger Offset** in the
+  Inspector (negative = left of the flag).
+- Add one with **Ctrl+D** on an existing flag.
+
+## Zones (names, rain and light)
+
+Each green dashed line under `Stage/Zones` starts a new zone when the hero
+walks past it. In the Inspector:
+
+- **Title** and **Subtitle**: the name that fades in. Leave Title empty for
+  no name (handy for just changing the light).
+- **Rain**: on or off.
+- **Ambient**: the colour the whole scene fades to. Click the swatch to pick.
+
+Only the line's left/right position matters; drag it up or down to wherever
+is easy to see.
+
+## Art zones
+
+The coloured bands under `Stage/ArtZones` say which art style each stretch
+uses: `street`, `yard`, `tunnel` or `rooftop`. Each one picks the 2D
+foreground pieces for that stretch and the Blender build dresses its blocks
+in that style.
+
+- Drag the band to move where it starts. Its height (y) is the floor line
+  the foreground pieces sit around.
+- Drag the **orange dots** on its sides to make it longer or shorter.
+- Change **Style** in the Inspector.
+
+## Camera bounds
+
+`Stage/Bounds` (light blue box) is how far the camera may scroll. Drag its
+orange dots. Keep it around everything the player can reach.
+
+## Decorate with 2D art
+
+`Decor` is for your own sprites on the play plane, e.g. a sign, a pipe, a pile
+of crates.
+
+1. In the FileSystem dock, open `assets/tiles/cinder_ward/` (or any folder
+   with your PNGs).
+2. Select `Decor` in the Scene dock, then **drag a PNG into the 2D view**.
+   Godot makes a Sprite2D under `Decor` where you drop it.
+3. Move it, and flip it with **Flip H** in the Inspector.
+4. It draws behind the hero and enemies. To put it in front, set
+   **Ordering → Z Index** to `10` in the Inspector.
+
+New PNGs: save them anywhere under `assets/` and they show up in the
+FileSystem dock. The project already draws every sprite with crisp pixels,
+so there's nothing to set. Keep to the art pixel size in
+[art-pipeline.md](art-pipeline.md) so they match the rest.
+
+## Enemies and items
+
+These were already normal nodes:
+
+- **Move** a trooper or pickup by dragging it.
+- **Add** a trooper: drag `scenes/enemies/trooper.tscn` from the FileSystem
+  dock into the view, then in the **Node** tab (next to Inspector) → **Groups**,
+  add it to `cinder_enemy` so the mission-clear screen counts it.
+- **Add** an item: drag in `scenes/items/item_pickup.tscn`, set **Item Id**,
+  and add it to the `cinder_item` group.
+
+## Save and play
+
+1. **Ctrl+S** saves the scene. The Output panel says
+   `Stage Tools: wrote res://levels/cinder_ward/layout.json`.
+2. **F6** plays the scene you have open (F5 plays from the title screen).
+3. **F1** in game shows the blocks, so you can check they line up.
+4. **R** in game restarts the stage.
+
+## The 3D background
+
+The 3D background is built in Blender from `levels/cinder_ward/layout.json`,
+the file Godot writes when you save. So gameplay changes the moment you save,
+but the 3D picture stays where it was until you rebuild it. Until then you
+might stand on a crate that isn't drawn, or walk through one that is. That's
+normal while you're working: press F1 to see where the blocks really are.
+
+To rebuild:
+
+1. The first time: **Editor → Editor Settings**, search `stage_tools`, and set
+   **Blender Path** to your Blender program (Blender 4.2 or newer).
+2. **Project → Tools → Rebuild stage 3D set (Blender)**. It takes a minute or
+   so; Godot reimports the set when it's done.
+
+Or from a terminal:
+`blender --background --python tools/blender/build_cinder_ward.py`
+
+What follows your edits when you rebuild:
+
+- **Blocks** get 3D geometry where you put them, sized to match. Inside an art
+  zone they're built in that zone's style.
+- **Kind** picks the shape: `street`, `wall`, `awning`, `ac`, `balcony`,
+  `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`,
+  `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain
+  concrete block.
+- **The relay** mast moves with the `Relay` node.
+
+What doesn't follow yet: the background dressing (buildings behind the
+street, signs, the water tank, lamp posts) is placed by hand in
+`tools/blender/build_cinder_ward.py`, in the `dress_*` functions. If you
+move a big stretch of the level, those stay where they were.
+
+## Check you haven't broken the route
+
+Run the Cinder Ward test. It checks every jump on the main route and the
+rooftop route, and that `layout.json` matches the scene:
+
+```
+godot --headless --path . res://tests/cinder_ward_test.tscn
+```
+
+If a jump you changed fails, either adjust the ledge or update the jump's
+numbers in `tests/cinder_ward_test.gd`. If you only moved things off the
+tested route, it should still pass.
+
+If it says `layout.json` doesn't match, open the scene and save it (or run
+`godot --headless --path . res://tools/godot/write_stage_layout.tscn`).
+
+## Making a new stage
+
+1. Right-click `scenes/levels/cinder_ward.tscn` → **Duplicate**, name it after
+   the new stage.
+2. Open the copy. On the root node, set **Layout Path** to a new file, e.g.
+   `res://levels/<stage>/layout.json` (make the folder first in the FileSystem
+   dock).
+3. Delete the blocks, enemies and items you don't need, and build your own.
+4. For a 3D background, copy `tools/blender/build_cinder_ward.py`, change its
+   `LAYOUT` and output paths, set **Blender Script** on the root node to the
+   copy, and point `Set3D/Ward`'s child at the new `.glb`.
+
+The root script is still Cinder Ward's (`scripts/world/cinder_ward.gd`); it
+reads everything from the nodes, so it works for any stage laid out this way.
+
+## Under the hood
+
+For when you're curious:
+
+- `scripts/world/solid_block.gd`: a block. Draws itself; makes its collision
+  shape when the game starts.
+- `scripts/world/stage/`: the markers (`stage_bounds.gd`, `stage_art_zone.gd`,
+  `stage_zone.gd`, `stage_checkpoint.gd`) and `stage_layout.gd`, which reads
+  them all into the layout and writes `layout.json`.
+- `addons/stage_tools/stage_tools.gd`: the resize handles, writing
+  `layout.json` on save, and the Blender menu item.
+- `scripts/world/cinder_ward.gd`: reads the markers at the start of the game
+  (checkpoints, zones, camera bounds, art zones).
