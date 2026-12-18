@@ -10,6 +10,24 @@ Controller support ships from the first build. Every action has a gamepad
 binding next to its keyboard one, and menus are built for a pad first
 (d-pad or stick to move, A to choose, B to go back, Start for the menu).
 
+## Crew archetypes and traversal abilities
+
+Instead of picking up generic traversal items on one character, **recruiting
+each hero unlocks their signature Metroidvania traversal ability**, alongside a
+distinct combat archetype. Switching heroes mid-stride or mid-air chains their
+abilities together.
+
+| Hero | Archetype | Traversal ability | What it unlocks / how they fight |
+|---|---|---|---|
+| **Renji** | Balance | **Flame Dash** | Horizontal ground/air thermal dash that melts fences and shatters Phase-Weave Aegis barriers; balanced swordplay and counters |
+| **Sakura** | Speed | **Petal Jump** | Mid-air double jump off a burst of compressed-air petals for high ledges and shafts; fast iaido flurries, multi-hit air strings and quick step-evades |
+| **Kuro** | Stealth | **Mist Vanish** | *Symphony of the Night*-style mist form that slips through grates, security lasers and enemies; fast ambush strikes |
+| **Volt** | Tech | **Hover** | Sustained thruster-boot glide across wide chasms; precision plasma tech |
+| **Ignis** | Strength | **Wall Crash** | Heavy magma-gauntlet charge that smashes cracked concrete and reinforced bulkheads; slow, armour-crushing blows |
+
+**Chrono** is never playable in the campaign, keeping his temporal abilities
+and his descent across Seasons 4 and 5 out of the player's hands.
+
 ## Equipment
 
 Weapons, armour and accessories in the style of the IGA-era Castlevanias,

@@ -10,13 +10,13 @@ the game reads (see docs/prototype.md):
     assets/heroes/<id>/anims.json   cell size, feet anchor, animation table
 
 What it does, per source sheet:
-  1. Finds every sprite: labels the opaque pixels, groups the big pieces into
-     rows, merges pieces that belong to one sprite and attaches stray embers
-     and smears to the nearest sprite in the same row.
+  1. Finds every sprite: labels the opaque pixels (8-connected RLE union-find),
+     groups the big pieces into rows, merges pieces that belong to one sprite
+     and attaches stray embers and smears to the nearest sprite in the same row.
   2. Checks the count in each row against the manifest, so a sheet with a
      missing or extra frame fails loudly instead of shifting every animation.
   3. Scales the sheet so its reference frame (a standing pose) is the hero's
-     on-screen height, using a box filter, then hardens the alpha.
+     on-screen height, using a premultiplied box filter, then hardens the alpha.
   4. Lines frames up: the torso centre goes on anchor_x; the feet go on
      anchor_y ("feet" mode) or keep their height relative to the row's lowest
      frame ("row" mode, for climbs, knockdowns and leaps).
@@ -24,40 +24,141 @@ Then it snaps every frame to one shared palette and writes the sheet.
 
 Usage:
     python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json [--debug DIR]
-    python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json   (enemies too)
+    python3 tools/pack_hero_sheets.py art_source/heroes/sakura/manifest.json [--debug DIR]
+    python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json
 
 --debug writes an overlay per source sheet showing what was detected.
-Needs Pillow, numpy and scipy.
+Needs Pillow (works with or without numpy/scipy).
 """
 
 import argparse
 import json
 import os
+import statistics
 import sys
 
-import numpy as np
-from PIL import Image, ImageDraw
-from scipy import ndimage
+from PIL import Image, ImageChops, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALPHA_MIN = 128  # source alpha that counts as part of a sprite (faint fringes can bridge neighbours)
+BOX_FILTER = getattr(Image, "Resampling", Image).BOX
 
 
-def find_sprites(rgba, row_counts):
-    """Return a list of rows, each a list of sprite masks' bounding boxes and label sets."""
-    mask = rgba[:, :, 3] > ALPHA_MIN
-    labels, n = ndimage.label(mask, structure=np.ones((3, 3)))
-    objs = ndimage.find_objects(labels)
-    sizes = ndimage.sum(mask, labels, range(1, n + 1))
+def label_alpha_runs(im: Image.Image):
+    """8-connected component labelling using C-accelerated byte run scanning."""
+    w, h = im.size
+    a_mask = im.getchannel("A").point([0] * (ALPHA_MIN + 1) + [255] * (255 - ALPHA_MIN))
+    raw = a_mask.tobytes()
+
+    parent = []
+    runs_by_y = [[] for _ in range(h)]  # each entry: [x0, x1, root_id]
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for y in range(h):
+        off = y * w
+        if raw.find(255, off, off + w) == -1:
+            continue
+        pos = off
+        end = off + w
+        cur_runs = runs_by_y[y]
+        prev_runs = runs_by_y[y - 1] if y > 0 else []
+        pi = 0
+        plen = len(prev_runs)
+        while pos < end:
+            s = raw.find(255, pos, end)
+            if s == -1:
+                break
+            e = raw.find(0, s, end)
+            if e == -1:
+                e = end
+            x0, x1 = s - off, e - off
+            rid = len(parent)
+            parent.append(rid)
+            # 8-connectivity with previous row: overlap [x0 - 1, x1 + 1)
+            while pi < plen and prev_runs[pi][1] < x0 - 1:
+                pi += 1
+            pj = pi
+            while pj < plen and prev_runs[pj][0] <= x1:
+                ra, rb = find(rid), find(prev_runs[pj][2])
+                if ra != rb:
+                    if ra < rb:
+                        parent[rb] = ra
+                    else:
+                        parent[ra] = rb
+                pj += 1
+            cur_runs.append([x0, x1, rid])
+            pos = e
+
+    # Flatten roots and accumulate component bounding boxes and areas.
+    raw_rgba = im.tobytes()
+    w = im.size[0]
+    comp_map = {}
     comps = []
-    for i, (sl, size) in enumerate(zip(objs, sizes), start=1):
-        comps.append({"ids": [i], "x0": sl[1].start, "x1": sl[1].stop,
-                      "y0": sl[0].start, "y1": sl[0].stop, "size": float(size)})
-    biggest = max(c["size"] for c in comps)
-    bodies = [c for c in comps if c["size"] >= biggest * 0.12]
-    bits = [c for c in comps if c["size"] < biggest * 0.12]
+    for y, row_runs in enumerate(runs_by_y):
+        y_off = y * w * 4
+        for run in row_runs:
+            root = find(run[2])
+            cid = comp_map.get(root)
+            span = float(run[1] - run[0])
+            if cid is None:
+                cid = len(comps) + 1
+                comp_map[root] = cid
+                comps.append({
+                    "ids": [cid],
+                    "x0": run[0],
+                    "x1": run[1],
+                    "y0": y,
+                    "y1": y + 1,
+                    "size": span,
+                    "raw_runs": [(y_off, run[0], run[1])],
+                })
+            else:
+                c = comps[cid - 1]
+                if run[0] < c["x0"]:
+                    c["x0"] = run[0]
+                if run[1] > c["x1"]:
+                    c["x1"] = run[1]
+                if y + 1 > c["y1"]:
+                    c["y1"] = y + 1
+                c["size"] += span
+                c["raw_runs"].append((y_off, run[0], run[1]))
+            run[2] = cid
+    return runs_by_y, comps, raw_rgba
 
-    # Rows: cluster bodies by their vertical centre into as many rows as the manifest says.
+
+def _comp_body_size(c, raw_rgba: bytes, effect_mode: str) -> float:
+    """Count non-effect opaque pixels so detached slash waves aren't mistaken for bodies."""
+    non_fx = 0
+    for y_off, x0, x1 in c["raw_runs"]:
+        idx = y_off + x0 * 4
+        for _ in range(x1 - x0):
+            r = raw_rgba[idx]
+            g = raw_rgba[idx + 1]
+            b = raw_rgba[idx + 2]
+            idx += 4
+            # Also exclude pure white-hot slash cores (r, g, b all > 225) inside detached waves.
+            if not _is_effect_px(r, g, b, effect_mode) and not (r > 225 and g > 210 and b > 225):
+                non_fx += 1
+    return float(non_fx)
+
+
+def find_sprites(im: Image.Image, row_counts, effect_mode="orange"):
+    """Return (runs_by_y, rows) where each row is a list of sprite dicts."""
+    runs_by_y, comps, raw_rgba = label_alpha_runs(im)
+    if not comps:
+        return runs_by_y, [[] for _ in row_counts]
+    for c in comps:
+        c["body_size"] = _comp_body_size(c, raw_rgba, effect_mode)
+        del c["raw_runs"]
+    biggest = max(c["body_size"] for c in comps)
+    bodies = [c for c in comps if c["body_size"] >= biggest * 0.14]
+    bits = [c for c in comps if c["body_size"] < biggest * 0.14]
+
     nrows = len(row_counts)
     centres = sorted(((c["y0"] + c["y1"]) / 2, k) for k, c in enumerate(bodies))
     gaps = sorted(range(len(centres) - 1), key=lambda i: centres[i + 1][0] - centres[i][0], reverse=True)
@@ -68,9 +169,8 @@ def find_sprites(rgba, row_counts):
         start = cut + 1
 
     result = []
-    for r, (row, want) in enumerate(zip(rows, row_counts)):
+    for row, want in zip(rows, row_counts):
         row.sort(key=lambda c: c["x0"])
-        # Merge pieces whose horizontal spans overlap a lot (a blade cut off from its body).
         merged = []
         for c in row:
             if merged:
@@ -80,7 +180,6 @@ def find_sprites(rgba, row_counts):
                     _merge(p, c)
                     continue
             merged.append(c)
-        # Too many: merge the pair with the smallest gap, smaller piece first.
         while len(merged) > want:
             best = None
             for i in range(len(merged) - 1):
@@ -92,13 +191,11 @@ def find_sprites(rgba, row_counts):
             i = best[1]
             _merge(merged[i], merged[i + 1])
             del merged[i + 1]
-        # Too few: two sprites joined by a smear. Split the widest one where the body pixels are thinnest.
         while len(merged) < want:
             i = max(range(len(merged)), key=lambda k: merged[k]["x1"] - merged[k]["x0"])
-            merged[i:i + 1] = _split(rgba, labels, merged[i])
+            merged[i: i + 1] = _split(im, runs_by_y, merged[i], effect_mode)
         result.append(merged)
 
-    # Attach every small piece to the nearest sprite (in any row) by box distance.
     all_sprites = [s for row in result for s in row]
     for b in bits:
         if b["size"] < 4:
@@ -107,28 +204,12 @@ def find_sprites(rgba, row_counts):
         best = min(all_sprites, key=lambda s: _box_dist(s, cx, cy))
         if _box_dist(best, cx, cy) < 120:
             _merge(best, b)
-    return labels, result
-
-
-def _split(rgba, labels, s):
-    img = cut_sprite(rgba, labels, s)
-    body = (img[:, :, 3] > ALPHA_MIN) & ~is_effect(img)
-    cols = body.sum(0)
-    w = len(cols)
-    lo, hi = int(w * 0.3), int(w * 0.7)
-    cut = s["x0"] + lo + int(np.argmin(cols[lo:hi]))
-    parts = []
-    for x0, x1 in ((s["x0"], cut), (cut, s["x1"])):
-        p = dict(s, ids=list(s["ids"]), x0=x0, x1=x1, clip=(x0, x1))
-        rows = (np.isin(labels[s["y0"]:s["y1"], x0:x1], s["ids"])).any(1).nonzero()[0]
-        p["y0"], p["y1"] = s["y0"] + rows[0], s["y0"] + rows[-1] + 1
-        parts.append(p)
-    return parts
+    return runs_by_y, result
 
 
 def _merge(a, b):
     a["ids"] += b["ids"]
-    if "clip" in a:  # a split sprite takes whole pieces from now on
+    if "clip" in a:
         a["clip"] = (min(a["clip"][0], b["x0"]), max(a["clip"][1], b["x1"]))
     a["x0"], a["x1"] = min(a["x0"], b["x0"]), max(a["x1"], b["x1"])
     a["y0"], a["y1"] = min(a["y0"], b["y0"]), max(a["y1"], b["y1"])
@@ -141,63 +222,149 @@ def _box_dist(s, x, y):
     return (dx * dx + dy * dy) ** 0.5
 
 
-def cut_sprite(rgba, labels, s):
-    sl = (slice(s["y0"], s["y1"]), slice(s["x0"], s["x1"]))
-    keep = np.isin(labels[sl], s["ids"])
-    if "clip" in s:
-        xs = np.arange(s["x0"], s["x1"])
-        keep &= ((xs >= s["clip"][0]) & (xs < s["clip"][1]))[None, :]
-    img = rgba[sl].copy()
-    img[~keep] = 0
-    return img
+def cut_sprite(im: Image.Image, runs_by_y, s) -> Image.Image:
+    x0, x1, y0, y1 = s["x0"], s["x1"], s["y0"], s["y1"]
+    cw, ch = x1 - x0, y1 - y0
+    keep_ids = set(s["ids"])
+    clip_x0, clip_x1 = s.get("clip", (x0, x1))
+    mask_buf = bytearray(cw * ch)
+    for y in range(y0, y1):
+        row_off = (y - y0) * cw
+        for rx0, rx1, cid in runs_by_y[y]:
+            if cid in keep_ids:
+                sx0 = max(rx0, x0, clip_x0)
+                sx1 = min(rx1, x1, clip_x1)
+                if sx1 > sx0:
+                    mask_buf[row_off + (sx0 - x0): row_off + (sx1 - x0)] = b"\xff" * (sx1 - sx0)
+    sub = im.crop((x0, y0, x1, y1)).copy()
+    keep_mask = Image.frombytes("L", (cw, ch), bytes(mask_buf))
+    zero = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    return Image.composite(sub, zero, keep_mask)
 
 
-def is_effect(img):
-    """Bright, saturated orange/yellow pixels: blade glow, smears, embers."""
-    rgb = img[:, :, :3].astype(int)
-    mx, mn = rgb.max(2), rgb.min(2)
-    return (mx > 150) & ((mx - mn) > 90) & (rgb[:, :, 0] >= rgb[:, :, 2])
+def _is_effect_px(r: int, g: int, b: int, effect_mode: str) -> bool:
+    mx = r if r >= g else g
+    if b > mx:
+        mx = b
+    mn = r if r <= g else g
+    if b < mn:
+        mn = b
+    if effect_mode == "magenta":
+        # Bright electric violet-magenta blade/slash glow; ignores muted crimson/rose outfit.
+        return mx > 150 and (mx - mn) > 80 and (b - g) > 55 and (r - g) > 55
+    # Default ("orange"): bright, saturated orange/yellow blade glow, smears and embers.
+    return mx > 150 and (mx - mn) > 90 and r >= b
 
 
-def torso_x(img):
+def _body_mask(spr: Image.Image, effect_mode: str):
+    """Return (w, h, alpha_grid, body_grid) as flat bytearrays (1 where opaque/body)."""
+    w, h = spr.size
+    raw = spr.tobytes()
+    a_buf = bytearray(w * h)
+    b_buf = bytearray(w * h)
+    idx = 0
+    for p in range(w * h):
+        r = raw[idx]
+        g = raw[idx + 1]
+        b = raw[idx + 2]
+        a = raw[idx + 3]
+        idx += 4
+        if a > ALPHA_MIN:
+            a_buf[p] = 1
+            if not _is_effect_px(r, g, b, effect_mode):
+                b_buf[p] = 1
+    return w, h, a_buf, b_buf
+
+
+def _split(im: Image.Image, runs_by_y, s, effect_mode: str):
+    spr = cut_sprite(im, runs_by_y, s)
+    w, h, _, body = _body_mask(spr, effect_mode)
+    cols = [0] * w
+    for y in range(h):
+        off = y * w
+        for x in range(w):
+            cols[x] += body[off + x]
+    lo, hi = int(w * 0.3), max(int(w * 0.3) + 1, int(w * 0.7))
+    min_x = min(range(lo, hi), key=lambda x: cols[x])
+    cut = s["x0"] + min_x
+    keep_ids = set(s["ids"])
+    parts = []
+    for px0, px1 in ((s["x0"], cut), (cut, s["x1"])):
+        ys = []
+        for y in range(s["y0"], s["y1"]):
+            for rx0, rx1, cid in runs_by_y[y]:
+                if cid in keep_ids and min(rx1, px1) > max(rx0, px0):
+                    ys.append(y)
+                    break
+        py0, py1 = (ys[0], ys[-1] + 1) if ys else (s["y0"], s["y1"])
+        parts.append(dict(s, ids=list(s["ids"]), x0=px0, x1=px1, y0=py0, y1=py1, clip=(px0, px1)))
+    return parts
+
+
+def torso_x(spr: Image.Image, effect_mode: str) -> float:
     """Horizontal centre of the dark body pixels in the torso band (ignores blade and effects)."""
-    a = img[:, :, 3] > ALPHA_MIN
-    h = img.shape[0]
-    body = a & ~is_effect(img)
-    band = body[int(h * 0.15): int(h * 0.6)]
-    if band.sum() < 20:
-        band = body
-    ys, xs = np.nonzero(band)
-    if len(xs) == 0:
-        return img.shape[1] / 2
-    return float(np.median(xs))
+    w, h, _, body = _body_mask(spr, effect_mode)
+    y0, y1 = int(h * 0.15), int(h * 0.6)
+    xs = []
+    for y in range(y0, y1):
+        off = y * w
+        for x in range(w):
+            if body[off + x]:
+                xs.append(x)
+    if len(xs) < 20:
+        xs = [x for y in range(h) for x in range(w) if body[y * w + x]]
+    if not xs:
+        return w / 2.0
+    return float(statistics.median(xs))
 
 
-def head_height(img):
-    """Feet-to-top height measured in a column around the torso, so a raised blade off to the side doesn't count."""
-    a = img[:, :, 3] > ALPHA_MIN
-    cx = torso_x(img)
-    half = img.shape[1] * 0.12
-    col = a[:, max(0, int(cx - half)): int(cx + half) + 1] & ~is_effect(img)[:, max(0, int(cx - half)): int(cx + half) + 1]
-    ys = np.nonzero(col.any(1))[0]
-    bottom = np.nonzero(a.any(1))[0][-1]
-    return bottom - ys[0] + 1
+def head_height(spr: Image.Image, effect_mode: str) -> int:
+    """Feet-to-top height measured in a column around the torso."""
+    w, h, a_buf, body = _body_mask(spr, effect_mode)
+    cx = torso_x(spr, effect_mode)
+    half = w * 0.12
+    x0, x1 = max(0, int(cx - half)), min(w, int(cx + half) + 1)
+    top_y = 0
+    for y in range(h):
+        off = y * w
+        if any(body[off + x] for x in range(x0, x1)):
+            top_y = y
+            break
+    bottom_y = h - 1
+    for y in range(h - 1, -1, -1):
+        off = y * w
+        if any(a_buf[off + x] for x in range(w)):
+            bottom_y = y
+            break
+    return max(1, bottom_y - top_y + 1)
 
 
-def downscale(img, scale):
-    h, w = img.shape[:2]
+def downscale(spr: Image.Image, scale: float) -> Image.Image:
+    w, h = spr.size
     nw, nh = max(1, round(w * scale)), max(1, round(h * scale))
-    # Premultiply so transparent pixels don't bleed dark fringes into edges.
-    f = img.astype(np.float32) / 255
-    f[:, :, :3] *= f[:, :, 3:4]
-    chans = [np.array(Image.fromarray(f[:, :, c]).resize((nw, nh), Image.BOX)) for c in range(4)]
-    out = np.stack(chans, 2)
-    alpha = out[:, :, 3]
-    rgb = np.where(alpha[:, :, None] > 1e-4, out[:, :, :3] / np.maximum(alpha[:, :, None], 1e-4), 0)
-    res = np.zeros((nh, nw, 4), np.uint8)
-    res[:, :, :3] = np.clip(rgb * 255 + 0.5, 0, 255)
-    res[:, :, 3] = np.where(alpha > 0.5, 255, 0)
-    return res
+    r, g, b, a = spr.split()
+    # Premultiply RGB by alpha so transparent pixels don't bleed dark fringes into edges.
+    pr = ImageChops.multiply(r, a).resize((nw, nh), BOX_FILTER)
+    pg = ImageChops.multiply(g, a).resize((nw, nh), BOX_FILTER)
+    pb = ImageChops.multiply(b, a).resize((nw, nh), BOX_FILTER)
+    pa = a.resize((nw, nh), BOX_FILTER)
+
+    rb, gb, bb, ab = pr.tobytes(), pg.tobytes(), pb.tobytes(), pa.tobytes()
+    out = bytearray(nw * nh * 4)
+    for i in range(nw * nh):
+        ai = ab[i]
+        if ai > 127:
+            o = i * 4
+            out[o] = min(255, (rb[i] * 255 + ai // 2) // ai)
+            out[o + 1] = min(255, (gb[i] * 255 + ai // 2) // ai)
+            out[o + 2] = min(255, (bb[i] * 255 + ai // 2) // ai)
+            out[o + 3] = 255
+    return Image.frombytes("RGBA", (nw, nh), bytes(out))
+
+
+def count_opaque(im: Image.Image) -> int:
+    a = im.getchannel("A").tobytes()
+    return len(a) - a.count(0)
 
 
 def main():
@@ -206,71 +373,75 @@ def main():
     ap.add_argument("--debug", help="write detection overlays here")
     args = ap.parse_args()
 
-    man = json.load(open(args.manifest))
+    with open(args.manifest) as fh:
+        man = json.load(fh)
     src_dir = os.path.dirname(os.path.abspath(args.manifest))
     cell_w, cell_h = man["cell"]
     ax, ay = man["anchor"]
     target_h = man["height"]
+    effect_mode = man.get("effect_mode", "orange")
     out_dir = os.path.join(ROOT, man["output"])
     if args.debug:
         os.makedirs(args.debug, exist_ok=True)
 
-    anims = []  # (name, spec, [cells])
+    anims = []  # (name, spec, [Image cells])
     problems = []
     for sheet in man["sheets"]:
         path = os.path.join(src_dir, sheet["file"])
-        rgba = np.array(Image.open(path).convert("RGBA"))
+        im = Image.open(path).convert("RGBA")
         counts = [sum(a["frames"] for a in row) for row in sheet["rows"]]
-        labels, rows = find_sprites(rgba, counts)
+        runs_by_y, rows = find_sprites(im, counts, effect_mode)
         found = [len(r) for r in rows]
         if found != counts:
             problems.append(f"{sheet['file']}: expected {counts} frames per row, found {found}")
 
         if args.debug:
-            dbg = Image.fromarray(rgba).convert("RGBA")
-            bg = Image.new("RGBA", dbg.size, (40, 40, 48, 255))
-            bg.alpha_composite(dbg)
+            bg = Image.new("RGBA", im.size, (40, 40, 48, 255))
+            bg.alpha_composite(im)
             d = ImageDraw.Draw(bg)
-            for r, row in enumerate(rows):
-                for i, s in enumerate(row):
+            for r_idx, row in enumerate(rows):
+                for i_idx, s in enumerate(row):
                     d.rectangle([s["x0"], s["y0"], s["x1"], s["y1"]], outline=(0, 255, 120), width=3)
-                    d.text((s["x0"] + 4, s["y0"] + 2), f"{r}.{i}", fill=(255, 255, 0))
+                    d.text((s["x0"] + 4, s["y0"] + 2), f"{r_idx}.{i_idx}", fill=(255, 255, 0))
             bg.convert("RGB").save(os.path.join(args.debug, sheet["file"].replace(".png", "_detect.png")))
 
         if found != counts:
             continue
 
         rr, rf = sheet["ref"]
-        ref = cut_sprite(rgba, labels, rows[rr][rf])
-        scale = target_h * sheet.get("ref_ratio", 1.0) / head_height(ref)
-        scale *= sheet.get("scale_fix", 1.0)  # hand correction when the reference pose misleads
+        ref = cut_sprite(im, runs_by_y, rows[rr][rf])
+        scale = target_h * sheet.get("ref_ratio", 1.0) / head_height(ref, effect_mode)
+        scale *= sheet.get("scale_fix", 1.0)
         print(f"{sheet['file']}: rows {found}, scale {scale:.3f}")
 
-        for r, row in enumerate(rows):
+        for r_idx, row in enumerate(rows):
             row_bottom = max(s["y1"] for s in row)
             i = 0
-            for spec in sheet["rows"][r]:
+            for spec in sheet["rows"][r_idx]:
                 cells = []
                 for s in row[i: i + spec["frames"]]:
-                    img = cut_sprite(rgba, labels, s)
-                    cx = torso_x(img)
-                    small = downscale(img, scale)
-                    cell = np.zeros((cell_h, cell_w, 4), np.uint8)
+                    spr = cut_sprite(im, runs_by_y, s)
+                    cx = torso_x(spr, effect_mode)
+                    small = downscale(spr, scale)
+                    sw, sh = small.size
+                    cell = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
                     ox = round(ax - cx * scale)
                     lift = (row_bottom - s["y1"]) * scale if spec.get("align", "feet") == "row" else 0
-                    oy = round(ay - small.shape[0] - lift)
-                    # Paste with clipping, and note anything that falls outside the cell.
+                    oy = round(ay - sh - lift)
                     x0, y0 = max(ox, 0), max(oy, 0)
-                    x1, y1 = min(ox + small.shape[1], cell_w), min(oy + small.shape[0], cell_h)
-                    part = small[y0 - oy: y1 - oy, x0 - ox: x1 - ox]
-                    cell[y0:y1, x0:x1] = part
-                    lost = int((small[:, :, 3] > 0).sum() - (part[:, :, 3] > 0).sum())
+                    x1, y1 = min(ox + sw, cell_w), min(oy + sh, cell_h)
+                    if x1 > x0 and y1 > y0:
+                        part = small.crop((x0 - ox, y0 - oy, x1 - ox, y1 - oy))
+                        cell.paste(part, (x0, y0))
+                        lost = count_opaque(small) - count_opaque(part)
+                    else:
+                        lost = count_opaque(small)
                     if lost > 0:
                         problems.append(f"{spec['name']} frame {len(cells)}: {lost} px clipped by the cell")
                     cells.append(cell)
                 i += spec["frames"]
                 if anims and anims[-1][0] == spec["name"]:
-                    anims[-1][2].extend(cells)  # one long move drawn across two rows
+                    anims[-1][2].extend(cells)
                 else:
                     anims.append((spec["name"], spec, cells))
 
@@ -279,33 +450,59 @@ def main():
     if any("expected" in p for p in problems):
         sys.exit("Fix the frame counts above (or the manifest) and run again.")
 
-    # One shared palette for the whole hero.
+    # Assemble full sheet and quantise opaque pixels to one shared palette.
     max_frames = max(len(c) for _, _, c in anims)
-    sheet_img = np.zeros((cell_h * len(anims), cell_w * max_frames, 4), np.uint8)
-    for row, (_, _, cells) in enumerate(anims):
-        for f, cell in enumerate(cells):
-            sheet_img[row * cell_h:(row + 1) * cell_h, f * cell_w:(f + 1) * cell_w] = cell
-    opaque = sheet_img[:, :, 3] > 0
+    full_w, full_h = cell_w * max_frames, cell_h * len(anims)
+    sheet_rgba = Image.new("RGBA", (full_w, full_h), (0, 0, 0, 0))
+    for row_idx, (_, _, cells) in enumerate(anims):
+        for f_idx, cell in enumerate(cells):
+            sheet_rgba.paste(cell, (f_idx * cell_w, row_idx * cell_h))
+
+    alpha = sheet_rgba.getchannel("A")
+    rgb_bytes = sheet_rgba.convert("RGB").tobytes()
+    a_bytes = alpha.tobytes()
+    fx_boost = int(man.get("effect_palette_weight", 1))
+    opaque_rgb = bytearray()
+    for i, a_val in enumerate(a_bytes):
+        if a_val > 0:
+            o = i * 3
+            px_rgb = rgb_bytes[o: o + 3]
+            opaque_rgb.extend(px_rgb)
+            if fx_boost > 1 and _is_effect_px(px_rgb[0], px_rgb[1], px_rgb[2], effect_mode):
+                opaque_rgb.extend(px_rgb * (fx_boost - 1))
+
     colours = man.get("colours", 32)
-    px = Image.fromarray(sheet_img[:, :, :3][opaque][None, :, :])
-    pal = px.quantize(colors=colours, method=Image.Quantize.MEDIANCUT)
-    full = Image.fromarray(sheet_img[:, :, :3]).quantize(palette=pal, dither=Image.Dither.NONE).convert("RGB")
-    out = np.dstack([np.array(full), np.where(opaque, 255, 0).astype(np.uint8)])
+    n_opaque = max(1, len(opaque_rgb) // 3)
+    if len(opaque_rgb) < 3:
+        opaque_rgb = bytearray([0, 0, 0])
+    sample_img = Image.frombytes("RGB", (n_opaque, 1), bytes(opaque_rgb))
+    pal = sample_img.quantize(colors=colours, method=Image.Quantize.MEDIANCUT)
+    quant_rgb = sheet_rgba.convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE).convert("RGB")
+    out_img = quant_rgb.copy()
+    out_img.putalpha(alpha)
+    # Zero RGB under transparent pixels so file size stays tiny and clean.
+    zero_rgba = Image.new("RGBA", (full_w, full_h), (0, 0, 0, 0))
+    out_img = Image.composite(out_img, zero_rgba, alpha)
 
     os.makedirs(out_dir, exist_ok=True)
-    Image.fromarray(out, "RGBA").save(os.path.join(out_dir, "sheet.png"))
+    out_img.save(os.path.join(out_dir, "sheet.png"))
     meta = {
         "id": man["id"],
         "source": os.path.relpath(args.manifest, ROOT) + " (built by tools/pack_hero_sheets.py)",
         "sheet": "sheet.png",
-        "cell_w": cell_w, "cell_h": cell_h,
-        # origin_lift: flying enemies keep their node origin at the body's
-        # centre, so the game anchor sits that many pixels above the feet.
-        "anchor_x": ax, "anchor_y": ay - man.get("origin_lift", 0),
+        "cell_w": cell_w,
+        "cell_h": cell_h,
+        "anchor_x": ax,
+        "anchor_y": ay - man.get("origin_lift", 0),
         "animations": {},
     }
-    for row, (name, spec, cells) in enumerate(anims):
-        meta["animations"][name] = {"row": row, "frames": len(cells), "fps": spec["fps"], "loop": spec.get("loop", False)}
+    for row_idx, (name, spec, cells) in enumerate(anims):
+        meta["animations"][name] = {
+            "row": row_idx,
+            "frames": len(cells),
+            "fps": spec["fps"],
+            "loop": spec.get("loop", False),
+        }
     with open(os.path.join(out_dir, "anims.json"), "w") as fh:
         json.dump(meta, fh, indent=2)
         fh.write("\n")
