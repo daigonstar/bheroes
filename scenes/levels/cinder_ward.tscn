@@ -14,6 +14,12 @@
 [ext_resource type="Script" path="res://scripts/world/stage/stage_art_zone.gd" id="12_art"]
 [ext_resource type="Script" path="res://scripts/world/stage/stage_zone.gd" id="13_zone"]
 [ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="14_cp"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="20_riot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="21_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="22_bruiser"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="23_hollow"]
+[ext_resource type="Script" path="res://scripts/enemies/archon_escort.gd" id="24_boss"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_boss_arena.gd" id="25_arena"]
 
 [sub_resource type="Environment" id="Environment_rain"]
 background_mode = 1
@@ -186,6 +192,7 @@ position = Vector2(4500, 90)
 script = ExtResource("10_solid")
 size = Vector2(180, 60)
 kind = "van"
+live = true
 
 [node name="SignalLedge" type="StaticBody2D" parent="Level"]
 position = Vector2(4880, 95)
@@ -337,6 +344,12 @@ subtitle = "Beacon relay"
 rain = true
 ambient = Color(0.368627, 0.345098, 0.501961, 1)
 
+[node name="BossArena" type="Node2D" parent="Stage"]
+position = Vector2(3740, 150)
+script = ExtResource("25_arena")
+width = 1260.0
+trigger_offset = 160.0
+
 [node name="Checkpoints" type="Node2D" parent="Stage"]
 
 [node name="Checkpoint1" type="Node2D" parent="Stage/Checkpoints"]
@@ -355,9 +368,9 @@ script = ExtResource("14_cp")
 trigger_offset = -40.0
 
 [node name="Checkpoint4" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(4300, 150)
+position = Vector2(3780, 150)
 script = ExtResource("14_cp")
-trigger_offset = 0.0
+trigger_offset = -20.0
 
 [node name="Checkpoint5" type="Node2D" parent="Stage/Checkpoints"]
 position = Vector2(5250, 150)
@@ -376,64 +389,86 @@ trigger_offset = -40.0
 [node name="StreetTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
 position = Vector2(880, 0)
 respawn_time = -1.0
+aegis_max = 24
+[node name="StreetDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
+position = Vector2(1150, -110)
 
 [node name="StreetTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
 position = Vector2(1280, 0)
 respawn_time = -1.0
-
+rifle = true
+sight_range = 280.0
 [node name="YardTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
 position = Vector2(1900, 0)
 respawn_time = -1.0
+rifle = true
+sight_range = 280.0
+[node name="YardDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
+position = Vector2(2150, -120)
 
 [node name="YardTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
 position = Vector2(2350, 0)
 respawn_time = -1.0
+aegis_max = 24
 drop_item = &"kindred_ring"
+[node name="YardDrone2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
+position = Vector2(2560, -140)
 
 [node name="YardTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
 position = Vector2(2620, 0)
 respawn_time = -1.0
-
+aegis_max = 24
 [node name="MouthTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(3200, 0)
+position = Vector2(3100, 0)
 respawn_time = -1.0
-
-[node name="TunnelTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(3700, 150)
-respawn_time = -1.0
-
-[node name="TunnelTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(4250, 150)
-respawn_time = -1.0
-
-[node name="TunnelTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(4420, 150)
-respawn_time = -1.0
-
-[node name="TunnelTrooper4" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(4820, 150)
-respawn_time = -1.0
-
-[node name="EscortSergeant" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(5020, 150)
-max_hp = 220
-walk_speed = 70.0
+rifle = true
 sight_range = 280.0
-attack_cooldown = 0.9
-respawn_time = -1.0
-tint = Color(1, 0.55, 0.5, 1)
-xp_reward = 100
+[node name="MouthRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("20_riot")]
+position = Vector2(3240, 0)
 
-[node name="Label" type="Label" parent="Enemies/EscortSergeant"]
-offset_left = -50.0
-offset_top = -84.0
-offset_right = 50.0
-offset_bottom = -74.0
-theme_override_colors/font_color = Color(1, 0.6, 0.5, 1)
-theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.06, 1)
-theme_override_constants/outline_size = 2
-text = "escort sergeant"
-horizontal_alignment = 1
+[node name="TunnelBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("22_bruiser")]
+position = Vector2(3640, 150)
+
+[node name="ShaftDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
+position = Vector2(5300, -40)
+
+[node name="RoofRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("20_riot")]
+position = Vector2(5800, -235)
+
+[node name="RoofTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
+position = Vector2(6000, -235)
+respawn_time = -1.0
+rifle = true
+sight_range = 280.0
+[node name="Hollows" type="Node2D" parent="."]
+
+[node name="NoodleHollow1" parent="Hollows" instance=ExtResource("23_hollow")]
+position = Vector2(455, 0)
+line = "—don't forget your umbrella, it's going to—"
+
+[node name="NoodleHollow2" parent="Hollows" instance=ExtResource("23_hollow")]
+position = Vector2(510, 0)
+line = "—two bowls, extra egg, she always wants extra—"
+anim = &"idle_b"
+face_left = true
+
+[node name="NoodleHollow3" parent="Hollows" instance=ExtResource("23_hollow")]
+position = Vector2(338, 0)
+line = "—I'll be home before the lights go out, I prom—"
+
+[node name="YardHollow" parent="Hollows" instance=ExtResource("23_hollow")]
+position = Vector2(1620, 0)
+line = "—shift starts at six. Shift starts at six. Shift—"
+anim = &"idle_c"
+face_left = true
+
+[node name="MouthHollow" parent="Hollows" instance=ExtResource("23_hollow")]
+position = Vector2(3020, 0)
+line = "—is anyone there? The trains stopped, is any—"
+anim = &"idle_b"
+
+[node name="ArchonEscort" type="Node2D" parent="."]
+script = ExtResource("24_boss")
 
 [node name="Items" type="Node2D" parent="."]
 

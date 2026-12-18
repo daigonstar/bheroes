@@ -50,6 +50,7 @@ var _ambient_target := Color.WHITE
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
 @onready var ambient: CanvasModulate = $Ambient
+@onready var boss: ArchonEscort = $ArchonEscort
 
 
 func _ready() -> void:
@@ -59,6 +60,8 @@ func _ready() -> void:
 		layer.visible = not Engine.is_editor_hint()
 	if Engine.is_editor_hint():
 		return
+	# Attack effects put their 3D lights here (see scripts/fx/attack_fx.gd).
+	$Set3D.add_to_group(&"set_3d")
 	layout = StageLayout.collect(self, px_per_metre)
 	_find_solids()
 	_setup_camera()
@@ -82,6 +85,8 @@ func _ready() -> void:
 			items_total += 1
 	Party.item_received.connect(func(_item: EquipmentData) -> void: items_found += 1)
 	$Relay.body_entered.connect(_on_relay_entered)
+	_setup_boss()
+	items_total += 1  # the Escort Sergeant's drop
 	clear_panel.visible = false
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
@@ -144,6 +149,26 @@ func _build_art_zones() -> void:
 		street.lamps = ward.lamps if ward else []
 		add_child(street)
 		move_child(street, level_root.get_index())
+
+
+## The Archon Escort fights in the rail tunnel; its van ends up as the wreck
+## the layout lists, whose collider stays off until then.
+func _setup_boss() -> void:
+	var arena: Dictionary = layout.get("boss_arena", {})
+	boss.arena_left = float(arena.get("left", boss.arena_left))
+	boss.arena_right = float(arena.get("right", boss.arena_right))
+	boss.trigger_x = float(arena.get("trigger_x", boss.trigger_x))
+	boss.floor_y = float(arena.get("floor", boss.floor_y))
+	var wreck := level_root.get_node_or_null(^"VanWreck") as CollisionObject2D
+	if wreck:
+		boss.wreck_center_x = wreck.position.x + (wreck as SolidBlock).size.x / 2.0
+	boss.setup(hero, camera, $Set3D, wreck)
+	boss.started.connect(func() -> void:
+		for t in get_tree().get_nodes_in_group(&"boss_trooper"):
+			_set_rim(t))
+	boss.phase_changed.connect(func(_p: int) -> void:
+		for e in get_tree().get_nodes_in_group(&"enemy"):
+			_set_rim(e))
 
 
 func _set_rim(node: Node) -> void:
@@ -209,6 +234,7 @@ func _on_relay_entered(body: Node) -> void:
 	mission_cleared = true
 	hero.play_action(&"victory")
 	var secs := int(elapsed)
-	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nTroopers beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
-		secs / 60, secs % 60, enemies_beaten, enemies_total, mini(items_found, items_total), items_total]
+	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nArchon Escort  %s\nEnemies beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
+		secs / 60, secs % 60, "down" if boss.phase == 3 else "evaded", enemies_beaten, enemies_total,
+		mini(items_found, items_total), items_total]
 	clear_panel.visible = true

@@ -10,3 +10,7 @@ var hitstop := 0.0
 var shake := 0.0
 var facing := 1
 var source: Node2D
+## Breaks a Phase-Weave Aegis instead of glancing off it.
+var breaks_aegis := false
+## A grab or similar: goes through guard and parry.
+var unblockable := false

@@ -1,0 +1,29 @@
+{
+  "id": "hollow",
+  "source": "art_source/enemies/hollow/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 80,
+  "cell_h": 88,
+  "anchor_x": 40,
+  "anchor_y": 84,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 4,
+      "loop": true
+    },
+    "idle_b": {
+      "row": 1,
+      "frames": 6,
+      "fps": 4,
+      "loop": true
+    },
+    "idle_c": {
+      "row": 2,
+      "frames": 6,
+      "fps": 4,
+      "loop": true
+    }
+  }
+}

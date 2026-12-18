@@ -1,0 +1,490 @@
+class_name Enemy
+extends CharacterBody2D
+## Shared enemy body: health, the Phase-Weave Aegis, hit reactions, drops and
+## timed moves. A subclass decides what to do in _think() and calls
+## start_move(); the base runs the move's windup, active and recovery.
+##
+## Aegis: a hexagonal field that soaks frontal hits (or every hit when
+## aegis_front_only is off). Ordinary hits wear it down; a hit with
+## breaks_aegis (heavies, Flame Dash, supers) shatters it at once. A broken
+## Aegis staggers its owner, then comes back after aegis_regen seconds.
+
+signal defeated(enemy: Node)
+signal aegis_broken(enemy: Node)
+
+enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, HURT, STAGGER, LAUNCHED, DOWN, DEAD }
+
+const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
+const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
+const GRAVITY := 1000.0
+const AEGIS_COLOR := Color(0.35, 0.95, 1.0)
+const UNBLOCKABLE_COLOR := Color(1.0, 0.25, 0.2)
+## Animations a placeholder sheet may lack, and what to play instead.
+const FALLBACK := {
+	&"stagger": &"hurt", &"guard": &"block", &"run": &"walk", &"shoot": &"attack",
+	&"get_up": &"idle", &"down": &"ko", &"launched": &"hurt", &"ko": &"hurt",
+	&"hover": &"idle", &"walk": &"idle", &"block": &"idle", &"idle": &"hover",
+}
+
+@export var display_name := "Enemy"
+@export var max_hp := 60
+@export_file("*.json") var sprite_sheet := ""
+@export var tint := Color.WHITE
+## Training dummy: never moves or attacks, heals when left alone.
+@export var passive := false
+@export var walk_speed := 55.0
+@export var sight_range := 220.0
+## Seconds before a beaten enemy comes back. Negative: it stays down.
+@export var respawn_time := -1.0
+## Item dropped the first time this enemy is beaten (empty for none).
+@export var drop_item: StringName = &""
+@export var xp_reward := 25
+## Heavy enemies don't flinch from ordinary hits and can't be launched.
+@export var heavy := false
+@export var uses_gravity := true
+@export_group("Aegis")
+@export var aegis_max := 0
+@export var aegis_front_only := true
+@export var aegis_regen := 4.0
+@export var aegis_break_stagger := 1.4
+## Extra damage taken while staggered by a broken Aegis.
+@export var stagger_damage_scale := 1.3
+
+var state := State.IDLE
+var facing := -1
+var hp := 60
+var current_move: EnemyMove
+var aegis_hp := 0
+## Subclasses lower this while the field is switched off (attacking, asleep).
+var aegis_raised := true
+## Set by the level, e.g. while a boss cutscene plays.
+var frozen := false
+
+var _state_time := 0.0
+var _cooldown := 0.5
+var _since_hit := 99.0
+var _flash := 0.0
+var _flash_color := Color.WHITE
+var _hurt_time := 0.3
+var _stagger_time := 1.0
+var _aegis_down := 0.0
+var _aegis_glow := 0.0
+var _hit_this_move: Array = []
+var _spawn := Vector2.ZERO
+var _debug_rect := Rect2()
+
+@onready var visual: Node2D = $Visual
+@onready var sprite: AnimatedSprite2D = $Visual/Sprite
+@onready var hurtbox: Hurtbox = $Hurtbox
+
+
+func _ready() -> void:
+	add_to_group(&"enemy")
+	hp = max_hp
+	aegis_hp = aegis_max
+	_spawn = global_position
+	if sprite_sheet != "":
+		var sheet := SpriteSheet.load_sheet(sprite_sheet)
+		if sheet:
+			sheet.apply_to(sprite)
+	var mat := ShaderMaterial.new()
+	mat.shader = FLASH_SHADER
+	sprite.material = mat
+	sprite.self_modulate = tint
+	_play(&"idle")
+
+
+func _physics_process(delta: float) -> void:
+	_state_time += delta
+	_since_hit += delta
+	_cooldown = maxf(_cooldown - delta, 0.0)
+	_aegis_glow = maxf(_aegis_glow - delta * 3.0, 0.0)
+	if aegis_max > 0 and aegis_hp <= 0:
+		_aegis_down += delta
+		if _aegis_down >= aegis_regen and state != State.STAGGER:
+			aegis_hp = aegis_max
+			_aegis_glow = 1.0
+	if uses_gravity and not is_on_floor():
+		velocity.y = minf(velocity.y + GRAVITY * delta, 520.0)
+
+	if frozen:
+		velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
+		if state in [State.IDLE, State.CHASE]:
+			_play(&"idle")
+	else:
+		_run_state(delta)
+
+	if passive and state == State.IDLE and _since_hit > 1.5 and hp < max_hp:
+		hp = max_hp
+	move_and_slide()
+	visual.scale.x = facing
+	if state != State.WINDUP:
+		_flash = maxf(_flash - delta * 5.0, 0.0)
+	var mat := sprite.material as ShaderMaterial
+	mat.set_shader_parameter(&"flash", _flash)
+	mat.set_shader_parameter(&"flash_color", _flash_color)
+	queue_redraw()
+
+
+func _run_state(delta: float) -> void:
+	match state:
+		State.IDLE, State.CHASE:
+			_think(delta)
+		State.WINDUP:
+			velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
+			_flash_color = UNBLOCKABLE_COLOR if current_move.unblockable else Color.WHITE
+			_flash = (0.6 if current_move.unblockable else 0.35) if int(_state_time * 16.0) % 2 == 0 else 0.0
+			_windup_tick(current_move, delta)
+			if _state_time >= current_move.windup:
+				_flash = 0.0
+				_enter(State.ATTACK)
+				_hit_this_move.clear()
+				_play(current_move.anim, true)
+				if sprite.sprite_frames and sprite.sprite_frames.get_frame_count(sprite.animation) > 1 \
+						and not _has_anim(StringName(String(current_move.anim) + "_windup")):
+					sprite.frame = 1
+				if current_move.lunge != 0.0:
+					velocity.x = current_move.lunge * facing
+				if current_move.hitbox.has_area():
+					AttackFx.swing(get_parent(), Combat.hitbox_rect(current_move.hitbox, global_position, facing), facing,
+						move_color(current_move), current_move.armour or current_move.launches or current_move.unblockable)
+				_move_started(current_move)
+		State.ATTACK:
+			if current_move.lunge == 0.0:
+				velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
+			if current_move.hitbox.has_area():
+				_do_hits(current_move)
+			_active_tick(current_move, delta)
+			if _state_time >= current_move.active:
+				_debug_rect = Rect2()
+				_enter(State.RECOVER)
+				_move_ended(current_move)
+		State.RECOVER:
+			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+			if _state_time >= current_move.recovery:
+				_cooldown = current_move.cooldown
+				current_move = null
+				_enter(State.IDLE)
+		State.HURT:
+			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+			if _state_time >= _hurt_time:
+				_enter(State.IDLE)
+				_recovered()
+		State.STAGGER:
+			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+			_play(&"stagger")
+			visual.position.x = sin(_state_time * 50.0) * 1.5 if _state_time < 0.3 else 0.0
+			if _state_time >= _stagger_time:
+				visual.position.x = 0.0
+				_enter(State.IDLE)
+				_recovered()
+		State.LAUNCHED:
+			_play(&"launched")
+			if is_on_floor() and _state_time > 0.1:
+				_enter(State.DOWN)
+				GameFeel.shake(1.0)
+		State.DOWN:
+			_play(&"ko")
+			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+			if _state_time > 0.8:
+				_enter(State.IDLE)
+				_recovered()
+		State.DEAD:
+			_play(&"ko")
+			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+			_dead_tick(delta)
+
+
+# --- Hooks for subclasses ------------------------------------------------
+
+## Decide what to do while idle or chasing.
+func _think(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+	_play(&"idle")
+
+
+func _windup_tick(_move: EnemyMove, _delta: float) -> void:
+	pass
+
+
+## Called once when a move's active part starts (fire projectiles here).
+func _move_started(_move: EnemyMove) -> void:
+	pass
+
+
+func _active_tick(_move: EnemyMove, _delta: float) -> void:
+	pass
+
+
+func _move_ended(_move: EnemyMove) -> void:
+	pass
+
+
+## Back on its feet after a hit, a stagger or a knockdown.
+func _recovered() -> void:
+	pass
+
+
+func _dead_tick(_delta: float) -> void:
+	sprite.modulate.a = clampf(1.5 - _state_time, 0.0, 1.0) if not passive else 1.0
+	if not passive and respawn_time < 0.0:
+		if _state_time >= 1.5:
+			queue_free()
+	elif _state_time >= (1.5 if passive else respawn_time):
+		_revive()
+
+
+# --- Moves ---------------------------------------------------------------
+
+func start_move(move: EnemyMove) -> void:
+	current_move = move
+	_enter(State.WINDUP)
+	var windup_anim := StringName(String(move.anim) + "_windup")
+	if _has_anim(windup_anim):
+		_play(windup_anim, true)
+	else:
+		_play(move.anim, true)
+		sprite.pause()
+		sprite.frame = 0
+
+
+func is_busy() -> bool:
+	return state in [State.WINDUP, State.ATTACK, State.RECOVER]
+
+
+func _do_hits(move: EnemyMove) -> void:
+	var rect := Combat.hitbox_rect(move.hitbox, global_position, facing)
+	_debug_rect = rect
+	for box in Combat.query(get_world_2d(), rect, Combat.LAYER_HERO_HURTBOX, _hit_this_move):
+		_hit_this_move.append(box)
+		var hit := move.make_hit(facing, self)
+		if box.receive(hit):
+			GameFeel.hitstop(hit.hitstop)
+			GameFeel.shake(hit.shake)
+			AttackFx.impact(get_parent(), rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5), move_color(move), float(hit.damage), facing)
+
+
+## Colour of an enemy's attack effects: red for grabs and other unblockable
+## moves, Archon cyan otherwise. Override for enemies with their own colour.
+func move_color(move: EnemyMove) -> Color:
+	return Color(1, 0.4, 0.3) if move.unblockable else Color(0.4, 0.9, 1.0)
+
+
+func find_target() -> Node2D:
+	var best: Node2D = null
+	for h in get_tree().get_nodes_in_group(&"hero"):
+		if h is HeroController and h.state != HeroController.State.DEAD:
+			if best == null or global_position.distance_to(h.global_position) < global_position.distance_to(best.global_position):
+				best = h
+	return best
+
+
+func face(target: Node2D) -> void:
+	if target:
+		facing = 1 if target.global_position.x > global_position.x else -1
+
+
+# --- Taking hits ---------------------------------------------------------
+
+func aegis_up() -> bool:
+	return aegis_max > 0 and aegis_hp > 0 and aegis_raised and state != State.DEAD
+
+
+func take_hit(hit: HitInfo) -> bool:
+	if state == State.DEAD:
+		return false
+	_since_hit = 0.0
+	var front := hit.facing == 0 or hit.facing == -facing
+	if aegis_up() and (front or not aegis_front_only):
+		if hit.breaks_aegis:
+			break_aegis()
+		else:
+			aegis_hp = maxi(aegis_hp - hit.damage, 0)
+			_aegis_glow = 1.0
+			velocity.x = hit.knockback.x * 0.25
+			AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -32), AEGIS_COLOR, float(hit.damage))
+			if aegis_hp <= 0:
+				break_aegis()
+			return true
+	var damage := hit.damage
+	if state == State.STAGGER:
+		damage = roundi(damage * stagger_damage_scale)
+	hp = maxi(hp - damage, 0)
+	_flash = 1.0
+	_flash_color = Color.WHITE
+	GameFeel.damage_number(get_parent(), global_position + Vector2(randf_range(-6, 6), -_top_y() - 8), damage)
+	if hp <= 0:
+		_die(hit)
+		return true
+	_on_damaged(hit)
+	var armoured := is_busy() and state != State.RECOVER and current_move != null and current_move.armour
+	if state == State.STAGGER:
+		if hit.launches and not heavy:
+			_launch(hit)
+	elif armoured or (heavy and not hit.breaks_aegis and not hit.launches):
+		pass  # shrugs it off
+	elif hit.launches and not heavy:
+		_launch(hit)
+	else:
+		facing = -hit.facing if hit.facing != 0 else facing
+		velocity = hit.knockback * (0.4 if heavy else 1.0)
+		_hurt_time = hit.hitstun * (0.6 if heavy else 1.0)
+		current_move = null
+		_debug_rect = Rect2()
+		_enter(State.HURT)
+		_play(&"hurt", true)
+	return true
+
+
+## Hit landed (not blocked) and the enemy is still standing.
+func _on_damaged(_hit: HitInfo) -> void:
+	pass
+
+
+func break_aegis() -> void:
+	if aegis_max <= 0:
+		return
+	aegis_hp = 0
+	_aegis_down = 0.0
+	_aegis_glow = 1.0
+	AttackFx.impact(get_parent(), global_position + Vector2(facing * 12, -_top_y() * 0.6), AEGIS_COLOR, 30.0)
+	GameFeel.shake(2.5)
+	GameFeel.hitstop(0.1)
+	aegis_broken.emit(self)
+	stagger(aegis_break_stagger)
+
+
+## Knocked off balance (a parry, a broken Aegis): no attacks for a while.
+func stagger(time: float) -> void:
+	if state == State.DEAD:
+		return
+	_stagger_time = time
+	_cooldown = maxf(_cooldown, 0.6)
+	_flash = 0.6
+	current_move = null
+	_debug_rect = Rect2()
+	_enter(State.STAGGER)
+	_play(&"stagger", true)
+
+
+func _launch(hit: HitInfo) -> void:
+	facing = -hit.facing if hit.facing != 0 else facing
+	velocity = hit.knockback
+	velocity.y = minf(velocity.y, -200.0)
+	current_move = null
+	_debug_rect = Rect2()
+	_enter(State.LAUNCHED)
+
+
+func _die(hit: HitInfo) -> void:
+	velocity = hit.knockback
+	velocity.y = minf(velocity.y, -200.0)
+	current_move = null
+	_debug_rect = Rect2()
+	_enter(State.DEAD)
+	defeated.emit(self)
+	_drop()
+	if not passive:
+		Party.gain_xp(xp_reward)
+
+
+func _drop() -> void:
+	if drop_item == &"" or Party.owned.has(drop_item):
+		return
+	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
+	pickup.item_id = drop_item
+	pickup.position = position
+	get_parent().add_child.call_deferred(pickup)
+	drop_item = &""
+
+
+func _revive() -> void:
+	hp = max_hp
+	aegis_hp = aegis_max
+	sprite.modulate.a = 1.0
+	if not passive:
+		global_position = _spawn
+		velocity = Vector2.ZERO
+	_cooldown = 1.0
+	_enter(State.IDLE)
+
+
+# --- Helpers -------------------------------------------------------------
+
+func _enter(new_state: State) -> void:
+	state = new_state
+	_state_time = 0.0
+	if new_state != State.ATTACK:
+		_debug_rect = Rect2()
+
+
+func _has_anim(anim: StringName) -> bool:
+	return sprite.sprite_frames != null and sprite.sprite_frames.has_animation(anim)
+
+
+func _resolve(anim: StringName) -> StringName:
+	var a := anim
+	for i in 4:
+		if _has_anim(a):
+			return a
+		if FALLBACK.has(a):
+			a = FALLBACK[a]
+		elif _has_anim(&"attack") and a != &"idle":
+			a = &"attack"
+		else:
+			a = &"idle"
+	var names := sprite.sprite_frames.get_animation_names()
+	return StringName(names[0]) if names.size() > 0 else a
+
+
+func _play(anim: StringName, restart := false) -> void:
+	if sprite.sprite_frames == null:
+		return
+	var a := _resolve(anim)
+	if restart or sprite.animation != a or not sprite.is_playing():
+		sprite.play(a)
+		if restart:
+			sprite.frame = 0
+
+
+## How tall the enemy stands, for effects and the Aegis drawing.
+func _top_y() -> float:
+	var shape := $Hurtbox/Shape as CollisionShape2D
+	if shape and shape.shape is RectangleShape2D:
+		return -shape.position.y + (shape.shape as RectangleShape2D).size.y / 2.0
+	return 56.0
+
+
+func _draw() -> void:
+	if aegis_max > 0 and state != State.DEAD and (aegis_up() or _aegis_glow > 0.0):
+		_draw_aegis()
+	if Combat.debug_draw and _debug_rect.has_area():
+		draw_rect(Rect2(_debug_rect.position - global_position, _debug_rect.size), Color(0.2, 0.8, 1, 0.5))
+
+
+## A hexagonal Phase-Weave field: a curved wall in front, or a full shell.
+func _draw_aegis() -> void:
+	var h := _top_y()
+	var strength := float(aegis_hp) / float(maxi(aegis_max, 1))
+	var a := 0.18 + 0.12 * strength + 0.5 * _aegis_glow
+	var col := Color(AEGIS_COLOR, a)
+	var fill := Color(AEGIS_COLOR, a * 0.25)
+	if not aegis_up():
+		col = Color(1, 1, 1, _aegis_glow * 0.8)  # shards as it breaks
+		fill = Color(0, 0, 0, 0)
+	var pts := PackedVector2Array()
+	if aegis_front_only:
+		var x := facing * 16.0
+		for i in 7:
+			var t := float(i) / 6.0
+			pts.append(Vector2(x + facing * sin(t * PI) * 6.0, -h * 0.95 + t * h * 0.9))
+	else:
+		for i in 7:
+			var ang := TAU * float(i) / 6.0 + PI / 6.0
+			pts.append(Vector2(cos(ang) * 26.0, -h * 0.5 + sin(ang) * h * 0.6))
+		draw_colored_polygon(pts, fill)
+	draw_polyline(pts, col, 1.0)
+	# Hex cells along the field.
+	for i in range(0, pts.size() - 1, 2):
+		var c := pts[i].lerp(pts[i + 1], 0.5)
+		draw_arc(c, 3.0, 0.0, TAU, 6, col, 1.0)

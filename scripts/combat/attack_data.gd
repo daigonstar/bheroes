@@ -15,6 +15,8 @@ extends Resource
 @export var hitstun := 0.3
 ## Sends the target flying into a knockdown.
 @export var launches := false
+## Breaks an enemy's Phase-Weave Aegis (heavy blows, Flame Dash, supers).
+@export var breaks_aegis := false
 @export var hitstop := 0.06
 @export var shake := 1.5
 @export_group("Movement")
@@ -40,6 +42,7 @@ func make_hit(facing: int, source: Node2D) -> HitInfo:
 	hit.knockback = Vector2(knockback.x * facing, knockback.y)
 	hit.hitstun = hitstun
 	hit.launches = launches
+	hit.breaks_aegis = breaks_aegis
 	hit.hitstop = hitstop
 	hit.shake = shake
 	hit.source = source

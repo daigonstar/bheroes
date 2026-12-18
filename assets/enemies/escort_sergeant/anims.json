@@ -1,0 +1,107 @@
+{
+  "id": "escort_sergeant",
+  "source": "art_source/enemies/escort_sergeant/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 224,
+  "cell_h": 160,
+  "anchor_x": 112,
+  "anchor_y": 156,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "guard": {
+      "row": 2,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "baton_1": {
+      "row": 3,
+      "frames": 5,
+      "fps": 16,
+      "loop": false
+    },
+    "baton_2": {
+      "row": 4,
+      "frames": 5,
+      "fps": 16,
+      "loop": false
+    },
+    "baton_3": {
+      "row": 5,
+      "frames": 7,
+      "fps": 14,
+      "loop": false
+    },
+    "shield_bash": {
+      "row": 6,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "shock_slam": {
+      "row": 7,
+      "frames": 8,
+      "fps": 11,
+      "loop": false
+    },
+    "sidearm": {
+      "row": 8,
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "riposte": {
+      "row": 9,
+      "frames": 4,
+      "fps": 18,
+      "loop": false
+    },
+    "arc_sweep": {
+      "row": 10,
+      "frames": 7,
+      "fps": 14,
+      "loop": false
+    },
+    "overcharge": {
+      "row": 11,
+      "frames": 8,
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "row": 12,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 13,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "launched": {
+      "row": 14,
+      "frames": 2,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 15,
+      "frames": 5,
+      "fps": 8,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "riot_trooper",
+  "output": "assets/enemies/riot_trooper",
+  "cell": [
+    128,
+    96
+  ],
+  "anchor": [
+    64,
+    92
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "riot_trooper_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "attack",
+            "frames": 5,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "shield_charge",
+            "frames": 6,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "riot_trooper_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 3,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

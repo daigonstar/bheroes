@@ -399,8 +399,9 @@ def grate(b, x0, x1, z_top, thick=0.2, y0=-0.9, y1=0.9, back_to=None, col="steel
                     (x + 0.04, back_to, z_top - thick - 0.92), (x - 0.04, back_to, z_top - thick - 0.92)], C["steel_dk"])
 
 
-def mag_van(b, x0, x1, z0, z1, wrecked=True):
-    """Archon armoured mag-van. Body fills the collision box; turret and projector sit behind it."""
+def mag_van(b, x0, x1, z0, z1, wrecked=True, turret=True):
+    """Archon armoured mag-van. Body fills the collision box; turret and projector sit behind it.
+    turret=False leaves the roof turret off (the boss van adds the separate turret pieces in Godot)."""
     L = x1 - x0
     hb = z1 - z0
     b.box(x0 + 0.1, x1, -1.0, 1.0, z0 + 0.35, z1, (0.42, 0.4, 0.44), "tex_metal")
@@ -416,10 +417,28 @@ def mag_van(b, x0, x1, z0, z1, wrecked=True):
               "neon" if not wrecked else "lit")
     b.box(x0 - 0.02, x0 + 0.1, -0.8, -0.5, z0 + 0.6, z0 + 0.8, C["n_white"], "neon")  # one headlight still on
     b.lamp(x0 - 1.0, -0.5, z0 + 0.7, "e8f0ff", 10.0, 1.6)
-    b.box(x0 + L * 0.55, x0 + L * 0.55 + 0.9, 0.2, 0.9, z1, z1 + 0.45, C["steel"])  # roof turret, set back
-    b.box(x0 + L * 0.55 + 0.9, x0 + L * 0.55 + 1.9, 0.5, 0.6, z1 + 0.2, z1 + 0.3, C["black"])
+    if turret:
+        b.box(x0 + L * 0.55, x0 + L * 0.55 + 0.9, 0.2, 0.9, z1, z1 + 0.45, C["steel"])  # roof turret, set back
+        b.box(x0 + L * 0.55 + 0.9, x0 + L * 0.55 + 1.9, 0.5, 0.6, z1 + 0.2, z1 + 0.3, C["black"])
+    else:
+        b.box(x0 + L * 0.55 + 0.1, x0 + L * 0.55 + 0.8, 0.25, 0.85, z1, z1 + 0.06, C["steel_dk"])  # turret ring
     b.cyl((x0 + L * 0.3, 0.5, z1 + 0.25), 0.3, 0.5, "z", C["steel_dk"], 6)  # Aegis projector, cracked
     b.gem((x0 + L * 0.3, 0.5, z1 + 0.7), 0.18, 0.25, C["n_violet"])
+
+
+def mag_van_turret(b):
+    """Boss van roof turret housing. Pivot at the origin (bottom centre); the barrel mounts at
+    (-0.45, 0, 0.25) and points along -x, the van's front."""
+    b.box(-0.45, 0.45, -0.35, 0.35, 0.0, 0.45, C["steel"])
+    b.box(-0.5, -0.45, -0.2, 0.2, 0.12, 0.38, C["steel_dk"])  # mantlet
+    b.box(-0.1, 0.3, -0.36, -0.34, 0.15, 0.3, C["n_red"], "neon")  # sensor strip
+    b.box(0.2, 0.45, -0.3, 0.3, 0.45, 0.55, C["steel_dk"])  # ammo hump
+
+
+def mag_van_barrel(b):
+    """Boss van turret barrel, from the origin out along -x."""
+    b.box(-1.0, 0.0, -0.06, 0.06, -0.06, 0.06, C["black"])
+    b.box(-1.08, -0.98, -0.09, 0.09, -0.09, 0.09, C["steel_dk"])  # muzzle brake
 
 
 def relay_mast(b, x, z, y=1.4):
@@ -625,7 +644,8 @@ def build_solid(b, s, art_zones=()):
             sz = z0 - 0.6 + i * 0.3
             b.box(x0 - 0.85, x0 - 0.8, -1.6, -1.55, sz, sz + 0.15, C["hazard_y"], grime=0)
     elif k == "van":
-        mag_van(b, x0, x1, z0, z1)
+        if not s.get("live"):  # a live van is the boss; Godot places the kit model
+            mag_van(b, x0, x1, z0, z1)
     elif k == "rooftop":
         b.box(x0, x1, -1.5, 7.0, z0, z1, C["plaster_pu"])
         windows(b, x0 + 0.5, x1, z0, z1 - 0.5, -1.5, 0.3)
@@ -1050,8 +1070,9 @@ def detailed_solid(b, s, zx0, zx1):
         b.box(x0 - 0.8, x0, -1.6, TW, z0 - 0.6, z1, C["concrete"], "tex_slab")  # portal frame
         tiled_cards(b, "hazard_edge", x0 - 0.8, x0 + 0.1, z0 - 0.6, -1.62, height=0.5)
     elif k == "van":
-        mag_van(b, x0, x1, z0, z1)
-        tiled_cards(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, -1.08, height=0.3)
+        if not s.get("live"):  # a live van is the boss; Godot places the kit model
+            mag_van(b, x0, x1, z0, z1)
+            tiled_cards(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, -1.08, height=0.3)
         b.lamp((x0 + x1) / 2, -2.6, z1 + 0.6, "ffb070", 4.0, 0.9)  # work lamp over the wreck
         card_at(b, "rubble_c", x0 - 0.6, z0, 0.6, scale=0.8)
         card_at(b, "rubble_a", x1 + 0.7, z0, 0.7, scale=0.8)
@@ -1215,7 +1236,9 @@ KIT = {
     "dumpster": lambda b: dumpster(b, 0.0, 1.5, 0.0, 1.0),
     "catwalk_3m": lambda b: grate(b, 0.0, 3.0, 0.0, 0.15, back_to=1.5),
     "fire_escape_3m": lambda b: grate(b, 0.0, 3.5, 0.0, 0.12, back_to=1.0, col="rust"),
-    "mag_van": lambda b: mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=False),
+    "mag_van": lambda b: mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=False, turret=False),
+    "mag_van_turret": mag_van_turret,
+    "mag_van_barrel": mag_van_barrel,
     "relay_mast": lambda b: relay_mast(b, 0.0, 0.0, 0.0),
     "archon_spire": lambda b: archon_spire(b, 0.0, 0.0, 0.0, 260.0),
     "overpass_30m": lambda b: overpass(b, 0.0, 30.0, 9.0, y=0.0),
@@ -1271,6 +1294,18 @@ def export_glb(path):
 
 
 def main():
+    # --kit NAME [NAME...]: rebuild only those kit pieces, not the whole set.
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    if argv and argv[0] == "--kit":
+        for name in argv[1:] or KIT:
+            clear_scene()
+            mats = make_materials()
+            b = Builder(name, chunked=False)
+            KIT[name](b)
+            b.to_objects(mats)
+            export_glb(os.path.join(KIT_DIR, f"{name}.glb"))
+        print(f"kit: rebuilt {', '.join(argv[1:]) or 'all'}")
+        return
     with open(LAYOUT) as f:
         layout = json.load(f)
     RELAY.update(layout.get("relay", {}))

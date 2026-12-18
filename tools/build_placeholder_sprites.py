@@ -60,10 +60,67 @@ TROOPER_ANIMS = {
     "ko": (3, [3], 10, True),
 }
 
+# Cinder Ward roster placeholders (final sheets come from Robb's Nano Banana
+# prompts in docs/enemy_sprite_prompts.md). Missing moves fall back in
+# scripts/enemies/enemy.gd, so a placeholder only needs a few rows.
+RIOT_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 8, True),
+    "guard": (0, [0], 6, True),
+    "attack": (1, [0, 1, 2, 3], 12, False),
+    "shield_charge": (2, [0, 1, 2, 3], 10, False),
+    "hurt": (3, [0], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+
+BRUISER_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 7, True),
+    "haymaker": (1, [0, 1, 2, 3], 10, False),
+    "slam": (1, [0, 1, 2, 3], 9, False),
+    "grab": (1, [0, 1, 2], 10, False),
+    "hurt": (3, [0], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+
+HOLLOW_ANIMS = {
+    "idle": (0, [0, 1], 2, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 6, True),
+}
+
+# The Escort Sergeant borrows the Lodestone Season 1 boss bruiser (heavy
+# armour, Aegis shield) so he reads as his own boss, not a big trooper.
+SERGEANT_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 8, True),
+    "guard": (3, [0], 6, True),
+    "baton_1": (1, [0, 1], 12, False),
+    "baton_2": (1, [3, 1], 12, False),
+    "baton_3": (1, [0, 1, 3], 10, False),
+    "shield_bash": (1, [0, 3], 10, False),
+    "shock_slam": (1, [0, 2], 8, False),
+    "sidearm": (1, [0, 1], 10, False),
+    "riposte": (1, [3, 1], 14, False),
+    "arc_sweep": (1, [0, 1, 2], 10, False),
+    "overcharge": (3, [0, 1], 6, True),
+    "hurt": (3, [1], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+
 JOBS = [
     # (kind, id, source sheet, frame-data file, key in it, anims, scale)
     ("heroes", "sakura", "games/sprites/sakura.png", "streets_heroes.json", "sakura", HERO_ANIMS, 0.5),
     ("enemies", "trooper", "games/streets/assets/enemies/s1_trooper.png", "streets_enemies.json", "s1_trooper", TROOPER_ANIMS, 0.4),
+    ("enemies", "riot_trooper", "games/streets/assets/enemies/stage3_riot_trooper.png", "streets_enemies.json", "stage3_riot_trooper", RIOT_ANIMS, 0.62),
+    ("enemies", "bruiser", "games/streets/assets/enemies/s1_bruiser.png", "streets_enemies.json", "s1_bruiser", BRUISER_ANIMS, 0.56),
+    ("enemies", "hollow", "games/streets/assets/enemies/s1_hollow.png", "streets_enemies.json", "s1_hollow", HOLLOW_ANIMS, 0.38),
+    ("enemies", "escort_sergeant", "games/streets/assets/enemies/s1_boss_bruiser.png", "streets_enemies.json", "s1_boss_bruiser", SERGEANT_ANIMS, 0.5),
 ]
 
 PAD = 2  # empty pixels around each frame inside its cell
@@ -72,6 +129,8 @@ PAD = 2  # empty pixels around each frame inside its cell
 def build(kind, char_id, sheet_path, data_file, key, anims, scale):
     src = Image.open(os.path.join(REF, sheet_path)).convert("RGBA")
     rows = json.load(open(os.path.join(REF, "frame-data", data_file)))[key]
+    if isinstance(rows, dict):  # boss entries wrap their rows
+        rows = rows["rows"]
 
     # Cut and scale every frame we use. Each frame is [x, y, w, h, foot_x];
     # the feet sit on the bottom edge of the rectangle.
@@ -137,7 +196,54 @@ def build_background():
     print("backgrounds/cinder_ward_placeholder.png")
 
 
+def build_drone():
+    """The combat drone has no Lodestone sheet: draw a 32 px placeholder."""
+    from PIL import ImageDraw
+
+    cell, anchor = 40, (20, 20)
+    anims = {"hover": 2, "shoot": 2, "dive": 2, "hurt": 1, "ko": 1}
+    out = Image.new("RGBA", (cell * 2, cell * len(anims)), (0, 0, 0, 0))
+    table = {}
+    for r, (name, n) in enumerate(anims.items()):
+        for c in range(n):
+            ox, oy = c * cell + anchor[0], r * cell + anchor[1]
+            d = ImageDraw.Draw(out)
+            tilt = 4 if name == "dive" else 0
+            rotor = 9 if c == 0 else 5
+            dark, navy, steel = (14, 16, 30, 255), (34, 44, 78, 255), (90, 100, 128, 255)
+            for sx in (-1, 1):  # rotor arms and blur
+                d.line([(ox + sx * 6, oy - 4 + tilt * sx // 2), (ox + sx * 13, oy - 8)], fill=dark, width=2)
+                d.ellipse([ox + sx * 13 - rotor, oy - 10, ox + sx * 13 + rotor, oy - 7], fill=(150, 170, 200, 120))
+            body = [(ox - 9, oy - 4), (ox - 5, oy - 8), (ox + 7, oy - 8), (ox + 11, oy - 2),
+                    (ox + 7, oy + 5), (ox - 5, oy + 5)]
+            d.polygon(body, fill=navy, outline=dark)
+            d.line([(ox - 5, oy - 6), (ox + 6, oy - 6)], fill=steel)
+            eye = (255, 90, 80, 255) if name in ("shoot", "dive") and c == 1 else (90, 240, 255, 255)
+            if name in ("hurt", "ko"):
+                eye = (120, 120, 140, 255)
+            d.ellipse([ox + 4, oy - 3, ox + 9, oy + 2], fill=eye, outline=dark)
+            d.line([(ox - 2, oy + 5), (ox - 2, oy + 9)], fill=dark, width=2)  # gun pod
+            d.line([(ox - 2, oy + 9), (ox + 4, oy + 9)], fill=steel, width=2)
+        table[name] = {"row": r, "frames": n, "fps": 12 if name != "hover" else 8, "loop": name in ("hover", "ko")}
+    dest = os.path.join(ROOT, "assets", "enemies", "combat_drone")
+    os.makedirs(dest, exist_ok=True)
+    out.save(os.path.join(dest, "sheet.png"), optimize=True)
+    meta = {"id": "combat_drone", "source": "drawn by tools/build_placeholder_sprites.py (placeholder art)",
+            "sheet": "sheet.png", "cell_w": cell, "cell_h": cell, "anchor_x": anchor[0], "anchor_y": anchor[1],
+            "animations": table}
+    with open(os.path.join(dest, "anims.json"), "w") as f:
+        json.dump(meta, f, indent=2)
+        f.write("\n")
+    print("enemies/combat_drone: drawn placeholder")
+
+
+# Enemies with final sheets packed from art_source/enemies/ (pack_hero_sheets.py).
+# Their placeholders are kept above for reference but not rebuilt.
+PACKED = {"trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone"}
+
+
 if __name__ == "__main__":
     for job in JOBS:
-        build(*job)
+        if job[1] not in PACKED:
+            build(*job)
     build_background()

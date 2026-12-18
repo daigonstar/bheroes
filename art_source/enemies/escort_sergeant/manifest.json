@@ -1,0 +1,171 @@
+{
+  "id": "escort_sergeant",
+  "output": "assets/enemies/escort_sergeant",
+  "cell": [
+    224,
+    160
+  ],
+  "anchor": [
+    112,
+    156
+  ],
+  "height": 120,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "escort_sergeant_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "baton_1",
+            "frames": 5,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "baton_2",
+            "frames": 5,
+            "fps": 16
+          }
+        ]
+      ]
+    },
+    {
+      "file": "escort_sergeant_02.png",
+      "ref": [
+        3,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "baton_3",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "shield_bash",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "shock_slam",
+            "frames": 8,
+            "fps": 11
+          }
+        ],
+        [
+          {
+            "name": "sidearm",
+            "frames": 6,
+            "fps": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "escort_sergeant_03.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "riposte",
+            "frames": 4,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "arc_sweep",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "overcharge",
+            "frames": 8,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "escort_sergeant_04_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 6,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 5,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

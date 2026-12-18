@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_6gjex"]
+
+[resource]
+script = ExtResource("1_6gjex")
+id = &"aegis_shard"
+display_name = "Aegis Shard"
+description = "A splinter of the Escort Sergeant's Phase-Weave projector, still humming. Turns a little of every blow."
+slot = 3
+icon_color = Color(0.35, 0.95, 1, 1)
+defense = 3
+max_hp = 10

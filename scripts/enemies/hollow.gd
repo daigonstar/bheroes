@@ -1,0 +1,46 @@
+class_name Hollow
+extends Node2D
+## A Hollow: a living shell whose mind was taken in the Hollowing. Not an
+## enemy and can't be hurt. It stands in the rain repeating the last thing it
+## was saying; the line shows when the hero comes close.
+
+@export_file("*.json") var sprite_sheet := "res://assets/enemies/hollow/anims.json"
+@export_multiline var line := "—don't forget your umbrella, it's going to—"
+@export var hear_range := 90.0
+@export var repeat_every := 4.0
+@export var face_left := false
+## Which of the three Hollow looks to wear (idle, idle_b, idle_c on the sheet).
+@export var anim: StringName = &"idle"
+
+var _t := 0.0
+
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var label: Label = $Line
+
+
+func _ready() -> void:
+	add_to_group(&"hollow")
+	var sheet := SpriteSheet.load_sheet(sprite_sheet)
+	if sheet:
+		sheet.apply_to(sprite)
+		sprite.play(anim if sheet.frames.has_animation(anim) else &"idle")
+	sprite.flip_h = face_left
+	sprite.self_modulate = Color(0.8, 0.8, 0.9)
+	label.text = line
+	label.modulate.a = 0.0
+	_t = randf() * repeat_every
+
+
+func _process(delta: float) -> void:
+	_t = fmod(_t + delta, repeat_every)
+	var near := false
+	for h in get_tree().get_nodes_in_group(&"hero"):
+		if (h as Node2D).global_position.distance_to(global_position) < hear_range:
+			near = true
+	# The line fades in, holds, cuts off mid-word, and starts again.
+	var a := 0.0
+	if near:
+		a = clampf(_t * 4.0, 0.0, 1.0) * (1.0 if _t < repeat_every * 0.8 else 0.0)
+	label.modulate.a = move_toward(label.modulate.a, a, delta * 6.0)
+	# A flicker in the neural jack.
+	sprite.self_modulate = Color(0.8, 0.8, 0.9) if int(_t * 7.0) % 9 != 0 else Color(0.85, 0.7, 1.0)
