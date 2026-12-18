@@ -1,0 +1,92 @@
+# Music
+
+Every track in the game is a file in `assets/music/` named after the slot it
+fills. Drop a file in and the game plays it; no code to change. A slot with no
+file is silent, so the game always runs, finished music or not.
+
+The `Music` autoload (`scripts/core/music.gd`) does the rest: it plays one
+track at a time on the **Music** bus (so the Music volume in Options works),
+crossfades from one track to the next, loops, and keeps playing while the game
+is paused.
+
+## The track list
+
+| File name (any of .ogg / .mp3 / .wav) | When it plays | Set in |
+|---|---|---|
+| `title_theme` | title screen; fades out on New Game | `scenes/ui/title_screen.tscn` → root node → **Music** |
+| `cinder_street` | Cinder Ward: Noodle Street (the start) | `Stage/Zones/NoodleStreet` → **Music** |
+| `cinder_yard` | Sector 4: Transformer Yard | `Stage/Zones/TransformerYard` |
+| `cinder_tunnel` | Transit Tunnel, on through the dark tunnel and Service Shaft | `Stage/Zones/CourierLine` |
+| `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
+| `boss_escort` | Archon Escort fight; the zone's track comes back when it ends or resets | `Stage/BossArena` → **Music** |
+| `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
+| `hub` | (later) the hub | the hub scene, once it exists |
+
+The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
+only labels: rename a slot by typing a new name in the **Music** field and
+naming your file to match.
+
+## Add a track
+
+1. Export from your DAW as **Ogg Vorbis** (`.ogg`), 44.1 kHz stereo. Quality
+   around 6 is plenty. `.mp3` and `.wav` work too; `.wav` files are big.
+2. Name it after its slot, e.g. `cinder_yard.ogg`, and put it in
+   `assets/music/` (in Godot, drag it into that folder in the FileSystem
+   dock, or copy it there in your file manager).
+3. Run the game (F5) and walk into that zone. That's it.
+
+Changing a track later: overwrite the file with the same name. Godot
+re-imports it on its own.
+
+## Loops and intros
+
+Tracks loop by themselves, apart from short jingles listed in `PLAY_ONCE` at
+the top of `scripts/core/music.gd` (`mission_clear`, `game_over`). Add a name
+there for any track that should play once and stop.
+
+For a seamless loop, export the track so the end runs straight into the start
+(no silence at either end). For a track with an **intro** that plays once
+before the loop:
+
+1. Export intro + loop as one file.
+2. Click the file in the FileSystem dock, open the **Import** tab (next to
+   Scene, top left).
+3. Tick **Loop**, set **Loop Offset** to the second where the loop section
+   starts (e.g. `12.8`), and press **Reimport**.
+
+Godot then plays the intro once and loops from that point forever. The game
+keeps your Loop Offset.
+
+## Give a zone or boss its music
+
+Open the stage scene, click the zone's green dashed line under `Stage/Zones`
+(or `Stage/BossArena`), and type the track name in **Music** in the Inspector.
+The name shows next to the line in the editor. Leave **Music** empty to keep
+whatever the zone before it was playing. Save the scene (Ctrl+S).
+
+Zones farther along the level choose by where the hero is, so walking back
+into a previous zone switches back to its track. Asking for the track that's
+already playing never restarts it.
+
+## From a script
+
+```gdscript
+Music.play(&"boss_escort")       # crossfade over 1 second
+Music.play(&"boss_escort", 0.3)  # quicker crossfade; 0 cuts straight to it
+Music.stop()                     # fade to silence
+Music.current                    # the track asked for last
+```
+
+A new scene (the hub, a new ward, a cutscene) only needs one line in its
+`_ready()`, or an exported `music` field like the title screen's, so it can be
+set in the Inspector.
+
+## Test
+
+`tests/music_test.tscn` checks crossfades, silent missing tracks, loops, the
+title screen, every Cinder Ward zone and the boss fight. It makes its own
+short silent sounds, so it passes with or without your files:
+
+```
+godot --headless --path . res://tests/music_test.tscn
+```

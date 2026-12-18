@@ -176,11 +176,12 @@ Drop a file in the right place and the game uses it. No code changes:
 
 Full-size originals go in `art_source/title/`. `tools/shrink_title_art.py`
 shows how they were scaled down cleanly (premultiplied box filter, hard alpha,
-palette). Prefer `.ogg` for music: it loops cleanly in Godot. Set the loop
-flag in the Import dock.
+palette).
 
-For music and sound in gameplay, play through an `AudioStreamPlayer` with its
-bus set to `Music` or `SFX`, so the Options volume sliders work.
+All music (title, zones, boss, jingles) goes through the `Music` autoload:
+see [music.md](music.md) for the track list and how to add one. For sound
+effects, play through an `AudioStreamPlayer` with its bus set to `SFX`, so the
+Options volume slider works.
 
 ## Legacy placeholder script
 

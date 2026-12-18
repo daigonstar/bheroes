@@ -31,5 +31,7 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/enemies_test.tscn
       - name: Run boss test
         run: timeout 300 ./godot --headless --path . res://tests/boss_test.tscn
+      - name: Run music test
+        run: timeout 300 ./godot --headless --path . res://tests/music_test.tscn
       - name: Run hero switch test
         run: timeout 300 ./godot --headless --path . res://tests/switch_test.tscn

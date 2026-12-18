@@ -6,7 +6,7 @@ extends Node2D
 ## relay. Everything about the stage's shape is placed by hand in the scene
 ## (docs/dev/stage-editing.md):
 ##   Level/            SolidBlock nodes, the ground and platforms
-##   Stage/            camera bounds, art zones, zone names, checkpoints
+##   Stage/            camera bounds, art zones, zone names and music, checkpoints
 ##   Decor/            any 2D sprites you drop in
 ## Saving the scene writes levels/cinder_ward/layout.json (Stage Tools
 ## plugin), which the Blender script builds the 3D set from, so collision and
@@ -39,6 +39,8 @@ var _zone_index := -1
 var _toast_time := 0.0
 var _blocks: Array[SolidBlock] = []
 var _ambient_target := Color.WHITE
+## The music the zone the hero is in asks for (the boss fight plays over it).
+var zone_music: StringName = &""
 
 @onready var hero: HeroController = $Hero
 @onready var camera: GameCamera = $Camera
@@ -169,6 +171,14 @@ func _setup_boss() -> void:
 	boss.phase_changed.connect(func(_p: int) -> void:
 		for e in get_tree().get_nodes_in_group(&"enemy"):
 			_set_rim(e))
+	# Boss music while the fight is on; the zone's music again after.
+	var boss_music := StringName(arena.get("music", ""))
+	if boss_music != &"":
+		boss.started.connect(func() -> void: Music.play(boss_music, 0.4))
+	boss.beaten.connect(func() -> void: Music.play(zone_music, 2.0))
+	boss.fight_reset.connect(func() -> void:
+		if not mission_cleared:
+			Music.play(zone_music, 1.5))
 
 
 func _set_rim(node: Node) -> void:
@@ -209,6 +219,12 @@ func _update_progress() -> void:
 		var z: Dictionary = _zones[zi]
 		rain.emitting = z.get("rain", true)
 		_ambient_target = Color.html(z.get("ambient", "ffffff"))
+		# A zone with no music keeps whatever the zones before it chose.
+		for i in zi + 1:
+			if String(_zones[i].get("music", "")) != "":
+				zone_music = StringName(_zones[i]["music"])
+		if boss.phase not in [1, 2]:
+			Music.play(zone_music)
 		if String(z.get("name", "")) != "":
 			zone_title.text = z["name"]
 			zone_sub.text = z.get("sub", "")
@@ -233,6 +249,7 @@ func _on_relay_entered(body: Node) -> void:
 		return
 	mission_cleared = true
 	hero.play_action(&"victory")
+	Music.play(&"mission_clear", 0.5)
 	var secs := int(elapsed)
 	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nArchon Escort  %s\nEnemies beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
 		secs / 60, secs % 60, "down" if boss.phase == 3 else "evaded", enemies_beaten, enemies_total,

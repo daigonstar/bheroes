@@ -2,8 +2,9 @@
 class_name StageZone
 extends Node2D
 ## When the hero walks past this node's x, the zone changes: its name shows
-## on screen (leave title empty for none), the rain turns on or off and the
-## lighting fades to ambient. Only drawn in the editor; y doesn't matter.
+## on screen (leave title empty for none), the rain turns on or off, the
+## lighting fades to ambient and the music crossfades to this zone's track.
+## Only drawn in the editor; y doesn't matter.
 
 @export var title := "":
 	set(v):
@@ -20,6 +21,13 @@ extends Node2D
 @export var ambient := Color.WHITE:
 	set(v):
 		ambient = v
+		queue_redraw()
+## Music track for this zone: the name of a file in assets/music/ without
+## its extension (e.g. cinder_street). Leave empty to keep the previous
+## zone's music playing. See docs/dev/music.md.
+@export var music: StringName = &"":
+	set(v):
+		music = v
 		queue_redraw()
 
 
@@ -38,3 +46,5 @@ func _draw() -> void:
 	if subtitle != "":
 		text += " / " + subtitle
 	StageDraw.label(self, Vector2(20, -28), text + ("  rain" if rain else ""), c)
+	if music != &"":
+		StageDraw.label(self, Vector2(20, -16), "music: " + music, c)

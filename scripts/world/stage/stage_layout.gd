@@ -56,7 +56,7 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 	var zones := []
 	for z in _children(root, ^"Stage/Zones", "StageZone"):
 		zones.append({"x": _num(z.global_position.x), "name": z.title, "sub": z.subtitle,
-			"rain": z.rain, "ambient": z.ambient.to_html(false)})
+			"rain": z.rain, "ambient": z.ambient.to_html(false), "music": String(z.music)})
 	zones.sort_custom(func(a, b): return a["x"] < b["x"])
 	out["zones"] = zones
 
@@ -64,7 +64,8 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 	if arena:
 		var left := arena.global_position.x
 		out["boss_arena"] = {"left": _num(left), "right": _num(left + arena.width),
-			"trigger_x": _num(left + arena.trigger_offset), "floor": _num(arena.global_position.y)}
+			"trigger_x": _num(left + arena.trigger_offset), "floor": _num(arena.global_position.y),
+			"music": String(arena.music)}
 
 	var relay := root.get_node_or_null(^"Relay") as Node2D
 	if relay:

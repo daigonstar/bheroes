@@ -34,6 +34,7 @@ play out with a window; the results are printed in the Output panel.
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
 | `cinder_ward_test` | Cinder Ward | the stage blocks and layout, the 3D set loads, every jump on the main route and the optional climbs can be made |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
+| `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up (arriving with the switching fix; may not be on `main` yet) |
 
 When a test fails, the `FAIL` line says what. Run that one test again while
