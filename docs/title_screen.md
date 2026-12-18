@@ -32,7 +32,7 @@ Put a file at any of these paths and the title screen uses it instead of the pla
 
 | File | What it replaces |
 |---|---|
-| `assets/music/title_theme.ogg` (or `.mp3` / `.wav`) | Title music, looped, on the Music bus |
+| `assets/music/title_theme.ogg` (or `.mp3` / `.wav`) | Title music, looped, on the Music bus (see [dev/music.md](dev/music.md)) |
 | `assets/ui/title_logo.png` | The text logo. Drawn centred at native size, so aim for about 320 x 90 px |
 | `assets/ui/title_foreground.png` | The rooftop and Renji. A 640 x 360 PNG with a transparent sky |
 | `assets/sfx/ui_move.wav`, `ui_accept.wav`, `ui_back.wav` | Menu sounds, on the SFX bus |

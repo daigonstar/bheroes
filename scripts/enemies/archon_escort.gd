@@ -10,6 +10,8 @@ extends Node2D
 signal started
 signal phase_changed(phase: int)
 signal beaten
+## The fight went back to the start (the hero died mid-fight).
+signal fight_reset
 
 const TROOPER_SCENE := preload("res://scenes/enemies/trooper.tscn")
 const SERGEANT_SCENE := preload("res://scenes/enemies/escort_sergeant.tscn")
@@ -216,6 +218,7 @@ func reset_fight() -> void:
 	bar.visible = false
 	if is_instance_valid(_floor_3d):
 		_floor_3d.queue_free()
+	fight_reset.emit()
 
 
 ## Skip the fight (tests, or a save where it's done): the wreck in place.

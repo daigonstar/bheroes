@@ -17,6 +17,7 @@ For the why behind them, see [architecture.md](architecture.md).
 - [Change the level](#change-the-level)
 - [Start a new level](#start-a-new-level)
 - [Add a test](#add-a-test)
+- Add music: see [music.md](music.md)
 
 ## Tune how a hero feels
 
