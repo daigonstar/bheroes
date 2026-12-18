@@ -75,17 +75,13 @@ LOOK:
 - Glows are hard pixel glows (one or two lighter pixel rings), never soft blur, bloom or lens flare.
 
 TECHNICAL RULES:
-- Background: flat pure magenta #FF00FF everywhere that is not a piece. No gradient, texture, shadow or checkerboard. Never use magenta or hot pink inside a piece.
-- The canvas is an invisible grid of equal cells as given in the layout. Every piece sits centred in its cell or block of cells with a clear magenta gap all round. Nothing touches a cell border, the canvas edge or another piece. Do NOT draw grid lines.
+- Fully transparent alpha background (0% opacity everywhere that is not a piece, no colour fill, no checkerboard drawn in). No drop shadows or glow bleeding into the empty space.
+- The canvas is an invisible grid of equal cells as given in the layout. Every piece sits centred in its cell or block of cells with a clear transparent gap all round. Nothing touches a cell border, the canvas edge or another piece. Do NOT draw grid lines.
 - Bars, troughs, frames and panels are perfectly straight and axis-aligned with even border thickness. Shown head-on, flat, no perspective.
 - Panels marked 9-SLICE have plain, uniform sides; ornaments only in the four corners.
 - No text, letters or numbers unless the layout spells them out. When it does, spell it exactly, in bold blocky pixel capitals.
 - Pieces only: no characters (unless asked), no backgrounds, no mock-up screens, no labels naming the pieces.
 ```
-
-For the portrait sheets, replace the background line with:
-`Background: flat pure green #00FF00 everywhere that is not a portrait. Never use that green inside a portrait.`
-(Sakura's pink would clash with a magenta key.)
 
 ---
 
@@ -109,7 +105,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Row 5, columns 12-13 - level_badge: a tiny plate reading exactly "LV" in blocky capitals.
 - Rows 7-8, columns 1-6 - combo_plate: a slanted, forward-leaning steel plate with an orange speed-stripe along its bottom edge and an empty dark window for a number; the game writes the hit count.
 - Rows 7-8, columns 8-16 - toast_ribbon (9-SLICE): a thin horizontal notice ribbon, dark interior, steel border, small orange diamond rivets only at both ends.
-All other cells stay empty magenta.
+All other cells stay empty (transparent).
 ```
 
 ## 2. HUD faces: `portraits_hud.png`
@@ -117,7 +113,7 @@ All other cells stay empty magenta.
 4:3. Grid 4 x 3. Final 160 x 120 (cells of 40 px, faces 32 x 32).
 Attach: `renji-sheets/renji_portrait_reference.png` (project files),
 `references/lodestone-beacon/games/portraits/sakura.png` and `ignis.png`,
-plus `ui_hud.png`. Uses the green background line.
+plus `ui_hud.png`. 
 
 ```text
 EXACT LAYOUT: 3 HORIZONTAL ROWS of 4 square face portraits (12 portraits), head and shoulders, facing three-quarter right, filling the square. Pixel-art portraits in the same dark gritty style, strong rim light in the character's accent colour, dark background INSIDE each square is near-black navy (#120f1f), square hard-edged crop, no frame.
@@ -135,8 +131,7 @@ For a new hero later, run the same prompt with one row.
 16:9. Grid 4 x 2. Final 512 x 288 (cells 128 x 144, busts about 112 x 128).
 One sheet per character: `portraits_renji.png`, `portraits_sakura.png`, and
 later `portraits_escort_sergeant.png` and the rest. Attach that character's
-references (as for the HUD faces) and `ui_hud.png`. Uses the green
-background line.
+references (as for the HUD faces) and `ui_hud.png`. 
 
 ```text
 EXACT LAYOUT: 2 HORIZONTAL ROWS of 4 dialogue bust portraits (8 portraits) of ONE character: head, shoulders and upper chest, three-quarter view facing RIGHT, same scale and crop in every cell, bottom edge cut straight across. Detailed 32-bit pixel art like a late-90s visual-novel or action-game talk portrait, dark navy-black backdrop INSIDE a tall rectangle behind each bust, rim light in the character's accent colour.
@@ -171,7 +166,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Row 7, column 10 - toggle_off: a small square switch, unlit. Row 7, column 11 - toggle_on: the same switch lit orange with a check mark.
 - Rows 8-9, columns 1-6 - desc_panel (9-SLICE): a lower description box, slightly lighter interior than menu_panel, thin border.
 - Rows 8-9, columns 8-12 - button_plate (9-SLICE): a rectangular menu button, unlit. Rows 8-9, columns 13-16 - button_plate_lit: the same button with orange edges and a pale glow inside the border.
-All other cells stay empty magenta.
+All other cells stay empty (transparent).
 ```
 
 ## 5. Dialogue: `ui_dialogue.png`
@@ -189,7 +184,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Rows 6-8, columns 1-12 - comms_box (9-SLICE): a radio / comms version of the dialogue box: the same shape but with a green-black CRT interior, faint horizontal scanlines and a small signal-strength icon in the top-right corner.
 - Row 6, columns 14-16 - choice_box (9-SLICE): a small option box for a dialogue choice, unlit. Row 7, columns 14-16 - choice_box_lit: the same with orange edges.
 - Row 9, columns 1-4 - shout_burst (9-SLICE): a jagged spiky speech-burst border for shouted lines, white-hot orange edge, dark interior.
-All other cells stay empty magenta.
+All other cells stay empty (transparent).
 ```
 
 ## 6. Boss bar: `ui_boss.png`
@@ -206,7 +201,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Row 1, columns 14-16 - phase_pip_on: a small diamond pip lit red. Row 2, columns 14-16 - phase_pip_off: the same pip dark.
 - Rows 5-7, columns 1-16 - boss_card: a wide boss intro name-card banner: a long dark steel plate with diagonal hazard stripes in red and black at both ends and an empty dark centre for the boss name.
 - Rows 8-9, columns 1-6 - warning_strip (9-SLICE): a horizontal red-and-black hazard stripe strip with steel edges.
-All other cells stay empty magenta.
+All other cells stay empty (transparent).
 ```
 
 ## 7. Shop and save: `ui_shop_save.png`
@@ -226,7 +221,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Rows 5-6, columns 10-16 - saved_banner: a small notice plate reading exactly "PROGRESS SAVED" with a check mark on the left.
 - Row 8, columns 1-4 - save_spin: a small save-in-progress icon, a beacon-lamp shape with a rotating orange light, 4 frames in a row (one per cell), the light sweeping a quarter turn each frame.
 - Rows 7-9, columns 10-16 - save_terminal: a street save point for the game world, drawn in the same pixel style at sprite scale: a battered roadside beacon terminal box on a short post, a cracked screen glowing orange, cables running into the ground, 4 frames left to right in this block (screen glow pulsing: dim, half, bright, half), each frame the same size and position.
-All other cells stay empty magenta.
+All other cells stay empty (transparent).
 ```
 
 ## 8. Item and slot icons: `ui_icons.png`
