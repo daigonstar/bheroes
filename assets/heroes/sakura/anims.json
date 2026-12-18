@@ -1,119 +1,275 @@
 {
   "id": "sakura",
-  "source": "references/lodestone-beacon/games/sprites/sakura.png (placeholder art)",
+  "source": "art_source/heroes/sakura/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 105,
-  "cell_h": 82,
-  "anchor_x": 52,
-  "anchor_y": 80,
+  "cell_w": 160,
+  "cell_h": 112,
+  "anchor_x": 80,
+  "anchor_y": 108,
   "animations": {
     "idle": {
       "row": 0,
-      "frames": 4,
-      "fps": 7,
+      "frames": 10,
+      "fps": 10,
       "loop": true
+    },
+    "idle_to_run": {
+      "row": 1,
+      "frames": 3,
+      "fps": 22,
+      "loop": false
     },
     "run": {
-      "row": 1,
-      "frames": 6,
-      "fps": 12,
+      "row": 2,
+      "frames": 10,
+      "fps": 18,
       "loop": true
     },
+    "run_stop": {
+      "row": 3,
+      "frames": 4,
+      "fps": 22,
+      "loop": false
+    },
+    "turn": {
+      "row": 4,
+      "frames": 3,
+      "fps": 22,
+      "loop": false
+    },
     "jump_squat": {
-      "row": 2,
-      "frames": 1,
+      "row": 5,
+      "frames": 2,
       "fps": 30,
       "loop": false
     },
     "rise": {
-      "row": 3,
-      "frames": 1,
-      "fps": 10,
+      "row": 6,
+      "frames": 2,
+      "fps": 14,
       "loop": true
     },
     "apex": {
-      "row": 4,
-      "frames": 1,
-      "fps": 10,
+      "row": 7,
+      "frames": 2,
+      "fps": 14,
       "loop": true
     },
     "fall": {
-      "row": 5,
-      "frames": 1,
-      "fps": 10,
+      "row": 8,
+      "frames": 2,
+      "fps": 14,
       "loop": true
     },
-    "land": {
-      "row": 6,
-      "frames": 1,
-      "fps": 20,
+    "petal_jump": {
+      "row": 9,
+      "frames": 5,
+      "fps": 22,
       "loop": false
     },
-    "light": {
-      "row": 7,
+    "land": {
+      "row": 10,
+      "frames": 3,
+      "fps": 22,
+      "loop": false
+    },
+    "hard_land": {
+      "row": 11,
+      "frames": 5,
+      "fps": 16,
+      "loop": false
+    },
+    "ledge_grab": {
+      "row": 12,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "drop_through": {
+      "row": 13,
       "frames": 3,
       "fps": 16,
+      "loop": false
+    },
+    "climb_up": {
+      "row": 14,
+      "frames": 6,
+      "fps": 16,
+      "loop": false
+    },
+    "light1": {
+      "row": 15,
+      "frames": 5,
+      "fps": 26,
+      "loop": false
+    },
+    "light2": {
+      "row": 16,
+      "frames": 5,
+      "fps": 26,
+      "loop": false
+    },
+    "light3": {
+      "row": 17,
+      "frames": 7,
+      "fps": 24,
+      "loop": false
+    },
+    "light4": {
+      "row": 18,
+      "frames": 8,
+      "fps": 22,
       "loop": false
     },
     "heavy": {
-      "row": 8,
-      "frames": 4,
-      "fps": 12,
+      "row": 19,
+      "frames": 9,
+      "fps": 22,
       "loop": false
     },
-    "special": {
-      "row": 9,
+    "rising": {
+      "row": 20,
+      "frames": 8,
+      "fps": 22,
+      "loop": false
+    },
+    "air1": {
+      "row": 21,
       "frames": 4,
-      "fps": 12,
+      "fps": 26,
+      "loop": false
+    },
+    "air2": {
+      "row": 22,
+      "frames": 5,
+      "fps": 26,
+      "loop": false
+    },
+    "air3": {
+      "row": 23,
+      "frames": 6,
+      "fps": 24,
+      "loop": false
+    },
+    "petal_dive": {
+      "row": 24,
+      "frames": 7,
+      "fps": 22,
+      "loop": false
+    },
+    "petal_step": {
+      "row": 25,
+      "frames": 7,
+      "fps": 24,
+      "loop": false
+    },
+    "blossom_spiral": {
+      "row": 26,
+      "frames": 9,
+      "fps": 20,
       "loop": false
     },
     "block": {
-      "row": 10,
-      "frames": 1,
+      "row": 27,
+      "frames": 2,
       "fps": 10,
       "loop": true
     },
+    "block_hit": {
+      "row": 28,
+      "frames": 3,
+      "fps": 22,
+      "loop": false
+    },
+    "parry": {
+      "row": 29,
+      "frames": 5,
+      "fps": 26,
+      "loop": false
+    },
+    "blossom_counter": {
+      "row": 30,
+      "frames": 7,
+      "fps": 24,
+      "loop": false
+    },
+    "dodge": {
+      "row": 31,
+      "frames": 6,
+      "fps": 26,
+      "loop": false
+    },
     "hurt": {
-      "row": 11,
-      "frames": 2,
-      "fps": 10,
+      "row": 32,
+      "frames": 3,
+      "fps": 16,
+      "loop": false
+    },
+    "air_hurt": {
+      "row": 33,
+      "frames": 3,
+      "fps": 16,
       "loop": false
     },
     "knockdown": {
-      "row": 12,
-      "frames": 2,
-      "fps": 8,
+      "row": 34,
+      "frames": 6,
+      "fps": 15,
       "loop": false
     },
-    "air": {
-      "row": 13,
-      "frames": 3,
-      "fps": 14,
+    "get_up": {
+      "row": 35,
+      "frames": 5,
+      "fps": 18,
       "loop": false
     },
-    "sweep": {
-      "row": 14,
+    "death": {
+      "row": 36,
+      "frames": 8,
+      "fps": 10,
+      "loop": false
+    },
+    "super": {
+      "row": 37,
+      "frames": 18,
+      "fps": 18,
+      "loop": false
+    },
+    "interact": {
+      "row": 38,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "use_item": {
+      "row": 39,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "pick_up": {
+      "row": 40,
       "frames": 4,
       "fps": 16,
       "loop": false
     },
-    "special2": {
-      "row": 15,
+    "tag_out": {
+      "row": 41,
       "frames": 4,
-      "fps": 12,
+      "fps": 16,
       "loop": false
     },
-    "super": {
-      "row": 16,
-      "frames": 5,
-      "fps": 10,
+    "tag_in": {
+      "row": 42,
+      "frames": 8,
+      "fps": 20,
       "loop": false
     },
     "victory": {
-      "row": 17,
-      "frames": 2,
-      "fps": 4,
-      "loop": true
+      "row": 43,
+      "frames": 10,
+      "fps": 12,
+      "loop": false
     }
   }
 }

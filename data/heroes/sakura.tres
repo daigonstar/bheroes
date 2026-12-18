@@ -1,97 +1,254 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HeroData" format=3]
 
-[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_dkuon"]
+[ext_resource type="Script" uid="uid://y7uocxsxc14t" path="res://scripts/combat/attack_data.gd" id="1_dkuon"]
 [ext_resource type="Texture2D" path="res://assets/heroes/sakura/portrait.png" id="2_otftn"]
-[ext_resource type="Script" path="res://scripts/heroes/hero_data.gd" id="3_trvmr"]
+[ext_resource type="Script" uid="uid://ga0v8enfym85" path="res://scripts/heroes/hero_data.gd" id="3_trvmr"]
 
-[sub_resource type="Resource" id="Resource_x4mkv"]
+[sub_resource type="Resource" id="Resource_sl1"]
 resource_name = "light"
 script = ExtResource("1_dkuon")
-damage = 5
-hitbox = Rect2(6, -44, 42, 30)
-knockback = Vector2(70, -20)
-hitstun = 0.28
-hitstop = 0.05
-shake = 0.8
-lunge = 40.0
+id = &"light"
+animation = &"light1"
+damage = 4
+hitbox = Rect2(6, -50, 52, 34)
+active_start = 2
+active_end = 3
+knockback = Vector2(55, -15)
+hitstun = 0.26
+hitstop = 0.04
+shake = 0.6
+lunge = 55.0
 next_light = &"light2"
 next_heavy = &"heavy"
-cancel_frame = 1
+cancel_frame = 3
 
-[sub_resource type="Resource" id="Resource_iypdd"]
+[sub_resource type="Resource" id="Resource_sl2"]
 resource_name = "light2"
 script = ExtResource("1_dkuon")
 id = &"light2"
-animation = &"sweep"
-damage = 6
-hitbox = Rect2(4, -30, 48, 26)
-active_end = 2
-knockback = Vector2(80, -20)
-hitstop = 0.05
-shake = 1.0
-lunge = 60.0
+animation = &"light2"
+damage = 5
+hitbox = Rect2(4, -52, 56, 34)
+active_start = 1
+active_end = 3
+knockback = Vector2(65, -20)
+hitstun = 0.26
+hitstop = 0.04
+shake = 0.8
+lunge = 65.0
 next_light = &"light3"
 next_heavy = &"heavy"
+cancel_frame = 3
 
-[sub_resource type="Resource" id="Resource_t5vry"]
+[sub_resource type="Resource" id="Resource_sl3"]
 resource_name = "light3"
 script = ExtResource("1_dkuon")
 id = &"light3"
-animation = &"special"
-hitbox = Rect2(0, -46, 58, 36)
-active_end = 2
-knockback = Vector2(200, -170)
-hitstun = 0.5
-launches = true
-hitstop = 0.09
-shake = 2.5
-lunge = 190.0
+animation = &"light3"
+damage = 7
+hitbox = Rect2(2, -56, 62, 42)
+active_start = 1
+active_end = 4
+knockback = Vector2(85, -35)
+hitstun = 0.32
+hitstop = 0.05
+shake = 1.1
+lunge = 90.0
+next_light = &"light4"
+next_heavy = &"heavy"
+cancel_frame = 4
 
-[sub_resource type="Resource" id="Resource_pp320"]
+[sub_resource type="Resource" id="Resource_sl4"]
+resource_name = "light4"
+script = ExtResource("1_dkuon")
+id = &"light4"
+animation = &"light4"
+damage = 11
+hitbox = Rect2(4, -56, 84, 46)
+active_start = 2
+active_end = 4
+knockback = Vector2(210, -155)
+hitstun = 0.48
+launches = true
+hitstop = 0.08
+shake = 2.2
+lunge = 170.0
+
+[sub_resource type="Resource" id="Resource_shvy"]
 resource_name = "heavy"
 script = ExtResource("1_dkuon")
 id = &"heavy"
 animation = &"heavy"
-damage = 14
-hitbox = Rect2(4, -58, 54, 50)
-active_start = 2
-active_end = 3
-knockback = Vector2(230, -90)
-hitstun = 0.45
-hitstop = 0.1
-shake = 3.0
-lunge = 90.0
-next_heavy = &"rising"
-cancel_frame = 3
+damage = 13
+hitbox = Rect2(4, -64, 68, 56)
+active_start = 3
+active_end = 5
+knockback = Vector2(205, -80)
+hitstun = 0.42
 breaks_aegis = true
+hitstop = 0.08
+shake = 2.4
+lunge = 115.0
+next_heavy = &"rising"
+cancel_frame = 6
 
-[sub_resource type="Resource" id="Resource_qsxtu"]
+[sub_resource type="Resource" id="Resource_srise"]
 resource_name = "rising"
 script = ExtResource("1_dkuon")
 id = &"rising"
-animation = &"special2"
-hitbox = Rect2(-4, -76, 46, 70)
-active_end = 2
-knockback = Vector2(40, -320)
-hitstun = 0.6
+animation = &"rising"
+damage = 10
+hitbox = Rect2(-4, -88, 54, 82)
+active_start = 2
+active_end = 4
+knockback = Vector2(45, -315)
+hitstun = 0.58
 launches = true
-hitstop = 0.08
-shake = 2.0
-lunge = 30.0
 breaks_aegis = true
+hitstop = 0.07
+shake = 1.8
+lunge = 40.0
 
-[sub_resource type="Resource" id="Resource_ugdvg"]
+[sub_resource type="Resource" id="Resource_sa1"]
 resource_name = "air"
 script = ExtResource("1_dkuon")
 id = &"air"
-animation = &"air"
-damage = 7
-hitbox = Rect2(-6, -52, 50, 46)
+animation = &"air1"
+damage = 5
+hitbox = Rect2(-6, -60, 58, 50)
+active_start = 1
 active_end = 2
-knockback = Vector2(90, -60)
-hitstop = 0.05
+knockback = Vector2(75, -55)
+hitstop = 0.04
+shake = 0.8
+airborne = true
+next_light = &"air2"
+cancel_frame = 2
+
+[sub_resource type="Resource" id="Resource_sa2"]
+resource_name = "air2"
+script = ExtResource("1_dkuon")
+id = &"air2"
+animation = &"air2"
+damage = 6
+hitbox = Rect2(-4, -58, 60, 54)
+active_start = 1
+active_end = 2
+knockback = Vector2(90, -50)
+hitstop = 0.04
 shake = 1.0
 airborne = true
+next_light = &"air3"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="Resource_sa3"]
+resource_name = "air3"
+script = ExtResource("1_dkuon")
+id = &"air3"
+animation = &"air3"
+damage = 9
+hitbox = Rect2(-32, -66, 72, 62)
+active_start = 1
+active_end = 3
+knockback = Vector2(145, -90)
+hitstun = 0.36
+hitstop = 0.06
+shake = 1.5
+airborne = true
+
+[sub_resource type="Resource" id="Resource_pdive"]
+resource_name = "petal_dive"
+script = ExtResource("1_dkuon")
+id = &"petal_dive"
+animation = &"petal_dive"
+damage = 12
+hitbox = Rect2(-10, -42, 64, 48)
+active_start = 2
+active_end = 5
+knockback = Vector2(165, -145)
+hitstun = 0.42
+launches = true
+breaks_aegis = true
+hitstop = 0.07
+shake = 2.6
+lunge = 190.0
+rise = 560.0
+airborne = true
+until_landing = true
+
+[sub_resource type="Resource" id="Resource_bspiral"]
+resource_name = "blossom_spiral"
+script = ExtResource("1_dkuon")
+id = &"blossom_spiral"
+animation = &"blossom_spiral"
+damage = 12
+hitbox = Rect2(-10, -96, 58, 92)
+active_start = 2
+active_end = 5
+knockback = Vector2(45, -335)
+hitstun = 0.6
+launches = true
+breaks_aegis = true
+hitstop = 0.07
+shake = 2.0
+lunge = 55.0
+rise = -415.0
+airborne = true
+next_heavy = &"petal_dive"
+cancel_frame = 5
+
+[sub_resource type="Resource" id="Resource_bcounter"]
+resource_name = "blossom_counter"
+script = ExtResource("1_dkuon")
+id = &"blossom_counter"
+animation = &"blossom_counter"
+damage = 19
+hitbox = Rect2(0, -62, 78, 54)
+active_start = 2
+active_end = 3
+knockback = Vector2(250, -140)
+hitstun = 0.58
+launches = true
+breaks_aegis = true
+hitstop = 0.12
+shake = 3.5
+lunge = 210.0
+
+[sub_resource type="Resource" id="Resource_kstorm"]
+resource_name = "kurogane_storm"
+script = ExtResource("1_dkuon")
+id = &"kurogane_storm"
+animation = &"super"
+damage = 32
+hitbox = Rect2(-100, -110, 216, 116)
+active_start = 5
+active_end = 12
+knockback = Vector2(235, -250)
+hitstun = 0.78
+launches = true
+breaks_aegis = true
+hitstop = 0.16
+shake = 5.5
+lunge = 130.0
+
+[sub_resource type="Resource" id="Resource_swave"]
+resource_name = "sakura_wave"
+script = ExtResource("1_dkuon")
+id = &"sakura_wave"
+animation = &"light4"
+damage = 13
+hitbox = Rect2(4, -56, 84, 46)
+active_start = 3
+active_end = 4
+knockback = Vector2(170, -70)
+hitstun = 0.4
+hitstop = 0.06
+shake = 1.8
+lunge = 30.0
+projectile_speed = 540.0
+projectile_range = 340.0
+projectile_offset = Vector2(26, -36)
+projectile_size = Vector2(40, 56)
 
 [resource]
 script = ExtResource("3_trvmr")
@@ -100,7 +257,25 @@ display_name = "Sakura"
 accent = Color(1, 0.49411765, 0.7137255, 1)
 sprite_sheet = "res://assets/heroes/sakura/anims.json"
 portrait = ExtResource("2_otftn")
-max_hp = 90
-run_speed = 165.0
-jump_velocity = 395.0
-moves = Array[ExtResource("1_dkuon")]([SubResource("Resource_x4mkv"), SubResource("Resource_iypdd"), SubResource("Resource_t5vry"), SubResource("Resource_pp320"), SubResource("Resource_qsxtu"), SubResource("Resource_ugdvg")])
+blade_key_hue = 0.875
+blade_key_width = 0.05
+max_hp = 88
+run_speed = 195.0
+ground_accel = 1800.0
+ground_decel = 2100.0
+air_accel = 1250.0
+jump_velocity = 385.0
+body_size = Vector2(16, 52)
+hp_growth = 5.2
+attack_growth = 0.52
+defense_growth = 0.3
+moves = Array[ExtResource("1_dkuon")]([SubResource("Resource_sl1"), SubResource("Resource_sl2"), SubResource("Resource_sl3"), SubResource("Resource_sl4"), SubResource("Resource_shvy"), SubResource("Resource_srise"), SubResource("Resource_sa1"), SubResource("Resource_sa2"), SubResource("Resource_sa3"), SubResource("Resource_pdive"), SubResource("Resource_bspiral"), SubResource("Resource_bcounter"), SubResource("Resource_kstorm"), SubResource("Resource_swave")])
+dash_move = &"sakura_wave"
+air_heavy = &"petal_dive"
+up_heavy = &"blossom_spiral"
+counter_move = &"blossom_counter"
+super_move = &"kurogane_storm"
+air_jumps = 1
+air_jump_velocity = 365.0
+air_jump_anim = &"petal_jump"
+dodge_speed = 315.0

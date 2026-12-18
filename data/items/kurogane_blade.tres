@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_eq"]
+
+[resource]
+script = ExtResource("1_eq")
+id = &"kurogane_blade"
+display_name = "Kurogane Blade"
+description = "Heirloom katana Sakura carried out of her family's dojo. Light steel tuned for compressed-air cuts."
+hero_id = &"sakura"
+icon_color = Color(1, 0.45, 0.75, 1)
+attack = 2

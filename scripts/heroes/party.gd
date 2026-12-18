@@ -33,7 +33,7 @@ var _hp := {}
 const ITEMS_DIR := "res://data/items"
 ## Slots shared by the whole crew. Weapons are per hero.
 const SHARED_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
-const STARTING_ITEMS: Array[StringName] = [&"ember_katana"]
+const STARTING_ITEMS: Array[StringName] = [&"ember_katana", &"kurogane_blade"]
 var items := {}
 var owned: Array[StringName] = []
 var weapons := {}

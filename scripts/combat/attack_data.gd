@@ -29,6 +29,16 @@ extends Resource
 @export var airborne := false
 ## A dive: the attack lasts until the hero lands (falling ember).
 @export var until_landing := false
+@export_group("Projectile")
+## Above zero, the attack fires a travelling wave (HeroWave) on its first
+## active frame instead of hitting with its own hitbox (Sakura Wave).
+@export var projectile_speed := 0.0
+## How far the wave flies before it fades, in pixels.
+@export var projectile_range := 320.0
+## Where the wave starts, relative to the feet, facing right.
+@export var projectile_offset := Vector2(24, -34)
+## The wave's hitbox, centred on it.
+@export var projectile_size := Vector2(36, 44)
 @export_group("Chaining")
 ## Attack that light can chain into, and the frame from which it may.
 @export var next_light: StringName = &""
