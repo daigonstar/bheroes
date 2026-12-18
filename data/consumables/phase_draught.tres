@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsumableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1_cons"]
+
+[resource]
+script = ExtResource("1_cons")
+id = &"phase_draught"
+display_name = "Phase Draught"
+description = "Weave-treated stim. Restores a big chunk of the lead hero's health."
+icon_color = Color(0.4, 0.9, 1, 1)
+price = 120
+drop_weight = 0.03
+heal_amount = 0
+heal_fraction = 0.5
+revives = false

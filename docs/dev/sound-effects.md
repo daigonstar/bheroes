@@ -63,7 +63,7 @@ pitch a little, which helps too.
 | `hero_hurt` / `hero_death` | the hero takes damage; runs out of HP |
 | `hero_switch` | switching heroes (in the field or in the menu) |
 | `ember_full` | the Ember gauge fills (super ready) |
-| `heal` | HP restored at a checkpoint (and, later, healing items) |
+| `heal` | using a healing item, or HP restored at a checkpoint |
 | `pickup` | picking up an item |
 | `level_up` | any hero levels up |
 | `hit_light` / `hit_heavy` | your attack hits an enemy (the weapon's smack) |

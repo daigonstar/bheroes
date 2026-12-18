@@ -40,6 +40,10 @@ const FALLBACK := {
 @export var respawn_time := -1.0
 ## Item dropped the first time this enemy is beaten (empty for none).
 @export var drop_item: StringName = &""
+## Credits (hub shop money) added to the party when this enemy is beaten.
+@export var credit_reward := 5
+## Scales every healing-item drop chance. Bosses and tough enemies can raise it.
+@export var supply_drop_mult := 1.0
 @export var xp_reward := 25
 ## Heavy enemies don't flinch from ordinary hits and can't be launched.
 @export var heavy := false
@@ -417,6 +421,8 @@ func _die(hit: HitInfo) -> void:
 	_drop()
 	if not passive:
 		Party.gain_xp(xp_reward)
+		Party.add_credits(credit_reward)
+		_drop_supply()
 
 
 func _drop() -> void:
@@ -427,6 +433,19 @@ func _drop() -> void:
 	pickup.position = position
 	get_parent().add_child.call_deferred(pickup)
 	drop_item = &""
+
+
+## Maybe leave a healing item behind. Each consumable has its own drop_weight
+## (a chance from 0 to 1); the first one that rolls true drops.
+func _drop_supply() -> void:
+	for id in Party.consumables:
+		var cons: ConsumableData = Party.consumables[id]
+		if cons.drop_weight > 0.0 and randf() < cons.drop_weight * supply_drop_mult:
+			var pickup := PICKUP_SCENE.instantiate() as ItemPickup
+			pickup.item_id = id
+			pickup.position = position
+			get_parent().add_child.call_deferred(pickup)
+			return
 
 
 func _revive() -> void:

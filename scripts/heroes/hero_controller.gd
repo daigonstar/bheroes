@@ -9,6 +9,8 @@ extends CharacterBody2D
 ## upward, and spend a full ember meter on a super.
 
 signal died
+## The lead fell but someone else took over (no checkpoint).
+signal fell_back(fallen: HeroData)
 signal hero_applied(hero: HeroData)
 signal hit_landed(target: Node, hit: HitInfo)
 signal ember_changed(value: float)
@@ -19,6 +21,8 @@ const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 const COYOTE_TIME := 0.1
 const JUMP_BUFFER := 0.12
 const SWITCH_COOLDOWN := 0.4
+## How long a fallen hero lies there before the next one tags in.
+const FALL_SWITCH_DELAY := 0.9
 const LAYER_WORLD := 1
 const LAYER_PLATFORM := 1 << 5
 const DASH_COOLDOWN := 0.45
@@ -92,6 +96,8 @@ func _ready() -> void:
 			hero = Party.lead
 	Party.equipment_changed.connect(_refresh_equipment)
 	Party.leveled_up.connect(_on_leveled_up)
+	Party.hp_changed.connect(_on_party_hp_changed)
+	Party.consumable_used.connect(_on_consumable_used)
 	if hero:
 		apply_hero(hero)
 
@@ -114,6 +120,8 @@ func apply_hero(data: HeroData) -> void:
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
 	_refresh_equipment()
 	current_attack = null
+	if state == State.DEAD:  # a fallen hero's replacement stands up
+		_enter(State.MOVE)
 	if state in [State.ATTACK, State.DASH, State.DODGE, State.GUARD, State.LEDGE, State.CLIMB, State.ACTION]:
 		_enter(State.MOVE)
 	_play(&"idle")
@@ -305,6 +313,10 @@ func _state_move(delta: float) -> void:
 		velocity.x = 0.0
 		_play(&"block", true)
 		return
+	if input.just_pressed(&"cycle_item") and follow_party:
+		Party.cycle_quick_item()
+	if input.just_pressed(&"use_item") and follow_party:
+		Party.use_consumable()
 	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
@@ -439,26 +451,32 @@ func _state_guard(delta: float) -> void:
 
 # --- Ledges -------------------------------------------------------------
 
-## While falling against a wall, look for a corner within reach of the hands
-## and hang from it.
+## While falling against a wall, look for a corner right at the hands and
+## hang from it. The window is small on purpose: the ledge top has to be within
+## LEDGE_ABOVE px above the hands or LEDGE_BELOW px below them, and the wall
+## has to touch the body, so heroes never snatch a ledge out of reach.
+const LEDGE_ABOVE := 6
+const LEDGE_BELOW := 4
+const LEDGE_SIDE_GAP := 2.0
+
 func _try_grab_ledge(axis: float) -> bool:
 	if not hero.can_grab_ledges or _regrab_block > 0.0 or not has_anim(&"ledge_grab"):
 		return false
 	if absf(axis) < 0.2 or (1 if axis > 0.0 else -1) != facing:
 		return false
 	var space := get_world_2d().direct_space_state
-	var hand_y := global_position.y - hero.body_size.y - 4.0
-	var probe_x := global_position.x + facing * (hero.body_size.x * 0.5 + 4.0)
-	# Wall at hand height, free space just above it: find the top edge.
-	if not _solid_at(space, Vector2(probe_x, hand_y + 6.0)):
+	var hand_y := global_position.y - hero.get_ledge_reach()
+	var probe_x := global_position.x + facing * (hero.body_size.x * 0.5 + LEDGE_SIDE_GAP)
+	# Wall just below the hands, free space just above it: find the top edge.
+	if not _solid_at(space, Vector2(probe_x, hand_y + LEDGE_BELOW)):
 		return false
-	for up in range(0, 18):
-		var y := hand_y + 6.0 - up
+	for up in range(0, LEDGE_BELOW + LEDGE_ABOVE + 1):
+		var y := hand_y + LEDGE_BELOW - up
 		if not _solid_at(space, Vector2(probe_x, y)):
 			if _solid_at(space, Vector2(probe_x, y - 10.0)) or _solid_at(space, Vector2(probe_x + facing * 10.0, y - 30.0)):
 				return false
 			_ledge_point = Vector2(probe_x, y + 1.0)
-			global_position.y = _ledge_point.y + hero.body_size.y + 2.0
+			global_position.y = _ledge_point.y + hero.get_ledge_reach()
 			velocity = Vector2.ZERO
 			_air_dash_used = false
 			_air_jumps_used = 0
@@ -653,7 +671,7 @@ func take_hit(hit: HitInfo) -> bool:
 		Sfx.play(&"hero_death")
 		_enter(State.DEAD)
 		_play(&"death" if has_anim(&"death") else &"knockdown", true)
-		died.emit()
+		_fall()
 	elif hit.launches:
 		Sfx.play(&"hero_hurt", 2.0)
 		velocity.y = minf(velocity.y, -220.0)
@@ -691,6 +709,25 @@ func _guard_hit(hit: HitInfo) -> bool:
 	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
 	return true
+
+
+## The lead is down. If someone else can still fight they tag in after a beat;
+## only when the whole party is down does `died` fire (the level handles the
+## checkpoint).
+func _fall() -> void:
+	if not follow_party or not Party.has_other_living():
+		died.emit()
+		return
+	await get_tree().create_timer(FALL_SWITCH_DELAY, false).timeout
+	if state != State.DEAD or not is_inside_tree():
+		return
+	var fallen := hero
+	if Party.fall_back():
+		_invulnerable = 1.5
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -24), fallen.accent, 24)
+		fell_back.emit(fallen)
+	else:
+		died.emit()
 
 
 func respawn(at: Vector2) -> void:
@@ -757,6 +794,16 @@ func _on_leveled_up(hero_id: StringName, _level: int) -> void:
 	if hero and hero_id == hero.id:
 		_flash = 0.8
 		GameFeel.spark(get_parent(), global_position + Vector2(0, -30), Color(1, 0.9, 0.5), 30)
+
+
+func _on_party_hp_changed(hero_id: StringName, value: int, _max_hp: int) -> void:
+	if hero and hero_id == hero.id and state != State.DEAD:
+		hp = value
+
+
+func _on_consumable_used(_item: ConsumableData, hero_id: StringName) -> void:
+	if hero and hero_id == hero.id:
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -30), Color(0.5, 1.0, 0.6), 18)
 
 
 func _on_lead_changed(data: HeroData) -> void:

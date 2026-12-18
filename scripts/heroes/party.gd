@@ -7,6 +7,10 @@ signal lead_changed(hero: HeroData)
 signal hp_changed(hero_id: StringName, hp: int, max_hp: int)
 signal equipment_changed
 signal item_received(item: EquipmentData)
+signal consumables_changed
+signal supply_found(item: ConsumableData)
+signal consumable_used(item: ConsumableData, hero_id: StringName)
+signal hero_fell(hero: HeroData, replacement: HeroData)
 signal xp_changed(hero_id: StringName)
 signal leveled_up(hero_id: StringName, level: int)
 
@@ -39,6 +43,17 @@ var owned: Array[StringName] = []
 var weapons := {}
 var gear := {}
 
+## Consumables (healing items) are shared by the crew. Every file in
+## data/consumables/ is known; supplies is how many of each you carry.
+const CONSUMABLES_DIR := "res://data/consumables"
+const STARTING_SUPPLIES := {&"ember_tonic": 2}
+var consumables := {}
+var supplies := {}
+## Which consumable the quick-use button uses.
+var quick_item: StringName = &""
+## Money for the hub shop, earned from enemies.
+var credits := 0
+
 
 func _ready() -> void:
 	for path in ROSTER_PATHS:
@@ -49,6 +64,10 @@ func _ready() -> void:
 		var item := load(ITEMS_DIR.path_join(file)) as EquipmentData
 		if item:
 			items[item.id] = item
+	for file in ResourceLoader.list_directory(CONSUMABLES_DIR):
+		var cons := load(CONSUMABLES_DIR.path_join(file)) as ConsumableData
+		if cons:
+			consumables[cons.id] = cons
 	reset()
 
 
@@ -62,6 +81,9 @@ func reset() -> void:
 		xp[hero.id] = 0
 	for item_id in STARTING_ITEMS:
 		give(item_id, false)
+	supplies = STARTING_SUPPLIES.duplicate()
+	credits = 0
+	quick_item = &"ember_tonic"
 	restore_hp()
 	lead = get_hero(main_hero)
 	if lead == null and not roster.is_empty():
@@ -91,6 +113,34 @@ func cycle_lead() -> bool:
 	return true
 
 
+## Called when the lead hero's HP hits 0. If another hero is still standing,
+## they take the lead and this returns true; if not, false (the party is down
+## and it's time for the checkpoint).
+func fall_back() -> bool:
+	var fallen := lead
+	var heroes := available()
+	if heroes.is_empty():
+		return false
+	var i := roster.find(fallen)
+	# Next living hero in switch order after the one who fell.
+	for step in range(1, roster.size() + 1):
+		var next := roster[(i + step) % roster.size()]
+		if heroes.has(next):
+			lead = next
+			hero_fell.emit(fallen, next)
+			lead_changed.emit(lead)
+			return true
+	return false
+
+
+## True if any hero besides the lead is alive and can take over.
+func has_other_living() -> bool:
+	for hero in available():
+		if hero != lead:
+			return true
+	return false
+
+
 func set_main(hero_id: StringName) -> void:
 	if get_hero(hero_id) and unlocked.has(hero_id):
 		main_hero = hero_id
@@ -118,6 +168,95 @@ func set_hp(hero_id: StringName, value: int) -> void:
 func max_hp_of(hero_id: StringName) -> int:
 	var hero := get_hero(hero_id)
 	return (hero.max_hp + stats_for(hero_id).max_hp) if hero else 0
+
+
+# --- Consumables --------------------------------------------------------
+
+func get_consumable(item_id: StringName) -> ConsumableData:
+	return consumables.get(item_id)
+
+
+func count_of(item_id: StringName) -> int:
+	return supplies.get(item_id, 0)
+
+
+## Add some of an item, up to its stack limit. Returns how many were taken.
+func add_supply(item_id: StringName, amount := 1) -> int:
+	var cons := get_consumable(item_id)
+	if cons == null:
+		return 0
+	var taken := clampi(amount, 0, cons.max_stack - count_of(item_id))
+	if taken > 0:
+		supplies[item_id] = count_of(item_id) + taken
+		consumables_changed.emit()
+	return taken
+
+
+## Buy one from the hub shop. False if you can't afford it or the stack is full.
+func buy(item_id: StringName) -> bool:
+	var cons := get_consumable(item_id)
+	if cons == null or credits < cons.price or count_of(item_id) >= cons.max_stack:
+		return false
+	credits -= cons.price
+	add_supply(item_id)
+	return true
+
+
+func add_credits(amount: int) -> void:
+	credits += maxi(amount, 0)
+	consumables_changed.emit()
+
+
+## Items you carry at least one of, in a stable order.
+func carried() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for id in consumables:
+		if count_of(id) > 0:
+			result.append(id)
+	result.sort()
+	return result
+
+
+## Move the quick-use slot to the next item you carry.
+func cycle_quick_item() -> void:
+	var list := carried()
+	if list.is_empty():
+		return
+	var i := list.find(quick_item)
+	quick_item = list[(i + 1) % list.size()]
+	consumables_changed.emit()
+
+
+## Use one item. Healing goes to the lead; a revive goes to the first fallen
+## hero. Returns false (and uses nothing) if it would do nothing.
+func use_consumable(item_id: StringName = &"") -> bool:
+	if item_id == &"":
+		item_id = quick_item
+	var cons := get_consumable(item_id)
+	if cons == null or count_of(item_id) <= 0:
+		return false
+	var target := lead.id if lead else &""
+	if cons.revives:
+		target = &""
+		for hero in roster:
+			if unlocked.has(hero.id) and get_hp(hero.id) <= 0:
+				target = hero.id
+				break
+		if target == &"":
+			return false
+	elif get_hp(target) >= max_hp_of(target):
+		return false
+	var amount := cons.heal_amount + roundi(max_hp_of(target) * cons.heal_fraction)
+	set_hp(target, get_hp(target) + maxi(amount, 1))
+	supplies[item_id] = count_of(item_id) - 1
+	if supplies[item_id] <= 0:
+		supplies.erase(item_id)
+		if quick_item == item_id:
+			var left := carried()
+			quick_item = left[0] if not left.is_empty() else item_id
+	consumable_used.emit(cons, target)
+	consumables_changed.emit()
+	return true
 
 
 # --- Equipment ----------------------------------------------------------

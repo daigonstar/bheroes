@@ -108,6 +108,7 @@ func _ready() -> void:
 		_players.append(p)
 	reload()
 	Party.leveled_up.connect(func(_id: StringName, _level: int) -> void: play(&"level_up"))
+	Party.consumable_used.connect(func(_item: Resource, _id: StringName) -> void: play(&"heal"))
 
 
 ## Looks for every event's files again. Call it after adding sounds while the
