@@ -212,6 +212,7 @@ script = ExtResource("3_4jlsk")
 accent = Color(1, 0.5176471, 0.14901961, 1)
 portrait = ExtResource("2_58xd6")
 body_size = Vector2(18, 54)
+ledge_reach = 78.0
 moves = Array[ExtResource("1_8ssjd")]([SubResource("Resource_m3yrm"), SubResource("Resource_f5kd6"), SubResource("Resource_rpsto"), SubResource("Resource_elcqa"), SubResource("Resource_nerde"), SubResource("Resource_8h8ax"), SubResource("Resource_air2r"), SubResource("Resource_fember"), SubResource("Resource_rflame"), SubResource("Resource_ecounter"), SubResource("Resource_fdash"), SubResource("Resource_ashfall")])
 air_heavy = &"falling_ember"
 up_heavy = &"rising_flame"

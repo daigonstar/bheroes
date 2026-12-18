@@ -27,6 +27,8 @@ dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-b
 | Guard (tap just before a hit to parry, then light to counter) | Hold U | Hold LB |
 | Ashfall (super, when the ember meter is full) | H | LT |
 | Switch hero | Tab or Q | RB |
+| Use the quick-use item (healing) | E | Right stick click |
+| Next quick-use item | C | Left stick click |
 | Pause / equip menu | Esc or P | Start |
 | Menu: move, choose, back | Arrows, Enter, Esc | D-pad or stick, A, B |
 | Reset room | R | Back |
@@ -53,6 +55,20 @@ Three items are hidden in the room: **Stormfang**, a lightning katana for Renji,
 - `Party` holds the inventory and what's equipped, and combines it into `EquipStats` (attack, defence, max HP, speed, lifesteal, blade tint, element colour).
 - Blade recolouring is a shader: it shifts bright, saturated pixels near the hero's `blade_key_hue` (orange for Renji) to the weapon's tint, so weapon variants reuse the same animations. New sheets that keep the blade glow in one distinct colour get this for free.
 - Drop an item into the world with `scenes/items/item_pickup.tscn` (set `item_id`), or give an enemy a `drop_item`.
+
+## Healing items
+
+Consumables are shared by the whole crew and live in `data/consumables/` as `ConsumableData` resources (every file there is picked up automatically). The HUD shows the quick-use item under the bars; **E** uses it on the lead hero, **C** moves to the next item you carry. Using one at full health does nothing and costs nothing.
+
+- **Ember Tonic**: heals 40 HP. You start with two; common enemy drop.
+- **Phase Draught**: heals 50% of max HP. Rare drop.
+- **Phoenix Ampoule**: revives a fallen hero at 30% HP. Shop only for now.
+
+Sources: enemies roll each item's `drop_weight` when beaten (`supply_drop_mult` on an enemy scales it, handy for bosses), and every enemy adds `credit_reward` credits. `Party.buy(id)` spends credits for the hub shop (the shop screen itself arrives with the hub). To place one in a level, use `scenes/items/item_pickup.tscn` and set `item_id` to the consumable's id.
+
+## When a hero falls
+
+When the lead's HP hits 0, they drop and, after a short beat, the next living hero in switch order tags in right where the fight is, with a second and a half of invulnerability. The checkpoint only happens when nobody is left. Fallen heroes stay down (HP 0, can't be switched to) until a Phoenix Ampoule, a checkpoint or a full restore brings them back. Code: `Party.fall_back()` and `HeroController._fall()`.
 
 ## Levelling
 

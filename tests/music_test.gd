@@ -22,9 +22,12 @@ func wait(secs: float) -> void:
 	await get_tree().create_timer(secs).timeout
 
 
+## Waits n physics and n drawn frames (zones change in _process, and a slow
+## frame can run several physics steps).
 func frames(n: int) -> void:
 	for i in n:
 		await get_tree().physics_frame
+		await get_tree().process_frame
 
 
 ## A short silent wav made in code, so the test needs no music files.

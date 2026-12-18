@@ -1,6 +1,8 @@
 class_name ItemPickup
 extends Area2D
 ## An item lying in the world. Touch it to add it to the party's inventory.
+## item_id can be a piece of equipment (data/items/) or a consumable
+## (data/consumables/); a consumable is added to your supplies instead.
 
 @export var item_id: StringName = &""
 
@@ -19,6 +21,10 @@ func _ready() -> void:
 	shape.position = Vector2(0, -10)
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
+	var cons := Party.get_consumable(item_id)
+	if cons:
+		_color = cons.icon_color
+		return
 	var item := Party.get_item(item_id)
 	if item == null or Party.owned.has(item_id):
 		queue_free()
@@ -42,7 +48,16 @@ func _draw() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is HeroController and Party.give(item_id):
+	if not body is HeroController:
+		return
+	var cons := Party.get_consumable(item_id)
+	if cons:
+		if Party.add_supply(item_id) > 0:
+			GameFeel.spark(get_parent(), global_position + Vector2(0, -14), _color, 14)
+			Party.supply_found.emit(cons)
+			queue_free()
+		return
+	if Party.give(item_id):
 		(body as HeroController).play_action(&"pick_up")
 		GameFeel.spark(get_parent(), global_position + Vector2(0, -14), _color, 20)
 		queue_free()
