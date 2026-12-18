@@ -129,7 +129,7 @@ scaled up to the window.
 hitbox can hit. `active_start` to `active_end` on an `AttackData`.
 
 **Art zone**: a stretch of the level that gets detailed 3D and a 2D
-foreground style (an `ArtZone` node under `Stage/ArtZones`).
+foreground style (a `StageArtZone` node under `Stage/ArtZones`).
 
 **`anims.json`**: the file next to a sprite sheet listing its cell size,
 anchor and animations.
