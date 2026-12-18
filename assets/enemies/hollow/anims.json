@@ -1,22 +1,28 @@
 {
   "id": "hollow",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_hollow.png (placeholder art)",
+  "source": "art_source/enemies/hollow/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 53,
-  "cell_h": 68,
-  "anchor_x": 26,
-  "anchor_y": 66,
+  "cell_w": 80,
+  "cell_h": 88,
+  "anchor_x": 40,
+  "anchor_y": 84,
   "animations": {
     "idle": {
       "row": 0,
-      "frames": 2,
-      "fps": 2,
+      "frames": 6,
+      "fps": 4,
       "loop": true
     },
-    "walk": {
+    "idle_b": {
       "row": 1,
       "frames": 6,
-      "fps": 6,
+      "fps": 4,
+      "loop": true
+    },
+    "idle_c": {
+      "row": 2,
+      "frames": 6,
+      "fps": 4,
       "loop": true
     }
   }

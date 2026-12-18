@@ -2,7 +2,7 @@
 
 Final art for the Cinder Ward roster: 6 characters, 13 sheets, about 250 frames. The mag-van (boss phase 1) is 3D (`assets/3d/cinder_ward/kit/mag_van.glb`) and needs no sheet.
 
-Every row name below is the animation name the game plays, so a packed sheet drops straight in. The game already runs on placeholder sheets cut from the Lodestone art; anything you haven't drawn yet falls back to a similar animation.
+Every row name below is the animation name the game plays, so a packed sheet drops straight in. Robb's sheets for all six are in `art_source/enemies/` and packed into the game (Dec 18). To redo one, regenerate it and run the packer again. An animation a sheet lacks falls back to a similar one.
 
 ## How to run them
 

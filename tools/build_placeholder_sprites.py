@@ -237,8 +237,13 @@ def build_drone():
     print("enemies/combat_drone: drawn placeholder")
 
 
+# Enemies with final sheets packed from art_source/enemies/ (pack_hero_sheets.py).
+# Their placeholders are kept above for reference but not rebuilt.
+PACKED = {"trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone"}
+
+
 if __name__ == "__main__":
     for job in JOBS:
-        build(*job)
-    build_drone()
+        if job[1] not in PACKED:
+            build(*job)
     build_background()

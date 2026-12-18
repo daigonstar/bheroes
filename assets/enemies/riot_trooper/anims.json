@@ -1,65 +1,65 @@
 {
   "id": "riot_trooper",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/stage3_riot_trooper.png (placeholder art)",
+  "source": "art_source/enemies/riot_trooper/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 125,
-  "cell_h": 90,
-  "anchor_x": 52,
-  "anchor_y": 88,
+  "cell_w": 128,
+  "cell_h": 96,
+  "anchor_x": 64,
+  "anchor_y": 92,
   "animations": {
     "idle": {
       "row": 0,
-      "frames": 1,
+      "frames": 4,
       "fps": 6,
       "loop": true
     },
     "walk": {
       "row": 1,
-      "frames": 6,
-      "fps": 8,
+      "frames": 8,
+      "fps": 10,
       "loop": true
     },
     "guard": {
       "row": 2,
-      "frames": 1,
-      "fps": 6,
+      "frames": 4,
+      "fps": 8,
       "loop": true
     },
     "attack": {
       "row": 3,
-      "frames": 4,
-      "fps": 12,
+      "frames": 5,
+      "fps": 14,
       "loop": false
     },
     "shield_charge": {
       "row": 4,
-      "frames": 4,
-      "fps": 10,
+      "frames": 6,
+      "fps": 12,
       "loop": false
     },
     "hurt": {
       "row": 5,
-      "frames": 1,
+      "frames": 2,
       "fps": 10,
       "loop": false
     },
     "stagger": {
       "row": 6,
-      "frames": 1,
+      "frames": 5,
       "fps": 10,
       "loop": true
     },
     "launched": {
       "row": 7,
-      "frames": 1,
+      "frames": 2,
       "fps": 10,
       "loop": true
     },
     "ko": {
       "row": 8,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
+      "frames": 3,
+      "fps": 8,
+      "loop": false
     }
   }
 }

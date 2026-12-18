@@ -20,7 +20,6 @@ walk_speed = 55.0
 sight_range = 900.0
 xp_reward = 300
 heavy = true
-tint = Color(0.92, 0.95, 1, 1)
 aegis_max = 80
 aegis_regen = 6.0
 aegis_break_stagger = 2.2

@@ -1,40 +1,40 @@
 {
   "id": "combat_drone",
-  "source": "drawn by tools/build_placeholder_sprites.py (placeholder art)",
+  "source": "art_source/enemies/combat_drone/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 40,
-  "cell_h": 40,
-  "anchor_x": 20,
-  "anchor_y": 20,
+  "cell_w": 80,
+  "cell_h": 56,
+  "anchor_x": 40,
+  "anchor_y": 28,
   "animations": {
     "hover": {
       "row": 0,
-      "frames": 2,
-      "fps": 8,
+      "frames": 4,
+      "fps": 12,
       "loop": true
     },
     "shoot": {
       "row": 1,
-      "frames": 2,
+      "frames": 4,
       "fps": 12,
       "loop": false
     },
     "dive": {
       "row": 2,
-      "frames": 2,
-      "fps": 12,
+      "frames": 4,
+      "fps": 14,
       "loop": false
     },
     "hurt": {
       "row": 3,
-      "frames": 1,
-      "fps": 12,
+      "frames": 2,
+      "fps": 10,
       "loop": false
     },
     "ko": {
       "row": 4,
-      "frames": 1,
-      "fps": 12,
+      "frames": 4,
+      "fps": 10,
       "loop": true
     }
   }

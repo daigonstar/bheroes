@@ -1,65 +1,59 @@
 {
   "id": "bruiser",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_bruiser.png (placeholder art)",
+  "source": "art_source/enemies/bruiser/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 128,
-  "cell_h": 101,
-  "anchor_x": 64,
-  "anchor_y": 99,
+  "cell_w": 176,
+  "cell_h": 128,
+  "anchor_x": 88,
+  "anchor_y": 124,
   "animations": {
     "idle": {
       "row": 0,
-      "frames": 1,
-      "fps": 6,
-      "loop": true
-    },
-    "walk": {
-      "row": 1,
       "frames": 6,
       "fps": 7,
       "loop": true
     },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 9,
+      "loop": true
+    },
     "haymaker": {
       "row": 2,
-      "frames": 4,
-      "fps": 10,
+      "frames": 7,
+      "fps": 12,
       "loop": false
     },
     "slam": {
       "row": 3,
-      "frames": 4,
-      "fps": 9,
+      "frames": 8,
+      "fps": 11,
       "loop": false
     },
     "grab": {
       "row": 4,
-      "frames": 3,
-      "fps": 10,
+      "frames": 7,
+      "fps": 12,
       "loop": false
     },
     "hurt": {
       "row": 5,
-      "frames": 1,
+      "frames": 2,
       "fps": 10,
       "loop": false
     },
     "stagger": {
       "row": 6,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "launched": {
-      "row": 7,
-      "frames": 1,
-      "fps": 10,
+      "frames": 4,
+      "fps": 8,
       "loop": true
     },
     "ko": {
-      "row": 8,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
+      "row": 7,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
     }
   }
 }

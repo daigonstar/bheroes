@@ -2,11 +2,11 @@
   "id": "combat_drone",
   "output": "assets/enemies/combat_drone",
   "cell": [
-    64,
+    80,
     56
   ],
   "anchor": [
-    32,
+    40,
     44
   ],
   "height": 32,

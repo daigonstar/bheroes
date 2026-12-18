@@ -1,107 +1,107 @@
 {
   "id": "escort_sergeant",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_boss_bruiser.png (placeholder art)",
+  "source": "art_source/enemies/escort_sergeant/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 220,
-  "cell_h": 129,
-  "anchor_x": 114,
-  "anchor_y": 127,
+  "cell_w": 224,
+  "cell_h": 160,
+  "anchor_x": 112,
+  "anchor_y": 156,
   "animations": {
     "idle": {
       "row": 0,
-      "frames": 1,
-      "fps": 6,
-      "loop": true
-    },
-    "walk": {
-      "row": 1,
       "frames": 6,
       "fps": 8,
       "loop": true
     },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
     "guard": {
       "row": 2,
-      "frames": 1,
-      "fps": 6,
+      "frames": 4,
+      "fps": 8,
       "loop": true
     },
     "baton_1": {
       "row": 3,
-      "frames": 2,
-      "fps": 12,
+      "frames": 5,
+      "fps": 16,
       "loop": false
     },
     "baton_2": {
       "row": 4,
-      "frames": 2,
-      "fps": 12,
+      "frames": 5,
+      "fps": 16,
       "loop": false
     },
     "baton_3": {
       "row": 5,
-      "frames": 3,
-      "fps": 10,
+      "frames": 7,
+      "fps": 14,
       "loop": false
     },
     "shield_bash": {
       "row": 6,
-      "frames": 2,
-      "fps": 10,
+      "frames": 6,
+      "fps": 12,
       "loop": false
     },
     "shock_slam": {
       "row": 7,
-      "frames": 2,
-      "fps": 8,
+      "frames": 8,
+      "fps": 11,
       "loop": false
     },
     "sidearm": {
       "row": 8,
-      "frames": 2,
-      "fps": 10,
+      "frames": 6,
+      "fps": 14,
       "loop": false
     },
     "riposte": {
       "row": 9,
-      "frames": 2,
-      "fps": 14,
+      "frames": 4,
+      "fps": 18,
       "loop": false
     },
     "arc_sweep": {
       "row": 10,
-      "frames": 3,
-      "fps": 10,
+      "frames": 7,
+      "fps": 14,
       "loop": false
     },
     "overcharge": {
       "row": 11,
-      "frames": 2,
-      "fps": 6,
-      "loop": true
+      "frames": 8,
+      "fps": 10,
+      "loop": false
     },
     "hurt": {
       "row": 12,
-      "frames": 1,
+      "frames": 2,
       "fps": 10,
       "loop": false
     },
     "stagger": {
       "row": 13,
-      "frames": 1,
+      "frames": 6,
       "fps": 10,
       "loop": true
     },
     "launched": {
       "row": 14,
-      "frames": 1,
+      "frames": 2,
       "fps": 10,
       "loop": true
     },
     "ko": {
       "row": 15,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
+      "frames": 5,
+      "fps": 8,
+      "loop": false
     }
   }
 }

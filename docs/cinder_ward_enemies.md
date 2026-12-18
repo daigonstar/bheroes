@@ -1,6 +1,6 @@
 # Cinder Ward enemies and the Archon Escort
 
-The Cinder Ward roster from the [vertical slice plan](https://claude.ai/artifact/Vs3p43vPKw1YVjwjsX1zHm): four Archon Syndicate enemy types, the Hollows, and the two-phase Archon Escort boss in the rail tunnel. Each enemy teaches one answer: close the distance, break the shield, or punish. All of it runs on placeholder art; the final sheets come from the prompts in [enemy_sprite_prompts.md](enemy_sprite_prompts.md).
+The Cinder Ward roster from the [vertical slice plan](https://claude.ai/artifact/Vs3p43vPKw1YVjwjsX1zHm): four Archon Syndicate enemy types, the Hollows, and the two-phase Archon Escort boss in the rail tunnel. Each enemy teaches one answer: close the distance, break the shield, or punish. The sprites are Robb's Nano Banana 3 sheets (prompts in [enemy_sprite_prompts.md](enemy_sprite_prompts.md)), kept in `art_source/enemies/<id>/` and packed with `tools/pack_hero_sheets.py`. The van is the 3D Blender kit model. `tools/build_placeholder_sprites.py` no longer touches them; it still writes the old Lodestone cut-outs if run, so don't run it for enemies.
 
 ![Noodle Street: an Aegis trooper, a combat drone and a rifle trooper](images/cinder_ward/enemies_street.png)
 
