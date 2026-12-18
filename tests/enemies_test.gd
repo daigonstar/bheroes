@@ -117,6 +117,26 @@ func _run() -> void:
 	check(riot.hp == riot.max_hp, "riot shield stops a frontal hit")
 	riot.take_hit(hit(12, -1))
 	check(riot.hp == riot.max_hp - 12, "a hit from behind gets through (%d)" % riot.hp)
+	# The wall is judged by where the attacker is, not which way they face.
+	var attacker := Node2D.new()
+	room.add_child(attacker)
+	var cross := hit(10, 1)
+	cross.source = attacker
+	attacker.global_position = riot.global_position + Vector2(24, -70)
+	riot.facing = -1
+	var hp_cross := riot.hp
+	riot.take_hit(cross)
+	check(riot.hp == hp_cross - 10, "a cross-up from above and behind gets past the wall while facing forward (%d)" % riot.hp)
+	var front_hit := hit(10, -1)
+	front_hit.source = attacker
+	attacker.global_position = riot.global_position + Vector2(-20, 0)
+	var aegis0 := riot.aegis_hp
+	riot.facing = -1
+	riot.take_hit(front_hit)
+	check(riot.hp == hp_cross - 10 and riot.aegis_hp < aegis0, "a swing from in front still meets the wall, whichever way it faces")
+	attacker.queue_free()
+	riot.aegis_hp = riot.aegis_max
+	riot.state = Enemy.State.IDLE
 	riot.facing = -1
 	riot.take_hit(hit(14, 1, true))
 	check(riot.state == Enemy.State.STAGGER and riot._stagger_time >= 1.5, "a heavy breaks the wall into a long stagger")

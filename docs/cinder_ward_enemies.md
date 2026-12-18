@@ -28,14 +28,14 @@ Passing the trigger in the rail tunnel closes the arena and locks the camera. If
 
 ![The mag-van arrives](images/cinder_ward/boss_van.png)
 
-**Phase 1, the mag-van** (3D, the Blender kit's `mag_van.glb`, driven in real time). Its weak point is the Aegis projector on the roof, under a Phase-Weave dome.
+**Phase 1, the mag-van** (3D, the Blender kit's `mag_van.glb`, driven in real time). It's a grav truck: no wheels, it floats on four grav pods with a gap under the body, bobs as it cruises, throws a cyan lift field onto the floor, and its rear thrusters flare when it revs and rams. When it crashes the body swaps to `mag_van_wreck.glb` (dead, grounded pods). Its weak point is the Aegis projector on the roof, under a Phase-Weave dome.
 
 - **Arrive:** grinds in from the dark and drops two troopers out the back.
 - **Cruise:** rolls along the rail while the roof turret fires 3-shot bursts. The turret is its own 3D piece (`kit/mag_van_turret.glb` + `kit/mag_van_barrel.glb`): the housing swivels to track the hero, the barrel tilts, a red eye marks it, and each shot flashes at the muzzle.
 - **Rev and ram:** headlights strobe and the horn blares, then it charges the length of the arena. Contact launches you. Get on the maintenance ledge or the van's roof, or Flame Dash through it.
 - **Stunned:** after a ram it sits against the buffer with its dome down. That's the opening.
 - **Deploy:** drops another trooper every second ram (never more than two at once).
-- **The dome:** Flame Dash (or any Aegis-breaking hit) knocks it down for 4 seconds. The roof is a platform you can stand on; a launcher reaches the projector from the ground too.
+- **The dome:** Flame Dash (or any Aegis-breaking hit) knocks it down for 4 seconds. Its hitbox is exactly the half-dome drawn on the roof (`MagVan.dome_polygon()`, radius `DOME_RADIUS`); with the dome down only the projector itself (`PROJECTOR_SIZE`) can be hit. Turn on `Combat.debug_draw` to see it outlined in red. The roof is a platform you can stand on; a launcher reaches the projector from the ground too.
 - **Turret cut:** at half health, Sakura's Wave flies in from the catwalk and cuts the turret's rifle in half, as in episode 1. The barrel snaps off and falls as a Jolt rigid body, leaving a sparking stump.
 - **Crash:** with the projector gone, the van lurches into its wreck position, shedding armour plates (3D rigid bodies on Jolt).
 

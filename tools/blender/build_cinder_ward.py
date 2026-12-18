@@ -400,29 +400,87 @@ def grate(b, x0, x1, z_top, thick=0.2, y0=-0.9, y1=0.9, back_to=None, col="steel
 
 
 def mag_van(b, x0, x1, z0, z1, wrecked=True, turret=True):
-    """Archon armoured mag-van. Body fills the collision box; turret and projector sit behind it.
-    turret=False leaves the roof turret off (the boss van adds the separate turret pieces in Godot)."""
+    """Archon armoured grav truck (the "mag-van"). No wheels: it floats on four grav pods, with a
+    clear gap under the body, a ram plough at the nose and thrusters at the back. The body fills the
+    collision box; the turret and projector sit on the roof.
+    wrecked=True: pods dark and grounded, thrusters dead. turret=False leaves the roof turret off
+    (the boss van adds the separate turret pieces in Godot)."""
     L = x1 - x0
-    hb = z1 - z0
-    b.box(x0 + 0.1, x1, -1.0, 1.0, z0 + 0.35, z1, (0.42, 0.4, 0.44), "tex_metal")
-    b.taper(x0 + 0.55, 0.0, z0 + 0.35, z1 - 0.05, 0.55, 1.0, 0.25, 0.95, (0.5, 0.48, 0.52), "tex_plate")  # sloped cab
-    b.box(x0 + 0.35, x0 + 0.75, -1.03, -0.99, z0 + 0.9, z1 - 0.35, C["glass_dk"])
-    for i in range(3):  # armour bands
-        bx = x0 + 1.4 + i * (L - 1.8) / 3
-        b.box(bx, bx + 0.12, -1.06, 1.06, z0 + 0.4, z1 + 0.02, C["steel_dk"], "tex_plate")
-    b.box(x0 + 1.2, x1 - 0.3, -1.07, -1.03, z0 + 0.75, z0 + 0.85, C["n_violet"], "neon")  # Archon trim
-    for wx in (x0 + 0.8, x0 + L * 0.5, x1 - 0.7):  # mag skids, not wheels
-        b.box(wx - 0.45, wx + 0.45, -0.95, 0.95, z0, z0 + 0.35, C["black"])
-        b.box(wx - 0.4, wx + 0.4, -0.97, -0.93, z0 + 0.08, z0 + 0.16, C["n_cyan"] if not wrecked else C["steel_dk"],
-              "neon" if not wrecked else "lit")
-    b.box(x0 - 0.02, x0 + 0.1, -0.8, -0.5, z0 + 0.6, z0 + 0.8, C["n_white"], "neon")  # one headlight still on
-    b.lamp(x0 - 1.0, -0.5, z0 + 0.7, "e8f0ff", 10.0, 1.6)
+    zb = z0 + 0.72                    # underside of the body: the hover gap
+    hull_c, plate_c = (0.42, 0.4, 0.46), (0.5, 0.48, 0.54)
+    live = not wrecked
+    # --- grav pods: four nacelles under the body, glowing emitters underneath
+    for px in (x0 + 0.75, x0 + 3.75):
+        for (ya, yb) in ((-1.05, -0.45), (0.45, 1.05)):
+            pz0 = z0 if wrecked else z0 + 0.32
+            b.taper(px, (ya + yb) / 2, pz0, zb + 0.05, 0.42, (yb - ya) / 2, 0.5, (yb - ya) / 2 + 0.02, C["steel"], "tex_plate")
+            b.box(px - 0.5, px + 0.5, ya - 0.02, yb + 0.02, zb - 0.06, zb + 0.08, C["black"])  # pod collar
+            glow, gmat = (C["n_cyan"], "neon") if live else (C["black"], "lit")
+            b.cyl((px, (ya + yb) / 2, pz0 - 0.01), 0.3, 0.04, "z", glow, 8, gmat)  # emitter disc
+            b.box(px - 0.36, px + 0.36, ya - 0.04, ya - 0.02, pz0 + 0.03, pz0 + 0.1, glow, gmat)  # emitter ring
+            for vx in (px - 0.2, px, px + 0.2):  # coil fins
+                b.box(vx - 0.03, vx + 0.03, ya - 0.05, ya - 0.02, pz0 + 0.14, zb - 0.08, C["steel_dk"])
+        if live:
+            b.lamp(px, -0.75, z0 + 0.05, "3ff0ff", 3.5, 1.4)
+    # --- undercarriage and armoured side skirts over the pods
+    b.box(x0 + 0.4, x1 - 0.2, -0.85, 0.85, zb - 0.08, zb, C["black"])
+    b.box(x0 + 0.25, x1 - 0.05, -1.07, -1.0, zb - 0.02, zb + 0.26, C["steel_dk"], "tex_plate")
+    b.box(x0 + 0.25, x1 - 0.05, 1.0, 1.07, zb - 0.02, zb + 0.26, C["steel_dk"], "tex_plate")
+    # --- cargo hull, roof edges chamfered
+    cx0 = x0 + 1.6
+    b.hull([(cx0, -1.0, zb), (x1, -1.0, zb), (x1, 1.0, zb), (cx0, 1.0, zb),
+            (cx0, -0.88, z1), (x1 - 0.06, -0.88, z1), (x1 - 0.06, 0.88, z1), (cx0, 0.88, z1)], hull_c, "tex_metal")
+    for i in range(3):  # armour ribs
+        bx = cx0 + 0.35 + i * (x1 - cx0 - 0.7) / 2
+        b.hull([(bx, -1.06, zb + 0.35), (bx + 0.14, -1.06, zb + 0.35), (bx + 0.14, 1.06, zb + 0.35), (bx, 1.06, zb + 0.35),
+                (bx, -0.92, z1 + 0.03), (bx + 0.14, -0.92, z1 + 0.03), (bx + 0.14, 0.92, z1 + 0.03), (bx, 0.92, z1 + 0.03)],
+               C["steel_dk"], "tex_plate")
+    b.box(cx0 + 0.1, x1 - 0.25, -1.03, -1.0, zb + 0.5, zb + 0.58, C["n_violet"], "neon")  # Archon trim
+    for vx in (x1 - 1.1, x1 - 0.8):  # cooling vents
+        b.box(vx, vx + 0.18, -1.03, -1.0, z1 - 0.45, z1 - 0.2, C["black"])
+    # --- cab: a wedge prow under a raked windscreen
+    b.hull([(x0 + 0.05, -0.95, zb), (cx0, -1.0, zb), (cx0, 1.0, zb), (x0 + 0.05, 0.95, zb),
+            (x0 - 0.05, -0.95, zb + 0.5), (cx0, -1.0, zb + 0.5), (cx0, 1.0, zb + 0.5), (x0 - 0.05, 0.95, zb + 0.5)],
+           plate_c, "tex_plate")
+    b.hull([(x0 + 0.05, -0.95, zb + 0.5), (cx0, -1.0, zb + 0.5), (cx0, 1.0, zb + 0.5), (x0 + 0.05, 0.95, zb + 0.5),
+            (x0 + 0.75, -0.85, z1), (cx0, -0.88, z1), (cx0, 0.88, z1), (x0 + 0.75, 0.85, z1)], plate_c, "tex_plate")
+    b.hull([(x0 + 0.12, -0.97, zb + 0.6), (x0 + 1.3, -0.99, zb + 0.6), (x0 + 1.3, -0.97, zb + 0.6), (x0 + 0.12, -0.95, zb + 0.6),
+            (x0 + 0.72, -0.9, z1 - 0.12), (x0 + 1.3, -0.92, z1 - 0.12), (x0 + 1.3, -0.9, z1 - 0.12), (x0 + 0.72, -0.88, z1 - 0.12)],
+           C["glass_dk"], "lit", grime=0)  # side window, raked to match
+    b.box(x0 + 0.3, x0 + 1.3, -1.02, -0.99, zb + 0.55, zb + 0.6, C["n_cyan"] if live else C["steel_dk"], "neon" if live else "lit")
+    # ram plough with hazard stripes, headlights above it
+    b.hull([(x0 + 0.05, -1.0, zb - 0.12), (x0 + 0.3, -1.0, zb - 0.12), (x0 + 0.3, 1.0, zb - 0.12), (x0 + 0.05, 1.0, zb - 0.12),
+            (x0 - 0.2, -1.0, zb + 0.32), (x0 + 0.1, -1.0, zb + 0.32), (x0 + 0.1, 1.0, zb + 0.32), (x0 - 0.2, 1.0, zb + 0.32)],
+           C["hazard_k"], "lit")
+    for i in range(4):
+        sz = zb - 0.08 + i * 0.11
+        b.box(x0 - 0.18 + i * 0.06, x0 + 0.05 + i * 0.06, -1.03, -1.0, sz, sz + 0.05, C["hazard_y"], grime=0)
+    b.box(x0 - 0.06, x0 + 0.06, -0.85, -0.45, zb + 0.38, zb + 0.5, C["n_white"], "neon")
+    if live:
+        b.box(x0 - 0.06, x0 + 0.06, 0.45, 0.85, zb + 0.38, zb + 0.5, C["n_white"], "neon")
+    b.lamp(x0 - 1.0, -0.5, zb + 0.45, "e8f0ff", 10.0, 1.6)
+    # --- rear: twin thrusters and tail fins
+    for ty in (-0.55, 0.55):
+        b.cyl((x1 + 0.12, ty, zb + 0.4), 0.24, 0.3, "x", C["steel_dk"], 8)
+        b.cyl((x1 + 0.28, ty, zb + 0.4), 0.2, 0.05, "x", C["n_cyan"] if live else C["black"], 8,
+              "neon" if live else "lit")  # exhaust ring: a bright edge from the side
+    if live:
+        b.lamp(x1 + 0.6, -0.55, zb + 0.4, "3ff0ff", 2.5, 0.8)
+    for fy in (-0.92, 0.86):
+        b.hull([(x1 - 1.0, fy, z1), (x1 - 0.05, fy, z1), (x1 - 0.05, fy + 0.06, z1), (x1 - 1.0, fy + 0.06, z1),
+                (x1 - 0.45, fy, z1 + 0.38), (x1 + 0.05, fy, z1 + 0.42), (x1 + 0.05, fy + 0.06, z1 + 0.42),
+                (x1 - 0.45, fy + 0.06, z1 + 0.38)], C["steel_dk"], "tex_plate")
+    # --- roof: light bar, antenna, turret ring, Aegis projector
+    b.box(x0 + 0.95, x0 + 1.35, -0.55, 0.55, z1, z1 + 0.1, C["black"])
+    b.box(x0 + 1.0, x0 + 1.3, -0.57, -0.1, z1 + 0.02, z1 + 0.09, C["n_violet"] if live else C["steel_dk"], "neon" if live else "lit")
+    b.box(x1 - 0.6, x1 - 0.55, 0.3, 0.35, z1, z1 + 0.9, C["steel"])
     if turret:
         b.box(x0 + L * 0.55, x0 + L * 0.55 + 0.9, 0.2, 0.9, z1, z1 + 0.45, C["steel"])  # roof turret, set back
         b.box(x0 + L * 0.55 + 0.9, x0 + L * 0.55 + 1.9, 0.5, 0.6, z1 + 0.2, z1 + 0.3, C["black"])
     else:
         b.box(x0 + L * 0.55 + 0.1, x0 + L * 0.55 + 0.8, 0.25, 0.85, z1, z1 + 0.06, C["steel_dk"])  # turret ring
-    b.cyl((x0 + L * 0.3, 0.5, z1 + 0.25), 0.3, 0.5, "z", C["steel_dk"], 6)  # Aegis projector, cracked
+    b.cyl((x0 + L * 0.3, 0.5, z1 + 0.25), 0.3, 0.5, "z", C["steel_dk"], 6)  # Aegis projector
+    b.cyl((x0 + L * 0.3, 0.5, z1 + 0.06), 0.42, 0.12, "z", C["black"], 6)
     b.gem((x0 + L * 0.3, 0.5, z1 + 0.7), 0.18, 0.25, C["n_violet"])
 
 
@@ -1237,6 +1295,7 @@ KIT = {
     "catwalk_3m": lambda b: grate(b, 0.0, 3.0, 0.0, 0.15, back_to=1.5),
     "fire_escape_3m": lambda b: grate(b, 0.0, 3.5, 0.0, 0.12, back_to=1.0, col="rust"),
     "mag_van": lambda b: mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=False, turret=False),
+    "mag_van_wreck": lambda b: mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=True, turret=False),
     "mag_van_turret": mag_van_turret,
     "mag_van_barrel": mag_van_barrel,
     "relay_mast": lambda b: relay_mast(b, 0.0, 0.0, 0.0),
