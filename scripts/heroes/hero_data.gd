@@ -59,6 +59,16 @@ extends Resource
 @export var dodge_speed := 240.0
 @export var can_guard := true
 @export var can_grab_ledges := true
+## How far above the feet (px) the hands are in the last ledge_grab frame.
+## The hero hangs so the hands sit on the ledge's top edge, and only grabs
+## ledges that are right at that height. Measure it on the sprite sheet: the
+## top of the raised hand, minus a few pixels for the grip. 0 = body height.
+@export var ledge_reach := 0.0
+
+
+## Height of the hands above the feet while hanging from a ledge.
+func get_ledge_reach() -> float:
+	return ledge_reach if ledge_reach > 0.0 else body_size.y
 
 
 func get_move(move_id: StringName) -> AttackData:
