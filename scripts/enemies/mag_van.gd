@@ -28,6 +28,13 @@ signal hp_changed(value: int, max_value: int)
 enum Mode { OFF, ARRIVE, CRUISE, REV, RAM, STUNNED, CRASH, WRECK }
 
 const VAN_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van.glb")
+const TURRET_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van_turret.glb")
+const BARREL_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van_barrel.glb")
+## Where the turret sits on the kit van (metres, model space), and where the
+## barrel mounts on the turret. The barrel points along -x.
+const TURRET_MOUNT := Vector3(2.925, 1.75, -0.55)
+const BARREL_MOUNT := Vector3(-0.45, 0.25, 0.0)
+const BARREL_TIP := Vector3(-1.08, 0.0, 0.0)
 const LAYER_PLATFORM := 1 << 5
 const PX_PER_M := 40.0
 const LENGTH := 180.0
@@ -61,6 +68,12 @@ var _crash_to := Vector2.ZERO
 var _hit_this_ram: Array = []
 var _flash := 0.0
 var _headlight: OmniLight3D
+var _turret: Node3D
+var _barrel: Node3D
+var _muzzle_light: OmniLight3D
+var _muzzle_flash: MeshInstance3D
+var _muzzle_time := 0.0
+var _dressed: Ps1Set
 var _light_2d: PointLight2D
 var _roof: AnimatableBody2D
 var _hurtbox: Hurtbox
@@ -85,7 +98,130 @@ func _ready() -> void:
 		_headlight.omni_range = 7.0
 		_headlight.light_energy = 1.5
 		model.add_child(_headlight)
+		_dressed = dressed
+		_build_turret()
 	_sync_model()
+
+
+## The roof turret is its own 3D piece: the housing turns to track the hero,
+## the barrel pitches, flashes on each shot and snaps off when it's cut.
+func _build_turret() -> void:
+	_turret = TURRET_SCENE.instantiate()
+	_turret.position = TURRET_MOUNT
+	model.add_child(_turret)
+	_barrel = BARREL_SCENE.instantiate()
+	_barrel.position = BARREL_MOUNT
+	_turret.add_child(_barrel)
+	_dressed._dress(_turret)
+	_muzzle_light = OmniLight3D.new()
+	_muzzle_light.light_color = Color(1.0, 0.45, 0.35)
+	_muzzle_light.omni_range = 4.0
+	_muzzle_light.light_energy = 0.0
+	_muzzle_light.position = BARREL_TIP
+	_barrel.add_child(_muzzle_light)
+	_muzzle_flash = MeshInstance3D.new()
+	var ball := SphereMesh.new()
+	ball.radius = 0.24
+	ball.height = 0.48
+	ball.radial_segments = 6
+	ball.rings = 3
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(1.0, 0.6, 0.45)
+	ball.material = mat
+	_muzzle_flash.mesh = ball
+	_muzzle_flash.position = BARREL_TIP + Vector3(-0.1, 0, 0)
+	_muzzle_flash.visible = false
+	_barrel.add_child(_muzzle_flash)
+	# A red targeting eye on the housing, so the turret reads against the dark tunnel.
+	var eye := MeshInstance3D.new()
+	var eye_box := BoxMesh.new()
+	eye_box.size = Vector3(0.06, 0.1, 0.22)
+	var eye_mat := StandardMaterial3D.new()
+	eye_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	eye_mat.albedo_color = Color(1.0, 0.2, 0.15)
+	eye_box.material = eye_mat
+	eye.mesh = eye_box
+	eye.name = "TurretEye"
+	eye.position = Vector3(-0.47, 0.42, 0.0)
+	_turret.add_child(eye)
+	var glow := OmniLight3D.new()
+	glow.light_color = Color(1.0, 0.3, 0.25)
+	glow.omni_range = 1.6
+	glow.light_energy = 1.2
+	glow.position = Vector3(-0.8, 0.6, 0.4)
+	_turret.add_child(glow)
+
+
+func _aim_turret(delta: float) -> void:
+	if not is_instance_valid(_turret):
+		return
+	_muzzle_time = maxf(_muzzle_time - delta, 0.0)
+	if _muzzle_flash:
+		_muzzle_flash.visible = _muzzle_time > 0.0
+		_muzzle_light.light_energy = 4.0 * _muzzle_time / 0.12
+	var t := _target()
+	if t == null or not turret_alive or mode in [Mode.CRASH, Mode.WRECK]:
+		return
+	var aim := _to_3d(t.global_position + Vector2(0, -28))
+	var from := _turret.global_position
+	var d := aim - from
+	var yaw := atan2(d.z, -d.x)
+	var rot := _turret.global_rotation
+	rot.y = lerp_angle(rot.y, yaw, minf(1.0, delta * 6.0))
+	_turret.global_rotation = Vector3(0.0, rot.y, 0.0)
+	if is_instance_valid(_barrel):
+		var elevation := atan2(d.y, Vector2(d.x, d.z).length())
+		_barrel.rotation.z = lerpf(_barrel.rotation.z, clampf(-elevation, -0.3, 0.7), minf(1.0, delta * 6.0))
+
+
+func _to_3d(p: Vector2) -> Vector3:
+	return Vector3(p.x / PX_PER_M, -p.y / PX_PER_M, 0.0)
+
+
+func _to_2d(p: Vector3) -> Vector2:
+	return Vector2(p.x * PX_PER_M, -p.y * PX_PER_M)
+
+
+## Where shots leave the barrel, on the gameplay plane.
+func muzzle_point() -> Vector2:
+	if is_instance_valid(_barrel):
+		return _to_2d(_barrel.global_transform * BARREL_TIP)
+	return global_position + turret_local()
+
+
+## Where the turret sits, on the gameplay plane.
+func turret_point() -> Vector2:
+	if is_instance_valid(_turret):
+		return _to_2d(_turret.global_position + Vector3(0, 0.25, 0))
+	return global_position + turret_local()
+
+
+## The cut barrel falls off as a rigid body (Jolt) and leaves a stump.
+func _drop_barrel(physical: bool) -> void:
+	if not is_instance_valid(_barrel):
+		return
+	if physical and set_root:
+		var body := RigidBody3D.new()
+		body.name = "TurretBarrel"
+		var xf := _barrel.global_transform
+		var piece := BARREL_SCENE.instantiate()
+		body.add_child(piece)
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(1.08, 0.18, 0.18)
+		shape.shape = box
+		shape.position = Vector3(-0.54, 0, 0)
+		body.add_child(shape)
+		body.mass = 2.0
+		set_root.add_child(body)
+		body.global_transform = xf
+		_dressed._dress(body)
+		body.linear_velocity = Vector3(randf_range(-1.5, 1.5), 3.5, 1.5)
+		body.angular_velocity = Vector3(randf_range(-6, 6), randf_range(-6, 6), 8.0)
+		get_tree().create_timer(10.0, false).timeout.connect(body.queue_free)
+	_barrel.queue_free()
+	_barrel = null
 
 
 func _exit_tree() -> void:
@@ -171,6 +307,7 @@ func park_wreck(center_x: float, floor_y: float) -> void:
 	global_position = Vector2(center_x, floor_y)
 	dir = -1
 	turret_alive = false
+	_drop_barrel(false)
 	field_up = false
 	projector_hp = 0
 	_place_projector()
@@ -187,6 +324,9 @@ func _physics_process(delta: float) -> void:
 		_field_timer -= delta
 		if _field_timer <= 0.0 and mode != Mode.STUNNED:
 			field_up = true
+	_aim_turret(delta)
+	if not turret_alive and mode not in [Mode.OFF, Mode.WRECK] and randf() < 0.08:
+		GameFeel.spark(get_parent(), turret_point(), Color(1, 0.7, 0.4), 2)
 	match mode:
 		Mode.ARRIVE:
 			_drive_to(_arrive_x, cruise_speed * 2.2, delta)
@@ -198,7 +338,7 @@ func _physics_process(delta: float) -> void:
 				_enter(Mode.CRUISE)
 		Mode.CRUISE:
 			_drive_to(_cruise_target, cruise_speed, delta)
-			_turret(delta)
+			_turret_fire_tick(delta)
 			if _t > 3.2:
 				_enter(Mode.REV)
 		Mode.REV:
@@ -288,7 +428,7 @@ func _contact_hits(damage: int, knock: Vector2) -> void:
 			GameFeel.shake(4.0)
 
 
-func _turret(delta: float) -> void:
+func _turret_fire_tick(delta: float) -> void:
 	if not turret_alive:
 		return
 	_shot_timer -= delta
@@ -304,9 +444,11 @@ func _fire_turret_shot(t: Node2D, delay: float) -> void:
 		await get_tree().create_timer(delay, false).timeout
 	if not is_inside_tree() or not turret_alive or not is_instance_valid(t):
 		return
-	var muzzle := global_position + turret_local()
+	var muzzle := muzzle_point()
 	var aim := (t.global_position + Vector2(0, -26) - muzzle).normalized()
 	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 6, "color": Color(1, 0.4, 0.35)})
+	_muzzle_time = 0.12
+	GameFeel.spark(get_parent(), muzzle, Color(1, 0.6, 0.4), 4)
 
 
 func _headlight_flash() -> void:
@@ -323,7 +465,8 @@ func cut_turret() -> void:
 	if not turret_alive:
 		return
 	turret_alive = false
-	var at := global_position + turret_local()
+	var at := turret_point()
+	_drop_barrel(true)
 	GameFeel.spark(get_parent(), at, Color(1, 0.55, 0.8), 40)
 	GameFeel.shake(2.5)
 	turret_cut.emit()

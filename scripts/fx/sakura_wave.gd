@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(target):
 		queue_free()
 		return
-	var goal := target.global_position + target.turret_local()
+	var goal := target.turret_point()
 	var to := goal - global_position
 	if to.length() < speed * delta * 1.5 or _age > 2.0:
 		target.cut_turret()

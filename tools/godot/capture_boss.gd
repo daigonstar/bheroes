@@ -53,6 +53,16 @@ func _run() -> void:
 	level.camera.snap_to_target()
 	await wait(40)
 	snap("van_arrives")
+	for i in 300:
+		await get_tree().physics_frame
+		if van._muzzle_time > 0.0:
+			break
+	await get_tree().process_frame
+	await get_tree().process_frame
+	snap("turret_fires")
+	van.cut_turret()
+	await wait(14)
+	snap("turret_cut")
 	hero.global_position = Vector2(van.global_position.x - 230.0, 150)
 	van._enter(MagVan.Mode.REV)
 	await wait(30)

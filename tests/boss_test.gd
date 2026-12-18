@@ -74,6 +74,13 @@ func _run() -> void:
 	check(van.mode == MagVan.Mode.CRUISE, "van arrives and starts cruising")
 	await frames(2)
 	check(get_tree().get_nodes_in_group(&"boss_trooper").size() == 2, "van drops two troopers")
+	check(is_instance_valid(van._turret) and is_instance_valid(van._barrel), "the turret is its own 3D piece with a barrel")
+	var yaw0: float = van._turret.global_rotation.y
+	var hx := hero.global_position.x
+	hero.global_position.x = van.global_position.x + (van.global_position.x - hx)
+	await frames(30)
+	check(absf(van._turret.global_rotation.y - yaw0) > 0.5, "the turret swivels to follow the hero")
+	hero.global_position.x = hx
 	for t in get_tree().get_nodes_in_group(&"boss_trooper"):
 		t.queue_free()
 
@@ -131,6 +138,12 @@ func _run() -> void:
 			cut = true
 			break
 	check(cut, "at half health Sakura's Wave cuts the turret")
+	check(not is_instance_valid(van._barrel), "the cut barrel leaves the turret")
+	var falling := false
+	for n in level.get_node("Set3D").find_children("*", "RigidBody3D", true, false):
+		if n.name.begins_with("TurretBarrel"):
+			falling = true
+	check(falling, "the barrel falls as a Jolt rigid body")
 
 	# Rams: the van revs, charges, and its dome is down while it's stunned.
 	van.field_up = true
