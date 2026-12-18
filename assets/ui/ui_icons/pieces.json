@@ -1,0 +1,194 @@
+{
+ "ember_tonic": {
+  "w": 24,
+  "h": 24
+ },
+ "phase_draught": {
+  "w": 24,
+  "h": 24
+ },
+ "phoenix_ampoule": {
+  "w": 24,
+  "h": 24
+ },
+ "smoke_pellet": {
+  "w": 24,
+  "h": 24
+ },
+ "shock_grenade": {
+  "w": 24,
+  "h": 24
+ },
+ "ration_bar": {
+  "w": 24,
+  "h": 24
+ },
+ "noodle_cup": {
+  "w": 24,
+  "h": 24
+ },
+ "cleanse_patch": {
+  "w": 24,
+  "h": 24
+ },
+ "ember_katana": {
+  "w": 24,
+  "h": 24
+ },
+ "stormfang": {
+  "w": 24,
+  "h": 24
+ },
+ "kurogane_blade": {
+  "w": 24,
+  "h": 24
+ },
+ "rusted_blade": {
+  "w": 24,
+  "h": 24
+ },
+ "archon_baton": {
+  "w": 24,
+  "h": 24
+ },
+ "ember_cleaver": {
+  "w": 24,
+  "h": 24
+ },
+ "frost_edge": {
+  "w": 24,
+  "h": 24
+ },
+ "void_edge": {
+  "w": 24,
+  "h": 24
+ },
+ "ward_coat": {
+  "w": 24,
+  "h": 24
+ },
+ "street_jacket": {
+  "w": 24,
+  "h": 24
+ },
+ "archon_vest": {
+  "w": 24,
+  "h": 24
+ },
+ "ember_haori": {
+  "w": 24,
+  "h": 24
+ },
+ "riot_plate": {
+  "w": 24,
+  "h": 24
+ },
+ "rain_cloak": {
+  "w": 24,
+  "h": 24
+ },
+ "weave_mesh": {
+  "w": 24,
+  "h": 24
+ },
+ "scrap_rig": {
+  "w": 24,
+  "h": 24
+ },
+ "headband": {
+  "w": 24,
+  "h": 24
+ },
+ "visor_goggles": {
+  "w": 24,
+  "h": 24
+ },
+ "archon_helm": {
+  "w": 24,
+  "h": 24
+ },
+ "hood": {
+  "w": 24,
+  "h": 24
+ },
+ "rebreather_mask": {
+  "w": 24,
+  "h": 24
+ },
+ "comms_headset": {
+  "w": 24,
+  "h": 24
+ },
+ "bandana": {
+  "w": 24,
+  "h": 24
+ },
+ "cracked_halo_band": {
+  "w": 24,
+  "h": 24
+ },
+ "aegis_shard": {
+  "w": 24,
+  "h": 24
+ },
+ "kindred_ring": {
+  "w": 24,
+  "h": 24
+ },
+ "ember_charm": {
+  "w": 24,
+  "h": 24
+ },
+ "dog_tags": {
+  "w": 24,
+  "h": 24
+ },
+ "prayer_beads": {
+  "w": 24,
+  "h": 24
+ },
+ "data_chip": {
+  "w": 24,
+  "h": 24
+ },
+ "lucky_coin": {
+  "w": 24,
+  "h": 24
+ },
+ "lantern_badge": {
+  "w": 24,
+  "h": 24
+ },
+ "data_drive": {
+  "w": 24,
+  "h": 24
+ },
+ "ward_keycard": {
+  "w": 24,
+  "h": 24
+ },
+ "credit_chip": {
+  "w": 24,
+  "h": 24
+ },
+ "slot_weapon": {
+  "w": 24,
+  "h": 24
+ },
+ "slot_body": {
+  "w": 24,
+  "h": 24
+ },
+ "slot_head": {
+  "w": 24,
+  "h": 24
+ },
+ "slot_accessory": {
+  "w": 24,
+  "h": 24
+ },
+ "slot_locked": {
+  "w": 24,
+  "h": 24
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "hp_fill": {
+  "w": 114,
+  "h": 10
+ },
+ "hud_plate": {
+  "w": 174,
+  "h": 62
+ },
+ "ember_fill": {
+  "w": 112,
+  "h": 10
+ },
+ "ember_full": {
+  "w": 114,
+  "h": 14
+ },
+ "xp_bar": {
+  "w": 115,
+  "h": 8
+ },
+ "quick_slot": {
+  "w": 26,
+  "h": 26
+ },
+ "quick_slot_empty": {
+  "w": 26,
+  "h": 26
+ },
+ "bench_frame": {
+  "w": 19,
+  "h": 19
+ },
+ "bench_frame_down": {
+  "w": 19,
+  "h": 19
+ },
+ "credit_icon": {
+  "w": 12,
+  "h": 12
+ },
+ "level_badge": {
+  "w": 18,
+  "h": 10
+ },
+ "combo_plate": {
+  "w": 96,
+  "h": 25
+ },
+ "toast_ribbon": {
+  "w": 213,
+  "h": 23
+ }
+}

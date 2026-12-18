@@ -163,6 +163,29 @@ Screenshots of the level without playing it:
 godot --path . --script res://tools/godot/capture_level.gd -- /tmp/shots 260,0 4350,150
 ```
 
+## In-game UI art
+
+Prompts for the HUD, menus, dialogue, boss bar, shop, save, icons, button
+glyphs, damage numbers and banners are in
+[ui_art_prompts.md](../ui_art_prompts.md). Full-size sheets go in
+`art_source/ui/`, then run `python3 tools/slice_ui.py` (or
+`python3 tools/slice_ui.py ui_hud` for one sheet; needs Pillow, numpy and
+scipy). It finds every piece on the sheet, names it in reading order, scales
+it to game size and writes `assets/ui/<sheet>/<piece>.png`. To rename or
+resize a piece, edit the `SHEETS` table at the top of the script.
+
+Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
+`ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`. In the game today:
+
+- the HUD (`scripts/ui/hud.gd`) draws the plate, face, bars, quick slot and
+  credits from `ui_hud`, `portraits_hud` and `ui_icons` (a consumable's icon
+  file is named after its id, e.g. `ember_tonic.png`);
+- damage numbers (`scripts/ui/damage_number.gd`) use the `ui_numbers` strips.
+
+If a piece is missing, both fall back to the old plain drawing.
+Still to do: menus, dialogue, boss bar (sheets not made yet), and wiring the
+icons into the equip menu and the glyphs and banners into prompts and toasts.
+
 ## Title screen art, music and sounds
 
 Drop a file in the right place and the game uses it. No code changes:
