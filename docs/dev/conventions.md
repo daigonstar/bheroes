@@ -39,8 +39,8 @@ the game's look and feel; the rest keep the code easy to come back to.
 - Numbers that tune the game go in resources (`HeroData`, `AttackData`,
   `EquipmentData`) or `@export` vars, so they can be changed in the inspector.
   A new move or item should never need a code change.
-- Level geometry lives in `layout.json`, shared by Godot and Blender. Don't
-  hand-place collision in a level that has a layout file.
+- Level geometry is edited as nodes in the stage scene; Godot writes
+  `layout.json` from it on save for Blender. Don't edit `layout.json` by hand.
 - New content directories that are scanned automatically (like
   `data/items/`) are preferred over lists in code.
 

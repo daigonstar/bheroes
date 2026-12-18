@@ -129,7 +129,7 @@ scaled up to the window.
 hitbox can hit. `active_start` to `active_end` on an `AttackData`.
 
 **Art zone**: a stretch of the level that gets detailed 3D and a 2D
-foreground style (`art_zones` in `layout.json`).
+foreground style (an `ArtZone` node under `Stage/ArtZones`).
 
 **`anims.json`**: the file next to a sprite sheet listing its cell size,
 anchor and animations.
@@ -177,8 +177,9 @@ can be hit in.
 **Launch / knockdown**: an attack that sends the target flying / the state of
 being on the ground after it.
 
-**`layout.json`**: the file listing every floor, wall and ledge of a level.
-Godot builds collision from it and Blender builds the 3D set from it.
+**`layout.json`**: a file listing every floor, wall and ledge of a level.
+Godot writes it from the stage scene when you save; Blender builds the 3D set
+from it. Don't edit it by hand.
 
 **Lead / main**: the hero on screen now / the hero the player picked as
 their favourite (Renji by default).
@@ -188,7 +189,11 @@ their favourite (Renji by default).
 **PS1 look / Ps1Set**: the 32-bit style: low-poly 3D, wobbly snapped vertices,
 nearest-pixel textures / the script that applies it to imported 3D sets.
 
-**SolidBlock**: an invisible rectangle of level collision, built from `layout.json`.
+**SolidBlock**: a rectangle of level collision you place and resize in the
+stage scene. Drawn in the editor, invisible in game.
+
+**Stage Tools**: the project's editor plugin (`addons/stage_tools/`) that adds
+resize handles to stage nodes and writes `layout.json` on save.
 
 **State machine**: code that is always in exactly one state (`MOVE`,
 `ATTACK`, `HURT`...) and has rules for moving between them. Heroes and

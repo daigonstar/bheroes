@@ -167,39 +167,38 @@ shows button prompts, follow `using_pad` in `scripts/ui/title_screen.gd`.
 
 ## Change the level
 
-Full details in [cinder_ward_blockout.md](../cinder_ward_blockout.md#change-the-level). The short version:
+Stages are edited visually in Godot's 2D editor. Every floor, ledge, wall,
+checkpoint, zone and the camera bounds are nodes in
+`scenes/levels/cinder_ward.tscn` that you drag and resize; the **Stage Tools**
+plugin (`addons/stage_tools/`) adds resize handles and labels.
+**[stage-editing.md](stage-editing.md) walks through it step by step.** The short version:
 
-1. Edit `levels/cinder_ward/layout.json`. Units are game pixels, y grows
-   downward, street level is y = 0. Each solid is
-   `{"id", "kind", "x", "y", "w", "h"}`; add `"one_way": true` for platforms you
-   can jump up through and drop down from.
-2. Play straight away: Godot builds the colliders from the JSON at load, so
-   gameplay updates immediately. Press F1 to see them, since the 3D set
-   won't match until you rebuild it.
-3. Rebuild the 3D set: `blender --background --python tools/blender/build_cinder_ward.py`
+1. Open `scenes/levels/cinder_ward.tscn`, click **2D**.
+2. Move or resize blocks under `Level` (orange handles, snaps to 4 px),
+   **Ctrl+D** to duplicate one. Tick **One Way** for platforms you can jump
+   up through.
+3. Checkpoints, zone titles, rain and lighting are under `Stage/`.
+   Enemies and items are under `Enemies` and `Items`.
+4. Save (**Ctrl+S**). Godot writes `levels/cinder_ward/layout.json` from the
+   scene for you. Don't edit that file by hand any more; the Blender build
+   reads it.
+5. Rebuild the 3D background so it matches: **Project → Tools → Rebuild stage
+   3D set (Blender)**, or from a terminal
+   `blender --background --python tools/blender/build_cinder_ward.py`
    ([art-pipeline.md](art-pipeline.md#the-3d-set-blender)).
-4. Enemies, items, checkpoints and zones: enemies and items are nodes in
-   `scenes/levels/cinder_ward.tscn`; checkpoints and zone titles are in the
-   JSON.
 
 Keep jumps reachable: a full jump rises about 72 px and carries about 80 px
 sideways when landing 55 px higher.
 
-Test: `tests/cinder_ward_test.tscn`. If you added a jump the route needs,
-add it to the test's list of jumps.
+Test: `tests/cinder_ward_test.tscn` checks every jump on the route. If you
+added a jump the route needs, add it to the test's list.
 
 ## Start a new level
 
-There's only one level so far, so this hasn't been generalised yet. The
-fastest route:
-
-1. Copy `levels/cinder_ward/` to `levels/<ward>/` and trim `layout.json`.
-2. Duplicate `scenes/levels/cinder_ward.tscn`.
-3. `scripts/world/cinder_ward.gd` loads its layout from the `LAYOUT_PATH`
-   constant. Turn that into `@export_file("*.json") var layout_path` and set it
-   per scene, rather than copying the script.
-4. For a 3D set, copy `tools/blender/build_cinder_ward.py`, point it at the
-   new layout and output names, and change the `.glb` in the scene's `Set3D/Ward`.
+Follow "Making a new stage" in [stage-editing.md](stage-editing.md#making-a-new-stage):
+duplicate the scene, point the level root's `layout_path` at a new
+`levels/<ward>/layout.json`, and copy the Blender build script for a 3D
+background.
 
 ## Add a test
 

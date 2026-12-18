@@ -14,7 +14,7 @@ editor, search the class name).
 ```
 title_screen.tscn ──New Game──▶ cinder_ward.tscn
                                  ├─ Set3D (WorldEnvironment, Camera3D, the .glb set)   ← 3D, drawn behind
-                                 ├─ Level (SolidBlocks built from layout.json)          ← invisible colliders
+                                 ├─ Level (SolidBlock nodes: floors, ledges, walls)    ← invisible in game
                                  ├─ Enemies (trooper.tscn instances)
                                  ├─ Items (item_pickup.tscn instances)
                                  ├─ Hero (hero.tscn)
@@ -196,15 +196,19 @@ This is the area most likely to change soon; see the note in the
 
 `scenes/levels/cinder_ward.tscn` + `scripts/world/cinder_ward.gd`.
 
-- **`levels/cinder_ward/layout.json` is the source of truth** for solid
-  geometry. On `_ready` the level makes a `SolidBlock` (a `StaticBody2D`
-  rectangle, `scripts/world/solid_block.gd`) for every entry in `solids`.
-  They're invisible unless F1 is on. The Blender script reads the same file to
-  build the 3D set, so collision and visuals always match.
-- `layout.json` also holds `spawn`, `checkpoints`, `zones` (name, subtitle,
-  rain on/off, 2D ambient tint, shown as a title when you enter),
-  `art_zones` (which stretches get detailed 3D and which 2D foreground
-  style), `bounds` (camera limits) and the `relay` (mission end).
+- **The scene is the source of truth.** Solid blocks are `SolidBlock` nodes
+  (`scripts/world/solid_block.gd`, a `StaticBody2D` rectangle) under `Level`;
+  checkpoints, zones, art zones and camera bounds are small marker nodes under
+  `Stage/` (`scripts/world/stage/`). They draw themselves in the editor and
+  are invisible in game unless F1 is on.
+- When you save the scene, the Stage Tools editor plugin
+  (`addons/stage_tools/`) writes `levels/cinder_ward/layout.json` (path set by
+  `layout_path` on the level root). The Blender script reads that file to
+  build the 3D set, so collision and visuals line up. How to edit a stage:
+  [stage-editing.md](stage-editing.md).
+- Zones carry a name, subtitle, rain on/off and a 2D ambient tint, shown as a
+  title when you enter. Art zones pick which stretches get detailed 3D and
+  which 2D foreground style.
 - Enemies and items are normal nodes placed in the scene. They're in the
   `cinder_enemy` / `cinder_item` groups so the mission-clear screen can count them.
 - Dying waits 1.5 s, then `hero.respawn(spawn)`. R reloads the scene.

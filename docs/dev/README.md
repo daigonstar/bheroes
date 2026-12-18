@@ -29,6 +29,7 @@ that step needs.
 | [glossary.md](glossary.md) | Godot, project and git terms; learning resources |
 | **This page** | Setting up, running the game, the daily loop, where everything lives |
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
+| [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [art-pipeline.md](art-pipeline.md) | Getting art into the game: hero sheets, the tile set, the Blender set, title art, music and sounds |
 | [conventions.md](conventions.md) | The rules the project sticks to: resolution and pixels, controller support, code style, git and CI |
@@ -118,7 +119,8 @@ data/                     .tres resources: the game's numbers
   heroes/                   one HeroData per hero, with its moveset inside
   enemies/                  enemy attacks
   items/                    one EquipmentData per item (auto-loaded)
-levels/cinder_ward/layout.json   every solid shape in the level (Godot and Blender both read it)
+levels/cinder_ward/layout.json   the level's shapes, written by Godot on save, read by Blender
+addons/stage_tools/       editor plugin for visual stage editing
 assets/                   what the game loads at runtime: sheets, tiles, textures, .glb, fonts
 art_source/               source art and the .blend; Godot ignores this folder
 shaders/                  PS1 look, hit flash, beacon beam
@@ -146,6 +148,11 @@ and the open pull requests before building on these:
   the Archon Escort boss are being worked on, and are likely to bring a shared
   enemy base class. Until then, [how-to](how-to.md#add-an-enemy) explains the
   current way.
+- **Stage editing** moved from hand-edited `layout.json` to dragging nodes
+  in the Godot editor (Stage Tools plugin, [stage-editing.md](stage-editing.md)).
+  That arrives in its own pull request; until it's merged, `stage-editing.md`
+  won't exist on `main` and levels still use the old JSON workflow
+  described in [cinder_ward_blockout.md](../cinder_ward_blockout.md#change-the-level).
 - **Physics engine.** Jolt was approved but isn't switched on in
   `project.godot` yet. Godot's Jolt only covers 3D physics; the gameplay is all
   2D, so expect little to change for you.
