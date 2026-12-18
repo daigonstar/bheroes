@@ -1,6 +1,6 @@
 extends Node
 ## Headless test for the Cinder Ward blockout: the 3D set and the colliders
-## load from the shared layout, every jump on the main route and the rooftop
+## are placed in the scene and match layout.json, every jump on the main route and the rooftop
 ## route can be made, and reaching the relay clears the mission.
 ## Run:  godot --headless --path . res://tests/cinder_ward_test.tscn
 
@@ -45,6 +45,15 @@ func jump_to(start: Vector2, dir: float, land_y: float, what: String) -> void:
 	check(landed and absf(y - land_y) < 2.0, "%s (landed at %.0f, %.0f)" % [what, hero.global_position.x, y])
 
 
+## Compares two layouts, ignoring the comment line.
+func _same_layout(a: Dictionary, b: Dictionary) -> bool:
+	a = a.duplicate()
+	b = b.duplicate()
+	a.erase("comment")
+	b.erase("comment")
+	return JSON.stringify(a) == JSON.stringify(b)
+
+
 func _run() -> void:
 	level = load("res://scenes/levels/cinder_ward.tscn").instantiate()
 	add_child(level)
@@ -54,7 +63,10 @@ func _run() -> void:
 	print("Cinder Ward blockout test")
 
 	var solids: Array = level.layout["solids"]
-	check(level.get_node("Level").get_child_count() == solids.size(), "builds %d colliders from layout.json" % solids.size())
+	check(solids.size() >= 30 and level.get_node("Level").get_child_count() == solids.size(), "%d level blocks placed in the scene" % solids.size())
+	var on_disk = JSON.parse_string(FileAccess.get_file_as_string(level.layout_path))
+	var from_scene = JSON.parse_string(JSON.stringify(level.layout))
+	check(on_disk is Dictionary and _same_layout(on_disk, from_scene), "layout.json matches the scene (if not: open and save the scene, or run tools/godot/write_stage_layout.tscn)")
 	var meshes := level.find_children("*", "MeshInstance3D", true, false).size()
 	var lamps := level.find_children("*", "OmniLight3D", true, false).size()
 	check(meshes >= 20, "loads the 3D set (%d meshes)" % meshes)

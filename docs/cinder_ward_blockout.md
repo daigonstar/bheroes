@@ -22,20 +22,20 @@ Two optional climbs hide gear: over the noodle-shop awning and up the fire escap
 ## How it fits together
 
 ```
-levels/cinder_ward/layout.json        every solid shape, checkpoint and zone name
+levels/cinder_ward/layout.json        written from the scene on save, read by the Blender build
 tools/blender/build_cinder_ward.py    builds the 3D set from layout.json + set dressing
 assets/3d/cinder_ward/cinder_ward_set.glb   the built set (what Godot loads)
 assets/3d/cinder_ward/kit/*.glb       19 pieces on their own, for reuse in other wards
 art_source/blender/cinder_ward_set.blend    the set, to open in Blender
 scenes/levels/cinder_ward.tscn        the level: 3D set, hero, troopers, items, relay, UI
-scripts/world/cinder_ward.gd          colliders from layout.json, 3D camera sync, checkpoints, zone titles, rain, mission clear
+scripts/world/cinder_ward.gd          reads the stage nodes, 3D camera sync, checkpoints, zone titles, rain, mission clear
 scripts/world/ps1_set.gd              PS1 materials and lights for any imported set
 shaders/ps1_lit.gdshader, ps1_neon.gdshader   vertex-snapped, vertex-lit look
 tests/cinder_ward_test.tscn           headless test of the level and every jump on the route
 tools/godot/capture_level.gd          screenshots of the level from given positions
 ```
 
-- **One layout, two builders.** `layout.json` lists every floor, ledge and wall in game pixels (y grows downward, the street is y = 0). Godot builds invisible colliders from it and the Blender script builds the 3D geometry from the same numbers, so what you see is what you stand on.
+- **One layout, two builders.** Every floor, ledge and wall is a block node in the scene, in game pixels (y grows downward, the street is y = 0). Saving the scene writes them to `layout.json`, and the Blender script builds the 3D geometry from the same numbers, so once the set is rebuilt what you see is what you stand on.
 - **Scale.** 40 game pixels = 1 metre, so a 72 px hero is 1.8 m tall. The gameplay plane is Blender Y = 0 (Godot z = 0); scenery sits behind it at positive Blender Y.
 - **Camera.** The 3D camera follows the 2D camera and looks straight ahead from 12 m, with a field of view worked out so the z = 0 plane lines up pixel for pixel with the 2D layer. Scenery further back moves slower on its own, so the depth is real parallax.
 - **Look.** `lit` surfaces use the vertex colours with per-pixel lighting and screen-snapped vertices (the PS1 wobble). `neon` surfaces are unlit glow for signs, windows and lamps. Empties named `lamp_RRGGBB_<range>_<energy>_<n>` become omni lights in Godot. Fog and a dim moon come from the scene's `WorldEnvironment`.
@@ -75,9 +75,7 @@ The whole level now uses the tile set the same way as Noodle Street. `art_zones`
 
 ## Change the level
 
-1. Edit `levels/cinder_ward/layout.json` (move a ledge, add a crate). Kinds the Blender script knows (inside an `art_zones` stretch, the street-level kinds are built by that zone's detailed dressing instead): `street`, `wall`, `awning`, `ac`, `balcony`, `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`, `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain concrete block.
-2. Rebuild the set: `blender --background --python tools/blender/build_cinder_ward.py` (Blender 4.2 or newer), or `pip install bpy` and `python tools/blender/build_cinder_ward.py`.
-3. Back in Godot, the new `.glb` reimports by itself. Troopers and items are ordinary nodes in `cinder_ward.tscn`; move them in the editor.
+Open `scenes/levels/cinder_ward.tscn` and edit it in Godot's 2D editor: every block, checkpoint, zone and art zone is a node you can drag and resize. Saving the scene rewrites `layout.json` for the Blender build. Step by step: [docs/dev/stage-editing.md](dev/stage-editing.md).
 
 Keep jumps inside the hero's reach: a full jump rises about 72 px and carries about 80 px sideways when landing 55 px higher. The test checks every jump on the route.
 

@@ -1,19 +1,30 @@
+@tool
 class_name CinderWardLevel
 extends Node2D
-## Cinder Ward blockout: a playable 5-minute run from the noodle shop, through
-## the transformer yard and the transit tunnel, up the service shaft to the
-## Beacon relay. The solid shapes come from levels/cinder_ward/layout.json,
-## the same file the Blender script builds the 3D set from, so collision and
-## the 3D set always line up. 40 game pixels = 1 metre.
+## Cinder Ward: a playable 5-minute run from the noodle shop, through the
+## transformer yard and the transit tunnel, up the service shaft to the Beacon
+## relay. Everything about the stage's shape is placed by hand in the scene
+## (docs/dev/stage-editing.md):
+##   Level/            SolidBlock nodes, the ground and platforms
+##   Stage/            camera bounds, art zones, zone names, checkpoints
+##   Decor/            any 2D sprites you drop in
+## Saving the scene writes levels/cinder_ward/layout.json (Stage Tools
+## plugin), which the Blender script builds the 3D set from, so collision and
+## the 3D set line up once the set is rebuilt. 40 game pixels = 1 metre.
 
-const LAYOUT_PATH := "res://levels/cinder_ward/layout.json"
 const CAMERA_DISTANCE := 12.0
 const RIM := Color(0.6, 0.78, 1.0, 0.6)
 
+## Show the level blocks while playing (F1 toggles them too).
 @export var show_collision := false
+## Where saving this scene writes the layout for the Blender build.
+@export_file("*.json") var layout_path := "res://levels/cinder_ward/layout.json"
+## The Blender script that builds this stage's 3D set from layout_path.
+@export_file("*.py") var blender_script := "res://tools/blender/build_cinder_ward.py"
+@export var px_per_metre := 40.0
 
+## The stage as layout.json describes it, read from the scene's nodes.
 var layout: Dictionary
-var px_per_metre := 40.0
 var spawn := Vector2.ZERO
 var mission_cleared := false
 var elapsed := 0.0
@@ -42,15 +53,18 @@ var _ambient_target := Color.WHITE
 
 
 func _ready() -> void:
-	layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
-	px_per_metre = layout.get("px_per_metre", 40.0)
-	_build_solids()
+	# Screen-space layers (HUD, rain) would sit over the level in the editor,
+	# so they're hidden there and shown in game.
+	for layer: CanvasLayer in [$UI, $Rain]:
+		layer.visible = not Engine.is_editor_hint()
+	if Engine.is_editor_hint():
+		return
+	layout = StageLayout.collect(self, px_per_metre)
+	_find_solids()
 	_setup_camera()
 	_checkpoints = layout.get("checkpoints", [])
 	_zones = layout.get("zones", [])
-	var s: Array = layout.get("spawn", [80, 0])
-	spawn = Vector2(s[0], s[1])
-	hero.global_position = spawn
+	spawn = hero.global_position
 	hero.died.connect(_on_hero_died)
 	camera.target = hero
 	camera.snap_to_target()
@@ -75,6 +89,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	if not mission_cleared:
 		elapsed += delta
 	_sync_3d_camera()
@@ -89,6 +105,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	if event.is_action_pressed(&"reset_room"):
 		Engine.time_scale = 1.0
 		Party.reset()
@@ -104,16 +122,11 @@ func set_collision_visible(on: bool) -> void:
 		block.modulate = Color(1, 1, 1, 0.45)
 
 
-func _build_solids() -> void:
-	for s in layout.get("solids", []):
-		var block := SolidBlock.new()
-		block.name = String(s.get("id", "Solid")).to_pascal_case()
-		block.position = Vector2(s["x"], s["y"])
-		block.size = Vector2(s["w"], s["h"])
-		block.one_way = s.get("one_way", false)
-		block.visible = show_collision
-		level_root.add_child(block)
-		_blocks.append(block)
+func _find_solids() -> void:
+	for block in level_root.get_children():
+		if block is SolidBlock:
+			block.visible = show_collision
+			_blocks.append(block)
 
 
 ## Zones listed under art_zones in the layout are detailed 3D (from the
