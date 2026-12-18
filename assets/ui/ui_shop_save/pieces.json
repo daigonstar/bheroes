@@ -1,0 +1,74 @@
+{
+ "tab_buy_on": {
+  "w": 117,
+  "h": 38
+ },
+ "tab_buy_off": {
+  "w": 117,
+  "h": 38
+ },
+ "tab_sell_on": {
+  "w": 117,
+  "h": 38
+ },
+ "tab_sell_off": {
+  "w": 117,
+  "h": 38
+ },
+ "sold_out": {
+  "w": 98,
+  "h": 42
+ },
+ "price_tag": {
+  "w": 81,
+  "h": 36
+ },
+ "credit_big": {
+  "w": 52,
+  "h": 48
+ },
+ "wallet_plate": {
+  "w": 219,
+  "h": 43
+ },
+ "saved_banner": {
+  "w": 252,
+  "h": 43
+ },
+ "save_card": {
+  "w": 219,
+  "h": 87
+ },
+ "save_terminal_1": {
+  "w": 33,
+  "h": 57
+ },
+ "save_terminal_2": {
+  "w": 33,
+  "h": 56
+ },
+ "save_terminal_3": {
+  "w": 33,
+  "h": 57
+ },
+ "save_terminal_4": {
+  "w": 33,
+  "h": 56
+ },
+ "save_spin_1": {
+  "w": 20,
+  "h": 22
+ },
+ "save_spin_2": {
+  "w": 19,
+  "h": 22
+ },
+ "save_spin_3": {
+  "w": 19,
+  "h": 22
+ },
+ "save_spin_4": {
+  "w": 19,
+  "h": 22
+ }
+}

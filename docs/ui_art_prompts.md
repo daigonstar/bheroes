@@ -10,6 +10,10 @@ Right now the game draws all of this with plain rectangles and the default
 font (`scripts/ui/hud.gd`, `equip_menu.gd`, `boss_bar.gd`,
 `damage_number.gd`). These sheets replace that look.
 
+## Sheets done so far
+
+`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make: `ui_menu`, `ui_dialogue`, `ui_boss` and the per-hero dialogue portraits.
+
 ## How to run them
 
 1. Paste the **Style block** first, then the sheet's **Layout block**.

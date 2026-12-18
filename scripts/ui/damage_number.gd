@@ -1,16 +1,43 @@
 extends Label
-## Floating damage number that rises and fades.
+## Floating damage number that rises and fades. Uses the pixel digits from
+## assets/ui/ui_numbers/ (strip_<style>.png, 12 cells of 16 px: 0-9 + -) when
+## they exist; otherwise it falls back to the plain font.
+
+const STRIP_DIR := "res://assets/ui/ui_numbers/"
+const CELL := 16
+const ADVANCE := 11
 
 var _t := 0.0
+var _digits := ""
+var _strip: Texture2D
 
 
-func setup(amount: int, color: Color) -> void:
+## style: "normal", "crit", "hurt" (damage to the hero), "heal" or "guard".
+## Left empty, a red-ish colour means "hurt" and anything else "normal".
+func setup(amount: int, color: Color, style: String = "") -> void:
+	z_index = 30
+	if style == "":
+		style = "hurt" if color.r > 0.9 and color.g < 0.6 else "normal"
+	var path := STRIP_DIR + "strip_%s.png" % style
+	if ResourceLoader.exists(path):
+		_strip = load(path) as Texture2D
+		_digits = str(amount)
+		text = ""
+		position -= Vector2(_digits.length() * ADVANCE / 2.0, 14)
+		return
 	text = str(amount)
 	modulate = color
-	z_index = 30
 	add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.08))
 	add_theme_constant_override("outline_size", 2)
 	position -= Vector2(8, 8)
+
+
+func _draw() -> void:
+	if _strip == null:
+		return
+	for i in _digits.length():
+		var cell := int(_digits[i])
+		draw_texture_rect_region(_strip, Rect2(i * ADVANCE, 0, CELL, CELL), Rect2(cell * CELL, 0, CELL, CELL))
 
 
 func _process(delta: float) -> void:

@@ -1,0 +1,50 @@
+{
+ "renji_normal": {
+  "w": 31,
+  "h": 31
+ },
+ "renji_hurt": {
+  "w": 31,
+  "h": 31
+ },
+ "renji_down": {
+  "w": 31,
+  "h": 31
+ },
+ "renji_super": {
+  "w": 31,
+  "h": 31
+ },
+ "sakura_normal": {
+  "w": 31,
+  "h": 31
+ },
+ "sakura_hurt": {
+  "w": 31,
+  "h": 31
+ },
+ "sakura_down": {
+  "w": 31,
+  "h": 31
+ },
+ "sakura_super": {
+  "w": 31,
+  "h": 31
+ },
+ "ignis_normal": {
+  "w": 31,
+  "h": 31
+ },
+ "ignis_hurt": {
+  "w": 31,
+  "h": 31
+ },
+ "ignis_down": {
+  "w": 31,
+  "h": 31
+ },
+ "ignis_super": {
+  "w": 31,
+  "h": 31
+ }
+}
