@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://wrmgy6vtft3f"]
 
-[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_8ssjd"]
-[ext_resource type="Texture2D" path="res://assets/heroes/renji/portrait.png" id="2_58xd6"]
-[ext_resource type="Script" path="res://scripts/heroes/hero_data.gd" id="3_4jlsk"]
+[ext_resource type="Script" uid="uid://y7uocxsxc14t" path="res://scripts/combat/attack_data.gd" id="1_8ssjd"]
+[ext_resource type="Texture2D" uid="uid://c8oseph88pd25" path="res://assets/heroes/renji/portrait.png" id="2_58xd6"]
+[ext_resource type="Script" uid="uid://ga0v8enfym85" path="res://scripts/heroes/hero_data.gd" id="3_4jlsk"]
 
 [sub_resource type="Resource" id="Resource_m3yrm"]
 resource_name = "light"
