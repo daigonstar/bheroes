@@ -167,6 +167,8 @@ func _physics_process(delta: float) -> void:
 		State.ACTION:
 			_apply_gravity(delta)
 			velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
+			if sprite.animation != _action_anim or not sprite.is_playing():
+				_enter(State.MOVE)  # never get stuck if the action anim was replaced
 			if _counter_time > 0.0 and input.just_pressed(&"attack_light") and hero.counter_move != &"":
 				_counter_time = 0.0
 				_try_attack(hero.counter_move)
@@ -286,6 +288,8 @@ func _state_move(delta: float) -> void:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
 			GameFeel.spark(get_parent(), global_position + Vector2(0, -24), hero.accent, 24)
+			if state != State.MOVE:  # the new hero is tagging in; don't play over it
+				return
 	if not on_floor and velocity.y > 0.0 and _try_grab_ledge(axis):
 		return
 

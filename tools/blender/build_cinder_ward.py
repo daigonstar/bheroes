@@ -37,6 +37,8 @@ LAYOUT = os.path.join(ROOT, "levels", "cinder_ward", "layout.json")
 OUT_DIR = os.path.join(ROOT, "assets", "3d", "cinder_ward")
 KIT_DIR = os.path.join(OUT_DIR, "kit")
 BLEND_DIR = os.path.join(ROOT, "art_source", "blender")
+# Where the Beacon relay stands (game pixels); main() reads it from the layout.
+RELAY = {"x": 6150, "y": -235}
 
 PPM = 40.0
 FY = 2.5  # facade line: building fronts sit this far behind the gameplay plane
@@ -973,7 +975,7 @@ def dress_shaft_and_exit(b):
     water_tank(b, 141.0, Z(-235), 4.5)
     for ax in (146.0, 149.0):
         b.box(ax, ax + 1.4, 3.0, 4.2, Z(-235), Z(-235) + 1.1, C["steel"])
-    relay_mast(b, X(6150), Z(-235))
+    relay_mast(b, X(RELAY["x"]), Z(RELAY["y"]))
     neon_sign(b, 156.0, Z(-235) + 1.5, 0.8, 3.0, "n_cyan", y=5.5)
     building(b, 136.0, 170.0, 10.0, C["far2"], y=40.0, ac=False, lit=0.3)
 
@@ -1211,10 +1213,10 @@ def dress_rooftop3d(b):
     for x, piece, sc in ((139.0, "antenna_b", 2.2), (147.0, "dish_b", 1.2), (157.5, "antenna_a", 2.6),
                          (159.0, "radar", 1.1), (143.6, "dish_a", 1.1)):
         card_at(b, piece, x, zr, 4.0, scale=sc)
-    relay_mast(b, X(6150), zr)
+    relay_mast(b, X(RELAY["x"]), zr)
     for dx, piece, hexcol_ in ((-2.2, "coil_cyan", "3ff0ff"), (2.2, "coil_pink", "ff5cb8")):
-        card_at(b, piece, X(6150) + dx, zr, 1.4, scale=1.0, mode="glow")
-        b.lamp(X(6150) + dx, 0.6, zr + 1.0, hexcol_, 5.0, 1.0)
+        card_at(b, piece, X(RELAY["x"]) + dx, zr, 1.4, scale=1.0, mode="glow")
+        b.lamp(X(RELAY["x"]) + dx, 0.6, zr + 1.0, hexcol_, 5.0, 1.0)
     card_at(b, "beacons_red", 155.0, zr + 3.6, 5.4, scale=0.7, mode="glow")
     neon_sign(b, 156.0, zr + 1.5, 0.8, 3.0, "n_cyan", y=5.5)
     building(b, 136.0, 170.0, 10.0, C["far2"], y=40.0, ac=False, lit=0.3)
@@ -1306,6 +1308,7 @@ def main():
         return
     with open(LAYOUT) as f:
         layout = json.load(f)
+    RELAY.update(layout.get("relay", {}))
 
     clear_scene()
     mats = make_materials()

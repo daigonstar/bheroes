@@ -9,11 +9,17 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="8_pickup"]
 [ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="9_menu"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="10_riot"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="11_drone"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="12_bruiser"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="13_hollow"]
-[ext_resource type="Script" path="res://scripts/enemies/archon_escort.gd" id="14_boss"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="10_solid"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_bounds.gd" id="11_bounds"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_art_zone.gd" id="12_art"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_zone.gd" id="13_zone"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="14_cp"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="20_riot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="21_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="22_bruiser"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="23_hollow"]
+[ext_resource type="Script" path="res://scripts/enemies/archon_escort.gd" id="24_boss"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_boss_arena.gd" id="25_arena"]
 
 [sub_resource type="Environment" id="Environment_rain"]
 background_mode = 1
@@ -60,13 +66,331 @@ script = ExtResource("2_set")
 
 [node name="Level" type="Node2D" parent="."]
 
+[node name="Street" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, 0)
+script = ExtResource("10_solid")
+size = Vector2(3384, 400)
+kind = "street"
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -800)
+script = ExtResource("10_solid")
+size = Vector2(64, 800)
+kind = "wall"
+
+[node name="NoodleAwning" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -60)
+script = ExtResource("10_solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "awning"
+
+[node name="AcUnit" type="StaticBody2D" parent="Level"]
+position = Vector2(590, -112)
+script = ExtResource("10_solid")
+size = Vector2(50, 24)
+kind = "ac"
+
+[node name="FireEscape1" type="StaticBody2D" parent="Level"]
+position = Vector2(700, -140)
+script = ExtResource("10_solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "balcony"
+
+[node name="FireEscape2" type="StaticBody2D" parent="Level"]
+position = Vector2(760, -200)
+script = ExtResource("10_solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "balcony"
+
+[node name="Skybridge" type="StaticBody2D" parent="Level"]
+position = Vector2(900, -258)
+script = ExtResource("10_solid")
+size = Vector2(520, 12)
+one_way = true
+kind = "skybridge"
+
+[node name="Dumpster" type="StaticBody2D" parent="Level"]
+position = Vector2(1000, -40)
+script = ExtResource("10_solid")
+size = Vector2(60, 40)
+kind = "dumpster"
+
+[node name="Transformer1" type="StaticBody2D" parent="Level"]
+position = Vector2(1720, -56)
+script = ExtResource("10_solid")
+size = Vector2(80, 56)
+kind = "transformer"
+
+[node name="Crate1" type="StaticBody2D" parent="Level"]
+position = Vector2(1960, -36)
+script = ExtResource("10_solid")
+size = Vector2(50, 36)
+kind = "crate"
+
+[node name="Transformer2" type="StaticBody2D" parent="Level"]
+position = Vector2(2080, -48)
+script = ExtResource("10_solid")
+size = Vector2(120, 48)
+kind = "transformer"
+
+[node name="PipeBridge" type="StaticBody2D" parent="Level"]
+position = Vector2(2230, -100)
+script = ExtResource("10_solid")
+size = Vector2(100, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Gantry" type="StaticBody2D" parent="Level"]
+position = Vector2(2380, -150)
+script = ExtResource("10_solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Crate2" type="StaticBody2D" parent="Level"]
+position = Vector2(2700, -36)
+script = ExtResource("10_solid")
+size = Vector2(50, 36)
+kind = "crate"
+
+[node name="Step1" type="StaticBody2D" parent="Level"]
+position = Vector2(3320, 50)
+script = ExtResource("10_solid")
+size = Vector2(120, 350)
+kind = "step"
+
+[node name="Step2" type="StaticBody2D" parent="Level"]
+position = Vector2(3440, 100)
+script = ExtResource("10_solid")
+size = Vector2(120, 300)
+kind = "step"
+
+[node name="TunnelFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(3560, 150)
+script = ExtResource("10_solid")
+size = Vector2(1920, 250)
+kind = "tunnel_floor"
+
+[node name="TunnelCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(3700, -400)
+script = ExtResource("10_solid")
+size = Vector2(1500, 290)
+kind = "ceiling"
+
+[node name="MaintenanceLedge" type="StaticBody2D" parent="Level"]
+position = Vector2(3900, 95)
+script = ExtResource("10_solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="VanWreck" type="StaticBody2D" parent="Level"]
+position = Vector2(4500, 90)
+script = ExtResource("10_solid")
+size = Vector2(180, 60)
+kind = "van"
+live = true
+
+[node name="SignalLedge" type="StaticBody2D" parent="Level"]
+position = Vector2(4880, 95)
+script = ExtResource("10_solid")
+size = Vector2(100, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="ShaftWall" type="StaticBody2D" parent="Level"]
+position = Vector2(5170, -700)
+script = ExtResource("10_solid")
+size = Vector2(30, 590)
+kind = "wall"
+
+[node name="Shaft1" type="StaticBody2D" parent="Level"]
+position = Vector2(5210, 95)
+script = ExtResource("10_solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Shaft2" type="StaticBody2D" parent="Level"]
+position = Vector2(5360, 40)
+script = ExtResource("10_solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Shaft3" type="StaticBody2D" parent="Level"]
+position = Vector2(5210, -15)
+script = ExtResource("10_solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Shaft4" type="StaticBody2D" parent="Level"]
+position = Vector2(5360, -70)
+script = ExtResource("10_solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Shaft5" type="StaticBody2D" parent="Level"]
+position = Vector2(5210, -125)
+script = ExtResource("10_solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="Shaft6" type="StaticBody2D" parent="Level"]
+position = Vector2(5360, -180)
+script = ExtResource("10_solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="ExitRooftop" type="StaticBody2D" parent="Level"]
+position = Vector2(5480, -235)
+script = ExtResource("10_solid")
+size = Vector2(984, 635)
+kind = "rooftop"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(6400, -900)
+script = ExtResource("10_solid")
+size = Vector2(64, 665)
+kind = "wall"
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Bounds" type="Node2D" parent="Stage"]
+position = Vector2(0, -700)
+script = ExtResource("11_bounds")
+size = Vector2(6400, 960)
+
+[node name="ArtZones" type="Node2D" parent="Stage"]
+
+[node name="Street" type="Node2D" parent="Stage/ArtZones"]
+position = Vector2(-64, 0)
+script = ExtResource("12_art")
+style = "street"
+width = 1564.0
+
+[node name="Yard" type="Node2D" parent="Stage/ArtZones"]
+position = Vector2(1500, 0)
+script = ExtResource("12_art")
+style = "yard"
+width = 1500.0
+
+[node name="Tunnel" type="Node2D" parent="Stage/ArtZones"]
+position = Vector2(3000, 150)
+script = ExtResource("12_art")
+style = "tunnel"
+width = 2480.0
+
+[node name="Rooftop" type="Node2D" parent="Stage/ArtZones"]
+position = Vector2(5480, -235)
+script = ExtResource("12_art")
+style = "rooftop"
+width = 984.0
+
+[node name="Zones" type="Node2D" parent="Stage"]
+
+[node name="NoodleStreet" type="Node2D" parent="Stage/Zones"]
+position = Vector2(0, -120)
+script = ExtResource("13_zone")
+title = "Cinder-Ward"
+subtitle = "Noodle Street"
+rain = true
+ambient = Color(0.368627, 0.345098, 0.501961, 1)
+
+[node name="TransformerYard" type="Node2D" parent="Stage/Zones"]
+position = Vector2(1500, -120)
+script = ExtResource("13_zone")
+title = "Sector 4"
+subtitle = "Transformer Yard"
+rain = true
+ambient = Color(0.392157, 0.392157, 0.517647, 1)
+
+[node name="CourierLine" type="Node2D" parent="Stage/Zones"]
+position = Vector2(3000, -120)
+script = ExtResource("13_zone")
+title = "Transit Tunnel"
+subtitle = "Courier line"
+rain = true
+ambient = Color(0.368627, 0.345098, 0.501961, 1)
+
+[node name="TunnelDark" type="Node2D" parent="Stage/Zones"]
+position = Vector2(3700, -120)
+script = ExtResource("13_zone")
+title = ""
+subtitle = ""
+rain = false
+ambient = Color(0.431373, 0.360784, 0.321569, 1)
+
+[node name="ServiceShaft" type="Node2D" parent="Stage/Zones"]
+position = Vector2(5200, -120)
+script = ExtResource("13_zone")
+title = "Service Shaft"
+subtitle = ""
+rain = false
+ambient = Color(0.352941, 0.392157, 0.439216, 1)
+
+[node name="BeaconRelay" type="Node2D" parent="Stage/Zones"]
+position = Vector2(5480, -120)
+script = ExtResource("13_zone")
+title = "Tunnel Exit"
+subtitle = "Beacon relay"
+rain = true
+ambient = Color(0.368627, 0.345098, 0.501961, 1)
+
+[node name="BossArena" type="Node2D" parent="Stage"]
+position = Vector2(3740, 150)
+script = ExtResource("25_arena")
+width = 1260.0
+trigger_offset = 160.0
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Checkpoint1" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(80, 0)
+script = ExtResource("14_cp")
+trigger_offset = -80.0
+
+[node name="Checkpoint2" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1540, 0)
+script = ExtResource("14_cp")
+trigger_offset = -40.0
+
+[node name="Checkpoint3" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3040, 0)
+script = ExtResource("14_cp")
+trigger_offset = -40.0
+
+[node name="Checkpoint4" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3780, 150)
+script = ExtResource("14_cp")
+trigger_offset = -20.0
+
+[node name="Checkpoint5" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(5250, 150)
+script = ExtResource("14_cp")
+trigger_offset = -50.0
+
+[node name="Checkpoint6" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(5540, -235)
+script = ExtResource("14_cp")
+trigger_offset = -40.0
+
+[node name="Decor" type="Node2D" parent="."]
+
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="StreetTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
 position = Vector2(880, 0)
 respawn_time = -1.0
 aegis_max = 24
-[node name="StreetDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("11_drone")]
+[node name="StreetDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
 position = Vector2(1150, -110)
 
 [node name="StreetTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
@@ -79,7 +403,7 @@ position = Vector2(1900, 0)
 respawn_time = -1.0
 rifle = true
 sight_range = 280.0
-[node name="YardDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("11_drone")]
+[node name="YardDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
 position = Vector2(2150, -120)
 
 [node name="YardTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
@@ -87,7 +411,7 @@ position = Vector2(2350, 0)
 respawn_time = -1.0
 aegis_max = 24
 drop_item = &"kindred_ring"
-[node name="YardDrone2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("11_drone")]
+[node name="YardDrone2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
 position = Vector2(2560, -140)
 
 [node name="YardTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
@@ -99,16 +423,16 @@ position = Vector2(3100, 0)
 respawn_time = -1.0
 rifle = true
 sight_range = 280.0
-[node name="MouthRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("10_riot")]
+[node name="MouthRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("20_riot")]
 position = Vector2(3240, 0)
 
-[node name="TunnelBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("12_bruiser")]
+[node name="TunnelBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("22_bruiser")]
 position = Vector2(3640, 150)
 
-[node name="ShaftDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("11_drone")]
+[node name="ShaftDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
 position = Vector2(5300, -40)
 
-[node name="RoofRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("10_riot")]
+[node name="RoofRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("20_riot")]
 position = Vector2(5800, -235)
 
 [node name="RoofTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
@@ -118,33 +442,33 @@ rifle = true
 sight_range = 280.0
 [node name="Hollows" type="Node2D" parent="."]
 
-[node name="NoodleHollow1" parent="Hollows" instance=ExtResource("13_hollow")]
+[node name="NoodleHollow1" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(455, 0)
 line = "—don't forget your umbrella, it's going to—"
 
-[node name="NoodleHollow2" parent="Hollows" instance=ExtResource("13_hollow")]
+[node name="NoodleHollow2" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(510, 0)
 line = "—two bowls, extra egg, she always wants extra—"
 anim = &"idle_b"
 face_left = true
 
-[node name="NoodleHollow3" parent="Hollows" instance=ExtResource("13_hollow")]
+[node name="NoodleHollow3" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(338, 0)
 line = "—I'll be home before the lights go out, I prom—"
 
-[node name="YardHollow" parent="Hollows" instance=ExtResource("13_hollow")]
+[node name="YardHollow" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(1620, 0)
 line = "—shift starts at six. Shift starts at six. Shift—"
 anim = &"idle_c"
 face_left = true
 
-[node name="MouthHollow" parent="Hollows" instance=ExtResource("13_hollow")]
+[node name="MouthHollow" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(3020, 0)
 line = "—is anyone there? The trains stopped, is any—"
 anim = &"idle_b"
 
 [node name="ArchonEscort" type="Node2D" parent="."]
-script = ExtResource("14_boss")
+script = ExtResource("24_boss")
 
 [node name="Items" type="Node2D" parent="."]
 
@@ -216,6 +540,7 @@ theme_override_constants/outline_size = 2
 horizontal_alignment = 1
 
 [node name="ClearPanel" type="ColorRect" parent="UI"]
+visible = false
 offset_left = 190.0
 offset_top = 90.0
 offset_right = 450.0
