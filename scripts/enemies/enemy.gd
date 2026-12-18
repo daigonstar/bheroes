@@ -19,6 +19,8 @@ const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
 const GRAVITY := 1000.0
 const AEGIS_COLOR := Color(0.35, 0.95, 1.0)
 const UNBLOCKABLE_COLOR := Color(1.0, 0.25, 0.2)
+## Attackers closer than this (px, sideways) count as straight above.
+const AEGIS_DEAD_ZONE := 6.0
 ## Animations a placeholder sheet may lack, and what to play instead.
 const FALLBACK := {
 	&"stagger": &"hurt", &"guard": &"block", &"run": &"walk", &"shoot": &"attack",
@@ -290,12 +292,24 @@ func aegis_up() -> bool:
 	return aegis_max > 0 and aegis_hp > 0 and aegis_raised and state != State.DEAD
 
 
+## Whether a hit lands on the Aegis wall's side. Decided by where the attacker
+## is, not which way they face, so a hero who jumps over the wall and swings
+## down on the enemy's back gets through even while still facing forward.
+## Only when the attacker is right on top of the enemy (or unknown) does the
+## swing's direction decide.
+func hit_from_front(hit: HitInfo) -> bool:
+	if hit.source and is_instance_valid(hit.source):
+		var dx := hit.source.global_position.x - global_position.x
+		if absf(dx) > AEGIS_DEAD_ZONE:
+			return signf(dx) == float(facing)
+	return hit.facing == 0 or hit.facing == -facing
+
+
 func take_hit(hit: HitInfo) -> bool:
 	if state == State.DEAD:
 		return false
 	_since_hit = 0.0
-	var front := hit.facing == 0 or hit.facing == -facing
-	if aegis_up() and (front or not aegis_front_only):
+	if aegis_up() and (not aegis_front_only or hit_from_front(hit)):
 		if hit.breaks_aegis:
 			break_aegis()
 		else:

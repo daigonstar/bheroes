@@ -1,10 +1,15 @@
 class_name MagVan
 extends Node2D
-## Phase 1 of the Archon Escort: the armoured mag-van, a real-time 3D model
-## (the Blender kit's mag_van.glb) driven along the rail tunnel by this node.
+## Phase 1 of the Archon Escort: the armoured grav truck (the "mag-van"), a
+## real-time 3D model (the Blender kit's mag_van.glb) driven along the rail
+## tunnel by this node. It floats on four grav pods: the body bobs, the pods
+## throw cyan light and a shimmering lift field onto the floor, and the field
+## flares when it revs and rams.
 ##
 ## Its weak point is the Aegis projector on the roof. A Phase-Weave dome
-## covers it: Flame Dash (or any hit that breaks Aegis) knocks the dome down
+## covers it, and the dome's hurtbox is the dome you see (a half-disc sitting
+## on the roof, see dome_polygon()); with the dome down only the projector
+## itself can be hit. The dome: Flame Dash (or any hit that breaks Aegis) knocks the dome down
 ## for a few seconds, and so does ramming the tunnel's end. While it's down,
 ## hit the projector, from the roof (it's a one-way platform) or with a
 ## launcher from the ground.
@@ -28,6 +33,8 @@ signal hp_changed(value: int, max_value: int)
 enum Mode { OFF, ARRIVE, CRUISE, REV, RAM, STUNNED, CRASH, WRECK }
 
 const VAN_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van.glb")
+## The same truck with its grav pods dead and grounded, for the wreck.
+const WRECK_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van_wreck.glb")
 const TURRET_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van_turret.glb")
 const BARREL_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van_barrel.glb")
 ## Where the turret sits on the kit van (metres, model space), and where the
@@ -39,6 +46,18 @@ const LAYER_PLATFORM := 1 << 5
 const PX_PER_M := 40.0
 const LENGTH := 180.0
 const HEIGHT := 70.0
+## The Aegis dome: a half-disc on the roof around the projector (px).
+const DOME_RADIUS := 44.0
+const DOME_SEGMENTS := 12
+## The bare projector (pylon + gem) once the dome is down (px).
+const PROJECTOR_SIZE := Vector2(26, 42)
+## Grav pods under the body: distance from the nose (px), as in the kit model.
+const POD_X := [30.0, 150.0]
+## Height of the pods' emitters above the floor (px).
+const POD_BOTTOM := 13.0
+## How far the hover bob moves the 3D body (m) and how fast.
+const BOB_HEIGHT := 0.05
+const BOB_SPEED := 3.2
 
 @export var projector_max := 90
 @export var cruise_speed := 70.0
@@ -52,9 +71,14 @@ var mode := Mode.OFF
 ## Front faces this way (-1: left, like the wreck in the layout).
 var dir := -1
 var projector_hp := 90
-var field_up := true
+var field_up := true:
+	set(value):
+		field_up = value
+		_update_hurt_shape()
 var turret_alive := true
 var model: Node3D
+## The truck body inside model (swapped for the wreck body when it crashes).
+var body_model: Node3D
 var set_root: Node3D
 
 var _t := 0.0
@@ -75,6 +99,9 @@ var _muzzle_flash: MeshInstance3D
 var _muzzle_time := 0.0
 var _dressed: Ps1Set
 var _light_2d: PointLight2D
+var _grav_light: PointLight2D
+var _hurt_shape: CollisionShape2D
+var _shape_dome := false
 var _roof: AnimatableBody2D
 var _hurtbox: Hurtbox
 
@@ -85,13 +112,14 @@ func _ready() -> void:
 	_build_roof()
 	_build_hurtbox()
 	_build_light_2d()
+	_build_grav_light()
 	if set_root:
 		var dressed := Ps1Set.new()
 		dressed.name = "BossVan"
 		set_root.add_child(dressed)
-		model = VAN_SCENE.instantiate()
-		dressed.add_child(model)
-		dressed._dress(model)
+		body_model = VAN_SCENE.instantiate()
+		dressed.add_child(body_model)
+		dressed._dress(body_model)
 		model = dressed
 		_headlight = OmniLight3D.new()
 		_headlight.light_color = Color(0.9, 0.95, 1.0)
@@ -249,13 +277,100 @@ func _build_hurtbox() -> void:
 	_hurtbox.collision_layer = Combat.LAYER_ENEMY_HURTBOX
 	_hurtbox.collision_mask = 0
 	_hurtbox.monitoring = false
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(34, 34)
-	shape.shape = rect
-	_hurtbox.add_child(shape)
+	_hurt_shape = CollisionShape2D.new()
+	_hurtbox.add_child(_hurt_shape)
 	add_child(_hurtbox)
 	_place_projector()
+
+
+## The dome's outline around its own centre (the projector's foot on the
+## roof), flat side down. Used for both the hurtbox and the drawing, so what
+## you see is what you hit.
+static func dome_polygon(radius := DOME_RADIUS) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for i in DOME_SEGMENTS + 1:
+		var a := PI + PI * float(i) / float(DOME_SEGMENTS)
+		pts.append(Vector2(cos(a), sin(a)) * radius)
+	return pts
+
+
+## Swap the hurtbox between the whole dome (field up) and the bare projector.
+func _update_hurt_shape() -> void:
+	if not is_instance_valid(_hurt_shape):
+		return
+	if field_up == _shape_dome and _hurt_shape.shape != null:
+		return
+	_shape_dome = field_up
+	if field_up:
+		var poly := ConvexPolygonShape2D.new()
+		poly.points = dome_polygon()
+		_hurt_shape.shape = poly
+		_hurt_shape.position = Vector2.ZERO
+	else:
+		var rect := RectangleShape2D.new()
+		rect.size = PROJECTOR_SIZE
+		_hurt_shape.shape = rect
+		_hurt_shape.position = Vector2(0, -PROJECTOR_SIZE.y / 2.0)
+
+
+## The hurtbox in level coordinates, as a polygon (for tests and debug draw).
+func hurt_polygon() -> PackedVector2Array:
+	var out := PackedVector2Array()
+	if not is_instance_valid(_hurt_shape) or _hurt_shape.shape == null:
+		return out
+	var xf := _hurt_shape.global_transform
+	if _hurt_shape.shape is ConvexPolygonShape2D:
+		for p in (_hurt_shape.shape as ConvexPolygonShape2D).points:
+			out.append(xf * p)
+	else:
+		var r := (_hurt_shape.shape as RectangleShape2D).size / 2.0
+		for p in [Vector2(-r.x, -r.y), Vector2(r.x, -r.y), Vector2(r.x, r.y), Vector2(-r.x, r.y)]:
+			out.append(xf * p)
+	return out
+
+
+## Cyan wash on the floor under the grav pods.
+func _build_grav_light() -> void:
+	var grad := Gradient.new()
+	grad.set_color(0, Color(1, 1, 1, 1))
+	grad.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 128
+	tex.height = 32
+	_grav_light = PointLight2D.new()
+	_grav_light.name = "GravGlow"
+	_grav_light.texture = tex
+	_grav_light.texture_scale = 2.4
+	_grav_light.color = Color(0.35, 0.95, 1.0)
+	_grav_light.energy = 0.7
+	_grav_light.position = Vector2(0, -4)
+	add_child(_grav_light)
+
+
+## Local x of each grav pod (front pod first).
+func pod_xs() -> Array[float]:
+	var out: Array[float] = []
+	for px in POD_X:
+		out.append(dir * (LENGTH / 2.0 - px))
+	return out
+
+
+## How hard the grav field is pushing, 0..1 (flares on rev and ram).
+func grav_power() -> float:
+	match mode:
+		Mode.OFF, Mode.WRECK:
+			return 0.0
+		Mode.CRASH:
+			return clampf(1.0 - _t / 1.2, 0.0, 1.0) * (0.5 + 0.5 * float(int(_t * 14.0) % 2))
+		Mode.REV, Mode.RAM:
+			return 1.0
+		Mode.STUNNED:
+			return 0.35 + 0.25 * float(int(_t * 9.0) % 2)
+	return 0.6
 
 
 func _build_light_2d() -> void:
@@ -277,10 +392,10 @@ func _build_light_2d() -> void:
 	add_child(_light_2d)
 
 
-## The projector sits on the front half of the roof, where the kit model
-## has its violet gem (30% back from the nose).
+## The projector's foot sits on the front half of the roof, where the kit
+## model has its violet gem (30% back from the nose). The dome rests here.
 func _projector_local() -> Vector2:
-	return Vector2(dir * LENGTH * 0.2, -HEIGHT - 18.0)
+	return Vector2(dir * LENGTH * 0.2, -HEIGHT)
 
 
 ## The roof turret, just behind the middle.
@@ -290,6 +405,7 @@ func turret_local() -> Vector2:
 
 func _place_projector() -> void:
 	_hurtbox.position = _projector_local()
+	_update_hurt_shape()
 	if _light_2d:
 		_light_2d.position = Vector2(dir * (LENGTH / 2.0 + 90.0), -24)
 
@@ -324,6 +440,10 @@ func _physics_process(delta: float) -> void:
 		_field_timer -= delta
 		if _field_timer <= 0.0 and mode != Mode.STUNNED:
 			field_up = true
+	_update_hurt_shape()
+	if _grav_light:
+		_grav_light.position.x = 0.0
+		_grav_light.energy = 0.25 + 0.9 * grav_power() + 0.06 * sin(_t * 17.0)
 	_aim_turret(delta)
 	if not turret_alive and mode not in [Mode.OFF, Mode.WRECK] and randf() < 0.08:
 		GameFeel.spark(get_parent(), turret_point(), Color(1, 0.7, 0.4), 2)
@@ -385,6 +505,8 @@ func _physics_process(delta: float) -> void:
 func _enter(m: Mode) -> void:
 	mode = m
 	_t = 0.0
+	if m == Mode.WRECK:
+		_use_wreck_model()
 	if m == Mode.CRUISE:
 		_cruise_target = randf_range(min_x + 60.0, max_x - 60.0)
 		dir = 1 if _cruise_target > global_position.x else -1
@@ -475,7 +597,7 @@ func cut_turret() -> void:
 func take_hit(hit: HitInfo) -> bool:
 	if mode in [Mode.OFF, Mode.ARRIVE, Mode.CRASH, Mode.WRECK]:
 		return false
-	var at := global_position + _projector_local()
+	var at := global_position + _projector_local() + Vector2(0, -PROJECTOR_SIZE.y * 0.6)
 	if field_up:
 		if hit.breaks_aegis:
 			field_up = false
@@ -497,7 +619,7 @@ func take_hit(hit: HitInfo) -> bool:
 
 
 func _destroyed() -> void:
-	AttackFx.impact(get_parent(), global_position + _projector_local(), Color(0.8, 0.5, 1.0), 60)
+	AttackFx.impact(get_parent(), global_position + _projector_local() + Vector2(0, -PROJECTOR_SIZE.y * 0.6), Color(0.8, 0.5, 1.0), 60)
 	GameFeel.shake(6.0, 0.5)
 	GameFeel.hitstop(0.2)
 	turret_alive = false
@@ -515,6 +637,29 @@ func crash_to(center_x: float) -> void:
 	_enter(Mode.CRASH)
 
 
+## Grav pods die: swap the body for the grounded wreck (turret pieces stay).
+func _use_wreck_model() -> void:
+	if not is_instance_valid(_dressed) or not is_instance_valid(body_model):
+		return
+	if body_model.scene_file_path == WRECK_SCENE.resource_path:
+		return
+	var wreck := WRECK_SCENE.instantiate()
+	wreck.name = "WreckBody"
+	_dressed.add_child(wreck)
+	_dressed._dress(wreck)
+	body_model.queue_free()
+	body_model = wreck
+
+
+## The body's hover bob (m) right now.
+func hover_offset() -> float:
+	return BOB_HEIGHT * sin(_t_total() * BOB_SPEED)
+
+
+func _t_total() -> float:
+	return float(Engine.get_physics_frames()) / float(Engine.physics_ticks_per_second)
+
+
 func _sync_model() -> void:
 	if not is_instance_valid(model):
 		return
@@ -526,6 +671,11 @@ func _sync_model() -> void:
 		model.rotation.z = deg_to_rad(-2.0)
 	if mode == Mode.STUNNED:
 		model.position.y += sin(_t * 40.0) * 0.01
+	elif mode not in [Mode.OFF, Mode.WRECK, Mode.CRASH]:
+		# Floating on the grav pods: a slow bob, nose dipping into a ram.
+		model.position.y += hover_offset()
+		if mode == Mode.RAM or mode == Mode.REV:
+			model.rotation.z = deg_to_rad(1.5) * (1.0 if mode == Mode.RAM else sin(_t * 30.0) * 0.5)
 	if _headlight:
 		_headlight.position = Vector3(-1.2, 0.7, -0.6)
 
@@ -533,14 +683,61 @@ func _sync_model() -> void:
 func _draw() -> void:
 	if mode in [Mode.OFF, Mode.CRASH, Mode.WRECK]:
 		return
+	_draw_grav_field()
 	var p := _projector_local()
 	if field_up:
-		var a := 0.25 + 0.5 * _flash + 0.08 * sin(_t * 6.0)
-		draw_arc(p, 26.0, PI, TAU, 12, Color(Enemy.AEGIS_COLOR, a), 2.0)
-		draw_arc(p, 22.0, PI, TAU, 6, Color(Enemy.AEGIS_COLOR, a * 0.6), 1.0)
+		_draw_dome(p)
 	elif mode != Mode.STUNNED or int(_t * 8.0) % 2 == 0:
-		draw_circle(p, 5.0 + 2.0 * sin(_t * 12.0), Color(0.8, 0.5, 1.0, 0.8 + 0.2 * _flash))
+		draw_circle(p + Vector2(0, -PROJECTOR_SIZE.y * 0.65), 5.0 + 2.0 * sin(_t * 12.0), Color(0.8, 0.5, 1.0, 0.8 + 0.2 * _flash))
+	if Combat.debug_draw:
+		var poly := hurt_polygon()
+		for i in poly.size():
+			draw_line(poly[i] - global_position, poly[(i + 1) % poly.size()] - global_position, Color(1, 0.3, 0.3, 0.8))
 	if mode == Mode.REV:
 		# Telegraph: headlight glare on the ground ahead.
 		var x0 := dir * LENGTH / 2.0
 		draw_rect(Rect2(Vector2(minf(x0, x0 + dir * 200.0), -3), Vector2(200, 3)), Color(1, 1, 0.8, 0.3 + 0.3 * float(int(_t * 12.0) % 2)))
+
+
+## The Aegis dome, drawn from the same outline as its hurtbox: a faint fill,
+## a bright rim and hex cells that ripple when it's struck.
+func _draw_dome(p: Vector2) -> void:
+	var a := 0.3 + 0.5 * _flash + 0.08 * sin(_t * 6.0)
+	var rim := dome_polygon()
+	var fill := PackedVector2Array()
+	for q in rim:
+		fill.append(p + q)
+	draw_colored_polygon(fill, Color(Enemy.AEGIS_COLOR, 0.07 + 0.15 * _flash))
+	draw_polyline(fill, Color(Enemy.AEGIS_COLOR, a), 2.0)
+	var inner := dome_polygon(DOME_RADIUS - 5.0)
+	for i in range(0, inner.size(), 2):
+		draw_arc(p + inner[i], 3.0, 0.0, TAU, 6, Color(Enemy.AEGIS_COLOR, a * 0.6), 1.0)
+	draw_line(p + Vector2(-DOME_RADIUS, 0), p + Vector2(DOME_RADIUS, 0), Color(Enemy.AEGIS_COLOR, a * 0.8), 1.0)
+
+
+## The lift field under the grav pods: a faint cyan column from each pod to
+## the floor with bands rippling down it, and thruster exhaust off the back
+## when it revs and rams.
+func _draw_grav_field() -> void:
+	var power := grav_power()
+	if power <= 0.0:
+		return
+	var tt := _t_total()
+	var pod_y := -POD_BOTTOM - hover_offset() * PX_PER_M
+	for i in pod_xs().size():
+		var x: float = pod_xs()[i]
+		var col := PackedVector2Array([Vector2(x - 15, pod_y), Vector2(x + 15, pod_y), Vector2(x + 22, 0), Vector2(x - 22, 0)])
+		draw_colored_polygon(col, Color(0.45, 0.97, 1.0, 0.1 + 0.12 * power))
+		for k in 3:
+			var ph := fmod(tt * 2.2 + float(k) / 3.0 + float(i) * 0.37, 1.0)
+			var y := lerpf(pod_y, -1.0, ph)
+			var w := lerpf(30.0, 44.0, ph)
+			draw_line(Vector2(x - w / 2.0, y), Vector2(x + w / 2.0, y), Color(0.6, 1.0, 1.0, power * (1.0 - ph * 0.6)), 1.0)
+		draw_line(Vector2(x - 24.0, -1.0), Vector2(x + 24.0, -1.0), Color(0.45, 0.97, 1.0, 0.5 * power), 2.0)
+	if mode == Mode.REV or mode == Mode.RAM:
+		var back := -dir * (LENGTH / 2.0 + 10.0)
+		var length := 34.0 if mode == Mode.RAM else 14.0 + 8.0 * float(int(_t * 20.0) % 2)
+		for ty in [-36.0, -30.0]:
+			var y: float = ty - hover_offset() * PX_PER_M
+			draw_line(Vector2(back, y), Vector2(back - dir * length, y), Color(0.6, 1.0, 1.0, 0.85), 3.0)
+			draw_line(Vector2(back, y), Vector2(back - dir * length * 1.6, y), Color(0.35, 0.95, 1.0, 0.35), 1.0)

@@ -115,6 +115,19 @@ func _run() -> void:
 	input.tap(&"attack_light")
 	await frames(20)
 	check(van.projector_hp < van.projector_max, "then the hero's blade hits the projector (%d)" % van.projector_hp)
+	# The shield's hitbox is the dome you see, and the bare projector once it's down.
+	await _dome_hitbox_checks(van)
+	# A grav truck: it floats on lit pods and bobs.
+	var heights := {}
+	van.set_physics_process(true)
+	for i in 40:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		heights[snappedf(van.model.position.y, 0.001)] = true
+	van.set_physics_process(false)
+	check(heights.size() > 5, "the grav truck bobs on its pods (%d heights)" % heights.size())
+	check(van.grav_power() > 0.0 and van._grav_light.energy > 0.2, "its grav pods light the floor")
+	check(van.pod_xs().size() == 2 and absf(van.pod_xs()[0]) < MagVan.LENGTH / 2.0, "the pods sit under the body")
 	van.projector_hp = van.projector_max
 	van.set_physics_process(true)
 	hero.global_position = Vector2(boss.arena_left + 40.0, boss.floor_y)
@@ -170,6 +183,8 @@ func _run() -> void:
 	check(bodies >= 10, "the van sheds 3D debris (%d rigid bodies)" % bodies)
 	check(ProjectSettings.get_setting("physics/3d/physics_engine") == "Jolt Physics", "3D physics runs on Jolt")
 	check(is_equal_approx(van.global_position.x, boss.wreck_center_x), "the van crashes into its wreck position")
+	check(van.body_model != null and van.body_model.scene_file_path == MagVan.WRECK_SCENE.resource_path and van.grav_power() == 0.0,
+		"the wreck sits on dead, grounded grav pods")
 	check(is_instance_valid(boss.sergeant), "the Escort Sergeant kicks out of the van")
 	await frames(3)
 	check(wreck.collision_layer == 1, "the wreck is solid now")
@@ -224,3 +239,33 @@ func _run() -> void:
 
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+
+func _hits_shield(van: MagVan, at: Vector2) -> bool:
+	var rect := Rect2(at - Vector2(2, 2), Vector2(4, 4))
+	return Combat.query(van.get_world_2d(), rect, Combat.LAYER_ENEMY_HURTBOX).has(van._hurtbox)
+
+
+func _dome_hitbox_checks(van: MagVan) -> void:
+	var base := van.global_position + van._projector_local()
+	van.field_up = true
+	await frames(2)
+	var shape: Shape2D = van._hurt_shape.shape
+	check(shape is ConvexPolygonShape2D and (shape as ConvexPolygonShape2D).points == MagVan.dome_polygon(),
+		"the dome's hurtbox is the drawn dome outline")
+	var r := MagVan.DOME_RADIUS
+	check(_hits_shield(van, base + Vector2(0, -r + 4)), "a hit at the top of the dome lands on it")
+	check(_hits_shield(van, base + Vector2(r - 6, -6)) and _hits_shield(van, base + Vector2(-r + 6, -6)),
+		"hits at both feet of the dome land on it")
+	check(_hits_shield(van, base + Vector2(r * 0.6, -r * 0.6)), "a hit on the dome's shoulder lands on it")
+	check(not _hits_shield(van, base + Vector2(0, -r - 8)), "a swing above the dome misses it")
+	check(not _hits_shield(van, base + Vector2(0, 12)), "a hit on the truck's side below the roof doesn't count as the dome")
+	check(not _hits_shield(van, base + Vector2(r * 0.85, -r * 0.85)), "the corner outside the curve misses (it's a dome, not a box)")
+	var gem_top := base + Vector2(0, -MagVan.PROJECTOR_SIZE.y)
+	check(Geometry2D.is_point_in_polygon(gem_top - base + Vector2(0, 2), MagVan.dome_polygon()),
+		"the projector sits wholly inside its dome")
+	van.field_up = false
+	await frames(2)
+	check(van._hurt_shape.shape is RectangleShape2D, "with the dome down the hurtbox shrinks to the projector")
+	check(_hits_shield(van, base + Vector2(0, -MagVan.PROJECTOR_SIZE.y / 2.0)), "the bare projector can be hit")
+	check(not _hits_shield(van, base + Vector2(r - 6, -6)), "the empty space where the dome was no longer counts")
