@@ -48,6 +48,8 @@ var _jump_buffer := 0.0
 var _jump_cut_done := true
 var _buffered_attack: StringName = &""
 var _hit_this_attack: Array = []
+## The swing's light/particles have played for the current attack.
+var _swing_fx_done := false
 var _state_time := 0.0
 var _invulnerable := 0.0
 var _switch_cooldown := 0.0
@@ -347,7 +349,9 @@ func _start_dash() -> void:
 	_invulnerable = maxf(_invulnerable, hero.dash_time)
 	velocity = Vector2(hero.dash_speed * facing, 0.0)
 	_play(move.animation, true)
-	GameFeel.spark(get_parent(), global_position + Vector2(-facing * 10, -26), hero.accent, 14)
+	AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), true)
+	# A light that travels with the hero for the length of the dash.
+	AttackFx.flash_light(self, Vector2(0, -28), _attack_color(), 1.6, 80.0, hero.dash_time + 0.15)
 
 
 func _state_dash(delta: float) -> void:
@@ -356,7 +360,7 @@ func _state_dash(delta: float) -> void:
 		velocity.x = hero.dash_speed * facing
 		_do_hits(current_attack)
 		if int(_state_time * 60.0) % 3 == 0:
-			GameFeel.spark(get_parent(), global_position + Vector2(-facing * 8, -24), hero.accent, 3)
+			GameFeel.spark(get_parent(), global_position + Vector2(-facing * 8, -24), _attack_color(), 3)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
 		_debug_rect = Rect2()
@@ -462,6 +466,7 @@ func _try_attack(move_id: StringName) -> void:
 func _start_attack(move: AttackData) -> void:
 	current_attack = move
 	_hit_this_attack.clear()
+	_swing_fx_done = false
 	_buffered_attack = &""
 	_enter(State.ATTACK)
 	current_attack = move
@@ -484,7 +489,7 @@ func _state_attack(delta: float) -> void:
 		velocity.y = maxf(velocity.y, move.rise)
 		if is_on_floor() and _state_time > 0.02:
 			GameFeel.shake(move.shake)
-			GameFeel.spark(get_parent(), global_position + Vector2(0, -6), hero.accent, 26)
+			AttackFx.impact(get_parent(), global_position + Vector2(0, -6), _attack_color(), 30.0)
 			_do_hits(move)
 			_land_anim = &"hard_land" if has_anim(&"hard_land") else &"land"
 			_land_time = 0.2
@@ -508,6 +513,10 @@ func _state_attack(delta: float) -> void:
 
 	var frame := sprite.frame
 	if frame >= move.active_start and frame <= move.active_end:
+		if not _swing_fx_done:
+			_swing_fx_done = true
+			var heavy := move.breaks_aegis or move.launches or move.id == hero.super_move
+			AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), heavy)
 		_do_hits(move)
 	else:
 		_debug_rect = Rect2()
@@ -532,12 +541,18 @@ func _do_hits(move: AttackData) -> void:
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
 			var at := rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5)
-			var color := stats.element_color if stats.element_color.a > 0.0 else hero.accent
-			GameFeel.spark(get_parent(), at, color, 8 + hit.damage / 2)
+			AttackFx.impact(get_parent(), at, _attack_color(), float(hit.damage), facing)
 			if stats.lifesteal > 0.0:
 				var heal := maxi(1, roundi(hit.damage * stats.lifesteal))
 				hp = mini(hp + heal, Party.max_hp_of(hero.id))
 				Party.set_hp(hero.id, hp)
+
+
+## The colour of this hero's attacks: the weapon's element if it has one.
+func _attack_color() -> Color:
+	if stats and stats.element_color.a > 0.0:
+		return stats.element_color
+	return hero.accent
 
 
 func _set_ember(value: float) -> void:
@@ -587,7 +602,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 		_set_ember(ember + EMBER_PER_PARRY)
 		GameFeel.hitstop(0.12)
 		GameFeel.shake(1.5)
-		GameFeel.spark(get_parent(), global_position + Vector2(facing * 14, -36), Color(1, 0.95, 0.7), 24)
+		AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -36), Color(1, 0.95, 0.7), 30.0)
 		if hit.source and hit.source.has_method(&"stagger"):
 			hit.source.stagger(0.9)
 		_action_anim = &"parry"
@@ -596,7 +611,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 		return true
 	_play(&"block_hit", true)
 	velocity.x = hit.knockback.x * 0.35
-	GameFeel.spark(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), 10)
+	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
 	return true
 

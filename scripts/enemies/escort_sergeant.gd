@@ -150,7 +150,7 @@ func _move_started(move: EnemyMove) -> void:
 				"color": Color(0.45, 0.9, 1.0), "knockback": Vector2(160, -220), "launches": true,
 				"source": self,
 			})
-			GameFeel.spark(get_parent(), global_position + Vector2(facing * 40, -4), Color(0.5, 0.9, 1), 30)
+			AttackFx.impact(get_parent(), global_position + Vector2(facing * 40, -4), Color(0.5, 0.9, 1), 30)
 		&"sidearm":
 			_shots_left = 3
 			_shot_timer = 0.0
@@ -159,7 +159,7 @@ func _move_started(move: EnemyMove) -> void:
 			aegis_hp = aegis_max
 			walk_speed *= 1.2
 			GameFeel.shake(4.0, 0.4)
-			GameFeel.spark(get_parent(), global_position + Vector2(0, -70), Color(0.5, 0.9, 1), 40)
+			AttackFx.impact(get_parent(), global_position + Vector2(0, -70), Color(0.5, 0.9, 1), 40)
 			tint = Color(0.75, 0.95, 1.3)
 			sprite.self_modulate = tint
 			overcharged.emit()

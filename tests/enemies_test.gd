@@ -102,6 +102,7 @@ func _run() -> void:
 	await frames(3)
 	hp0 = hero.hp
 	var b := Bolt.fire(room, hero.global_position + Vector2(60, -30), Vector2(-200, 0), {"damage": 6})
+	check(b.get_children().any(func(c: Node) -> bool: return c is PointLight2D), "a bolt carries its own light")
 	await frames(30)
 	check(hero.hp == hp0 and not is_instance_valid(b), "guard blocks a pulse bolt")
 	input.release(&"guard")

@@ -50,6 +50,8 @@ func _run() -> void:
 	input.tap(&"dash")
 	await frames(2)
 	check(hero.state == HeroController.State.DASH and hero.sprite.animation == &"flame_dash", "dash starts Flame Dash")
+	check(not get_tree().get_nodes_in_group(&"attack_light").is_empty(), "Flame Dash lights up the scene")
+	check(not get_tree().get_nodes_in_group(&"attack_particles").is_empty(), "Flame Dash throws particles")
 	await frames(14)
 	check(hero.global_position.x - x0 > 60.0, "Flame Dash covers ground (%.0f px)" % (hero.global_position.x - x0))
 	await settle()

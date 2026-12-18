@@ -18,6 +18,8 @@ var item_index := 0
 var _options: Array = []  # EquipmentData, or null for "remove"
 var _labels: Array[Label] = []
 var _label_count := 0
+var _notice := ""
+var _notice_time := 0.0
 
 
 func _ready() -> void:
@@ -28,7 +30,10 @@ func _ready() -> void:
 	Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh_options())
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _notice_time > 0.0:
+		_notice_time -= delta
+		queue_redraw()
 	if not is_open:
 		if Input.is_action_just_pressed(&"pause"):
 			open()
@@ -80,6 +85,8 @@ func _accept() -> void:
 	else:
 		var item: EquipmentData = _options[item_index] if item_index < _options.size() else null
 		Party.equip(_hero_id(), SLOTS[slot_index], item.id if item else &"")
+		_notice = ("Equipped " + item.display_name) if item else "Removed"
+		_notice_time = 1.5
 		column = 0
 
 
@@ -213,7 +220,7 @@ func _draw_menu() -> void:
 	else:
 		var count := Party.options_for(lead.id, SLOTS[slot_index]).size()
 		_text(Vector2(list_x, top), "%d item%s for this slot" % [count, "" if count == 1 else "s"], Color(0.6, 0.58, 0.7))
-		_text(Vector2(list_x, top + ROW_H), "A / Enter to choose", Color(0.45, 0.43, 0.55))
+		_text(Vector2(list_x, top + ROW_H), "A / Enter  choose", Color(0.45, 0.43, 0.55))
 
 	# Description and stats.
 	var bottom := PANEL.end.y - 76
@@ -243,4 +250,7 @@ func _draw_menu() -> void:
 			color = Color(0.5, 1, 0.6) if after > before else Color(1, 0.45, 0.45)
 			text = "%d > %d" % [before, after]
 		_text(Vector2(x + 44, y), text, color)
-	_text(Vector2(origin.x, PANEL.end.y - 14), "B / Esc  back      Start / Esc  close", Color(0.45, 0.43, 0.55))
+	var hint := "A / Enter  equip      B / Esc  back" if column == 1 else "A / Enter  choose slot      B / Esc  close"
+	_text(Vector2(origin.x, PANEL.end.y - 14), hint, Color(0.45, 0.43, 0.55))
+	if _notice_time > 0.0:
+		_text(Vector2(origin.x + 300, PANEL.end.y - 14), _notice, Color(0.5, 1, 0.6, clampf(_notice_time, 0.0, 1.0)))

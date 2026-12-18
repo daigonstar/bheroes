@@ -353,7 +353,7 @@ func _physics_process(delta: float) -> void:
 			if is_equal_approx(global_position.x, end_x):
 				GameFeel.shake(5.0, 0.35)
 				GameFeel.hitstop(0.08)
-				GameFeel.spark(get_parent(), global_position + Vector2(dir * LENGTH / 2.0, -30), Color(1, 0.8, 0.4), 36)
+				AttackFx.impact(get_parent(), global_position + Vector2(dir * LENGTH / 2.0, -30), Color(1, 0.8, 0.4), 36)
 				field_up = false
 				_field_timer = field_down_time
 				_rams += 1
@@ -426,6 +426,7 @@ func _contact_hits(damage: int, knock: Vector2) -> void:
 		if box.receive(hit):
 			GameFeel.hitstop(0.1)
 			GameFeel.shake(4.0)
+			AttackFx.impact(get_parent(), box.global_position + Vector2(0, -24), Color(1, 0.8, 0.45), float(damage), dir)
 
 
 func _turret_fire_tick(delta: float) -> void:
@@ -448,7 +449,6 @@ func _fire_turret_shot(t: Node2D, delay: float) -> void:
 	var aim := (t.global_position + Vector2(0, -26) - muzzle).normalized()
 	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 6, "color": Color(1, 0.4, 0.35)})
 	_muzzle_time = 0.12
-	GameFeel.spark(get_parent(), muzzle, Color(1, 0.6, 0.4), 4)
 
 
 func _headlight_flash() -> void:
@@ -467,7 +467,7 @@ func cut_turret() -> void:
 	turret_alive = false
 	var at := turret_point()
 	_drop_barrel(true)
-	GameFeel.spark(get_parent(), at, Color(1, 0.55, 0.8), 40)
+	AttackFx.impact(get_parent(), at, Color(1, 0.55, 0.8), 40)
 	GameFeel.shake(2.5)
 	turret_cut.emit()
 
@@ -480,11 +480,11 @@ func take_hit(hit: HitInfo) -> bool:
 		if hit.breaks_aegis:
 			field_up = false
 			_field_timer = field_down_time
-			GameFeel.spark(get_parent(), at, Enemy.AEGIS_COLOR, 30)
+			AttackFx.impact(get_parent(), at, Enemy.AEGIS_COLOR, 30)
 			GameFeel.shake(3.0)
 			GameFeel.hitstop(0.1)
 		else:
-			GameFeel.spark(get_parent(), at, Enemy.AEGIS_COLOR, 6)
+			AttackFx.guard_impact(get_parent(), at, Enemy.AEGIS_COLOR, 6)
 		_flash = 1.0
 		return true
 	projector_hp = maxi(projector_hp - hit.damage, 0)
@@ -497,7 +497,7 @@ func take_hit(hit: HitInfo) -> bool:
 
 
 func _destroyed() -> void:
-	GameFeel.spark(get_parent(), global_position + _projector_local(), Color(0.8, 0.5, 1.0), 60)
+	AttackFx.impact(get_parent(), global_position + _projector_local(), Color(0.8, 0.5, 1.0), 60)
 	GameFeel.shake(6.0, 0.5)
 	GameFeel.hitstop(0.2)
 	turret_alive = false

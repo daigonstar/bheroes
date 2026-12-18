@@ -145,6 +145,9 @@ func _run_state(delta: float) -> void:
 					sprite.frame = 1
 				if current_move.lunge != 0.0:
 					velocity.x = current_move.lunge * facing
+				if current_move.hitbox.has_area():
+					AttackFx.swing(get_parent(), Combat.hitbox_rect(current_move.hitbox, global_position, facing), facing,
+						move_color(current_move), current_move.armour or current_move.launches or current_move.unblockable)
 				_move_started(current_move)
 		State.ATTACK:
 			if current_move.lunge == 0.0:
@@ -258,7 +261,13 @@ func _do_hits(move: EnemyMove) -> void:
 		if box.receive(hit):
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
-			GameFeel.spark(get_parent(), rect.get_center(), Color(1, 0.5, 0.4) if move.unblockable else Color(0.4, 0.9, 1.0), 10)
+			AttackFx.impact(get_parent(), rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5), move_color(move), float(hit.damage), facing)
+
+
+## Colour of an enemy's attack effects: red for grabs and other unblockable
+## moves, Archon cyan otherwise. Override for enemies with their own colour.
+func move_color(move: EnemyMove) -> Color:
+	return Color(1, 0.4, 0.3) if move.unblockable else Color(0.4, 0.9, 1.0)
 
 
 func find_target() -> Node2D:
@@ -293,7 +302,7 @@ func take_hit(hit: HitInfo) -> bool:
 			aegis_hp = maxi(aegis_hp - hit.damage, 0)
 			_aegis_glow = 1.0
 			velocity.x = hit.knockback.x * 0.25
-			GameFeel.spark(get_parent(), global_position + Vector2(facing * 14, -32), AEGIS_COLOR, 6)
+			AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -32), AEGIS_COLOR, float(hit.damage))
 			if aegis_hp <= 0:
 				break_aegis()
 			return true
@@ -338,7 +347,7 @@ func break_aegis() -> void:
 	aegis_hp = 0
 	_aegis_down = 0.0
 	_aegis_glow = 1.0
-	GameFeel.spark(get_parent(), global_position + Vector2(facing * 12, -_top_y() * 0.6), AEGIS_COLOR, 28)
+	AttackFx.impact(get_parent(), global_position + Vector2(facing * 12, -_top_y() * 0.6), AEGIS_COLOR, 30.0)
 	GameFeel.shake(2.5)
 	GameFeel.hitstop(0.1)
 	aegis_broken.emit(self)

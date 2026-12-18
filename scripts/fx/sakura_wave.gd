@@ -11,6 +11,8 @@ var _age := 0.0
 
 func _ready() -> void:
 	z_index = 20
+	# The crescent lights the tunnel as it flies.
+	AttackFx.flash_light(self, Vector2.ZERO, Color(1, 0.6, 0.85), 1.4, 72.0, 3.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -22,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	var to := goal - global_position
 	if to.length() < speed * delta * 1.5 or _age > 2.0:
 		target.cut_turret()
-		GameFeel.spark(get_parent(), goal, Color(1, 0.7, 0.9), 24)
+		AttackFx.impact(get_parent(), goal, Color(1, 0.7, 0.9), 24)
 		queue_free()
 		return
 	global_position += to.normalized() * speed * delta

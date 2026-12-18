@@ -27,6 +27,11 @@ var _grab := EnemyMove.make(&"grab", {
 var _last_close: StringName = &""
 
 
+## The Bruiser's hydraulic fists throw orange sparks.
+func move_color(move: EnemyMove) -> Color:
+	return Color(1, 0.4, 0.3) if move.unblockable else Color(1, 0.6, 0.2)
+
+
 func _think(delta: float) -> void:
 	var target := find_target()
 	if target == null:
@@ -67,7 +72,7 @@ func _move_started(move: EnemyMove) -> void:
 				"color": Color(1.0, 0.55, 0.2), "knockback": Vector2(140, -200), "launches": true,
 				"source": self,
 			})
-		GameFeel.spark(get_parent(), global_position + Vector2(facing * 30, -4), Color(1, 0.6, 0.2), 30)
+		AttackFx.impact(get_parent(), global_position + Vector2(facing * 30, -4), Color(1, 0.6, 0.2), 30)
 
 
 func _active_tick(move: EnemyMove, delta: float) -> void:

@@ -1,0 +1,270 @@
+class_name AttackFx
+extends RefCounted
+## Light and particle effects for every attack, shared by heroes, enemies,
+## projectiles and the boss. Everything here is fire-and-forget: each call
+## adds short-lived nodes to `parent` (usually the level) that free themselves.
+##
+##   swing()        when an attack's hitbox goes live: a glow in the arc plus
+##                  a fan of streaks and embers in the attack's colour.
+##   impact()       when a hit connects: a bright flash of light, sparks,
+##                  slow drifting embers and a shock ring. Bigger for heavy hits.
+##   guard_impact() a blocked or parried hit, or a hit on an Aegis.
+##   muzzle()       a gun or bolt firing: a quick flash and a few sparks.
+##   flash_light()  just the light: a PointLight2D that fades out.
+##
+## Each light is three things: a PointLight2D that lights the sprites, an
+## OmniLight3D that lights the 3D street behind them (only in levels whose 3D
+## set is in the "set_3d" group, 40 px = 1 m), and a soft additive halo so
+## the flash reads even against dark backgrounds. Particles use additive
+## blending so they glow.
+## Godot docs: https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html
+## and https://docs.godotengine.org/en/stable/tutorials/2d/particle_systems_2d.html
+
+## Set false (e.g. from a settings menu later) to turn every effect off.
+static var enabled := true
+
+static var _light_tex: Texture2D
+static var _add_mat: CanvasItemMaterial
+
+const PX_PER_M := 40.0
+## How far in front of the gameplay plane the 3D light sits, in metres.
+const LIGHT_3D_DEPTH := 1.2
+
+
+static func _light_texture() -> Texture2D:
+	if _light_tex == null:
+		var grad := Gradient.new()
+		grad.set_color(0, Color(1, 1, 1, 1))
+		grad.set_color(1, Color(1, 1, 1, 0))
+		grad.add_point(0.35, Color(1, 1, 1, 0.55))
+		var tex := GradientTexture2D.new()
+		tex.gradient = grad
+		tex.fill = GradientTexture2D.FILL_RADIAL
+		tex.fill_from = Vector2(0.5, 0.5)
+		tex.fill_to = Vector2(1.0, 0.5)
+		tex.width = 64
+		tex.height = 64
+		_light_tex = tex
+	return _light_tex
+
+
+static func _additive() -> CanvasItemMaterial:
+	if _add_mat == null:
+		_add_mat = CanvasItemMaterial.new()
+		_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return _add_mat
+
+
+## A light that flares up and fades out. radius is in pixels.
+static func flash_light(parent: Node, at: Vector2, color: Color, energy := 1.6, radius := 64.0, duration := 0.18) -> PointLight2D:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return null
+	var light := PointLight2D.new()
+	light.name = "AttackLight"
+	light.texture = _light_texture()
+	light.texture_scale = radius / 32.0
+	light.color = color
+	light.energy = energy
+	light.position = at
+	light.add_to_group(&"attack_light")
+	parent.add_child(light)
+	var tw := light.create_tween()
+	tw.set_ignore_time_scale(true)  # fades on the wall clock, so hit-stop doesn't hold it
+	tw.tween_property(light, "energy", 0.0, duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	# Soft halo on top of everything (a child, so it follows a moving light).
+	var halo := Sprite2D.new()
+	halo.texture = _light_texture()
+	halo.scale = Vector2.ONE * radius / 32.0 * 0.6
+	halo.modulate = Color(color, clampf(energy * 0.22, 0.0, 0.6))
+	halo.material = _additive()
+	halo.z_as_relative = false
+	halo.z_index = 19
+	light.add_child(halo)
+	# The same light in the 3D set, so walls, shutters and the wet street catch it.
+	var set_3d := parent.get_tree().get_first_node_in_group(&"set_3d") as Node3D
+	if set_3d:
+		var omni := OmniLight3D.new()
+		omni.light_color = color
+		omni.light_energy = energy * 1.5
+		omni.omni_range = radius / PX_PER_M * 1.6
+		omni.omni_attenuation = 1.5
+		set_3d.add_child(omni)
+		omni.global_position = Vector3(light.global_position.x / PX_PER_M, -light.global_position.y / PX_PER_M, LIGHT_3D_DEPTH)
+		var follow := _Follow3D.new()
+		follow.target = omni
+		follow.depth = LIGHT_3D_DEPTH
+		light.add_child(follow)
+		tw.parallel().tween_property(omni, "light_energy", 0.0, duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tw.parallel().tween_property(halo, "modulate:a", 0.0, duration)
+	tw.tween_callback(light.queue_free)
+	return light
+
+
+static func _particles(parent: Node, at: Vector2, amount: int, lifetime: float) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.one_shot = true
+	p.emitting = false
+	p.amount = maxi(amount, 1)
+	p.lifetime = lifetime
+	p.explosiveness = 1.0
+	p.position = at
+	p.z_index = 20
+	p.material = _additive()
+	p.add_to_group(&"attack_particles")
+	parent.add_child(p)
+	p.finished.connect(p.queue_free)
+	return p
+
+
+static func _fade(color: Color) -> Gradient:
+	var g := Gradient.new()
+	g.set_color(0, Color(color.lightened(0.5), 1.0))
+	g.set_color(1, Color(color, 0.0))
+	return g
+
+
+## The hitbox going live: a glow in the swing and streaks fanning forward.
+## rect is the attack's hitbox in global coordinates; heavy makes it bigger.
+static func swing(parent: Node, rect: Rect2, facing: int, color: Color, heavy := false) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	var centre := rect.get_center()
+	var size := maxf(rect.size.x, rect.size.y)
+	flash_light(parent, centre, color, 1.4 if heavy else 0.9, size * (1.3 if heavy else 1.0), 0.22 if heavy else 0.14)
+	# Streaks: fast, stretched along the swing direction.
+	var streaks := _particles(parent, centre, 14 if heavy else 8, 0.18)
+	streaks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	streaks.emission_rect_extents = rect.size * 0.45
+	streaks.direction = Vector2(facing, -0.25)
+	streaks.spread = 25.0
+	streaks.gravity = Vector2.ZERO
+	streaks.initial_velocity_min = 140.0
+	streaks.initial_velocity_max = 260.0
+	streaks.damping_min = 400.0
+	streaks.damping_max = 600.0
+	streaks.particle_flag_align_y = true
+	streaks.scale_amount_min = 2.0
+	streaks.scale_amount_max = 3.0
+	streaks.color_ramp = _fade(color)
+	streaks.emitting = true
+	# A few embers that float up from the arc.
+	var embers := _particles(parent, centre, 6 if heavy else 3, 0.5)
+	embers.explosiveness = 0.6
+	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	embers.emission_rect_extents = rect.size * 0.4
+	embers.direction = Vector2(facing * 0.4, -1)
+	embers.spread = 40.0
+	embers.gravity = Vector2(0, -20)
+	embers.initial_velocity_min = 15.0
+	embers.initial_velocity_max = 45.0
+	embers.color_ramp = _fade(color)
+	embers.emitting = true
+
+
+## A hit connecting. strength ~ damage: it scales the flash and the spray.
+static func impact(parent: Node, at: Vector2, color: Color, strength := 10.0, facing := 0) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	var big := clampf(strength / 30.0, 0.0, 1.0)
+	flash_light(parent, at, color.lightened(0.2), 1.8 + big * 1.4, 56.0 + big * 56.0, 0.22 + big * 0.14)
+	# Sparks: fast, short, heavy, thrown away from the attacker.
+	var sparks := _particles(parent, at, 10 + int(strength * 0.6), 0.28)
+	sparks.direction = Vector2(facing, -0.4) if facing != 0 else Vector2.UP
+	sparks.spread = 70.0 if facing != 0 else 180.0
+	sparks.gravity = Vector2(0, 420)
+	sparks.initial_velocity_min = 90.0
+	sparks.initial_velocity_max = 200.0 + big * 120.0
+	sparks.particle_flag_align_y = true
+	sparks.scale_amount_min = 2.0
+	sparks.scale_amount_max = 3.0
+	sparks.color_ramp = _fade(color)
+	sparks.emitting = true
+	# Embers that hang in the air and drift up.
+	var embers := _particles(parent, at, 4 + int(big * 8.0), 0.7)
+	embers.spread = 180.0
+	embers.gravity = Vector2(0, -30)
+	embers.initial_velocity_min = 10.0
+	embers.initial_velocity_max = 50.0
+	embers.damping_min = 20.0
+	embers.damping_max = 40.0
+	embers.scale_amount_min = 1.5
+	embers.scale_amount_max = 2.5
+	embers.color_ramp = _fade(color)
+	embers.emitting = true
+	_ring(parent, at, color, 10.0 + big * 14.0, 0.16 + big * 0.08)
+
+
+## A blocked or parried hit, or a hit glancing off an Aegis: cooler, sharper.
+static func guard_impact(parent: Node, at: Vector2, color: Color, strength := 10.0) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	flash_light(parent, at, color, 1.2 + clampf(strength / 30.0, 0.0, 1.0), 48.0, 0.12)
+	var sparks := _particles(parent, at, 8 + int(strength * 0.3), 0.2)
+	sparks.spread = 180.0
+	sparks.gravity = Vector2(0, 300)
+	sparks.initial_velocity_min = 80.0
+	sparks.initial_velocity_max = 180.0
+	sparks.particle_flag_align_y = true
+	sparks.color_ramp = _fade(color)
+	sparks.emitting = true
+	_ring(parent, at, color, 8.0, 0.12)
+
+
+## A gun or bolt firing.
+static func muzzle(parent: Node, at: Vector2, color: Color, direction := Vector2.RIGHT) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	flash_light(parent, at, color.lightened(0.3), 1.3, 40.0, 0.08)
+	var p := _particles(parent, at, 5, 0.14)
+	p.direction = direction
+	p.spread = 30.0
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = 60.0
+	p.initial_velocity_max = 140.0
+	p.color_ramp = _fade(color)
+	p.emitting = true
+
+
+## An expanding ring of light at the point of impact.
+static func _ring(parent: Node, at: Vector2, color: Color, radius: float, duration: float) -> void:
+	var ring := _Ring.new()
+	ring.position = at
+	ring.color = color.lightened(0.4)
+	ring.radius = radius
+	ring.duration = duration
+	ring.z_index = 21
+	ring.material = _additive()
+	parent.add_child(ring)
+
+
+## Keeps a 3D light over its 2D light and frees it with it.
+class _Follow3D extends Node2D:
+	var target: OmniLight3D
+	var depth := 1.2
+
+	func _process(_delta: float) -> void:
+		if is_instance_valid(target):
+			var p := global_position
+			target.global_position = Vector3(p.x / 40.0, -p.y / 40.0, depth)
+
+	func _exit_tree() -> void:
+		if is_instance_valid(target):
+			target.queue_free()
+
+
+class _Ring extends Node2D:
+	var color := Color.WHITE
+	var radius := 12.0
+	var duration := 0.15
+	var _t := 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= duration:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := _t / duration
+		draw_arc(Vector2.ZERO, radius * (0.3 + k), 0.0, TAU, 16, Color(color, 1.0 - k), 2.0 * (1.0 - k) + 0.5)

@@ -43,6 +43,8 @@ var _ambient_target := Color.WHITE
 
 
 func _ready() -> void:
+	# Attack effects put their 3D lights here (see scripts/fx/attack_fx.gd).
+	$Set3D.add_to_group(&"set_3d")
 	layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
 	px_per_metre = layout.get("px_per_metre", 40.0)
 	_build_solids()

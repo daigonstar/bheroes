@@ -94,4 +94,3 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 		_shots_left -= 1
 		var muzzle := global_position + Vector2(facing * 26, -36)
 		Bolt.fire(get_parent(), muzzle, Vector2(facing * 230, 0), {"damage": 6, "source": self})
-		GameFeel.spark(get_parent(), muzzle, Color(0.5, 1, 1), 4)

@@ -88,7 +88,7 @@ func _active_tick(move: EnemyMove, _delta: float) -> void:
 		if is_on_floor() or is_on_wall():
 			_state_time = move.active  # crash: end the dive now
 			GameFeel.shake(1.5)
-			GameFeel.spark(get_parent(), global_position, Color(1, 0.7, 0.3), 14)
+			AttackFx.impact(get_parent(), global_position, Color(1, 0.7, 0.3), 14)
 
 
 func _move_ended(move: EnemyMove) -> void:

@@ -88,3 +88,24 @@ Tuning lives at the top of each script (moves) and in the scene exports (HP, spe
 - `godot --headless --path . res://tests/enemies_test.tscn`: Aegis glance and break, rifle bolts, guard vs bolts, riot wall, drone dive, bruiser armour and grab, shockwaves, Hollows.
 - `godot --headless --path . res://tests/boss_test.tscn`: the whole fight, including landing on the van roof and Flame Dashing the dome with real inputs, the turret cut, rams, debris on Jolt, the sergeant's Aegis and overcharge, the arena opening, and the reset on death.
 - Screenshots: `xvfb-run godot --path . --rendering-driver opengl3 res://tools/godot/capture_boss.tscn -- /tmp/cap`.
+
+## Attack lighting and particles
+
+Every attack in the game, hero or enemy, goes through `scripts/fx/attack_fx.gd` (`AttackFx`):
+
+- **Swing:** when a hitbox goes live, a glow fills the arc and streaks and embers fan out in the attack's colour (the hero's accent, or the weapon's element). Heavy, launching and Aegis-breaking moves are bigger.
+- **Impact:** a hit that lands flashes light, throws sparks away from the attacker, leaves drifting embers and a shock ring. It scales with damage.
+- **Guard impact:** blocks, parries and Aegis glances get a cooler, sharper burst.
+- **Muzzle and bolts:** every shot flashes at the muzzle, and the bolt carries its own light through the level.
+- **Flame Dash** carries a light with the hero for the whole dash. **Sakura's Wave** lights the tunnel as it flies.
+
+Each light is a `PointLight2D` for the sprites, an `OmniLight3D` in the 3D set for the buildings and street (the level puts `Set3D` in the `set_3d` group; 40 px = 1 m), and a soft additive halo. Set `AttackFx.enabled = false` to switch all of it off. Godot docs: [2D lights](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html), [2D particles](https://docs.godotengine.org/en/stable/tutorials/2d/particle_systems_2d.html).
+
+Screenshots: `godot --path . --rendering-driver opengl3 res://tools/godot/capture_attack_fx.tscn -- out_dir`.
+
+![Heavy hit](images/cinder_ward/attack_fx_heavy.png)
+![Flame Dash](images/cinder_ward/attack_fx_flame_dash.png)
+
+## Menus
+
+Menu accept and back are Enter / Space / gamepad A and Esc / Backspace / gamepad B (`ui_accept` and `ui_cancel` in Project Settings > Input Map). The equip menu shows "Equipped ..." when an item goes on.

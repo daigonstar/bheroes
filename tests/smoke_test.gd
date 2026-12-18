@@ -154,6 +154,16 @@ func _run() -> void:
 	check(party.owned.has(&"stormfang"), "Stormfang can be picked up")
 	check(party.equipped(&"renji", &"weapon").id == &"ember_katana", "Renji keeps the Ember Katana until he changes it")
 
+	# The pad's A and B (and Enter / Esc) must drive the menus.
+	var pad_a := InputEventJoypadButton.new()
+	pad_a.button_index = JOY_BUTTON_A
+	var pad_b := InputEventJoypadButton.new()
+	pad_b.button_index = JOY_BUTTON_B
+	var enter := InputEventKey.new()
+	enter.keycode = KEY_ENTER
+	check(InputMap.event_is_action(pad_a, &"ui_accept") and InputMap.event_is_action(enter, &"ui_accept"), "gamepad A and Enter are the menu accept button")
+	check(InputMap.event_is_action(pad_b, &"ui_cancel"), "gamepad B is the menu back button")
+
 	# Equip through the pause menu, as a player would.
 	var menu = room.get_node("UI/EquipMenu")
 	await press_ui(&"pause")

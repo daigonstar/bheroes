@@ -19,6 +19,8 @@ var source: Node2D
 var ground := false
 
 var _age := 0.0
+## The light the bolt carries (it lights the walls and sprites it passes).
+var _glow: PointLight2D
 
 
 static func fire(parent: Node, from: Vector2, vel: Vector2, props: Dictionary = {}) -> Bolt:
@@ -29,6 +31,9 @@ static func fire(parent: Node, from: Vector2, vel: Vector2, props: Dictionary = 
 		b.set(key, props[key])
 	b.z_index = 15
 	parent.add_child(b)
+	if not b.ground:
+		AttackFx.muzzle(parent, from, b.color, vel.normalized())
+	b._glow = AttackFx.flash_light(b, Vector2.ZERO, b.color, 0.8, 28.0 if not b.ground else 44.0, 999.0)
 	return b
 
 
@@ -48,11 +53,11 @@ func _physics_process(delta: float) -> void:
 		hit.facing = dir
 		hit.source = source if is_instance_valid(source) else null
 		if box.receive(hit):
-			GameFeel.spark(get_parent(), rect.get_center(), color, 10)
+			AttackFx.impact(get_parent(), rect.get_center(), color, float(damage), dir)
 			queue_free()
 			return
 	if _hits_wall():
-		GameFeel.spark(get_parent(), global_position, color, 6)
+		AttackFx.guard_impact(get_parent(), global_position, color, 4.0)
 		queue_free()
 		return
 	if _age >= life:
