@@ -9,6 +9,8 @@ extends CharacterBody2D
 ## upward, and spend a full ember meter on a super.
 
 signal died
+## The lead fell but someone else took over (no checkpoint).
+signal fell_back(fallen: HeroData)
 signal hero_applied(hero: HeroData)
 signal hit_landed(target: Node, hit: HitInfo)
 signal ember_changed(value: float)
@@ -19,6 +21,8 @@ const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 const COYOTE_TIME := 0.1
 const JUMP_BUFFER := 0.12
 const SWITCH_COOLDOWN := 0.4
+## How long a fallen hero lies there before the next one tags in.
+const FALL_SWITCH_DELAY := 0.9
 const LAYER_WORLD := 1
 const LAYER_PLATFORM := 1 << 5
 const DASH_COOLDOWN := 0.45
@@ -92,6 +96,8 @@ func _ready() -> void:
 			hero = Party.lead
 	Party.equipment_changed.connect(_refresh_equipment)
 	Party.leveled_up.connect(_on_leveled_up)
+	Party.hp_changed.connect(_on_party_hp_changed)
+	Party.consumable_used.connect(_on_consumable_used)
 	if hero:
 		apply_hero(hero)
 
@@ -114,6 +120,8 @@ func apply_hero(data: HeroData) -> void:
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
 	_refresh_equipment()
 	current_attack = null
+	if state == State.DEAD:  # a fallen hero's replacement stands up
+		_enter(State.MOVE)
 	if state in [State.ATTACK, State.DASH, State.DODGE, State.GUARD, State.LEDGE, State.CLIMB, State.ACTION]:
 		_enter(State.MOVE)
 	_play(&"idle")
@@ -301,6 +309,10 @@ func _state_move(delta: float) -> void:
 		velocity.x = 0.0
 		_play(&"block", true)
 		return
+	if input.just_pressed(&"cycle_item") and follow_party:
+		Party.cycle_quick_item()
+	if input.just_pressed(&"use_item") and follow_party:
+		Party.use_consumable()
 	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
@@ -636,7 +648,7 @@ func take_hit(hit: HitInfo) -> bool:
 	if hp <= 0:
 		_enter(State.DEAD)
 		_play(&"death" if has_anim(&"death") else &"knockdown", true)
-		died.emit()
+		_fall()
 	elif hit.launches:
 		velocity.y = minf(velocity.y, -220.0)
 		_enter(State.KNOCKDOWN)
@@ -670,6 +682,25 @@ func _guard_hit(hit: HitInfo) -> bool:
 	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
 	return true
+
+
+## The lead is down. If someone else can still fight they tag in after a beat;
+## only when the whole party is down does `died` fire (the level handles the
+## checkpoint).
+func _fall() -> void:
+	if not follow_party or not Party.has_other_living():
+		died.emit()
+		return
+	await get_tree().create_timer(FALL_SWITCH_DELAY, false).timeout
+	if state != State.DEAD or not is_inside_tree():
+		return
+	var fallen := hero
+	if Party.fall_back():
+		_invulnerable = 1.5
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -24), fallen.accent, 24)
+		fell_back.emit(fallen)
+	else:
+		died.emit()
 
 
 func respawn(at: Vector2) -> void:
@@ -735,6 +766,16 @@ func _on_leveled_up(hero_id: StringName, _level: int) -> void:
 	if hero and hero_id == hero.id:
 		_flash = 0.8
 		GameFeel.spark(get_parent(), global_position + Vector2(0, -30), Color(1, 0.9, 0.5), 30)
+
+
+func _on_party_hp_changed(hero_id: StringName, value: int, _max_hp: int) -> void:
+	if hero and hero_id == hero.id and state != State.DEAD:
+		hp = value
+
+
+func _on_consumable_used(_item: ConsumableData, hero_id: StringName) -> void:
+	if hero and hero_id == hero.id:
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -30), Color(0.5, 1.0, 0.6), 18)
 
 
 func _on_lead_changed(data: HeroData) -> void:

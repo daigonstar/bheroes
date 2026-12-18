@@ -24,6 +24,9 @@ func _ready() -> void:
 	Party.hp_changed.connect(func(_id: StringName, _hp: int, _max: int) -> void: queue_redraw())
 	Party.item_received.connect(_on_item_received)
 	Party.leveled_up.connect(_on_leveled_up)
+	Party.consumables_changed.connect(queue_redraw)
+	Party.supply_found.connect(func(c: ConsumableData) -> void: _toast("Picked up %s" % c.display_name, c.icon_color.lightened(0.3), 2.0))
+	Party.hero_fell.connect(func(fallen: HeroData, next: HeroData) -> void: _toast("%s is down.  %s steps in!" % [fallen.display_name, next.display_name], Color(1, 0.55, 0.5), 3.0))
 	Party.equipment_changed.connect(queue_redraw)
 	Party.leveled_up.connect(func(_id: StringName, _l: int) -> void: _refresh())
 	combo_label.visible = false
@@ -41,6 +44,13 @@ func _process(delta: float) -> void:
 		_toast_timer -= delta
 		toast_label.visible = _toast_timer > 0.0
 	queue_redraw()
+
+
+func _toast(text: String, color: Color, seconds: float) -> void:
+	toast_label.text = text
+	toast_label.add_theme_color_override(&"font_color", color)
+	toast_label.visible = true
+	_toast_timer = seconds
 
 
 func _on_leveled_up(hero_id: StringName, level: int) -> void:
@@ -107,3 +117,18 @@ func _draw() -> void:
 		if frac >= 1.0:
 			c = c.lerp(Color(1, 0.95, 0.6), 0.5 + 0.5 * sin(Time.get_ticks_msec() / 90.0))
 		draw_rect(Rect2(ember_bar.position, Vector2(ember_bar.size.x * frac, ember_bar.size.y)), c)
+	_draw_quick_item()
+
+
+## The quick-use slot under the bars: item colour, name, how many, and credits.
+func _draw_quick_item() -> void:
+	var font := ThemeDB.fallback_font
+	var cons := Party.get_consumable(Party.quick_item)
+	var origin := Vector2(8, 46)
+	if cons:
+		var n := Party.count_of(cons.id)
+		var c := cons.icon_color if n > 0 else Color(0.35, 0.35, 0.4)
+		draw_rect(Rect2(origin, Vector2(8, 8)).grow(1), Color(0.02, 0.02, 0.05))
+		draw_rect(Rect2(origin, Vector2(8, 8)), c)
+		draw_string(font, origin + Vector2(13, 8), "%s x%d   E use  C next" % [cons.display_name, n], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c.lightened(0.3))
+	draw_string(font, origin + Vector2(0, 19), "%d cr" % Party.credits, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.8, 0.8, 0.6))

@@ -12,6 +12,7 @@ For the why behind them, see [architecture.md](architecture.md).
 - [Add a hero](#add-a-hero)
 - [Add an enemy](#add-an-enemy)
 - [Add an item](#add-an-item)
+- [Add a healing item](#add-a-healing-item)
 - [Add an input action](#add-an-input-action)
 - [Change the level](#change-the-level)
 - [Start a new level](#start-a-new-level)
@@ -147,6 +148,14 @@ for the new enemy.
 Every file in `data/items/` is loaded automatically, nothing to register.
 
 Test: pick it up, open the menu (Esc / Start), equip it.
+
+## Add a healing item
+
+1. In the FileSystem dock, right-click `data/consumables/` > **Create New > Resource**, pick `ConsumableData`, save it (say `smoke_bomb.tres`).
+2. Fill in the Inspector: `id` (same as the file name), `display_name`, `heal_amount` and/or `heal_fraction`, `price` for the shop, and `drop_weight` (0 = never drops, 0.1 = 10% per defeated enemy).
+3. That's it: `Party` loads every file in that folder. Tick `revives` for an item that brings back a fallen hero instead.
+
+Test: run `party_test`, then in the test room press **E** to use the quick-use item and **C** to cycle.
 
 ## Add an input action
 
