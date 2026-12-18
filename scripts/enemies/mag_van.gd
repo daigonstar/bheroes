@@ -471,6 +471,7 @@ func _physics_process(delta: float) -> void:
 			_drive_to(end_x, ram_speed, delta)
 			_contact_hits(18, Vector2(300, -260))
 			if is_equal_approx(global_position.x, end_x):
+				Sfx.play(&"van_impact")
 				GameFeel.shake(5.0, 0.35)
 				GameFeel.hitstop(0.08)
 				AttackFx.impact(get_parent(), global_position + Vector2(dir * LENGTH / 2.0, -30), Color(1, 0.8, 0.4), 36)
@@ -493,6 +494,7 @@ func _physics_process(delta: float) -> void:
 			if int(_t * 20.0) % 2 == 0:
 				GameFeel.spark(get_parent(), global_position + Vector2(randf_range(-80, 80), -randf_range(0, HEIGHT)), Color(1, 0.6, 0.2), 3)
 			if k >= 1.0:
+				Sfx.play(&"van_impact")
 				GameFeel.shake(6.0, 0.4)
 				_enter(Mode.WRECK)
 		Mode.WRECK:
@@ -512,6 +514,7 @@ func _enter(m: Mode) -> void:
 		dir = 1 if _cruise_target > global_position.x else -1
 		_place_projector()
 	elif m == Mode.REV:
+		Sfx.play(&"van_rev")
 		var t := _target()
 		if t:
 			dir = 1 if t.global_position.x > global_position.x else -1
@@ -569,7 +572,7 @@ func _fire_turret_shot(t: Node2D, delay: float) -> void:
 		return
 	var muzzle := muzzle_point()
 	var aim := (t.global_position + Vector2(0, -26) - muzzle).normalized()
-	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 6, "color": Color(1, 0.4, 0.35)})
+	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 6, "color": Color(1, 0.4, 0.35), "sfx": &"turret_fire"})
 	_muzzle_time = 0.12
 
 
@@ -589,6 +592,7 @@ func cut_turret() -> void:
 	turret_alive = false
 	var at := turret_point()
 	_drop_barrel(true)
+	Sfx.play(&"turret_cut")
 	AttackFx.impact(get_parent(), at, Color(1, 0.55, 0.8), 40)
 	GameFeel.shake(2.5)
 	turret_cut.emit()
@@ -602,16 +606,19 @@ func take_hit(hit: HitInfo) -> bool:
 		if hit.breaks_aegis:
 			field_up = false
 			_field_timer = field_down_time
+			Sfx.play(&"aegis_break")
 			AttackFx.impact(get_parent(), at, Enemy.AEGIS_COLOR, 30)
 			GameFeel.shake(3.0)
 			GameFeel.hitstop(0.1)
 		else:
+			Sfx.play(&"enemy_block")
 			AttackFx.guard_impact(get_parent(), at, Enemy.AEGIS_COLOR, 6)
 		_flash = 1.0
 		return true
 	projector_hp = maxi(projector_hp - hit.damage, 0)
 	_flash = 1.0
 	GameFeel.damage_number(get_parent(), at + Vector2(0, -20), hit.damage)
+	Enemy.play_hit_sound(hit)
 	hp_changed.emit(projector_hp, projector_max)
 	if projector_hp <= 0:
 		_destroyed()
@@ -619,6 +626,7 @@ func take_hit(hit: HitInfo) -> bool:
 
 
 func _destroyed() -> void:
+	Sfx.play(&"van_destroyed")
 	AttackFx.impact(get_parent(), global_position + _projector_local() + Vector2(0, -PROJECTOR_SIZE.y * 0.6), Color(0.8, 0.5, 1.0), 60)
 	GameFeel.shake(6.0, 0.5)
 	GameFeel.hitstop(0.2)
@@ -634,6 +642,7 @@ func crash_to(center_x: float) -> void:
 	_crash_to = Vector2(center_x, global_position.y)
 	dir = -1
 	_place_projector()
+	Sfx.play(&"van_crash")
 	_enter(Mode.CRASH)
 
 

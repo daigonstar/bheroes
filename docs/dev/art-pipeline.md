@@ -172,16 +172,17 @@ Drop a file in the right place and the game uses it. No code changes:
 | `assets/music/title_theme.ogg` (or `.mp3` / `.wav`) | title music, looped, on the Music bus |
 | `assets/ui/title_logo.png` | logo, about 320 x 90 |
 | `assets/ui/title_foreground.png` | 640 x 360 foreground with transparent sky |
-| `assets/sfx/ui_move.wav`, `ui_accept.wav`, `ui_back.wav` | menu sounds, on the SFX bus |
+| `assets/sfx/ui_move.wav`, `ui_accept.wav`, `ui_back.wav` | menu sounds, on the SFX bus (see [sound-effects.md](sound-effects.md)) |
 
 Full-size originals go in `art_source/title/`. `tools/shrink_title_art.py`
 shows how they were scaled down cleanly (premultiplied box filter, hard alpha,
 palette).
 
 All music (title, zones, boss, jingles) goes through the `Music` autoload:
-see [music.md](music.md) for the track list and how to add one. For sound
-effects, play through an `AudioStreamPlayer` with its bus set to `SFX`, so the
-Options volume slider works.
+see [music.md](music.md) for the track list and how to add one. Every sound
+effect in the game (combat, movement, menus, the boss) has a name and a
+drop-in file in `assets/sfx/`: see [sound-effects.md](sound-effects.md) for
+the full list and how to replace them.
 
 ## Legacy placeholder script
 

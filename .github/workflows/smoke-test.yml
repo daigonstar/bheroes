@@ -37,5 +37,7 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/ledge_test.tscn
       - name: Run hero switch test
         run: timeout 300 ./godot --headless --path . res://tests/switch_test.tscn
+      - name: Run sound effects test
+        run: timeout 300 ./godot --headless --path . res://tests/sfx_test.tscn
       - name: Run party test
         run: timeout 300 ./godot --headless --path . res://tests/party_test.tscn

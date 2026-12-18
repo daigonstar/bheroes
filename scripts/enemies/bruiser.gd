@@ -70,7 +70,7 @@ func _move_started(move: EnemyMove) -> void:
 			Bolt.fire(get_parent(), global_position + Vector2(dir * 30, 0), Vector2(dir * 210, 0), {
 				"ground": true, "size": Vector2(22, 24), "damage": 10, "life": 1.4,
 				"color": Color(1.0, 0.55, 0.2), "knockback": Vector2(140, -200), "launches": true,
-				"source": self,
+				"source": self, "sfx": &"shock_slam" if dir == 1 else &"",
 			})
 		AttackFx.impact(get_parent(), global_position + Vector2(facing * 30, -4), Color(1, 0.6, 0.2), 30)
 

@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 Party="*res://scripts/heroes/party.gd"
 GameFeel="*res://scripts/core/game_feel.gd"
 Settings="*res://scripts/core/settings.gd"
+Sfx="*res://scripts/core/sfx.gd"
 Music="*res://scripts/core/music.gd"
 
 [display]

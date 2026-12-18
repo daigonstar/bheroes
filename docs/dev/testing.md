@@ -35,6 +35,7 @@ play out with a window; the results are printed in the Output panel.
 | `ledge_test` | test room | for every hero: only ledges right at the hands are grabbed, the hands hang on the ledge top, and `ledge_reach` matches the hand in the `ledge_grab` art |
 | `cinder_ward_test` | Cinder Ward | the stage blocks and layout, the 3D set loads, every jump on the main route and the optional climbs can be made |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
+| `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
 | `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up (arriving with the switching fix; may not be on `main` yet) |

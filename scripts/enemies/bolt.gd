@@ -17,6 +17,8 @@ var color := Color(0.4, 0.95, 1.0)
 var source: Node2D
 ## Shockwave: grows a little and stays on the floor.
 var ground := false
+## Sound when fired (an event in scripts/core/sfx.gd); &"" for none.
+var sfx := &"enemy_shot"
 
 var _age := 0.0
 ## The light the bolt carries (it lights the walls and sprites it passes).
@@ -31,6 +33,8 @@ static func fire(parent: Node, from: Vector2, vel: Vector2, props: Dictionary = 
 		b.set(key, props[key])
 	b.z_index = 15
 	parent.add_child(b)
+	if b.sfx != &"":
+		Sfx.play_at(b.sfx, from)
 	if not b.ground:
 		AttackFx.muzzle(parent, from, b.color, vel.normalized())
 	b._glow = AttackFx.flash_light(b, Vector2.ZERO, b.color, 0.8, 28.0 if not b.ground else 44.0, 999.0)
