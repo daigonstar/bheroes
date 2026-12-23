@@ -1,0 +1,70 @@
+class_name RailBeam
+extends Node2D
+## One rail-lance shot: a straight beam that lands the instant it is fired,
+## stops at the first wall and fades. RailBeam.end_point() gives the same line
+## for the aiming laser, so what you see is what gets hit. Guard blocks it; a
+## dodge or stepping off the line avoids it.
+
+const LAYER_WORLD := 1
+const THICKNESS := 14.0
+const FADE := 0.35
+
+var to := Vector2.ZERO
+var color := Color(1.0, 0.35, 0.3)
+var _age := 0.0
+
+
+static func end_point(node: Node2D, from: Vector2, dir: Vector2, length: float) -> Vector2:
+	var query := PhysicsRayQueryParameters2D.create(from, from + dir * length, LAYER_WORLD)
+	var result := node.get_world_2d().direct_space_state.intersect_ray(query)
+	return result["position"] if not result.is_empty() else from + dir * length
+
+
+static func fire(parent: Node, from: Vector2, dir: Vector2, length: float, source: Node2D, damage := 14, tint := Color(1.0, 0.35, 0.3)) -> RailBeam:
+	var beam := RailBeam.new()
+	beam.position = from
+	beam.color = tint
+	beam.z_index = 16
+	parent.add_child(beam)
+	beam.to = end_point(beam, from, dir, length) - from
+	Sfx.play_at(&"turret_fire", from)
+	AttackFx.muzzle(parent, from, tint, dir)
+	AttackFx.impact(parent, from + beam.to, tint, 16.0)
+	GameFeel.shake(2.0, 0.15)
+	if damage > 0:
+		beam._hit(source, damage)
+	return beam
+
+
+func _hit(source: Node2D, damage: int) -> void:
+	for hero: Node in get_tree().get_nodes_in_group(&"hero"):
+		if not hero is HeroController:
+			continue
+		var chest: Vector2 = hero.global_position + Vector2(0, -28)
+		var near := Geometry2D.get_closest_point_to_segment(chest, global_position, global_position + to)
+		if absf(near.x - chest.x) > THICKNESS or absf(near.y - chest.y) > 26.0 + THICKNESS / 2.0:
+			continue
+		var hit := HitInfo.new()
+		hit.damage = damage
+		hit.facing = 1 if to.x >= 0.0 else -1
+		hit.knockback = Vector2(190 * hit.facing, -110)
+		hit.hitstun = 0.35
+		hit.hitstop = 0.08
+		hit.shake = 3.0
+		hit.source = source
+		if (hero as HeroController).take_hit(hit):
+			AttackFx.impact(get_parent(), chest, color, float(damage), hit.facing)
+
+
+func _process(delta: float) -> void:
+	_age += delta
+	if _age >= FADE:
+		queue_free()
+	queue_redraw()
+
+
+func _draw() -> void:
+	var a := 1.0 - _age / FADE
+	draw_line(Vector2.ZERO, to, Color(color, 0.3 * a), THICKNESS * (0.6 + a * 0.6))
+	draw_line(Vector2.ZERO, to, Color(color, a), 5.0 * a + 1.0)
+	draw_line(Vector2.ZERO, to, Color(1, 0.96, 0.9, a), 2.0)

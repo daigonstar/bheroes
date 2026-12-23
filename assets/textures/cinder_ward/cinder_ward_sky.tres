@@ -1,0 +1,11 @@
+[gd_resource type="Sky" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/cinder_sky.png" id="1_sky"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cinder"]
+panorama = ExtResource("1_sky")
+filter = false
+
+[resource]
+radiance_size = 2
+sky_material = SubResource("PanoramaSkyMaterial_cinder")

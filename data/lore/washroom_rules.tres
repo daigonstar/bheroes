@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"washroom_rules"
+title = "Washroom Rules"
+location = "Bunker, Washroom"
+category = "House Rules"
+body = "1. Four minutes of hot water. The boiler is older than you. 2. No blades in the tub. 3. No blades in the washing machine. AGAIN. 4. The duck stays. 5. If you bleed on it, you mop it. Below, in three different pens: 'Whose duck is it?' 'Nobody's.' 'It's Renji's.'"
+accent = Color(0.6, 0.95, 0.95, 1)

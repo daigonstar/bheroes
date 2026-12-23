@@ -129,6 +129,8 @@ blender --background --python tools/blender/build_cinder_ward.py
 (or `pip install bpy` in a Python 3.11 venv and `python tools/blender/build_cinder_ward.py`).
 Godot reimports the `.glb` when you switch back to the editor.
 
+The title screen and Cinder Ward share `assets/textures/cinder_ward/cinder_ward_sky.tres`, a panorama sky made from `assets/textures/cinder_ward/cinder_sky.png`. Regenerate the 2:1 pixel-art panorama with `python3 tools/make_cinder_sky.py`. `scripts/world/ps1_set.gd` adds extra texture repetition to distant city facades at runtime so the windows and panel seams remain visible at game distance.
+
 **Heads-up**: the script overwrites the `.blend` every time. Hand edits in
 that file are lost on the next build. To change the set, change the script
 (each area has a `dress_*` function, and props like `crate`, `street_lamp`,
@@ -156,6 +158,24 @@ that hex colour.
 **Keep it 32-bit**: low poly counts, flat or vertex-coloured shading, small
 textures with nearest filtering (0.05 m per texel). The shaders add the vertex
 wobble.
+
+**Keep one scale**: heroes are 72 px (1.8 m) tall and one tile-set pixel is 2
+game pixels. In `build_cinder_ward.py`:
+
+- never stretch or squash a piece to fit. `scale=depth_scale(y)` keeps its
+  pixels the right size at depth `y`; `strip()` fills an area by repeating and
+  cutting the piece; `src=` shows only part of it;
+- doors people could use need to be taller than the heroes. The tile-set doors
+  aren't, so use the `door_*_tall` pieces from
+  `tools/make_cinder_size_variants.py` (run it after `slice_cinder_tiles.py`).
+  It also makes the half-size `insulators_*_small`;
+- the `city_*` pictures have windows painted on, so use them only for distant
+  buildings. Near walls use `brick` or `concrete`;
+- a railing or edge must end where its platform ends, or players will try to
+  stand on it.
+
+In `build_ward7.py` the helpers `place()`, `row()` and `edge()` work out the
+scale from the depth for you. Copy those for a new stage.
 
 Screenshots of the level without playing it:
 

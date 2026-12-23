@@ -1,0 +1,37 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-620,"w":64,"h":730},
+    {"id":"wall_right","kind":"wall","x":3300,"y":-620,"w":64,"h":730},
+    {"id":"boards","kind":"boards","x":0,"y":0,"w":3300,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-470,"w":3300,"h":100},
+    {"id":"beam_1","kind":"beam","x":820,"y":-54,"w":170,"h":8,"one_way":true},
+    {"id":"beam_2","kind":"beam","x":1030,"y":-108,"w":170,"h":8,"one_way":true},
+    {"id":"beam_3","kind":"beam","x":820,"y":-162,"w":170,"h":8,"one_way":true},
+    {"id":"beam_4","kind":"beam","x":1030,"y":-216,"w":190,"h":8,"one_way":true},
+    {"id":"beam_5","kind":"beam","x":1270,"y":-216,"w":200,"h":8,"one_way":true},
+    {"id":"rack","kind":"beam","x":2790,"y":-54,"w":150,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":1520,"spawn":[1560,0]},
+    {"x":2560,"spawn":[2600,0]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"oath_arena","left":1640,"right":2440,"trigger_x":1900,"floor":0}
+  ],
+  "doors": [
+    {"id":"cellar_stairs","x":150,"y":0,"style":"door","label":"UP TO BLOCK 9","inside":false},
+    {"id":"roof_stairs","x":3150,"y":0,"style":"door","label":"UP TO THE ROOFS","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-420,"w":3300,"h":530}
+  ],
+  "lore": [
+    {"id":"lore_oath_wall","lore_id":"ward7_oath_wall","x":700,"y":0},
+    {"id":"lore_ledger","lore_id":"ward7_street_ledger","x":2560,"y":0}
+  ]
+}

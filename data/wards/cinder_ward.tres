@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/ward_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cinder_ward"
+title = "Cinder-Ward"
+layer = 1
+at = Vector2(-5.2, 0)
+links = Array[StringName]([&"ward7", &"flooded_metro"])
+mission = &"cinder_ward"

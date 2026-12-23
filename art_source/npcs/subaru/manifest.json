@@ -1,0 +1,64 @@
+{
+  "id": "subaru",
+  "output": "assets/npcs/subaru",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 68,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "subaru.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "wipe",
+            "frames": 8,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "cook",
+            "frames": 8,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "serve",
+            "frames": 6,
+            "fps": 10
+          }
+        ]
+      ]
+    }
+  ]
+}

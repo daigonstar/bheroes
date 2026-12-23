@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/rail_lancer.gd" id="1_s"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(20, 56)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(28, 62)
+
+[node name="RailLancer" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 33
+script = ExtResource("1_s")
+sprite_sheet = "res://assets/enemies/rail_lancer/anims.json"
+display_name = "Rail-lancer"
+max_hp = 45
+xp_reward = 40
+credit_reward = 12
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+centered = false
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurt")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -31)
+shape = SubResource("hurt")

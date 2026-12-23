@@ -1,6 +1,8 @@
 # Title screen
 
-The game now boots to the title screen (`scenes/ui/title_screen.tscn`). **New Game** fades out and loads Cinder Ward.
+The game boots to the title screen (`scenes/ui/title_screen.tscn`). **New Game** plays the mission comic, then loads Cinder Ward.
+
+The title and logo appear first. Selecting **New Game** starts a four-panel comic intro about Renji accepting Lantern's mission to intercept an Archon courier in the Line 3 tunnel. It contains no later story reveals and shows Renji alone. Any key/button advances a panel; Esc or controller B skips directly into the game. Panels auto-advance after a short pause. The original panels are composed from the game's sprites and Cinder-Ward textures; regenerate them with `python3 tools/make_intro_panels.py`.
 
 ![Menu](images/title/title_menu.png)
 
@@ -20,7 +22,8 @@ The game now boots to the title screen (`scenes/ui/title_screen.tscn`). **New Ga
 
 | Action | Keyboard | Gamepad |
 |---|---|---|
-| Skip intro, press start | Any key | Any button |
+| Mission comic next / skip | Any key / Esc | A / B |
+| Skip logo intro, press start | Any key | Any button |
 | Move | Arrows or W / S | D-pad or left stick |
 | Choose | Enter or Space | A |
 | Back | Esc | B |
@@ -41,5 +44,5 @@ Image prompts for the logo and the foreground are in `docs/title_screen_prompts.
 
 ## Tests and screenshots
 
-- `godot --headless --path . res://tests/title_screen_test.tscn` checks the intro skip, controller start, menu navigation (Continue is skipped without a save), options, and that New Game loads Cinder Ward. It runs in CI.
+- `godot --headless --path . res://tests/title_screen_test.tscn` checks the logo intro, menu navigation (Continue is skipped without a save), options, the New Game mission comic, and Cinder Ward loading. It runs in CI.
 - `godot --path . --rendering-driver opengl3 --script res://tools/godot/capture_title.gd -- <out_dir>` saves screenshots.

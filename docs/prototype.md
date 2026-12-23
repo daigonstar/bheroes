@@ -1,6 +1,6 @@
 # Renji prototype
 
-First playable build of Beacon Heroes. The main scene is now the [Cinder Ward blockout](cinder_ward_blockout.md), a 3 to 5 minute level with a low-poly 3D set. This page covers the hero, combat and equipment systems, first built for Renji in one test room with a training
+First playable build of Beacon Heroes. The game boots to the [title screen](title_screen.md), and New Game starts [Cinder Ward](cinder_ward_blockout.md), an 8 to 10 minute (`440 m`) level with a textured 32-bit-style 3D set. This page covers the hero, combat and equipment systems, first built for Renji in one test room with a training
 dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-bit sprite sheets (see [Renji's sheet](#renjis-sheet) below and [sakura_sprite_prompts.md](sakura_sprite_prompts.md)).
 
 ![Renji's light combo on the dummy](images/prototype-2_combo.png)
@@ -46,7 +46,7 @@ launchers and respawns a few seconds after it's beaten.
 
 ## Equipment
 
-Three items are hidden in the room: **Stormfang**, a lightning katana for Renji, on the high ledge; the **Kindred Ring**, dropped by the trooper the first time you beat it; and the **Ward Coat** on top of the far pillar. Open the pause menu to equip them. Stormfang adds 4 attack, turns hit sparks blue and recolours Renji's blade and slash glow; the ring heals 10% of the damage you deal; the coat adds defence and max HP.
+Three items are hidden in the test room: **Stormfang**, a lightning katana for Renji, on the high ledge; the **Kindred Ring**, dropped by the trooper the first time you beat it; and the **Ward Coat** on top of the far pillar. Cinder Ward adds **Gale Edge** (a wind-vented katana for Sakura), **Runner's Visor** (head gear), **Surge Coil** (accessory) and the Escort Sergeant's **Aegis Shard**. Open the pause menu to equip them. Stormfang adds 4 attack, turns hit sparks blue and recolours Renji's blade and slash glow; Gale Edge boosts Sakura's attack and speed and tints her blade jade; the ring heals 10% of the damage you deal; the coat and visor add defence and max HP.
 
 ![The equip menu](images/prototype-6_equip_menu.png)
 
@@ -72,7 +72,7 @@ When the lead's HP hits 0, they drop and, after a short beat, the next living he
 
 ## Levelling
 
-Beating the trooper gives 25 XP. The lead gets it all and benched heroes get 75%, so switching never leaves anyone behind. Each level raises attack, defence and max HP using the growth rates on the hero's `HeroData`, and tops up HP by the new max. Season 1 caps at level 40 (`Party.LEVEL_CAP`). The HUD shows the level and an XP bar under the health bar. The plan for levels and gear across all five seasons is in [design/systems.md](design/systems.md).
+Beating the trooper gives 25 XP. The lead gets it all and benched heroes get 75%, so switching never leaves anyone behind. Fallen heroes still earn it, but levelling up doesn't revive them. Each level raises attack, defence and max HP using the growth rates on the hero's `HeroData`, and tops up HP by the new max. Season 1 caps at level 40 (`Party.LEVEL_CAP`). The HUD shows the level and an XP bar under the health bar. The plan for levels and gear across all five seasons is in [design/systems.md](design/systems.md).
 
 ## Look
 
@@ -189,10 +189,8 @@ box on every sprite it found. If a reference pose gives the wrong size, set
 within its row (climbs, knockdowns, leaps); the default puts the feet on the
 ground line.
 
-The prototype plays idle, run, the jump set, land, the light chain, heavy,
-rising launcher, two air slashes, hurt and knockdown. The rest (Flame Dash,
-rising flame, falling ember, block and parry, dodge, ledges, death, super,
-field and crew moves) are in the sheet, ready for their gameplay.
+The game plays every combat, movement and damage row, plus pick up, victory and
+tag in. A few of the field and crew rows are still waiting for their gameplay.
 
 ### Co-op later
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"sector4_siphon"
+title = "Lantern Dead-Drop: Sector 4"
+location = "Cinder Back-Alleys"
+category = "Encrypted Log"
+body = "From M.V. — The power draw in Sector 4 tripled six hours before the Hollowing hit. Archon didn't lose control of the substation; they routed it straight up to the Spire. Whatever Voss built in the Loom, Cinder Ward paid the electric bill."
+accent = Color(0.35, 0.92, 1, 1)

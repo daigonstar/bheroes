@@ -4,7 +4,7 @@ extends Node2D
 ## 2D heroes need.
 ##  - Foreground: things overhead and dark clutter along the bottom edge, from
 ##    Robb's tile set, scrolling faster than the play plane. Each style
-##    (street, yard, tunnel, rooftop) picks its own pieces.
+##    (STYLES below) picks its own pieces.
 ##  - Lights: a PointLight2D for every 3D lamp near the play plane, so heroes
 ##    and enemies pick up the same colours as the walls; soft cones under the
 ##    street lamps.
@@ -16,16 +16,20 @@ const LAMP_DEPTH := 2.0
 
 @export var x_start := -64.0
 @export var x_end := 1500.0
-## Which set of foreground pieces to use: street, yard, tunnel or rooftop.
+## Which set of foreground pieces to use: one of the names in STYLES.
 @export var style := "street"
 ## Floor height of the zone (game pixels); foreground pieces sit around it.
 @export var ground := 0.0
 
 const STYLES := {
 	"street": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "debris", "fence_chain", "crates"]},
+	"residential": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "fence_chain", "debris"]},
 	"yard": {"top": ["cables_a", "cables_b"], "bottom": ["fence_barbed", "crates", "debris", "insulators_b"]},
 	"tunnel": {"top": ["pipe_run", "tunnel_cables", "cables_hang"], "bottom": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"]},
-	"rooftop": {"top": [], "bottom": ["parapet_a", "cabinets", "smoke_vent", "parapet_b"]},
+	"rooftop": {"top": [], "bottom": ["cabinets", "smoke_vent"]},
+	"crane": {"top": ["cables_a", "cables_b"], "bottom": []},  # open drop below: nothing to hide it
+	"bare": {"top": [], "bottom": []},  # only the light on the heroes
+	"slaughterhouse": {"top": [], "bottom": ["trash_can", "crates"]},
 }
 
 var lamps: Array = []
@@ -100,13 +104,14 @@ func _build_foreground() -> void:
 	var bottom: Array = pieces["bottom"]
 	x = fx0 + 120.0
 	var i := 0
-	while x < fx1 - 40.0:
+	var y_off := 232.0 if style == "rooftop" else 196.0
+	while not bottom.is_empty() and x < fx1 - 40.0:
 		var spr := _sprite(bottom[i % bottom.size()])
-		spr.position = Vector2(x, ground * 1.1 + 196 - spr.texture.get_height() * 0.8).round()
+		spr.position = Vector2(x, ground * 1.1 + y_off - spr.texture.get_height() * 0.8).round()
 		spr.flip_h = rng.randf() < 0.5
 		spr.modulate = Color(0.16, 0.15, 0.2)
 		fg.add_child(spr)
-		x += rng.randf_range(260, 480)
+		x += rng.randf_range(340, 560) if style == "rooftop" else rng.randf_range(260, 480)
 		i += 1
 
 

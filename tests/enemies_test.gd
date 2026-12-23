@@ -162,6 +162,19 @@ func _run() -> void:
 	check(drone.state == Enemy.State.DEAD, "drone can be finished")
 	await frames(10)
 
+	# A drone killed in the air: its drop falls to where the hero can reach it.
+	var high: CombatDrone = spawn("res://scenes/enemies/combat_drone.tscn", Vector2(hx + 60, floor_y - 140))
+	high.drop_item = &"kindred_ring"
+	high.take_hit(hit(999, 1))
+	await frames(60)
+	var drop: ItemPickup
+	for p in room.find_children("*", "Area2D", true, false):
+		if p is ItemPickup and p.item_id == &"kindred_ring":
+			drop = p
+	check(drop != null and absf(drop.global_position.y - floor_y) < 4.0, "a flying enemy's drop lands on the ground")
+	if drop:
+		drop.queue_free()
+
 	# Bruiser: shrugs off light hits, its grab goes through guard.
 	heal_hero()
 	hero.global_position = Vector2(hx, floor_y)

@@ -14,6 +14,8 @@ signal fell_back(fallen: HeroData)
 signal hero_applied(hero: HeroData)
 signal hit_landed(target: Node, hit: HitInfo)
 signal ember_changed(value: float)
+signal parried
+signal aegis_broken
 
 enum State { MOVE, ATTACK, HURT, KNOCKDOWN, DEAD, DASH, DODGE, GUARD, LEDGE, CLIMB, ACTION }
 
@@ -38,6 +40,8 @@ const EMBER_PER_PARRY := 20.0
 @export var hero: HeroData
 ## Follow Party.lead and switch when it changes.
 @export var follow_party := true
+## Off in the hub: Tab / RB does nothing and the HUD hides the bench.
+@export var can_switch := true
 
 var input: HeroInput = LocalInput.new()
 var state := State.MOVE
@@ -49,6 +53,7 @@ var ember := 0.0
 
 var _coyote := 0.0
 var _jump_buffer := 0.0
+var _takeoff_time := 0.0
 var _jump_cut_done := true
 var _buffered_attack: StringName = &""
 var _hit_this_attack: Array = []
@@ -104,7 +109,7 @@ func _ready() -> void:
 
 ## Swap in another hero's look, stats and moves, keeping position and momentum.
 func apply_hero(data: HeroData) -> void:
-	var switching := hero != null and hero != data and is_inside_tree() and _state_time > 0.0
+	var switching := hero != null and hero != data and is_inside_tree()
 	hero = data
 	var sheet := SpriteSheet.load_sheet(hero.sprite_sheet)
 	if sheet:
@@ -151,6 +156,7 @@ func _physics_process(delta: float) -> void:
 	_invulnerable = maxf(_invulnerable - delta, 0.0)
 	_switch_cooldown = maxf(_switch_cooldown - delta, 0.0)
 	_drop_timer = maxf(_drop_timer - delta, 0.0)
+	_takeoff_time = maxf(_takeoff_time - delta, 0.0)
 	_land_time = maxf(_land_time - delta, 0.0)
 	_turn_time = maxf(_turn_time - delta, 0.0)
 	_stop_time = maxf(_stop_time - delta, 0.0)
@@ -259,6 +265,9 @@ func _state_move(delta: float) -> void:
 		_play(&"drop_through", true)
 	elif _jump_buffer > 0.0 and _coyote > 0.0:
 		velocity.y = -hero.jump_velocity
+		if has_anim(&"jump_squat"):
+			_takeoff_time = 0.07
+			_play(&"jump_squat", true)
 		_jump_buffer = 0.0
 		_coyote = 0.0
 		_jump_cut_done = false
@@ -315,9 +324,9 @@ func _state_move(delta: float) -> void:
 		return
 	if input.just_pressed(&"cycle_item") and follow_party:
 		Party.cycle_quick_item()
-	if input.just_pressed(&"use_item") and follow_party:
-		Party.use_consumable()
-	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
+	if input.just_pressed(&"use_item") and follow_party and Party.use_consumable():
+		return
+	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party and can_switch:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
 			Sfx.play(&"hero_switch")
@@ -327,7 +336,9 @@ func _state_move(delta: float) -> void:
 	if not on_floor and velocity.y > 0.0 and _try_grab_ledge(axis):
 		return
 
-	if on_floor:
+	if _takeoff_time > 0.0 and sprite.animation == &"jump_squat":
+		pass
+	elif on_floor:
 		if _land_time > 0.0:
 			_play(_land_anim)
 		elif _turn_time > 0.0 and has_anim(&"turn"):
@@ -621,6 +632,9 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 		exclude.append(box)
 		var hit := move.make_hit(direction, self)
 		hit.damage += stats.attack
+		var target := box.get_parent()
+		if target and target.has_signal("aegis_broken") and not target.is_connected("aegis_broken", _on_target_aegis_broken):
+			target.connect("aegis_broken", _on_target_aegis_broken, CONNECT_ONE_SHOT)
 		if box.receive(hit):
 			hit_landed.emit(box.get_parent(), hit)
 			if move.id != hero.super_move:
@@ -692,6 +706,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 		_play(&"parry", true)
 		Sfx.play(&"parry")
 		_counter_time = COUNTER_WINDOW
+		parried.emit()
 		_invulnerable = 0.25
 		_set_ember(ember + EMBER_PER_PARRY)
 		GameFeel.hitstop(0.12)
@@ -801,14 +816,40 @@ func _on_party_hp_changed(hero_id: StringName, value: int, _max_hp: int) -> void
 		hp = value
 
 
+func _on_target_aegis_broken(_target: Node) -> void:
+	aegis_broken.emit()
+
+
 func _on_consumable_used(_item: ConsumableData, hero_id: StringName) -> void:
 	if hero and hero_id == hero.id:
+		play_action(&"use_item")
 		GameFeel.spark(get_parent(), global_position + Vector2(0, -30), Color(0.5, 1.0, 0.6), 18)
 
 
 func _on_lead_changed(data: HeroData) -> void:
-	if data and data != hero:
-		apply_hero(data)
+	if data == null or data == hero:
+		return
+	if state == State.MOVE and is_on_floor() and has_anim(&"tag_out"):
+		_leave_tag_out()
+	apply_hero(data)
+
+
+## The outgoing hero steps away in a copy of the sprite, so their tag-out plays
+## while the new lead takes over at once. (Waiting for it would leave the old
+## hero taking the hits, or miss the swap if a hit cut the animation short.)
+func _leave_tag_out() -> void:
+	var ghost := AnimatedSprite2D.new()
+	ghost.sprite_frames = sprite.sprite_frames
+	ghost.centered = sprite.centered
+	ghost.offset = sprite.offset
+	ghost.material = sprite.material.duplicate()
+	ghost.z_index = z_index
+	get_parent().add_child(ghost)
+	ghost.global_transform = sprite.global_transform
+	get_parent().move_child(ghost, get_index())
+	ghost.play(&"tag_out")
+	ghost.animation_finished.connect(ghost.queue_free)
+	ghost.create_tween().tween_property(ghost, ^"modulate:a", 0.0, 0.3)
 
 
 func _update_flash(delta: float) -> void:

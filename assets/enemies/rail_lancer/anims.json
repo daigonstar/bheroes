@@ -1,0 +1,47 @@
+{
+  "id": "rail_lancer",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_trooper.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 86,
+  "cell_h": 74,
+  "anchor_x": 43,
+  "anchor_y": 72,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "shoot": {
+      "row": 1,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "attack": {
+      "row": 2,
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "row": 3,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "launched": {
+      "row": 4,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 5,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

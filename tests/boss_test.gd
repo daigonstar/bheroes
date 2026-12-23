@@ -224,7 +224,7 @@ func _run() -> void:
 
 	# A second run where the hero falls mid-fight resets it.
 	boss.reset_fight()
-	hero.global_position = Vector2(3700, boss.floor_y)
+	hero.global_position = Vector2(boss.arena_left - 40.0, boss.floor_y)
 	await frames(10)
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
 	await frames(5)
@@ -241,6 +241,27 @@ func _run() -> void:
 	await frames(200)
 	check(boss.phase == 0 and not is_instance_valid(boss.van) and boss._walls.is_empty(), "dying resets the fight")
 	check(hero.global_position.x < boss.trigger_x, "hero respawns before the arena (%.0f)" % hero.global_position.x)
+
+	# The hero and the sergeant fall in the same moment: the win still counts.
+	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
+	await frames(200)
+	boss.van.take_hit(hit(999, true))
+	boss.van.take_hit(hit(999))
+	hero._invulnerable = 99.0
+	await frames(150)
+	check(boss.phase == 2 and is_instance_valid(boss.sergeant), "third fight reaches the sergeant")
+	for h in Party.roster:
+		if h != hero.hero:
+			Party.set_hp(h.id, 0)
+	hero._invulnerable = 0.0
+	hero._enter(HeroController.State.MOVE)
+	hero.take_hit(hit(9999))
+	boss.sergeant.take_hit(hit(9999, true))
+	boss.sergeant.take_hit(hit(9999))
+	check(boss.phase == 3 and hero.state == HeroController.State.DEAD, "both go down together")
+	await frames(260)
+	check(boss.phase == 3 and boss._walls.is_empty(), "the boss stays beaten and the arena opens")
+	check(hero.state != HeroController.State.DEAD, "the hero is back at the checkpoint")
 
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)

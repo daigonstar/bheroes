@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Beat the collectors by the Cinder stairs"
+needs = Array[StringName]([&"ward7_collectors"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Clear the Red Circuit out of Block 9"
+needs = Array[StringName]([&"ward7_block9_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_sixth_day"
+title = "The Sixth Day"
+ward = &"ward7"
+giver = "Ines, at the broth stall"
+place = "Tenement Row"
+summary = "The Red Circuit collects from the Row every sixth day. Ines would like today to be the last one."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_credits = 150
+reward_xp = 90
+ending = "No one came to collect. The Row left its lanterns on all night."

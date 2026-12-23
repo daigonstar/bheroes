@@ -38,7 +38,8 @@ func _exit_tree() -> void:
 # ------------------------------------------------------------------ handles
 
 func _handles(object: Object) -> bool:
-	return object is SolidBlock or object is StageBounds or object is StageArtZone or object is StageBossArena
+	return object is SolidBlock or object is StageBounds or object is StageArtZone or object is StageBossArena \
+		or object is SideArea or object is QuestFight
 
 
 func _edit(object: Object) -> void:

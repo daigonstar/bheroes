@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find the four wristbands in the Cold Store"
+needs = Array[StringName]([&"ward7_band_aiko", &"ward7_band_benno", &"ward7_band_tariq", &"ward7_band_suze"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_four_names"
+title = "Four Names"
+ward = &"ward7"
+giver = "Mina, the cook"
+place = "The Cold Store"
+summary = "Mina keeps the heaters on for the people left in the Cold Store. Four of them had names, and four wristbands are lost among the shelves."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"warm_scarf"
+reward_credits = 140
+reward_xp = 120
+ending = "Aiko woke first. Mina says the names every hour, in order, in case the others are listening."

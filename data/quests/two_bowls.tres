@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find what he lost in Laundry Court"
+needs = Array[StringName]([&"mem_photo"])
+
+[resource]
+script = ExtResource("1")
+id = &"two_bowls"
+title = "Two Bowls, Extra Egg"
+ward = &"cinder_ward"
+giver = "the man by the noodle shop"
+place = "Noodle Street"
+summary = "A Hollow keeps ordering for two. The collar of his coat has a tag from the laundry in the court off the back alleys. If something of his is left, it's there."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"lucky_egg"
+reward_credits = 120
+reward_xp = 80
+ending = "Mr. Okabe remembered his daughter's name before he remembered his own. He's going to find her."

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Take Jiro's name tag down from the rafters"
+needs = Array[StringName]([&"ward7_mem_oath_tag"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Beat the Oathkeeper"
+needs = Array[StringName]([&"ward7_oath_broken"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_unsworn"
+title = "Unsworn"
+ward = &"ward7"
+giver = "Jiro, a Red Circuit recruit"
+place = "The Oath Hall"
+summary = "Jiro wants out of the Red Circuit. His name tag hangs in the rafters of their hall, and the Oathkeeper makes sure nobody takes one down."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_credits = 200
+reward_xp = 140
+ending = "Jiro carries pots for Ines now. He has dropped two. Nobody has raised a hand to him."

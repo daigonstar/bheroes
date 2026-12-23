@@ -1,0 +1,134 @@
+{
+  "id": "red_samurai",
+  "output": "assets/enemies/red_samurai",
+  "cell": [
+    176,
+    104
+  ],
+  "anchor": [
+    80,
+    98
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "red_samurai_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 13,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "cut_1",
+            "frames": 5,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "cut_2",
+            "frames": 4,
+            "fps": 16
+          }
+        ]
+      ]
+    },
+    {
+      "file": "red_samurai_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "cut_3",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "dash_cut",
+            "frames": 6,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "riposte",
+            "frames": 4,
+            "fps": 18
+          }
+        ]
+      ]
+    },
+    {
+      "file": "red_samurai_03_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 3,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

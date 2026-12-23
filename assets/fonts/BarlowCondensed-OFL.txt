@@ -1,0 +1,9 @@
+Barlow Condensed font notice
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This font is distributed under the SIL Open Font License, Version 1.1.
+The full license text is in BarlowCondensed-OFL-full.txt in this directory.
+
+The font was designed by Jeremy Tribby. Barlow's design draws on the visual
+language of public signs and transport lettering.
