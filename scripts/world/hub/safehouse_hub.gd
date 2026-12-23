@@ -1,7 +1,8 @@
 class_name SafehouseHub
 extends Node2D
 ## The crew's bunker under Cinder-Ward, with Subaru's noodle shop in it: the
-## first hub. Rest, buy supplies, take a mission, talk to people. Laid out by
+## first hub. Rest, buy supplies, pick a ward on the city
+## map, talk to people. Laid out by
 ## hand in the scene like Cinder Ward (docs/dev/hub.md):
 ##   Level/     SolidBlock nodes: floors, loft, stairs
 ##   Stage/     camera bounds, zone names and music
@@ -14,7 +15,6 @@ extends Node2D
 
 const CAMERA_DISTANCE := 12.0
 const RIM := Color(1.0, 0.8, 0.58, 0.55)
-const MISSIONS_DIR := "res://data/missions"
 
 @export_file("*.json") var layout_path := "res://levels/hub_safehouse/layout.json"
 @export_file("*.py") var blender_script := "res://tools/blender/build_hub.py"
@@ -36,6 +36,7 @@ var _blocks: Array[SolidBlock] = []
 @onready var camera: GameCamera = $Camera
 @onready var camera_3d: Camera3D = $Set3D/Camera3D
 @onready var panel: HubPanel = $UI/HubPanel
+@onready var world_map: WorldMap = $UI/WorldMap
 @onready var equip_menu: Control = $UI/EquipMenu
 @onready var zone_title: Label = $UI/ZoneTitle
 @onready var zone_sub: Label = $UI/ZoneSub
@@ -59,6 +60,8 @@ func _ready() -> void:
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
 	panel.closed.connect(_on_panel_closed)
+	world_map.closed.connect(_on_panel_closed)
+	world_map.ward_chosen.connect(_on_ward_chosen)
 	equip_menu.changes_lead = hero.can_switch
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
@@ -120,8 +123,8 @@ func use(s: HubStation) -> void:
 			panel.talk(s.lines)
 		HubStation.Action.SHOP:
 			_say_then(s.lines, open_shop)
-		HubStation.Action.MISSIONS:
-			_say_then(s.lines, open_missions)
+		HubStation.Action.MAP:
+			_say_then(s.lines, open_map)
 		HubStation.Action.REST:
 			rest()
 		HubStation.Action.TRAVEL:
@@ -175,26 +178,15 @@ func buy(id: StringName) -> void:
 		panel.notice("Sold. %d credits left." % Party.credits)
 
 
-func open_missions() -> void:
-	_open_panel()
-	panel.pick("Mission board", _mission_rows)
+func open_map() -> void:
+	panel.visible = false  # if someone was talking first, the map takes over
+	panel.is_open = false
+	equip_menu.process_mode = Node.PROCESS_MODE_DISABLED
+	world_map.open()
 
 
-func _mission_rows() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for m in missions():
-		out.append({"text": m.title, "note": m.briefing, "right": "GO", "action": travel.bind(m.scene)})
-	return out
-
-
-static func missions() -> Array[MissionData]:
-	var out: Array[MissionData] = []
-	for file in ResourceLoader.list_directory(MISSIONS_DIR):
-		var m := load(MISSIONS_DIR.path_join(file)) as MissionData
-		if m:
-			out.append(m)
-	out.sort_custom(func(a: MissionData, b: MissionData) -> bool: return a.order < b.order)
-	return out
+func _on_ward_chosen(ward: WardData) -> void:
+	travel(world_map.mission_of(ward).scene)
 
 
 ## Lights down, everyone healed, lights up.
@@ -222,6 +214,7 @@ func travel(scene: String) -> void:
 	get_tree().paused = false
 	panel.visible = false
 	panel.is_open = false
+	world_map.hide_now()
 	hero.process_mode = Node.PROCESS_MODE_DISABLED
 	var t := create_tween()
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.45)

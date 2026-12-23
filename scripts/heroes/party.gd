@@ -60,6 +60,9 @@ const LORE_DIR := "res://data/lore"
 var lore_items := {}
 var lore_found: Array[StringName] = []
 
+## Ids of the missions finished so far, for the city map in the hub.
+var cleared_missions: Array[StringName] = []
+
 
 func _ready() -> void:
 	for path in ROSTER_PATHS:
@@ -94,12 +97,20 @@ func reset() -> void:
 	supplies = STARTING_SUPPLIES.duplicate()
 	credits = 0
 	lore_found.clear()
+	cleared_missions.clear()
 	quick_item = &"ember_tonic"
 	restore_hp()
 	lead = get_hero(main_hero)
 	if lead == null and not roster.is_empty():
 		lead = roster[0]
 	lead_changed.emit(lead)
+
+
+## Called when a stage is finished; finds the mission by its scene.
+func clear_mission(scene_path: String) -> void:
+	for m in MissionData.all():
+		if m.scene == scene_path and not cleared_missions.has(m.id):
+			cleared_missions.append(m.id)
 
 
 func get_hero(hero_id: StringName) -> HeroData:

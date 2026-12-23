@@ -1,6 +1,6 @@
 extends Node
 ## Headless test for the safehouse hub: every room can be reached (the hidden
-## one too), and resting, buying, the mission board and talking all work. Run:
+## one too), and resting, buying, the city map and talking all work. Run:
 ##   godot --headless --path . res://tests/hub_test.tscn
 
 const HUB := preload("res://scenes/hub/safehouse.tscn")
@@ -180,10 +180,60 @@ func _run() -> void:
 	check(renji.sprite.visible and not sakura.sprite.visible, "they swap when the other hero is leading")
 	check(hub.station == station("Renji"), "...and so does who you talk to")
 
-	# --- Mission board --------------------------------------------------------
-	var missions := SafehouseHub.missions()
-	check(missions.size() > 0, "the board has a mission")
+	# --- Lantern --------------------------------------------------------------
+	await stand_at(Vector2(1144, 0))
+	check(hub.station == station("Lantern"), "you can talk to Lantern")
+	await press(&"move_up")
+	var lantern: HubNpc = hub.get_node("People/Lantern")
+	check(hub.panel.is_open and lantern.sprite.animation == &"talk", "Lantern answers")
+	await frames(12)
+	await press(&"ui_cancel")
+	await frames(15)
+
+	# --- City map -------------------------------------------------------------
+	var missions := MissionData.all()
+	check(missions.size() > 0, "there is a mission to play")
 	check(missions.all(func(m: MissionData) -> bool: return ResourceLoader.exists(m.scene)), "every mission's scene exists")
+	var map := hub.world_map
+	for m in missions:
+		check(map.wards.any(func(w: WardData) -> bool: return w.mission == m.id), "%s has a ward on the map" % m.id)
+	for w in map.wards:
+		check(w.links.all(func(id: StringName) -> bool: return map.ward(id) != null), "%s links to real wards" % w.id)
+	await stand_at(Vector2(1040, 0))
+	check(hub.station == station("MapTable"), "standing at the table offers the map")
+	await press(&"move_up")
+	check(map.is_open and get_tree().paused, "Up opens the city map and pauses")
+	await frames(12)
+	for w in map.wards:
+		check(map._materials.has(w.id), "%s has its buildings in the 3D model" % w.id)
+		check(Rect2(0, 0, 640, WorldMap.INFO.position.y).has_point(map.screen_spot(w)), "%s fits on the screen" % w.id)
+	var home := map.ward(&"cinder_ward")
+	check(map.selected == home and map.state_of(home) == WorldMap.State.OPEN, "it starts on the first mission to do")
+	var reached := {home: true}
+	var todo: Array[WardData] = [home]
+	while not todo.is_empty():
+		var from: WardData = todo.pop_back()
+		for dir: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			map.selected = from
+			map.move(dir)
+			if not reached.has(map.selected):
+				reached[map.selected] = true
+				todo.append(map.selected)
+	check(reached.size() == map.wards.size(), "every ward can be reached with the direction keys")
+	map.selected = map.ward(&"archon_spire")
+	check(map.name_of(map.selected) == "???", "a ward that isn't in the game yet keeps its name hidden")
+	await press(&"ui_accept")
+	check(map.is_open and not hub._busy, "...and can't be entered")
+	await press(&"ui_cancel")
+	await frames(15)
+	check(not map.is_open and not get_tree().paused, "B leaves the map and unpauses")
+	Party.clear_mission(missions[0].scene)
+	hub.open_map()
+	check(map.state_of(home) == WorldMap.State.OURS, "clearing a mission turns its ward's relay into ours")
+	map.close()
+	await frames(15)
+
+	# --- Ways out --------------------------------------------------------------
 	for s in hub.get_node("Stations").get_children():
 		if s.action == HubStation.Action.TRAVEL:
 			check(ResourceLoader.exists(s.scene), "%s leads to a real scene" % s.name)

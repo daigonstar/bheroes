@@ -1,8 +1,8 @@
 # Bunker hub: sprite and texture prompts (Nano Banana 3)
 
-Everything 2D the first hub needs: `scenes/hub/safehouse.tscn`, the crew's underground bunker below Cinder-Ward, with Subaru's noodle shop inside it. The rooms and furniture are already 3D models. These sheets put your art **on** them (1 and 2), **in front** of them (3), and **people** in them (4 to 11).
+Everything 2D the first hub needs: `scenes/hub/safehouse.tscn`, the crew's underground bunker below Cinder-Ward, with Subaru's noodle shop inside it. The rooms and furniture are already 3D models. These sheets put your art **on** them (1 and 2), **in front** of them (3), and **people** in them (4 to 12). The last two are for the city map screen (13 and 14).
 
-The game runs without any of them: stand-in textures, a grey silhouette for Subaru, and Renji and Sakura borrow a pose from their fighting sheets.
+The game runs without any of them: stand-in textures, a grey silhouette for Subaru, a simple drawn stand-in for Lantern, plain shapes on the city map, and Renji and Sakura borrow a pose from their fighting sheets.
 
 ## What to make, in order
 
@@ -19,8 +19,12 @@ The game runs without any of them: stand-in textures, a grey silhouette for Suba
 | 9 | `stray_cat` | Stray cat, 16 px at the shoulder, 30 frames (anywhere; it's a cat) | `art_source/npcs/stray_cat/stray_cat.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/stray_cat/manifest.json` |
 | 10 | `kuro_hub` | Kuro at home, 70 px, 24 frames (joins after Episode 2) | `art_source/npcs/kuro_hub/kuro_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/kuro_hub/manifest.json` |
 | 11 | `volt_hub` | Volt at home, 68 px, 26 frames (joins after Episode 2) | `art_source/npcs/volt_hub/volt_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/volt_hub/manifest.json` |
+| 12 | `lantern` | Lantern, masked, 72 px, 32 frames (beside the map table) | `art_source/npcs/lantern/lantern.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/lantern/manifest.json` |
 
-**Start with 4, `subaru`**: it's the most visible gap. 10 and 11 can wait until Kuro and Volt join the crew.
+| 13 | `map_icons` | 5 markers for the city map | `art_source/hub/map_icons.png` | `python3 tools/slice_hub.py` |
+| 14 | `map_wards` | 11 small ward pictures for the city map | `art_source/hub/map_wards.png` | `python3 tools/slice_hub.py` |
+
+**Start with 4, `subaru`, and 12, `lantern`**: they're the most visible gaps. 10 and 11 can wait until Kuro and Volt join the crew.
 
 ## How to run them
 
@@ -29,7 +33,7 @@ The game runs without any of them: stand-in textures, a grey silhouette for Suba
 3. Open Godot once so it imports the new files, and press F6 in the hub scene. Textures and people appear by themselves. Props go in by hand: drag them from `assets/decor/hub/` onto the **Decor** node ([guide](dev/hub.md)).
 4. If one row or piece comes out wrong, ask for just that one again with the good sheet attached.
 
-**Keep out of these pictures** (Season 1 spoilers): Lantern's face or helmet, anyone called Voss, and any sign of what happens to Ignis or Chrono later. In this hub Lantern is only a voice and an emblem on a screen.
+**Keep out of these pictures** (Season 1 spoilers): Lantern's face or bare hands, anyone called Voss, and any sign of what happens to Ignis or Chrono later. Until Episode 7, Lantern is always hooded, masked and gloved.
 
 ---
 
@@ -336,10 +340,84 @@ BACKGROUND AND TECHNICAL RULES:
 - No grid lines, ground shadows, text, numbers, labels or UI.
 ```
 
+## 12. `lantern`: Lantern, masked
+
+Stands by the map table from the first visit. The mask is what keeps Episode 7 a surprise, so please check that no face, hair or metal hand has slipped in. Lines are on `Stations/Lantern` in the scene.
+
+Attach: `references/lodestone-beacon/games/portraits/lantern.png` (the design), `art_source/heroes/renji/renji_01_locomotion.png` (for pixel size and shading only).
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+CHARACTER: Lantern exactly as in the attached portrait: a deep weathered grey-brown hood over a sealed steel helmet, a wide cyan-edged glass visor with a small live orange flame burning behind it, a long worn field coat with straps and buckles, dark trousers, heavy boots. BOTH hands are in plain dark gloves. The helmet and hood never come off: no face, eyes, hair or skin anywhere. Slim, upright, tired, precise. No weapons.
+
+EXACT LAYOUT: 5 HORIZONTAL ROWS (32 sprites), left to right:
+Row 1 - idle, looping (6): standing, hands behind the back, coat hem stirring, the flame in the visor flickering. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): speaking, one gloved hand open and turning, the flame jumping a little higher on frames 2 and 5.
+Row 3 - table, looping (8): leaning slightly forward, one hand sliding through the air at waist height as if moving a map (draw no map and no table).
+Row 4 - listen, looping (6): two fingers against the side of the helmet, head tilted, listening to a radio call, the flame burning low.
+Row 5 - point (6): 1-3 raises one arm and points to the right, 4-5 holds it, 6 lowers it.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, gritty and lived-in: warm browns, tarnished brass, faded reds and near-black, with small touches of neon orange or cyan.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D). A sitting character is drawn sitting on nothing, with both feet on the baseline.
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```
+
+## 13. `map_icons`: markers for the city map
+
+They sit on a glowing 3D model of the city, so they have to read at a glance and very small.
+
+Attach: `art_source/ui/` icons sheet (for style).
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art icon sheet for the city map of a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: ONE HORIZONTAL ROW of 5 separate icons, left to right, evenly spaced, seen flat from the front:
+1 a small dull slate-blue diamond with a dark centre: a dead signal; 2 a red diamond with a small angular radio mast inside: an enemy relay; 3 a gold diamond with a small lantern inside: our relay; 4 a small amber house shape with a downward arrow under it: home; 5 a square selection frame made of four separate-looking white corner brackets joined by a very thin line, empty in the middle, about twice as tall as icon 2.
+
+RULES:
+- Fully transparent alpha background, and a transparent middle in icon 5.
+- Very chunky pixels, as if each icon were only 11 to 31 pixels tall, with a near-black outline round each one. Hard edges only: no glow, blur or shadow.
+- Generous empty space between the icons. No text, letters or numbers.
+```
+
+Names and heights in game pixels: `marker_dark` (11), `marker_open` (17), `marker_ours` (17), `marker_home` (13), `cursor` (31).
+
+## 14. `map_wards`: a picture of each ward
+
+Shown at the bottom of the map when a ward is picked. Only places in the game appear, so the later ones stay hidden until their stage is built.
+
+Attach: `art_source/tilesets/cinder_ward/` street sheet (for pixel size and mood).
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sheet of small location pictures for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 3 ROWS of equal 16:9 pictures, 4 + 4 + 3 (11 in total), left to right, with a wide empty transparent gap between all pictures:
+Row 1: 1 a narrow rainy street of noodle shops and red neon at night; 2 stacked rooftops climbing to a rusted relay tower, cherry petals in the wind; 3 a dockside with two tall cranes, stacked containers and black water; 4 a sword foundry, furnace glow through tall windows, four chimneys.
+Row 2: 1 a wide empty avenue with a perfectly round piece missing from the middle, violet light at its edge; 2 a raised monorail track curving between towers in the rain, one train; 3 a ruined mountain temple with a broken pagoda, ash drifting like snow; 4 one enormous black tower above the whole city, a thin red light at its tip.
+Row 3: 1 a flooded underground metro station with arches like a cathedral, pale lights under the water; 2 a long brick aqueduct tunnel with violet and cyan pipes; 3 one huge round steel vault door in a dark concrete hall.
+
+RULES:
+- Fully transparent alpha background around the pictures.
+- Every picture is one solid, upright 16:9 rectangle filled edge to edge, no frame or border.
+- Bold, simple shapes and strong light: each picture is shrunk to 96 x 54 pixels, so nothing small will survive.
+- Chunky, crisp pixel art, one pixel size across the sheet, no blur.
+- Places only: no people, faces, text, letters, numbers or logos.
+```
+
+Names: `ward_cinder_ward`, `ward_ward7`, `ward_dock19`, `ward_foundry`, `ward_ward3`, `ward_monorail`, `ward_temple`, `ward_archon_spire`, `ward_flooded_metro`, `ward_aqueduct`, `ward_old_vault`.
+
 ---
 
 ## Not in this list, on purpose
 
-- **Lantern, the med-bay and Volt's lab** belong to the bunker's inner levels, behind the locked hatch, which open in Episode 7.
+- **Lantern without the mask, the med-bay and Volt's lab** belong to the bunker's inner levels, behind the locked hatch, which open in Episode 7.
 - **Ignis** keeps to the docks and **Astrella** only visits, so neither has a spot here.
 - **Dialogue portraits, menu and shop frames** are already in `docs/ui_art_prompts.md`.

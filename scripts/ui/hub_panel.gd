@@ -1,7 +1,7 @@
 class_name HubPanel
 extends Control
 ## The hub's pop-up: a talk box along the bottom, or a list to pick from (the
-## shop, the mission board). The game is paused while it's open.
+## shop). The game is paused while it's open.
 ## Up / down to move, A or Enter to choose, B or Esc to leave.
 
 signal closed

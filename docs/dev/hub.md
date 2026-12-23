@@ -4,8 +4,8 @@
 
 `scenes/hub/safehouse.tscn` is the first hub: the crew's underground bunker
 below Cinder-Ward, with Subaru's noodle shop inside it. From left to right:
-the lift landing, the noodle shop, the bookshelf door, the main room (mission
-board, air shaft fan, sofa, loft, workbench) and the bunk room. Open the scene and press **F6** to play just this.
+the lift landing, the noodle shop, the bookshelf door, the main room (Lantern,
+the map table, air shaft fan, sofa, loft, workbench) and the bunk room. Open the scene and press **F6** to play just this.
 
 In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 
@@ -15,7 +15,7 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 |---|---|
 | `Level` | The solid blocks: floor, walls, loft, stairs. Same as any stage ([stage editing](stage-editing.md)) |
 | `Stage` | Camera bounds, zone names and music |
-| `Stations` | Things you can use with **Up**: Subaru, the mission board, the bunks |
+| `Stations` | Things you can use with **Up**: Subaru, Lantern, the map table, the bunks |
 | `People` | Who's standing around |
 | `Items` | Pickups |
 | `Secrets` | False walls that fade when you're behind them |
@@ -33,7 +33,7 @@ them. Tick the box if you ever want switching back.
 
 Click a node under `Stations` and look at the inspector.
 
-- **Action**: Talk, Shop, Missions, Rest or Travel (go to another scene).
+- **Action**: Talk, Shop, Map, Rest or Travel (go to another scene).
 - **Prompt**: the word next to "UP".
 - **Lines**: one entry per page of talk. `Sakura: Hello` puts her name on the box.
 - **Size**: how close the hero has to be.
@@ -42,11 +42,37 @@ Click a node under `Stations` and look at the inspector.
 
 To add one, duplicate a station (Ctrl+D), drag it somewhere and change these.
 
-## Add a mission to the board
+## The city map
 
-In the FileSystem dock, duplicate `data/missions/cinder_ward.tres`, then change
-its title, briefing, scene and order. The board lists every file in that
-folder, so there's no code to touch.
+Press Up at the glowing table. The map shows every ward in `data/wards/`:
+
+| Looks like | Means |
+|---|---|
+| Red | it has a mission you haven't finished |
+| Gold | finished: that relay is ours, and you can go back |
+| Blue, "???" | its stage isn't in the game yet |
+
+There's no save system yet, so the gold ones reset when you quit.
+
+**Add a mission.** In the FileSystem dock, duplicate
+`data/missions/cinder_ward.tres`, then change its id, title, briefing, scene
+and order. The ward whose **Mission** is that id lights up by itself. All
+eleven Season 1 wards are there already: look in `data/wards/` for the id.
+
+**Move or add a ward.** Edit or duplicate a file in `data/wards/`. **At** is its
+place on the map (x to the right, y to the back) and **Layer** is the step it
+stands on. Then run `python tools/blender/build_city_map.py` to move its
+buildings. A new ward gets one plain block until you add a function with its
+name to that script.
+
+The code is `scripts/ui/world_map.gd`, and the glow is `city_map.gdshader`.
+
+## Lantern
+
+Lantern stands by the table from the first visit, always hooded and masked.
+The face, and the lab where gear gets upgraded, are kept for Episode 7. The
+sprite now is a stand-in from `tools/make_lantern_placeholder.py`; packing the
+real sheet writes over it.
 
 ## The shop
 
@@ -62,7 +88,7 @@ Credits come from enemies. Weapons and armour aren't sold yet.
    behind the counter, so the counter hides their legs.
 
 No sheet yet? They show up as a grey silhouette, so you can still place them.
-Prompts for the first eight people are in
+Prompts for the first nine people are in
 [hub_sprite_prompts.md](../hub_sprite_prompts.md).
 
 ## Swap in your own art
@@ -71,6 +97,7 @@ Prompts for the first eight people are in
 |---|---|---|
 | Textures and signs on the 3D models | `assets/textures/hub/` | `tools/slice_hub.py`, or save a PNG over one with the same name |
 | Loose props | `assets/decor/hub/` | `tools/slice_hub.py`, then drag them onto `Decor` |
+| City map markers and ward pictures | `assets/ui/map/` | `tools/slice_hub.py` |
 | People | `assets/npcs/<id>/` | `tools/pack_hero_sheets.py art_source/npcs/<id>/manifest.json` |
 | Music | `assets/music/hub.ogg` | drop it in ([music](music.md)) |
 
