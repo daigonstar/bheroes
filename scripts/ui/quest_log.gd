@@ -76,6 +76,7 @@ func handle_input() -> void:
 
 
 func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.01, 0.05, 0.6))
 	draw_rect(PANEL, Color(0.07, 0.06, 0.12))
 	draw_rect(PANEL, GOLD.darkened(0.3), false, 1.0)
 	draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), GOLD)

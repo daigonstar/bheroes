@@ -5,7 +5,7 @@ extends CanvasLayer
 ## that extends CinderWardLevel adds one.
 
 const SHOW := 3.4
-const BOX := Rect2(12, 92, 218, 32)
+const BOX := Rect2(12, 142, 218, 32)
 
 var _queue: Array[Dictionary] = []
 var _now := {}

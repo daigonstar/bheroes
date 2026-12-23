@@ -52,6 +52,11 @@ func usable() -> bool:
 	return true
 
 
+## How high the prompt floats.
+func prompt_y() -> float:
+	return -84.0
+
+
 ## Do the thing. Safe to call from tests.
 func use() -> void:
 	if _hero:
@@ -82,7 +87,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-size.x * 0.5, -size.y, size.x, size.y), Color(accent, 0.7), false, 1.0)
 		StageDraw.label(self, Vector2(-size.x * 0.5, -size.y - 26), String(name), accent)
 	if (_hero and usable()) or Engine.is_editor_hint():
-		draw_prompt(self, prompt, -84.0, accent)
+		draw_prompt(self, prompt, prompt_y(), accent)
 
 
 ## The "press Up" box, centred over the node.

@@ -36,6 +36,10 @@ func usable() -> bool:
 	return not Party.quests_done.has(quest_id) or not after.is_empty()
 
 
+func prompt_y() -> float:
+	return -84.0 if hollow.is_empty() else -122.0  # clear of what a Hollow is saying
+
+
 func _use() -> void:
 	Party.mark(talk_mark)
 	StoryCaption.hush(get_tree())
@@ -68,7 +72,7 @@ func _draw() -> void:
 		return
 	# A small marker so a quest is never missed: a diamond, filled when it can be finished.
 	var c := accent
-	var at := Vector2(0, -92)
+	var at := Vector2(0, prompt_y() - 8.0)
 	var pts := PackedVector2Array([at + Vector2(0, -6), at + Vector2(5, 0), at + Vector2(0, 6), at + Vector2(-5, 0)])
 	if Party.quests_active.has(quest_id) and not Party.quest_ready(quest_id):
 		c = Color(c, 0.45)

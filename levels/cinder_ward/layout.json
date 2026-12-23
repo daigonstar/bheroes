@@ -175,11 +175,17 @@
     {"id":"tower_lobby_door","x":17090,"y":0,"style":"door","label":"APT 3B STAIRS","inside":false},
     {"id":"apt_3b_int_door","x":16595,"y":-1450,"style":"door","label":"STREET","inside":true},
     {"id":"apt_3b_int_window","x":16822,"y":-1450,"style":"window","label":"5F BALCONY","inside":true},
-    {"id":"tower_mid_window","x":17300,"y":-280,"style":"window","label":"APT 3B","inside":false}
+    {"id":"tower_mid_window","x":17300,"y":-280,"style":"window","label":"APT 3B","inside":false},
+    {"id":"lantern_row_alley","x":936,"y":0,"style":"door","label":"LANTERN ROW","inside":false},
+    {"id":"dojo_back_alley","x":2256,"y":0,"style":"door","label":"BACK LANE","inside":false},
+    {"id":"laundry_alley","x":2840,"y":0,"style":"door","label":"LAUNDRY COURT","inside":false},
+    {"id":"siding_hatch","x":11320,"y":150,"style":"door","label":"OLD SIDING","inside":false},
+    {"id":"market_row_alley","x":15860,"y":0,"style":"door","label":"MARKET ROW","inside":false},
+    {"id":"market_east_alley","x":16496,"y":0,"style":"door","label":"MARKET ROW, FAR END","inside":false}
   ],
   "lore": [
     {"id":"lore_evac_notice","lore_id":"evac_notice","x":340,"y":0},
-    {"id":"lore_takeda_plaque","lore_id":"takeda_plaque","x":610,"y":-1450},
+    {"id":"lore_noodle_wall","lore_id":"noodle_wall","x":610,"y":-1450},
     {"id":"lore_sector_4_siphon","lore_id":"sector4_siphon","x":3340,"y":0},
     {"id":"lore_cooling_memo","lore_id":"cooling_memo","x":8160,"y":-272},
     {"id":"lore_line_3_manifest","lore_id":"line3_manifest","x":10325,"y":-1450},
