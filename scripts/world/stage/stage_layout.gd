@@ -70,6 +70,55 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 	var relay := root.get_node_or_null(^"Relay") as Node2D
 	if relay:
 		out["relay"] = {"x": _num(relay.global_position.x), "y": _num(relay.global_position.y)}
+
+	var gates := []
+	for g in _children(root, ^"Stage/Gates", "FlameGate"):
+		gates.append({"id": String(g.name).to_snake_case(),
+			"x": _num(g.global_position.x), "y": _num(g.global_position.y),
+			"w": _num(g.size.x), "h": _num(g.size.y)})
+	if not gates.is_empty():
+		out["gates"] = gates
+
+	var hazards := []
+	for h in _children(root, ^"Stage/Hazards", "ArcHazard"):
+		hazards.append({"id": String(h.name).to_snake_case(),
+			"x": _num(h.global_position.x), "y": _num(h.global_position.y),
+			"w": _num(h.width), "h": _num(h.height)})
+	if not hazards.is_empty():
+		out["hazards"] = hazards
+
+	var pits := []
+	for p in _children(root, ^"Stage/Pits", "PitZone"):
+		pits.append({"id": String(p.name).to_snake_case(),
+			"x": _num(p.global_position.x), "y": _num(p.global_position.y),
+			"w": _num(p.size.x), "h": _num(p.size.y)})
+	if not pits.is_empty():
+		out["pits"] = pits
+
+	var ambushes := []
+	for a in _children(root, ^"Stage/Ambushes", "AmbushArena"):
+		var left: float = a.global_position.x
+		ambushes.append({"id": String(a.name).to_snake_case(),
+			"left": _num(left), "right": _num(left + a.width),
+			"trigger_x": _num(left + a.trigger_offset), "floor": _num(a.global_position.y)})
+	if not ambushes.is_empty():
+		out["ambushes"] = ambushes
+
+	var doors := []
+	for d in _children(root, ^"Stage/Doors", "BuildingDoor"):
+		doors.append({"id": String(d.name).to_snake_case(),
+			"x": _num(d.global_position.x), "y": _num(d.global_position.y),
+			"style": d.style, "label": d.label, "inside": d.inside_building})
+	if not doors.is_empty():
+		out["doors"] = doors
+
+	var lore := []
+	for l in _children(root, ^"Stage/Lore", "LorePickup"):
+		lore.append({"id": String(l.name).to_snake_case(),
+			"lore_id": String(l.lore_id),
+			"x": _num(l.global_position.x), "y": _num(l.global_position.y)})
+	if not lore.is_empty():
+		out["lore"] = lore
 	return out
 
 

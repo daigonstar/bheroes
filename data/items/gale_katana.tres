@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_gk"]
+
+[resource]
+script = ExtResource("1_gk")
+id = &"gale_katana"
+display_name = "Gale Edge"
+description = "Substation-tempered iaido blade etched with pressure vents. Cuts faster and trails compressed wind."
+hero_id = &"sakura"
+icon_color = Color(0.38, 0.96, 0.78, 1)
+attack = 4
+speed_mult = 1.08
+blade_tint = Color(0.38, 0.96, 0.78, 1)
+element = &"wind"
+element_color = Color(0.45, 1, 0.84, 1)

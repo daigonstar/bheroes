@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"hollow_night_log"
+title = "Resident Voicelog #418"
+location = "Tenement Block"
+category = "Voicelog"
+body = "'Mom, the street lamps turned violet and then the whole block went dead quiet. Even the stray dogs stopped barking. I bolted the door to 3B and pushed the wardrobe against the window. If anyone finds this, we took the fire escape up.'"
+accent = Color(1, 0.45, 0.65, 1)

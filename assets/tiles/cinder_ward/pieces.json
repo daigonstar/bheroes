@@ -509,6 +509,36 @@
    64
   ]
  },
+ "door3d_noodle": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   68,
+   88
+  ]
+ },
+ "door3d_tenement": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   60,
+   88
+  ]
+ },
+ "door3d_ticket": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   64,
+   88
+  ]
+ },
  "door_grey": {
   "cell_offset": [
    2,
@@ -887,6 +917,76 @@
   "size": [
    320,
    160
+  ]
+ },
+ "plat_ac": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   52,
+   38
+  ]
+ },
+ "plat_awning_valance": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   128,
+   20
+  ]
+ },
+ "plat_balcony_rail": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   160,
+   44
+  ]
+ },
+ "plat_crate": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   56,
+   40
+  ]
+ },
+ "plat_dumpster": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   64,
+   44
+  ]
+ },
+ "plat_transformer": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   112,
+   56
+  ]
+ },
+ "plat_truss": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   160,
+   28
   ]
  },
  "plate": {
@@ -1357,6 +1457,36 @@
   "size": [
    78,
    64
+  ]
+ },
+ "win3d_noodle": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   72,
+   56
+  ]
+ },
+ "win3d_tenement": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   52,
+   64
+  ]
+ },
+ "win3d_ticket": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   56,
+   60
   ]
  },
  "xbrace": {

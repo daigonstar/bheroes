@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"cooling_memo"
+title = "Manifold Incident Memo"
+location = "Substation Core Loft"
+category = "Work Order"
+body = "PRIORITY 0 — Cooling manifold B-2 welded itself shut during unauthorized pulse test. Three techs reported 'blue static humming inside their teeth.' Supervisor ordered the logs purged and the loft catwalk locked off until Archon security arrives."
+accent = Color(0.45, 0.85, 1, 1)

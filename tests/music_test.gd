@@ -114,9 +114,13 @@ func _run() -> void:
 	hero.input = ScriptedInput.new()
 	await frames(5)
 	check(Music.current == &"cinder_street", "Noodle Street plays cinder_street")
-	for step in [[1600.0, &"cinder_yard", "Transformer Yard"], [3100.0, &"cinder_tunnel", "Transit Tunnel"],
-			[3780.0, &"cinder_tunnel", "a zone with no music keeps the tunnel track"]]:
-		hero.global_position = Vector2(step[0], 150.0 if step[0] > 3000.0 else 0.0)
+	for step in [
+			[2900.0, &"cinder_street", "Cinder Back-Alleys keeps cinder_street", 0.0],
+			[4700.0, &"cinder_yard", "Transformer Yard", 0.0],
+			[7300.0, &"cinder_yard", "Substation Core keeps cinder_yard", 0.0],
+			[9500.0, &"cinder_tunnel", "Transit Tunnel", 50.0],
+			[9900.0, &"cinder_tunnel", "Abandoned Platform keeps the tunnel track", 150.0]]:
+		hero.global_position = Vector2(step[0], step[3])
 		await frames(3)
 		check(Music.current == step[1], "%s: %s" % [step[2], step[1]])
 	var boss := level.boss
@@ -131,9 +135,12 @@ func _run() -> void:
 	boss.phase = 3
 	boss.beaten.emit()
 	check(Music.current == &"cinder_tunnel", "beating the boss goes back to the zone's music")
-	hero.global_position = Vector2(5600, -235)
+	hero.global_position = Vector2(17660, -560)
 	await frames(3)
-	check(Music.current == &"cinder_rooftop", "Tunnel Exit plays cinder_rooftop")
+	check(Music.current == &"cinder_rooftop", "Rooftop Crossing plays cinder_rooftop")
+	hero.global_position = Vector2(19640, -560)
+	await frames(3)
+	check(Music.current == &"cinder_rooftop", "Relay Plaza keeps cinder_rooftop")
 	level._on_relay_entered(hero)
 	check(Music.current == &"mission_clear", "clearing the mission plays mission_clear")
 

@@ -13,6 +13,9 @@ uniform float albedo_gain = 2.2;
 // in texture pixels, so every texture tiles at the same density.
 uniform bool use_texture = false;
 uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
+// The skyline sits far behind the play plane; give its small facade tiles
+// enough repetition to keep windows and panel seams visible at that distance.
+uniform float texture_uv_scale = 1.0;
 // Textures already carry their own colour, so the tint is brightened.
 uniform float texture_gain = 11.0;
 // Cut-out cards (railings, shutters, props from the tile set): drop clear pixels.
@@ -26,7 +29,7 @@ void vertex() {
 
 void fragment() {
 	if (use_texture) {
-		vec4 t = texture(tex, UV / vec2(textureSize(tex, 0)));
+		vec4 t = texture(tex, UV * texture_uv_scale / vec2(textureSize(tex, 0)));
 		if (cutout && t.a < 0.5) {
 			discard;
 		}

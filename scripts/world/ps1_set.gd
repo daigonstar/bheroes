@@ -73,6 +73,8 @@ func _material_for(name: String) -> Material:
 		mat.set_shader_parameter(&"snap_lines", snap_lines)
 		mat.set_shader_parameter(&"use_texture", true)
 		mat.set_shader_parameter(&"tex", load(path))
+		if key.begins_with("tex_city_"):
+			mat.set_shader_parameter(&"texture_uv_scale", 1.5)
 		if mode == "cut":
 			mat.set_shader_parameter(&"cutout", true)
 			mat.set_shader_parameter(&"texture_gain", CARD_GAIN)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"line3_manifest"
+title = "Last Line 3 Manifest"
+location = "Ticket Office"
+category = "Transit Record"
+body = "FINAL DISPATCH — 23:41. Four cars departed northbound toward the Inner Ring, carrying 180 Archon staff and zero ward residents. Platform gates locked from central control at 23:44. Manual override key moved to the rectifier room."
+accent = Color(0.95, 0.8, 0.35, 1)

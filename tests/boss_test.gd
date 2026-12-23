@@ -224,7 +224,7 @@ func _run() -> void:
 
 	# A second run where the hero falls mid-fight resets it.
 	boss.reset_fight()
-	hero.global_position = Vector2(3700, boss.floor_y)
+	hero.global_position = Vector2(boss.arena_left - 40.0, boss.floor_y)
 	await frames(10)
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
 	await frames(5)

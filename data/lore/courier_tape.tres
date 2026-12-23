@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"courier_tape"
+title = "Sealed-Tunnel Radio Log"
+location = "Rectifier Room"
+category = "Audio Transcript"
+body = "[STATIC] '—they pulled the third rail hot so nobody could walk out through the bore. Tell the kids on Market Row to stop waiting for a train. If you can hear this, climb the stairwell behind the concourse and get above the street fog.'"
+accent = Color(0.35, 0.92, 1, 1)
