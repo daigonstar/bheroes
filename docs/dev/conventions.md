@@ -6,12 +6,14 @@ the game's look and feel; the rest keep the code easy to come back to.
 ## Look
 
 - **Native resolution is 640 x 360.** The window opens at 1280 x 720 and only
-  ever scales by whole numbers (`stretch/mode = viewport`,
+  ever scales by whole numbers (`stretch/mode = canvas_items`,
   `scale_mode = integer`), so every pixel stays square. Lay out UI in
   640 x 360 coordinates.
-- **Nearest filtering everywhere** (the project default) and pixel-snapped
-  2D transforms. Don't switch a texture to linear filtering.
-- **Draw art at the size it's shown.** Heroes are 72 px tall. Tile-set pieces
+- **Nearest filtering everywhere** (the project default), except the finer
+  character sheets, which `SpriteSheet` smooths itself. Don't switch a texture
+  to linear filtering by hand.
+- **Draw art at the size it's shown.** Heroes are 72 game px tall, packed with
+  3 picture pixels per game pixel ([density](art-pipeline.md)). Tile-set pieces
   in 2D are drawn at 2x (one art pixel = 2 game pixels). Don't scale sprites
   in the editor to make them fit.
 - **32-bit / PS1 era.** 3D is low poly with vertex colour or small nearest

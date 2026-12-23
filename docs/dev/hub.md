@@ -122,11 +122,14 @@ Credits come from enemies. Weapons and armour aren't sold yet.
 2. Set **Sheet Id** to the name of their folder in `assets/npcs/`, and **Anim**
    to the row to loop (`idle`, `sit`...).
 3. **Depth** is how many metres behind the hero they are. Subaru is at 2.2,
-   behind the counter, so the counter hides their legs.
+   behind the counter, so the counter hides their legs. **Lift** raises someone
+   onto a stool.
 
 **Routine** lists the rows they do in turn, like Subaru's wipe, idle, cook.
 Leave it empty to just loop **Anim**. **After Talk** is a row they do once when
-you stop talking: Lantern points at the map.
+you stop talking: Lantern points at the map. **Walks** lets someone with a
+`walk` row stroll that many pixels either way when `walk` comes up in their
+routine, like the cat. Tick **Follows** on their station so it goes with them.
 
 If one frame of a sheet has a small mistake, `"fixes"` in its `manifest.json`
 copies a box from another frame over it. Subaru's removes a second cloth that

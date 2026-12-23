@@ -243,6 +243,37 @@ func _run() -> void:
 	check(sakura.sprite.visible and not renji.sprite.visible, "only the hero you aren't playing is at home")
 	await stand_at(Vector2(1290, 0))
 	check(hub.station == station("Sakura"), "you can talk to Sakura on the sofa")
+	check(sakura.sprite.sprite_frames.has_animation(&"polish"), "...and they have their own at-home sheet")
+	for who in ["OldRegular", "Courier"]:
+		var npc: HubNpc = hub.get_node("People/" + who)
+		await stand_at(Vector2(npc.position.x, 0))
+		check(hub.station == station(who), "you can talk to %s" % who)
+		await press(&"move_up")
+		check(hub.panel.is_open and npc.sprite.animation == &"talk", "...and they answer")
+		await frames(12)
+		await press(&"ui_cancel")
+		await frames(15)
+	var cat: HubNpc = hub.get_node("People/Cat")
+	var cat_home := cat._home_x
+	cat.position.x = cat_home
+	cat._heading = 1.0
+	cat.act(&"walk")
+	await frames(60)
+	check(cat.position.x > cat_home + 5 and absf(station("Cat").global_position.x - cat.global_position.x) < 2.0, "the cat strolls about, and you can pet it wherever it goes")
+	await stand_at(Vector2(cat.position.x, 0))
+	await press(&"move_up")
+	check(hub.panel.is_open and cat.sprite.animation == &"sit", "...it sits down for that")
+	await frames(12)
+	await press(&"ui_cancel")
+	await frames(15)
+	cat.position.x = cat_home + cat.walks - 1.0
+	cat._heading = 1.0
+	cat.act(&"walk")
+	await frames(30)
+	check(cat.sprite.animation != &"walk" and cat.position.x == cat_home + cat.walks, "...and stops at the end of its walk")
+	cat.act(&"walk")
+	await frames(30)
+	check(cat.sprite.flip_h and cat.position.x < cat_home + cat.walks, "...then turns round")
 
 	# --- No hero switching at home --------------------------------------------
 	var lead := Party.lead

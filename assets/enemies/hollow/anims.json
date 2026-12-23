@@ -2,28 +2,14 @@
   "id": "hollow",
   "source": "art_source/enemies/hollow/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
+  "density": 3,
   "cell_w": 80,
   "cell_h": 88,
   "anchor_x": 40,
   "anchor_y": 84,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 6,
-      "fps": 4,
-      "loop": true
-    },
-    "idle_b": {
-      "row": 1,
-      "frames": 6,
-      "fps": 4,
-      "loop": true
-    },
-    "idle_c": {
-      "row": 2,
-      "frames": 6,
-      "fps": 4,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 6, "fps": 4, "loop": true, "boxes": [[0, 0, 24, 66, 28, 19], [24, 0, 24, 66, 28, 19], [48, 0, 24, 66, 28, 19], [72, 0, 24, 66, 28, 19], [96, 0, 24, 66, 28, 19], [120, 0, 24, 66, 28, 19]]},
+    "idle_b": {"row": 1, "frames": 6, "fps": 4, "loop": true, "boxes": [[144, 0, 42, 71, 19, 14], [186, 0, 42, 71, 19, 14], [228, 0, 42, 71, 19, 14], [270, 0, 42, 71, 19, 14], [312, 0, 42, 71, 19, 14], [354, 0, 42, 71, 19, 14]]},
+    "idle_c": {"row": 2, "frames": 6, "fps": 4, "loop": true, "boxes": [[396, 0, 28, 71, 26, 14], [424, 0, 28, 71, 26, 14], [452, 0, 28, 71, 26, 14], [480, 0, 28, 71, 26, 14], [508, 0, 28, 71, 26, 14], [536, 0, 28, 71, 26, 14]]}
   }
 }

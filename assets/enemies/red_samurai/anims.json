@@ -2,9 +2,10 @@
   "id": "red_samurai",
   "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_shinobi.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 109,
+  "density": 2,
+  "cell_w": 110,
   "cell_h": 82,
-  "anchor_x": 54,
+  "anchor_x": 55,
   "anchor_y": 80,
   "animations": {
     "idle": {

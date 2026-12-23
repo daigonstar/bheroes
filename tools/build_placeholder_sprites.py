@@ -253,7 +253,8 @@ JOBS += [
 # Rows that live in another sheet: (character, animation) -> sheet, data file, key, row, frames, fps, loop, scale.
 EXTRA = {("takeda", "kneel"): ("games/sprites/takeda_defeat.png", "streets_boss_sheets.json", "takeda_defeat", 0, [4], 6, True, 0.43)}
 
-PAD = 2  # empty pixels around each frame inside its cell
+PAD = 2  # empty game pixels around each frame inside its cell
+DENSITY = 2  # picture pixels per game pixel: about the size the old sheets were drawn at
 
 
 def build(kind, char_id, sheet_path, data_file, key, anims, scale):
@@ -262,6 +263,7 @@ def build(kind, char_id, sheet_path, data_file, key, anims, scale):
     if isinstance(rows, dict):  # boss entries wrap their rows
         rows = rows["rows"]
 
+    scale *= DENSITY
     # Cut and scale every frame we use. Each frame is [x, y, w, h, foot_x];
     # the feet sit on the bottom edge of the rectangle.
     cut = {}
@@ -285,6 +287,7 @@ def build(kind, char_id, sheet_path, data_file, key, anims, scale):
         rows2 = json.load(open(os.path.join(REF, "frame-data", data2)))[key2]
         rows2 = rows2.get("rows") or rows2["frames"] if isinstance(rows2, dict) else rows2
         cut[name] = []
+        k *= DENSITY
         for i in idx:
             x, y, w, h, fx = rows2[row][i]
             img = src2.crop((x, y, x + w, y + h)).resize((round(w * k), round(h * k)), Image.LANCZOS)
@@ -293,20 +296,21 @@ def build(kind, char_id, sheet_path, data_file, key, anims, scale):
         anims = {**anims, name: (row, idx, fps, loop)}
 
     # One cell size for the whole character, with the feet at the same spot.
-    left = max(fx for fr in cut.values() for _img, fx in fr)
-    right = max(img.width - fx for fr in cut.values() for img, fx in fr)
-    height = max(img.height for fr in cut.values() for img, _fx in fr)
+    # These are game pixels, rounded up; the sheet has DENSITY picture pixels in each.
+    left = -(-max(fx for fr in cut.values() for _img, fx in fr) // DENSITY)
+    right = -(-max(img.width - fx for fr in cut.values() for img, fx in fr) // DENSITY)
+    height = -(-max(img.height for fr in cut.values() for img, _fx in fr) // DENSITY)
     anchor_x = left + PAD
     cell_w = left + right + PAD * 2
     cell_h = height + PAD * 2
     anchor_y = cell_h - PAD
     cols = max(len(fr) for fr in cut.values())
 
-    out = Image.new("RGBA", (cell_w * cols, cell_h * len(cut)), (0, 0, 0, 0))
+    out = Image.new("RGBA", (cell_w * cols * DENSITY, cell_h * len(cut) * DENSITY), (0, 0, 0, 0))
     table = {}
     for r, (name, frames) in enumerate(cut.items()):
         for c, (img, fx) in enumerate(frames):
-            out.paste(img, (c * cell_w + anchor_x - fx, r * cell_h + anchor_y - img.height), img)
+            out.paste(img, ((c * cell_w + anchor_x) * DENSITY - fx, (r * cell_h + anchor_y) * DENSITY - img.height), img)
         _row, _idx, fps, loop = anims[name]
         table[name] = {"row": r, "frames": len(frames), "fps": fps, "loop": loop}
 
@@ -317,6 +321,7 @@ def build(kind, char_id, sheet_path, data_file, key, anims, scale):
         "id": char_id,
         "source": "references/lodestone-beacon/" + sheet_path + " (placeholder art)",
         "sheet": "sheet.png",
+        "density": DENSITY,
         "cell_w": cell_w,
         "cell_h": cell_h,
         "anchor_x": anchor_x,
@@ -386,8 +391,14 @@ def build_drone():
 PACKED = {"sakura", "trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone"}
 
 
+def has_final_art(kind, char_id):
+    """True once pack_hero_sheets.py has written this character's real sheet."""
+    path = os.path.join(ROOT, "assets", kind, char_id, "anims.json")
+    return os.path.exists(path) and "pack_hero_sheets" in open(path).read()
+
+
 if __name__ == "__main__":
     for job in JOBS:
-        if job[1] not in PACKED:
+        if job[1] not in PACKED and not has_final_art(job[0], job[1]):
             build(*job)
     build_background()

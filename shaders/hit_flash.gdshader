@@ -47,7 +47,11 @@ void fragment() {
 		}
 	}
 	if (rim_color.a > 0.0) {
-		vec2 px = TEXTURE_PIXEL_SIZE;
+		// Fine sheets say they are smaller than they are (SpriteSheet.density), so
+		// ask for the real size: the outline is about two thirds of a game pixel.
+		vec2 real_size = vec2(textureSize(TEXTURE, 0));
+		float density = round(TEXTURE_PIXEL_SIZE.x * real_size.x);
+		vec2 px = max(1.0, round(density * 0.6)) / real_size;
 		float up = texture(TEXTURE, UV + vec2(0.0, -px.y)).a;
 		float down = texture(TEXTURE, UV + vec2(0.0, px.y)).a;
 		float left = texture(TEXTURE, UV + vec2(-px.x, 0.0)).a;

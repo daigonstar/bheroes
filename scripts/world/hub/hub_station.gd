@@ -24,6 +24,8 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE }
 @export var lines: PackedStringArray = []
 ## The HubNpc who does the talking, if any.
 @export var speaker: NodePath
+## Moves along with the speaker, for someone who strolls about.
+@export var follows := false
 ## Set to a hero's id and it only works while that hero is at home (someone
 ## else is leading).
 @export var hero_id: StringName = &""
@@ -70,6 +72,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if follows and not Engine.is_editor_hint():
+		var who := get_node_or_null(speaker) as Node2D
+		if who:
+			global_position.x = who.global_position.x
 	if lore_id != &"" and not Engine.is_editor_hint() and unread():
 		_t += delta
 		queue_redraw()

@@ -10,7 +10,7 @@
     92
   ],
   "height": 60,
-  "colours": 32,
+  "colours": 56,
   "sheets": [
     {
       "file": "old_regular.png",
@@ -50,6 +50,74 @@
             "loop": true
           }
         ]
+      ]
+    }
+  ],
+  "fixes": [
+    {
+      "anim": "drink",
+      "frame": 5,
+      "from": 0,
+      "box": [
+        0,
+        0,
+        120,
+        96
+      ]
+    },
+    {
+      "anim": "drink",
+      "frame": 6,
+      "from": 0,
+      "box": [
+        0,
+        0,
+        120,
+        96
+      ]
+    },
+    {
+      "anim": "talk",
+      "frame": 0,
+      "from": 2,
+      "box": [
+        0,
+        51,
+        120,
+        45
+      ]
+    },
+    {
+      "anim": "talk",
+      "frame": 1,
+      "from": 3,
+      "box": [
+        0,
+        51,
+        120,
+        45
+      ]
+    },
+    {
+      "anim": "talk",
+      "frame": 4,
+      "from": 2,
+      "box": [
+        0,
+        51,
+        120,
+        45
+      ]
+    },
+    {
+      "anim": "talk",
+      "frame": 5,
+      "from": 3,
+      "box": [
+        0,
+        51,
+        120,
+        45
       ]
     }
   ]
