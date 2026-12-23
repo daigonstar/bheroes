@@ -59,6 +59,7 @@ func _ready() -> void:
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
 	panel.closed.connect(_on_panel_closed)
+	equip_menu.changes_lead = hero.can_switch
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
 	_update_zone()

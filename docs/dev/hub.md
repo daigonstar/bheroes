@@ -22,6 +22,13 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 | `Decor` | Your own 2D sprites, in front of the 3D rooms |
 | `Set3D` | The 3D rooms, built by Blender. Don't edit these by hand |
 
+## No hero switching at home
+
+You stay whoever was leading the last stage. The `Hero` node's **Can Switch**
+box is off in this scene, which stops Tab / RB and hides the bench on the HUD.
+In the pause menu, Tab / RB still shows the other hero's gear so you can equip
+them. Tick the box if you ever want switching back.
+
 ## Change what something says or does
 
 Click a node under `Stations` and look at the inspector.

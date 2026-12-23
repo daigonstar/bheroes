@@ -377,6 +377,7 @@ item_id = &"lucky_coin"
 
 [node name="Hero" parent="." instance=ExtResource("5")]
 position = Vector2(110, 0)
+can_switch = false
 
 [node name="Decor" type="Node2D" parent="."]
 

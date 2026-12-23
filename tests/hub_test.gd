@@ -160,10 +160,24 @@ func _run() -> void:
 	check(sakura.sprite.visible and not renji.sprite.visible, "only the hero you aren't playing is at home")
 	await stand_at(Vector2(1290, 0))
 	check(hub.station == station("Sakura"), "you can talk to Sakura on the sofa")
+
+	# --- No hero switching at home --------------------------------------------
+	var lead := Party.lead
+	input.tap(&"switch_hero")
+	await frames(30)
+	check(Party.lead == lead and hero.hero == lead, "Tab / RB doesn't switch hero in the hub")
+	check((hub.get_node("UI/HUD/BenchLabel") as Label).text == "", "the HUD doesn't offer to switch")
+	hub.equip_menu.open()
+	await frames(3)
+	await press(&"switch_hero")
+	check(Party.lead == lead and hub.equip_menu._hero_id() != lead.id, "the equip menu shows the other hero's gear without switching")
+	hub.equip_menu.close()
+	await frames(5)
+	# Whoever led the last stage is who you are at home.
 	Party.cycle_lead()
 	await stand_at(Vector2(1290, 0))
 	await frames(30)
-	check(renji.sprite.visible and not sakura.sprite.visible, "they swap when you switch hero")
+	check(renji.sprite.visible and not sakura.sprite.visible, "they swap when the other hero is leading")
 	check(hub.station == station("Renji"), "...and so does who you talk to")
 
 	# --- Mission board --------------------------------------------------------
