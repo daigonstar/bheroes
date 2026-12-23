@@ -856,7 +856,7 @@ func _leave_tag_out() -> void:
 
 func _update_flash(delta: float) -> void:
 	_flash = maxf(_flash - delta * 6.0, 0.0)
-	# Long spells are scenes keeping the hero safe, not a hit: no blinking then.
+	# Longer than a few seconds means a scene is keeping them safe: no blinking.
 	var blink := _invulnerable > 0.0 and _invulnerable < 5.0 and state in [State.MOVE, State.HURT, State.KNOCKDOWN] \
 		and int(_invulnerable * 20.0) % 2 == 0
 	(sprite.material as ShaderMaterial).set_shader_parameter(&"flash", _flash)
