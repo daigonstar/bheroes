@@ -1,8 +1,8 @@
 class_name SafehouseHub
 extends Node2D
-## Renji's safehouse behind the noodle shop: the first hub. Rest, buy
-## supplies, take a mission, talk to people. Laid out by hand in the scene
-## like Cinder Ward (docs/dev/hub.md):
+## The crew's bunker under Cinder-Ward, with Subaru's noodle shop in it: the
+## first hub. Rest, buy supplies, take a mission, talk to people. Laid out by
+## hand in the scene like Cinder Ward (docs/dev/hub.md):
 ##   Level/     SolidBlock nodes: floors, loft, stairs
 ##   Stage/     camera bounds, zone names and music
 ##   Stations/  HubStation nodes: things to use
@@ -258,7 +258,7 @@ func _setup_lights() -> void:
 	move_child(lights, $Level.get_index())
 
 
-## Rain falls only over the alley.
+## Rain falls down the shaft over the lift landing, nowhere else.
 func _setup_rain() -> void:
 	var img := Image.create(1, 7, false, Image.FORMAT_RGBA8)
 	for y in 7:

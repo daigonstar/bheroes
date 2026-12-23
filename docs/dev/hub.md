@@ -1,11 +1,11 @@
-# The safehouse hub
+# The bunker hub
 
-![The main room of the safehouse](../images/hub/safehouse.png)
+![The main room of the bunker](../images/hub/safehouse.png)
 
-`scenes/hub/safehouse.tscn` is the first hub: Renji's safehouse behind the
-Cinder-Ward noodle shop. From left to right: back alley, noodle bar, the
-bookshelf door, the main room (mission board, sofa, loft, workbench) and the
-bunk room. Open the scene and press **F6** to play just this.
+`scenes/hub/safehouse.tscn` is the first hub: the crew's underground bunker
+below Cinder-Ward, with Subaru's noodle shop inside it. From left to right:
+the lift landing, the noodle shop, the bookshelf door, the main room (mission
+board, air shaft fan, sofa, loft, workbench) and the bunk room. Open the scene and press **F6** to play just this.
 
 In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 
@@ -15,7 +15,7 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 |---|---|
 | `Level` | The solid blocks: floor, walls, loft, stairs. Same as any stage ([stage editing](stage-editing.md)) |
 | `Stage` | Camera bounds, zone names and music |
-| `Stations` | Things you can use with **Up**: the owner, the mission board, the bunks |
+| `Stations` | Things you can use with **Up**: Subaru, the mission board, the bunks |
 | `People` | Who's standing around |
 | `Items` | Pickups |
 | `Secrets` | False walls that fade when you're behind them |
@@ -51,7 +51,7 @@ Credits come from enemies. Weapons and armour aren't sold yet.
 1. Duplicate a node under `People` and drag it where they stand.
 2. Set **Sheet Id** to the name of their folder in `assets/npcs/`, and **Anim**
    to the row to loop (`idle`, `sit`...).
-3. **Depth** is how many metres behind the hero they are. The owner is at 2.2,
+3. **Depth** is how many metres behind the hero they are. Subaru is at 2.2,
    behind the counter, so the counter hides their legs.
 
 No sheet yet? They show up as a grey silhouette, so you can still place them.
@@ -86,4 +86,5 @@ the top of the drawing code) have to follow if you move a wall between rooms.
 
 - **Saving.** The save terminal is a prop until the game has a save system.
 - The workbench, lockers, training post and hatch are only for show.
-- The bunker hub from Episode 7.
+- The inner levels behind the locked hatch in the bunk room (Lantern's lab and
+  the rest), which open in Episode 7.

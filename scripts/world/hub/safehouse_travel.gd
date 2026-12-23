@@ -1,7 +1,7 @@
 class_name SafehouseTravel
 extends Node
 ## Add one to a stage and, once its mission is cleared, it shows "UP: back to
-## the safehouse" and takes the party there. The stage's root needs a
+## the bunker" and takes the party there. The stage's root needs a
 ## mission_cleared variable (Cinder Ward has one).
 
 const HUB_SCENE := "res://scenes/hub/safehouse.tscn"
@@ -30,7 +30,7 @@ func _show_prompt() -> void:
 	_layer.layer = 4
 	add_child(_layer)
 	var label := Label.new()
-	label.text = "UP  back to the safehouse"
+	label.text = "UP  back to the bunker"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.position = Vector2(120, 284)
 	label.size = Vector2(400, 12)

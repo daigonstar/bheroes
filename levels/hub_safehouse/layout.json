@@ -8,6 +8,8 @@
     {"id":"floor","kind":"floor","x":0,"y":0,"w":2240,"h":200},
     {"id":"wall_left","kind":"outer_wall","x":-40,"y":-600,"w":40,"h":600},
     {"id":"shop_wall","kind":"divider","x":360,"y":-600,"w":16,"h":500},
+    {"id":"landing_roof_left","kind":"mass","x":0,"y":-600,"w":124,"h":390},
+    {"id":"landing_roof_right","kind":"mass","x":212,"y":-600,"w":148,"h":390},
     {"id":"crawlspace_floor","kind":"attic_floor","x":376,"y":-190,"w":504,"h":18},
     {"id":"shelf_wall","kind":"divider","x":880,"y":-190,"w":16,"h":90},
     {"id":"shelf_wall_top","kind":"divider","x":880,"y":-600,"w":16,"h":328},
@@ -22,9 +24,9 @@
   ],
   "checkpoints": [],
   "zones": [
-    {"x":0,"name":"Cinder-Ward","sub":"Behind the noodle shop","rain":true,"ambient":"756e99","music":"hub"},
-    {"x":372,"name":"","sub":"","rain":false,"ambient":"a89499","music":""},
-    {"x":890,"name":"The safehouse","sub":"Home, for now","rain":false,"ambient":"9e8f9e","music":""},
+    {"x":0,"name":"Cinder-Ward","sub":"Forty metres down","rain":true,"ambient":"756e99","music":"hub"},
+    {"x":372,"name":"Subaru's","sub":"Noodles, always open","rain":false,"ambient":"a89499","music":""},
+    {"x":890,"name":"The bunker","sub":"Home, for now","rain":false,"ambient":"9e8f9e","music":""},
     {"x":1850,"name":"","sub":"","rain":false,"ambient":"9e8c94","music":""}
   ]
 }

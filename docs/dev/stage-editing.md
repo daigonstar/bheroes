@@ -305,7 +305,7 @@ Ward-7 was made this way, so its files are the example to copy:
 
 On the root node, **Mission clear** in the Inspector sets the end panel: its
 headline, the boss's name, and **Next Stage**, the scene it carries on to. The
-party keeps its levels and gear. To list the stage on the safehouse's mission
+party keeps its levels and gear. To list the stage on the bunker's mission
 board too, see [hub.md](hub.md).
 
 `Set3D/Ward` has a **Own Textures**: the stage's own texture folder. A texture

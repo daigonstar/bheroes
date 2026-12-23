@@ -1,7 +1,7 @@
-"""Draw stand-in pixel textures for the safehouse hub.
+"""Draw stand-in pixel textures for the bunker hub.
 
-The hub's 3D models need surfaces Cinder Ward's tile set doesn't have: floor
-planks, tatami, kitchen tiles, posters, screens. This draws simple ones so the
+The hub's 3D models need surfaces Cinder Ward's tile set doesn't have: bunker
+concrete, rock, tatami, kitchen tiles, posters, screens. This draws simple ones so the
 hub can be built and played now. They are meant to be replaced by Robb's own
 sheets (docs/hub_sprite_prompts.md, sheets hub_surfaces and hub_panels): save
 a PNG of the same name and shape over one in assets/textures/hub/ and the
@@ -107,23 +107,6 @@ def tatami():
     return a.im
 
 
-def plaster():
-    a = Art(80, 80, "9c8a72", 4)
-    a.noise(0.05, 0.7)
-    for _ in range(9):
-        x, y, w = a.r.randrange(80), a.r.randrange(80), a.r.randrange(4, 14)
-        for i in range(w):
-            for j in range(a.r.randrange(2, 6)):
-                p = ((x + i) % 80, (y + j) % 80)
-                a.im.putpixel(p, (*mul(a.im.getpixel(p)[:3], 0.86), 255))
-    x, y = 12, 0
-    for _ in range(46):  # one long crack
-        a.im.putpixel((x % 80, y % 80), (*rgb("5a4b3e"), 255))
-        x += a.r.choice((-1, 0, 0, 1))
-        y += 1
-    return a.im
-
-
 def wall_tiles():
     a = Art(40, 40, "4a5a54", 5)
     for y in range(0, 40, 5):
@@ -183,10 +166,61 @@ def steel():
     return a.im
 
 
+def bunker_wall():
+    """Poured concrete in two tall panels, with form holes and rust runs."""
+    a = Art(80, 80, "7b8078", 31)
+    a.noise(0.05, 0.7)
+    for y in (0, 40):
+        a.rect(0, y, 80, 1, "4d524e")
+        a.rect(0, y + 1, 80, 1, "959a90")
+    for x in (0, 40):
+        a.rect(x, 0, 1, 80, "555a55")
+    for x in (8, 32, 48, 72):
+        for y in (8, 33, 48, 73):
+            a.rect(x, y, 2, 2, "3d423f")
+    for x, y, n in ((8, 10, 14), (72, 50, 18), (33, 75, 4), (41, 2, 11)):
+        for i in range(n):
+            a.im.putpixel((x, y + i), (*rgb("7a5a42" if i < n * 0.6 else "787060"), 255))
+    return a.im
+
+
+def rock():
+    """The ground the bunker is dug into: broken layers of dark stone."""
+    a = Art(80, 80, "5a4e4c", 32)
+    a.noise(0.08, 0.8)
+    for y0 in range(0, 80, 10):
+        y = y0
+        tone = a.r.choice(("4a403f", "685a55", "52484c"))
+        for x in range(80):
+            lift = abs(x - 40) // 14  # meets itself at the edges, so it tiles
+            for h in range(a.r.randrange(2, 5)):
+                a.im.putpixel((x, (y + h + lift) % 80), (*rgb(tone), 255))
+    for _ in range(16):
+        x, y, w = a.r.randrange(70), a.r.randrange(74), a.r.randrange(4, 9)
+        a.rect(x, y, w, 3, "75675f")
+        a.rect(x, y + 3, w, 1, "332b2e")
+    return a.im
+
+
+def floor_plate():
+    """Steel tread plate, worn shiny in the middle."""
+    a = Art(40, 40, "6d7275", 33)
+    a.noise(0.05, 0.6)
+    for y in range(2, 40, 5):
+        for x in range(2 + (y // 5 % 2) * 4, 40, 8):
+            for i in range(3):
+                dx = i if y // 5 % 2 else 2 - i
+                a.im.putpixel(((x + dx) % 40, (y + i) % 40), (*rgb("959b9c"), 255))
+    a.rect(0, 0, 40, 1, "3b4043")
+    a.rect(0, 0, 1, 40, "3b4043")
+    return a.im
+
+
 SURFACES = {
+    "bunker_wall": bunker_wall, "rock": rock, "floor_plate": floor_plate,
     "planks": lambda: planks("7a5236", 1),
     "planks_dark": lambda: planks("4a3226", 2, rows=10, vertical=True),
-    "tatami": tatami, "plaster": plaster, "wall_tiles": wall_tiles, "rug": rug,
+    "tatami": tatami, "wall_tiles": wall_tiles, "rug": rug,
     "quilt": quilt, "leather": leather, "steel": steel,
 }
 

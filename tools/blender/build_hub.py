@@ -1,4 +1,4 @@
-"""Build Renji's safehouse (the first hub) and its furniture kit in Blender.
+"""Build the crew's bunker (the first hub) and its furniture kit in Blender.
 
 Same pipeline, units and material names as the Cinder Ward build, whose Builder
 and shared pieces it borrows (see the notes at the top of build_cinder_ward.py).
@@ -72,6 +72,7 @@ def N(k=1.0):
 
 WOOD, WOOD_DK, WOOD_LT = hexcol("6b4a32"), hexcol("3f2a1e"), hexcol("8a6242")
 BRASS, CREAM, RED = hexcol("9a7434"), hexcol("a89a78"), hexcol("8a2f2a")
+GIRDER = hexcol("4e565c")  # painted steel: ribs, frames, the loft
 BLACK, IRON = C["black"], C["steel_dk"]
 
 
@@ -598,7 +599,7 @@ def washing_line(b, x0, x1, y, z):
         b.box(px - w / 2, px - w / 2 + 0.06, y - 0.018, y, pz - h, pz, tuple(v * 0.75 for v in col))
 
 
-# ---------------------------------------------------------------- doors, windows, alley
+# ---------------------------------------------------------------- doors, lift, air shaft, landing
 
 def shelf_door(b, x, y, z):
     """The hidden door between the noodle bar and the safehouse: a goods shelf on a
@@ -616,7 +617,7 @@ def shelf_door(b, x, y, z):
 
 
 def vault_hatch(b, x, y, z):
-    """The sealed way down to the flooded metro. Opens later in the story."""
+    """The sealed way down to the bunker's inner levels. Opens later in the story."""
     b.box(x - 1.15, x + 1.15, y, y + 0.3, z, z + 2.5, N(0.6), "tex_steel")
     b.cyl((x, y - 0.02, z + 1.25), 1.02, 0.1, "y", IRON, 16)
     b.cyl((x, y - 0.1, z + 1.25), 0.9, 0.1, "y", C["steel"], 16)
@@ -656,6 +657,91 @@ def big_window(b, x, y, z, w=4.4, h=3.6):
         for k in range(5):
             a = k * 1.25
             b.taper(x + dx + math.cos(a) * 0.07, y - 0.1 + math.sin(a) * 0.04, z + 0.16, z + 0.34 + 0.05 * (k % 3), 0.03, 0.03, 0.05, 0.05, hexcol(c))
+
+
+def vent_fan(b, x, y, z):
+    """The big air shaft's housing. The blades are their own model, so they can turn."""
+    r = 1.7
+    zc = z + 1.85
+    b.box(x - 2.2, x + 2.2, y + 0.9, y + 1.0, z - 0.1, z + 3.8, hexcol("20444c"), "neon")  # daylight, a long way up
+    n = 24
+    for i in range(n):                                              # square plate with a round hole
+        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+        k0, k1 = (1.0 / max(abs(math.cos(a)), abs(math.sin(a))) for a in (a0, a1))
+        p = [(math.cos(a0) * r, math.sin(a0) * r), (math.cos(a1) * r, math.sin(a1) * r),
+             (math.cos(a1) * 2.05 * k1, math.sin(a1) * 2.05 * k1), (math.cos(a0) * 2.05 * k0, math.sin(a0) * 2.05 * k0)]
+        b.hull([(x + px, y - 0.12, zc + pz) for px, pz in p] + [(x + px, y + 0.5, zc + pz) for px, pz in p], N(0.55), "tex_steel")
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        b.cyl((x + math.cos(a) * 1.85, y - 0.14, zc + math.sin(a) * 1.85), 0.05, 0.05, "y", IRON, 6)
+    for i in range(3):                                              # struts behind the blades
+        a = math.pi / 6 + i * math.pi / 3
+        dx, dz = math.cos(a) * r, math.sin(a) * r
+        cable(b, [(x - dx, y + 0.45, zc - dz), (x + dx, y + 0.45, zc + dz)], 0.05, IRON)
+    b.lamp(x, y - 1.2, zc, "7fd8e0", 7.0, 1.0)
+
+
+def fan_blades(b, x, y, z):
+    """Six blades and a hub, centred on the point given: goes in vent_fan."""
+    for i in range(6):
+        a = i * math.pi / 3
+        ca, sa = math.cos(a), math.sin(a)
+
+        def at(along, across, depth):
+            return (x + ca * along - sa * across, y + depth, z + sa * along + ca * across)
+        b.hull([at(0.2, -0.12, 0.0), at(1.58, -0.34, 0.0), at(1.58, 0.3, 0.2), at(0.2, 0.12, 0.1),
+                at(0.2, -0.12, 0.05), at(1.58, -0.34, 0.05), at(1.58, 0.3, 0.25), at(0.2, 0.12, 0.15)], GIRDER)
+    b.cyl((x, y + 0.02, z), 0.32, 0.3, "y", IRON, 12)
+    b.cyl((x, y - 0.15, z), 0.16, 0.06, "y", hexcol("a33a2a"), 10)
+
+
+def freight_lift(b, x, y, z):
+    """The way up to Noodle Street: an open cage lift with a lit call panel."""
+    b.box(x - 1.3, x + 1.3, y, y + 1.9, z, z + 0.08, N(0.8), "tex_floor_plate")
+    for px in (x - 1.3, x + 1.18):
+        for py in (y, y + 1.78):
+            b.box(px, px + 0.12, py, py + 0.12, z, z + 5.4, GIRDER)
+    for zz in (2.7, 3.0):
+        b.box(x - 1.3, x + 1.3, y, y + 0.1, z + zz, z + zz + 0.1, GIRDER)
+    b.box(x - 1.3, x + 1.3, y, y + 1.9, z + 2.72, z + 2.8, IRON)
+    for i in range(9):                                              # mesh back and the gate, pushed aside
+        bx = x - 1.1 + i * 0.27
+        b.box(bx, bx + 0.03, y + 1.82, y + 1.85, z, z + 2.7, C["steel"])
+        gx = x - 1.12 + i * 0.07
+        b.box(gx, gx + 0.03, y + 0.04, y + 0.08, z + 0.08, z + 2.68, C["steel"])
+    cw.tiled_cards(b, "hazard_edge", x - 1.2, x + 1.2, z + 2.8, y - 0.02, height=0.2)
+    b.box(x - 0.7, x + 0.7, y - 0.05, y, z + 3.12, z + 3.2, C["n_cyan"], "neon")
+    b.box(x + 1.34, x + 1.52, y - 0.04, y + 0.1, z + 1.1, z + 1.5, IRON)
+    b.box(x + 1.38, x + 1.48, y - 0.06, y - 0.04, z + 1.32, z + 1.4, C["n_cyan"], "neon")
+    for dx in (-0.3, 0.3):
+        b.box(x + dx - 0.02, x + dx + 0.02, y + 0.9, y + 0.94, z + 2.8, z + 9.0, BLACK)
+    b.lamp(x, y - 0.6, z + 2.3, "3ff0ff", 4.0, 1.1)
+
+
+def blast_door(b, x, y, z):
+    """A thick bunker door, swung open flat against the wall."""
+    b.box(x - 1.1, x + 1.1, y + 0.1, y + 0.32, z, z + 2.6, N(0.7), "tex_steel")
+    b.box(x - 0.95, x + 0.95, y, y + 0.1, z + 0.14, z + 2.46, GIRDER)
+    for zz in (0.45, 1.3, 2.15):
+        b.box(x - 0.98, x + 0.98, y - 0.05, y, z + zz - 0.07, z + zz + 0.07, IRON)
+        b.box(x + 1.02, x + 1.22, y, y + 0.2, z + zz - 0.12, z + zz + 0.12, IRON)
+    b.cyl((x, y - 0.1, z + 1.3), 0.3, 0.06, "y", hexcol("b0642a"), 12)
+    b.cyl((x, y - 0.12, z + 1.3), 0.2, 0.06, "y", IRON, 12)
+    cw.tiled_cards(b, "hazard_edge", x - 0.95, x + 0.95, z + 0.14, y - 0.02, height=0.26)
+
+
+def generator(b, x, y, z):
+    """The bunker's old diesel generator, patched more than once."""
+    b.box(x - 1.0, x + 1.0, y, y + 0.9, z, z + 0.14, IRON)
+    b.box(x - 0.9, x + 0.35, y + 0.08, y + 0.8, z + 0.14, z + 1.15, hexcol("4f6a4a"))
+    b.box(x + 0.4, x + 0.92, y + 0.1, y + 0.75, z + 0.14, z + 1.35, hexcol("3a4a44"))
+    for i in range(6):
+        b.box(x - 0.8 + i * 0.17, x - 0.71 + i * 0.17, y + 0.05, y + 0.08, z + 0.35, z + 0.95, BLACK)
+    for i, c in enumerate(("n_warm", "n_cyan", "n_red")):
+        b.box(x + 0.48 + i * 0.14, x + 0.56 + i * 0.14, y + 0.07, y + 0.1, z + 1.08, z + 1.16, C[c], "neon")
+    b.box(x + 0.48, x + 0.84, y + 0.07, y + 0.1, z + 0.55, z + 0.95, hexcol("9a9a80"))
+    b.cyl((x - 0.5, y + 0.5, z + 2.6), 0.09, 2.9, "z", C["rust"], 8)
+    b.box(x - 0.2, x + 0.1, y + 0.05, y + 0.08, z + 0.95, z + 1.1, hexcol("a89a78"))
 
 
 def noodle_sign(b, x, y, z):
@@ -755,48 +841,50 @@ def solid(b, s):
     if k == "floor":
         floors(b, x0, x1, z0, z1)
     elif k == "divider":      # an inside wall, cut open towards the camera
-        b.box(x0, x1, FRONT, BACK, z0, z1, N(0.75), "tex_plaster")
-        b.box(x0 - 0.03, x1 + 0.03, FRONT - 0.02, FRONT + 0.1, z0 - 0.08, z0, WOOD_DK)
-        b.box(x0 - 0.02, x1 + 0.02, FRONT - 0.03, FRONT, z0, z1, hexcol("33262a"), "tex_brick")
-    elif k == "outer_wall":
-        b.box(x0, x1, FRONT, BACK + 1.0, z0, z1, C["brick"], "tex_brick")
-    elif k == "attic_floor":
-        b.box(x0, x1, FRONT, BACK, z0, z1, N(0.8), "tex_planks")
-        b.box(x0, x1, FRONT - 0.02, FRONT, z0, z1, WOOD_DK)
+        b.box(x0, x1, FRONT, BACK, z0, z1, N(0.75), "tex_bunker_wall")
+        b.box(x0 - 0.06, x1 + 0.06, FRONT - 0.02, BACK, z0 - 0.1, z0, GIRDER)
+        b.box(x0 - 0.02, x1 + 0.02, FRONT - 0.03, FRONT, z0, z1, N(0.5), "tex_bunker_wall")
+    elif k == "outer_wall":   # concrete lining, solid ground behind it
+        b.box(x0, x1, FRONT, BACK + 1.0, z0, z1, N(0.75), "tex_bunker_wall")
+        b.box(x0 - 0.05, x1 + 0.05, FRONT - 0.03, FRONT, z0, z1, N(0.45), "tex_rock")
+    elif k == "attic_floor":  # the bottom of the air duct over the noodle shop
+        b.box(x0, x1, FRONT, BACK, z0, z1, N(0.7), "tex_steel")
+        b.box(x0, x1, FRONT - 0.02, FRONT, z0, z1, GIRDER)
         x = x0 + 0.5
-        while x < x1:         # joists under it
-            b.box(x, x + 0.14, FRONT + 0.05, BACK, z0 - 0.16, z0, WOOD_DK)
+        while x < x1:         # ribs under it
+            b.box(x, x + 0.14, FRONT + 0.05, BACK, z0 - 0.16, z0, GIRDER)
             x += 1.6
     elif k == "loft":
-        b.box(x0, x1, FRONT + 0.1, BACK, z0, z1, N(0.95), "tex_planks")
-        b.box(x0, x1, FRONT + 0.08, FRONT + 0.1, z0 - 0.06, z1, WOOD)
+        b.box(x0, x1, FRONT + 0.1, BACK, z0, z1, N(0.95), "tex_floor_plate")
+        b.box(x0, x1, FRONT + 0.08, FRONT + 0.1, z0 - 0.06, z1, GIRDER)
+        cw.tiled_cards(b, "hazard_edge", x0, x1, z0, FRONT + 0.07, height=z1 - z0, col=(0.6, 0.6, 0.6))
         for x in (x0 + 0.1, x1 - 0.26):
-            b.box(x, x + 0.16, 0.5, 0.66, 0.0, z0, IRON)
-            b.box(x, x + 0.16, FRONT + 0.15, BACK, z0 - 0.2, z0, IRON)
+            b.box(x, x + 0.16, 0.5, 0.66, 0.0, z0, GIRDER)
+            b.box(x, x + 0.16, FRONT + 0.15, BACK, z0 - 0.2, z0, GIRDER)
         x = x0 + 1.4
         while x < x1 - 0.6:
-            b.box(x, x + 0.1, FRONT + 0.15, BACK, z0 - 0.14, z0, WOOD_DK)
+            b.box(x, x + 0.1, FRONT + 0.15, BACK, z0 - 0.14, z0, GIRDER)
             x += 1.4
         rail(b, x0, x1, 1.0, z1)
     elif k == "stair":
-        b.box(x0, x1, FRONT + 0.15, 1.1, z1 - 0.08, z1, N(1.1), "tex_planks")
-        b.box(x0, x1, FRONT + 0.13, FRONT + 0.15, z1 - 0.12, z1, IRON)
+        b.box(x0, x1, FRONT + 0.15, 1.1, z1 - 0.08, z1, N(1.1), "tex_floor_plate")
+        b.box(x0, x1, FRONT + 0.13, FRONT + 0.15, z1 - 0.12, z1, GIRDER)
         for x in (x0 + 0.06, x1 - 0.14):
-            b.box(x, x + 0.08, 0.9, 1.0, 0.0, z1 - 0.08, IRON)
-        b.box(x0 + 0.06, x1 - 0.06, 0.93, 0.97, z1 * 0.45, z1 * 0.45 + 0.06, IRON)
+            b.box(x, x + 0.08, 0.9, 1.0, 0.0, z1 - 0.08, GIRDER)
+        b.box(x0 + 0.06, x1 - 0.06, 0.93, 0.97, z1 * 0.45, z1 * 0.45 + 0.06, GIRDER)
     elif k == "beam":         # a steel lighting beam on chains
         b.box(x0, x1, -0.25, 0.35, z0, z1, C["rust"], "tex_metal")
-        b.box(x0, x1, -0.32, 0.42, z1 - 0.05, z1, IRON)
-        b.box(x0, x1, -0.32, 0.42, z0, z0 + 0.05, IRON)
+        b.box(x0, x1, -0.32, 0.42, z1 - 0.05, z1, GIRDER)
+        b.box(x0, x1, -0.32, 0.42, z0, z0 + 0.05, GIRDER)
         for x in (x0 + 0.3, x1 - 0.36):
             b.box(x, x + 0.05, 0.02, 0.07, z1, 7.1, C["steel"])
     elif k == "roof":
-        b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, C["concrete_dk"], "tex_concrete")
-    elif k == "mass":         # the rest of the block above the bunk room, seen cut through
-        b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, hexcol("3a2a30"), "tex_brick")
-        b.box(x0, x1, FRONT - 0.03, FRONT, z0, z0 + 0.12, WOOD_DK)
-        cw.tiled_cards(b, "pipe_run", x0 + 0.2, x1, z0 + 0.6, FRONT - 0.05, height=0.6, col=(0.4, 0.38, 0.42))
-        cw.detailed_windows(b, x0 + 1.0, x1 - 0.8, z0 + 1.3, z0 + 3.8, FRONT, 0.0)
+        b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, N(0.6), "tex_bunker_wall")
+    elif k == "mass":         # solid ground over the lower rooms, seen cut through
+        b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, N(0.98), "tex_rock")
+        b.box(x0, x1, FRONT - 0.03, FRONT, z0, z0 + 0.35, N(1.0), "tex_bunker_wall")  # the lining
+        b.box(x0, x1, FRONT - 0.06, FRONT - 0.03, z0, z0 + 0.06, GIRDER)
+        cw.tiled_cards(b, "pipe_run", x0 + 0.1, x1, z0 + 0.7, FRONT - 0.05, height=0.6, col=(0.45, 0.42, 0.45))
     else:
         b.box(x0, x1, FRONT, 1.0, z0, z1, C["concrete"], "tex_concrete")
 
@@ -811,105 +899,122 @@ def rail(b, x0, x1, y, z, h=0.8):
 
 
 def floors(b, x0, x1, z0, z1):
-    """Each room's floor, and the cut face of the ground under it."""
-    for a, c, tex, back in ((x0, S0, "tex_paving", 9.0), (S0, M0, "tex_wall_tiles", BACK), (M0, B0, "tex_planks", BACK), (B0, x1, "tex_tatami", BACK)):
+    """Each room's floor, and the ground it's dug into."""
+    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, B0, "tex_floor_plate", 0.9), (B0, x1, "tex_tatami", 0.95)):
         a, c = max(a, x0), min(c, x1)
         if c <= a:
             continue
-        col = C["concrete"] if tex == "tex_paving" else N(0.95 if tex != "tex_wall_tiles" else 0.55)
-        b.box(a, c, FRONT, back, z1 - 0.06, z1, col, tex)
-        b.box(a, c, FRONT, back, z0, z1 - 0.06, C["concrete_dk"], "tex_slab")
-        b.box(a, c, FRONT - 0.04, FRONT, z1 - 0.14, z1, C["curb"] if tex == "tex_paving" else WOOD_DK)
-    cw.tiled_cards(b, "pipe_run", S0 + 0.5, x1, z1 - 1.1, FRONT - 0.03, height=0.6, col=(0.5, 0.48, 0.5))
+        b.box(a, c, FRONT, BACK, z1 - 0.06, z1, N(k), tex)
+        b.box(a, c, FRONT - 0.04, FRONT, z1 - 0.3, z1, N(1.0), "tex_bunker_wall")
+        b.box(a, c, FRONT - 0.06, FRONT - 0.04, z1 - 0.06, z1, GIRDER)
+    b.box(x0, x1, FRONT, BACK, z0, z1 - 0.06, N(0.98), "tex_rock")
+    cw.tiled_cards(b, "pipe_run", x0, x1, z1 - 1.1, FRONT - 0.03, height=0.6, col=(0.5, 0.48, 0.5))
 
 
-def back_wall(b, x0, x1, z0, z1, tex, col, wainscot=None):
-    b.box(x0, x1, BACK, BACK + 0.3, z0, z1, col, tex)
-    if wainscot:
-        b.box(x0, x1, BACK - 0.05, BACK, z0, z0 + 1.0, N(0.85), wainscot)
-        b.box(x0, x1, BACK - 0.09, BACK, z0 + 1.0, z0 + 1.07, WOOD)
-    b.box(x0, x1, BACK - 0.08, BACK, z0, z0 + 0.14, WOOD_DK)
-    x = x0 + 0.4
-    while x < x1:  # timber uprights
-        b.box(x, x + 0.16, BACK - 0.08, BACK, z0, z1, WOOD_DK)
-        x += 3.2
+def pipe(b, x0, x1, y, z, r, col):
+    """A long pipe, in chunk lengths like the walls, with a collar at each joint."""
+    x = x0
+    while x < x1 - 0.01:
+        c = min(x1, x + cw.CHUNK)
+        b.cyl(((x + c) / 2, y, z), r, c - x, "x", col, 8)
+        b.cyl((c - 0.05, y, z), r * 1.25, 0.1, "x", IRON, 8)
+        x = c
 
 
-def alley(b):
+def rib(b, x, top, w=0.24):
+    """One steel rib of the shell: up the back wall, bent across the ceiling."""
+    b.box(x, x + w, BACK - 0.2, BACK, 0.0, top - 0.9, GIRDER)
+    b.hull([(x, BACK - 0.2, top - 0.9), (x + w, BACK - 0.2, top - 0.9), (x + w, BACK, top - 0.9), (x, BACK, top - 0.9),
+            (x, BACK - 1.1, top), (x + w, BACK - 1.1, top), (x + w, BACK - 0.85, top), (x, BACK - 0.85, top)], GIRDER)
+    b.box(x, x + w, FRONT + 0.1, BACK - 0.85, top - 0.2, top, GIRDER)
+
+
+def landing(b):
+    """Where the lift comes down: a rough concrete lock under a rain grate."""
     b.ao_ground = 0.0
-    # neighbouring building on the left, the gap with the skyline, then the shop's own rear wall
-    b.box(-3.0, 2.8, 3.4, 9.0, 0.0, 9.0, C["plaster_pu"], "tex_concrete")
-    cw.detailed_windows(b, -0.4, 2.7, 3.6, 8.6, 3.4, 0.5)
-    b.box(4.7, S0 + 0.2, 3.0, 9.0, 0.0, 9.0, C["brick"], "tex_brick")
-    b.box(4.6, S0 + 0.2, 2.86, 3.0, 3.0, 3.3, C["concrete_dk"], "tex_concrete")
-    cw.detailed_windows(b, 5.0, S0 - 0.2, 4.2, 8.6, 3.0, 0.6)
-    for x, piece, zz, sc in ((8.3, "ac_2", 3.5, 1.0), (5.5, "junction_a", 1.4, 0.7)):
-        cw.card_at(b, piece, x, zz, 2.9, scale=sc, col=(0.6, 0.55, 0.6))
-    b.cyl((8.75, 2.85, 4.5), 0.08, 9.0, "z", C["steel_dk"], 7)
-    cw.card_at(b, "graffiti_b", 1.2, 0.3, 3.36, scale=1.3)
-    cw.tiled_cards(b, "fence_panel", 2.8, 4.7, 0.0, 7.5, height=2.4)
-    b.lamp(3.7, 6.0, 2.0, "b45cff", 6.0, 1.1)
-    for z, sag in ((6.6, 0.5), (6.1, 0.7)):
-        sagging(b, -1.0, 9.0, 1.6, z, sag)
-    # bulbs strung over the alley
-    pts = sagging(b, 0.2, 8.9, 1.9, 4.6, 0.6, n=9)
-    for i, (x, y, z) in enumerate(pts[1:-1]):
-        b.gem((x, y, z - 0.1), 0.05, 0.08, C["n_warm"] if i % 3 else C["n_orange"])
-    b.lamp(4.6, 1.2, 3.4, "ffb868", 6.5, 1.3)
+    b.box(-1.6, S0, BACK, BACK + 0.3, 0.0, 9.0, N(0.8), "tex_bunker_wall")
+    b.box(-1.6, S0, BACK - 0.03, BACK, 1.15, 1.3, hexcol("a8662a"))   # painted stripe
     b.ao_ground = None
+    for x in (3.05, 5.35, 8.55):
+        rib(b, x, 5.25)
+    # the shaft up to the street: ladder, wet walls, cold light, a drain under it
+    for i in range(18):
+        b.box(4.55, 4.95, BACK - 0.16, BACK - 0.12, 0.5 + i * 0.4, 0.55 + i * 0.4, C["steel"])
+    for x in (4.5, 4.95):
+        b.box(x, x + 0.05, BACK - 0.16, BACK - 0.1, 0.3, 9.0, C["steel"])
+    b.box(3.2, 5.2, 0.2, 2.4, 0.0, 0.015, IRON)
+    for i in range(9):
+        b.box(3.3 + i * 0.21, 3.4 + i * 0.21, 0.3, 2.3, 0.015, 0.03, C["steel"])
+    b.lamp(4.2, 0.6, 5.0, "8fb8ff", 7.5, 2.4)
+    pipe(b, -1.0, S0, BACK - 0.35, 4.1, 0.13, hexcol("6a4a3a"))
+    pipe(b, -1.0, S0, BACK - 0.3, 3.75, 0.07, C["steel"])
+    cw.card_at(b, "graffiti_b", 7.7, 1.5, BACK - 0.02, scale=0.7, col=(0.4, 0.4, 0.42))
+    cw.card_at(b, "junction_a", 3.2, 1.5, BACK - 0.03, scale=0.7)
 
 
 def shell(b):
-    """Back walls, ceilings, beams and the wiring that ties the rooms together."""
-    # noodle bar: tiled kitchen wall, planks above
+    """Back walls, ribs, pipes and the wiring that ties the rooms together."""
+    # noodle shop: a timber stall built into a concrete room
     b.ao_ground = 0.0
-    back_wall(b, S0, M0, 0.0, 4.3, "tex_plaster", N(0.8))
+    b.box(S0, M0, BACK, BACK + 0.3, 0.0, 4.3, N(0.8), "tex_bunker_wall")
     b.box(S0, M0, BACK - 0.06, BACK, 0.14, 2.3, N(0.75), "tex_wall_tiles")
     b.box(S0, M0, BACK - 0.1, BACK, 2.3, 2.4, WOOD)
-    # main room: brick, with the big window looking at the Spire
-    wx0, wx1, wz0, wz1 = 24.1, 28.5, 2.9, 6.5
-    for x0, x1, z0, z1 in ((M0, wx0, 0.0, 7.1), (wx1, B0, 0.0, 7.1), (wx0, wx1, 0.0, wz0), (wx0, wx1, wz1, 7.1)):
-        b.box(x0, x1, BACK, BACK + 0.3, z0, z1, C["brick"], "tex_brick")
-    b.box(M0, B0, BACK - 0.05, BACK, 0.0, 1.0, N(0.85), "tex_planks_dark")
-    b.box(M0, B0, BACK - 0.09, BACK, 1.0, 1.07, WOOD)
-    for x in (22.1, 29.0, 33.4, 37.6, 41.4, 45.3):
-        b.box(x, x + 0.3, BACK - 0.14, BACK, 0.0, 7.1, C["concrete_dk"], "tex_concrete")
-    for x in (23.4, 29.05, 33.45, 37.65, 41.45, 45.0):     # roof trusses
-        b.box(x, x + 0.2, FRONT + 0.1, BACK, 6.75, 7.1, WOOD_DK)
-        cable(b, [(x + 0.1, 2.9, 6.8), (x + 0.1, BACK - 0.1, 5.8)], 0.06, WOOD_DK)
     b.ao_ground = None
-    b.box(M0, B0, BACK - 0.35, BACK - 0.1, 6.35, 6.55, N(0.8), "tex_steel")   # duct
-    # attic over the bar
-    b.box(S0, M0, BACK, BACK + 0.3, 4.3, 7.1, C["brick_dk"], "tex_brick")
-    for x in (10.5, 13.5, 16.5, 19.5):
-        b.box(x, x + 0.18, BACK - 0.2, BACK, 4.75, 7.1, WOOD_DK)
-        cable(b, [(x + 0.1, BACK - 0.15, 5.6), (x + 1.3, BACK - 0.15, 7.0)], 0.06, WOOD_DK)
-    # bunk room: planks and plaster
+    for x in (9.6, 12.8, 16.0, 19.2):
+        b.box(x, x + 0.16, BACK - 0.1, BACK, 0.0, 4.3, WOOD_DK)
+    for x0, x1 in ((11.2, 18.6),):                       # slatted canopy over the bar
+        b.box(x0, x1, 1.0, 1.12, 3.28, 3.42, WOOD)
+        for i in range(int((x1 - x0) / 0.4)):
+            b.box(x0 + i * 0.4, x0 + 0.12 + i * 0.4, 0.9, 3.6, 3.42, 3.48, WOOD_LT)
+        for x in (x0, x1 - 0.12):
+            b.box(x, x + 0.12, 1.0, 1.12, 0.0, 3.3, WOOD_DK)
+    # main room: a tall concrete vault with the air shaft's fan in the end wall
+    wx0, wx1, wz0, wz1 = 24.3, 28.3, 2.9, 6.8
     b.ao_ground = 0.0
-    back_wall(b, B0, B1, 0.0, 4.5, "tex_plaster", N(0.9), "tex_planks_dark")
+    for x0, x1, z0, z1 in ((M0, wx0, 0.0, 7.1), (wx1, B0, 0.0, 7.1), (wx0, wx1, 0.0, wz0), (wx0, wx1, wz1, 7.1)):
+        b.box(x0, x1, BACK, BACK + 0.3, z0, z1, N(0.85), "tex_bunker_wall")
+    b.box(M0, B0, BACK - 0.03, BACK, 1.15, 1.3, hexcol("a8662a"))
     b.ao_ground = None
-    cable(b, [(M0 + 0.3, 3.8, 5.6), (29.0, 3.8, 5.3), (34.0, 3.8, 5.5), (B0 - 0.2, 3.8, 5.2)], 0.03)
+    for x in (22.45, 29.0, 33.4, 37.6, 41.4, 45.3):
+        rib(b, x, 7.1)
+    pipe(b, 28.6, B0, BACK - 0.4, 6.0, 0.2, hexcol("5a6a62"))
+    pipe(b, 28.6, B0, BACK - 0.35, 5.55, 0.09, hexcol("6a4a3a"))
+    pipe(b, M0, B0, 2.2, 6.75, 0.13, C["steel_dk"])
+    # inside the air duct over the shop
+    b.box(S0, M0, BACK, BACK + 0.3, 4.3, 7.1, N(0.6), "tex_steel")
+    for x in (10.5, 13.5, 16.5, 19.5):
+        b.box(x, x + 0.18, BACK - 0.12, BACK, 4.75, 7.1, GIRDER)
+    # bunk room: matting, plank panels, and the concrete showing above them
+    b.ao_ground = 0.0
+    b.box(B0, B1, BACK, BACK + 0.3, 0.0, 4.5, N(0.85), "tex_bunker_wall")
+    b.box(B0, B1, BACK - 0.05, BACK, 0.0, 1.0, N(0.85), "tex_planks_dark")
+    b.box(B0, B1, BACK - 0.09, BACK, 1.0, 1.07, WOOD)
+    b.ao_ground = None
+    for x in (46.5, 49.3, 53.35):
+        rib(b, x, 4.5, 0.18)
+    pipe(b, B0, B1, BACK - 0.3, 4.05, 0.1, hexcol("6a4a3a"))
+    cable(b, [(M0 + 0.3, 3.8, 5.2), (29.0, 3.8, 4.9), (34.0, 3.8, 5.1), (B0 - 0.2, 3.8, 4.8)], 0.03)
 
 
 # What stands where: (piece, x, y, z, extra arguments). x runs along the level
 # (metres; 1 m = 40 game pixels), y is how far back it stands, z is the floor.
 FURNITURE = [
-    # back alley
-    ("alley_gate", 1.5, 1.5, 0.0), ("bicycle", 3.8, 1.6, 0.0), ("back_door", 6.9, 3.0, 0.0),
-    ("noodle_sign", 6.9, 2.7, 2.35), ("gas_bottles", 8.2, 2.3, 0.0), ("noodle_crate", 5.3, 2.2, 0.0),
-    ("noodle_crate", 5.45, 2.25, 0.42), ("noodle_crate", 4.8, 1.7, 0.0),
+    # lift landing
+    ("freight_lift", 1.5, 1.5, 0.0), ("bicycle", 6.1, 1.9, 0.0), ("generator", 6.6, 3.0, 0.0),
+    ("noodle_sign", 8.0, 3.4, 2.35), ("gas_bottles", 8.2, 2.9, 0.0),
     # noodle bar
     ("drinks_fridge", 10.1, 2.9, 0.0), ("goods_shelf", 11.4, 3.3, 0.0), ("stove_range", 15.0, 3.0, 0.0),
     ("goods_shelf", 17.6, 3.3, 0.0, "shelf_bottles", 1.5, 1.6), ("noodle_counter", 14.9, 1.1, 0.0, 6.6),
     ("bar_stool", 12.5, 0.45, 0.0), ("bar_stool", 13.6, 0.45, 0.0), ("bar_stool", 14.9, 0.45, 0.0), ("bar_stool", 16.2, 0.45, 0.0),
     ("vending_machine", 20.2, 2.4, 0.0),
+    ("noodle_crate", 9.6, 1.4, 0.0), ("noodle_crate", 9.65, 1.45, 0.42),
     # safehouse: planning
     ("mission_board", 26.3, 3.8, 0.75), ("holo_table", 26.2, 1.0, 0.0), ("comms_rig", 23.6, 2.7, 0.0), ("server_rack", 22.75, 3.1, 0.0),
     # lounge, under the loft
     ("sofa", 32.3, 1.7, 0.0), ("low_table", 32.2, 0.7, 0.0), ("tv_stack", 30.4, 2.6, 0.0), ("jukebox", 34.9, 2.4, 0.0),
     ("goods_shelf", 33.9, 3.4, 0.0, "shelf_books", 1.5, 1.5),
     # right side: gear and saves
-    ("save_terminal", 36.4, 1.6, 0.0), ("weapon_rack", 39.6, 3.75, 0.3), ("workbench", 43.0, 2.6, 0.0), ("water_heater", 45.0, 2.9, 0.0),
+    ("save_terminal", 36.4, 1.6, 0.0), ("weapon_rack", 39.6, 3.75, 0.3), ("workbench", 43.0, 2.6, 0.0), ("water_heater", 44.9, 2.9, 0.0),
     # loft
     ("goods_shelf", 35.6, 3.2, 3.75, "shelf_books", 1.4, 1.9), ("low_table", 33.2, 2.2, 3.75),
     # bunk room
@@ -922,7 +1027,7 @@ FURNITURE = [
 def dress(b):
     for name, x, y, z, *extra in FURNITURE:
         PIECES[name](b, x, y, z, *extra)
-    big_window(b, 26.3, BACK, 2.9)
+    vent_fan(b, 26.3, BACK, 2.95)  # its blades turn, so they're a node in the scene
     # noodle bar: lanterns, menu, curtain
     for i, x in enumerate((11.8, 13.6, 15.4, 17.2)):
         paper_lantern(b, x, 1.2, 4.1, ("ff9a50", "ffc060")[i % 2], light=i % 2 == 0, drop=1.05)
@@ -932,10 +1037,10 @@ def dress(b):
     panel(b, "noren", 20.9, 1.95, 0.5, 1.7, 0.62)
     b.box(19.95, 21.85, 0.5, 0.54, 2.55, 2.6, WOOD_LT)
     cage_bulb(b, 20.6, 1.6, 4.2, 1.0)
+    cage_bulb(b, 7.0, 1.6, 5.2, 1.2, rng=7.5, energy=2.4)  # landing
     # safehouse
     for x in (25.0, 43.0):
         cage_bulb(b, x, 1.2, 6.8, 2.1, rng=9.0, energy=3.0)
-    ceiling_fan(b, 39.6, 1.6, 6.8)
     cage_bulb(b, 32.4, 1.6, 3.4, 0.25, rng=6.5, energy=2.2)
     b.box(30.6, 34.4, 0.2, 3.0, 0.0, 0.02, N(0.95), "tex_rug")
     panel(b, "poster_fight", 31.1, 1.9, BACK - 0.16, 0.8)
@@ -949,18 +1054,9 @@ def dress(b):
     cage_bulb(b, 50.2, 1.4, 4.4, 0.8, "ffb868", rng=8.0, energy=2.6)
     washing_line(b, 46.5, 49.7, 1.9, 3.6)
     b.box(49.6, 53.0, 0.4, 2.6, 0.0, 0.02, N(0.8), "tex_rug")
-    # attic: one skylight's worth of cold light
+    # duct: a little cold light through the grilles
     b.lamp(12.5, 1.5, 6.4, "8fb8ff", 5.0, 2.0)
     b.lamp(18.5, 1.5, 6.4, "8fb8ff", 5.0, 1.8)
-
-
-def far_city():
-    far = cw.Builder("skyline", chunked=False)
-    # low roofs, with a gap where the big window looks straight at the Spire
-    cw.skyline(far, -40.0, 100.0, 50.0, 70.0, 5.0, 12.0, C["far"], 11, gap=(22.5, 30.5))
-    cw.skyline(far, -60.0, 130.0, 90.0, 120.0, 9.0, 19.0, C["far2"], 12, gap=(20.0, 33.0))
-    cw.archon_spire(far, 26.6, 95.0, base=-10.0, height=33.0, w0=5.0)
-    return far
 
 
 PIECES = {f.__name__: f for f in (
@@ -968,7 +1064,7 @@ PIECES = {f.__name__: f for f in (
     holo_table, mission_board, comms_rig, server_rack, save_terminal, weapon_rack, workbench,
     sofa, low_table, tv_stack, jukebox, vending_machine,
     bunk_bed, lockers, shrine_shelf, training_post, water_heater,
-    shelf_door, vault_hatch, big_window, noodle_sign, back_door, alley_gate, gas_bottles, bicycle)}
+    shelf_door, vault_hatch, big_window, vent_fan, fan_blades, freight_lift, blast_door, generator, noodle_sign, back_door, alley_gate, gas_bottles, bicycle)}
 
 
 def build_kit(names):
@@ -996,10 +1092,10 @@ def main():
     b = Builder("hub")
     for s in layout["solids"]:
         solid(b, s)
-    alley(b)
+    landing(b)
     shell(b)
     dress(b)
-    objs = b.to_objects(mats, root) + far_city().to_objects(mats, root)
+    objs = b.to_objects(mats, root)
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs if o.type == "MESH")
     cw.export_glb(os.path.join(OUT_DIR, "hub_safehouse_set.glb"))
     if "--no-kit" in argv:

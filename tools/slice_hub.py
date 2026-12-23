@@ -25,10 +25,10 @@ DECOR = os.path.join(ROOT, "assets", "decor", "hub")
 SHEETS = {
     # tiling textures: the middle of each swatch, squeezed to a square
     "hub_surfaces": {
-        "out": TEXTURES, "rows": [3, 3, 3], "trim": 0.03,
-        "pieces": [("planks", (40, 40)), ("planks_dark", (40, 40)), ("tatami", (40, 40)),
-                   ("plaster", (80, 80)), ("wall_tiles", (40, 40)), ("rug", (40, 40)),
-                   ("quilt", (20, 20)), ("leather", (20, 20)), ("steel", (40, 40))]},
+        "out": TEXTURES, "rows": [4, 4, 3], "trim": 0.03,
+        "pieces": [("bunker_wall", (80, 80)), ("rock", (80, 80)), ("floor_plate", (40, 40)), ("steel", (40, 40)),
+                   ("planks", (40, 40)), ("planks_dark", (40, 40)), ("tatami", (40, 40)), ("wall_tiles", (40, 40)),
+                   ("rug", (40, 40)), ("quilt", (20, 20)), ("leather", (20, 20))]},
     # pictures fitted onto the furniture: exactly this size, or the model stretches them
     "hub_panels": {
         "out": TEXTURES, "rows": [3, 5, 4, 6], "trim": 0.0,

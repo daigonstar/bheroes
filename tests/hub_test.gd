@@ -74,7 +74,7 @@ func _run() -> void:
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(hub.layout_path))
 	check((saved["solids"] as Array).size() == (hub.layout["solids"] as Array).size(), "layout.json matches the scene's blocks")
 	check((hub.get_node("Set3D/Rooms") as Ps1Set).lamps.size() > 20, "the 3D rooms load with their lamps")
-	check(hero.is_on_floor(), "the hero starts on the alley floor")
+	check(hero.is_on_floor(), "the hero starts on the landing floor")
 
 	# --- Walking through -------------------------------------------------
 	await stand_at(Vector2(110, 0))
@@ -87,7 +87,7 @@ func _run() -> void:
 		if hero.global_position.x > 2200:
 			break
 	input.axis = 0.0
-	check(hero.global_position.x > 2200, "one walk goes from the alley through every room")
+	check(hero.global_position.x > 2200, "one walk goes from the lift through every room")
 	check(opened > 0.95, "the bookshelf door slides open on the way")
 	await frames(40)
 	check(door.open == 0.0, "...and shuts again behind")
@@ -118,10 +118,10 @@ func _run() -> void:
 	check(cover.modulate.a > 0.95, "the false wall comes back when you leave")
 
 	# --- Shop -------------------------------------------------------------
-	check(hub.station == station("Owner"), "standing at the counter offers the shop")
+	check(hub.station == station("Subaru"), "standing at the counter offers the shop")
 	Party.credits = 1000
 	await press(&"move_up")
-	check(hub.panel.is_open and get_tree().paused, "Up opens the owner's talk box and pauses")
+	check(hub.panel.is_open and get_tree().paused, "Up opens Subaru's talk box and pauses")
 	for i in 6:
 		if hub.panel.rows.is_empty():
 			await frames(10)
