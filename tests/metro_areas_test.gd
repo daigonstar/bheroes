@@ -111,6 +111,17 @@ func frames(n: int) -> void:
 		await get_tree().physics_frame
 
 
+## Wait until the hero stands still and can move again. The number of frames
+## varies: hit-stop runs on the real clock, so a fast machine fits more in.
+func settle() -> void:
+	await frames(2)
+	for i in 600:
+		if hero.is_on_floor() and hero.state == HeroController.State.MOVE and not GameFeel.is_frozen():
+			break
+		await frames(1)
+	await frames(2)
+
+
 func check(ok: bool, what: String) -> void:
 	print(("  ok    " if ok else "  FAIL  ") + what)
 	if not ok:
@@ -209,7 +220,7 @@ func fight(area: SideDistrict, node: String, what: String) -> void:
 
 func travel(door: Node, where: String) -> void:
 	check((door as BuildingDoor).travel(hero), "the way to %s works" % where)
-	await frames(15)
+	await settle()
 	var title := stage.side_area.title if stage.side_area else "the station"
 	check(title.to_lower() == where.to_lower() and hero.is_on_floor(), "arrives at %s (%s)" % [where, title])
 
@@ -315,9 +326,10 @@ func _connected() -> void:
 	stage._restore_camera_bounds()
 	hero.global_position = Vector2(2780, 110)
 	hero.velocity = Vector2.ZERO
-	await frames(20)
+	await settle()
+	check(stage.last_safe_floor.is_equal_approx(hero.global_position), "the car counts as safe ground")
 	hero.global_position = Vector2(3335, 200)
-	await frames(150)
+	await settle()
 	check(hero.is_on_floor() and absf(hero.global_position.x - 2780.0) < 220.0, "falling in the water puts you back on a car (%.0f)" % hero.global_position.x)
 	stage.free()
 
