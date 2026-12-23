@@ -26,10 +26,10 @@ OUT = os.path.join(ROOT, "assets", "textures", "hub")
 # so each is exactly as big as its panel looks at its place in the room. Same
 # numbers in tools/slice_hub.py.
 FITTED = {
-    "mission_wall": (85, 55), "photo_wall": (39, 26), "poster_fight": (24, 34), "poster_band": (24, 34),
+    "mission_wall": (85, 55), "photo_wall": (55, 20), "poster_fight": (24, 34), "poster_band": (24, 34),
     "screen_map": (26, 17), "screen_comms": (26, 17), "screen_text": (26, 17), "screen_static": (26, 17),
-    "shelf_noodles": (30, 63), "scroll": (13, 37), "jukebox_face": (28, 43), "vending_face": (34, 62),
-    "server_face": (25, 57), "noren": (65, 26)}
+    "shelf_noodles": (32, 63), "scroll": (18, 37), "jukebox_face": (28, 43), "vending_face": (34, 62),
+    "server_face": (29, 57), "noren": (65, 26)}
 
 
 def rgb(h):
@@ -545,13 +545,16 @@ CARDS = {
 def main():
     os.makedirs(OUT, exist_ok=True)
     everything = {**SURFACES, **CARDS}
-    for name in sys.argv[1:] or everything:
+    # never draw over finished art, unless asked for by name
+    missing = [n for n in everything if not os.path.exists(os.path.join(OUT, n + ".png"))]
+    names = sys.argv[1:] or missing
+    for name in names:
         im = everything[name]()
         if name in FITTED:
             im = im.resize(FITTED[name], Image.BOX)
             im.putalpha(im.getchannel("A").point(lambda v: 255 if v > 110 else 0))
         im.save(os.path.join(OUT, name + ".png"))
-    print(f"hub textures: {len(sys.argv[1:] or everything)} written to {OUT}")
+    print(f"hub textures: {len(names)} written to {OUT}")
 
 
 if __name__ == "__main__":

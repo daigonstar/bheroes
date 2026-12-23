@@ -1,11 +1,11 @@
 {
   "id": "lantern",
-  "source": "stand-in (tools/make_lantern_placeholder.py)",
+  "source": "art_source/npcs/lantern/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 48,
-  "cell_h": 80,
-  "anchor_x": 23,
-  "anchor_y": 78,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
     "idle": {
       "row": 0,
@@ -18,6 +18,24 @@
       "frames": 6,
       "fps": 8,
       "loop": true
+    },
+    "table": {
+      "row": 2,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "listen": {
+      "row": 3,
+      "frames": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "point": {
+      "row": 4,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
     }
   }
 }

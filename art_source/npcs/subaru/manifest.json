@@ -10,7 +10,7 @@
     92
   ],
   "height": 68,
-  "colours": 32,
+  "colours": 56,
   "sheets": [
     {
       "file": "subaru.png",
@@ -60,5 +60,52 @@
         ]
       ]
     }
-  ]
+  ],
+  "fixes": [
+    {
+      "anim": "wipe",
+      "frame": 1,
+      "from": 0,
+      "box": [
+        52,
+        59,
+        14,
+        18
+      ]
+    },
+    {
+      "anim": "wipe",
+      "frame": 2,
+      "from": 0,
+      "box": [
+        52,
+        59,
+        14,
+        18
+      ]
+    },
+    {
+      "anim": "wipe",
+      "frame": 5,
+      "from": 0,
+      "box": [
+        52,
+        59,
+        14,
+        18
+      ]
+    },
+    {
+      "anim": "wipe",
+      "frame": 6,
+      "from": 0,
+      "box": [
+        52,
+        59,
+        14,
+        18
+      ]
+    }
+  ],
+  "effect_palette_weight": 12
 }

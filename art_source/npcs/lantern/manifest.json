@@ -10,7 +10,7 @@
     92
   ],
   "height": 72,
-  "colours": 32,
+  "colours": 56,
   "sheets": [
     {
       "file": "lantern.png",
@@ -60,5 +60,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "effect_palette_weight": 6
 }

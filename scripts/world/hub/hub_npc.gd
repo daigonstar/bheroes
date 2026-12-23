@@ -15,6 +15,13 @@ extends Node2D
 		anim = v
 		if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation(v):
 			sprite.play(v)
+## Things they do in turn while nobody's talking to them: rows of their sheet.
+## Empty: just Anim, for ever.
+@export var routine: PackedStringArray = []
+## How many times each one plays before the next.
+@export var routine_loops := 3
+## Something they do once when you stop talking to them.
+@export var after_talk: StringName = &""
 ## Metres behind the play plane. 0 is level with the hero.
 @export var depth := 0.6
 ## Lifts the feet off the floor (metres), for someone sitting on a stool.
@@ -35,6 +42,9 @@ const PPM := 40.0
 const CAMERA_DISTANCE := 12.0
 
 var sprite: AnimatedSprite3D
+var _step := 0
+var _loops := 0
+var _talking := false
 
 
 func _ready() -> void:
@@ -91,13 +101,44 @@ func build(set_3d: Node3D) -> void:
 	else:
 		var names := sprite.sprite_frames.get_animation_names()
 		sprite.play(anim if names.has(anim) else names[0])
+		sprite.animation_looped.connect(_on_looped)
+		sprite.animation_finished.connect(_carry_on)
 	_refresh()
+
+
+func _on_looped() -> void:
+	_loops += 1
+	if routine.is_empty() or _talking or _loops < routine_loops:
+		return
+	_step = (_step + 1) % routine.size()
+	_carry_on()
+
+
+## Back to what they were doing.
+func _carry_on() -> void:
+	_loops = 0
+	var next := StringName(routine[_step]) if not routine.is_empty() else anim
+	if _talking and sprite.sprite_frames.has_animation(&"talk"):
+		next = &"talk"
+	if sprite.sprite_frames.has_animation(next):
+		sprite.play(next)
+
+
+## Does one thing once (a row that doesn't loop), then carries on.
+func act(what: StringName) -> void:
+	if sprite and sprite.sprite_frames.has_animation(what):
+		sprite.stop()
+		sprite.play(what)
 
 
 ## Plays the "talk" row while they're speaking, if their sheet has one.
 func talk(on: bool) -> void:
 	if sprite and sprite.is_playing() and sprite.sprite_frames.has_animation(&"talk"):
-		sprite.play(&"talk" if on else anim)
+		_talking = on
+		if not on and sprite.sprite_frames.has_animation(after_talk):
+			act(after_talk)
+		else:
+			_carry_on()
 
 
 func _refresh() -> void:

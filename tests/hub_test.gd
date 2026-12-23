@@ -214,6 +214,29 @@ func _run() -> void:
 		"resting on the bunks heals the whole crew")
 	check(hero.process_mode == Node.PROCESS_MODE_INHERIT, "the hero can move again after resting")
 
+	# --- Robb's art -----------------------------------------------------------
+	var subaru: HubNpc = hub.get_node("People/Subaru")
+	check(subaru.sprite.sprite_frames.has_animation(&"cook"), "Subaru has their own sheet")
+	subaru._talking = false
+	subaru._carry_on()
+	var seen := {}
+	for i in 900:
+		await frames(1)
+		seen[subaru.sprite.animation] = true
+		if seen.size() == 3:
+			break
+	check(seen.has(&"wipe") and seen.has(&"idle") and seen.has(&"cook"), "...and keeps busy: wiping, resting, cooking")
+	Party.credits = 1000
+	Party.supplies.clear()
+	hub.buy(Party.consumables.keys()[0])
+	check(subaru.sprite.animation == &"serve", "...and serves when you buy")
+	await frames(80)
+	check(subaru.sprite.animation != &"serve", "...then goes back to work")
+	Party.credits = 0
+	for prop: HubProp in hub.get_node("Props").get_children():
+		var tall := prop.texture.get_height() if prop.texture else 0
+		check(tall > 0 and tall <= 60 and (prop.sprite != null) == (prop.depth >= 0.0), "%s is in the room, no taller than a hero" % prop.name)
+
 	# --- People -------------------------------------------------------------
 	var sakura: HubNpc = hub.get_node("People/SakuraAtHome")
 	var renji: HubNpc = hub.get_node("People/RenjiAtHome")
@@ -249,6 +272,9 @@ func _run() -> void:
 	await frames(12)
 	await press(&"ui_cancel")
 	await frames(15)
+	check(lantern.sprite.animation == &"point", "...and points at the map table afterwards")
+	await frames(60)
+	check(lantern.sprite.animation != &"point", "...then goes back to work")
 
 	# --- City map -------------------------------------------------------------
 	var missions := MissionData.all()
