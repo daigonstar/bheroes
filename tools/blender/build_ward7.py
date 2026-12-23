@@ -11,7 +11,9 @@ art_source/blender/ward7_set.blend. The drawing helpers (Builder, catwalks,
 signs, skyline...) are shared with build_cinder_ward.py. Textures come from
 assets/textures/ward7/ first, then Cinder Ward's.
 
-Two rules this set keeps, learned on Cinder Ward:
+Three rules this set keeps, learned on Cinder Ward:
+  * a picture is never stretched: place(), row() and strip() keep its pixels
+    the same size on screen at any depth, and cut it where it has to end;
   * every wall below a roofline gets its own lamps and lit windows, so the
     lower half of the screen is never a black block;
   * nothing stands in front of the play plane above a walkable edge.
@@ -22,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
-from build_cinder_ward import C, X, Z, card_at, hexcol, sign, tiled_cards  # noqa: E402
+from build_cinder_ward import C, TEXEL_M, WHITE, X, Z, depth_scale, hexcol, strip  # noqa: E402
 
 ROOT = cw.ROOT
 LAYOUT = os.path.join(ROOT, "levels", "ward7", "layout.json")
@@ -45,6 +47,32 @@ RED, AMBER, COLD = "ff5a48", "ffb070", "bfe6ff"
 WALL_Y = -0.55  # front faces of building masses, just ahead of the hero's line
 
 
+# ---------------------------------------------------------------- pictures at one scale
+
+def place(b, piece, cx, zb, y, mode="cut", col=WHITE, flip=False):
+    """One picture, centred on cx with its bottom at zb, at the right size for depth y."""
+    return cw.card_at(b, piece, cx, zb, y, scale=depth_scale(y), mode=mode, col=col, flip=flip)
+
+
+def tall(piece, y):
+    """How many metres high place() draws a picture at depth y."""
+    return cw.piece_size(piece)[1] * TEXEL_M * depth_scale(y)
+
+
+def row(b, names, x0, x1, zb, y, col=WHITE):
+    """Pictures side by side from x0 to x1, the last one cut off at x1."""
+    cw.tiled_cards(b, names[0], x0, x1, zb, y, height=tall(names[0], y), col=col, names=names)
+
+
+def edge(b, piece, x0, x1, z0, z1, y, col=WHITE):
+    """The top of a picture as a band: hazard stripes, trusses, parapets."""
+    strip(b, piece, x0, x1, z0, z1, y, scale=depth_scale(y), col=col)
+
+
+def sign(b, piece, cx, zb, y, light_hex):
+    cw.sign(b, piece, cx, zb, y, light_hex, depth_scale(y))
+
+
 # ---------------------------------------------------------------- blocks
 
 def legs(b, x0, x1, z, base):
@@ -57,9 +85,9 @@ def catwalk(b, x0, x1, z, base=None):
     b.box(x0, x1, -0.48, 1.0, z - 0.20, z - 0.06, (0.46, 0.48, 0.54), "tex_plat_beam")
     b.box(x0 - 0.03, x1 + 0.03, -0.52, 1.0, z - 0.06, z, GRATE, "tex_plat_grate")
     for cx in (x0 - 0.03, x1 - 0.27):
-        b.card(cx, cx + 0.3, z - 0.20, z, -0.53, "hazard_edge")
-    tiled_cards(b, "plat_truss", x0, x1, z - 0.54, -0.49, height=0.34, col=(0.7, 0.7, 0.75))
-    tiled_cards(b, "catwalk_1", x0 - 0.05, x1, z - 0.95, 0.46, names=("catwalk_1", "catwalk_2", "catwalk_3"), col=(0.6, 0.6, 0.66))
+        edge(b, "hazard_edge", cx, cx + 0.3, z - 0.20, z, -0.53)
+    edge(b, "plat_truss", x0, x1, z - 0.88, z - 0.20, -0.49, col=(0.7, 0.7, 0.75))
+    row(b, ("catwalk_1", "catwalk_2"), x0, x1, z - 0.95, 0.46, col=(0.6, 0.6, 0.66))
     if base is not None:
         legs(b, x0, x1, z, base)
 
@@ -83,7 +111,7 @@ def container(b, x0, x1, z0, z1, name, hung=True):
     b.box(x0 - 0.04, x1 + 0.04, -0.66, 1.86, z1 - 0.08, z1, GRATE, "tex_plat_grate")
     for x in (x0, x1 - 0.18):
         b.box(x - 0.03, x + 0.21, -0.68, -0.58, z0, z1 - 0.06, BRIGHT, "tex_metal")
-    tiled_cards(b, "hazard_edge", x0 + 0.2, x1 - 0.2, z0 + 0.02, -0.63, height=0.3)
+    edge(b, "hazard_edge", x0 + 0.2, x1 - 0.2, z0 + 0.02, z0 + 0.32, -0.63)
     if hung:
         for x in (x0 + 0.3, x1 - 0.38):
             b.box(x, x + 0.06, 1.0, 1.06, z1, z1 + 14.0, C["steel"])
@@ -106,12 +134,12 @@ def solid(b, s):
         x = x0 + 1.0
         while x < x1 - 4:
             b.box(x - 0.1, x + 3.3, WALL_Y - 0.1, WALL_Y, z1 - 3.2, z1 - 1.1, C["steel_dk"], "tex_metal")
-            card_at(b, "sawtooth_glass", x + 1.6, z1 - 3.1, WALL_Y - 0.12, mode="glow", col=(0.7, 0.7, 0.7))
+            place(b, "sawtooth_glass", x + 1.6, z1 - 3.1, WALL_Y - 0.12, mode="glow", col=(0.7, 0.7, 0.7))
             x += 5.6
     elif k == "ac":
         b.box(x0, x1, -0.6, 1.6, z0, z1 - 0.08, BRIGHT, "tex_plat_beam")
         b.box(x0 - 0.05, x1 + 0.05, -0.65, 1.66, z1 - 0.08, z1, GRATE, "tex_plat_grate")
-        tiled_cards(b, "plat_ac", x0 + 0.1, x1 - 0.6, z0 + 0.06, -0.62, height=min(0.86, z1 - z0 - 0.16), col=STEEL)
+        edge(b, "plat_ac", x0 + 0.1, x1 - 0.1, max(z0, z1 - 0.1 - tall("plat_ac", -0.62)), z1 - 0.1, -0.62, col=STEEL)
     elif k == "catwalk":
         base = {"catwalk_k": Z(200), "catwalk_s": Z(-40), "crown_walk": Z(-620), "catwalk_a": 0.0, "catwalk_c": 0.0}
         catwalk(b, x0, x1, z1, next((v for p, v in base.items() if sid.startswith(p)), None))
@@ -124,7 +152,7 @@ def solid(b, s):
         b.box(x0, x1, 1.1, 1.3, base, z1, BRIGHT, "tex_wall_rust")
         b.box(x0 - 0.15, x1 + 0.15, -0.6, 1.4, z0, z1, BRIGHT, "tex_plat_beam")
         b.box(x0 - 0.15, x1 + 0.15, -0.64, 1.4, z1 - 0.07, z1, GRATE, "tex_plat_grate")
-        card_at(b, "cabinets", (x0 + x1) / 2, base, 1.0)
+        place(b, "cabinets", (x0 + x1) / 2, base, 1.0)
         b.lamp((x0 + x1) / 2, -0.4, base + 1.7, "ff8a3a", 4.5, 1.3)
     elif k in ("hut_back", "pen_back"):
         b.box(x0, x1, -0.55, 1.3 if k == "hut_back" else 3.0, z0, z1, BRIGHT, "tex_wall_rust")
@@ -132,7 +160,7 @@ def solid(b, s):
         container(b, x0, x1, z0, z1, "container_teal" if sid == "container2" else "container_red")
     elif k == "girder":
         b.box(x0, x1, -0.55, 0.9, z1 - 0.07, z1, GRATE, "tex_plat_grate")
-        tiled_cards(b, "lattice_girder", x0, x1, z1 - 1.02, -0.5, height=1.0, col=STEEL)
+        row(b, ("lattice_girder",), x0, x1, z1 - 0.02 - tall("lattice_girder", -0.5), -0.5, col=STEEL)
         b.box(x0, x1, 0.7, 0.9, z1 - 0.9, z1 - 0.07, C["steel_dk"], "tex_metal")
         for x in (x0 + 0.2, x1 - 0.26):
             b.box(x, x + 0.06, 0.4, 0.46, z1, z1 + 10.0, C["steel"])
@@ -140,12 +168,12 @@ def solid(b, s):
     elif k == "step":
         b.box(x0, x1, WALL_Y, 4.0, z0, z1, BRIGHT, "tex_abattoir_tile")
         b.box(x0, x1, WALL_Y - 0.05, 4.0, z1 - 0.1, z1, BRIGHT, "tex_slab")
-        tiled_cards(b, "hazard_edge", x0, x1, z1 - 0.45, WALL_Y - 0.07, height=0.32)
+        edge(b, "hazard_edge", x0, x1, z1 - 0.45, z1 - 0.1, WALL_Y - 0.07)
         b.lamp((x0 + x1) / 2, -2.0, z1 - 1.0, COLD, 5.0, 1.0)
     elif k == "kill_floor":
         b.box(x0, x1, -0.7, 4.2, z1 - 0.12, z1, BRIGHT, "tex_abattoir_floor")
         b.box(x0, x1, -0.7, 4.2, z0, z1 - 0.12, BRIGHT, "tex_abattoir_tile")
-        tiled_cards(b, "pipe_run", x0, x1, z1 - 1.5, -0.76, height=0.6)
+        row(b, ("pipe_run",), x0, x1, z1 - 1.5, -0.76)
         x = x0 + 2.5
         while x < x1:
             b.lamp(x, -2.2, z1 - 1.4, "ff8a5a", 5.5, 1.2)
@@ -157,7 +185,7 @@ def solid(b, s):
         b.box(x0, x1, -0.6, 3.0, z0, z1 - 0.08, BRIGHT, "tex_wall_rust")
         b.box(x0, x1, -0.64, 3.0, z1 - 0.08, z1, GRATE, "tex_plat_grate")
         b.box(x0, x1, 2.9, 3.0, z1, Z(-60), COOL, "tex_abattoir_tile")
-        card_at(b, "junction_spark", (x0 + x1) / 2 + 0.4, z1 + 0.2, 2.8, scale=0.8, mode="glow")
+        place(b, "junction_spark", (x0 + x1) / 2 + 0.4, z1 + 0.2, 2.8, mode="glow")
         b.lamp((x0 + x1) / 2, -0.8, z1 + 1.2, "b49aff", 4.5, 1.3)
     elif k == "tower_wall":
         z = z0
@@ -166,7 +194,7 @@ def solid(b, s):
             z += 4.0
     elif k == "crown":
         mass(b, x0, x1, z0, z1, "tex_wall_rust", "tex_plate", BRIGHT, RED, y_back=12.0)
-        tiled_cards(b, "hazard_edge", x0, x1, z1 - 1.35, WALL_Y - 0.1, height=0.5)
+        edge(b, "hazard_edge", x0, x1, z1 - 1.35, z1 - 0.75, WALL_Y - 0.1)
 
 
 # ---------------------------------------------------------------- dressing
@@ -185,22 +213,22 @@ def dress_tenements(b):
         b.lamp(x, 1.0, z + 3.0, AMBER, 6.0, 1.0)
     # Parapets behind the play line, with a gap so the skyline reads.
     for x0, x1, z in ((0.3, 9.0, 0.0), (12.0, 22.8, 0.0), (25.6, 36.0, 0.7), (42.0, 47.0, 0.7), (51.4, 63.0, 0.0), (66.0, 74.6, 0.0)):
-        tiled_cards(b, "parapet_a", x0, x1, z - 0.05, 1.4, height=0.95, names=("parapet_a", "parapet_b"))
-    for piece, x, z, y, sc in (("antenna_b", 2.0, 0.0, 3.5, 2.2), ("dish_a", 11.2, 0.0, 2.6, 1.2), ("antenna_c", 16.6, 0.0, 3.6, 2.2),
-                               ("tarp", 27.5, 0.7, 2.4, 1.3), ("dish_b", 31.0, 0.7, 2.8, 1.3), ("smoke_vent", 44.8, 0.7, 2.0, 1.1),
-                               ("antenna_a", 46.4, 0.7, 3.6, 2.6), ("cabinets", 53.0, 0.0, 1.8, 1.1), ("smoke_vent", 63.6, 0.0, 2.0, 1.1),
-                               ("dish_c", 68.0, 0.0, 2.8, 1.3), ("antenna_d", 72.6, 0.0, 3.6, 2.4)):
-        card_at(b, piece, x, z, y, scale=sc, col=STEEL)
+        edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4)
+    for piece, x, z, y in (("antenna_b", 2.0, 0.0, 3.5), ("dish_a", 11.2, 0.0, 2.6), ("antenna_c", 16.6, 0.0, 3.6),
+                               ("tarp", 27.5, 0.7, 2.4), ("dish_b", 31.0, 0.7, 2.8), ("smoke_vent", 44.8, 0.7, 2.0),
+                               ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 53.0, 0.0, 1.8), ("smoke_vent", 63.6, 0.0, 2.0),
+                               ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
+        place(b, piece, x, z, y, col=STEEL)
     for x, z in ((7.0, 1.7), (37.0, 2.4), (65.0, 1.7)):
-        card_at(b, "laundry", x, z, 1.9, scale=0.85, col=(0.42, 0.38, 0.44))
+        place(b, "laundry", x, z, 1.9, col=(0.42, 0.38, 0.44))
     # Work lamps on poles: these light the hero, not just the walls.
     for x, z in ((3.0, 0.0), (10.2, 0.0), (21.0, 0.0), (28.6, 0.7), (45.0, 0.7), (54.6, 0.0), (62.2, 0.0), (71.0, 0.0)):
         work_lamp(b, x, z, AMBER)
     # Signs hung on the fronts, below the roofline.
-    for piece, x, z, col, sc in (("sign_red_circuit", 13.8, -5.6, RED, 1.0), ("sign_arrow", 21.4, -2.6, RED, 1.0),
-                                 ("sign_red_circuit", 26.6, -5.0, RED, 1.0), ("billboard_eye", 36.0, -4.4, "b45cff", 1.0),
-                                 ("sign_red_circuit", 52.6, -5.6, RED, 1.0), ("sign_arrow", 73.2, -2.4, RED, 1.0)):
-        sign(b, piece, x, z, cw_front(), col, sc)
+    for piece, x, z, col in (("sign_red_circuit", 13.8, -5.6, RED), ("sign_arrow", 21.4, -2.6, RED),
+                                 ("sign_red_circuit", 26.6, -5.0, RED), ("billboard_eye", 36.0, -4.4, "b45cff"),
+                                 ("sign_red_circuit", 52.6, -5.6, RED), ("sign_arrow", 73.2, -2.4, RED)):
+        sign(b, piece, x, z, cw_front(), col)
     # A tall block close behind, so the first screen has something overhead.
     cw.building(b, -4.0, 8.0, 12.0, C["brick"], y=10.0, base=-6.0, tex="tex_facade_brick", win_from=40.0, ac=False)
     cw.building(b, 27.0, 37.0, 9.0, C["plaster_pu"], y=12.0, base=-6.0, tex="tex_facade_slate", win_from=40.0, ac=False)
@@ -216,16 +244,16 @@ def cw_front():
 def dress_cranes(b):
     """A freight canyon: two crane masts, a jib over the route, the street far below."""
     for x in (78.0, 104.0, 126.0):
-        for z in range(-3, 4):
-            card_at(b, "lattice_tower", x, z * 4.0, 5.0, col=STEEL)
-            card_at(b, "lattice_tower", x + 0.8, z * 4.0, 7.0, col=(0.36, 0.33, 0.38))
+        for y, dx, col in ((5.0, 0.0, STEEL), (7.0, 0.8, (0.36, 0.33, 0.38))):
+            z = -12.0
+            while z < 16.0:
+                z += place(b, "lattice_tower", x + dx, z, y, col=col)[1]
         b.box(x - 1.6, x + 1.6, 4.4, 7.2, 16.0, 17.8, WARM, "tex_wall_rust")
         b.box(x - 1.2, x + 1.2, 4.34, 4.4, 16.5, 17.3, C["n_sodium"], "neon")
         b.lamp(x, 3.0, 6.0, AMBER, 9.0, 1.8)
     x = 75.0
     while x < 131.0:
-        card_at(b, "lattice_girder", x + 2.4, 11.0, 4.8, col=STEEL)
-        x += 4.8
+        x += place(b, "lattice_girder", x + 3.36, 11.0, 4.8, col=STEEL)[0]
     # Blocks down in the canyon: their roofs stay under the route, their windows fill the drop.
     for i, (x0, x1, y, top) in enumerate(((75.6, 86.0, 7.0, -3.2), (87.5, 97.0, 9.0, -2.2), (98.5, 110.0, 6.5, -3.6),
                                           (111.0, 120.0, 9.5, -2.4), (121.0, 130.4, 7.0, -3.4))):
@@ -234,7 +262,7 @@ def dress_cranes(b):
         b.box(x0 - 0.2, x1 + 0.2, y - 0.2, y + 9.0, top, top + 0.3, BRIGHT, "tex_slab")
         b.lamp((x0 + x1) / 2, y - 3.0, top - 1.5, (RED, AMBER, "b45cff")[i % 3], 10.0, 2.0)
         sign(b, ("sign_neon_red_cyan", "sign_kanji_orange", "sign_red_circuit", "sign_vent_pink", "sign_red_circuit")[i],
-             x0 + 2.4, top - 5.0, y - 0.15, (RED, AMBER, RED, "ff5cb8", RED)[i], 1.3)
+             x0 + 2.4, top - 5.0, y - 0.15, (RED, AMBER, RED, "ff5cb8", RED)[i])
 
 
 def dress_slaughter_roof(b, layout):
@@ -245,23 +273,23 @@ def dress_slaughter_roof(b, layout):
         b.hull([(x, 3.0, z), (x + 3.4, 3.0, z), (x + 3.4, 7.0, z), (x, 7.0, z),
                 (x, 3.0, z + 0.2), (x + 3.4, 3.0, z + 0.2), (x + 3.4, 7.0, z + 2.4), (x, 7.0, z + 2.4)], BRIGHT, "tex_wall_rust")
         b.box(x, x + 3.4, 2.92, 3.0, z, z + 1.5, C["steel_dk"], "tex_metal")
-        card_at(b, "sawtooth_glass", x + 1.7, z + 0.05, 2.9, scale=0.9, mode="glow", col=(0.8, 0.8, 0.8))
+        place(b, "sawtooth_glass", x + 1.7, z + 0.05, 2.9, mode="glow", col=(0.8, 0.8, 0.8))
         x += 5.2
     for sx in (143.0, 157.5):  # smokestacks
         b.cyl((sx, 9.0, z + 6.0), 1.2, 13.0, "z", (0.40, 0.33, 0.34), 10, "tex_wall_rust")
         b.box(sx - 1.3, sx + 1.3, 7.7, 10.3, z + 9.0, z + 9.4, C["n_red"], "neon")
         b.lamp(sx, 6.0, z + 8.0, RED, 9.0, 1.6)
-    sign(b, "sign_ox", 148.6, z + 1.4, 2.4, AMBER, 1.7)
+    sign(b, "sign_ox", 146.4, z + 3.6, 2.4, AMBER)
     for i, wx in enumerate((133.4, 140.6, 148.0, 155.4, 162.6)):
         work_lamp(b, wx, z, AMBER if i % 2 == 0 else RED)
     for light in layout.get("search_lights", []):
         x, zl = X(light["x"]), Z(light["y"])
         for i in range(2):
-            card_at(b, "lattice_tower", x, z + i * 4.0, 1.6, col=STEEL)
+            place(b, "lattice_tower", x, z + i * tall("lattice_tower", 1.6), 1.6, col=STEEL)
         b.box(x - 0.6, x + 0.6, -0.3, 1.8, zl + 0.1, zl + 0.3, BRIGHT, "tex_plat_beam")
         b.cyl((x, 0.0, zl + 0.05), 0.35, 0.5, "z", C["steel"], 8)
-    card_at(b, "smoke_vent", 137.6, z, 1.8, scale=1.1)
-    card_at(b, "cabinets", 154.6, z, 1.8, scale=1.1)
+    place(b, "smoke_vent", 137.6, z, 1.8)
+    place(b, "cabinets", 154.6, z, 1.8)
 
 
 def dress_killing_floor(b):
@@ -273,7 +301,7 @@ def dress_killing_floor(b):
     i = 0
     while x < 215.0:  # strip lights: cold, with a few gone red
         red = i % 4 == 3
-        card_at(b, "fluoro", x + 1.0, zc - 0.5, 0.8, mode="glow", col=(1.0, 0.4, 0.4) if red else (1, 1, 1))
+        place(b, "fluoro", x + 1.0, zc - 0.5, 0.8, mode="glow", col=(1.0, 0.4, 0.4) if red else (1, 1, 1))
         b.lamp(x + 1.0, -0.4, zc - 1.4, RED if red else COLD, 7.5, 1.6)
         b.lamp(x + 3.0, 1.6, zf + 1.6, COLD if red else "ffb48a", 5.5, 0.9)
         x += 5.5
@@ -283,15 +311,15 @@ def dress_killing_floor(b):
     x = 172.6
     while x < 214.0:
         if not 193.0 < x < 197.5:
-            card_at(b, "cold_slab" if int(x * 3) % 4 else "hook", x, zc - (3.9 if int(x * 3) % 4 else 2.5), 2.1, scale=1.0,
+            place(b, "cold_slab" if int(x * 3) % 4 else "hook", x, zc - (3.9 if int(x * 3) % 4 else 2.5), 2.1,
                     col=(0.42, 0.38, 0.42), flip=int(x) % 2 == 0)
         x += 1.55
     for x in (175.0, 187.0, 201.0):
-        card_at(b, "freezer_door", x, zf, back - 0.12, scale=1.1, col=(0.45, 0.48, 0.52))
+        place(b, "freezer_door", x, zf, back - 0.12, col=(0.45, 0.48, 0.52))
         b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
     # Pens where the Hollows stand.
     for x in (212.0, 215.2):
-        card_at(b, "pen_bars", x, zf, 1.4, col=STEEL)
+        place(b, "pen_bars", x, zf, 1.4, col=STEEL)
     b.lamp(214.0, -1.0, zf + 2.2, COLD, 5.0, 1.2)
     # The drain pit between the two floors.
     b.box(189.0, 196.0, back - 0.2, back, Z(420), zf, WARM, "tex_wall_rust")
@@ -305,40 +333,41 @@ def dress_tower(b):
     z = Z(200)
     while z < Z(-620):
         for i in range(3):
-            card_at(b, "lattice_tower", x0 + 1.8 + i * 3.6, z, 2.1, scale=0.9, col=STEEL)
-            card_at(b, "lattice_tower", x0 + 1.8 + i * 3.6, z, 5.6, scale=0.9, col=(0.34, 0.29, 0.33))
-        z += 3.6
+            place(b, "lattice_tower", x0 + 1.8 + i * 3.6, z, 2.1, col=STEEL)
+        z += tall("lattice_tower", 2.1)
+    z = Z(200)
+    while z < Z(-620):  # and a second row further back
+        for i in range(2):
+            place(b, "lattice_tower", x0 + 2.4 + i * 5.9, z, 4.9, col=(0.34, 0.29, 0.33))
+        z += tall("lattice_tower", 4.9)
     for i, z in enumerate((Z(150), Z(50), Z(-60), Z(-170), Z(-280), Z(-390), Z(-500), Z(-600))):
         b.lamp(222.2, -0.6, z, (AMBER, RED)[i % 2], 6.5, 1.4)
         b.box(217.2, 217.3, 1.9, 2.0, z - 0.5, z + 0.5, hexcol((AMBER, RED)[i % 2]), "neon")
-    sign(b, "sign_red_circuit", 226.3, Z(-250), 1.95, RED, 1.0)
-    sign(b, "sign_arrow", 224.6, Z(60), 1.95, RED, 1.0)
-    sign(b, "relay_screen", 219.2, Z(180), 1.95, "3ff0ff", 1.0)
+    sign(b, "sign_red_circuit", 226.3, Z(-250), 1.95, RED)
+    sign(b, "sign_arrow", 224.6, Z(60), 1.95, RED)
+    sign(b, "relay_screen", 219.2, Z(180), 1.95, "3ff0ff")
 
 
 def dress_crown(b, layout):
     z = Z(-620)
     relay = layout.get("relay", {"x": 10660})
-    for x, sc, y in ((236.0, 1.5, 6.0), (249.0, 1.9, 8.0), (262.0, 1.5, 6.5)):
-        card_at(b, "big_dish", x, z, y, scale=sc, col=(0.5, 0.48, 0.52))
+    for x, y in ((236.0, 6.0), (249.0, 8.0), (262.0, 6.5)):
+        place(b, "big_dish", x, z, y, col=(0.5, 0.48, 0.52))
         b.lamp(x, y - 2.5, z + 3.0, RED, 8.0, 1.6)
     for x in (229.5, 243.0, 256.0):
-        card_at(b, "lattice_tower", x, z, 5.0, col=STEEL)
-        card_at(b, "lattice_tower", x, z + 4.0, 5.0, col=STEEL)
-        card_at(b, "beacons_red", x, z + 8.0, 4.9, scale=0.8, mode="glow")
-    x = 228.4
-    while x < 271.0:  # rear fence, low enough to see the city over
-        card_at(b, "fence_barbed", x + 1.0, z, 2.4, scale=0.75, col=(0.8, 0.75, 0.8))
-        x += 1.5
+        place(b, "lattice_tower", x, z, 5.0, col=STEEL)
+        place(b, "lattice_tower", x, z + tall("lattice_tower", 5.0), 5.0, col=STEEL)
+        place(b, "beacons_red", x, z + 2 * tall("lattice_tower", 5.0), 4.9, mode="glow")
+    row(b, ("fence_barbed",), 228.4, 271.0, z, 2.4, col=(0.8, 0.75, 0.8))
     for i, x in enumerate((230.5, 236.0, 241.5, 247.0, 252.5, 258.0, 263.5, 269.0)):
         b.box(x - 0.08, x + 0.08, 1.5, 1.66, z, z + 2.8, C["steel_dk"])
         b.box(x - 0.3, x + 0.3, 1.3, 1.5, z + 2.7, z + 2.85, hexcol(AMBER if i % 2 else RED), "neon")
         b.lamp(x, -0.3, z + 2.3, AMBER if i % 2 else RED, 6.0, 1.2)
     cw.relay_mast(b, X(relay["x"]), z)
-    card_at(b, "relay_screen", X(relay["x"]) - 1.9, z + 0.7, 1.3, scale=0.8, mode="glow")
+    place(b, "relay_screen", X(relay["x"]) - 1.9, z + 0.7, 1.3, mode="glow")
     b.box(X(relay["x"]) - 2.7, X(relay["x"]) - 1.1, 1.32, 1.8, z, z + 1.9, COOL, "tex_metal")
     for dx, piece, col in ((2.2, "coil_red", RED),):
-        card_at(b, piece, X(relay["x"]) + dx, z, 1.4, mode="glow")
+        place(b, piece, X(relay["x"]) + dx, z, 1.4, mode="glow")
         b.lamp(X(relay["x"]) + dx, 0.4, z + 1.0, col, 5.5, 1.1)
 
 
@@ -381,7 +410,7 @@ def hoist(b):
     b.box(-1.5, 1.5, -0.6, 0.9, -0.24, -0.06, BRIGHT, "tex_plat_beam")
     b.box(-1.53, 1.53, -0.64, 0.94, -0.06, 0.0, GRATE, "tex_plat_grate")
     for x in (-1.5, 1.18):
-        b.card(x, x + 0.32, -0.24, 0.0, -0.66, "hazard_edge")
+        edge(b, "hazard_edge", x, x + 0.32, -0.24, 0.0, -0.66)
     b.box(-1.0, 1.0, -0.66, -0.62, -0.2, -0.14, hexcol(AMBER), "neon")
     for x in (-1.35, 1.29):
         b.box(x, x + 0.06, 0.6, 0.66, 0.0, 14.0, C["steel"])
