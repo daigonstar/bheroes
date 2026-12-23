@@ -2,9 +2,10 @@
   "id": "volt",
   "source": "references/lodestone-beacon/games/sprites/volt.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 96,
+  "density": 2,
+  "cell_w": 97,
   "cell_h": 87,
-  "anchor_x": 53,
+  "anchor_x": 54,
   "anchor_y": 85,
   "animations": {
     "idle": {

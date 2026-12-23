@@ -76,9 +76,13 @@ Beating the trooper gives 25 XP. The lead gets it all and benched heroes get 75%
 
 ## Look
 
-- Renders at **640x360** and scales up by whole numbers only (1280x720,
-  1920x1080, 2560x1440), so every pixel stays square and crisp.
-- Nearest-neighbour filtering and pixel-snapped transforms.
+- The game's world is measured on a **640x360** screen, scaled up by whole
+  numbers only (1280x720, 1920x1080, 2560x1440). Everything is drawn at the
+  window's real size (stretch mode `canvas_items`), so art can be finer than one
+  game pixel.
+- Characters are packed at **3 picture pixels per game pixel** (their `density`),
+  which is exactly 1:1 at 1920x1080. Scenery and HUD art keep their chunky
+  pixels, with nearest-neighbour filtering.
 - GL Compatibility renderer, so it runs on older PCs and integrated graphics.
 - Game feel: hit-stop, screen shake, white hit flash, ember sparks, damage
   numbers, camera look-ahead, coyote time and jump buffering.
@@ -156,8 +160,8 @@ like; just update the numbers. Animation names the hero scene uses: `idle`,
 moveset names (`light`, `sweep`, `special`, `heavy`, `special2`, `air` today).
 
 Placeholder characters are about 60 px tall on the 640x360 screen (the old sheets at half
-size); new heroes are 72 px, like Renji. Draw the new sheets at the size they'll show in game, rather than
-large and scaled down, to get the cleanest pixels.
+size); new heroes are 72 px, like Renji. A sheet can be finer than that: add `"density": 3` to `anims.json`,
+draw everything three times as big, and keep every other number in game pixels.
 
 `tools/build_placeholder_sprites.py` rebuilds the placeholder sheets (Sakura and the trooper) from the
 references (needs Python and Pillow). It isn't needed for new art.
@@ -165,7 +169,7 @@ references (needs Python and Pillow). It isn't needed for new art.
 ### Renji's sheet
 
 Renji is 72 px tall in 160x112 cells, feet at (80, 108): 41 animations, 239
-frames, one 32-colour palette. The sources are eight Nano Banana 3 sheets in
+frames, one 128-colour palette, at 3 picture pixels per game pixel. The sources are eight Nano Banana 3 sheets in
 `art_source/heroes/renji/` (locomotion, air and ledges, ground attacks, air
 attacks and specials, defence, damage, the Ashfall super, field and crew),
 generated from the prompts in the project files. `manifest.json` next to them

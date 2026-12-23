@@ -2,64 +2,20 @@
   "id": "riot_trooper",
   "source": "art_source/enemies/riot_trooper/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
+  "density": 3,
   "cell_w": 128,
   "cell_h": 96,
   "anchor_x": 64,
   "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 4,
-      "fps": 6,
-      "loop": true
-    },
-    "walk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 10,
-      "loop": true
-    },
-    "guard": {
-      "row": 2,
-      "frames": 4,
-      "fps": 8,
-      "loop": true
-    },
-    "attack": {
-      "row": 3,
-      "frames": 5,
-      "fps": 14,
-      "loop": false
-    },
-    "shield_charge": {
-      "row": 4,
-      "frames": 6,
-      "fps": 12,
-      "loop": false
-    },
-    "hurt": {
-      "row": 5,
-      "frames": 2,
-      "fps": 10,
-      "loop": false
-    },
-    "stagger": {
-      "row": 6,
-      "frames": 5,
-      "fps": 10,
-      "loop": true
-    },
-    "launched": {
-      "row": 7,
-      "frames": 2,
-      "fps": 10,
-      "loop": true
-    },
-    "ko": {
-      "row": 8,
-      "frames": 3,
-      "fps": 8,
-      "loop": false
-    }
+    "idle": {"row": 0, "frames": 4, "fps": 6, "loop": true, "boxes": [[0, 0, 72, 74, 28, 19], [72, 0, 72, 74, 28, 19], [144, 0, 72, 74, 28, 19], [216, 0, 72, 74, 28, 19]]},
+    "walk": {"row": 1, "frames": 8, "fps": 10, "loop": true, "boxes": [[288, 0, 72, 74, 28, 19], [360, 0, 70, 75, 29, 18], [430, 0, 72, 74, 28, 19], [502, 0, 72, 75, 28, 18], [574, 0, 72, 74, 28, 19], [646, 0, 72, 74, 28, 19], [718, 0, 72, 73, 28, 20], [790, 0, 72, 74, 28, 19]]},
+    "guard": {"row": 2, "frames": 4, "fps": 8, "loop": true, "boxes": [[862, 0, 66, 74, 31, 19], [928, 0, 66, 74, 31, 19], [994, 0, 66, 74, 31, 19], [1060, 0, 66, 74, 31, 19]]},
+    "attack": {"row": 3, "frames": 5, "fps": 14, "loop": false, "boxes": [[1126, 0, 82, 79, 23, 14], [1208, 0, 76, 74, 26, 19], [1284, 0, 78, 74, 25, 19], [0, 79, 72, 74, 28, 19], [72, 79, 72, 74, 28, 19]]},
+    "shield_charge": {"row": 4, "frames": 6, "fps": 12, "loop": false, "boxes": [[144, 79, 74, 71, 27, 22], [218, 79, 80, 73, 24, 20], [298, 79, 80, 75, 24, 18], [378, 79, 80, 75, 24, 18], [458, 79, 74, 72, 27, 21], [532, 79, 72, 74, 28, 19]]},
+    "hurt": {"row": 5, "frames": 2, "fps": 10, "loop": false, "boxes": [[604, 79, 76, 74, 26, 19], [680, 79, 74, 75, 27, 18]]},
+    "stagger": {"row": 6, "frames": 5, "fps": 10, "loop": true, "boxes": [[754, 79, 98, 79, 15, 14], [852, 79, 92, 80, 18, 13], [944, 79, 94, 80, 17, 13], [1038, 79, 82, 73, 23, 20], [1120, 79, 80, 70, 24, 23]]},
+    "launched": {"row": 7, "frames": 2, "fps": 10, "loop": true, "boxes": [[1200, 79, 98, 89, 15, 4], [0, 168, 100, 83, 14, 7]]},
+    "ko": {"row": 8, "frames": 3, "fps": 8, "loop": false, "boxes": [[100, 168, 128, 72, 0, 20], [228, 168, 120, 44, 4, 49], [348, 168, 128, 39, 0, 53]]}
   }
 }

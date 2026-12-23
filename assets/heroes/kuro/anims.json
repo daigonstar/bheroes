@@ -2,9 +2,10 @@
   "id": "kuro",
   "source": "references/lodestone-beacon/games/sprites/kuro.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 106,
+  "density": 2,
+  "cell_w": 108,
   "cell_h": 81,
-  "anchor_x": 52,
+  "anchor_x": 53,
   "anchor_y": 79,
   "animations": {
     "idle": {

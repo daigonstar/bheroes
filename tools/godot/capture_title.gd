@@ -1,6 +1,7 @@
 extends SceneTree
 ## Saves screenshots of the title screen (intro, press start, menu, options)
-## at 2x, for reviewing it without playing. Needs a real renderer:
+## for reviewing it without playing. Needs a real renderer (add
+## --resolution 1920x1080 for bigger pictures, and --fixed-fps 4 on a slow one):
 ##   godot --path . --rendering-driver opengl3 --script res://tools/godot/capture_title.gd -- out_dir
 
 func _initialize() -> void:
@@ -39,5 +40,4 @@ func _frames(n: int) -> void:
 
 func _save(path: String) -> void:
 	var img := root.get_texture().get_image()
-	img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
 	img.save_png(path)

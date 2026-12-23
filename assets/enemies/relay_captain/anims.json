@@ -2,10 +2,11 @@
   "id": "relay_captain",
   "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_boss_shinobi.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 182,
-  "cell_h": 123,
+  "density": 2,
+  "cell_w": 181,
+  "cell_h": 124,
   "anchor_x": 79,
-  "anchor_y": 121,
+  "anchor_y": 122,
   "animations": {
     "idle": {
       "row": 0,

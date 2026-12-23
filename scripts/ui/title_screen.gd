@@ -23,7 +23,7 @@ const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
 const FOREGROUND_OFFSET_X := -80.0
 const FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
-const RENJI_SHEET := preload("res://assets/heroes/renji/sheet.png")
+const RENJI := "res://assets/heroes/renji/anims.json"
 const NEW_GAME_SCENE := "res://scenes/levels/cinder_ward.tscn"
 
 const AMBER := Color("ff8426")
@@ -469,12 +469,12 @@ func _draw_placeholder_rooftop() -> void:
 	foreground.draw_line(Vector2(168, 306), Vector2(186, 306), Color(AMBER, 0.35))
 	foreground.draw_line(Vector2(186, 306), Vector2(186, 360), Color(AMBER, 0.18))
 	# Renji: idle frames from his sheet, as a dark silhouette with a warm rim.
-	var frame := int(time * 7.0) % 4
-	var cell := Vector2(94, 74)
-	var src := Rect2(Vector2(frame * cell.x, 0), cell)
-	var feet := Vector2(150 - 46, 300 - 72)
-	foreground.draw_texture_rect_region(RENJI_SHEET, Rect2(feet + Vector2(1, 0), cell), src, Color(AMBER, 0.85))
-	foreground.draw_texture_rect_region(RENJI_SHEET, Rect2(feet, cell), src, Color(0.06, 0.05, 0.1))
+	var sheet := SpriteSheet.load_sheet(RENJI)
+	var frame := int(time * 10.0) % sheet.frames.get_frame_count(&"idle")
+	var pose := sheet.frames.get_frame_texture(&"idle", frame)
+	var corner := Vector2(150, 300) - sheet.anchor
+	foreground.draw_texture(pose, corner + Vector2(1, 0), Color(AMBER, 0.85))
+	foreground.draw_texture(pose, corner, Color(0.06, 0.05, 0.1))
 
 
 func _draw_ui() -> void:

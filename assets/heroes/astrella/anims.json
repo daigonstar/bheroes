@@ -2,9 +2,10 @@
   "id": "astrella",
   "source": "references/lodestone-beacon/games/sprites/astrella.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 179,
+  "density": 2,
+  "cell_w": 180,
   "cell_h": 85,
-  "anchor_x": 89,
+  "anchor_x": 90,
   "anchor_y": 83,
   "animations": {
     "idle": {

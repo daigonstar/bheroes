@@ -10,6 +10,7 @@
     108
   ],
   "height": 68,
+  "density": 2,
   "colours": 32,
   "effect_mode": "magenta",
   "effect_palette_weight": 12,

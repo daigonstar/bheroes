@@ -115,6 +115,7 @@ func build(set_3d: Node3D) -> void:
 	if path != "" and FileAccess.file_exists(path):
 		var sheet := SpriteSheet.load_sheet(path)
 		sprite.sprite_frames = sheet.frames
+		sprite.texture_filter = sheet.filter_3d()
 		anchor = sheet.anchor
 		cell = Vector2(sheet.cell_size)
 	else:

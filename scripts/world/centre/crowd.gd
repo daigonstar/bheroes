@@ -66,7 +66,7 @@ func _build() -> void:
 		var spr := AnimatedSprite3D.new()
 		spr.centered = false
 		spr.shaded = false
-		spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		spr.texture_filter = sheet.filter_3d()
 		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		spr.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM
 		var dim := lerpf(1.0, 0.72, inverse_lerp(0.0, 8.0, depth))
