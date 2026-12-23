@@ -37,16 +37,16 @@ func usable() -> bool:
 
 
 func _use() -> void:
-	StoryCaption.hush(get_tree())
+	StoryCaption.hush(get_tree(), true)
 	if not needs.all(Party.has_mark):
 		Sfx.play(&"ui_back")
-		StoryCaption.say(get_tree(), not_yet)
+		StoryCaption.say(get_tree(), StoryCaption.for_crew(not_yet))
 		return
 	if not Party.mark(mark_id):
 		return
 	Sfx.play(sound)
 	GameFeel.spark(get_parent(), global_position + Vector2(0, -44), accent, 14)
-	StoryCaption.say(get_tree(), lines)
+	StoryCaption.say(get_tree(), StoryCaption.for_crew(lines))
 	var tween := create_tween()
 	tween.tween_method(func(v: float) -> void:
 		_turn = v

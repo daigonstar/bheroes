@@ -21,6 +21,8 @@ var needs_elsewhere := {}  # a quest step that's done in another ward -> its que
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 

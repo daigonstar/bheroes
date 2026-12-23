@@ -49,6 +49,7 @@ func _ready() -> void:
 	Party.consumables_changed.connect(queue_redraw)
 	Party.supply_found.connect(func(c: ConsumableData) -> void: _toast("Picked up %s" % c.display_name, c.icon_color.lightened(0.3), 2.0))
 	Party.hero_fell.connect(_on_hero_fell)
+	Party.hero_joined.connect(func(_h: HeroData) -> void: _refresh())
 	Party.equipment_changed.connect(queue_redraw)
 	Party.leveled_up.connect(func(_id: StringName, _l: int) -> void: _refresh())
 	combo_label.visible = false

@@ -1,17 +1,46 @@
 @tool
 class_name StoryScene
 extends Node2D
-## A conversation the hero stands still for, played where they are: film bars,
-## one line at a time. A / Enter moves a line on, Esc / Start skips the rest.
-## Place it on the floor where the talk should happen and write the lines in
-## the Inspector, one "NAME: words" each. It plays once, the first time the hero
-## walks past it. (For words over the action, use a StoryBeat. For a scene that
-## goes somewhere else, use a MemoryScene.)
+## A cutscene played inside the game, where the hero is: film bars, one line at
+## a time, the hero standing still. A / Enter moves a line on, Esc / Start skips
+## the rest. Place it on the floor where it should happen. It plays once, the
+## first time the hero walks past it.
+##
+## Everything that happens is one list, Lines, in the Inspector. An entry is
+## either something said ("RENJI: We go quick.") or a stage direction, which
+## starts with @. Positions are game pixels from this node (40 = 1 metre; up is
+## minus). The full list, with examples, is in docs/dev/cutscenes.md:
+##   @cast NAME sheet x [y] [animation] [left]   put someone on stage
+##   @walk NAME x [speed]     @act NAME animation     @face NAME left / right
+##   @drop NAME x [y]         @leap NAME x y seconds  @gone NAME
+##   @camera x y seconds      @camera hero            @fade out / in seconds
+##   @hero x [left]           @hide hero              @wait seconds
+##   @cue name (tells the fight or place that plays the scene)
+##   @sound event   @music track   @shake strength seconds
+##   @mark id   @join hero (they are in the party from now on)
+## A plus means "and carry on meanwhile": "@walk+ KURO 120".
+##
+## (For words over the action, use a StoryBeat. For a scene that goes somewhere
+## else, use a MemoryScene.)
 ##
 ## Fights can use one too: add it from code, then await hold(), say() and
 ## release(). See ignis_duel.gd.
 
 signal finished
+## "@cue name": the script that plays this scene does something of its own here.
+signal cue(what: StringName)
+
+## Where @cast looks for a sheet: a folder in one of these.
+const SHEET_DIRS := ["res://assets/heroes/", "res://assets/npcs/", "res://assets/enemies/"]
+const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
+const RIM := Color(0.78, 0.74, 1.0, 0.8)
+const WALK_SPEED := 120.0
+## What Freeze stops.
+const FIGHTERS: Array[StringName] = [&"enemy", &"boss", &"boss_part"]
+
+## Off: scenes with Opening ticked don't start by themselves (tests that begin
+## at the start of a stage turn this off).
+static var openings := true
 
 ## Remembers that it has been seen.
 @export var mark_id: StringName = &""
@@ -19,6 +48,15 @@ signal finished
 	set(v):
 		lines = v
 		queue_redraw()
+## For a scene right where the stage begins: the picture starts black, so the
+## stage isn't seen before the scene fades in ("@fade in 1").
+@export var opening := false
+## Never starts by itself: a fight or another script plays it.
+@export var by_hand := false
+## Everyone fighting stands still until it's over.
+@export var freeze := false
+## Play it even if the mission has been finished already.
+@export var after_clear := false
 @export_group("If something was found first")
 ## With this mark, the lines below are said too, before the last line.
 @export var extra_mark: StringName = &""
@@ -32,14 +70,36 @@ var _held: HeroInput
 var _menu: Node
 var _layer: CanvasLayer
 var _bars: Array[ColorRect] = []
+var _black: ColorRect
+var _hint: Label
+## The people put on stage with @cast, by name.
+var _cast := {}
+## What the camera follows during the scene, while it isn't the hero.
+var _focus: Node2D
+var _camera: GameCamera
+var _look_ahead := 0.0
+var _hud: CanvasItem
+var _speaker := ""
+var _run := 0
+var _frozen := {}
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint() or not opening or not openings or not _wanted():
+		return
+	# Only for someone starting here, not for a save further along.
+	await get_tree().process_frame
+	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
+	if hero and not playing and absf(hero.global_position.x - global_position.x) < 80.0:
+		_build_layer()
+		_black.color.a = 1.0
 
 
 func _physics_process(_delta: float) -> void:
-	if Engine.is_editor_hint() or playing or lines.is_empty() or Party.has_mark(mark_id):
+	if Engine.is_editor_hint() or playing or by_hand or not _wanted() or (opening and not openings):
 		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
-	if hero and hero.global_position.x >= global_position.x and absf(hero.global_position.y - global_position.y) < 120.0 \
-			and hero.is_on_floor() and hero.state == HeroController.State.MOVE:
+	if hero and _can_start(hero):
 		play(hero)
 
 
@@ -48,7 +108,18 @@ func _process(_delta: float) -> void:
 		skipped = true
 
 
-## The whole conversation. Tests can await it.
+## Whether there is still something to show.
+func _wanted() -> bool:
+	return not lines.is_empty() and not Party.has_mark(mark_id) and (after_clear or not StoryBeat.mission_over(self))
+
+
+## Should it start now? A scene with its own rules can override this.
+func _can_start(hero: HeroController) -> bool:
+	return hero.global_position.x >= global_position.x and absf(hero.global_position.y - global_position.y) < 120.0 \
+			and hero.is_on_floor() and hero.state == HeroController.State.MOVE
+
+
+## The whole scene. Tests can await it.
 func play(hero: HeroController) -> void:
 	Party.mark(mark_id)
 	hold(hero)
@@ -58,8 +129,14 @@ func play(hero: HeroController) -> void:
 		all.remove_at(all.size() - 1)
 		all.append_array(extra_lines)
 		all.append(last)
-	await say(all)
-	release()
+	await perform(all)
+	if skipped and (_focus or not _cast.is_empty()):
+		# Things have moved: hide the jump back.
+		await _fade(1.0, 0.15)
+		release()
+		await _fade(0.0, 0.3)
+	else:
+		release()
 	finished.emit()
 
 
@@ -75,10 +152,21 @@ func hold(hero: HeroController) -> void:
 	_held = hero.input
 	hero.input = HeroInput.new()
 	hero.velocity.x = 0.0
+	hero._invulnerable = 999.0  # nothing already in the air hits someone who can't move
 	_menu = hero.get_parent().get_node_or_null(^"UI/EquipMenu")
 	if _menu:
 		_menu.process_mode = Node.PROCESS_MODE_DISABLED  # Esc / Start skips instead
-	StoryCaption.hush(get_tree())
+	_hud = hero.get_parent().get_node_or_null(^"UI/HUD") as CanvasItem
+	if _hud:
+		_hud.visible = false
+	StoryCaption.hush(get_tree(), true)
+	StoryCaption.hold_chat(get_tree(), true)
+	if freeze:
+		for group: StringName in FIGHTERS:
+			for node in get_tree().get_nodes_in_group(group):
+				if node.process_mode != Node.PROCESS_MODE_DISABLED and not node.is_ancestor_of(self):
+					_frozen[node] = node.process_mode
+					node.process_mode = Node.PROCESS_MODE_DISABLED
 	_show_bars()
 
 
@@ -86,16 +174,47 @@ func release() -> void:
 	if not playing:
 		return
 	playing = false
+	_run += 1
+	_speak("")
+	StoryCaption.hold_chat(get_tree(), false)
+	for who: Node2D in _cast.values():
+		if is_instance_valid(who):
+			who.queue_free()
+	_cast.clear()
+	for node: Variant in _frozen:
+		if is_instance_valid(node):
+			node.process_mode = _frozen[node]
+	_frozen.clear()
 	if is_instance_valid(_hero):
 		_hero.input = _held
+		_hero._invulnerable = 0.6
+		_hero.visible = true
+	_camera_back()
+	if is_instance_valid(_hud):
+		_hud.visible = true
 	if is_instance_valid(_menu):
 		_menu.process_mode = Node.PROCESS_MODE_ALWAYS
 	if is_instance_valid(_layer):
 		var old := _layer
+		_hint.visible = false
 		var t := create_tween().set_parallel()
 		t.tween_property(_bars[0], ^"position:y", -30.0, 0.3)
 		t.tween_property(_bars[1], ^"position:y", 360.0, 0.3)
+		if not skipped:
+			t.tween_property(_black, ^"color:a", 0.0, 0.3)
+		t.chain().tween_interval(0.2)
 		t.chain().tween_callback(old.queue_free)
+
+
+## Plays entries one after another: what is said, and @ stage directions.
+func perform(entries: PackedStringArray) -> void:
+	for entry in entries:
+		if not playing:
+			return
+		if entry.begins_with("@"):
+			await _direct(entry)
+		elif not skipped:
+			await say([entry])
 
 
 ## Shows lines one after another and waits for them.
@@ -104,14 +223,16 @@ func say(what: PackedStringArray) -> void:
 		if skipped or not playing:
 			break
 		StoryCaption.say(get_tree(), [line])
+		_speak(StoryCaption.speaker_of(line))
 		await get_tree().process_frame
 		await get_tree().process_frame
 		while playing and not skipped and StoryCaption.talking(get_tree()):
 			if Input.is_action_just_pressed(&"ui_accept"):
 				StoryCaption.next(get_tree())
 			await get_tree().process_frame
+	_speak("")
 	if skipped:
-		StoryCaption.hush(get_tree())
+		StoryCaption.hush(get_tree(), true)
 
 
 func wait(seconds: float) -> void:
@@ -121,19 +242,318 @@ func wait(seconds: float) -> void:
 		left -= get_process_delta_time()
 
 
-func _show_bars() -> void:
+# ------------------------------------------------------------------ stage directions
+
+## One @ entry. When the scene is skipped only what lasts still happens: marks,
+## music, and where the hero ends up.
+func _direct(entry: String) -> void:
+	var w := entry.substr(1).split(" ", false)
+	if w.is_empty():
+		return
+	var verb := w[0]
+	var meanwhile := verb.ends_with("+")
+	verb = verb.trim_suffix("+")
+	var who := w[1] if w.size() > 1 else ""
+	match verb:
+		"mark":
+			Party.mark(StringName(who))
+			return
+		"join":
+			Party.join(StringName(who))
+			return
+		"cue":
+			cue.emit(StringName(who))
+			return
+		"music":
+			Music.play(StringName(who), 1.0)
+			return
+		"hero":
+			_hero.global_position.x = global_position.x + who.to_float()
+			_hero.facing = -1 if w.has("left") else 1
+			_hero.visible = true
+			return
+	if skipped:
+		return
+	match verb:
+		"cast":
+			_put(who, _text(w, 2), Vector2(_num(w, 3), _num(w, 4)), StringName(_text(w, 5, "idle")), w.has("left"))
+		"walk":
+			await _join(_walk.bind(who, global_position.x + _num(w, 2), _num(w, 3, WALK_SPEED)), meanwhile)
+		"drop":
+			await _join(_drop.bind(who, Vector2(_num(w, 2), _num(w, 3))), meanwhile)
+		"leap":
+			await _join(_leap.bind(who, Vector2(_num(w, 2), _num(w, 3)), _num(w, 4, 0.7)), meanwhile)
+		"act":
+			_act(who, StringName(_text(w, 2, "idle")))
+		"face":
+			_face(who, w.has("left"))
+		"gone":
+			_gone(who)
+		"camera":
+			if who == "hero":
+				_camera_back()
+			else:
+				await _join(_pan.bind(Vector2(_num(w, 1), _num(w, 2)), _num(w, 3)), meanwhile)
+		"fade":
+			await _join(_fade.bind(1.0 if who == "out" else 0.0, _num(w, 2, 0.5)), meanwhile)
+		"hide":
+			_hero.visible = false
+		"wait":
+			await wait(_num(w, 1, 1.0))
+		"sound":
+			Sfx.play(StringName(who))
+		"shake":
+			GameFeel.shake(_num(w, 1, 2.0), _num(w, 2, 0.3))
+		_:
+			push_warning("%s: no stage direction called @%s" % [name, verb])
+
+
+func _join(what: Callable, meanwhile: bool) -> void:
+	if meanwhile:
+		what.call()
+	else:
+		await what.call()
+
+
+func _text(w: PackedStringArray, i: int, otherwise := "") -> String:
+	return w[i] if i < w.size() and w[i] != "left" else otherwise
+
+
+func _num(w: PackedStringArray, i: int, otherwise := 0.0) -> float:
+	return w[i].to_float() if i < w.size() and w[i].is_valid_float() else otherwise
+
+
+## Someone on stage: a sprite with its feet on this node's floor.
+func _put(who: String, sheet_name: String, at: Vector2, anim: StringName, left: bool) -> void:
+	var path := sheet_path(sheet_name)
+	if path == "":
+		push_warning("%s: no character sheet called %s" % [name, sheet_name])
+		return
+	_gone(who, false)
+	var actor := Node2D.new()
+	var spr := AnimatedSprite2D.new()
+	spr.name = "Sprite"
+	SpriteSheet.load_sheet(path).apply_to(spr)
+	var mat := ShaderMaterial.new()
+	mat.shader = FLASH_SHADER
+	mat.set_shader_parameter(&"rim_color", RIM)
+	spr.material = mat
+	actor.add_child(spr)
+	actor.position = global_position + at
+	actor.z_index = 3
+	_hero.get_parent().add_child(actor)
+	_cast[who] = actor
+	_act(who, anim)
+	_face(who, left)
+
+
+static func sheet_path(sheet_name: String) -> String:
+	for dir: String in SHEET_DIRS:
+		var path := dir + sheet_name + "/anims.json"
+		if FileAccess.file_exists(path):
+			return path
+	return ""
+
+
+## Walks (or runs, if that's all the sheet has) to a place in the stage, then stands.
+func _walk(who: String, goal: float, speed := WALK_SPEED) -> void:
+	var actor := _cast.get(who) as Node2D
+	if actor == null:
+		return
+	_face(who, goal < actor.position.x)
+	_act(who, &"walk" if speed <= 90.0 and _has(actor, &"walk") else &"run")
+	await _move(actor, Vector2(goal, actor.position.y), absf(goal - actor.position.x) / maxf(speed, 1.0))
+	if _cast.get(who) == actor:
+		_act(who, &"idle")
+
+
+## Falls in from above the picture.
+func _drop(who: String, to: Vector2) -> void:
+	var actor := _cast.get(who) as Node2D
+	if actor == null:
+		return
+	var goal := global_position + to
+	actor.position = goal + Vector2(0, -300)
+	_act(who, &"fall")
+	await _move(actor, goal, 0.42, Tween.EASE_IN)
+	if _cast.get(who) != actor or skipped:
+		return
+	_act(who, &"land")
+	GameFeel.shake(1.5, 0.15)
+	Sfx.play_at(&"land", goal)
+	await wait(0.18)
+	if _cast.get(who) == actor:
+		_act(who, &"idle")
+
+
+## Jumps to a place in an arc.
+func _leap(who: String, to: Vector2, seconds: float) -> void:
+	var actor := _cast.get(who) as Node2D
+	if actor == null:
+		return
+	var from := actor.position
+	var goal := global_position + to
+	_face(who, goal.x < from.x)
+	Sfx.play_at(&"jump", from)
+	var height := maxf(60.0, (from.y - goal.y) + 40.0)
+	var age := 0.0
+	var run := _run
+	while age < seconds and not skipped and run == _run and is_instance_valid(actor):
+		await get_tree().process_frame
+		if not is_instance_valid(actor):
+			return
+		age = minf(age + get_process_delta_time(), seconds)
+		var u := age / seconds
+		actor.position = from.lerp(goal, u) + Vector2(0, -4.0 * height * u * (1.0 - u))
+		_act(who, &"rise" if u < 0.4 else (&"apex" if u < 0.6 else &"fall"))
+
+
+## Leaves the stage in a puff of smoke.
+func _gone(who: String, smoke := true) -> void:
+	var actor := _cast.get(who) as Node2D
+	_cast.erase(who)
+	if not is_instance_valid(actor):
+		return
+	if smoke:
+		Sfx.play_at(&"dodge", actor.position)
+		GameFeel.spark(actor.get_parent(), actor.position + Vector2(0, -34), Color(0.32, 0.22, 0.42), 26)
+		GameFeel.spark(actor.get_parent(), actor.position + Vector2(0, -20), Color(0.75, 0.2, 0.3), 12)
+	actor.queue_free()
+
+
+func _act(who: String, anim: StringName) -> void:
+	var spr := _sprite(who)
+	if spr == null:
+		return
+	if not spr.sprite_frames.has_animation(anim):
+		anim = &"idle" if spr.sprite_frames.has_animation(&"idle") else StringName(spr.sprite_frames.get_animation_names()[0])
+	if spr.animation != anim or not spr.is_playing():
+		spr.play(anim)
+
+
+func _face(who: String, left: bool) -> void:
+	var spr := _sprite(who)
+	if spr:
+		spr.scale.x = -1.0 if left else 1.0
+
+
+## Called with a name when that person starts a line, and with "" at the end.
+## Anyone on stage with a talk animation uses it while they speak.
+func _speaking(who: String) -> void:
+	for other: String in _cast:
+		var spr := _sprite(other)
+		if spr and spr.sprite_frames.has_animation(&"talk"):
+			if other == who and spr.animation == &"idle":
+				spr.play(&"talk")
+			elif other != who and spr.animation == &"talk":
+				spr.play(&"idle")
+
+
+func _speak(who: String) -> void:
+	if who != _speaker:
+		_speaker = who
+		_speaking(who)
+
+
+func _sprite(who: String) -> AnimatedSprite2D:
+	var actor := _cast.get(who) as Node2D
+	return actor.get_node(^"Sprite") as AnimatedSprite2D if is_instance_valid(actor) else null
+
+
+func _has(actor: Node2D, anim: StringName) -> bool:
+	return (actor.get_node(^"Sprite") as AnimatedSprite2D).sprite_frames.has_animation(anim)
+
+
+func _move(what: Node2D, to: Vector2, seconds: float, easing := -1) -> void:
+	if seconds <= 0.0:
+		what.position = to
+		return
+	var t := what.create_tween()
+	var step := t.tween_property(what, ^"position", to, seconds)
+	if easing >= 0:
+		step.set_trans(Tween.TRANS_QUAD).set_ease(easing)
+	while t.is_valid() and t.is_running() and not skipped and playing:
+		await get_tree().process_frame
+	if t.is_valid():
+		t.kill()
+
+
+## The camera leaves the hero for a place. 0 seconds is a cut.
+func _pan(to: Vector2, seconds: float) -> void:
+	_camera = get_tree().get_first_node_in_group(&"game_camera") as GameCamera
+	if _camera == null:
+		return
+	if _focus == null:
+		_focus = Node2D.new()
+		_focus.position = _camera.get_screen_center_position() + Vector2(0, 40)  # it looks 40 px above its target
+		_hero.get_parent().add_child(_focus)
+		_look_ahead = _camera.look_ahead
+		_camera.look_ahead = 0.0
+		_camera.target = _focus
+		_camera.position_smoothing_enabled = false
+	var goal := global_position + to
+	if seconds <= 0.0:
+		_focus.position = goal
+		_camera.snap_to_target()
+		return
+	await _move(_focus, goal, seconds, Tween.EASE_IN_OUT)
+
+
+func _camera_back() -> void:
+	if _focus == null:
+		return
+	_focus.queue_free()
+	_focus = null
+	_camera.target = _hero
+	_camera.look_ahead = _look_ahead
+	_camera.position_smoothing_enabled = true
+	if skipped or _camera.global_position.distance_to(_hero.global_position) > 700.0:
+		_camera.snap_to_target()
+
+
+func _fade(to: float, seconds: float) -> void:
+	if not is_instance_valid(_black):
+		return
+	var t := create_tween()
+	t.tween_property(_black, ^"color:a", to, seconds)
+	await t.finished
+
+
+# ------------------------------------------------------------------ the picture's frame
+
+func _build_layer() -> void:
+	if is_instance_valid(_layer) and not _layer.is_queued_for_deletion():
+		return
 	_layer = CanvasLayer.new()
 	_layer.layer = 0  # over the world, under the caption box
 	add_child(_layer)
-	_bars.clear()
-	for y in [-30.0, 360.0]:
-		var bar := ColorRect.new()
-		bar.position = Vector2(0, y)
-		bar.size = Vector2(640, 30)
-		bar.color = Color.BLACK
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_layer.add_child(bar)
-		_bars.append(bar)
+	_black = _rect(0.0, 360.0, Color(0, 0, 0, 0))
+	_bars = [_rect(-30.0, 30.0, Color.BLACK), _rect(360.0, 30.0, Color.BLACK)]
+	_hint = Label.new()
+	_hint.text = "ENTER / A  next     ESC / START  skip"
+	_hint.position = Vector2(8, 9)
+	_hint.size = Vector2(624, 12)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.modulate = Color(0.62, 0.6, 0.74, 0.8)
+	_hint.visible = false
+	_layer.add_child(_hint)
+
+
+func _rect(y: float, height: float, color: Color) -> ColorRect:
+	var r := ColorRect.new()
+	r.position = Vector2(0, y)
+	r.size = Vector2(640, height)
+	r.color = color
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layer.add_child(r)
+	return r
+
+
+func _show_bars() -> void:
+	if is_instance_valid(_layer) and _bars.size() and _bars[0].position.y < 0.0 and _black.color.a < 1.0:
+		_layer.queue_free()  # still sliding away from the last time
+	_build_layer()
+	_hint.visible = true
 	var t := create_tween().set_parallel()
 	t.tween_property(_bars[0], ^"position:y", 0.0, 0.35)
 	t.tween_property(_bars[1], ^"position:y", 330.0, 0.35)

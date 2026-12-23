@@ -401,6 +401,18 @@ def equip():
     return mix(click, at(clink, 0.02))
 
 
+def comm():
+    """A radio opening: a click, a breath of static, two short beeps."""
+    click = shaped(highpass(noise(0.02), 2500), env(0.02, 0.001, 3.0)) * 0.6
+    hiss = shaped(highpass(lowpass(noise(0.16), 5200), 1100), env(0.16, 0.01, 1.2)) * 0.28
+    beeps = then(shaped(tone(0.045, 1320), env(0.045, 0.004, 1.5)), shaped(tone(0.06, 1760), env(0.06, 0.004, 1.8)), gap=0.02) * 0.32
+    return mix(click, at(hiss, 0.01), at(beeps, 0.05))
+
+
+def talk():
+    return shaped(tone(0.05, 520, 640, "triangle"), env(0.05, 0.004, 2.0)) * 0.5
+
+
 # --- Writing -----------------------------------------------------------------
 
 RECIPES = {name: fn for name, fn in globals().items()
