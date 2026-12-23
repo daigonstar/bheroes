@@ -91,8 +91,8 @@
  },
  "hedge": {
   "size": [
-   128,
-   64
+   112,
+   84
   ]
  },
  "back_brick": {
@@ -115,26 +115,26 @@
  },
  "shop_clothes": {
   "size": [
-   224,
-   124
+   244,
+   152
   ]
  },
  "shop_cafe": {
   "size": [
-   224,
-   124
+   248,
+   152
   ]
  },
  "shop_screens": {
   "size": [
-   224,
-   124
+   244,
+   152
   ]
  },
  "shop_sweets": {
   "size": [
-   224,
-   124
+   236,
+   152
   ]
  },
  "door_service": {
@@ -157,44 +157,44 @@
  },
  "clinic_doors": {
   "size": [
-   128,
-   108
+   160,
+   96
   ]
  },
  "claw_pink": {
   "size": [
-   56,
-   88
+   52,
+   94
   ]
  },
  "claw_blue": {
   "size": [
-   56,
-   88
+   52,
+   94
   ]
  },
  "cabinet_a": {
   "size": [
-   48,
-   80
+   44,
+   88
   ]
  },
  "cabinet_b": {
   "size": [
-   48,
-   80
+   44,
+   88
   ]
  },
  "cabinet_c": {
   "size": [
-   48,
-   80
+   44,
+   88
   ]
  },
  "capsule_machines": {
   "size": [
-   96,
-   72
+   80,
+   92
   ]
  },
  "cradle": {
@@ -206,43 +206,43 @@
  "line_spool": {
   "size": [
    60,
-   52
+   56
   ]
  },
  "reception": {
   "size": [
-   240,
-   52
+   192,
+   70
   ]
  },
  "bench": {
   "size": [
-   104,
-   40
+   92,
+   48
   ]
  },
  "planter": {
   "size": [
-   96,
+   108,
    48
   ]
  },
  "missing_posters": {
   "size": [
-   128,
-   88
+   92,
+   86
   ]
  },
  "tree_lights": {
   "size": [
-   112,
-   168
+   160,
+   176
   ]
  },
  "plum_tree": {
   "size": [
-   112,
-   168
+   176,
+   160
   ]
  },
  "turnstiles": {
@@ -259,20 +259,20 @@
  },
  "pawn_shelves": {
   "size": [
-   144,
-   96
+   92,
+   100
   ]
  },
  "garden_house": {
   "size": [
-   320,
-   152
+   420,
+   160
   ]
  },
  "stone_lantern": {
   "size": [
-   44,
-   72
+   34,
+   76
   ]
  },
  "screen_voss": {
@@ -417,6 +417,12 @@
   "size": [
    142,
    44
+  ]
+ },
+ "glass_doors": {
+  "size": [
+   160,
+   96
   ]
  }
 }

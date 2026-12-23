@@ -70,12 +70,12 @@ def dress(b, layout):
         x, i = 1.4, f
         while x < right - 1.2:
             if not any(a - 0.7 < x < c + 0.7 for a, c in keep):
-                place(b, machines[f][i % len(machines[f])], x, z, 1.7, mode="glow", col=(0.72, 0.72, 0.78))
+                place(b, machines[f][i % len(machines[f])], x, z, 1.7, mode="glow", col=(0.96, 0.96, 1.0))
                 b.box(x - 0.5, x + 0.5, 1.75, 2.5, z, z + 1.6, SHADE, "tex_pale_stone")
             x += 1.75
             i += 1
     d = doors["street_door"]
-    door(b, "clinic_doors", door_x(d, BACK - 0.1, WIDTH), 0.0, BACK - 0.1, PINK)
+    door(b, "glass_doors", door_x(d, BACK - 0.1, WIDTH), 0.0, BACK - 0.1, PINK)
     place(b, "capsule_machines", 36.8, 0.0, 1.7, col=(0.62, 0.62, 0.68))
     place(b, "capsule_machines", 24.5, 0.0, 2.4, col=(0.62, 0.62, 0.68))
     glow_card(b, "blade_karaoke", 21.0, 0.2, BACK - 0.3, PINK, 4.0, 0.8)
