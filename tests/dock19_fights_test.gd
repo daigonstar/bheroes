@@ -120,6 +120,8 @@ func _run() -> void:
 	check(Party.lead.id == &"renji" and hero.fights_alone and not hero.can_switch, "it's Renji's fight, alone")
 	await skip_scene()
 	check(not duel.scene.playing and duel.bar.visible and not duel.ignis.frozen, "the scene can be skipped and the fight begins")
+	for row: StringName in [&"lock", &"flustered", &"throw", &"leave", &"heavy_windup", &"special_windup", &"super_windup"]:
+		check(duel.ignis._has_anim(row), "his sheet has the %s row" % row)
 	var moves := {}
 	await until(func() -> bool:
 		if duel.ignis.current_move:
@@ -161,6 +163,8 @@ func _run() -> void:
 	await until(func() -> bool: return not duel.ignis.is_busy(), 300)
 	duel.ignis.take_hit(hit(duel.ignis.hp - int(duel.ignis.max_hp * 0.6)))
 	check(await until(func() -> bool: return duel.scene.playing, 200), "at 65% they lock blades")
+	await frames(3)
+	check(duel.ignis.sprite.animation == &"lock", "and Ignis leans into it")
 	await skip_scene()
 	check(await until(func() -> bool: return duel.phase == 2, 120) and duel.fires.size() == 3, "the deck starts to burn through")
 	check(duel.ignis.angry, "and Ignis stops holding back")
