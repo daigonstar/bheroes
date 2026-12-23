@@ -1,6 +1,6 @@
 # Dock 19 music prompts (Suno and Google)
 
-One prompt for each track Dock 19 needs. The style is **guitar-led cyberpunk metalcore with a harbour in it**: chains, hammers, bells and a sea-shanty sway, with electric guitars carrying every tune and synths kept to a faint background. All are instrumental except the duel with Ignis, which has lyrics.
+One prompt for each Dock 19 track. The style is **guitar-led cyberpunk metalcore with a harbour in it**: chains, hammers, bells and a sea-shanty sway, with electric guitars carrying every tune and synths kept to a faint background. All are instrumental except the duel with Ignis, which has lyrics.
 
 ## How to use them
 
@@ -11,7 +11,10 @@ One prompt for each track Dock 19 needs. The style is **guitar-led cyberpunk met
 
 If a version still comes out too electronic, put `electric guitars, real drums, live band` at the very start of the prompt. The first words count the most.
 
-None of these exist yet, so for now each place keeps playing whatever was on before.
+Seven of the eight are in the game (Robb, 23 December 2026). **Still to make: `dock19_light`.** Until it exists, the Harbour Light keeps playing whatever was on before. The other prompts stay here in case you want another version.
+
+- `boss_ignis` ("Old Fire, Same Scars"), `dock19_row`, `dock19_drydock` and `dock19_sheds` play whole, and their last notes ring on under the opening as they start again.
+- `dock19_quay`, `dock19_fire` and `dock19_hold` jump back to a matching bar instead, so the last 17, 15 and 9 seconds of your files never play.
 
 | File name | Plays in | Speed | Key |
 |---|---|---|---|
@@ -22,7 +25,7 @@ None of these exist yet, so for now each place keeps playing whatever was on bef
 | `dock19_row` | Harbour Row, the fishing street | 92 BPM | D minor |
 | `dock19_drydock` | The Drydock | 116 BPM | A minor |
 | `dock19_sheds` | The Quarantine Sheds | 76 BPM | C minor |
-| `dock19_light` | The Harbour Light, up to the great lamp | 128 BPM | D major |
+| `dock19_light` (still to make) | The Harbour Light, up to the great lamp | 128 BPM | D major |
 
 The speeds and keys are my suggestion. `dock19_quay`, `dock19_fire` and `dock19_hold` share a key because the game fades from one to the next as you walk, and Harbour Row sits right behind the gate.
 
