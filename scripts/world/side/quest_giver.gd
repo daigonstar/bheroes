@@ -15,6 +15,13 @@ extends Interactable
 @export var finish := PackedStringArray()
 ## Said after that.
 @export var after := PackedStringArray()
+## Added to Finish if this other quest has been done too, for people who know
+## each other across wards.
+@export var also_done: StringName = &""
+@export var finish_extra := PackedStringArray()
+## Only ends the quest: does nothing until every step is done. For a quest that
+## starts in one place and ends in another.
+@export var finish_only := false
 ## A mark left the first time they're spoken to, for a "talk to" step.
 @export var talk_mark: StringName = &""
 @export_group("If another quest wasn't done")
@@ -38,6 +45,8 @@ func _ready() -> void:
 
 
 func usable() -> bool:
+	if finish_only and not Party.quests_done.has(quest_id) and not (Party.quests_active.has(quest_id) and Party.quest_ready(quest_id)):
+		return false
 	return not Party.quests_done.has(quest_id) or not after.is_empty()
 
 
@@ -57,6 +66,8 @@ func _use() -> void:
 	elif Party.finish_quest(quest_id):
 		_wake()
 		_say(finish)
+		if also_done != &"" and Party.quests_done.has(also_done):
+			_say(finish_extra)
 	else:
 		_say(remind)
 
@@ -73,7 +84,7 @@ func _wake() -> void:
 
 func _draw() -> void:
 	super()
-	if Engine.is_editor_hint() or _hero or not Party.get_quest(quest_id) or Party.quests_done.has(quest_id):
+	if Engine.is_editor_hint() or _hero or not usable() or not Party.get_quest(quest_id) or Party.quests_done.has(quest_id):
 		return
 	# A small marker so a quest is never missed: a diamond, filled when it can be finished.
 	var c := accent

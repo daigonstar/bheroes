@@ -1,0 +1,65 @@
+{
+  "id": "choir_chanter",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_choir.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 104,
+  "cell_h": 94,
+  "anchor_x": 52,
+  "anchor_y": 92,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "chant_windup": {
+      "row": 2,
+      "frames": 2,
+      "fps": 3,
+      "loop": true
+    },
+    "chant": {
+      "row": 3,
+      "frames": 1,
+      "fps": 8,
+      "loop": false
+    },
+    "shove": {
+      "row": 4,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "row": 5,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 6,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "launched": {
+      "row": 7,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 8,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

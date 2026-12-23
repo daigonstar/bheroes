@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Turn the power back on at three boxes: the shop roofs, the Back Lanes and the arcade"
+needs = Array[StringName]([&"centre_power_1", &"centre_power_2", &"centre_power_3"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_unlicensed"
+title = "Unlicensed"
+ward = &"city_centre"
+giver = "Juno"
+place = "Hikari Crossing"
+summary = "Every night at nine the address plays, and every night at nine the power to one amplifier on the crossing goes off."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"junos_pick"
+reward_credits = 90
+reward_xp = 160
+ending = "Juno played until two. The patrol stood at the back and waited for the song to end."

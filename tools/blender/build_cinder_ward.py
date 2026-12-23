@@ -201,10 +201,12 @@ class Builder:
         u0, v0, u1, v1 = src or (0.0, 0.0, w, h)
         if flip:
             u0, u1 = u1, u0
+        # "density": 2 in pieces.json is art drawn at two pixels per wall pixel.
+        d = _PIECES[piece].get("density", 1)
         for loop, (u, v) in zip(f.loops, ((u0, v1), (u1, v1), (u1, v0), (u0, v0))):
             ao = self._ao(loop.vert.co.z) if mode != "glow" else 1.0
             loop[cl] = (col[0] * ao, col[1] * ao, col[2] * ao, 1.0)
-            loop[uv].uv = (u, v)
+            loop[uv].uv = (u * d, v * d)
 
     def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0):
         x0, x1 = min(x0, x1), max(x0, x1)

@@ -1,0 +1,131 @@
+{
+  "id": "arch_cantor",
+  "output": "assets/enemies/arch_cantor",
+  "cell": [
+    260,
+    176
+  ],
+  "anchor": [
+    110,
+    166
+  ],
+  "height": 112,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "arch_cantor_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 8,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "toll_1",
+            "frames": 7,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "toll_2",
+            "frames": 7,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "arch_cantor_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "procession",
+            "frames": 7,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "shards",
+            "frames": 6,
+            "fps": 6
+          }
+        ],
+        [
+          {
+            "name": "sink",
+            "frames": 6,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "rise",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "refrain",
+            "frames": 8,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    },
+    {
+      "file": "arch_cantor_03_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 6,
+            "fps": 7
+          }
+        ]
+      ]
+    }
+  ]
+}

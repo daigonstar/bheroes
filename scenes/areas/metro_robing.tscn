@@ -1,0 +1,291 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/choir_zealot.tscn" id="choir_zealot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/choir_chanter.tscn" id="choir_chanter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/star_mark.gd" id="starmark"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="PackedScene" path="res://assets/3d/metro/robing_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="RobingCars" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/metro_robing/layout.json"
+blender_script = "res://tools/blender/build_metro_robing.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -570)
+script = ExtResource("solid")
+size = Vector2(64, 680)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3000, -570)
+script = ExtResource("solid")
+size = Vector2(64, 680)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3000, 200)
+kind = "car_floor"
+
+[node name="Roof" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -400)
+script = ExtResource("solid")
+size = Vector2(3000, 150)
+kind = "car_roof"
+
+[node name="Seat1" type="StaticBody2D" parent="Level"]
+position = Vector2(560, -46)
+script = ExtResource("solid")
+size = Vector2(110, 46)
+kind = "seats"
+
+[node name="Rack1" type="StaticBody2D" parent="Level"]
+position = Vector2(710, -98)
+script = ExtResource("solid")
+size = Vector2(200, 8)
+one_way = true
+kind = "rack"
+
+[node name="Rack2" type="StaticBody2D" parent="Level"]
+position = Vector2(970, -150)
+script = ExtResource("solid")
+size = Vector2(200, 8)
+one_way = true
+kind = "rack"
+
+[node name="Seat2" type="StaticBody2D" parent="Level"]
+position = Vector2(1420, -46)
+script = ExtResource("solid")
+size = Vector2(110, 46)
+kind = "seats"
+
+[node name="VestryTop" type="StaticBody2D" parent="Level"]
+position = Vector2(1590, -98)
+script = ExtResource("solid")
+size = Vector2(220, 8)
+one_way = true
+kind = "rack"
+
+[node name="VestryTop2" type="StaticBody2D" parent="Level"]
+position = Vector2(1870, -150)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "rack"
+
+[node name="Seat3" type="StaticBody2D" parent="Level"]
+position = Vector2(2250, -46)
+script = ExtResource("solid")
+size = Vector2(110, 46)
+kind = "seats"
+
+[node name="Rack3" type="StaticBody2D" parent="Level"]
+position = Vector2(2410, -98)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "rack"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="CarZealot1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(860, 0)
+
+[node name="CarChanter1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_chanter")]
+position = Vector2(1130, 0)
+
+[node name="VestryZealot1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1620, 0)
+
+[node name="VestryZealot2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1780, 0)
+submerged = true
+
+[node name="VestryChanter" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_chanter")]
+position = Vector2(1960, 0)
+
+[node name="LastBlade" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(2480, 0)
+
+[node name="LastLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(2540, -98)
+range_max = 300.0
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -370)
+script = ExtResource("area")
+title = "THE ROBING CARS"
+subtitle = "Leave your name at the door"
+size = Vector2(3000, 480)
+ambient = Color(0.86, 0.78, 0.98, 1)
+rain = false
+music = &"metro_robing"
+
+[node name="Marn" type="Node2D" parent="People"]
+position = Vector2(330, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_marn"
+depth = 0.8
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="Davi" parent="People" instance=ExtResource("hollow")]
+position = Vector2(410, 0)
+line = "—give the memory. Keep the—"
+anim = &"idle_b"
+face_left = true
+
+[node name="RobingStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(210, 0)
+script = ExtResource("cp")
+
+[node name="RobingVestry" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1330, 0)
+script = ExtResource("cp")
+
+[node name="RobingEnd" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2780, 0)
+script = ExtResource("cp")
+
+[node name="TunnelDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(170, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/RobingDoor")
+label = "THE CHOIR TUNNEL"
+style = "door"
+
+[node name="FarEnd" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2850, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../MeridianHalt/Stage/Doors/RobingDoor")
+label = "MERIDIAN HALT"
+style = "door"
+
+[node name="LoreDiary" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1040, 0)
+script = ExtResource("lore")
+lore_id = &"metro_novice_diary"
+
+[node name="LoreVestry" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1520, 0)
+script = ExtResource("lore")
+lore_id = &"metro_vestry_list"
+
+[node name="ReedKitchen" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1090, -150)
+script = ExtResource("keepsake")
+collectable_id = &"metro_reed_kitchen"
+
+[node name="ReedSong" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1960, -150)
+script = ExtResource("keepsake")
+collectable_id = &"metro_reed_song"
+
+[node name="ReedName" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2640, 0)
+script = ExtResource("keepsake")
+collectable_id = &"metro_reed_name"
+
+[node name="TicketVestry" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1700, -98)
+script = ExtResource("keepsake")
+collectable_id = &"metro_ticket_robing"
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(800, -98)
+item_id = &"ember_tonic"
+
+[node name="Draught" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2440, -98)
+item_id = &"phase_draught"
+
+[node name="MarnQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(370, 0)
+script = ExtResource("giver")
+quest_id = &"metro_what_he_gave"
+hollow = NodePath("../../../People/Davi")
+awake_line = "Marn. Your hair's gone grey at the front. I like it."
+offer = PackedStringArray("MARN: Leave him be. He doesn't bite. He's my brother. He doesn't know that, so I say it for both of us.", "MARN: There was a fire. He couldn't sleep. The Choir said give us the fire, and he did, and he slept.", "MARN: So he gave them something else. And then something else. It got easier. That's what frightens me.", "SAKURA: Where do they keep it? What they take?", "MARN: In glass. Reeds of it, on shelves, like preserves. Three are his. I'd know them if I heard them.")
+remind = PackedStringArray("MARN: Three reeds. They're in these cars somewhere. Hold them to your ear and you'll know.")
+finish = PackedStringArray("MARN: That's our kitchen. That's Dad's chair. Davi. Davi, listen. Listen to this one.", "DAVI: ...That's not how the words go.", "MARN: No. We never knew the words.", "DAVI: Marn? How long have I been kneeling here?", "MARN: A little while. Come on. Up. There's soup.", "SAKURA: ...Renji, give me a minute.")
+after = PackedStringArray("MARN: He doesn't remember the fire. I've decided I'll do that one for both of us, too.")
+
+[node name="SpeakerCar" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2050, 0)
+script = ExtResource("switch")
+mark_id = &"metro_speaker_robing"
+prompt = "THUMP THE SPEAKER"
+style = "none"
+lines = PackedStringArray("RENJI: Working. Now they'll have to listen to somebody else for a change.")
+
+[node name="StarRobing" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2700, 0)
+script = ExtResource("starmark")
+mark_id = &"metro_star_robing"
+prompt = "READ THE STARS"
+lines = PackedStringArray("SAKURA: It's right over where they sleep. She must have stood here, in the middle of them.")
+
+[node name="Vestry" type="Node2D" parent="Stage/Story"]
+position = Vector2(1380, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: Weddings. Mothers. 'Dogs.' They've got a whole shelf of dogs.", "RENJI: Somebody was meant to break these. Nobody did.")
+x_range = 300.0
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")

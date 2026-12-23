@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_amplifier_log"
+title = "Amplifier Log"
+location = "The Server Hall"
+category = "Archon Record"
+body = "Forty-one voices in step carry the relay signal as far as nine masts would. They need less power, no repairs and very little food. They must not be told they are equipment. They believe they are praying. Leave it that way."
+accent = Color(1.0, 0.55, 0.45, 1)

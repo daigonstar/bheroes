@@ -121,6 +121,9 @@
     {"id":"cold_stairs","x":8320,"y":200,"style":"door","label":"DOWN TO THE COLD STORE","inside":false},
     {"id":"street_door_3","x":2880,"y":0,"style":"hatch","label":"DOWN TO THE OATH HALL","inside":false}
   ],
+  "exits": [
+    {"id":"roofs_to_cinder","x":150,"y":0,"ward":"cinder_ward"}
+  ],
   "lore": [
     {"id":"lore_crew_tag","lore_id":"red_circuit_oath","x":800,"y":-140},
     {"id":"lore_crane_log","lore_id":"crane_log","x":4090,"y":-170},

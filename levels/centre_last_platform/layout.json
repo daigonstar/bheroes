@@ -1,0 +1,40 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-600,"w":64,"h":1000},
+    {"id":"quarantine_wall","kind":"quarantine","x":2600,"y":-600,"w":64,"h":1000},
+    {"id":"concourse","kind":"concourse","x":0,"y":0,"w":900,"h":400},
+    {"id":"stair_1","kind":"stair","x":900,"y":44,"w":70,"h":356},
+    {"id":"stair_2","kind":"stair","x":970,"y":98,"w":70,"h":302},
+    {"id":"stair_3","kind":"stair","x":1040,"y":152,"w":70,"h":248},
+    {"id":"stair_4","kind":"stair","x":1110,"y":206,"w":70,"h":194},
+    {"id":"platform","kind":"platform","x":1180,"y":216,"w":1420,"h":184},
+    {"id":"kiosk","kind":"kiosk","x":1290,"y":166,"w":90,"h":50},
+    {"id":"train","kind":"train","x":1420,"y":112,"w":520,"h":104},
+    {"id":"sign_1","kind":"gantry","x":1990,"y":58,"w":120,"h":8,"one_way":true},
+    {"id":"sign_2","kind":"gantry","x":2160,"y":4,"w":130,"h":8,"one_way":true},
+    {"id":"sign_3","kind":"gantry","x":2340,"y":-50,"w":240,"h":8,"one_way":true},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-600,"w":2600,"h":300}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":720,"spawn":[760,0]},
+    {"x":1190,"spawn":[1230,216]},
+    {"x":2320,"spawn":[2360,216]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"street_stairs","x":140,"y":0,"style":"door","label":"UP TO THE CROSSING","inside":false},
+    {"id":"lane_gate","x":620,"y":0,"style":"door","label":"THE BACK LANES","inside":false},
+    {"id":"lower_stairs","x":2090,"y":216,"style":"door","label":"DOWN TO THE INTERCHANGE","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-300,"w":2600,"h":620}
+  ],
+  "lore": [
+    {"id":"lore_notice","lore_id":"centre_wall_notice","x":2420,"y":216},
+    {"id":"lore_timetable","lore_id":"centre_last_train","x":400,"y":0}
+  ]
+}

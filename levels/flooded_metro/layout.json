@@ -1,0 +1,102 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "bounds": {"left":0,"right":10500,"top":-460,"bottom":330},
+  "spawn": [80,0],
+  "art_zones": [
+    {"x0":-64,"x1":2070,"style":"bare","ground":0},
+    {"x0":2070,"x1":4190,"style":"bare","ground":120},
+    {"x0":4190,"x1":6100,"style":"bare","ground":80},
+    {"x0":6100,"x1":8960,"style":"bare","ground":200},
+    {"x0":8960,"x1":10564,"style":"bare","ground":-16}
+  ],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-760,"w":64,"h":1200},
+    {"id":"hall_floor","kind":"hall_floor","x":0,"y":0,"w":1960,"h":440},
+    {"id":"hall_ceiling","kind":"ceiling","x":-64,"y":-620,"w":2624,"h":150},
+    {"id":"hall_crate","kind":"crate","x":420,"y":-44,"w":90,"h":44},
+    {"id":"kiosk_roof","kind":"kiosk_roof","x":560,"y":-94,"w":250,"h":8,"one_way":true},
+    {"id":"barrier_1","kind":"barrier","x":1210,"y":-46,"w":70,"h":46},
+    {"id":"barrier_2","kind":"barrier","x":1400,"y":-46,"w":70,"h":46},
+    {"id":"sign_beam_1","kind":"sign_beam","x":1300,"y":-100,"w":150,"h":8,"one_way":true},
+    {"id":"sign_beam_2","kind":"sign_beam","x":1510,"y":-152,"w":200,"h":8,"one_way":true},
+    {"id":"stair_1","kind":"stair","x":1960,"y":60,"w":110,"h":380},
+    {"id":"platform_a","kind":"platform","x":2070,"y":120,"w":490,"h":320},
+    {"id":"car_a","kind":"car_top","x":2630,"y":110,"w":330,"h":60},
+    {"id":"car_b","kind":"car_top","x":3030,"y":60,"w":260,"h":60},
+    {"id":"car_c","kind":"car_top","x":3400,"y":160,"w":240,"h":60},
+    {"id":"walk_1","kind":"catwalk","x":3340,"y":10,"w":180,"h":8,"one_way":true},
+    {"id":"gantry","kind":"catwalk","x":3570,"y":-40,"w":190,"h":8,"one_way":true},
+    {"id":"tunnel_floor","kind":"tunnel_floor","x":4190,"y":80,"w":1810,"h":360},
+    {"id":"tunnel_roof","kind":"tunnel_roof","x":4190,"y":-460,"w":1910,"h":170},
+    {"id":"car_step","kind":"crate","x":4880,"y":32,"w":90,"h":48},
+    {"id":"car_roof","kind":"car_roof_walk","x":5010,"y":-22,"w":340,"h":8,"one_way":true},
+    {"id":"nave_step","kind":"stair","x":6000,"y":140,"w":100,"h":300},
+    {"id":"nave_floor","kind":"nave_floor","x":6100,"y":200,"w":2860,"h":240},
+    {"id":"nave_roof","kind":"nave_roof","x":6100,"y":-560,"w":2860,"h":140},
+    {"id":"rack_1","kind":"rack_top","x":6330,"y":146,"w":120,"h":8,"one_way":true},
+    {"id":"rack_2","kind":"rack_top","x":6500,"y":92,"w":130,"h":8,"one_way":true},
+    {"id":"rack_3","kind":"rack_top","x":6690,"y":38,"w":130,"h":8,"one_way":true},
+    {"id":"loft","kind":"loft","x":6880,"y":-16,"w":480,"h":14,"one_way":true},
+    {"id":"back_step_1","kind":"stair","x":8960,"y":146,"w":100,"h":294},
+    {"id":"back_step_2","kind":"stair","x":9060,"y":92,"w":100,"h":348},
+    {"id":"back_step_3","kind":"stair","x":9160,"y":38,"w":100,"h":402},
+    {"id":"back_floor","kind":"back_floor","x":9260,"y":-16,"w":1240,"h":456},
+    {"id":"star_nook","kind":"loft","x":9990,"y":-286,"w":190,"h":14,"one_way":true},
+    {"id":"back_roof","kind":"nave_roof","x":8960,"y":-560,"w":1540,"h":140},
+    {"id":"wall_right","kind":"wall","x":10500,"y":-760,"w":64,"h":1200}
+  ],
+  "checkpoints": [
+    {"x":870,"spawn":[900,0]},
+    {"x":1750,"spawn":[1780,0]},
+    {"x":2370,"spawn":[2400,120]},
+    {"x":4270,"spawn":[4300,80]},
+    {"x":5360,"spawn":[5390,80]},
+    {"x":6160,"spawn":[6190,200]},
+    {"x":7450,"spawn":[7480,200]},
+    {"x":9290,"spawn":[9320,-16]}
+  ],
+  "zones": [
+    {"x":0,"name":"THE STATION HALL","sub":"Line 3, closed 23:44","rain":false,"ambient":"dbe6f0","music":"metro_hall"},
+    {"x":2070,"name":"THE DROWNED PLATFORM","sub":"Four cars left. Four stayed.","rain":false,"ambient":"c7dbf5","music":""},
+    {"x":4190,"name":"THE CHOIR TUNNEL","sub":"Forty-one voices","rain":false,"ambient":"d1c7f5","music":"metro_tunnel"},
+    {"x":6000,"name":"THE SERVER HALL","sub":"Kneel or keep walking","rain":false,"ambient":"d6c7ff","music":"metro_nave"},
+    {"x":7600,"name":"THE LOOM SHRINE","sub":"Give the memory. Keep the shell.","rain":false,"ambient":"e0c7ff","music":""},
+    {"x":8960,"name":"BEHIND THE SHRINE","sub":"Dry stairs, going up","rain":false,"ambient":"dbdbfa","music":"metro_hall"}
+  ],
+  "boss_arena": {"left":7700,"right":8880,"trigger_x":7870,"floor":200,"music":"boss_glass_choir"},
+  "relay": {"x":10380,"y":-16},
+  "hazards": [
+    {"id":"rail_1","x":4460,"y":80,"w":110,"h":26},
+    {"id":"rail_2","x":4680,"y":80,"w":110,"h":26},
+    {"id":"rail_3","x":5130,"y":80,"w":120,"h":26},
+    {"id":"rack_leak","x":7010,"y":200,"w":110,"h":26}
+  ],
+  "platforms": [
+    {"id":"hoist_far","style":"hoist","x":3800,"y":-36,"w":110,"dx":230,"dy":106},
+    {"id":"hoist_return","style":"hoist","x":3670,"y":150,"w":88,"dx":0,"dy":-178}
+  ],
+  "pits": [
+    {"id":"drowned_water","x":2560,"y":290,"w":1630,"h":150}
+  ],
+  "ambushes": [
+    {"id":"tunnel_ambush","left":5400,"right":5990,"trigger_x":5540,"floor":80}
+  ],
+  "doors": [
+    {"id":"concourse_door","x":1040,"y":0,"style":"door","label":"THE DRY CONCOURSE","inside":false},
+    {"id":"pump_hatch","x":2200,"y":120,"style":"hatch","label":"THE PUMP ROOMS","inside":false},
+    {"id":"robing_door","x":4820,"y":80,"style":"door","label":"THE ROBING CARS","inside":false},
+    {"id":"halt_stair","x":9560,"y":-16,"style":"door","label":"MERIDIAN HALT","inside":false}
+  ],
+  "exits": [
+    {"id":"cinder_tunnel","x":210,"y":0,"ward":"cinder_ward"}
+  ],
+  "lore": [
+    {"id":"lore_gates","lore_id":"metro_gate_order","x":340,"y":0},
+    {"id":"lore_lost","lore_id":"metro_lost_property","x":740,"y":-94},
+    {"id":"lore_cab","lore_id":"metro_drivers_note","x":3200,"y":60},
+    {"id":"lore_tract","lore_id":"metro_choir_tract","x":4400,"y":80},
+    {"id":"lore_amplifier","lore_id":"metro_amplifier_log","x":7180,"y":-16},
+    {"id":"lore_drive","lore_id":"metro_stolen_drive","x":9860,"y":-16}
+  ]
+}

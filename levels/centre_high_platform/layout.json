@@ -1,0 +1,38 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"post_wall","x":-64,"y":-700,"w":64,"h":900},
+    {"id":"wall_right","kind":"post_wall","x":2200,"y":-700,"w":64,"h":900},
+    {"id":"deck","kind":"deck","x":0,"y":0,"w":2200,"h":200},
+    {"id":"rib_1","kind":"rib","x":470,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"rib_2","kind":"rib","x":640,"y":-108,"w":130,"h":8,"one_way":true},
+    {"id":"rib_3","kind":"rib","x":810,"y":-162,"w":130,"h":8,"one_way":true},
+    {"id":"canopy","kind":"canopy","x":980,"y":-216,"w":560,"h":14},
+    {"id":"mast_1","kind":"rib","x":1580,"y":-270,"w":120,"h":8,"one_way":true},
+    {"id":"mast_2","kind":"rib","x":1440,"y":-324,"w":120,"h":8,"one_way":true},
+    {"id":"mast_3","kind":"rib","x":1270,"y":-378,"w":150,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":1000,"spawn":[1040,0]},
+    {"x":1660,"spawn":[1700,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"stairs_down","x":130,"y":0,"style":"door","label":"DOWN TO NEON HEIGHTS","inside":false}
+  ],
+  "exits": [
+    {"id":"line_seven","x":760,"y":0,"ward":"ward7"},
+    {"id":"express","x":1260,"y":0,"ward":"monorail"},
+    {"id":"white_gate","x":2060,"y":0,"ward":"archon_spire"}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-620,"w":2200,"h":720}
+  ],
+  "lore": [
+    {"id":"lore_rules","lore_id":"centre_platform_rules","x":430,"y":0},
+    {"id":"lore_frost","lore_id":"centre_frosted_glass","x":1500,"y":-216}
+  ]
+}

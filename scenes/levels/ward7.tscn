@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 
 [sub_resource type="Environment" id="Environment_ward7"]
 background_mode = 2
@@ -64,8 +65,8 @@ layout_path = "res://levels/ward7/layout.json"
 blender_script = "res://tools/blender/build_ward7.py"
 clear_title = "RELAY DARK"
 boss_label = "Relay captain"
-next_stage = "res://scenes/levels/dock19.tscn"
-next_stage_name = "Dock 19"
+next_stage = "res://scenes/levels/flooded_metro.tscn"
+next_stage_name = "the flooded metro"
 
 [node name="Set3D" type="Node3D" parent="."]
 
@@ -830,6 +831,19 @@ lines = PackedStringArray("SAKURA: They were keeping people in here.", "RENJI: K
 position = Vector2(9200, -620)
 script = ExtResource("beat")
 lines = PackedStringArray("SAKURA: One man on the roof.", "RENJI: One man with a very long sword.")
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="RoofsToCinder" type="Area2D" parent="Stage/Exits"]
+position = Vector2(150, 0)
+script = ExtResource("wdoor")
+ward = &"cinder_ward"
+arrive_at = "Heights/Stage/Exits/RoofsToWardSeven"
+sign = "CINDER-WARD"
+prompt = "OVER THE ROOFS TO CINDER-WARD"
+shut_lines = PackedStringArray("SAKURA: Home's that way. We can't go back yet.")
+size = Vector2(40, 56)
+needs_cleared = Array[StringName]([&"cinder_ward"])
 
 [node name="Decor" type="Node2D" parent="."]
 

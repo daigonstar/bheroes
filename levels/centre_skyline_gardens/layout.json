@@ -1,0 +1,43 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-1500,"w":64,"h":1700},
+    {"id":"wall_right","kind":"wall","x":1400,"y":-1500,"w":64,"h":1700},
+    {"id":"lobby","kind":"lobby","x":0,"y":0,"w":1400,"h":200},
+    {"id":"gallery","kind":"slab","x":0,"y":-400,"w":1120,"h":20},
+    {"id":"hedge_1","kind":"planter_step","x":900,"y":-454,"w":120,"h":8,"one_way":true},
+    {"id":"hedge_2","kind":"planter_step","x":740,"y":-508,"w":120,"h":8,"one_way":true},
+    {"id":"hedge_3","kind":"planter_step","x":580,"y":-562,"w":120,"h":8,"one_way":true},
+    {"id":"hedge_4","kind":"planter_step","x":410,"y":-616,"w":120,"h":8,"one_way":true},
+    {"id":"gala_floor","kind":"slab","x":540,"y":-670,"w":860,"h":20},
+    {"id":"terrace_1","kind":"planter_step","x":1260,"y":-724,"w":130,"h":8,"one_way":true},
+    {"id":"terrace_2","kind":"planter_step","x":1100,"y":-778,"w":120,"h":8,"one_way":true},
+    {"id":"terrace_3","kind":"planter_step","x":1260,"y":-832,"w":130,"h":8,"one_way":true},
+    {"id":"terrace_4","kind":"planter_step","x":1110,"y":-886,"w":120,"h":8,"one_way":true},
+    {"id":"roof_garden","kind":"roof_garden","x":0,"y":-940,"w":1080,"h":20},
+    {"id":"pergola_1","kind":"pergola","x":240,"y":-994,"w":130,"h":8,"one_way":true},
+    {"id":"pergola_2","kind":"pergola","x":70,"y":-1048,"w":130,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":120,"spawn":[160,0]},
+    {"x":560,"spawn":[600,-670]},
+    {"x":980,"spawn":[1020,-940]},
+    {"x":1020,"spawn":[1060,-400]}
+  ],
+  "zones": [],
+  "platforms": [
+    {"id":"guest_lift","style":"lift","x":1190,"y":-20,"w":140,"dx":0,"dy":-380}
+  ],
+  "doors": [
+    {"id":"lobby_door","x":130,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false},
+    {"id":"flat_door","x":420,"y":-400,"style":"door","label":"FLAT 40-01","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-1360,"w":1400,"h":1460}
+  ],
+  "lore": [
+    {"id":"lore_donors","lore_id":"centre_donor_wall","x":420,"y":0}
+  ]
+}

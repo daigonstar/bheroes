@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z, hexcol  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COLD, COOL, DIM, GRATE, RED, STEEL, WARM,  # noqa: E402
-                         catwalk, door_x, edge, place, row, sign, tall, work_lamp)
+                         catwalk, door_x, edge, mast, place, row, sign, tall, work_lamp)
 
 ROOT = cw.ROOT
 OUT_DIR = os.path.join(ROOT, "assets", "3d", "dock19")
@@ -121,9 +121,8 @@ def bollards(b, x0, x1, y, step=6.0, z=0.0):
 
 def floodlight(b, x, y=2.6, col=SODIUM, h=2):
     """A dock floodlight on a lattice mast."""
-    z = h * tall("lattice_tower", y)
-    for i in range(h):
-        place(b, "lattice_tower", x, i * tall("lattice_tower", y), y, col=STEEL)
+    z = h * 4.0 * cw.depth_scale(y)
+    mast(b, x, 0.0, z, y)
     b.box(x - 1.1, x + 1.1, y - 0.2, y + 0.5, z - 0.1, z + 0.1, BRIGHT, "tex_plat_beam")
     place(b, "flood_head", x, z + 0.1, y - 0.25, mode="glow")
     b.lamp(x, y - 2.6, z - 0.6, col, 9.0, 1.7)
@@ -384,7 +383,7 @@ def dress_gate(b, layout):
             door(b, x, 2.3)
     # The gate itself: two lattice posts and the sign over the way in.
     for x in (12.2, 13.2):
-        place(b, "lattice_tower", x, 0.0, 3.6, col=STEEL)
+        mast(b, x, 0.0, 5.4, 3.6)
     stack(b, 14.8, 0.0, 6.4, ("bo", "gbr"))
     stack(b, 38.8, 0.0, 6.6, ("og", "b"))
     for x, y in ((29.5, 3.0), (46.8, 3.2)):
@@ -401,10 +400,7 @@ def dress_gate(b, layout):
     streak(b, 44.0, 22.0, SODIUM)
     for light in layout.get("search_lights", []):
         x, zl = X(light["x"]), Z(light["y"])
-        n = 0
-        while n * tall("lattice_tower", 1.6) < zl - 0.5:
-            place(b, "lattice_tower", x, n * tall("lattice_tower", 1.6), 1.6, col=STEEL)
-            n += 1
+        mast(b, x, 0.0, zl + 0.1, 1.6)
         b.box(x - 0.7, x + 0.7, -0.3, 1.8, zl + 0.1, zl + 0.3, BRIGHT, "tex_plat_beam")
         b.cyl((x, 0.0, zl + 0.05), 0.35, 0.5, "z", C["steel"], 8)
 
@@ -419,9 +415,8 @@ def dress_cranes(b, layout):
         streak(b, x, 3.0, SODIUM, 0.3)
     portal_crane(b, 84.0, 5.0, 1.0)
     portal_crane(b, 60.0, 26.0, 1.1, left=True)
-    for i in range(3):
-        place(b, "lattice_tower", 86.4, SEA + i * tall("lattice_tower", 2.6), 2.6, col=STEEL)
-        place(b, "lattice_tower", 88.8, SEA + i * tall("lattice_tower", 2.6), 2.6, col=STEEL)
+    for x in (86.4, 89.6):
+        mast(b, x, SEA, SEA + 15.6, 2.6)
     ship(b, 70.0, 128.0, 38.0, 7.0, "tex_hull_red")
     for x in (52.0, 66.0, 80.0, 94.0):
         streak(b, x + 2.0, 20.0, FIRE if x > 78.0 else SODIUM, 0.8)

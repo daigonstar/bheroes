@@ -1,5 +1,6 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=38 format=3]
 
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
 [ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
@@ -1576,6 +1577,19 @@ script = ExtResource("30_door")
 target_path = NodePath("../../../Heights/Stage/Doors/KilnRoofDoor")
 label = "KILN HEIGHTS ROOF"
 opens_from_other_side = &"kiln_roof_open"
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="MetroTunnel" type="Area2D" parent="Stage/Exits"]
+position = Vector2(13630, 150)
+script = ExtResource("wdoor")
+ward = &"flooded_metro"
+arrive_at = "Stage/Exits/CinderTunnel"
+sign = "LINE 3 TUNNEL"
+prompt = "THE TUNNEL TO THE METRO"
+shut_lines = PackedStringArray("SAKURA: The tunnel goes on. The flood gate's shut from the far side.", "RENJI: Then we come at it from the far side.")
+size = Vector2(60, 56)
+needs = Array[StringName]([&"metro_cinder_tunnel"])
 
 [node name="Lore" type="Node2D" parent="Stage"]
 

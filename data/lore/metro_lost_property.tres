@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_lost_property"
+title = "Lost Property Book"
+location = "Ticket Kiosk"
+category = "Station Record"
+body = "Umbrella, black. Umbrella, black. One child's boot, left. Trombone, no case. One set of teeth, claimed. On the last night, forty-four entries in the same minute: suitcase, suitcase, suitcase, suitcase."
+accent = Color(0.93, 0.87, 0.7, 1)

@@ -20,6 +20,7 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 | `People` | Who's standing around |
 | `Items` | Pickups |
 | `Secrets` | False walls that fade when you're behind them |
+| `Props` | Small 2D things standing in the rooms: bowls, boots, the lucky cat |
 | `Decor` | Your own 2D sprites, in front of the 3D rooms |
 | `Set3D` | The 3D rooms, built by Blender. Don't edit these by hand |
 
@@ -108,9 +109,7 @@ The code is `scripts/ui/world_map.gd`, and the glow is `city_map.gdshader`.
 ## Lantern
 
 Lantern stands by the table from the first visit, always hooded and masked.
-The face, and the lab where gear gets upgraded, are kept for Episode 7. The
-sprite now is a stand-in from `tools/make_lantern_placeholder.py`; packing the
-real sheet writes over it.
+The face, and the lab where gear gets upgraded, are kept for Episode 7.
 
 ## The shop
 
@@ -125,16 +124,34 @@ Credits come from enemies. Weapons and armour aren't sold yet.
 3. **Depth** is how many metres behind the hero they are. Subaru is at 2.2,
    behind the counter, so the counter hides their legs.
 
+**Routine** lists the rows they do in turn, like Subaru's wipe, idle, cook.
+Leave it empty to just loop **Anim**. **After Talk** is a row they do once when
+you stop talking: Lantern points at the map.
+
+If one frame of a sheet has a small mistake, `"fixes"` in its `manifest.json`
+copies a box from another frame over it. Subaru's removes a second cloth that
+was drawn in four of the wiping frames.
+
 No sheet yet? They show up as a grey silhouette, so you can still place them.
 Prompts for the first nine people are in
 [hub_sprite_prompts.md](../hub_sprite_prompts.md).
+
+## Add a small prop
+
+Duplicate a node under `Props`, drag it so its bottom edge is where it should
+stand, and pick a **Texture** from `assets/decor/hub/`. **Depth** is how many
+metres behind the hero it is, so the counter hides what's behind it. A depth
+below 0 puts it in front of the hero, nearly black; **Repeat** then makes a long
+run of it. Props are drawn at one game pixel per picture pixel: 40 pixels are a
+metre, so a 20 pixel cat is half a metre tall. Heights are set in
+`tools/slice_hub.py`.
 
 ## Swap in your own art
 
 | Art | Goes in | How |
 |---|---|---|
 | Textures and signs on the 3D models | `assets/textures/hub/` | `tools/slice_hub.py`, or save a PNG over one with the same name |
-| Loose props | `assets/decor/hub/` | `tools/slice_hub.py`, then drag them onto `Decor` |
+| Loose props | `assets/decor/hub/` | `tools/slice_hub.py`, then give one to a `Props` node |
 | City map markers and ward pictures | `assets/ui/map/` | `tools/slice_hub.py` |
 | People | `assets/npcs/<id>/` | `tools/pack_hero_sheets.py art_source/npcs/<id>/manifest.json` |
 | Music | `assets/music/hub.ogg` | drop it in ([music](music.md)) |

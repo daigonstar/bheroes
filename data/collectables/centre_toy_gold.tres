@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_toy_gold"
+title = "The Gold One"
+ward = &"city_centre"
+kind = 0
+set_name = "Capsule toys"
+body = "Nobody has ever pulled this. Somebody carried it up here and left it by hand, facing the wall."
+color = Color(1, 0.82, 0.25, 1)

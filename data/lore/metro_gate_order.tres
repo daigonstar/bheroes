@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_gate_order"
+title = "Platform Gate Order"
+location = "Station Hall"
+category = "Posted Notice"
+body = "LINE 3 IS CLOSED. Gates locked 23:44 by central control. Passengers on the platforms should remain where they are and await instructions. Someone has added, in lipstick: STILL WAITING. Then, in pencil, under it: stopped waiting."
+accent = Color(0.93, 0.87, 0.7, 1)

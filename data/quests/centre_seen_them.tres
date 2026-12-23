@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Put up four posters: the footbridge, the arcade, the gardens and the station"
+needs = Array[StringName]([&"centre_poster_crossing", &"centre_poster_arcade", &"centre_poster_gardens", &"centre_poster_station"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_seen_them"
+title = "Have You Seen Them"
+ward = &"city_centre"
+giver = "Rei"
+place = "The Back Lanes"
+summary = "Rei puts up posters of people who went past the wall and did not come back. The city takes them down by morning."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_credits = 220
+reward_xp = 180
+ending = "Three posters were gone by morning. On the fourth, someone had written: I know him. Call me."

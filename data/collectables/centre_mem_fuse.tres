@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_mem_fuse"
+title = "The keeper's whistle"
+ward = &"city_centre"
+kind = 2
+set_name = "Lost memories"
+body = "A drain keeper's whistle, still on its nail. Inside the lid it says: one for up, two for out, three if you can hear the sea."
+color = Color(0.6, 0.85, 0.9, 1)

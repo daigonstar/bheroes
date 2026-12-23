@@ -1,0 +1,305 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/centre/crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/backstreets_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Backstreets" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_backstreets/layout.json"
+blender_script = "res://tools/blender/build_centre_backstreets.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -900)
+script = ExtResource("solid")
+size = Vector2(64, 1100)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, -900)
+script = ExtResource("solid")
+size = Vector2(64, 1100)
+kind = "wall"
+
+[node name="Lane" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2400, 200)
+kind = "lane"
+
+[node name="Bins" type="StaticBody2D" parent="Level"]
+position = Vector2(560, -40)
+script = ExtResource("solid")
+size = Vector2(100, 40)
+kind = "bins"
+
+[node name="Fire1" type="StaticBody2D" parent="Level"]
+position = Vector2(700, -94)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "fire"
+
+[node name="Fire2" type="StaticBody2D" parent="Level"]
+position = Vector2(870, -148)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "fire"
+
+[node name="Fire3" type="StaticBody2D" parent="Level"]
+position = Vector2(700, -202)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "fire"
+
+[node name="Fire4" type="StaticBody2D" parent="Level"]
+position = Vector2(870, -256)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "fire"
+
+[node name="LowRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(1060, -300)
+script = ExtResource("solid")
+size = Vector2(420, 60)
+kind = "low_roof"
+
+[node name="Pipe1" type="StaticBody2D" parent="Level"]
+position = Vector2(1520, -300)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "fire"
+
+[node name="Pipe2" type="StaticBody2D" parent="Level"]
+position = Vector2(1690, -352)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "fire"
+
+[node name="Pipe3" type="StaticBody2D" parent="Level"]
+position = Vector2(1870, -404)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "fire"
+
+[node name="Shelf1" type="StaticBody2D" parent="Level"]
+position = Vector2(1130, -54)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "shelf"
+
+[node name="Shelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1280, -108)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "shelf"
+
+[node name="Shelf3" type="StaticBody2D" parent="Level"]
+position = Vector2(1130, -162)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "shelf"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -640)
+script = ExtResource("area")
+title = "THE BACK LANES"
+subtitle = "Behind the bright shops"
+size = Vector2(2400, 740)
+ambient = Color(0.76, 0.72, 0.88, 1)
+rain = false
+music = &"centre_backstreets"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Alley" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(170, 0)
+script = ExtResource("cp")
+
+[node name="Pawn" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1040, 0)
+script = ExtResource("cp")
+
+[node name="Far" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1640, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="CrossingEnd" type="Area2D" parent="Stage/Doors"]
+position = Vector2(140, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/LaneDoor")
+label = "OUT TO THE CROSSING"
+style = "door"
+
+[node name="StationEnd" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2270, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../LastPlatform/Stage/Doors/LaneGate")
+label = "STATION SIDE GATE"
+style = "door"
+
+[node name="Collector1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1880, 0)
+aegis_max = 24
+
+[node name="Collector2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1990, 0)
+
+[node name="Collector3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(2080, 0)
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Lane" type="Node2D" parent="Stage/Story"]
+position = Vector2(240, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: This is more like it.", "SAKURA: Fifty steps from the flower boxes.")
+x_range = 400.0
+
+[node name="Patrol" type="Node2D" parent="Stage/Story"]
+position = Vector2(1620, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: Clinic patrol, round the back of the lodging house. They're collecting.")
+x_range = 300.0
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Rei" type="Area2D" parent="Stage/Quests"]
+position = Vector2(430, 0)
+script = ExtResource("giver")
+quest_id = &"centre_seen_them"
+offer = PackedStringArray("REI: Mind the paste. Have you seen him? My brother. He drives a bread van past the wall.", "REI: He was due back four months ago. They told me to be patient.", "REI: They told everyone on this wall to be patient.", "REI: The city takes these down by morning. You look like you get to places.", "REI: Take four. Put them where people can't help looking.")
+remind = PackedStringArray("REI: The footbridge, the arcade, the gardens, the station. Straight, if you can. He'd hate it crooked.")
+finish = PackedStringArray("REI: All four? Up in the gardens as well?", "REI: Then somebody rich has to walk past him. Good.", "SAKURA: What's his name?", "REI: Tomo. Nobody ever asks that. Thank you.")
+after = PackedStringArray("REI: I put a new one up every time they take one down. I've got a lot of paper.")
+
+[node name="Broker" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1330, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("BROKER: Plum cord? Top shelf. I never put it in the window. It didn't seem right.", "BROKER: She counted the money twice and said thank you. Take it, it isn't for sale.")
+
+[node name="PowerLanes" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1420, -300)
+script = ExtResource("switch")
+mark_id = &"centre_power_2"
+lines = PackedStringArray("RENJI: One timer, wired straight to the clinic's clock.")
+prompt = "POWER BOX"
+style = "valve"
+sound = &"turret_cut"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Cord" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1185, -162)
+script = ExtResource("keepsake")
+collectable_id = &"centre_mem_cord"
+appears_after = &"centre_chiyo_bench"
+
+[node name="ToyCat" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1100, -300)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_cat"
+
+[node name="ToyRabbit" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2200, 0)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_rabbit"
+
+[node name="CoreLanes" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1940, -404)
+script = ExtResource("keepsake")
+collectable_id = &"centre_core_lanes"
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreRent" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1720, 0)
+script = ExtResource("lore")
+lore_id = &"centre_rent_book"
+
+[node name="DrinksMachine" type="Area2D" parent="Stage/Doors"]
+position = Vector2(880, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../NightMarket/Stage/Doors/LaneEnd")
+label = "KNOCK ON THE DRINKS MACHINE"
+style = "door"
+
+[node name="Draught" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(780, -202)
+item_id = &"phase_draught"
+
+[node name="Rei" type="Node2D" parent="People"]
+position = Vector2(460, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_rei"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Broker" type="Node2D" parent="People"]
+position = Vector2(1360, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_broker"
+anim = &"idle"
+depth = 0.9
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Crowds" type="Node2D" parent="."]
+
+[node name="LaneFolk" type="Node2D" parent="Crowds"]
+position = Vector2(240, 0)
+script = ExtResource("crowd")
+width = 700.0
+count = 4
+near = 0.7
+far = 1.4
+shuffle = 21
+walkers = 0.3
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

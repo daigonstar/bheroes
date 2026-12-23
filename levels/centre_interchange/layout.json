@@ -1,0 +1,45 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-700,"w":64,"h":1200},
+    {"id":"wall_right","kind":"wall","x":3000,"y":-700,"w":64,"h":1200},
+    {"id":"hall","kind":"hall","x":0,"y":0,"w":2100,"h":400},
+    {"id":"stair_1","kind":"stair","x":2100,"y":54,"w":70,"h":346},
+    {"id":"stair_2","kind":"stair","x":2170,"y":108,"w":70,"h":292},
+    {"id":"low","kind":"low_platform","x":2240,"y":162,"w":760,"h":238},
+    {"id":"step_1","kind":"gantry","x":640,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"step_2","kind":"gantry","x":800,"y":-108,"w":130,"h":8,"one_way":true},
+    {"id":"gallery","kind":"gallery","x":960,"y":-162,"w":940,"h":16},
+    {"id":"step_3","kind":"gantry","x":1740,"y":-216,"w":130,"h":8,"one_way":true},
+    {"id":"step_4","kind":"gantry","x":1570,"y":-270,"w":130,"h":8,"one_way":true},
+    {"id":"walk","kind":"gantry","x":1160,"y":-324,"w":380,"h":8,"one_way":true},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-700,"w":3000,"h":200}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":920,"spawn":[960,0]},
+    {"x":970,"spawn":[1010,-162]},
+    {"x":2260,"spawn":[2300,162]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"stairs_up","x":140,"y":0,"style":"door","label":"UP TO MERIDIAN STATION","inside":false},
+    {"id":"market_stairs","x":1860,"y":-162,"style":"door","label":"THE NIGHT MARKET","inside":false},
+    {"id":"drain_hatch","x":2440,"y":162,"style":"hatch","label":"DOWN THE DRAIN","inside":false}
+  ],
+  "exits": [
+    {"id":"line_three","x":1080,"y":0,"ward":"cinder_ward"},
+    {"id":"goods_line","x":1540,"y":0,"ward":"foundry"},
+    {"id":"line_four","x":2820,"y":162,"ward":"flooded_metro"}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-500,"w":3000,"h":830}
+  ],
+  "lore": [
+    {"id":"lore_roster","lore_id":"centre_night_roster","x":700,"y":0},
+    {"id":"lore_opening","lore_id":"centre_meridian_opening","x":1420,"y":-324},
+    {"id":"lore_chalk","lore_id":"centre_chalk_tally","x":2620,"y":162}
+  ]
+}

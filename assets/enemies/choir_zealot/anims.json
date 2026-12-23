@@ -1,0 +1,59 @@
+{
+  "id": "choir_zealot",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_choir.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 132,
+  "cell_h": 94,
+  "anchor_x": 66,
+  "anchor_y": 92,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 9,
+      "loop": true
+    },
+    "thrust": {
+      "row": 2,
+      "frames": 3,
+      "fps": 11,
+      "loop": false
+    },
+    "pulse": {
+      "row": 3,
+      "frames": 3,
+      "fps": 9,
+      "loop": false
+    },
+    "hurt": {
+      "row": 4,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 5,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "launched": {
+      "row": 6,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 7,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

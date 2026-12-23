@@ -6,6 +6,8 @@ extends Area2D
 ## same id in data/collectables/.
 
 @export var collectable_id: StringName = &""
+## Stays hidden until this mark has been left. Empty: always there.
+@export var appears_after: StringName = &""
 
 var _t := 0.0
 var _data: CollectableData
@@ -35,6 +37,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if appears_after != &"" and not Engine.is_editor_hint() and visible != Party.has_mark(appears_after):
+		visible = not visible
+		set_deferred(&"monitoring", visible)
 	queue_redraw()
 
 
@@ -63,6 +68,31 @@ func _draw() -> void:
 			var pts := PackedVector2Array([Vector2(-6, y - 5), Vector2(1, y - 7), Vector2(7, y - 3), Vector2(4, y + 6), Vector2(-5, y + 5)])
 			draw_colored_polygon(pts, Color(c, 0.85))
 			draw_polyline(pts + PackedVector2Array([pts[0]]), Color(1, 1, 1, 0.8), 1.0)
+		_ when _data and _data.set_name == "Capsule toys":
+			# A two-part plastic capsule, clear on top, with something inside.
+			draw_circle(Vector2(0, y), 9.0, Color(0.08, 0.07, 0.13))
+			draw_circle(Vector2(0, y), 8.0, Color(0.86, 0.93, 1.0))
+			draw_rect(Rect2(-3, y - 5, 6, 5), c.darkened(0.25))
+			var bowl := PackedVector2Array()
+			for i in 9:
+				bowl.append(Vector2(0, y) + Vector2.from_angle(PI * i / 8.0) * 8.0)
+			draw_colored_polygon(bowl, c)
+			draw_rect(Rect2(-8, y - 1, 16, 2), Color(0.08, 0.07, 0.13))
+			draw_rect(Rect2(-5, y - 5, 2, 3), Color.WHITE)
+		_ when _data and _data.set_name == "Station stamps":
+			# A rubber stamp on its wooden handle, over an ink pad.
+			draw_rect(Rect2(-9, y + 5, 18, 5), Color(0.08, 0.07, 0.13))
+			draw_rect(Rect2(-8, y + 6, 16, 3), c.darkened(0.35))
+			draw_rect(Rect2(-6, y - 1, 12, 5), c)
+			draw_rect(Rect2(-2, y - 7, 4, 6), Color(0.55, 0.36, 0.22))
+			draw_circle(Vector2(0, y - 9), 4.0, Color(0.7, 0.48, 0.3))
+		_ when _data and _data.set_name == "Meridian tickets":
+			# A punched card ticket.
+			draw_rect(Rect2(-10, y - 6, 20, 12), Color(0.08, 0.07, 0.13))
+			draw_rect(Rect2(-9, y - 5, 18, 10), Color(0.93, 0.87, 0.72))
+			draw_rect(Rect2(-9, y - 5, 18, 3), c)
+			draw_rect(Rect2(-6, y, 8, 1), Color(0.4, 0.34, 0.3))
+			draw_circle(Vector2(6, y + 1), 1.6, Color(0.08, 0.07, 0.13))
 		_:
 			# A hanging wooden tag with a name brushed down it.
 			draw_line(Vector2(0, y - 12), Vector2(0, y - 8), c.darkened(0.3), 1.0)

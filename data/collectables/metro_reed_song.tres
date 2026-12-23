@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_reed_song"
+title = "Reed: a song"
+ward = &"flooded_metro"
+kind = 2
+set_name = "Glass reeds"
+body = "Two voices, one of them flat. They lose the words in the same place and sing the tune instead."
+color = Color(0.8, 0.66, 1.0, 1)

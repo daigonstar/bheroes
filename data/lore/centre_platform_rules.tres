@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_platform_rules"
+title = "Conditions of Travel"
+location = "The High Platform"
+category = "Public Notice"
+body = "Residents travel free. Staff of residents may travel standing. Passengers are asked not to look down while the train crosses the outer wards, as it can be upsetting."
+accent = Color(1, 0.6, 0.7, 1)

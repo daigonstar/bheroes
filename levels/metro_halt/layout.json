@@ -1,0 +1,41 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-680,"w":64,"h":790},
+    {"id":"wall_right","kind":"wall","x":3000,"y":-680,"w":64,"h":790},
+    {"id":"floor","kind":"halt_floor","x":0,"y":0,"w":3000,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-650,"w":3000,"h":140},
+    {"id":"bench_1","kind":"crate","x":640,"y":-48,"w":100,"h":48},
+    {"id":"kiosk","kind":"stall_roof","x":780,"y":-102,"w":170,"h":8,"one_way":true},
+    {"id":"arch_1","kind":"scaffold","x":1010,"y":-156,"w":150,"h":8,"one_way":true},
+    {"id":"balcony","kind":"mezzanine","x":1220,"y":-208,"w":560,"h":14,"one_way":true},
+    {"id":"high_step","kind":"scaffold","x":1840,"y":-258,"w":120,"h":8,"one_way":true},
+    {"id":"star_balcony","kind":"mezzanine","x":2360,"y":-352,"w":220,"h":14,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":250,"spawn":[290,0]},
+    {"x":1290,"spawn":[1330,0]},
+    {"x":2520,"spawn":[2560,0]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"line_fight","left":1860,"right":2500,"trigger_x":2000,"floor":0}
+  ],
+  "doors": [
+    {"id":"pump_tunnel","x":150,"y":0,"style":"door","label":"THE PUMP ROOMS","inside":false},
+    {"id":"robing_door","x":400,"y":0,"style":"door","label":"THE ROBING CARS","inside":false},
+    {"id":"shrine_stair","x":1560,"y":0,"style":"door","label":"BEHIND THE SHRINE","inside":false}
+  ],
+  "exits": [
+    {"id":"line_four","x":2860,"y":0,"ward":"city_centre"}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-480,"w":3000,"h":590}
+  ],
+  "lore": [
+    {"id":"lore_board","lore_id":"metro_line_board","x":560,"y":0},
+    {"id":"lore_chalk","lore_id":"metro_chalk_arrow","x":2790,"y":0}
+  ]
+}

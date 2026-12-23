@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Shut the three feed valves in Recovery"
+needs = Array[StringName]([&"centre_valve_1", &"centre_valve_2", &"centre_valve_3"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Find his card in the records gallery"
+needs = Array[StringName]([&"centre_mem_kin"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_returns_none"
+title = "Returns: None"
+ward = &"city_centre"
+giver = "The patient in bed four"
+place = "Recovery"
+summary = "The manifest from Dock 19 said nobody comes back. One of the men in Recovery still has a dock crew patch on his sleeve."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_credits = 260
+reward_xp = 260
+ending = "Joss Arlen, crane fitter, Dock 19. The first line on the manifest to be crossed out for the right reason."

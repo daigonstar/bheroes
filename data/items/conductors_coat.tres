@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"conductors_coat"
+display_name = "Conductor's Coat"
+description = "Navy wool, brass buttons, one of them a bottle top. The ticket punch in the pocket still works."
+slot = 1
+icon_color = Color(0.5, 0.62, 0.95, 1)
+defense = 4
+max_hp = 15

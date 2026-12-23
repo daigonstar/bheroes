@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blackout_cloak"
+display_name = "Blackout Cloak"
+description = "Cut from a cinema curtain. It drinks light, and some rain."
+slot = 1
+icon_color = Color(0.4, 0.32, 0.6, 1)
+defense = 7
+speed_mult = 1.03

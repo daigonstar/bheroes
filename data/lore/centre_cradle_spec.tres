@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_cradle_spec"
+title = "Cradle Specification"
+location = "Ward Zero"
+category = "Technical"
+body = "Capacity per cradle: one. Draw per cradle: constant. If the occupant wakes, the line loses pressure across the whole row, so do not let the occupant wake. The word 'patient' is for the front of the building."
+accent = Color(0.7, 0.85, 1, 1)

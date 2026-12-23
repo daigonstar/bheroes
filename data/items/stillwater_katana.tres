@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stillwater_katana"
+display_name = "Stillwater"
+description = "Cut from a sluice gate that held for thirty years. It has no shine at all. Things stop when it asks them to."
+slot = 0
+icon_color = Color(0.62, 0.72, 0.95, 1)
+hero_id = &"renji"
+attack = 10
+blade_tint = Color(0.62, 0.72, 0.95, 0.6)

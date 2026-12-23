@@ -1,0 +1,94 @@
+{
+  "id": "choir_zealot",
+  "output": "assets/enemies/choir_zealot",
+  "cell": [
+    200,
+    112
+  ],
+  "anchor": [
+    80,
+    104
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "choir_zealot_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "thrust",
+            "frames": 7,
+            "fps": 11
+          }
+        ],
+        [
+          {
+            "name": "pulse",
+            "frames": 6,
+            "fps": 9
+          }
+        ]
+      ]
+    },
+    {
+      "file": "choir_zealot_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 4,
+            "fps": 8
+          }
+        ]
+      ]
+    }
+  ]
+}

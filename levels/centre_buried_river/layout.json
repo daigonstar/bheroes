@@ -1,0 +1,45 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-900,"w":64,"h":1100},
+    {"id":"wall_right","kind":"wall","x":2400,"y":-900,"w":64,"h":1100},
+    {"id":"bed","kind":"river_bed","x":0,"y":0,"w":2400,"h":200},
+    {"id":"block_1","kind":"drain_block","x":480,"y":-44,"w":90,"h":44},
+    {"id":"pipe_1","kind":"pipe","x":860,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_2","kind":"pipe","x":1020,"y":-108,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_3","kind":"pipe","x":860,"y":-162,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_4","kind":"pipe","x":1020,"y":-216,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_5","kind":"pipe","x":860,"y":-270,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_6","kind":"pipe","x":1020,"y":-324,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_7","kind":"pipe","x":860,"y":-378,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_8","kind":"pipe","x":1020,"y":-432,"w":130,"h":8,"one_way":true},
+    {"id":"culvert","kind":"culvert","x":1190,"y":-486,"w":620,"h":16},
+    {"id":"drop_1","kind":"pipe","x":1850,"y":-432,"w":120,"h":8,"one_way":true},
+    {"id":"drop_2","kind":"pipe","x":1990,"y":-378,"w":130,"h":8,"one_way":true},
+    {"id":"low_1","kind":"pipe","x":1500,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"low_2","kind":"pipe","x":1660,"y":-108,"w":150,"h":8,"one_way":true},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-900,"w":2400,"h":160}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":780,"spawn":[820,0]},
+    {"x":1210,"spawn":[1250,-486]},
+    {"x":2060,"spawn":[2100,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"hatch_end","x":130,"y":0,"style":"hatch","label":"UP TO THE INTERCHANGE","inside":false},
+    {"id":"plaza_ladder","x":2220,"y":0,"style":"hatch","label":"LADDER TO THE PLAZA","inside":false}
+  ],
+  "exits": [
+    {"id":"aqueduct","x":2330,"y":0,"ward":"aqueduct"}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-740,"w":2400,"h":840}
+  ],
+  "lore": [
+    {"id":"lore_survey","lore_id":"centre_river_survey","x":400,"y":0}
+  ]
+}

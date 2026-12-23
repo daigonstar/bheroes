@@ -1,0 +1,57 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-1260,"w":64,"h":1370},
+    {"id":"wall_right","kind":"wall","x":1800,"y":-1260,"w":64,"h":1370},
+    {"id":"floor","kind":"pump_floor","x":0,"y":0,"w":1800,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-1230,"w":1800,"h":130},
+    {"id":"top_landing","kind":"landing","x":0,"y":-860,"w":380,"h":60},
+    {"id":"tier_1","kind":"tier","x":420,"y":-54,"w":180,"h":8,"one_way":true},
+    {"id":"tier_2","kind":"tier","x":650,"y":-108,"w":180,"h":8,"one_way":true},
+    {"id":"tier_3","kind":"tier","x":420,"y":-162,"w":180,"h":8,"one_way":true},
+    {"id":"tier_4","kind":"tier","x":650,"y":-216,"w":180,"h":8,"one_way":true},
+    {"id":"tier_5","kind":"tier","x":420,"y":-270,"w":180,"h":8,"one_way":true},
+    {"id":"tier_6","kind":"tier","x":650,"y":-324,"w":180,"h":8,"one_way":true},
+    {"id":"tier_7","kind":"tier","x":420,"y":-378,"w":180,"h":8,"one_way":true},
+    {"id":"tier_8","kind":"tier","x":650,"y":-432,"w":180,"h":8,"one_way":true},
+    {"id":"tier_9","kind":"tier","x":420,"y":-486,"w":180,"h":8,"one_way":true},
+    {"id":"tier_10","kind":"tier","x":650,"y":-540,"w":180,"h":8,"one_way":true},
+    {"id":"tier_11","kind":"tier","x":420,"y":-594,"w":180,"h":8,"one_way":true},
+    {"id":"tier_12","kind":"tier","x":650,"y":-648,"w":180,"h":8,"one_way":true},
+    {"id":"tier_13","kind":"tier","x":420,"y":-702,"w":180,"h":8,"one_way":true},
+    {"id":"tier_14","kind":"tier","x":650,"y":-756,"w":180,"h":8,"one_way":true},
+    {"id":"tier_15","kind":"tier","x":420,"y":-810,"w":180,"h":8,"one_way":true},
+    {"id":"pipe_walk_1","kind":"pipe_walk","x":880,"y":-216,"w":380,"h":12,"one_way":true},
+    {"id":"pipe_walk_2","kind":"pipe_walk","x":880,"y":-432,"w":380,"h":12,"one_way":true},
+    {"id":"pipe_walk_3","kind":"pipe_walk","x":880,"y":-648,"w":380,"h":12,"one_way":true},
+    {"id":"star_ledge","kind":"pipe_walk","x":1560,"y":-756,"w":150,"h":12,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":80,"spawn":[120,-860]},
+    {"x":260,"spawn":[300,0]},
+    {"x":460,"spawn":[500,-270]},
+    {"x":700,"spawn":[740,-540]},
+    {"x":1600,"spawn":[1640,0]}
+  ],
+  "zones": [],
+  "hazards": [
+    {"id":"pipe_arc","x":960,"y":-432,"w":90,"h":26}
+  ],
+  "ambushes": [
+    {"id":"pump_fight","left":860,"right":1500,"trigger_x":990,"floor":0}
+  ],
+  "doors": [
+    {"id":"hall_hatch","x":60,"y":-860,"style":"hatch","label":"THE DROWNED PLATFORM","inside":false},
+    {"id":"concourse_hatch","x":180,"y":-860,"style":"door","label":"THE DRY CONCOURSE","inside":false},
+    {"id":"halt_tunnel","x":1720,"y":0,"style":"door","label":"MERIDIAN HALT","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-1060,"w":1800,"h":1170}
+  ],
+  "lore": [
+    {"id":"lore_pump_log","lore_id":"metro_pump_log","x":240,"y":-860},
+    {"id":"lore_drain","lore_id":"metro_deep_drain","x":1570,"y":0}
+  ]
+}

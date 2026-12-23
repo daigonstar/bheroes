@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_observer"
+title = "Observation File 19"
+location = "Neon Heights"
+category = "Archon Surveillance"
+body = "Camera 4,118. Subjects R and C remain first priority, all hours, all wards. Others in the group: log only. Do not approach. Do not explain why to field staff. Signed at the top of the building."
+accent = Color(0.75, 0.5, 1, 1)

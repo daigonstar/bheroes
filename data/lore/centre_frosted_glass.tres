@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_frosted_glass"
+title = "Glazier's Invoice"
+location = "The High Platform"
+category = "Letter"
+body = "To frosting 96 carriage windows, lower half, at the residents' request. We asked if you'd like the top half done as well. You said no, you like the sky."
+accent = Color(0.7, 0.85, 1, 1)

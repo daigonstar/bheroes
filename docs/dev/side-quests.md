@@ -55,6 +55,8 @@ The three tall areas are in `scenes/areas/cinder_heights.tscn`:
 Cinder Ward has 15 collectables: six name tags, six old postcards (two in each
 tall area) and three Ember Cores.
 
+The Flooded Metro's five are in [metro.md](metro.md#side-quests). The City Centre's seven are in [city-centre.md](city-centre.md#side-quests).
+
 ## Add a side quest
 
 1. **The quest.** In the FileSystem dock, right-click `data/quests/` →
@@ -70,6 +72,10 @@ tall area) and three Ember Cores.
    Id**. Write what they say in **Offer**, **Remind**, **Finish** and
    **After**, one line each as `NAME: words`. For a Hollow who wakes up, point
    **Hollow** at their node.
+   Two extras for longer stories: **Also Done** names another quest, and if
+   that one is finished too, the lines in **Finish Extra** are added. **Finish
+   Only** is for a quest that starts in one place and ends in another: that
+   giver does nothing until every step is done.
 5. Play the stage. The quest shows in the pause menu under **Side quests**.
 
 ## Add a collectable
@@ -78,6 +84,9 @@ tall area) and three Ember Cores.
    **Kind** is a keepsake (one of a set), an Ember Core (+10 max HP for the
    whole crew, for good) or a memory (needed by a quest, not counted).
 2. Add a `KeepsakePickup` to the stage and type the id into **Collectable Id**.
+
+**Appears After** keeps one hidden until a mark has been left, e.g. until
+someone has told you about it.
 
 Keep Ember Cores to about three in a ward, or the crew gets too tough.
 

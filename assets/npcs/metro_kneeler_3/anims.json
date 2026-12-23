@@ -1,0 +1,17 @@
+{
+  "id": "metro_kneeler_3",
+  "source": "stand-in (tools/make_metro_people.py)",
+  "sheet": "sheet.png",
+  "cell_w": 48,
+  "cell_h": 60,
+  "anchor_x": 22,
+  "anchor_y": 56,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 8,
+      "fps": 5,
+      "loop": true
+    }
+  }
+}

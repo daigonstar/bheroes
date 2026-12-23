@@ -9,6 +9,7 @@ extends Node2D
 ##   Stations/  HubStation nodes: things to use
 ##   People/    HubNpc nodes
 ##   Secrets/   SecretCover nodes
+##   Props/     HubProp nodes: small 2D things standing in the rooms
 ##   Decor/     your own 2D sprites
 ## Saving the scene writes levels/hub_safehouse/layout.json, which
 ## tools/blender/build_hub.py builds the 3D rooms from. 40 pixels = 1 metre.
@@ -60,6 +61,8 @@ func _ready() -> void:
 	_setup_rain()
 	for npc: HubNpc in $People.get_children():
 		npc.build($Set3D)
+	for prop: HubProp in $Props.get_children():
+		prop.build($Set3D)
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
 	panel.closed.connect(_on_panel_closed)
@@ -223,6 +226,7 @@ func _shop_rows() -> Array[Dictionary]:
 
 func buy(id: StringName) -> void:
 	if Party.buy(id):
+		($People/Subaru as HubNpc).act(&"serve")
 		panel.notice("Sold. %d credits left." % Party.credits)
 		Saves.request()
 

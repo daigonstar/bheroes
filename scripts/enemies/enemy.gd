@@ -19,6 +19,8 @@ const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
 const GRAVITY := 1000.0
 const AEGIS_COLOR := Color(0.35, 0.95, 1.0)
 const UNBLOCKABLE_COLOR := Color(1.0, 0.25, 0.2)
+## With Astral Sight, a hit while an enemy is winding up does this much more.
+const STAR_DAMAGE := 1.3
 ## Attackers closer than this (px, sideways) count as straight above.
 const AEGIS_DEAD_ZONE := 6.0
 ## Animations a placeholder sheet may lack, and what to play instead.
@@ -330,6 +332,9 @@ func take_hit(hit: HitInfo) -> bool:
 	var damage := hit.damage
 	if state == State.STAGGER:
 		damage = roundi(damage * stagger_damage_scale)
+	elif star_shows():
+		damage = roundi(damage * STAR_DAMAGE)
+		GameFeel.spark(get_parent(), global_position + _star_point(), AstralSight.STAR, 12)
 	hp = maxi(hp - damage, 0)
 	_flash = 1.0
 	_flash_color = Color.WHITE
@@ -498,6 +503,10 @@ func _play(anim: StringName, restart := false) -> void:
 	if sprite.sprite_frames == null:
 		return
 	var a := _resolve(anim)
+	var frames := sprite.sprite_frames
+	if not restart and sprite.animation == a and not sprite.is_playing() \
+			and not frames.get_animation_loop(a) and sprite.frame == frames.get_frame_count(a) - 1:
+		return  # played through once: hold the last frame
 	if restart or sprite.animation != a or not sprite.is_playing():
 		sprite.play(a)
 		if restart:
@@ -515,8 +524,19 @@ func _top_y() -> float:
 func _draw() -> void:
 	if aegis_max > 0 and state != State.DEAD and (aegis_up() or _aegis_glow > 0.0):
 		_draw_aegis()
+	if star_shows():
+		AstralSight.draw_star(self, _star_point(), 7.0 + 2.0 * sin(_state_time * 20.0))
 	if Combat.debug_draw and _debug_rect.has_area():
 		draw_rect(Rect2(_debug_rect.position - global_position, _debug_rect.size), Color(0.2, 0.8, 1, 0.5))
+
+
+## The weak point Astral Sight shows: open for as long as the enemy winds up.
+func star_shows() -> bool:
+	return state == State.WINDUP and AstralSight.awake()
+
+
+func _star_point() -> Vector2:
+	return Vector2(0, -_top_y() * 0.62)
 
 
 ## A hexagonal Phase-Weave field: a curved wall in front, or a full shell.

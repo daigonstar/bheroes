@@ -1,0 +1,31 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-700,"w":64,"h":900},
+    {"id":"wall_right","kind":"wall","x":2140,"y":-700,"w":40,"h":900},
+    {"id":"floor","kind":"floor","x":0,"y":0,"w":2140,"h":200},
+    {"id":"room_floor","kind":"floor","x":2180,"y":0,"w":680,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-700,"w":2860,"h":440},
+    {"id":"gallery_1","kind":"gallery","x":860,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"gallery_2","kind":"gallery","x":1030,"y":-108,"w":130,"h":8,"one_way":true},
+    {"id":"gallery_3","kind":"gallery","x":1210,"y":-162,"w":240,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":940,"spawn":[980,0]},
+    {"x":1520,"spawn":[1560,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"ward_door","x":140,"y":0,"style":"door","label":"WARD ZERO","inside":false},
+    {"id":"service_lift","x":1980,"y":0,"style":"door","label":"SERVICE LIFT TO THE PLAZA","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-260,"w":2140,"h":360}
+  ],
+  "lore": [
+    {"id":"lore_memo","lore_id":"centre_staff_memo","x":1540,"y":0}
+  ]
+}

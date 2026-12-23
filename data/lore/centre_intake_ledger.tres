@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_intake_ledger"
+title = "Intake Ledger"
+location = "Intake Bay"
+category = "Clinic Record"
+body = "MERIDIAN, 21:40. Received 212. Condition: quiet. Names: not supplied. Note to drivers: use the rear bay. Visitors at the front have asked about the trucks."
+accent = Color(0.7, 0.85, 1, 1)

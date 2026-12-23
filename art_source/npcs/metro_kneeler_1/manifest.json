@@ -1,0 +1,33 @@
+{
+  "id": "metro_kneeler_1",
+  "output": "assets/npcs/metro_kneeler_1",
+  "cell": [
+    96,
+    72
+  ],
+  "anchor": [
+    44,
+    66
+  ],
+  "height": 46,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "metro_kneeler_1.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 8,
+            "fps": 5,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

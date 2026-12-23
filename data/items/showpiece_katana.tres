@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"showpiece_katana"
+display_name = "Showpiece"
+description = "A display sword from a shop window on the crossing. Somebody had been keeping it sharp."
+slot = 0
+hero_id = &"renji"
+icon_color = Color(0.75, 0.92, 1, 1)
+attack = 11
+blade_tint = Color(0.7, 0.9, 1, 0.6)

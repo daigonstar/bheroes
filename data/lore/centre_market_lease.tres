@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_market_lease"
+title = "Notice on the Shutter"
+location = "The night market"
+category = "Public Notice"
+body = "CLOSED FOR REFURBISHMENT. Underneath, in pencil: knock at the drinks machine. Underneath that, in ink: stop writing it down."
+accent = Color(1, 0.8, 0.45, 1)

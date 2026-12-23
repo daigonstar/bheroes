@@ -9,10 +9,15 @@ const HUB := "res://scenes/hub/safehouse.tscn"
 ## Things in data/ for a later chapter: list their ids here until they're placed.
 const NOT_PLACED_YET: Array[StringName] = []
 
+## Side quests with steps in more than one ward.
+const QUESTS_ACROSS_WARDS: Array[StringName] = [&"centre_all_wards"]
+
 var failures: Array[String] = []
 var lore_placed := {}
 var items_placed := {}
 var tracks := {}
+var marks_anywhere := {}  # every mark something in the game can leave
+var needs_elsewhere := {}  # a quest step that's done in another ward -> its quest
 
 
 func _ready() -> void:
@@ -56,12 +61,13 @@ func check_stage(mission: MissionData) -> void:
 		enemy.process_mode = Node.PROCESS_MODE_DISABLED
 		(enemy as Node2D).position.y -= 5000.0
 
-	# Doors. Bolted ones are opened first; side_areas_test covers the bolt.
+	# Doors. Bolted and locked ones are opened first; side_areas_test covers the bolt.
 	var areas := {}
 	var doors := get_tree().get_nodes_in_group(&"cinder_door")
 	for door: BuildingDoor in doors:
 		if door.opens_from_other_side != &"":
 			Party.mark(door.opens_from_other_side)
+		Party.mark(door.locked_until)
 	for door: BuildingDoor in doors:
 		var name := String(level.get_path_to(door))
 		var dest := door.target_door()
@@ -92,6 +98,7 @@ func check_stage(mission: MissionData) -> void:
 	# Quests and collectables.
 	var marks := {}
 	gather(level, marks)
+	marks_anywhere.merge(marks)
 	var givers := {}
 	for giver: QuestGiver in get_tree().get_nodes_in_group(&"quest_giver"):
 		givers[giver.quest_id] = giver
@@ -99,9 +106,12 @@ func check_stage(mission: MissionData) -> void:
 		if quest.ward != mission.id:
 			continue
 		var missing: Array[StringName] = []
+		var away := quest.id in QUESTS_ACROSS_WARDS
 		for step in quest.steps:
 			for need in step.needs:
-				if not marks.has(need):
+				if not marks.has(need) and away:
+					needs_elsewhere[need] = quest.title
+				elif not marks.has(need):
 					missing.append(need)
 		check(givers.has(quest.id) and missing.is_empty(), "\"%s\" can be started and finished %s" % [quest.title, missing if missing else ""])
 		check(quest.reward_item == &"" or Party.get_item(quest.reward_item) != null, "...and its reward exists")
@@ -159,31 +169,34 @@ func wait_for_scene(path: String) -> bool:
 	return false
 
 
-## The road between the stages, the way a player presses it.
+## The road between the stages, the way a player presses it: each stage leads on
+## to its Next Stage, or back to the bunker if that one isn't in the game yet.
+## A stage that nothing leads to yet is opened from the bunker's map.
 func check_road() -> void:
 	print("From stage to stage")
 	Party.reset()
 	var missions := MissionData.all()
+	var titles := {}
+	for m in missions:
+		titles[m.scene] = m.title
 	get_tree().change_scene_to_file(missions[0].scene)
 	check(await wait_for_scene(missions[0].scene), "New Game's stage opens")
 	Party.credits = 77
-	var level := get_tree().current_scene as CinderWardLevel
-	level._on_relay_entered(level.hero)
-	await get_tree().create_timer(1.2).timeout
-	await press(&"ui_accept")
-	check(await wait_for_scene(missions[1].scene), "clearing Cinder Ward leads on to Ward-7")
-	level = get_tree().current_scene as CinderWardLevel
-	check(Party.credits == 77, "money and gear come along")
-	level._on_relay_entered(level.hero)
-	await get_tree().create_timer(1.2).timeout
-	await press(&"ui_accept")
-	check(await wait_for_scene(missions[2].scene), "clearing Ward-7 leads on to Dock 19")
-	level = get_tree().current_scene as CinderWardLevel
-	level._on_relay_entered(level.hero)
-	await get_tree().create_timer(1.2).timeout
-	await press(&"move_up")
-	check(await wait_for_scene(HUB), "clearing Dock 19 leads to the bunker")
-	for m: MissionData in missions.slice(0, 3):
+	for m in missions:
+		if get_tree().current_scene.scene_file_path != m.scene:
+			get_tree().change_scene_to_file(m.scene)
+			check(await wait_for_scene(m.scene), "%s opens" % m.title)
+		check(Party.credits == 77, "money and gear are still there in %s" % m.title)
+		var level := get_tree().current_scene as CinderWardLevel
+		var onward := level.next_stage if titles.has(level.next_stage) else HUB
+		level._on_relay_entered(level.hero)
+		await get_tree().create_timer(1.2).timeout
+		await press(&"move_up" if onward == HUB else &"ui_accept")
+		check(await wait_for_scene(onward), "clearing %s leads to %s" % [m.title, titles.get(onward, "the bunker")])
+	if get_tree().current_scene.scene_file_path != HUB:
+		get_tree().change_scene_to_file(HUB)
+		await wait_for_scene(HUB)
+	for m in missions:
 		check(Party.cleared_missions.has(m.id), "the bunker knows %s is cleared" % m.title)
 	for m in missions:
 		await frames(5)
@@ -208,6 +221,8 @@ func _run() -> void:
 			items_placed[enemy.drop_item] = true
 		enemy.free()
 	print("Things to find")
+	for need: StringName in needs_elsewhere:
+		check(marks_anywhere.has(need), "%s, for \"%s\", is in one of the other wards" % [need, needs_elsewhere[need]])
 	for id: StringName in Party.lore_items:
 		if not lore_placed.has(id) and not NOT_PLACED_YET.has(id):
 			check(false, "lore entry %s is somewhere in the game" % id)

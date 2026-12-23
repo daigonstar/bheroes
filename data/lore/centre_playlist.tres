@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_playlist"
+title = "Tonight's Playlist"
+location = "Dead Air"
+category = "Note"
+body = "1. The harbour bell, recorded by accident. 2. Someone's gran, singing. 3. Rain on Lantern Row, eleven minutes. 4. The nine o'clock address, backwards. 5. The gran again, by request."
+accent = Color(0.75, 0.5, 1, 1)

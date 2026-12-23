@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear the Choir off the pump floor"
+needs = Array[StringName]([&"metro_pump_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Open the three pump valves, lowest first"
+needs = Array[StringName]([&"metro_valve_1", &"metro_valve_2", &"metro_valve_3"])
+
+[resource]
+script = ExtResource("1")
+id = &"metro_low_water"
+title = "Low Water"
+ward = &"flooded_metro"
+giver = "Pell, a pump hand"
+place = "The Pump Rooms"
+summary = "Three pumps keep the Dry Concourse dry. Two have stopped and the Choir likes it that way."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"stillwater_katana"
+reward_credits = 120
+reward_xp = 180
+ending = "The water is back at the second rung. On the Drowned Platform, things are showing that nobody has seen for years."

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/mission_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"city_centre"
+title = "The cure"
+place = "Hikari Crossing to the back of the Cure Clinic"
+briefing = "Follow the patients from Dock 19 to the clinic, and show the city what happens to them."
+scene = "res://scenes/levels/city_centre.tscn"
+order = 45

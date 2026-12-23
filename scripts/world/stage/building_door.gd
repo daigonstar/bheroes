@@ -25,6 +25,11 @@ signal entered(door: BuildingDoor, target: BuildingDoor)
 ## the lock a name; opening it leaves that mark, so it stays open.
 @export var opens_from_other_side: StringName = &""
 
+## Locked until this quest is done or this mark has been left (someone gives the
+## crew the key). Empty: no lock.
+@export var locked_until: StringName = &""
+@export var locked_label := "LOCKED"
+
 var _hero_inside := false
 var _hero: HeroController
 var _cooldown := 0.0
@@ -78,6 +83,10 @@ func bolted() -> bool:
 	return opens_from_other_side != &"" and not Engine.is_editor_hint() and not Party.has_mark(opens_from_other_side)
 
 
+func locked() -> bool:
+	return locked_until != &"" and not Engine.is_editor_hint() and not Party.has_mark(locked_until) and not Party.quests_done.has(locked_until)
+
+
 func target_door() -> BuildingDoor:
 	if target_path.is_empty():
 		return null
@@ -89,7 +98,7 @@ func travel(hero: HeroController) -> bool:
 	var dest := target_door()
 	if dest == null or hero == null:
 		return false
-	if bolted():
+	if bolted() or locked():
 		Sfx.play_at(&"ui_back", global_position)
 		return false
 	if dest.bolted():
@@ -129,7 +138,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-12.0, -2.0, 24.0, 2.0), Color(accent.r, accent.g, accent.b, alpha))
 	if _hero_inside or Engine.is_editor_hint():
 		var font := ThemeDB.fallback_font
-		var label := "BOLTED FROM THE OTHER SIDE" if bolted() else self.label
+		var label := "BOLTED FROM THE OTHER SIDE" if bolted() else locked_label if locked() else self.label
 		var text_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		var box_w: float = 20.0 + text_width + 14.0
 		var prompt_y := -78.0

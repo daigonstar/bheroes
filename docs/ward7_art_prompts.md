@@ -10,7 +10,7 @@ What Ward-7 still needs from you. The stage is playable now with stand-ins from 
 | Kuro (arrival only) | `kuro` | 72 px | 1 | 20 | `kuro.png` |
 | Volt (arrival only) | `volt` | 72 px | 1 | 20 | `volt.png` |
 
-Two environment sheets are at the end. Moving platforms, the rail-lance on the mast and the whole set are 3D and need nothing.
+The two environment sheets at the end are done: they are in `art_source/ward7/` and `tools/slice_ward7.py` cuts them up. Moving platforms, the rail-lance on the mast and the whole set are 3D and need nothing.
 
 ## How to run them
 

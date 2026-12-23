@@ -2,7 +2,7 @@
 
 Everything 2D the first hub needs: `scenes/hub/safehouse.tscn`, the crew's underground bunker below Cinder-Ward, with Subaru's noodle shop inside it. The rooms and furniture are already 3D models. These sheets put your art **on** them (1 and 2), **in front** of them (3), and **people** in them (4 to 12). The last two are for the city map screen (13 and 14).
 
-The game runs without any of them: stand-in textures, a grey silhouette for Subaru, a simple drawn stand-in for Lantern, plain shapes on the city map, and Renji and Sakura borrow a pose from their fighting sheets.
+The game runs without any of them: plain shapes on the city map, and Renji and Sakura borrow a pose from their fighting sheets.
 
 ## What to make, in order
 
@@ -26,13 +26,13 @@ The game runs without any of them: stand-in textures, a grey silhouette for Suba
 | 15 | `hub_rooms` | 4 pictures for the barracks, washroom and hidden room | `art_source/hub/hub_rooms.png` | `python3 tools/slice_hub.py` |
 | 16 | `hub_props_2` | 14 loose props for those rooms | `art_source/hub/hub_props_2.png` | `python3 tools/slice_hub.py` |
 
-**Start with 4, `subaru`, and 12, `lantern`**: they're the most visible gaps. 10 and 11 can wait until Kuro and Volt join the crew.
+**Done and in the game (23 December 2026):** 1, 2, 3, 4 `subaru`, 12 `lantern`, 15 and 16. Next most visible: 5 and 6, Sakura and Renji at home. 10 and 11 can wait until Kuro and Volt join the crew.
 
 ## How to run them
 
 1. Attach the reference images listed above each prompt, then paste the whole prompt. Each one is complete, with no separate style block to add.
 2. Save the PNG with the name in the table, then run the command beside it from the project folder.
-3. Open Godot once so it imports the new files, and press F6 in the hub scene. Textures and people appear by themselves. Props go in by hand: drag them from `assets/decor/hub/` onto the **Decor** node ([guide](dev/hub.md)).
+3. Open Godot once so it imports the new files, and press F6 in the hub scene. Textures and people appear by themselves. Props go in by hand: give each one to a node under **Props** ([guide](dev/hub.md)).
 4. If one row or piece comes out wrong, ask for just that one again with the good sheet attached.
 
 **Keep out of these pictures** (Season 1 spoilers): Lantern's face or bare hands, anyone called Voss, and any sign of what happens to Ignis or Chrono later. Until Episode 7, Lantern is always hooded, masked and gloved.
@@ -108,7 +108,7 @@ BACKGROUND AND TECHNICAL RULES:
 - Every prop is one connected piece. No people, no text, numbers, labels, floors or ground shadows.
 ```
 
-Names and heights in game pixels, in reading order: `counter_bowls` (24), `sauce_caddy` (24), `hanging_ladles` (40), `steam_basket` (28), `lucky_cat` (24), `floor_cushion` (14), `takeout_boxes` (22), `boots_pair` (18), `umbrella_stand` (44), `ammo_case` (24), `potted_plant` (44), `hanging_plant` (40), `floor_lamp` (72), `punch_bag` (80), `cable_coil` (18), `foreground_pipes` (40), `foreground_crates` (56), `foreground_beam` (30).
+Names and heights in game pixels, in reading order: `counter_bowls` (14), `sauce_caddy` (13), `hanging_ladles` (26), `steam_basket` (15), `lucky_cat` (18), `floor_cushion` (13), `takeout_boxes` (15), `boots_pair` (13), `umbrella_stand` (36), `ammo_case` (20), `potted_plant` (34), `hanging_plant` (40), `floor_lamp` (60), `punch_bag` (60), `cable_coil` (11), `foreground_pipes` (40), `foreground_crates` (56), `foreground_beam` (30).
 
 ---
 
@@ -440,7 +440,7 @@ Names, in reading order: `bath_mural`, `rota_board`, `runner_photos`, `shower_cu
 
 ## 16. `hub_props_2`: loose props for the new rooms
 
-Like sheet 3: drag them onto `Decor` in the scene. The last one is for the very front, so it's almost black.
+Like sheet 3: give each one to a node under `Props`. The last one is for the very front, so it's almost black.
 
 Attach: your finished `hub_props.png` if you have it, otherwise the `art_source/tilesets/cinder_ward/` street sheet.
 
@@ -461,7 +461,7 @@ BACKGROUND AND TECHNICAL RULES:
 - Every prop is one connected piece. No people, no text, numbers, labels, floors or ground shadows.
 ```
 
-Names and heights in game pixels, in reading order: `bath_stool` (14), `bath_bucket` (16), `towel_pile` (18), `rubber_duck` (10), `slippers_pair` (8), `laundry_basket` (26), `kit_bag` (24), `guitar` (44), `card_game` (10), `tin_radio` (16), `mop_and_pail` (56), `fire_bucket` (20), `candle_jars` (14), `foreground_bunk` (60).
+Names and heights in game pixels, in reading order: `bath_stool` (14), `bath_bucket` (12), `towel_pile` (12), `rubber_duck` (7), `slippers_pair` (7), `laundry_basket` (20), `kit_bag` (24), `guitar` (42), `card_game` (9), `tin_radio` (14), `mop_and_pail` (52), `fire_bucket` (18), `candle_jars` (11), `foreground_bunk` (60).
 
 ---
 

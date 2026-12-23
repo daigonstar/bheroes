@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"donors_pin"
+display_name = "Donor's Pin"
+description = "A gold leaf from the Garden Circle. He asked for it to be put to use."
+slot = 3
+icon_color = Color(1, 0.82, 0.4, 1)
+defense = 3
+max_hp = 20

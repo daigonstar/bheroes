@@ -1,0 +1,161 @@
+{
+  "id": "clinic_director",
+  "output": "assets/enemies/clinic_director",
+  "cell": [
+    176,
+    112
+  ],
+  "anchor": [
+    88,
+    108
+  ],
+  "height": 76,
+  "colours": 96,
+  "effect_mode": "magenta",
+  "effect_palette_weight": 3,
+  "sheets": [
+    {
+      "file": "clinic_director_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "baton_1",
+            "frames": 5,
+            "fps": 16
+          }
+        ]
+      ]
+    },
+    {
+      "file": "clinic_director_02.png",
+      "ref": [
+        1,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "baton_3",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "shield_bash",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "shock_slam_windup",
+            "frames": 2,
+            "fps": 4
+          },
+          {
+            "name": "shock_slam",
+            "frames": 6,
+            "fps": 11
+          }
+        ],
+        [
+          {
+            "name": "sidearm",
+            "frames": 6,
+            "fps": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "clinic_director_03.png",
+      "ref": [
+        0,
+        7
+      ],
+      "rows": [
+        [
+          {
+            "name": "overcharge_windup",
+            "frames": 4,
+            "fps": 4
+          },
+          {
+            "name": "overcharge",
+            "frames": 4,
+            "fps": 6
+          }
+        ]
+      ]
+    },
+    {
+      "file": "clinic_director_04_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 5,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

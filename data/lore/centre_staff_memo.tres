@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_staff_memo"
+title = "Staff Memo"
+location = "Recovery"
+category = "Clinic Record"
+body = "Please stop reading the name cards aloud on rounds. Bed nine answered. It took two of us to settle her, and the row was down for an hour."
+accent = Color(0.7, 0.85, 1, 1)

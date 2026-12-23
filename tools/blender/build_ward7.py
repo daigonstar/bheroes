@@ -69,6 +69,21 @@ def edge(b, piece, x0, x1, z0, z1, y, col=WHITE):
     strip(b, piece, x0, x1, z0, z1, y, scale=depth_scale(y), col=col)
 
 
+def mast(b, x, z0, z1, y, col=STEEL):
+    """A crane or lamp tower from z0 to z1, its top section cut off to fit."""
+    w, h = cw.piece_size("lattice_tower")
+    s = depth_scale(y)
+    while z0 < z1 - 0.01:
+        part = min(h, (z1 - z0) / (TEXEL_M * s))
+        cw.card_at(b, "lattice_tower", x, z0, y, scale=s, col=col, src=(0.0, h - part, w, h))
+        z0 += part * TEXEL_M * s
+
+
+def girder(b, x0, x1, z, y, col=STEEL):
+    """A long braced beam, cut off where it ends."""
+    row(b, ("lattice_girder",), x0, x1, z, y, col=col)
+
+
 def sign(b, piece, cx, zb, y, light_hex):
     cw.sign(b, piece, cx, zb, y, light_hex, depth_scale(y))
 
@@ -249,8 +264,8 @@ def dress_tenements(b, layout):
                                ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 53.0, 0.0, 1.8), ("smoke_vent", 63.6, 0.0, 2.0),
                                ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
         place(b, piece, x, z, y, col=STEEL)
-    for x, z in ((18.6, 1.7), (37.0, 2.4), (65.0, 1.7)):
-        place(b, "laundry", x, z, 1.9, col=(0.42, 0.38, 0.44))
+    for x, z in ((18.6, 0.0), (38.2, 0.7), (65.0, 0.0)):
+        place(b, "laundry_poles", x, z, 1.9, col=(0.55, 0.51, 0.56))
     # Work lamps on poles: these light the hero, not just the walls.
     for x, z in ((3.0, 0.0), (10.2, 0.0), (21.0, 0.0), (28.6, 0.7), (45.0, 0.7), (54.6, 0.0), (62.2, 0.0), (71.0, 0.0)):
         work_lamp(b, x, z, AMBER)
@@ -285,15 +300,11 @@ def dress_cranes(b, layout):
             ladder_down(b, X(d["x"]), Z(d["y"]))
     for x in (78.0, 104.0, 126.0):
         for y, dx, col in ((5.0, 0.0, STEEL), (7.0, 0.8, (0.36, 0.33, 0.38))):
-            z = -12.0
-            while z < 16.0:
-                z += place(b, "lattice_tower", x + dx, z, y, col=col)[1]
+            mast(b, x + dx, -12.0, 16.0, y, col)
         b.box(x - 1.6, x + 1.6, 4.4, 7.2, 16.0, 17.8, WARM, "tex_wall_rust")
         b.box(x - 1.2, x + 1.2, 4.34, 4.4, 16.5, 17.3, C["n_sodium"], "neon")
         b.lamp(x, 3.0, 6.0, AMBER, 9.0, 1.8)
-    x = 75.0
-    while x < 131.0:
-        x += place(b, "lattice_girder", x + 3.36, 11.0, 4.8, col=STEEL)[0]
+    girder(b, 75.0, 131.0, 11.0, 4.8)
     # Blocks down in the canyon: their roofs stay under the route, their windows fill the drop.
     for i, (x0, x1, y, top) in enumerate(((75.6, 86.0, 7.0, -3.2), (87.5, 97.0, 9.0, -2.2), (98.5, 110.0, 6.5, -3.6),
                                           (111.0, 120.0, 9.5, -2.4), (121.0, 130.4, 7.0, -3.4))):
@@ -319,13 +330,14 @@ def dress_slaughter_roof(b, layout):
         b.cyl((sx, 9.0, z + 6.0), 1.2, 13.0, "z", (0.40, 0.33, 0.34), 10, "tex_wall_rust")
         b.box(sx - 1.3, sx + 1.3, 7.7, 10.3, z + 9.0, z + 9.4, C["n_red"], "neon")
         b.lamp(sx, 6.0, z + 8.0, RED, 9.0, 1.6)
-    sign(b, "sign_ox", 146.4, z + 3.6, 2.4, AMBER)
+    for x in (145.4, 147.4):  # the ox stands on two posts
+        b.box(x - 0.08, x + 0.08, 2.5, 2.66, z, z + 4.6, C["steel_dk"], "tex_metal")
+    sign(b, "sign_ox", 146.4, z + 1.9, 2.4, AMBER)
     for i, wx in enumerate((133.4, 140.6, 148.0, 155.4, 162.6)):
         work_lamp(b, wx, z, AMBER if i % 2 == 0 else RED)
     for light in layout.get("search_lights", []):
         x, zl = X(light["x"]), Z(light["y"])
-        for i in range(2):
-            place(b, "lattice_tower", x, z + i * tall("lattice_tower", 1.6), 1.6, col=STEEL)
+        mast(b, x, z, zl + 0.1, 1.6)
         b.box(x - 0.6, x + 0.6, -0.3, 1.8, zl + 0.1, zl + 0.3, BRIGHT, "tex_plat_beam")
         b.cyl((x, 0.0, zl + 0.05), 0.35, 0.5, "z", C["steel"], 8)
     place(b, "smoke_vent", 137.6, z, 1.8)
@@ -351,8 +363,8 @@ def dress_killing_floor(b, layout):
     x = 172.6
     while x < 214.0:
         if not 193.0 < x < 197.5:
-            place(b, "cold_slab" if int(x * 3) % 4 else "hook", x, zc - (3.9 if int(x * 3) % 4 else 2.5), 2.1,
-                    col=(0.42, 0.38, 0.42), flip=int(x) % 2 == 0)
+            piece = "cold_slab" if int(x * 3) % 4 else "hook"
+            place(b, piece, x, zc - 0.6 - tall(piece, 2.1), 2.1, col=(0.42, 0.38, 0.42), flip=int(x) % 2 == 0)
         x += 1.55
     ways_down = [X(d["x"]) for d in layout.get("doors", []) if X(d["x"]) > 166.0]  # to the Cold Store
     for x in [175.0, 187.0, 201.0] + ways_down:
@@ -371,22 +383,16 @@ def dress_killing_floor(b, layout):
 def dress_tower(b):
     x0, x1 = 217.0, 227.5
     b.box(x0, x1, 5.0, 5.4, Z(200), Z(-60), COOL, "tex_wall_rust")
-    z = Z(200)
-    while z < Z(-620):
-        for i in range(3):
-            place(b, "lattice_tower", x0 + 1.8 + i * 3.6, z, 2.1, col=STEEL)
-        z += tall("lattice_tower", 2.1)
-    z = Z(200)
-    while z < Z(-620):  # and a second row further back
-        for i in range(2):
-            place(b, "lattice_tower", x0 + 2.4 + i * 5.9, z, 4.9, col=(0.34, 0.29, 0.33))
-        z += tall("lattice_tower", 4.9)
+    for i in range(3):
+        mast(b, x0 + 1.8 + i * 3.6, Z(200), Z(-620), 2.1)
+    for i in range(2):  # and a second row further back
+        mast(b, x0 + 2.4 + i * 5.9, Z(200), Z(-620), 4.9, (0.34, 0.29, 0.33))
     for i, z in enumerate((Z(150), Z(50), Z(-60), Z(-170), Z(-280), Z(-390), Z(-500), Z(-600))):
         b.lamp(222.2, -0.6, z, (AMBER, RED)[i % 2], 6.5, 1.4)
         b.box(217.2, 217.3, 1.9, 2.0, z - 0.5, z + 0.5, hexcol((AMBER, RED)[i % 2]), "neon")
     sign(b, "sign_red_circuit", 226.3, Z(-250), 1.95, RED)
     sign(b, "sign_arrow", 224.6, Z(60), 1.95, RED)
-    sign(b, "relay_screen", 219.2, Z(180), 1.95, "3ff0ff")
+    sign(b, "relay_screen", 219.2, Z(200), 1.95, "3ff0ff")
 
 
 def dress_crown(b, layout):
@@ -396,17 +402,15 @@ def dress_crown(b, layout):
         place(b, "big_dish", x, z, y, col=(0.5, 0.48, 0.52))
         b.lamp(x, y - 2.5, z + 3.0, RED, 8.0, 1.6)
     for x in (229.5, 243.0, 256.0):
-        place(b, "lattice_tower", x, z, 5.0, col=STEEL)
-        place(b, "lattice_tower", x, z + tall("lattice_tower", 5.0), 5.0, col=STEEL)
-        place(b, "beacons_red", x, z + 2 * tall("lattice_tower", 5.0), 4.9, mode="glow")
+        mast(b, x, z, z + 11.0, 5.0)
+        place(b, "beacons_red", x, z + 11.0, 4.9, mode="glow")
     row(b, ("fence_barbed",), 228.4, 271.0, z, 2.4, col=(0.8, 0.75, 0.8))
     for i, x in enumerate((230.5, 236.0, 241.5, 247.0, 252.5, 258.0, 263.5, 269.0)):
         b.box(x - 0.08, x + 0.08, 1.5, 1.66, z, z + 2.8, C["steel_dk"])
         b.box(x - 0.3, x + 0.3, 1.3, 1.5, z + 2.7, z + 2.85, hexcol(AMBER if i % 2 else RED), "neon")
         b.lamp(x, -0.3, z + 2.3, AMBER if i % 2 else RED, 6.0, 1.2)
     cw.relay_mast(b, X(relay["x"]), z)
-    place(b, "relay_screen", X(relay["x"]) - 1.9, z + 0.7, 1.3, mode="glow")
-    b.box(X(relay["x"]) - 2.7, X(relay["x"]) - 1.1, 1.32, 1.8, z, z + 1.9, COOL, "tex_metal")
+    place(b, "relay_screen", X(relay["x"]) - 2.1, z, 1.3, mode="glow")
     for dx, piece, col in ((2.2, "coil_red", RED),):
         place(b, piece, X(relay["x"]) + dx, z, 1.4, mode="glow")
         b.lamp(X(relay["x"]) + dx, 0.4, z + 1.0, col, 5.5, 1.1)

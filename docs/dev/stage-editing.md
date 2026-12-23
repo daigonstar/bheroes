@@ -180,7 +180,8 @@ change it in the Inspector.
   glides from where you put it to the **dashed box**. **Travel** sets how far:
   `(300, 0)` is 300 px right, `(0, -150)` is 150 px up. **Travel Time** is
   seconds for one way and **Wait Time** is the stop at each end. **Style** picks
-  the 3D model. Its cables are part of the model, so nothing needs rebuilding.
+  the 3D model: `hoist`, `meat_rail`, `gondola` or `lift`. Its cables are part of
+  the model, so nothing needs rebuilding.
 - **Lasers (`Stage/Hazards`, `LaserGrid`)**: like `ArcHazard`, but a curtain
   from the floor up. Tick **Sealed** for lasers that never switch off and can't
   be passed.

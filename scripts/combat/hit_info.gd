@@ -14,3 +14,5 @@ var source: Node2D
 var breaks_aegis := false
 ## A grab or similar: goes through guard and parry.
 var unblockable := false
+## Super meter (Ember) this takes from a hero it lands on: the Glass Choir's pulses.
+var ember_drain := 0.0

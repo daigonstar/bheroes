@@ -45,6 +45,12 @@
     {"id":"row_gate","x":110,"y":0,"style":"door","label":"TENEMENT ROW","inside":false},
     {"id":"crane_ladder","x":3745,"y":-244,"style":"door","label":"UP TO THE CRANES","inside":false}
   ],
+  "exits": [
+    {"id":"freight_gate","x":4720,"y":0,"ward":"dock19"}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-760,"w":4800,"h":870}
+  ],
   "lore": [
     {"id":"lore_manifest","lore_id":"ward7_yard_manifest","x":1290,"y":0},
     {"id":"lore_dock_19","lore_id":"ward7_dock19_notice","x":4390,"y":0}

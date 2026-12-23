@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_house_rules"
+title = "Rules Of The Dry Concourse"
+location = "The Dry Concourse"
+category = "House Rules"
+body = "1. Boots off past the blue tiles. 2. Everyone takes a turn at the pumps. 3. If you hear singing, sing something else, louder. 4. Nobody goes to look for anybody alone. Rule 4 has been underlined so many times the paper has torn."
+accent = Color(0.93, 0.87, 0.7, 1)

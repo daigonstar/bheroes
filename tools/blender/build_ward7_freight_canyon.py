@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COOL, OUT_DIR, RED, ROOT, STEEL, WARM,  # noqa: E402
-                         catwalk, container, door_x, place, sign, work_lamp)
+                         catwalk, container, door_x, girder, mast, place, sign, work_lamp)
 from build_ward7_tenement_row import crates, doorway  # noqa: E402
 from build_ward7_tenement_row import solid as row_solid  # noqa: E402
 
@@ -62,9 +62,8 @@ def white_hand(b, x, z, y):
 
 
 def crane(b, x, y):
-    z = 0.0
-    while z < 18.0:
-        z += place(b, "lattice_tower", x, z, y, col=STEEL)[1]
+    z = 18.6
+    mast(b, x, 0.0, z, y)
     b.box(x - 1.5, x + 1.5, y - 0.4, y + 2.0, z, z + 1.8, WARM, "tex_wall_rust")
     b.box(x - 1.1, x + 1.1, y - 0.46, y - 0.4, z + 0.5, z + 1.3, C["n_sodium"], "neon")
     b.lamp(x, y - 2.0, 5.5, AMBER, 9.0, 1.6)
@@ -90,9 +89,7 @@ def dress(b, layout):
         i += 1
     for cx in (34.0, 66.0, 98.0):
         crane(b, cx, 2.9)
-    x = 33.0
-    while x < 100.0:  # the jib that carries the hoists
-        x += place(b, "lattice_girder", x + 3.36, 10.4, 3.0, col=STEEL)[0]
+    girder(b, 33.0, 101.0, 10.4, 3.0)  # the jib that carries the hoists
     # The operator's office, lit, before the open yard.
     b.box(33.2, 37.6, 2.2, 3.2, 0.0, 2.9, BRIGHT, "tex_wall_rust")
     b.box(33.0, 37.8, 1.9, 3.3, 2.9, 3.1, BRIGHT, "tex_slab")

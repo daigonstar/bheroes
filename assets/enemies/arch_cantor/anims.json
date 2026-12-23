@@ -1,0 +1,83 @@
+{
+  "id": "arch_cantor",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_boss_choir.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 226,
+  "cell_h": 130,
+  "anchor_x": 78,
+  "anchor_y": 128,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "toll_1": {
+      "row": 2,
+      "frames": 2,
+      "fps": 12,
+      "loop": false
+    },
+    "toll_2": {
+      "row": 3,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "procession": {
+      "row": 4,
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "shards": {
+      "row": 5,
+      "frames": 2,
+      "fps": 6,
+      "loop": false
+    },
+    "sink": {
+      "row": 6,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "rise": {
+      "row": 7,
+      "frames": 2,
+      "fps": 14,
+      "loop": false
+    },
+    "refrain": {
+      "row": 8,
+      "frames": 2,
+      "fps": 3,
+      "loop": true
+    },
+    "hurt": {
+      "row": 9,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 10,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 11,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

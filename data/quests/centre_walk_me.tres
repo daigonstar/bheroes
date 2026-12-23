@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Walk Chiyo across the crossing to the bench outside the clinic"
+needs = Array[StringName]([&"centre_chiyo_bench"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Get her plum cord back from the pawnshop in the Back Lanes"
+needs = Array[StringName]([&"centre_mem_cord"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Take the cord back to the bench"
+needs = Array[StringName]([&"centre_chiyo_called"])
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+text = "Find Chiyo inside the clinic, in Recovery"
+needs = Array[StringName]([&"centre_chiyo_gone"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_walk_me"
+title = "Walk Me to the Door"
+ward = &"city_centre"
+giver = "Chiyo"
+place = "Hikari Crossing"
+summary = "Chiyo looked after Sakura when Sakura was small. She has an appointment at the Cure Clinic, and asked for company as far as the door."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+reward_item = &"plum_cord"
+reward_credits = 0
+reward_xp = 320
+ending = "Chiyo Hanamori died in bed twelve of the Cure Clinic, with a plum cord round her hand. The crew carried her out by the service lift. Sakura sat up with her until morning."

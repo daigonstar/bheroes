@@ -10,6 +10,8 @@ extends Area2D
 		size = v.max(Vector2(16, 16))
 		_rebuild()
 @export var accent := Color(1.0, 0.72, 0.35)
+## Isn't there until this mark has been left. Empty: always there.
+@export var appears_after: StringName = &""
 
 var _hero: HeroController
 var _shape: CollisionShape2D
@@ -42,9 +44,15 @@ func _rebuild() -> void:
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if _hero and _hero.state == HeroController.State.MOVE and _hero.is_on_floor() \
+	if visible != present():
+		visible = not visible
+	if visible and _hero and _hero.state == HeroController.State.MOVE and _hero.is_on_floor() \
 			and usable() and Input.is_action_just_pressed(&"move_up"):
 		use()
+
+
+func present() -> bool:
+	return appears_after == &"" or Party.has_mark(appears_after)
 
 
 ## Whether Up does anything right now. Change it in the script that extends this.

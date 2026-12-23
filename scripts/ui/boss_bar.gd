@@ -2,7 +2,8 @@ class_name BossBar
 extends Control
 ## Bottom-centre boss name and HP bar, shown only in boss fights. Follows an
 ## Enemy's hp when track() is given one; otherwise set_value() drives it.
-## say() shows one line of dialogue or a status under the bar.
+## say() shows one line of dialogue or a status over the bar (under it are the
+## control hints).
 
 const BAR_SIZE := Vector2(300, 6)
 
@@ -75,5 +76,5 @@ func _draw() -> void:
 	draw_rect(Rect2(pos, Vector2(BAR_SIZE.x * frac, BAR_SIZE.y)), Color(0.9, 0.25, 0.3, a))
 	if _line_time > 0.0:
 		var la := clampf(_line_time * 2.0, 0.0, 1.0) * a
-		draw_string_outline(font, pos + Vector2(0, 20), _line, HORIZONTAL_ALIGNMENT_CENTER, BAR_SIZE.x, 10, 3, Color(0.03, 0.02, 0.06, la))
-		draw_string(font, pos + Vector2(0, 20), _line, HORIZONTAL_ALIGNMENT_CENTER, BAR_SIZE.x, 10, Color(1, 0.75, 0.88, la))
+		draw_string_outline(font, pos + Vector2(0, -19), _line, HORIZONTAL_ALIGNMENT_CENTER, BAR_SIZE.x, 10, 3, Color(0.03, 0.02, 0.06, la))
+		draw_string(font, pos + Vector2(0, -19), _line, HORIZONTAL_ALIGNMENT_CENTER, BAR_SIZE.x, 10, Color(1, 0.75, 0.88, la))

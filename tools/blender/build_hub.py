@@ -325,7 +325,7 @@ def holo_table(b, x, y, z):
 def mission_board(b, x, y, z):
     """Cork board on the wall: the city map, pinned notes and red string, two clip lamps."""
     b.box(x - 1.48, x + 1.48, y + 0.02, y + 0.1, z, z + 1.88, WOOD_DK)
-    panel(b, "mission_wall", x, z + 0.04, y + 0.01, 2.8, 1.8, col=(0.72, 0.72, 0.78))
+    panel(b, "mission_wall", x, z + 0.04, y + 0.01, 2.8, 1.8, col=(0.58, 0.58, 0.62))
     for sx in (-0.8, 0.8):
         b.box(x + sx - 0.02, x + sx + 0.02, y - 0.3, y + 0.05, z + 1.98, z + 2.02, IRON)
         slope(b, x + sx - 0.16, x + sx + 0.16, y - 0.36, z + 1.86, y - 0.16, z + 2.0, 0.04, hexcol("2f4a3e"))
@@ -368,7 +368,7 @@ def server_rack(b, x, y, z):
     b.box(x - 0.42, x + 0.42, y, y + 0.7, z + 0.06, z + 2.0, C["navy"])
     b.box(x - 0.46, x + 0.46, y - 0.03, y + 0.72, z + 2.0, z + 2.06, IRON)
     b.box(x - 0.46, x + 0.46, y - 0.03, y + 0.72, z, z + 0.06, IRON)
-    panel(b, "server_face", x, z + 0.12, y - 0.015, 0.76, 1.8, "glow", col=(0.85, 0.85, 0.9))
+    panel(b, "server_face", x, z + 0.12, y - 0.015, 0.92, 1.8, "glow", col=(0.85, 0.85, 0.9))
     for ex in (x - 0.45, x + 0.4):
         b.box(ex, ex + 0.05, y - 0.05, y, z + 0.06, z + 2.0, C["steel"])
     for k in (-0.2, 0.0, 0.2):
@@ -567,7 +567,7 @@ def shrine_shelf(b, x, y, z):
     for s in (-0.5, 0.42):
         b.hull([(x + s, y + 0.3, z + 0.46), (x + s + 0.08, y + 0.3, z + 0.46), (x + s + 0.08, y + 0.36, z + 0.46), (x + s, y + 0.36, z + 0.46),
                 (x + s, y + 0.04, z + 0.78), (x + s + 0.08, y + 0.04, z + 0.78), (x + s + 0.08, y + 0.36, z + 0.78), (x + s, y + 0.36, z + 0.78)], WOOD_DK)
-    panel(b, "scroll", x, z + 1.12, y + 0.33, 0.46, 1.24)
+    panel(b, "scroll", x, z + 1.12, y + 0.33, 0.64, 1.24, col=(0.55, 0.52, 0.5))
     b.box(x - 0.28, x + 0.28, y + 0.3, y + 0.36, z + 2.36, z + 2.4, WOOD_DK)
     for s in (-0.34, 0.3):                                                 # sword stand
         b.box(x + s, x + s + 0.05, y + 0.1, y + 0.22, z + 0.86, z + 1.0, WOOD_DK)
@@ -639,10 +639,6 @@ def mess_table(b, x, y, z):
         b.box(x - 0.85, x + 0.85, side, side + 0.26, z + 0.4, z + 0.46, WOOD_LT)
         for sx in (-0.7, 0.64):
             b.box(x + sx, x + sx + 0.06, side + 0.04, side + 0.22, z, z + 0.4, IRON)
-    for i, (dx, dy) in enumerate(((-0.5, 0.15), (-0.42, 0.17), (-0.34, 0.15), (0.3, 0.42), (0.38, 0.44), (0.0, 0.3))):  # cards
-        b.box(x + dx, x + dx + 0.07, y + dy, y + dy + 0.1, z + 0.77, z + 0.776, CREAM if i % 3 else RED)
-    for dx, c in ((-0.75, "8a3a2a"), (0.62, "3a5a6a")):                     # tin mugs
-        b.cyl((x + dx, y + 0.3, z + 0.83), 0.05, 0.12, "z", hexcol(c), 8)
     bowl(b, x + 0.1, y + 0.15, z + 0.77, hexcol("2f5a7a"), full=False)
 
 
@@ -688,7 +684,7 @@ def shower_stall(b, x, y, z, curtain=True):
     b.box(x - 0.02, x + 0.02, y + 0.6, y + 0.94, z + 2.18, z + 2.22, BRASS)
     b.cyl((x, y + 0.6, z + 2.14), 0.12, 0.06, "z", BRASS, 10)
     if curtain:
-        panel(b, "shower_curtain", x - 0.1, z + 0.36, y - 0.03, 0.98, 2.04, col=(0.44, 0.44, 0.46))
+        panel(b, "shower_curtain", x - 0.1, z + 0.36, y - 0.03, 0.98, 2.04, col=(0.6, 0.6, 0.62))
 
 
 def cubicle(b, x, y, z):
@@ -714,10 +710,6 @@ def soak_tub(b, x, y, z):
     b.box(x + 0.7, x + 0.76, y + 1.3, y + 1.36, z, z + 1.35, BRASS)
     b.box(x + 0.4, x + 0.76, y + 1.3, y + 1.36, z + 1.3, z + 1.36, BRASS)
     b.box(x - 1.25, x - 0.85, y + 0.2, y + 0.6, z, z + 0.26, WOOD)           # step
-    b.cyl((x - 1.05, y + 0.38, z + 0.36), 0.13, 0.2, "z", WOOD_LT, 9)       # bucket
-    b.taper(x + 0.3, y + 0.42, z + 0.92, z + 1.0, 0.07, 0.05, 0.05, 0.04, hexcol("f0c030"))   # somebody's duck
-    b.taper(x + 0.34, y + 0.42, z + 1.0, z + 1.06, 0.035, 0.035, 0.03, 0.03, hexcol("f0c030"))
-    b.box(x + 0.37, x + 0.4, y + 0.41, y + 0.43, z + 1.02, z + 1.035, C["n_orange"])
 
 
 def washing_machine(b, x, y, z):
@@ -726,8 +718,6 @@ def washing_machine(b, x, y, z):
     b.cyl((x, y - 0.02, z + 0.46), 0.3, 0.06, "y", C["steel"], 14)
     b.cyl((x, y - 0.05, z + 0.46), 0.22, 0.03, "y", hexcol("33545c"), 12)
     b.box(x + 0.14, x + 0.3, y - 0.02, y - 0.01, z + 0.89, z + 0.95, C["n_green"], "neon")
-    b.box(x - 0.34, x + 0.3, y + 0.08, y + 0.55, z + 1.0, z + 1.12, hexcol("8a3a4a"))          # folded, for now
-    b.box(x - 0.3, x + 0.26, y + 0.1, y + 0.52, z + 1.12, z + 1.22, CREAM)
 
 
 def towel_rail(b, x, y, z):
@@ -742,16 +732,13 @@ def towel_rail(b, x, y, z):
 def runner_wall(b, x, y, z):
     """Twelve hooks for twelve runners' pins, their pictures, and candles."""
     b.box(x - 1.1, x + 1.1, y, y + 0.06, z + 0.95, z + 2.35, N(0.9), "tex_planks")
-    panel(b, "runner_photos", x, z + 1.4, y - 0.02, 1.6, col=(0.5, 0.48, 0.45))
+    panel(b, "runner_photos", x, z + 1.4, y - 0.02, 1.6, col=(0.65, 0.62, 0.58))
     for i in range(12):
         hx = x - 0.88 + i * 0.16
         b.box(hx - 0.012, hx + 0.012, y - 0.06, y, z + 1.2, z + 1.23, IRON)
         if i != 8:                                                         # one hook is empty
             b.gem((hx, y - 0.06, z + 1.14), 0.035, 0.06, C["n_warm"])
     b.box(x - 1.0, x + 1.0, y - 0.3, y, z + 0.6, z + 0.67, WOOD_LT)
-    for dx, h in ((-0.8, 0.2), (-0.62, 0.12), (-0.1, 0.16), (0.5, 0.22), (0.72, 0.1)):
-        b.cyl((x + dx, y - 0.15, z + 0.67 + h / 2), 0.045, h, "z", hexcol("c8b088"), 7)
-        b.gem((x + dx, y - 0.15, z + 0.72 + h), 0.02, 0.05, C["n_warm"])
     b.lamp(x, y - 0.7, z + 1.2, "ffa850", 5.0, 1.9)
 
 
@@ -1213,10 +1200,10 @@ def dress(b):
     b.box(17.42, 17.7, 1.1, 1.32, 1.07, 1.085, CREAM)
     for i, x in enumerate((11.8, 13.6, 15.4, 17.2)):
         paper_lantern(b, x, 1.2, 4.1, ("ff9a50", "ffc060")[i % 2], light=i % 2 == 0, drop=1.05)
-    panel(b, "menu_board", 12.7, 2.55, BACK - 0.1, 2.6)
-    panel(b, "menu_board", 17.9, 2.55, BACK - 0.1, 2.6)
-    panel(b, "photo_wall", 19.0, 1.35, BACK - 0.12, 1.3)
-    panel(b, "noren", 20.9, 1.95, 0.5, 1.7, 0.62)
+    panel(b, "menu_board", 12.7, 2.55, BACK - 0.1, 2.6, col=(0.6, 0.56, 0.52))
+    panel(b, "menu_board", 17.9, 2.55, BACK - 0.1, 2.6, col=(0.6, 0.56, 0.52))
+    panel(b, "photo_wall", 19.0, 1.35, BACK - 0.12, 1.9, col=(0.56, 0.54, 0.54))
+    panel(b, "noren", 20.9, 1.95, 0.5, 1.7, 0.62, col=(0.8, 0.78, 0.8))
     b.box(19.95, 21.85, 0.5, 0.54, 2.55, 2.6, WOOD_LT)
     cage_bulb(b, 20.6, 1.6, 4.2, 1.0)
     cage_bulb(b, 7.0, 1.6, 5.2, 1.2, rng=7.5, energy=2.4)  # landing
@@ -1225,9 +1212,9 @@ def dress(b):
         cage_bulb(b, x, 1.2, 6.8, 2.1, rng=9.0, energy=3.0)
     cage_bulb(b, 32.4, 1.6, 3.4, 0.25, rng=6.5, energy=2.2)
     b.box(30.6, 34.4, 0.2, 3.0, 0.0, 0.02, N(0.95), "tex_rug")
-    panel(b, "poster_fight", 31.1, 1.9, BACK - 0.16, 0.8)
+    panel(b, "poster_fight", 31.1, 1.9, BACK - 0.16, 0.8, col=(0.6, 0.58, 0.58))
     panel(b, "poster_band", 32.2, 1.85, BACK - 0.16, 0.8)
-    panel(b, "photo_wall", 36.4, 1.6, BACK - 0.16, 1.3)
+    panel(b, "photo_wall", 36.4, 1.6, BACK - 0.16, 1.9, col=(0.56, 0.54, 0.54))
     # loft: Renji's perch, one lamp, a mat by the rail
     paper_lantern(b, 34.0, 1.6, 6.8, "ffb868", r=0.22, drop=0.7)
     b.box(30.2, 32.2, 1.4, 2.6, 3.75, 3.85, N(0.9), "tex_tatami")
@@ -1238,8 +1225,9 @@ def dress(b):
     washing_line(b, 46.5, 49.7, 1.9, 3.6)
     washing_line(b, 54.1, 57.4, 2.1, 3.7)
     b.box(51.2, 54.8, 0.4, 3.0, 0.0, 0.02, N(0.8), "tex_rug")
+    b.box(58.49, 58.51, 1.99, 2.01, 2.0, 4.5, IRON)      # the punch bag's chain (the bag is a 2D prop)
     # washroom
-    panel(b, "bath_mural", 66.0, 2.52, BACK - 0.12, 3.6, col=(0.45, 0.45, 0.47))
+    panel(b, "bath_mural", 66.0, 2.52, BACK - 0.12, 3.6, col=(0.54, 0.54, 0.56))
     b.box(67.85, 68.2, 2.64, 2.66, 1.42, 1.9, CREAM)     # the rules, on the one door everyone reads
     for i in range(6):
         b.box(67.9, 68.12 - 0.03 * (i % 3), 2.63, 2.64, 1.5 + i * 0.06, 1.52 + i * 0.06, IRON)

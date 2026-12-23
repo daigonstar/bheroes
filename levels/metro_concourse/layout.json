@@ -1,0 +1,35 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-680,"w":64,"h":790},
+    {"id":"wall_right","kind":"wall","x":3000,"y":-680,"w":64,"h":790},
+    {"id":"floor","kind":"concourse_floor","x":0,"y":0,"w":3000,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-640,"w":3000,"h":130},
+    {"id":"bath_crate","kind":"crate","x":900,"y":-48,"w":90,"h":48},
+    {"id":"stall_roof_1","kind":"stall_roof","x":1020,"y":-100,"w":150,"h":8,"one_way":true},
+    {"id":"stall_roof_2","kind":"stall_roof","x":1230,"y":-154,"w":150,"h":8,"one_way":true},
+    {"id":"mezzanine","kind":"mezzanine","x":1440,"y":-208,"w":980,"h":14,"one_way":true},
+    {"id":"clock_step_1","kind":"scaffold","x":2470,"y":-262,"w":110,"h":8,"one_way":true},
+    {"id":"clock_step_2","kind":"scaffold","x":2310,"y":-316,"w":110,"h":8,"one_way":true},
+    {"id":"clock_ledge","kind":"scaffold","x":2110,"y":-364,"w":150,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":170,"spawn":[210,0]},
+    {"x":1460,"spawn":[1500,0]},
+    {"x":2740,"spawn":[2780,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"hall_door","x":170,"y":0,"style":"door","label":"THE STATION HALL","inside":false},
+    {"id":"water_stair","x":2840,"y":0,"style":"door","label":"THE PUMP ROOMS","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-480,"w":3000,"h":590}
+  ],
+  "lore": [
+    {"id":"lore_rules","lore_id":"metro_house_rules","x":340,"y":0},
+    {"id":"lore_count","lore_id":"metro_head_count","x":2680,"y":0}
+  ]
+}

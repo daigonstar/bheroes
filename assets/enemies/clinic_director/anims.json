@@ -1,0 +1,101 @@
+{
+  "id": "clinic_director",
+  "source": "art_source/enemies/clinic_director/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 176,
+  "cell_h": 112,
+  "anchor_x": 88,
+  "anchor_y": 108,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 9,
+      "loop": true
+    },
+    "guard": {
+      "row": 2,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "baton_1": {
+      "row": 3,
+      "frames": 5,
+      "fps": 16,
+      "loop": false
+    },
+    "baton_3": {
+      "row": 4,
+      "frames": 7,
+      "fps": 14,
+      "loop": false
+    },
+    "shield_bash": {
+      "row": 5,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "shock_slam_windup": {
+      "row": 6,
+      "frames": 2,
+      "fps": 4,
+      "loop": false
+    },
+    "shock_slam": {
+      "row": 7,
+      "frames": 6,
+      "fps": 11,
+      "loop": false
+    },
+    "sidearm": {
+      "row": 8,
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "overcharge_windup": {
+      "row": 9,
+      "frames": 4,
+      "fps": 4,
+      "loop": false
+    },
+    "overcharge": {
+      "row": 10,
+      "frames": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "hurt": {
+      "row": 11,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 12,
+      "frames": 5,
+      "fps": 10,
+      "loop": false
+    },
+    "launched": {
+      "row": 13,
+      "frames": 2,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 14,
+      "frames": 5,
+      "fps": 8,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_toy_ramen"
+title = "Noodle Bowl"
+ward = &"city_centre"
+kind = 0
+set_name = "Capsule toys"
+body = "Realistic steam. Subaru says the egg is wrong."
+color = Color(1, 0.75, 0.4, 1)

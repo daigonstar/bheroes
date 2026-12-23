@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_toy_train"
+title = "Meridian Train"
+ward = &"city_centre"
+kind = 0
+set_name = "Capsule toys"
+body = "Six cars. The destination sign says ALL WARDS. They forgot to change the mould."
+color = Color(1, 0.65, 0.35, 1)

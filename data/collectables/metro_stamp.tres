@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_stamp"
+title = "Meridian Halt stamp"
+ward = &"flooded_metro"
+kind = 0
+set_name = "Station stamps"
+body = "A brass station stamp: a fish with a lantern. Travellers used to collect one from the end of every line."
+color = Color(0.95, 0.7, 0.4, 1)

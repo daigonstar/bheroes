@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"junos_pick"
+display_name = "Juno's Pick"
+description = "Cut from a clinic loyalty card. Loud."
+slot = 3
+icon_color = Color(1, 0.4, 0.6, 1)
+attack = 5
+speed_mult = 1.03

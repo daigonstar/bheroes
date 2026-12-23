@@ -1,0 +1,41 @@
+{
+  "id": "metro_marn",
+  "output": "assets/npcs/metro_marn",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 68,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "metro_marn.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

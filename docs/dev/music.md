@@ -33,6 +33,24 @@ is paused.
 | `ward7_cold_store` | Ward-7: the Cold Store | `scenes/areas/ward7_cold_store.tscn` → `Stage/Areas/Area` → **Music** |
 | `ward7_oath_hall` | Ward-7: the Oath Hall | `scenes/areas/ward7_oath_hall.tscn` → `Stage/Areas/Area` → **Music** |
 | `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
+| `centre_crossing` | City Centre: the crossing | `scenes/levels/city_centre.tscn` → `Stage/Zones/HikariCrossing` |
+| `centre_clinic` | City Centre: the intake bay, lobby and Recovery | `Stage/Zones/IntakeBay` and `Lobby`, and `scenes/areas/centre_recovery.tscn` |
+| `centre_heights` | City Centre: the roofs | `Stage/Zones/Heights` |
+| `centre_ward_zero` | City Centre: Ward Zero | `Stage/Zones/WardZero` |
+| `centre_arcade` | City Centre: the Silver Arcade | `scenes/areas/centre_silver_arcade.tscn` → `Stage/Areas` → **Music** |
+| `centre_backstreets` | City Centre: the Back Lanes | `scenes/areas/centre_backstreets.tscn`, the same way |
+| `centre_gardens` | City Centre: the Skyline Gardens | `scenes/areas/centre_skyline_gardens.tscn` |
+| `centre_underpass` | City Centre: Meridian Station | `scenes/areas/centre_last_platform.tscn` |
+| `centre_chiyo` | City Centre: the garden memory and bed twelve | `Stage/Quests/ChiyoMemory` and Recovery's `Bed12` |
+| `boss_clinic_director` | City Centre: Director Shirane | `Stage/BossArena` → **Music** |
+| `metro_hall` | Flooded Metro: the station hall, and behind the shrine | `scenes/levels/flooded_metro.tscn` → `Stage/Zones` |
+| `metro_tunnel` | Flooded Metro: the Choir tunnel | the same |
+| `metro_nave` | Flooded Metro: the server hall | the same |
+| `boss_glass_choir` | the Arch-Cantor | `Stage/BossArena` → **Music** |
+| `metro_concourse` | Flooded Metro: the Dry Concourse | `scenes/areas/metro_concourse.tscn` → `Stage/Areas` |
+| `metro_pumps` | Flooded Metro: the Pump Rooms | `scenes/areas/metro_pumps.tscn` → `Stage/Areas` |
+| `metro_robing` | Flooded Metro: the Robing Cars | `scenes/areas/metro_robing.tscn` → `Stage/Areas` |
+| `metro_halt` | Flooded Metro: Meridian Halt | `scenes/areas/metro_halt.tscn` → `Stage/Areas` |
 | `dock19_quay` | Dock 19: the harbour gate and the crane line | `scenes/levels/dock19.tscn` → `Stage/Zones` |
 | `dock19_fire` | Dock 19: the burning quay, up to the barge | the same |
 | `dock19_hold` | Dock 19: inside the barge, holds one and two | the same |
@@ -52,6 +70,8 @@ naming your file to match.
 
 Prompts for the tall Cinder Ward areas: [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md).
 Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
+Prompts for the Flooded Metro, with the words to the boss song: [metro_music_prompts.md](../metro_music_prompts.md).
+Prompts for the City Centre: [centre_music_prompts.md](../centre_music_prompts.md).
 Prompts for the Dock 19 tracks, with the words to the Ignis song: [dock19_music_prompts.md](../dock19_music_prompts.md).
 
 ## Add a track

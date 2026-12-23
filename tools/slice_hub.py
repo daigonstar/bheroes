@@ -24,9 +24,11 @@ CITY_MAP = os.path.join(ROOT, "assets", "ui", "map")
 
 # rows: how many pieces are in each row. Sizes are in finished pixels.
 SHEETS = {
-    # tiling textures: the middle of each swatch, squeezed to a square
+    # tiling textures: each swatch squeezed to a square. The leather is darker round its edges, so only its middle
     "hub_surfaces": {
-        "out": TEXTURES, "rows": [4, 4, 3], "trim": 0.03,
+        "out": TEXTURES, "rows": [4, 4, 3], "trim": 0.006, "trims": {"leather": 0.2},
+        # these came out darker than the rooms were lit for
+        "gain": {"steel": 1.45, "floor_plate": 1.25, "leather": 1.15},
         "pieces": [("bunker_wall", (80, 80)), ("rock", (80, 80)), ("floor_plate", (40, 40)), ("steel", (40, 40)),
                    ("planks", (40, 40)), ("planks_dark", (40, 40)), ("tatami", (40, 40)), ("wall_tiles", (40, 40)),
                    ("rug", (40, 40)), ("quilt", (20, 20)), ("leather", (20, 20))]},
@@ -34,20 +36,22 @@ SHEETS = {
     # pixel in the room (same numbers in make_hub_textures.py)
     "hub_panels": {
         "out": TEXTURES, "rows": [3, 5, 4, 6], "trim": 0.0,
+        # the screens were drawn with their casing on; the 3D monitors have one already
+        "trims": {"screen_" + n: (0.09, 0.11) for n in ("map", "comms", "text", "static")},
         "pieces": [("noren", (65, 26)), ("menu_board", (80, 24)), ("mission_wall", (85, 55)),
-                   ("shelf_bottles", (60, 52)), ("shelf_books", (60, 52)), ("photo_wall", (39, 26)),
+                   ("shelf_bottles", (60, 52)), ("shelf_books", (60, 52)), ("photo_wall", (55, 20)),
                    ("poster_fight", (24, 34)), ("poster_band", (24, 34)),
                    ("screen_map", (26, 17)), ("screen_comms", (26, 17)), ("screen_text", (26, 17)),
                    ("screen_static", (26, 17)),
-                   ("shelf_noodles", (30, 63)), ("shoji", (40, 80)), ("scroll", (13, 37)),
-                   ("jukebox_face", (28, 43)), ("vending_face", (34, 62)), ("server_face", (25, 57))]},
-    # loose props: this many pixels tall, width follows
+                   ("shelf_noodles", (32, 63)), ("shoji", (43, 80)), ("scroll", (18, 37)),
+                   ("jukebox_face", (28, 43)), ("vending_face", (34, 62)), ("server_face", (29, 57))]},
+    # loose props: this many pixels tall, width follows. 40 pixels = 1 metre, and a hero is 72
     "hub_props": {
         "out": DECOR, "rows": [5, 5, 5, 3], "trim": 0.0,
-        "pieces": [("counter_bowls", 24), ("sauce_caddy", 24), ("hanging_ladles", 40), ("steam_basket", 28),
-                   ("lucky_cat", 24), ("floor_cushion", 14), ("takeout_boxes", 22), ("boots_pair", 18),
-                   ("umbrella_stand", 44), ("ammo_case", 24), ("potted_plant", 44), ("hanging_plant", 40),
-                   ("floor_lamp", 72), ("punch_bag", 80), ("cable_coil", 18), ("foreground_pipes", 40),
+        "pieces": [("counter_bowls", 14), ("sauce_caddy", 13), ("hanging_ladles", 26), ("steam_basket", 15),
+                   ("lucky_cat", 18), ("floor_cushion", 13), ("takeout_boxes", 15), ("boots_pair", 13),
+                   ("umbrella_stand", 36), ("ammo_case", 20), ("potted_plant", 34), ("hanging_plant", 40),
+                   ("floor_lamp", 60), ("punch_bag", 60), ("cable_coil", 11), ("foreground_pipes", 40),
                    ("foreground_crates", 56), ("foreground_beam", 30)]},
     # the barracks and washroom
     "hub_rooms": {
@@ -55,9 +59,9 @@ SHEETS = {
         "pieces": [("bath_mural", (108, 45)), ("rota_board", (45, 33)), ("runner_photos", (48, 30)), ("shower_curtain", (31, 62))]},
     "hub_props_2": {
         "out": DECOR, "rows": [5, 5, 4], "trim": 0.0,
-        "pieces": [("bath_stool", 14), ("bath_bucket", 16), ("towel_pile", 18), ("rubber_duck", 10), ("slippers_pair", 8),
-                   ("laundry_basket", 26), ("kit_bag", 24), ("guitar", 44), ("card_game", 10), ("tin_radio", 16),
-                   ("mop_and_pail", 56), ("fire_bucket", 20), ("candle_jars", 14), ("foreground_bunk", 60)]},
+        "pieces": [("bath_stool", 14), ("bath_bucket", 12), ("towel_pile", 12), ("rubber_duck", 7), ("slippers_pair", 7),
+                   ("laundry_basket", 20), ("kit_bag", 24), ("guitar", 42), ("card_game", 9), ("tin_radio", 14),
+                   ("mop_and_pail", 52), ("fire_bucket", 18), ("candle_jars", 11), ("foreground_bunk", 60)]},
     # the city map screen
     "map_icons": {
         "out": CITY_MAP, "rows": [5], "trim": 0.0,
@@ -70,11 +74,21 @@ SHEETS = {
 }
 
 
+def tidy(alpha):
+    """The transparency without the loose specks image tools leave around things."""
+    labels, n = ndi.label(alpha > 100, np.ones((3, 3)))
+    if n == 0:
+        return alpha
+    sizes = np.bincount(labels.ravel())
+    sizes[0] = 0
+    return np.where(sizes[labels] >= 60, alpha, 0)
+
+
 def find_pieces(alpha, rows):
     """Boxes (x0, y0, x1, y1) in reading order. Parts close together count as one
     piece; the gap is widened until the count matches the layout."""
     want = sum(rows)
-    solid = alpha > 100
+    solid = tidy(alpha) > 100
     counts = []
     for reach in (2, 4, 7, 11, 16, 22):
         labels, _ = ndi.label(ndi.binary_dilation(solid, iterations=reach))
@@ -109,14 +123,23 @@ def shrink(img, size):
 def slice_sheet(name, spec, out_dir):
     img = Image.open(os.path.join(SRC, name + ".png")).convert("RGBA")
     print(name)
+    img.putalpha(Image.fromarray(tidy(np.asarray(img)[..., 3]).astype(np.uint8)))
     boxes = find_pieces(np.asarray(img)[..., 3], spec["rows"])
     os.makedirs(out_dir, exist_ok=True)
     for (piece, size), (x0, y0, x1, y1) in zip(spec["pieces"], boxes):
-        tx, ty = round((x1 - x0) * spec["trim"]), round((y1 - y0) * spec["trim"])
+        trim = spec.get("trims", {}).get(piece, spec["trim"])
+        trim = trim if isinstance(trim, tuple) else (trim, trim)
+        tx, ty = round((x1 - x0) * trim[0]), round((y1 - y0) * trim[1])
         part = img.crop((x0 + tx, y0 + ty, x1 - tx, y1 - ty))
         if isinstance(size, int):
             size = (max(1, round(part.width * size / part.height)), size)
-        shrink(part, size).save(os.path.join(out_dir, piece + ".png"))
+        small = shrink(part, size)
+        gain = spec.get("gain", {}).get(piece, 1.0)
+        if gain != 1.0:
+            alpha = small.getchannel("A")
+            small = small.convert("RGB").point(lambda v: min(255, round(v * gain)))
+            small.putalpha(alpha)
+        small.save(os.path.join(out_dir, piece + ".png"))
         print(f"  {piece:18} {size[0]} x {size[1]}")
 
 

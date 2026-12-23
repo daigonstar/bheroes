@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_head_count"
+title = "The Chalk Count"
+location = "The Dry Concourse"
+category = "Wall Marks"
+body = "A number, wiped and rewritten every night. Today it says 63. If you catch the light on it you can still see older ones underneath: 64, 66, 71. Never one higher than the day before."
+accent = Color(0.62, 0.82, 1.0, 1)

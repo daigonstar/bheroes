@@ -189,6 +189,9 @@
     {"id":"kiln_heights_alley","x":15520,"y":0,"style":"door","label":"KILN HEIGHTS","inside":false},
     {"id":"kiln_roof_stair","x":17800,"y":-560,"style":"door","label":"KILN HEIGHTS ROOF","inside":false}
   ],
+  "exits": [
+    {"id":"metro_tunnel","x":13630,"y":150,"ward":"flooded_metro"}
+  ],
   "lore": [
     {"id":"lore_evac_notice","lore_id":"evac_notice","x":340,"y":0},
     {"id":"lore_noodle_wall","lore_id":"noodle_wall","x":610,"y":-1450},

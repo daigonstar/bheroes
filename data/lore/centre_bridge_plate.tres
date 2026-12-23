@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_bridge_plate"
+title = "Bridge Plate"
+location = "Hikari Crossing footbridge"
+category = "History"
+body = "HIKARI CROSSING. Forty thousand people every hour. Opened by the city, repainted by Archon. Under the paint you can still feel the old letters: MERIDIAN LINE, ALL WARDS."
+accent = Color(1, 0.8, 0.45, 1)

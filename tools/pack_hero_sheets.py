@@ -20,6 +20,9 @@ What it does, per source sheet:
   4. Lines frames up: the torso centre goes on anchor_x; the feet go on
      anchor_y ("feet" mode) or keep their height relative to the row's lowest
      frame ("row" mode, for climbs, knockdowns and leaps).
+  5. Applies the manifest's "fixes", if any: {"anim", "frame", "from", "box"}
+     copies one box (x, y, w, h in cell pixels) from another frame of the same
+     animation, to undo something drawn in one frame only. Frames count from 0.
 Then it snaps every frame to one shared palette and writes the sheet.
 
 Usage:
@@ -449,6 +452,12 @@ def main():
         print("  !", p)
     if any("expected" in p for p in problems):
         sys.exit("Fix the frame counts above (or the manifest) and run again.")
+
+    by_name = {name: cells for name, _, cells in anims}
+    for fix in man.get("fixes", []):
+        cells = by_name[fix["anim"]]
+        x, y, w, h = fix["box"]
+        cells[fix["frame"]].paste(cells[fix["from"]].crop((x, y, x + w, y + h)), (x, y))
 
     # Assemble full sheet and quantise opaque pixels to one shared palette.
     max_frames = max(len(c) for _, _, c in anims)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_rent_book"
+title = "Rent Book"
+location = "The Back Lanes"
+category = "Note"
+body = "Room 6: gone to the clinic, March. Room 9: gone to the clinic, April. Room 2: gone to the clinic. All paid up in advance, bless them. All their shoes are still by the door."
+accent = Color(1, 0.8, 0.45, 1)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "With Astral Sight, read the star marks: Pump Rooms, Robing Cars, Meridian Halt"
+needs = Array[StringName]([&"metro_star_pumps", &"metro_star_robing", &"metro_star_halt"])
+
+[resource]
+script = ExtResource("1")
+id = &"metro_ceiling"
+title = "The Ceiling"
+ward = &"flooded_metro"
+giver = "Ives, who used to work nights"
+place = "The Dry Concourse"
+summary = "Ives is painting the night sky on the concourse ceiling from memory, for the children who have never seen it. Three stars won't come back. Someone has scratched them on the walls down here, for eyes better than theirs."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"star_chart"
+reward_credits = 110
+reward_xp = 200
+ending = "The sky over the concourse is finished. The children lie on the floor to look at it, boots off."

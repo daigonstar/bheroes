@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_deep_drain"
+title = "Overflow Plate"
+location = "The Pump Rooms"
+category = "Maintenance Plate"
+body = "AQUEDUCT OVERFLOW, SECTOR 9. This hatch opens from the far side only. Do not stand in the channel. Below that, scratched with a nail: something on the far side knocks back."
+accent = Color(0.62, 0.9, 0.74, 1)
