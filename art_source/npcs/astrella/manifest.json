@@ -1,0 +1,48 @@
+{
+  "id": "astrella",
+  "output": "assets/heroes/astrella",
+  "cell": [
+    180,
+    120
+  ],
+  "anchor": [
+    90,
+    112
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "astrella_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 8,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "super",
+            "frames": 8,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "victory",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

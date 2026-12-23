@@ -55,7 +55,7 @@ The three tall areas are in `scenes/areas/cinder_heights.tscn`:
 Cinder Ward has 15 collectables: six name tags, six old postcards (two in each
 tall area) and three Ember Cores.
 
-The City Centre's seven are in [city-centre.md](city-centre.md#side-quests).
+The Flooded Metro's five are in [metro.md](metro.md#side-quests). The City Centre's seven are in [city-centre.md](city-centre.md#side-quests).
 
 ## Add a side quest
 

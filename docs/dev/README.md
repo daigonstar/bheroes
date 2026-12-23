@@ -31,6 +31,7 @@ that step needs.
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
+| [metro.md](metro.md) | The Flooded Metro ward: its areas, quests, the Glass Choir, and Astral Sight |
 | [city-centre.md](city-centre.md) | The City Centre ward: its areas, the crowd and big screens, Chiyo's quest, Director Shirane |
 | [ward-connections.md](ward-connections.md) | How the wards join up, and how to add a way from one to another |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |

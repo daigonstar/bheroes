@@ -147,10 +147,10 @@ tint = Color(0.9, 0.9, 1.0, 1)
 stand_in = "res://assets/enemies/hollow/anims.json"
 stand_in_anim = &"idle"
 
-[node name="Kit" type="Node2D" parent="People"]
+[node name="Remy" type="Node2D" parent="People"]
 position = Vector2(1740, 0)
 script = ExtResource("npc")
-sheet_id = &"metro_kit"
+sheet_id = &"metro_remy"
 depth = 0.8
 tint = Color(0.9, 0.9, 1.0, 1)
 stand_in = "res://assets/enemies/hollow/anims.json"
@@ -267,16 +267,16 @@ quest_id = &"metro_last_call"
 offer = PackedStringArray("OTTA: Stand clear of the doors, please. Sorry. Habit. I was the stationmaster. I suppose I still am.", "OTTA: The night they locked the gates I was halfway through an announcement. The speakers cut out on 'please'.", "RENJI: Please what?", "OTTA: Nobody knows. That's the trouble. Folk get lost in those tunnels and the only voices they hear are the Choir's.", "OTTA: Three speakers. One up behind Ives, one in the Robing Cars, one at Meridian Halt. A good thump should do it.")
 remind = PackedStringArray("OTTA: Mezzanine, Robing Cars, Meridian Halt. Thump, don't kick. They're older than you.")
 finish = PackedStringArray("OTTA: Is it... Oh. That's me. That's me coming back round the tunnels.", "OTTA: Attention, please. The last train has gone. The lights are on at the Dry Concourse, and there is soup.", "OTTA: If you can hear this, walk towards it. Mind the gap.", "SAKURA: ...That was perfect.", "OTTA: I had time to rehearse.")
-after = PackedStringArray("OTTA: Two came in last night. Two! Kit had to ask me what comes after sixty-three.")
+after = PackedStringArray("OTTA: Two came in last night. Two! Remy had to ask me what comes after sixty-three.")
 
-[node name="KitQuest" type="Area2D" parent="Stage/Quests"]
+[node name="RemyQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1780, 0)
 script = ExtResource("giver")
 quest_id = &"metro_line_four"
-offer = PackedStringArray("KIT: Don't step on Sector 6. That's string. It's a map.", "KIT: Line 4 went everywhere. All the wards. This bit goes to the city centre, where the screens are bigger than houses.", "SAKURA: What's this knot?", "KIT: That's us. If somebody threw the two breakers at Meridian Halt and pulled the big lever, the lamps would come on the whole way.", "KIT: I'd do it, but I'm ten and a half. They said eleven.")
-remind = PackedStringArray("KIT: Two breakers, then the lever. One's up high. The lever's on the platform.")
-finish = PackedStringArray("KIT: It hummed! The string hummed! I'm not making it up.", "RENJI: I believe you.", "KIT: So I made a sword. Out of a points lever. I was told not to.", "SAKURA: It's the best one I've ever been given.", "KIT: It's green because green means go.")
-after = PackedStringArray("KIT: When I'm eleven I'm going to go to the end of every single line. You can come.")
+offer = PackedStringArray("REMY: Don't step on Sector 6. That's string. It's a map.", "REMY: Line 4 went everywhere. All the wards. This bit goes to the city centre, where the screens are bigger than houses.", "SAKURA: What's this knot?", "REMY: That's us. If somebody threw the two breakers at Meridian Halt and pulled the big lever, the lamps would come on the whole way.", "REMY: I'd do it, but I'm ten and a half. They said eleven.")
+remind = PackedStringArray("REMY: Two breakers, then the lever. One's up high. The lever's on the platform.")
+finish = PackedStringArray("REMY: It hummed! The string hummed! I'm not making it up.", "RENJI: I believe you.", "REMY: So I made a sword. Out of a points lever. I was told not to.", "SAKURA: It's the best one I've ever been given.", "REMY: It's green because green means go.")
+after = PackedStringArray("REMY: When I'm eleven I'm going to go to the end of every single line. You can come.")
 
 [node name="IvesQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1940, -208)

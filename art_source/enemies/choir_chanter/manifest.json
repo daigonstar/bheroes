@@ -1,0 +1,102 @@
+{
+  "id": "choir_chanter",
+  "output": "assets/enemies/choir_chanter",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    104
+  ],
+  "height": 70,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "choir_chanter_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "chant_windup",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "chant",
+            "frames": 4,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "shove",
+            "frames": 6,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "choir_chanter_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 4,
+            "fps": 8
+          }
+        ]
+      ]
+    }
+  ]
+}

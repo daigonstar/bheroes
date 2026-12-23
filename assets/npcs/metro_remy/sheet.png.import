@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvwh78yx5t5db"
-path="res://.godot/imported/sheet.png-3165fb6651217959e49c1f142ce3762d.ctex"
+uid="uid://duqxj5s141ojt"
+path="res://.godot/imported/sheet.png-067149c4ea0be275c452449d4e438a7b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/npcs/metro_kit/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-3165fb6651217959e49c1f142ce3762d.ctex"]
+source_file="res://assets/npcs/metro_remy/sheet.png"
+dest_files=["res://.godot/imported/sheet.png-067149c4ea0be275c452449d4e438a7b.ctex"]
 
 [params]
 

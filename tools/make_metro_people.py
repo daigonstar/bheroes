@@ -19,7 +19,7 @@ from make_centre_people import P, rgb, tone
 
 mp.PEOPLE = {
     "metro_otta": P("2e4a7a", "2a3450", "c8c4cc", "cap", "a", cut="long", hat="2e4a7a", trim="e8c060", badge="ffd070", stoop=2, tall=-2),
-    "metro_kit": P("d8883a", "4a5a6a", "4a3020", "spiky", "c", trim="6ac0a0", tall=-20),
+    "metro_remy": P("d8883a", "4a5a6a", "4a3020", "spiky", "c", trim="6ac0a0", tall=-20),
     "metro_ives": P("5a5a7a", "3a3a50", "e8e4ec", "long", "b", cut="long", trim="6a8ae0", stoop=3),
     "metro_pell": P("6a8a5a", "3c4a44", "8a7060", "short", "d", trim="e8a040", wide=3, tall=1),
     "metro_marn": P("a85a5a", "4a3a48", "6a5a5c", "bun", "c", cut="long", trim="e8d8b8", prop="bundle"),

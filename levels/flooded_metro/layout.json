@@ -88,6 +88,9 @@
     {"id":"robing_door","x":4820,"y":80,"style":"door","label":"THE ROBING CARS","inside":false},
     {"id":"halt_stair","x":9560,"y":-16,"style":"door","label":"MERIDIAN HALT","inside":false}
   ],
+  "exits": [
+    {"id":"cinder_tunnel","x":210,"y":0,"ward":"cinder_ward"}
+  ],
   "lore": [
     {"id":"lore_gates","lore_id":"metro_gate_order","x":340,"y":0},
     {"id":"lore_lost","lore_id":"metro_lost_property","x":740,"y":-94},

@@ -65,8 +65,8 @@ layout_path = "res://levels/ward7/layout.json"
 blender_script = "res://tools/blender/build_ward7.py"
 clear_title = "RELAY DARK"
 boss_label = "Relay captain"
-next_stage = "res://scenes/levels/dock19.tscn"
-next_stage_name = "Dock 19"
+next_stage = "res://scenes/levels/flooded_metro.tscn"
+next_stage_name = "the flooded metro"
 
 [node name="Set3D" type="Node3D" parent="."]
 

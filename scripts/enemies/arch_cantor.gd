@@ -162,6 +162,7 @@ func sing_at(x: float) -> void:
 
 func stop_singing(stunned: float) -> void:
 	singing = false
+	_gone = 0.0  # up at once, even if the bell was struck as the chant began
 	if stunned > 0.0:
 		stagger(stunned)
 	else:

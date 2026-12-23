@@ -15,6 +15,8 @@ extends StageBoss
 const CANTOR_SCENE := preload("res://scenes/enemies/arch_cantor.tscn")
 const ZEALOT_SCENE := preload("res://scenes/enemies/choir_zealot.tscn")
 const SAMURAI_SCENE := preload("res://scenes/enemies/red_samurai.tscn")
+const RENJI := "res://assets/heroes/renji/anims.json"
+const SAKURA := "res://assets/heroes/sakura/anims.json"
 const KURO := "res://assets/heroes/kuro/anims.json"
 const VOLT := "res://assets/heroes/volt/anims.json"
 const SIPHON := Color(0.74, 0.5, 1.0)
@@ -275,6 +277,7 @@ func _descent() -> void:
 		hit.facing = 1 if e.global_position.x > middle() else -1
 		hit.knockback = Vector2(260.0 * hit.facing, -220.0)
 		hit.source = astrella
+		e.frozen = false  # so it can fall down
 		if e is ChoirZealot:
 			(e as ChoirZealot).surface()
 		e.take_hit(hit)
@@ -329,8 +332,11 @@ func _ending() -> void:
 	astrella.position.x = clampf(hero.global_position.x + side * 90.0, arena_left + 60.0, arena_right - 60.0)
 	astrella.facing = -side
 	hero.facing = side
-	_crew.append(CrewCameo.drop_in(get_parent(), KURO, Vector2(clampf(hero.global_position.x - side * 60.0, arena_left + 30.0, arena_right - 30.0), floor_y), side, PALE))
-	_crew.append(CrewCameo.drop_in(get_parent(), VOLT, Vector2(clampf(hero.global_position.x - side * 120.0, arena_left + 30.0, arena_right - 30.0), floor_y), side, CYAN))
+	# Whoever isn't being played comes over too.
+	var other := SAKURA if hero.hero.id == &"renji" else RENJI
+	_join_talk(other, 45.0, side, AstralSight.GOLD)
+	_join_talk(KURO, 90.0, side, PALE)
+	_join_talk(VOLT, 135.0, side, CYAN)
 	await scene.say(warning)
 	if take != _take:
 		return
@@ -343,6 +349,11 @@ func _ending() -> void:
 	await scene.say(after)
 	if take == _take:
 		_finish()
+
+
+func _join_talk(anims: String, behind: float, side: int, glow: Color) -> void:
+	var at := clampf(hero.global_position.x - side * behind, arena_left + 30.0, arena_right - 30.0)
+	_crew.append(CrewCameo.drop_in(get_parent(), anims, Vector2(at, floor_y), side, glow))
 
 
 func _finish() -> void:
@@ -359,7 +370,7 @@ func _finish() -> void:
 	beaten.emit()
 
 
-## Kuro and Volt go on ahead.
+## The others go on ahead.
 func _walk_off(who: CrewCameo) -> void:
 	who.facing = 1
 	who.play(&"run")

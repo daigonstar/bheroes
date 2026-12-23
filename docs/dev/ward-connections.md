@@ -23,7 +23,8 @@ one side.
 | Truck road | intake bay, city centre | Harbour Gate, Dock 19 | Dock 19 is cleared |
 | Over the roofs | Kiln Heights roof, Cinder-Ward | the first roof, Ward-7 | Cinder-Ward is cleared |
 | Freight gate | Freight Canyon, Ward-7 | Harbour Gate, Dock 19 | the weld is cut on the harbour side (`dock19_freight_gate`) |
-| Line 4 | Interchange, lowest platform | Meridian Halt, the old metro | Chapter 3 is in the game and its lever is pulled (`metro_line_4_powered`) |
+| Line 4 | Interchange, lowest platform | Meridian Halt, Flooded Metro | its lever is pulled at Meridian Halt (`metro_line_4_powered`) |
+| Line 3 tunnel | the end of the Transit Tunnel, Cinder-Ward | the station hall, Flooded Metro | the flood gate is opened on the metro side (`metro_cinder_tunnel`) |
 
 These are in the city centre already, and only say a line when you try them,
 until their ward is built:

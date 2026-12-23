@@ -63,6 +63,10 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_story_test.tscn
       - name: Ward doors test (every way between wards, both directions)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_doors_test.tscn
+      - name: Run flooded metro areas test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/metro_areas_test.tscn
+      - name: Run Glass Choir fights test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/metro_fights_test.tscn
       - name: Run Dock 19 areas test
         run: timeout 300 ./godot --headless --path . res://tests/dock19_areas_test.tscn
       - name: Run Dock 19 fights test

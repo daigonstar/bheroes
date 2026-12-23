@@ -342,11 +342,11 @@ def dress_hall(b, layout):
     top = Z(-470)
     back_wall(b, -1.0, 49.2, 0.0, top, 6.0, pillars=6.2)
     strip_lights(b, 0.0, 49.0, top - 1.4, 1.6)
-    sign(b, "sign_line3", 4.4, 3.3, 5.0, CYAN)
+    sign(b, "sign_line3", 9.2, 3.3, 5.0, CYAN)
     sign(b, "sign_way_out", 32.6, 4.2, 5.0, LAMP)
     sign(b, "sign_line3", 46.6, 3.3, 5.0, CYAN)
-    place(b, "station_clock", 9.6, 3.7, 4.0)
-    b.lamp(9.6, 2.6, 4.4, LAMP, 5.0, 1.0)
+    place(b, "station_clock", 14.6, 3.7, 4.0)
+    b.lamp(14.6, 2.6, 4.4, LAMP, 5.0, 1.0)
     for x in (6.6, 8.2, 22.6):
         place(b, "ticket_machine", x, 0.0, 4.8, col=STEEL)
         b.lamp(x, 3.4, 1.2, CYAN, 3.2, 0.7)
@@ -359,8 +359,8 @@ def dress_hall(b, layout):
     for d in layout["doors"]:
         if d["id"] == "concourse_door":
             door(b, d, 5.2, 10500.0, light="ffb060")
-        elif d["id"] == "cinder_tunnel":
-            tunnel_mouth(b, door_x(d, 5.2, 10500.0), 5.2, 0.0)
+    for e in layout.get("exits", []):
+        tunnel_mouth(b, door_x(e, 5.2, 10500.0), 5.2, 0.0)
 
 
 def tunnel_mouth(b, x, y, z, col="ff9a50"):

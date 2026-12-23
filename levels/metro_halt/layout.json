@@ -28,11 +28,14 @@
     {"id":"robing_door","x":400,"y":0,"style":"door","label":"THE ROBING CARS","inside":false},
     {"id":"shrine_stair","x":1560,"y":0,"style":"door","label":"BEHIND THE SHRINE","inside":false}
   ],
+  "exits": [
+    {"id":"line_four","x":2860,"y":0,"ward":"city_centre"}
+  ],
   "side_areas": [
     {"id":"area","x":0,"y":-480,"w":3000,"h":590}
   ],
   "lore": [
     {"id":"lore_board","lore_id":"metro_line_board","x":560,"y":0},
-    {"id":"lore_chalk","lore_id":"metro_chalk_arrow","x":2860,"y":0}
+    {"id":"lore_chalk","lore_id":"metro_chalk_arrow","x":2790,"y":0}
   ]
 }

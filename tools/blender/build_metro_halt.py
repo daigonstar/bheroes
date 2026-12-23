@@ -76,11 +76,10 @@ def dress(b, layout):
     for x in (X(700), X(1240), X(2060)):
         place(b, "cargo", x, 0.0, 3.4, col=(0.5, 0.46, 0.44))
     for d in layout["doors"]:
-        light = {"line_four": "ffc46a", "shrine_stair": "a878ff", "pump_tunnel": "8af0c0"}.get(d["id"], COLD)
-        if d["id"] == "line_four":
-            metro.tunnel_mouth(b, metro.door_x(d, 4.8, WIDTH), 4.8, 0.0, light)
-        else:
-            metro.door(b, d, 5.4, WIDTH, light=light)
+        light = {"shrine_stair": "a878ff", "pump_tunnel": "8af0c0"}.get(d["id"], COLD)
+        metro.door(b, d, 5.4, WIDTH, light=light)
+    for e in layout.get("exits", []):
+        metro.tunnel_mouth(b, metro.door_x(e, 4.8, WIDTH), 4.8, 0.0, "ffc46a")
     b.lamp(X(2860), 1.4, 2.4, BLUE, 6.0, 1.0)
 
 

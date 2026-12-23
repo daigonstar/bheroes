@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/3d/metro/metro_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/metro/flooded_metro.gd" id="level"]
@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://scripts/world/stage/pit_zone.gd" id="pit"]
 [ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
 [ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
 [ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
 [ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
 [ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
@@ -564,6 +566,27 @@ target_path = NodePath("../../../Areas/MeridianHalt/Stage/Doors/ShrineStair")
 label = "MERIDIAN HALT"
 style = "door"
 opens_from_other_side = &"metro_halt_stair"
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="CinderTunnel" type="Area2D" parent="Stage/Exits"]
+position = Vector2(210, 0)
+script = ExtResource("wdoor")
+ward = &"cinder_ward"
+arrive_at = "Stage/Exits/MetroTunnel"
+sign = "CINDER-WARD"
+prompt = "THE TUNNEL TO CINDER-WARD"
+shut_lines = PackedStringArray("SAKURA: Flood gate's shut. There's a wheel for it, look.")
+size = Vector2(60, 56)
+needs = Array[StringName]([&"metro_cinder_tunnel"])
+
+[node name="FloodGate" type="Area2D" parent="Stage/Quests"]
+position = Vector2(110, 0)
+script = ExtResource("switch")
+mark_id = &"metro_cinder_tunnel"
+prompt = "TURN THE WHEEL"
+style = "valve"
+lines = PackedStringArray("SAKURA: It's the Line 3 tunnel. It comes out under home.", "RENJI: So we can walk it.")
 
 [node name="LoreGates" type="Area2D" parent="Stage/Lore"]
 position = Vector2(340, 0)

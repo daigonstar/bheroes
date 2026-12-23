@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
 [ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
 [ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 [ext_resource type="Script" path="res://scripts/world/side/star_mark.gd" id="starmark"]
 [ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
 [ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
@@ -200,7 +201,7 @@ script = ExtResource("lore")
 lore_id = &"metro_line_board"
 
 [node name="LoreChalk" type="Area2D" parent="Stage/Lore"]
-position = Vector2(2860, 0)
+position = Vector2(2790, 0)
 script = ExtResource("lore")
 lore_id = &"metro_chalk_arrow"
 
@@ -247,6 +248,19 @@ mark_id = &"metro_breaker_2"
 prompt = "THROW THE BREAKER"
 style = "valve"
 lines = PackedStringArray("SAKURA: Two! Something under the floor just woke up.")
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="LineFour" type="Area2D" parent="Stage/Exits"]
+position = Vector2(2860, 0)
+script = ExtResource("wdoor")
+ward = &"city_centre"
+arrive_at = "Areas/Interchange/Stage/Exits/LineFour"
+sign = "LINE 4"
+prompt = "LINE 4 TO THE CITY CENTRE"
+shut_lines = PackedStringArray("RENJI: Line 4. The rail's cold, or nobody's opened the other end.", "SAKURA: All the way to the city centre. Imagine just... getting on.")
+size = Vector2(60, 56)
+needs = Array[StringName]([&"centre_interchange", &"metro_line_4_powered"])
 
 [node name="LineLever" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2640, 0)

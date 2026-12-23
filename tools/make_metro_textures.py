@@ -396,7 +396,7 @@ def bed_roll():
 
 
 def string_map():
-    """Kit's map: pins and coloured string over an old timetable."""
+    """Remy's map: pins and coloured string over an old timetable."""
     img, d = cut(60, 44)
     d.rectangle((0, 0, 59, 43), fill=(118, 90, 68, 255))
     d.rectangle((3, 3, 56, 40), fill=(206, 194, 164, 255))
