@@ -41,7 +41,7 @@ func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, p_wre
 	super.setup(p_hero, p_camera, p_set_root, p_wreck)
 	if set_root and ResourceLoader.exists(LANCE_MODEL):
 		var dressed := Ps1Set.new()
-		dressed.texture_dir = texture_dir
+		dressed.own_textures = texture_dir
 		dressed.add_child((load(LANCE_MODEL) as PackedScene).instantiate())
 		set_root.add_child(dressed)
 		var at := lance_point()

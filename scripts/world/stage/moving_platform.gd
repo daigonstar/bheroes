@@ -107,7 +107,7 @@ func _add_model() -> void:
 	if set_3d == null or not ResourceLoader.exists(path):
 		return
 	var dressed := Ps1Set.new()
-	dressed.texture_dir = texture_dir
+	dressed.own_textures = texture_dir
 	dressed.add_child((load(path) as PackedScene).instantiate())
 	dressed.scale.x = size.x / MODEL_WIDTH
 	set_3d.add_child(dressed)

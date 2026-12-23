@@ -256,6 +256,12 @@ class Builder:
     def to_objects(self, mats, parent=None):
         objs = []
         for (chunk, mat), bm in sorted(self.meshes.items()):
+            # The pieces above write v downward, like the pictures. The glTF
+            # exporter turns v over, so turn it first or every picture lands upside down.
+            uv = bm.loops.layers.uv["UVMap"]
+            for face in bm.faces:
+                for loop in face.loops:
+                    loop[uv].uv.y = 1.0 - loop[uv].uv.y
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
             me = bpy.data.meshes.new(f"{self.name}_{chunk:02d}_{mat}")
             bm.to_mesh(me)

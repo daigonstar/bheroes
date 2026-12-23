@@ -34,19 +34,6 @@ cw.piece_size("ac_1")
 with open(os.path.join(ROOT, "assets", "textures", "ward7", "pieces.json")) as _f:
     cw._PIECES.update(json.load(_f))
 
-class Builder(cw.Builder):
-    """The shared Builder writes texture v downward, but the glTF exporter turns v
-    over, which lands every texture upside down. Turn it back here."""
-
-    def to_objects(self, mats, parent=None):
-        for bm in self.meshes.values():
-            uv = bm.loops.layers.uv["UVMap"]
-            for face in bm.faces:
-                for loop in face.loops:
-                    loop[uv].uv.y = 1.0 - loop[uv].uv.y
-        return super().to_objects(mats, parent)
-
-
 # Tints for textured surfaces: about natural brightness, a little warm or cool.
 WARM = (0.46, 0.42, 0.42)
 COOL = (0.41, 0.42, 0.47)
@@ -365,7 +352,7 @@ def lasers3d(b, layout):
 
 
 def build_set(layout):
-    b = Builder("ward7")
+    b = cw.Builder("ward7")
     for s in layout["solids"]:
         solid(b, s)
     cw.build_gates3d(b, layout.get("gates", []))
@@ -376,7 +363,7 @@ def build_set(layout):
     dress_killing_floor(b)
     dress_tower(b)
     dress_crown(b, layout)
-    far = Builder("skyline", chunked=False)
+    far = cw.Builder("skyline", chunked=False)
     red_haze, violet = (0.40, 0.27, 0.34), (0.30, 0.23, 0.36)
     cw.skyline(far, -40.0, 320.0, 26.0, 40.0, 0.0, 11.0, red_haze, 21, uv_scale=0.36,
                tex_pool=("tex_city_tenement", "tex_city_industrial"), signs=True)
@@ -430,7 +417,7 @@ KIT = {"hoist": hoist, "meat_rail": meat_rail, "rail_lance": rail_lance}
 def build_kit(names):
     for name in names:
         cw.clear_scene()
-        b = Builder(name, chunked=False)
+        b = cw.Builder(name, chunked=False)
         KIT[name](b)
         b.to_objects(cw.make_materials())
         cw.export_glb(os.path.join(KIT_DIR, f"{name}.glb"))

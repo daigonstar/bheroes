@@ -1,0 +1,89 @@
+# The safehouse hub
+
+![The main room of the safehouse](../images/hub/safehouse.png)
+
+`scenes/hub/safehouse.tscn` is the first hub: Renji's safehouse behind the
+Cinder-Ward noodle shop. From left to right: back alley, noodle bar, the
+bookshelf door, the main room (mission board, sofa, loft, workbench) and the
+bunk room. Open the scene and press **F6** to play just this.
+
+In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
+
+## What's in the scene
+
+| Node | What it holds |
+|---|---|
+| `Level` | The solid blocks: floor, walls, loft, stairs. Same as any stage ([stage editing](stage-editing.md)) |
+| `Stage` | Camera bounds, zone names and music |
+| `Stations` | Things you can use with **Up**: the owner, the mission board, the bunks |
+| `People` | Who's standing around |
+| `Items` | Pickups |
+| `Secrets` | False walls that fade when you're behind them |
+| `Decor` | Your own 2D sprites, in front of the 3D rooms |
+| `Set3D` | The 3D rooms, built by Blender. Don't edit these by hand |
+
+## Change what something says or does
+
+Click a node under `Stations` and look at the inspector.
+
+- **Action**: Talk, Shop, Missions, Rest or Travel (go to another scene).
+- **Prompt**: the word next to "UP".
+- **Lines**: one entry per page of talk. `Sakura: Hello` puts her name on the box.
+- **Size**: how close the hero has to be.
+- **Speaker**: the person whose "talk" animation plays.
+- **Hero Id**: only works while that hero is at home, not leading.
+
+To add one, duplicate a station (Ctrl+D), drag it somewhere and change these.
+
+## Add a mission to the board
+
+In the FileSystem dock, duplicate `data/missions/cinder_ward.tres`, then change
+its title, briefing, scene and order. The board lists every file in that
+folder, so there's no code to touch.
+
+## The shop
+
+It sells every healing item in `data/consumables/` at that item's **Price**.
+Credits come from enemies. Weapons and armour aren't sold yet.
+
+## Add a person
+
+1. Duplicate a node under `People` and drag it where they stand.
+2. Set **Sheet Id** to the name of their folder in `assets/npcs/`, and **Anim**
+   to the row to loop (`idle`, `sit`...).
+3. **Depth** is how many metres behind the hero they are. The owner is at 2.2,
+   behind the counter, so the counter hides their legs.
+
+No sheet yet? They show up as a grey silhouette, so you can still place them.
+Prompts for the first eight people are in
+[hub_sprite_prompts.md](../hub_sprite_prompts.md).
+
+## Swap in your own art
+
+| Art | Goes in | How |
+|---|---|---|
+| Textures and signs on the 3D models | `assets/textures/hub/` | `tools/slice_hub.py`, or save a PNG over one with the same name |
+| Loose props | `assets/decor/hub/` | `tools/slice_hub.py`, then drag them onto `Decor` |
+| People | `assets/npcs/<id>/` | `tools/pack_hero_sheets.py art_source/npcs/<id>/manifest.json` |
+| Music | `assets/music/hub.ogg` | drop it in ([music](music.md)) |
+
+## Move the furniture or rooms
+
+Furniture is placed by the `FURNITURE` list in `tools/blender/build_hub.py`:
+each line is a piece, then x (metres from the left; 40 game pixels = 1 metre),
+how far back, and height. Change the numbers, then rebuild from **Project >
+Tools** in Godot, the same way as Cinder Ward. If you move something you can
+use, move its station too.
+
+Every piece is also its own model in `assets/3d/hub/kit/`, so you can drag a
+sofa or a jukebox into another stage.
+
+If you move blocks under `Level`, saving the scene updates
+`levels/hub_safehouse/layout.json`. The room edges (`S0`, `M0`, `B0`, `B1` near
+the top of the drawing code) have to follow if you move a wall between rooms.
+
+## Not built yet
+
+- **Saving.** The save terminal is a prop until the game has a save system.
+- The workbench, lockers, training post and hatch are only for show.
+- The bunker hub from Episode 7.

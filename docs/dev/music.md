@@ -24,7 +24,7 @@ is paused.
 | `ward7_tower` | Ward-7: the climb | `Stage/Zones/RelayTower` |
 | `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
-| `hub` | (later) the hub | the hub scene, once it exists |
+| `hub` | the safehouse, every room | `scenes/hub/safehouse.tscn` → `Stage/Zones/BackAlley` → **Music** |
 
 The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and

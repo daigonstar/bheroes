@@ -223,6 +223,8 @@ func _run() -> void:
 	check(level.mission_cleared and level.clear_panel.visible, "reaching the relay clears the mission")
 	check("RELAY DARK" in level.clear_label.text and "Lore found  0 / 6" in level.clear_label.text, "the clear panel counts this stage")
 
+	check(level.get_children().any(func(n: Node) -> bool: return n is SafehouseTravel), "a cleared Ward-7 offers the way back to the safehouse")
+
 	print("%d failure(s)" % failures.size())
 	Sfx.stop_all()
 	await frames(5)
