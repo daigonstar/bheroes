@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -11,6 +11,8 @@
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="caption"]
 [ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/areas/ward7_tenement_row.tscn" id="area_row"]
 [ext_resource type="Sky" path="res://assets/textures/ward7/ward7_sky.tres" id="sky"]
 [ext_resource type="Script" path="res://scripts/world/stage/stage_bounds.gd" id="bounds"]
 [ext_resource type="Script" path="res://scripts/world/stage/stage_art_zone.gd" id="art"]
@@ -723,6 +725,22 @@ script = ExtResource("ambush")
 width = 560.0
 trigger_offset = 130.0
 
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="StreetDoor1" type="Area2D" parent="Stage/Doors"]
+position = Vector2(230, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/TenementRow/Stage/Doors/RoofPorchDoor")
+label = "DOWN TO THE STREET"
+style = "hatch"
+
+[node name="StreetDoor2" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/TenementRow/Stage/Doors/Block9RoofDoor")
+label = "DOWN TO THE STREET"
+style = "hatch"
+
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreCrewTag" type="Area2D" parent="Stage/Lore"]
@@ -788,6 +806,11 @@ script = ExtResource("beat")
 lines = PackedStringArray("SAKURA: One man on the roof.", "RENJI: One man with a very long sword.")
 
 [node name="Decor" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="TenementRow" parent="Areas" instance=ExtResource("area_row")]
+position = Vector2(0, 3000)
 
 [node name="Enemies" type="Node2D" parent="."]
 

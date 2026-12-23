@@ -1,11 +1,7 @@
 {
   "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
   "px_per_metre": 40,
-  "bounds": {"left":0,"right":4640,"top":-700,"bottom":110},
-  "spawn": [80,0],
-  "art_zones": [
-    {"x0":-64,"x1":4696,"style":"bare","ground":0}
-  ],
+  "art_zones": [],
   "solids": [
     {"id":"wall_left","kind":"wall","x":-64,"y":-900,"w":64,"h":1100},
     {"id":"street","kind":"street","x":0,"y":0,"w":4640,"h":200},
@@ -18,10 +14,10 @@
     {"id":"stall_1","kind":"stall","x":1620,"y":-84,"w":160,"h":8,"one_way":true},
     {"id":"stall_2","kind":"stall","x":1850,"y":-84,"w":160,"h":8,"one_way":true},
     {"id":"stall_3","kind":"stall","x":2080,"y":-100,"w":180,"h":8,"one_way":true},
-    {"id":"plank_1","kind":"plank","x":2330,"y":-150,"w":140,"h":8,"one_way":true},
+    {"id":"plank_1","kind":"plank","x":2310,"y":-150,"w":140,"h":8,"one_way":true},
     {"id":"plank_2","kind":"plank","x":2120,"y":-204,"w":140,"h":8,"one_way":true},
-    {"id":"plank_3","kind":"plank","x":1900,"y":-250,"w":150,"h":8,"one_way":true},
-    {"id":"plank_4","kind":"plank","x":1680,"y":-296,"w":150,"h":8,"one_way":true},
+    {"id":"plank_3","kind":"plank","x":1920,"y":-250,"w":150,"h":8,"one_way":true},
+    {"id":"plank_4","kind":"plank","x":1720,"y":-296,"w":150,"h":8,"one_way":true},
     {"id":"stall_4","kind":"stall","x":2580,"y":-84,"w":160,"h":8,"one_way":true},
     {"id":"backroom_crate","kind":"crate","x":2920,"y":-54,"w":80,"h":54},
     {"id":"backroom_roof","kind":"backroom_roof","x":3060,"y":-110,"w":260,"h":20},
@@ -40,18 +36,13 @@
     {"x":1520,"spawn":[1560,0]},
     {"x":3400,"spawn":[3440,0]}
   ],
-  "zones": [
-    {"x":0,"name":"TENEMENT ROW","sub":"Under the roofs","rain":true,"ambient":"e0d1e0","music":"ward7_street"}
-  ],
-  "relay": {"x":4600,"y":-900},
+  "zones": [],
   "gates": [
     {"id":"backroom_gate","x":3060,"y":-90,"w":16,"h":90}
   ],
   "doors": [
-    {"id":"cinder_stairs","x":96,"y":0,"style":"door","label":"CINDER STAIRS","inside":true},
-    {"id":"roof_porch_door","x":800,"y":-270,"style":"hatch","label":"UP TO THE ROOFS","inside":true},
-    {"id":"block_9_door","x":3960,"y":0,"style":"door","label":"BLOCK 9","inside":true},
-    {"id":"block_9_roof","x":4400,"y":-378,"style":"hatch","label":"UP TO THE ROOFS","inside":true}
+    {"id":"roof_porch_door","x":800,"y":-270,"style":"hatch","label":"UP TO THE ROOFS","inside":false},
+    {"id":"block_9_roof_door","x":4400,"y":-378,"style":"hatch","label":"UP TO THE ROOFS","inside":false}
   ],
   "lore": [
     {"id":"lore_rent","lore_id":"ward7_rent_notice","x":500,"y":0},

@@ -1,11 +1,15 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=22 format=3]
 
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_fight.gd" id="fight"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
 [ext_resource type="PackedScene" path="res://assets/3d/ward7/tenement_row_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
-[ext_resource type="Script" path="res://scripts/world/stage/stage_bounds.gd" id="bounds"]
-[ext_resource type="Script" path="res://scripts/world/stage/stage_art_zone.gd" id="art"]
-[ext_resource type="Script" path="res://scripts/world/stage/stage_zone.gd" id="zone"]
 [ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
 [ext_resource type="Script" path="res://scripts/world/stage/flame_gate.gd" id="gate"]
 [ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
@@ -19,6 +23,9 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
 
 [node name="TenementRow" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward7_tenement_row/layout.json"
+blender_script = "res://tools/blender/build_ward7_tenement_row.py"
 
 [node name="Level" type="Node2D" parent="."]
 
@@ -97,7 +104,7 @@ one_way = true
 kind = "stall"
 
 [node name="Plank1" type="StaticBody2D" parent="Level"]
-position = Vector2(2330, -150)
+position = Vector2(2310, -150)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
@@ -111,14 +118,14 @@ one_way = true
 kind = "plank"
 
 [node name="Plank3" type="StaticBody2D" parent="Level"]
-position = Vector2(1900, -250)
+position = Vector2(1920, -250)
 script = ExtResource("solid")
 size = Vector2(150, 8)
 one_way = true
 kind = "plank"
 
 [node name="Plank4" type="StaticBody2D" parent="Level"]
-position = Vector2(1680, -296)
+position = Vector2(1720, -296)
 script = ExtResource("solid")
 size = Vector2(150, 8)
 one_way = true
@@ -204,112 +211,6 @@ script = ExtResource("solid")
 size = Vector2(64, 1100)
 kind = "wall"
 
-[node name="Stage" type="Node2D" parent="."]
-
-[node name="Bounds" type="Node2D" parent="Stage"]
-position = Vector2(0, -700)
-script = ExtResource("bounds")
-size = Vector2(4640, 810)
-
-[node name="ArtZones" type="Node2D" parent="Stage"]
-
-[node name="Row" type="Node2D" parent="Stage/ArtZones"]
-position = Vector2(-64, 0)
-script = ExtResource("art")
-style = "bare"
-width = 4760.0
-
-[node name="Zones" type="Node2D" parent="Stage"]
-
-[node name="Row" type="Node2D" parent="Stage/Zones"]
-position = Vector2(0, 0)
-script = ExtResource("zone")
-title = "TENEMENT ROW"
-subtitle = "Under the roofs"
-rain = true
-ambient = Color(0.88, 0.82, 0.88, 1)
-music = &"ward7_street"
-
-[node name="Checkpoints" type="Node2D" parent="Stage"]
-
-[node name="Start" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(160, 0)
-script = ExtResource("cp")
-
-[node name="Market" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(1560, 0)
-script = ExtResource("cp")
-
-[node name="Block9" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(3440, 0)
-script = ExtResource("cp")
-
-[node name="Gates" type="Node2D" parent="Stage"]
-
-[node name="BackroomGate" type="StaticBody2D" parent="Stage/Gates"]
-position = Vector2(3060, -90)
-script = ExtResource("gate")
-size = Vector2(16, 90)
-
-[node name="Doors" type="Node2D" parent="Stage"]
-
-[node name="CinderStairs" type="Area2D" parent="Stage/Doors"]
-position = Vector2(96, 0)
-script = ExtResource("door")
-label = "CINDER STAIRS"
-style = "door"
-inside_building = true
-
-[node name="RoofPorchDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(800, -270)
-script = ExtResource("door")
-label = "UP TO THE ROOFS"
-style = "hatch"
-inside_building = true
-
-[node name="Block9Door" type="Area2D" parent="Stage/Doors"]
-position = Vector2(3960, 0)
-script = ExtResource("door")
-label = "BLOCK 9"
-style = "door"
-inside_building = true
-
-[node name="Block9Roof" type="Area2D" parent="Stage/Doors"]
-position = Vector2(4400, -378)
-script = ExtResource("door")
-label = "UP TO THE ROOFS"
-style = "hatch"
-inside_building = true
-
-[node name="Lore" type="Node2D" parent="Stage"]
-
-[node name="LoreRent" type="Area2D" parent="Stage/Lore"]
-position = Vector2(500, 0)
-script = ExtResource("lore")
-lore_id = &"ward7_rent_notice"
-
-[node name="LoreRota" type="Area2D" parent="Stage/Lore"]
-position = Vector2(2045, 0)
-script = ExtResource("lore")
-lore_id = &"ward7_stall_rota"
-
-[node name="LoreRegister" type="Area2D" parent="Stage/Lore"]
-position = Vector2(4250, -378)
-script = ExtResource("lore")
-lore_id = &"ward7_block9_register"
-
-[node name="Story" type="Node2D" parent="Stage"]
-
-[node name="Shakedown" type="Node2D" parent="Stage/Story"]
-position = Vector2(300, 0)
-script = ExtResource("beat")
-lines = PackedStringArray("SAMURAI: Sixth day. You know what the lights cost.", "RENJI: They're done paying.")
-
-[node name="MarketHello" type="Node2D" parent="Stage/Story"]
-position = Vector2(1500, 0)
-script = ExtResource("beat")
-lines = PackedStringArray("RENJI: People. Still selling soup.", "SAKURA: Somebody has to. Come on, act like you've met a crowd before.")
-
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Collector1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
@@ -340,33 +241,219 @@ position = Vector2(3640, -270)
 rifle = true
 sight_range = 280.0
 
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Start" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(160, 0)
+script = ExtResource("cp")
+
+[node name="Market" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1560, 0)
+script = ExtResource("cp")
+
+[node name="Block9" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3440, 0)
+script = ExtResource("cp")
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="BackroomGate" type="StaticBody2D" parent="Stage/Gates"]
+position = Vector2(3060, -90)
+script = ExtResource("gate")
+size = Vector2(16, 90)
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="RoofPorchDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(800, -270)
+script = ExtResource("door")
+label = "UP TO THE ROOFS"
+style = "hatch"
+target_path = NodePath("../../../../../Stage/Doors/StreetDoor1")
+
+[node name="Block9RoofDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4400, -378)
+script = ExtResource("door")
+label = "UP TO THE ROOFS"
+style = "hatch"
+target_path = NodePath("../../../../../Stage/Doors/StreetDoor2")
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreRent" type="Area2D" parent="Stage/Lore"]
+position = Vector2(500, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_rent_notice"
+
+[node name="LoreRota" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2045, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_stall_rota"
+
+[node name="LoreRegister" type="Area2D" parent="Stage/Lore"]
+position = Vector2(4250, -378)
+script = ExtResource("lore")
+lore_id = &"ward7_block9_register"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Shakedown" type="Node2D" parent="Stage/Story"]
+position = Vector2(360, 0)
+script = ExtResource("beat")
+x_range = 340.0
+lines = PackedStringArray("SAMURAI: Sixth day. You know what the lights cost.", "RENJI: They're done paying.")
+
+[node name="MarketHello" type="Node2D" parent="Stage/Story"]
+position = Vector2(1500, 0)
+script = ExtResource("beat")
+x_range = 1300.0
+lines = PackedStringArray("RENJI: People. Still selling soup.", "SAKURA: Somebody has to. Come on, act like you've met a crowd before.")
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Row" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -700)
+script = ExtResource("area")
+title = "TENEMENT ROW"
+subtitle = "Under the roofs"
+size = Vector2(4640, 810)
+ambient = Color(0.88, 0.82, 0.88, 1)
+music = &"ward7_street"
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Collectors" type="Node2D" parent="Stage/Quests"]
+position = Vector2(380, -160)
+script = ExtResource("fight")
+mark_id = &"ward7_collectors"
+size = Vector2(340, 180)
+
+[node name="Block9Fight" type="Node2D" parent="Stage/Quests"]
+position = Vector2(3540, -460)
+script = ExtResource("fight")
+mark_id = &"ward7_block9_clear"
+size = Vector2(1080, 480)
+
+[node name="InesQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1700, 0)
+script = ExtResource("giver")
+quest_id = &"ward7_sixth_day"
+offer = PackedStringArray("INES: Eat first. Then we talk about why you are carrying that.", "INES: Red Circuit collects today. Two at the stairs, and more sitting in Block 9 like they pay rent.", "RENJI: And if nobody came back from collecting?", "INES: Then I would sell a lot of soup.")
+remind = PackedStringArray("INES: Block 9 still has boots on the stairs. I can hear them from here.")
+finish = PackedStringArray("INES: It is quiet. I had forgotten what the rain sounds like without them.", "INES: The street put this together. Don't argue, it is rude.")
+after = PackedStringArray("INES: There is always a bowl here with your name under it.")
+
+[node name="MotherQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2790, 0)
+script = ExtResource("giver")
+quest_id = &"ward7_lanterns_on"
+offer = PackedStringArray("RENJI: Someone used to call a child in from here.", "RENJI: There are planks over the stalls. A kid would have loved those.")
+remind = PackedStringArray("RENJI: Up on the washing planks. If anything of theirs is left, it will be there.")
+finish = PackedStringArray("RENJI: This was on the planks. The string is still tied the way someone taught them.", "WOMAN: ...Ren ties it twice. He always ties it twice.", "WOMAN: What time is it? Is it dark already?")
+after = PackedStringArray("WOMAN: I will leave the lantern on. He knows the way.")
+hollow = NodePath("../../../People/Mother")
+awake_line = "Ren? The lanterns are on."
+
+[node name="SatoTalk" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1930, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("SATO: See the planks up there? Lookout post. Best view on the Row, worst chair.", "SATO: The block used to hang paper charms on every landing. Bring luck home, they said. I still count them.")
+
+[node name="KidTalk" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2290, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("KID: The shed at the end of the market has a shutter that only opens if you're on fire.", "KID: I'm not allowed to test it.")
+
+[node name="CinderStairs" type="Area2D" parent="Stage/Quests"]
+position = Vector2(96, 0)
+script = ExtResource("talk")
+prompt = "LOOK"
+lines = PackedStringArray("RENJI: The stairs down to Cinder Ward. Chained from the other side.", "RENJI: Quicker to go back through the bunker.")
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="CharmPorch" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(720, -270)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_porch"
+
+[node name="CharmPlank" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2190, -204)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_plank"
+
+[node name="CharmShed" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(3280, -110)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_shed"
+
+[node name="CharmStairs" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(3570, -270)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_stairs"
+
+[node name="CoreShed" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(3260, 0)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_core_shed"
+
+[node name="Kite" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1745, -296)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_mem_kite"
+
 [node name="People" type="Node2D" parent="."]
 
-[node name="Broth" type="Node2D" parent="People"]
-position = Vector2(1700, 0)
+[node name="Ines" type="Node2D" parent="People"]
+position = Vector2(1738, 0)
 script = ExtResource("npc")
 sheet_id = &"ward7_ines"
-depth = 1.1
+depth = 0.8
+tint = Color(0.95, 0.84, 0.74, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_b"
 
-[node name="Lanterns" type="Node2D" parent="People"]
-position = Vector2(1930, 0)
+[node name="Sato" type="Node2D" parent="People"]
+position = Vector2(1968, 0)
 script = ExtResource("npc")
 sheet_id = &"ward7_sato"
-depth = 1.1
+depth = 0.8
+tint = Color(0.95, 0.84, 0.74, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
 flip = true
 
-[node name="Resident1" type="Node2D" parent="People"]
-position = Vector2(2300, 0)
+[node name="Kid" type="Node2D" parent="People"]
+position = Vector2(2326, 0)
 script = ExtResource("npc")
-sheet_id = &"ward7_resident_a"
-depth = 1.1
+sheet_id = &"ward7_kid"
+depth = 0.8
+tint = Color(0.95, 0.84, 0.74, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_c"
 
-[node name="Resident2" type="Node2D" parent="People"]
-position = Vector2(2660, 0)
+[node name="Shopper" type="Node2D" parent="People"]
+position = Vector2(2650, 0)
 script = ExtResource("npc")
-sheet_id = &"ward7_resident_b"
-depth = 1.1
+sheet_id = &"ward7_resident"
+depth = 0.8
+tint = Color(0.95, 0.84, 0.74, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
 flip = true
+
+[node name="Mother" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2830, 0)
+line = "—when the lanterns come on, that's when you come in for—"
+anim = &"idle_b"
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(3200, 0)
+item_id = &"ember_tonic"
 
 [node name="Set3D" type="Node3D" parent="."]
 

@@ -67,12 +67,12 @@ def solid(b, s, n):
             b.box(x, x + 0.05, 0.5, 0.55, z1, z1 + 5.0, C["steel_dk"])
     elif k == "balcony":
         cw.fire_escape(b, x0, x1, z1, None, y_wall=WALL)
-        b.lamp((x0 + x1) / 2, -0.6, z1 + 1.6, AMBER if n % 2 else RED, 4.5, 0.9)
+        b.lamp((x0 + x1) / 2, -0.6, z1 + 1.6, AMBER if n % 2 else RED, 4.0, 0.3)
     elif k == "landing":
         catwalk(b, x0, x1, z1)
         for x in (x0 + 0.4, x1 - 0.5):
             b.box(x, x + 0.1, 0.9, WALL, z1 - 0.2, z1 - 0.1, C["steel_dk"])
-        b.lamp((x0 + x1) / 2, -0.6, z1 + 1.7, AMBER if n % 2 else RED, 5.0, 1.0)
+        b.lamp((x0 + x1) / 2, -0.6, z1 + 1.7, AMBER if n % 2 else RED, 4.5, 0.5)
     elif k == "backroom_roof":
         b.box(x0, x1, 1.1, 1.3, 0.0, z0, BRIGHT, "tex_wall_rust")
         b.box(x0 - 0.1, x1 + 0.1, -0.6, WALL, z0, z1, BRIGHT, "tex_plat_beam")
@@ -138,7 +138,7 @@ def dress(b, layout):
     # Every door in the scene, on the street or up on the balconies.
     for d in layout.get("doors", []):
         doorway(b, X(d["x"]), Z(d["y"]), "door3d_ticket" if d["style"] == "hatch" else "door3d_tenement")
-    for x in (46.0, 65.0):  # homes nobody will open
+    for x in (2.4, 46.0, 65.0, 99.0):  # homes nobody will open
         doorway(b, x)
     # Two alleys between the houses, lit from inside so they read as openings.
     for x0, x1, col in ((30.5, 33.0, "b45cff"), (84.0, 86.5, RED)):

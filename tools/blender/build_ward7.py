@@ -206,20 +206,40 @@ def work_lamp(b, x, z, col):
     b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
 
 
-def dress_tenements(b):
+def stairhead(b, x, z):
+    """The little house on a roof where the stairs from the street come up."""
+    y = 2.2
+    b.box(x - 1.5, x + 1.5, y, y + 2.4, z, z + 3.1, BRIGHT, "tex_wall_rust")
+    b.box(x - 1.7, x + 1.7, y - 0.25, y + 2.6, z + 3.1, z + 3.3, BRIGHT, "tex_slab")
+    w, h = (v * TEXEL_M * depth_scale(y - 0.1) for v in cw.piece_size("door3d_ticket"))
+    b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y - 0.08, y, z, z + h + 0.16, BRIGHT, "tex_concrete")
+    place(b, "door3d_ticket", x, z, y - 0.1, col=(0.6, 0.55, 0.55))
+    b.box(x - 0.5, x + 0.5, y - 0.3, y - 0.1, z + h + 0.25, z + h + 0.33, hexcol(AMBER), "neon")
+    b.lamp(x, y - 1.2, z + 2.2, AMBER, 5.0, 0.9)
+
+
+def dress_tenements(b, layout):
+    # Doors down to the street (Tenement Row), one stairhead each.
+    stairs = [X(d["x"]) for d in layout.get("doors", []) if d["style"] == "hatch"]
+    for x in stairs:
+        stairhead(b, x, Z(0))
     for x, y, sc in ((4.5, 4.4, 1), (20.0, 4.6, 1), (57.0, 4.4, 1)):
         z = Z(0)
         cw.water_tank(b, x, z, y)
         b.lamp(x, 1.0, z + 3.0, AMBER, 6.0, 1.0)
     # Parapets behind the play line, with a gap so the skyline reads.
     for x0, x1, z in ((0.3, 9.0, 0.0), (12.0, 22.8, 0.0), (25.6, 36.0, 0.7), (42.0, 47.0, 0.7), (51.4, 63.0, 0.0), (66.0, 74.6, 0.0)):
+        for door in [d for d in stairs if x0 < d < x1]:  # leave the doorway open
+            if door - 1.3 - x0 > 0.5:
+                edge(b, "parapet_b", x0, door - 1.3, z - 0.05, z + 0.9, 1.4)
+            x0 = door + 1.3
         edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4)
     for piece, x, z, y in (("antenna_b", 2.0, 0.0, 3.5), ("dish_a", 11.2, 0.0, 2.6), ("antenna_c", 16.6, 0.0, 3.6),
                                ("tarp", 27.5, 0.7, 2.4), ("dish_b", 31.0, 0.7, 2.8), ("smoke_vent", 44.8, 0.7, 2.0),
                                ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 53.0, 0.0, 1.8), ("smoke_vent", 63.6, 0.0, 2.0),
                                ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
         place(b, piece, x, z, y, col=STEEL)
-    for x, z in ((7.0, 1.7), (37.0, 2.4), (65.0, 1.7)):
+    for x, z in ((18.6, 1.7), (37.0, 2.4), (65.0, 1.7)):
         place(b, "laundry", x, z, 1.9, col=(0.42, 0.38, 0.44))
     # Work lamps on poles: these light the hero, not just the walls.
     for x, z in ((3.0, 0.0), (10.2, 0.0), (21.0, 0.0), (28.6, 0.7), (45.0, 0.7), (54.6, 0.0), (62.2, 0.0), (71.0, 0.0)):
@@ -386,7 +406,7 @@ def build_set(layout):
         solid(b, s)
     cw.build_gates3d(b, layout.get("gates", []))
     lasers3d(b, layout)
-    dress_tenements(b)
+    dress_tenements(b, layout)
     dress_cranes(b)
     dress_slaughter_roof(b, layout)
     dress_killing_floor(b)

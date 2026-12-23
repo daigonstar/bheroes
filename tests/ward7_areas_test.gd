@@ -19,9 +19,9 @@ const ROUTES := {
 		["stall 1 to stall 2", Vector2(1770, -84), 1, -84],
 		["stall 2 to stall 3", Vector2(2000, -84), 1, -100],
 		["stall 3 to plank 1", Vector2(2250, -100), 1, -150],
-		["plank 1 to plank 2", Vector2(2340, -150), -1, -204],
+		["plank 1 to plank 2", Vector2(2320, -150), -1, -204],
 		["plank 2 to plank 3", Vector2(2130, -204), -1, -250],
-		["plank 3 to plank 4", Vector2(1910, -250), -1, -296],
+		["plank 3 to plank 4", Vector2(1930, -250), -1, -296],
 		["street to backroom crate", Vector2(2890, 0), 1, -54],
 		["crate to backroom roof", Vector2(2990, -54), 1, -110],
 		["street to landing 1", Vector2(3530, 0), 1, -54],
@@ -94,7 +94,55 @@ func _run() -> void:
 			await jump(r[1], r[2], r[3], r[0])
 		hero.free()
 		area.free()
+	await _connected()
 	print("%d failure(s)" % failures.size())
 	Sfx.stop_all()
 	await frames(5)
 	get_tree().quit(1 if failures.size() else 0)
+
+
+## The areas as part of the real stage: in by one door and out by the other,
+## a fall inside stays inside, and the side quests can be finished.
+func _connected() -> void:
+	print("inside ward7.tscn")
+	Party.reset()
+	var stage: Ward7Level = load("res://scenes/levels/ward7.tscn").instantiate()
+	add_child(stage)
+	hero = stage.hero
+	hero.input = input
+	input.axis = 0.0
+	await frames(10)
+	var row: SideDistrict = stage.get_node("Areas/TenementRow")
+	var down: BuildingDoor = stage.get_node("Stage/Doors/StreetDoor1")
+	check(down.travel(hero), "the first stairhead leads down")
+	await frames(5)
+	check(stage.side_area != null and stage.side_area.title == "TENEMENT ROW", "arrives in Tenement Row")
+	check(row.get_node("Set3D").visible and not stage.get_node("Set3D/Ward").visible, "only the street's 3D is drawn")
+	check(is_equal_approx(row.get_node("Set3D").global_position.y, -row.global_position.y / stage.px_per_metre), "the 3D sits at the street's depth")
+	check(row.get_node("Set3D").find_children("*", "AnimatedSprite3D", true, false).size() == 4, "the market people are there")
+	hero.global_position = row.to_global(Vector2(1560, 0))
+	hero.velocity = Vector2.ZERO
+	await frames(20)
+	check(stage._side_spawn.is_equal_approx(row.to_global(Vector2(1560, 0))), "the market checkpoint counts")
+
+	for pair in [["InesQuest", ""], ["MotherQuest", "Kite"]]:
+		var giver: QuestGiver = row.get_node("Stage/Quests/" + pair[0])
+		giver.use()
+		check(Party.quests_active.has(giver.quest_id), "%s starts" % giver.quest_id)
+	for e in row.get_node("Enemies").get_children():
+		e.defeated.emit(e)
+	hero.global_position = row.to_global(Vector2(1745, -296))
+	hero.velocity = Vector2.ZERO
+	await frames(10)
+	for id in ["InesQuest", "MotherQuest"]:
+		var giver: QuestGiver = row.get_node("Stage/Quests/" + id)
+		giver.use()
+		check(Party.quests_done.has(giver.quest_id), "%s can be finished" % giver.quest_id)
+	check(row.get_node("People/Mother").awake, "the woman wakes")
+
+	var up: BuildingDoor = row.get_node("Stage/Doors/Block9RoofDoor")
+	check(up.travel(hero), "the top of Block 9 leads back to the roofs")
+	await frames(10)
+	check(stage.side_area == null and absf(hero.global_position.x - 2110.0) < 30.0 and hero.is_on_floor(), "comes out on the third roof")
+	check(stage.get_node("Set3D/Ward").visible, "the rooftops are drawn again")
+	stage.free()

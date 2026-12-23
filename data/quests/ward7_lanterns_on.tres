@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Search the washing planks above the market"
+needs = Array[StringName]([&"ward7_mem_kite"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_lanterns_on"
+title = "When the Lanterns Come On"
+ward = &"ward7"
+giver = "the woman past the last stall"
+place = "Tenement Row"
+summary = "A Hollow at the end of the market keeps calling someone in for the night. The planks above the stalls look like a place a child would play."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_credits = 80
+reward_xp = 80
+ending = "She remembers Ren. The street is asking every shelter on the line for him."

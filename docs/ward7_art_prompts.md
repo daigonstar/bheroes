@@ -214,6 +214,67 @@ Row 1 (5): vertical red neon gang sign, a broken ring crossed by a blade with ci
 Row 2 (6): a bolted X-braced steel tower section (lattice_tower); a long bolted girder section (lattice_girder); a chain and meat hook (hook); a wrapped, tagged side of synthetic meat hanging from a hook (cold_slab); a heavy freezer door with a small window (freezer_door); a line of washing (laundry).
 ```
 
-## Music slots
+---
 
-Drop a file with one of these names into `assets/music/` (see [dev/music.md](dev/music.md)): `ward7_rooftops`, `ward7_killing_floor`, `ward7_tower`, `boss_relay_captain`. Until then those stretches are silent.
+## People of Tenement Row
+
+The street under the rooftops has a night market. Four people stand in it, and today they borrow the Hollows' pictures. One small sheet each, 12 frames.
+
+| Person | Where they are | Height | Save as | Then run |
+|---|---|---|---|---|
+| Ines | broth seller | 66 px | `art_source/npcs/ward7_ines/ward7_ines.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_ines/manifest.json` |
+| Sato | lantern keeper | 70 px | `art_source/npcs/ward7_sato/ward7_sato.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_sato/manifest.json` |
+| The kid | lookout | 48 px | `art_source/npcs/ward7_kid/ward7_kid.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_kid/manifest.json` |
+| Resident | shopper | 68 px | `art_source/npcs/ward7_resident/ward7_resident.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_resident/manifest.json` |
+
+Attach your finished Renji sheet 1 for pixel size only, paste the **Style block** from the top of this page, then one of these. Their names, ages and looks are my suggestion: change the CHARACTER line if you see them differently.
+
+### Ines
+
+```text
+CHARACTER: Ines, who runs a broth stall at a night market, a short, broad person in their fifties with total authority over one pot. Dark hair under a mustard headscarf, a padded grey jacket with the sleeves pushed up, a stained rust-red apron, a ladle through the apron string. No weapons, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): one hand on hip, ladle in the other, slow breathing, one blink on frame 5. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): pointing with the ladle, then a small firm nod.
+Draw no stall, counter, wall or floor.
+```
+
+### Sato
+
+```text
+CHARACTER: Sato, who looks after the paper lanterns on a tenement street, a tall, thin, stooped person in their seventies. White hair, round wire glasses, a long patched indigo coat, a coil of cord on one shoulder, fingertips dusted with lantern soot. No weapons, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): hands folded behind the back, looking up now and then as if counting. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): one finger raised, telling a story, a slow smile.
+Draw no stall, counter, wall or floor.
+```
+
+### The kid
+
+```text
+CHARACTER: A street kid of about ten, sharp-eyed and restless, in an adult's yellow rain jacket with the hem cut off, rolled trousers, mismatched boots, a transit whistle on a string. Fully clothed, cheerful, unhurt. No weapons, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): shifting from one foot to the other, hands in the jacket pockets. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): both hands out describing something enormous.
+Draw no stall, counter, wall or floor.
+```
+
+### Resident
+
+```text
+CHARACTER: A tired tenement resident on the way home from a shift, middle-aged, in a hooded grey-green rain cape over work overalls, carrying a net bag with two onions and a tin. No weapons, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): weight on one leg, bag hanging, slow breathing, a glance over the shoulder on frame 4. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): speaking quietly behind a raised hand.
+Draw no stall, counter, wall or floor.
+```
+
+---
+
+## Music
+
+The prompts for every Ward-7 track are in [ward7_music_prompts.md](ward7_music_prompts.md).
