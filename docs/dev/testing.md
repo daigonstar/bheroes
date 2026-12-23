@@ -45,6 +45,7 @@ play out with a window; the results are printed in the Output panel.
 | `city_centre_story_test` | City Centre | Chiyo's quest from start to end, the other six side quests, both locked fights, Director Shirane, the broadcast, and coming back afterwards. Add `--fixed-fps 60` |
 | `stage_mechanics_test` | synthetic arena | new Cinder Ward gear (`Gale Edge`, `Runner's Visor`, `Surge Coil`), `FlameGate`, Petal Jump loft height, `ArcHazard` cycle, `PitZone` rescue and lethal falls, `AmbushArena` lock-in/clear/reset, and `StageLayout` export |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
+| `save_test` | every stage and the bunker | everything the party has comes back, continuing at checkpoints and in side areas, damaged, newer and older saves, the slot screen, and that a new variable in `party.gd` isn't forgotten |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
 | `hub_test` | the bunker hub | every room can be walked to, the climb to the hidden crawlspace, the hidden room, the drinks machine, everything that can be read, the shop, resting, who's at home, no hero switching, Lantern, the city map |

@@ -17,7 +17,7 @@ extends Node2D
 ##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds (played
 ##                                                   through the Sfx autoload)
 
-enum State { COMIC, INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
+enum State { COMIC, INTRO, PRESS_START, MENU, OPTIONS, SLOTS, LEAVING }
 
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
@@ -39,6 +39,11 @@ const MENU := [&"new_game", &"continue", &"options", &"quit"]
 const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
 const OPTIONS := [&"fullscreen", &"music", &"sfx", &"back"]
 const OPTIONS_TEXT := {&"fullscreen": "Fullscreen", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+
+## The save slot screen: one card per slot.
+const SLOT_CARD: Texture2D = preload("res://assets/ui/ui_shop_save/save_card.png")
+const SLOT_BOX := Rect2(150, 74, 340, 76)  ## the first card; the rest go below it
+const SLOT_STEP := 84.0
 
 const INTRO_TIME := 3.2
 const COMIC_PANEL_TIME := 3.4
@@ -65,7 +70,14 @@ var comic_index := 0
 var cursor := 0
 var option_cursor := 0
 var using_pad := false
-var has_save := false  ## No save system yet: Continue stays locked.
+var has_save := false  ## Is there a game to continue? If not, Continue stays locked.
+## The slot screen: what each card shows (Saves.info), the one picked, whether
+## it's for a new game, and whether it's asking to replace the save there.
+var slot_cards: Array[Dictionary] = []
+var slot_cursor := 0
+var slots_for_new := false
+var slot_confirm := false
+var _new_game_slot := 1
 
 var _logo_tex: Texture2D
 var _foreground_tex: Texture2D
@@ -101,6 +113,9 @@ func _ready() -> void:
 		img.set_pixel(0, y, Color(0.75, 0.82, 1.0, 0.12 + 0.06 * y))
 	$Rain/Particles.texture = ImageTexture.create_from_image(img)
 	fade.modulate.a = 0.0
+	Saves.leave()
+	_read_slots()
+	has_save = Saves.newest() > 0
 	_start_music()
 	_update_camera()
 
@@ -120,6 +135,8 @@ func _process(delta: float) -> void:
 			_menu_input()
 		State.OPTIONS:
 			_options_input()
+		State.SLOTS:
+			_slots_input()
 		State.LEAVING:
 			fade.modulate.a = clampf(state_time / 0.9, 0.0, 1.0)
 	_update_camera()
@@ -148,7 +165,7 @@ func _input(event: InputEvent) -> void:
 	elif state == State.PRESS_START and state_time > 0.15:
 		_play(&"accept")
 		_set_state(State.MENU)
-		cursor = 0
+		cursor = MENU.find(&"continue") if has_save else 0
 		get_viewport().set_input_as_handled()
 
 
@@ -184,6 +201,7 @@ func _next_comic_panel() -> void:
 
 
 func _finish_comic() -> void:
+	Saves.new_game(_new_game_slot)
 	_set_state(State.LEAVING)
 	Music.stop(0.9)
 	_leave_to(NEW_GAME_SCENE)
@@ -227,8 +245,13 @@ func choose(item: StringName) -> void:
 	match item:
 		&"new_game":
 			_play(&"accept")
-			comic_index = 0
-			_set_state(State.COMIC)
+			if slot_cards.all(func(c: Dictionary) -> bool: return c.state == Saves.Slot.EMPTY):
+				_start_new_game(1)
+			else:
+				_open_slots(true)
+		&"continue":
+			_play(&"accept")
+			_open_slots(false)
 		&"options":
 			_play(&"accept")
 			option_cursor = 0
@@ -242,6 +265,72 @@ func _leave_to(path: String) -> void:
 	await get_tree().create_timer(1.0).timeout
 	if is_inside_tree():
 		get_tree().change_scene_to_file(path)
+
+
+# --- Save slots -------------------------------------------------------------
+
+func _read_slots() -> void:
+	slot_cards.clear()
+	for i in range(1, Saves.SLOTS + 1):
+		slot_cards.append(Saves.info(i))
+
+
+## The cards, starting on the newest save, or on an empty slot for a new game.
+func _open_slots(for_new: bool) -> void:
+	slots_for_new = for_new
+	slot_confirm = false
+	slot_cursor = maxi(Saves.newest() - 1, 0)
+	if for_new:
+		for i in slot_cards.size():
+			if slot_cards[i].state == Saves.Slot.EMPTY:
+				slot_cursor = i
+				break
+	_set_state(State.SLOTS)
+
+
+func _slots_input() -> void:
+	if state_time < 0.1:
+		return
+	var step := int(_pressed_down()) - int(_pressed_up())
+	if step != 0:
+		slot_cursor = wrapi(slot_cursor + step, 0, slot_cards.size())
+		slot_confirm = false
+		_play(&"move")
+	elif _pressed_accept():
+		pick_slot(slot_cursor + 1)
+	elif Input.is_action_just_pressed(&"ui_cancel"):
+		_play(&"back")
+		if slot_confirm:
+			slot_confirm = false
+		else:
+			_set_state(State.MENU)
+
+
+## Continue from a slot, or start over in it. Public so tests can drive it.
+func pick_slot(slot: int) -> void:
+	var used: bool = slot_cards[slot - 1].state != Saves.Slot.EMPTY
+	if slots_for_new:
+		_play(&"accept")
+		if used and not slot_confirm:
+			slot_confirm = true
+		else:
+			_start_new_game(slot)
+		return
+	var scene := Saves.load_game(slot)
+	if scene == "":
+		_play(&"back")
+		return
+	_play(&"accept")
+	_set_state(State.LEAVING)
+	Music.stop(0.9)
+	_leave_to(scene)
+
+
+## The story intro, then the first stage.
+func _start_new_game(slot: int) -> void:
+	_new_game_slot = slot
+	comic_index = 0
+	_set_state(State.COMIC)
 
 
 func _options_input() -> void:
@@ -391,6 +480,10 @@ func _draw_placeholder_rooftop() -> void:
 func _draw_ui() -> void:
 	if state == State.COMIC:
 		_draw_comic()
+		return
+	if state == State.SLOTS:
+		_draw_slots()
+		_draw_footer()
 		return
 	_draw_logo(Vector2(320, 92))
 	if state == State.MENU or state == State.OPTIONS:
@@ -546,6 +639,58 @@ func _draw_list(items: Array, texts: Dictionary, selected: int, top_center: Vect
 		_text_centered("No save yet", Vector2(top_center.x, y + 6), 8, Color(DIM, 0.8))
 
 
+func _draw_slots() -> void:
+	ui.draw_rect(Rect2(0, 0, 640, 360), Color(INK, 0.72))
+	_text_centered("NEW GAME: PICK A SLOT" if slots_for_new else "CONTINUE", Vector2(320, 52), 16, AMBER)
+	for i in slot_cards.size():
+		var box := Rect2(SLOT_BOX.position + Vector2(0, i * SLOT_STEP), SLOT_BOX.size)
+		var picked := i == slot_cursor
+		ui.draw_style_box(_card_style(picked), box)
+		if picked:
+			_marker(box.position + Vector2(-12, 35), 1)
+		_draw_slot(slot_cards[i], i + 1, box.position, picked)
+
+
+## The card art's corners and badge keep their size; the middle stretches.
+func _card_style(picked: bool) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = SLOT_CARD
+	style.texture_margin_left = 60
+	style.texture_margin_right = 12
+	style.texture_margin_top = 50
+	style.texture_margin_bottom = 12
+	style.modulate_color = Color.WHITE if picked else Color(0.62, 0.62, 0.7)
+	return style
+
+
+func _draw_slot(card: Dictionary, slot: int, at: Vector2, picked: bool) -> void:
+	var bright := STEEL if picked else DIM.lightened(0.2)
+	_text_centered(str(slot), at + Vector2(32, 29), 16, AMBER_HOT if picked else AMBER)
+	if picked and slot_confirm:
+		_slot_text(at + Vector2(64, 27), "Start over in this slot?", AMBER_HOT)
+		_slot_text(at + Vector2(16, 62), "The save here will be replaced.", STEEL)
+		return
+	match card.state:
+		Saves.Slot.EMPTY:
+			_slot_text(at + Vector2(64, 27), "Empty", bright)
+		Saves.Slot.BROKEN:
+			_slot_text(at + Vector2(64, 27), "This save is damaged", bright)
+			_slot_text(at + Vector2(16, 62), "It can't be opened.", bright)
+		Saves.Slot.NEWER:
+			_slot_text(at + Vector2(64, 27), "From a newer version", bright)
+			_slot_text(at + Vector2(16, 62), "Update the game to play it.", bright)
+		_:
+			_slot_text(at + Vector2(64, 27), card.title, Color.WHITE if picked else bright)
+			_slot_text(at + Vector2(16, 62), "%s  Lv %d" % [card.hero, card.level], bright)
+			_slot_text(at + Vector2(140, 62), "%d:%02d played" % [card.play_time / 3600, card.play_time / 60 % 60], bright)
+			var local: int = card.saved_at + int(Time.get_time_zone_from_system().bias) * 60
+			_slot_text(at + Vector2(244, 62), Time.get_datetime_string_from_unix_time(local).left(10), bright)
+
+
+func _slot_text(at: Vector2, text: String, col: Color) -> void:
+	ui.draw_string(FONT, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+
+
 func _draw_options(top_center: Vector2) -> void:
 	var y := top_center.y
 	var label_x := top_center.x - 90
@@ -585,7 +730,7 @@ func _marker(pos: Vector2, facing: int) -> void:
 func _draw_footer() -> void:
 	var version := "v" + str(ProjectSettings.get_setting("application/config/version", ""))
 	ui.draw_string(FONT, Vector2(8, 352), version, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(DIM, 0.7))
-	if state != State.MENU and state != State.OPTIONS:
+	if state not in [State.MENU, State.OPTIONS, State.SLOTS]:
 		return
 	var hints: Array = [["A", "ENTER", "Select"], ["B", "ESC", "Back"]]
 	if state == State.OPTIONS:

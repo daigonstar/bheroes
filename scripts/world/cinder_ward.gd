@@ -60,7 +60,12 @@ var side_area: SideArea
 var _side_spawn := Vector2.ZERO
 var _default_bounds: Dictionary = {}
 
-var _checkpoints: Array = []
+## The stage's checkpoints, left to right.
+var _checkpoints: Array[StageCheckpoint] = []
+## The last checkpoint passed on the main route, and the door or checkpoint a
+## fallen hero comes back to in a side area. Saves remember these by node path.
+var _checkpoint: Node2D
+var _side_checkpoint: Node2D
 var _zones: Array = []
 var _zone_index := -1
 var _toast_time := 0.0
@@ -102,7 +107,10 @@ func _ready() -> void:
 	layout = StageLayout.collect(self, px_per_metre)
 	_find_solids()
 	_setup_camera()
-	_checkpoints = layout.get("checkpoints", [])
+	for node in $Stage/Checkpoints.get_children():
+		if node is StageCheckpoint:
+			_checkpoints.append(node)
+	_checkpoints.sort_custom(func(a: StageCheckpoint, b: StageCheckpoint) -> bool: return a.trigger_x() < b.trigger_x())
 	_zones = layout.get("zones", [])
 	spawn = hero.global_position
 	last_safe_floor = spawn
@@ -137,7 +145,62 @@ func _ready() -> void:
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
 	area_banner.modulate.a = 0.0
+	add_to_group(Saves.PLACE_GROUP)
+	var place := Saves.take_place(_mission_id())
+	if not place.is_empty():
+		_resume(place)
+	Saves.request()
 	_sync_3d_camera()
+
+
+## Where a save made right now puts the player back (see Saves). Once the
+## mission is cleared, that's the bunker.
+func save_place() -> Dictionary:
+	if mission_cleared or _mission_id() == &"":
+		return {"place": Saves.HUB}
+	var out := {"place": _mission_id(), "elapsed": int(elapsed), "boss_beaten": boss != null and boss.phase == 3}
+	if _checkpoint:
+		out["checkpoint"] = str(get_path_to(_checkpoint))
+	if side_area and _side_checkpoint:
+		out["side"] = str(get_path_to(_side_checkpoint))
+	if out["boss_beaten"]:
+		# What the boss dropped, if it's still lying there.
+		var drops := []
+		for item: ItemPickup in get_tree().get_nodes_in_group(ItemPickup.DROPPED):
+			if item.global_position.x > boss.arena_left and item.global_position.x < boss.arena_right:
+				drops.append({"item": item.item_id, "x": int(item.global_position.x), "y": int(item.global_position.y)})
+		out["drops"] = drops
+	return out
+
+
+## Put the hero back where a save left them. Anything that's gone since (a
+## renamed checkpoint) is skipped, which leaves them at the start of the stage.
+func _resume(place: Dictionary) -> void:
+	elapsed = float(place.get("elapsed", 0))
+	if boss and place.get("boss_beaten") == true:
+		boss.mark_beaten()
+		for drop: Dictionary in place.get("drops", []):
+			var item := ItemPickup.new()
+			item.item_id = StringName(drop["item"])
+			item.position = Vector2(drop["x"], drop["y"])
+			item.add_to_group(ItemPickup.DROPPED)
+			add_child(item)
+	var at := get_node_or_null(str(place.get("checkpoint", ""))) as Node2D
+	if at:
+		hero.global_position = at.global_position
+		_update_progress()  # the light, rain and music here
+	var side := get_node_or_null(str(place.get("side", ""))) as Node2D
+	if side and area_at(side.global_position):
+		hero.global_position = side.global_position
+		_inside_building = true
+		_enter_area(area_at(side.global_position), side.global_position)
+		_set_side_checkpoint(side)
+	last_safe_floor = hero.global_position
+	camera.snap_to_target()
+	# Talk they've walked past already doesn't all start again at once.
+	for node in find_children("*", "Node2D", true, false):
+		if node is StoryBeat and node.reached_from(hero.global_position):
+			node.done = true
 
 
 func _process(delta: float) -> void:
@@ -182,9 +245,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if mission_cleared and next_stage != "" and _clear_age > 0.8 and event.is_action_pressed(&"ui_accept"):
 		get_viewport().set_input_as_handled()
 		get_tree().change_scene_to_file(next_stage)
-	elif event.is_action_pressed(&"reset_room"):
+	elif event.is_action_pressed(&"reset_room") and (mission_cleared or OS.is_debug_build()):
+		# Run the stage again. The party keeps everything; before the end it's only for testing.
 		Engine.time_scale = 1.0
-		Party.reset()
+		Party.restore_hp()
 		get_tree().reload_current_scene()
 	elif event.is_action_pressed(&"debug_hitboxes"):
 		Combat.debug_draw = not Combat.debug_draw
@@ -274,7 +338,9 @@ func _setup_boss() -> void:
 	var boss_music := StringName(arena.get("music", ""))
 	if boss_music != &"":
 		boss.started.connect(func() -> void: Music.play(boss_music, 0.4))
-	boss.beaten.connect(func() -> void: Music.play(zone_music, 2.0))
+	boss.beaten.connect(func() -> void:
+		Music.play(zone_music, 2.0)
+		Saves.request())
 	boss.fight_reset.connect(func() -> void:
 		if not mission_cleared:
 			Music.play(zone_music, 1.5))
@@ -321,6 +387,8 @@ func _setup_lore() -> void:
 
 func _on_door_entered(_from_door: BuildingDoor, dest: BuildingDoor) -> void:
 	_enter_area(area_at(dest.global_position), dest.global_position)
+	if side_area:
+		_set_side_checkpoint(dest)
 	_inside_building = dest.inside_building or side_area != null
 	if side_area:
 		pass  # _enter_area has set the camera, light and rain
@@ -404,7 +472,14 @@ func _update_side_spawn() -> void:
 		if cp and side_area.rect().has_point(cp.global_position) \
 				and absf(hero.global_position.x - cp.global_position.x) < 60.0 \
 				and absf(hero.global_position.y - cp.global_position.y) < 80.0:
-			_side_spawn = cp.global_position
+			_set_side_checkpoint(cp)
+
+
+func _set_side_checkpoint(at: Node2D) -> void:
+	_side_spawn = at.global_position
+	if at != _side_checkpoint:
+		_side_checkpoint = at
+		Saves.request()
 
 
 func _on_lore_examined(entry: LoreData) -> void:
@@ -447,10 +522,15 @@ func _update_progress() -> void:
 	if _inside_building:
 		return
 	var x := hero.global_position.x
+	var passed: StageCheckpoint = null
 	for cp in _checkpoints:
-		if x >= float(cp["x"]):
-			var sp: Array = cp["spawn"]
-			spawn = Vector2(sp[0], sp[1])
+		if x >= cp.trigger_x():
+			passed = cp
+	if passed:
+		spawn = passed.global_position
+		if passed != _checkpoint:
+			_checkpoint = passed
+			Saves.request()
 	var zi := -1
 	for i in _zones.size():
 		if x >= float(_zones[i]["x"]):

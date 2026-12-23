@@ -353,10 +353,11 @@ lines = PackedStringArray("It takes music discs. The slot is empty for now.")
 [node name="SaveTerminal" type="Area2D" parent="Stations"]
 position = Vector2(1456, 0)
 script = ExtResource("13")
-prompt = "Terminal"
+action = 5
+prompt = "Save"
 size = Vector2(44, 60)
 prompt_height = 88.0
-lines = PackedStringArray("The terminal hums, waiting. Saving isn't hooked up yet.")
+lines = PackedStringArray()
 
 [node name="Bunks" type="Area2D" parent="Stations"]
 position = Vector2(1920, 0)

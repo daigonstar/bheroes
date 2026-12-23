@@ -16,7 +16,7 @@ character's position, here the feet. Not the same as UI anchors.
 block them. Used for hurtboxes, pickups and the relay.
 
 **Autoload**: a script Godot starts with the game and keeps running, callable
-by name from anywhere. Here: `Party`, `GameFeel`, `Settings`.
+by name from anywhere. Here: `Party`, `Saves`, `GameFeel`, `Settings`.
 
 **await**: pause this function until something happens (a timer, a signal,
 the next frame), then carry on.

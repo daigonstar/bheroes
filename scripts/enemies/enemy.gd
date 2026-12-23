@@ -431,6 +431,7 @@ func _drop() -> void:
 	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
 	pickup.item_id = drop_item
 	pickup.position = position
+	pickup.add_to_group(ItemPickup.DROPPED)
 	_place_drop.call_deferred(pickup, get_parent())
 	drop_item = &""
 

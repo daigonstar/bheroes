@@ -5,7 +5,7 @@ extends Area2D
 ## does with Action, then fill in the matching fields. Drag it anywhere in the
 ## 2D view; Size is the area the hero has to stand in.
 
-enum Action { TALK, SHOP, MAP, REST, TRAVEL }
+enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE }
 
 @export var action := Action.TALK
 ## The word shown next to the Up prompt, e.g. "Talk".

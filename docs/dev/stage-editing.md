@@ -249,7 +249,7 @@ These were already normal nodes:
    `Stage Tools: wrote res://levels/cinder_ward/layout.json`.
 2. **F6** plays the scene you have open (F5 plays from the title screen).
 3. **F1** in game shows the blocks, so you can check they line up.
-4. **R** in game restarts the stage.
+4. **R** in game restarts the stage. You keep your gear and levels.
 
 ## The 3D background
 

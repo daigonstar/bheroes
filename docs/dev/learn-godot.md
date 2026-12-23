@@ -194,9 +194,10 @@ Godot docs: [Using signals](https://docs.godotengine.org/en/stable/getting_start
 
 An **autoload** is a script Godot creates when the game starts and keeps
 alive the whole time, reachable by name from any script. They're listed in
-**Project → Project Settings → Globals → Autoload**. This project has five:
+**Project → Project Settings → Globals → Autoload**. This project has six:
 
 - `Party`: the crew, HP, XP, inventory, gear. `Party.gain_xp(25)` from anywhere.
+- `Saves`: saving and loading. See [saving.md](saving.md).
 - `GameFeel`: hit-stop, screen shake, sparks. `GameFeel.shake(2.0)`.
 - `Settings`: volume and fullscreen.
 - `Sfx`: sound effects. `Sfx.play(&"jump")`. See [sound-effects.md](sound-effects.md).
