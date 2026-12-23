@@ -96,9 +96,19 @@ notes hint that a Choir member ran away; who that was is for a later chapter.
 The 3D sets are built from the scenes: `tools/blender/build_metro.py` for the
 station, and `build_metro_concourse.py`, `_pumps`, `_robing` and `_halt` for the
 rest. Move a platform in Godot, save, run the script, and the 3D follows
-([stage-editing.md](stage-editing.md)). The textures are drawn by
-`tools/make_metro_textures.py` and the stand-in people by
-`tools/make_metro_people.py`.
+([stage-editing.md](stage-editing.md)).
+
+The textures are Robb's two painted sheets in `art_source/metro/`. To change one,
+redraw it in the same place on its sheet, then:
+
+```
+python3 tools/slice_metro.py        # cuts the sheets into assets/textures/metro/
+```
+
+Open Godot once so it loads the new pictures. If a piece changed its width, build
+the five 3D sets again too. The heights are listed at the top of that script. Only
+the yellow platform edge is still drawn by `tools/make_metro_textures.py`. The
+stand-in people come from `tools/make_metro_people.py`.
 
 Art still to make: [metro_art_prompts.md](../metro_art_prompts.md). Music still
 to make, with the words to the boss song: [metro_music_prompts.md](../metro_music_prompts.md).

@@ -1,181 +1,193 @@
 {
  "ballast": {
   "size": [
-   128,
-   64
+   230,
+   128
   ]
  },
  "bed_roll": {
   "size": [
-   104,
-   44
+   112,
+   52
   ]
  },
  "black_water": {
   "size": [
-   256,
+   366,
    192
   ]
  },
  "cables": {
   "size": [
-   240,
+   172,
    128
   ]
  },
  "candles": {
   "size": [
-   80,
-   28
+   96,
+   36
   ]
  },
  "car_floor": {
   "size": [
-   128,
-   64
+   458,
+   224
+  ]
+ },
+ "car_front": {
+  "size": [
+   220,
+   116
   ]
  },
  "car_inside": {
   "size": [
-   192,
+   304,
    160
   ]
  },
  "car_side": {
   "size": [
-   256,
-   112
+   220,
+   116
+  ]
+ },
+ "car_window": {
+  "size": [
+   242,
+   160
   ]
  },
  "concourse_tile": {
   "size": [
-   128,
+   342,
    160
   ]
  },
  "fork_banner": {
   "size": [
-   80,
+   98,
    168
   ]
  },
  "halt_tile": {
   "size": [
-   128,
+   372,
    160
   ]
  },
  "line_map": {
   "size": [
-   220,
-   60
+   140,
+   76
   ]
  },
  "mirror": {
   "size": [
-   96,
+   260,
    128
   ]
  },
  "nave_floor": {
   "size": [
-   128,
+   244,
    128
   ]
  },
  "nave_wall": {
   "size": [
-   128,
+   350,
    192
   ]
  },
  "painted_sky": {
   "size": [
-   512,
+   382,
    128
   ]
  },
  "platform_slab": {
   "size": [
-   128,
+   246,
    128
   ]
  },
  "pump_wall": {
   "size": [
-   128,
+   408,
    192
   ]
  },
  "rack_cold": {
   "size": [
-   80,
+   86,
    144
   ]
  },
  "rack_violet": {
   "size": [
-   80,
+   86,
    144
   ]
  },
  "reed_shelf": {
   "size": [
-   144,
+   138,
    112
   ]
  },
  "sign_line3": {
   "size": [
-   208,
-   64
+   136,
+   52
   ]
  },
  "sign_line4": {
   "size": [
-   208,
-   64
+   136,
+   52
   ]
  },
  "sign_meridian_halt": {
   "size": [
-   330,
-   54
+   272,
+   52
   ]
  },
  "sign_pumps": {
   "size": [
-   134,
-   50
+   142,
+   52
   ]
  },
  "sign_soup": {
   "size": [
-   110,
-   50
+   118,
+   52
   ]
  },
  "sign_way_out": {
   "size": [
-   182,
-   50
+   212,
+   52
   ]
  },
  "station_clock": {
   "size": [
-   68,
-   80
+   94,
+   96
   ]
  },
  "station_tile": {
   "size": [
-   128,
+   372,
    160
   ]
  },
  "string_map": {
   "size": [
-   120,
+   132,
    88
   ]
  },
@@ -187,26 +199,26 @@
  },
  "ticket_machine": {
   "size": [
-   52,
-   80
+   60,
+   84
   ]
  },
  "tunnel_ring": {
   "size": [
-   192,
-   128
+   280,
+   160
   ]
  },
  "turnstile": {
   "size": [
-   68,
+   44,
    48
   ]
  },
  "washing": {
   "size": [
-   192,
-   68
+   244,
+   72
   ]
  }
 }

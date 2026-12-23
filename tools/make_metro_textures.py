@@ -3,11 +3,12 @@
 rings, train cars, the Choir's server racks and mirror plate, black water, signs
 and the painted ceiling.
 
-These are hand-coded pixel textures so the stage has its own look today. When
-Robb's painted metro sheets exist (docs/metro_art_prompts.md), save a PNG over
-the matching name in assets/textures/metro/ and nothing else has to change.
+These were the stand-ins before Robb's painted sheets. Only the yellow platform
+edge (tactile) is still from here: tools/slice_metro.py cuts everything else out
+of art_source/metro/, and this script runs it at the end so the painted pieces
+always win.
 
-    python3 tools/make_metro_textures.py      (needs Pillow and numpy)
+    python3 tools/make_metro_textures.py      (needs Pillow, numpy and scipy)
 
 One texture pixel = 0.05 m in the 3D set (2 game pixels), like the other sets.
 The drawing helpers are Ward-7's and Dock 19's. Writes assets/textures/metro/*.png
@@ -23,6 +24,7 @@ from PIL import Image, ImageDraw
 
 import make_dock19_textures as d19
 import make_ward7_textures as w7
+import slice_metro
 from make_dock19_textures import cut, sign_board
 from make_ward7_textures import noise, rgb, rust, save, shade, surface
 
@@ -467,6 +469,7 @@ def main():
         json.dump(w7.PIECES, f, indent=1, sort_keys=True)
         f.write("\n")
     print(f"{len(w7.PIECES)} pieces -> {OUT}")
+    slice_metro.main()
 
 
 if __name__ == "__main__":

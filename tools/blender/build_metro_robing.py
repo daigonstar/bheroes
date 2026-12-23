@@ -23,7 +23,7 @@ def solid(b, s, n):
     z1, z0 = Z(s["y"]), Z(s["y"] + s["h"])
     k = s["kind"]
     if k == "wall":
-        metro.wall(b, x0, x1, z0, z1, "tex_car_inside")
+        metro.wall(b, x0, x1, z0, z1, "tex_plate")
     elif k == "car_floor":
         b.box(x0, x1, -0.6, BACK, -0.1, 0.0, BRIGHT, "tex_car_floor")
         b.box(x0, x1, -0.6, 0.4, -1.1, -0.1, STEEL, "tex_metal")
@@ -35,7 +35,7 @@ def solid(b, s, n):
             b.lamp(x + 1.9, -1.9, -0.9, VIOLET, 5.0, 1.0)
             x += 5.0
     elif k == "car_roof":
-        b.box(x0, x1, -0.6, BACK + 0.3, z0, z1, CREAM, "tex_car_inside")
+        b.box(x0, x1, -0.6, BACK + 0.3, z0, z1, CREAM, "tex_plate")
         b.box(x0, x1, -0.66, -0.6, z0, z0 + 0.5, STEEL, "tex_plat_beam")
     elif k == "seats":
         b.box(x0, x1, -0.5, 1.3, 0.0, z1 - 0.12, (0.34, 0.3, 0.42), "tex_car_floor")
@@ -51,7 +51,14 @@ def solid(b, s, n):
 
 def dress(b, layout):
     top = Z(-250)
-    b.box(-0.5, X(WIDTH) + 0.5, BACK, BACK + 0.3, 0.0, top, CREAM, "tex_car_inside")
+    # One picture high: doors and windows in the end cars, windows in the middle
+    # one. Above it the wall is plain, up to the roof.
+    high = cw.piece_size("car_inside")[1] * cw.TEXEL_M
+    ends = [-0.5] + [X(j) for j in JOINS] + [X(WIDTH) + 0.5]
+    for i, (x0, x1) in enumerate(zip(ends, ends[1:])):
+        b.box(x0, x1, BACK, BACK + 0.3, 0.0, high, CREAM, "tex_car_window" if i % 2 else "tex_car_inside")
+    b.box(-0.5, X(WIDTH) + 0.5, BACK - 0.25, BACK + 0.3, high, top, CREAM, "tex_plate")
+    b.box(-0.5, X(WIDTH) + 0.5, BACK - 0.32, BACK - 0.2, high - 0.08, high + 0.12, STEEL, "tex_plat_beam")
     x = 2.4
     i = 0
     while x < 74.0:
@@ -79,7 +86,7 @@ def dress(b, layout):
         place(b, "candles", x, 0.0, 2.2, mode="glow")
         b.lamp(x, 1.2, 0.7, "d0a0ff", 4.0, 0.9)
     for x in (X(620), X(1160), X(2320), X(2520)):
-        place(b, "fork_banner", x, 1.7, BACK - 0.05, col=(0.8, 0.76, 0.86))
+        place(b, "fork_banner", x, 1.2, BACK - 0.4, col=(0.8, 0.76, 0.86))
     for x in (X(840), X(990), X(2700)):
         place(b, "bed_roll", x, 0.0, 3.2, col=(0.55, 0.5, 0.7))
     for d in layout["doors"]:

@@ -155,7 +155,7 @@ Row 3 - victory, looping (6): two fingers held out towards someone lower than sh
 
 ## Environment sheet 1: surfaces
 
-These become the textures on the 3D walls and floors. Send me the finished sheet and I'll slice it, or crop each piece yourself and save it over the matching PNG in `assets/textures/metro/` (names in brackets). Keep the same pixel size as the file you replace and nothing needs rebuilding.
+**Both environment sheets are drawn and in the game.** The prompts stay here in case you want to redraw one: save it over `art_source/metro/metro_surfaces.png` or `metro_props.png` and run `python3 tools/slice_metro.py` ([how](dev/metro.md#change-how-it-looks)). These become the textures on the 3D walls and floors.
 
 ```text
 Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a flooded underground metro station taken over by a cult (PlayStation 1 / Sega Saturn era). Flat, straight-on views, evenly lit, no perspective, no cast light, no text. One consistent chunky pixel size, hard edges, limited palette, gritty and damp.

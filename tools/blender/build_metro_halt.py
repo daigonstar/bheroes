@@ -70,7 +70,7 @@ def dress(b, layout):
         place(b, "line_map", x, 1.5, 5.4, col=(0.5, 0.5, 0.48))
     place(b, "station_clock", X(1990), 5.0, 3.0)
     # A Line 4 car at the platform, doors shut, lights low: ready to go.
-    metro.car(b, X(2130), X(2130) + 14.0, 0.0, 3.8, tint=(0.6, 0.54, 0.44), lit=True)
+    metro.car(b, X(2130), X(2130) + 14.0, 0.0, 3.8, tint=(0.95, 0.88, 0.76), lit=True)
     for x in (X(2230), X(2420), X(2600)):
         b.lamp(x, 2.4, 1.9, LAMP, 6.0, 1.0)
     for x in (X(700), X(1240), X(2060)):

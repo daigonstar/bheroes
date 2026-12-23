@@ -31,6 +31,7 @@ VIOLET, CYAN, LAMP, GREEN, BLUE = "a878ff", "6fd8ff", "ffd6a0", "8af0c0", "7aa8f
 GLOW = "d088f0"  # the shrine hall's violet: redder, because the blue air cools it
 WATER = Z(262)  # how high the water stands on the Drowned Platform, in metres
 FRONT = -0.6
+LIT_WINDOWS = ((0, 18.5), (40.5, 51.5), (58.5, 69.5), (91.5, 110))  # the glass in car_side, in its pixels from the left
 PALE = (0.40, 0.42, 0.44)  # tile: a step down, so lamps do not bleach it
 CREAM = (0.42, 0.40, 0.38)
 WOOD = (0.46, 0.36, 0.28)
@@ -110,20 +111,49 @@ def cables(b, x0, x1, z, y, col=(0.8, 0.8, 0.9)):
     row(b, ("cables",), x0, x1, z - tall("cables", y), y, col=col)
 
 
-def car(b, x0, x1, z, y, tilt=0.0, tint=(0.5, 0.52, 0.58), lit=False):
+def skin(b, piece, x0, x1, z, h, y, tilt=0.0, span=None, col=(1, 1, 1)):
+    """A picture stretched to h metres high and repeated from x0 to x1, leaning
+    with the car it's on. tilt is how far the car's right-hand end is lifted
+    over span = (left, right)."""
+    left, right = span or (x0, x1)
+    w, tall_px = cw.piece_size(piece)
+    step = w * h / tall_px
+    bm = b._bm((x0 + x1) / 2, f"cut_{piece}")
+    cl, uv = bm.loops.layers.color["Col"], bm.loops.layers.uv["UVMap"]
+    lift = lambda x: z + tilt * (x - left) / (right - left)
+    x = x0
+    while x < x1 - 0.01:
+        xe = min(x + step, x1)
+        u = w * (xe - x) / step
+        f = bm.faces.new([bm.verts.new(c) for c in ((x, y, lift(x)), (xe, y, lift(xe)), (xe, y, lift(xe) + h), (x, y, lift(x) + h))])
+        for loop, st in zip(f.loops, ((0.0, tall_px), (u, tall_px), (u, 0.0), (0.0, 0.0))):
+            loop[cl] = (*col, 1.0)
+            loop[uv].uv = st
+        x = xe
+
+
+def car(b, x0, x1, z, y, tilt=0.0, tint=(0.8, 0.82, 0.88), lit=False):
     """A train car side on, standing on z. tilt lifts its right-hand end."""
     h, d = 2.9, 2.6
     pts = [(x0, y, z), (x1, y, z + tilt), (x1, y + d, z + tilt), (x0, y + d, z),
            (x0, y, z + h), (x1, y, z + h + tilt), (x1, y + d, z + h + tilt), (x0, y + d, z + h)]
-    b.hull(pts, tint, "tex_car_side")
+    b.hull(pts, STEEL, "tex_metal")
+    cab = x0 + cw.piece_size("car_front")[0] * h / cw.piece_size("car_front")[1]  # the driver's end, then doors and windows
+    if cab < x1 - 1.0:
+        skin(b, "car_front", x0, cab, z, h, y - 0.02, tilt, (x0, x1), tint)
+        skin(b, "car_side", cab, x1, z, h, y - 0.02, tilt, (x0, x1), tint)
+    else:
+        skin(b, "car_side", x0, x1, z, h, y - 0.02, tilt, (x0, x1), tint)
     b.hull([(x0 + 0.1, y - 0.06, z + h - 0.05), (x1 - 0.1, y - 0.06, z + h - 0.05 + tilt), (x1 - 0.1, y + d, z + h - 0.05 + tilt), (x0 + 0.1, y + d, z + h - 0.05),
             (x0 + 0.3, y + 0.3, z + h + 0.3), (x1 - 0.3, y + 0.3, z + h + 0.3 + tilt), (x1 - 0.3, y + d, z + h + 0.3 + tilt), (x0 + 0.3, y + d, z + h + 0.3)], STEEL, "tex_metal")
-    if lit:
-        x = x0 + 1.0
-        while x < x1 - 1.4:
-            zz = z + 1.75 + tilt * (x + 0.4 - x0) / (x1 - x0)
-            b.box(x, x + 0.8, y - 0.03, y, zz, zz + 0.5, tuple(v * 0.55 for v in hexcol(LAMP)), "neon")
-            x += 2.4
+    if lit:  # someone left the lights on: a glow in the big windows
+        k = h / cw.piece_size("car_side")[1]
+        x = cab
+        while x < x1 - 4.0:
+            zz = z + tilt * (x - x0) / (x1 - x0)
+            for u0, u1 in LIT_WINDOWS:
+                b.box(x + u0 * k, x + u1 * k, y - 0.05, y - 0.03, zz + 23.5 * k, zz + 43 * k, tuple(v * 0.5 for v in hexcol(LAMP)), "neon")
+            x += cw.piece_size("car_side")[0] * k
 
 
 def rack_row(b, x0, x1, z, y, tiers=2, violet=0.6, seed=3):
@@ -260,8 +290,8 @@ def solid(b, s, n):
         b.box(x0, x1, -0.5, 0.9, z0, z1 - 0.06, STEEL, "tex_metal")
         b.box(x0 - 0.03, x1 + 0.03, -0.54, 0.94, z1 - 0.06, z1, GRATE, "tex_plat_grate")
         for x in (x0 + 0.45, x1 - 0.45):
-            place(b, "turnstile", x, z0, -0.54, col=STEEL)
-        b.lamp((x0 + x1) / 2, -1.6, z1 + 0.4, "ff6a5a", 3.6, 0.8)
+            place(b, "turnstile", x, z0, -0.54, col=(0.55, 0.57, 0.6))
+        b.lamp((x0 + x1) / 2, -1.6, z1 + 0.4, COLD, 3.6, 0.25)
     elif k == "sign_beam":
         b.box(x0, x1, -0.5, 0.7, z1 - 0.4, z1 - 0.06, COOL, "tex_plate")
         b.box(x0 - 0.03, x1 + 0.03, -0.54, 0.74, z1 - 0.06, z1, GRATE, "tex_plat_grate")
@@ -321,10 +351,11 @@ def solid(b, s, n):
         z = z1 - 0.06
         while z > Z(200) + 0.05:
             zb = max(z - h, Z(200))
+            pw, ph = cw.piece_size("rack_cold")
             for x in (x0, (x0 + x1) / 2):
                 ww = min(w, (x1 - x0) / 2)
                 b.card(x, x + ww, zb, z, -0.47, "rack_violet" if n % 2 else "rack_cold", "glow", col=(0.85, 0.85, 0.85),
-                       src=(0.0, 0.0, 80.0 * ww / w, 144.0 * (z - zb) / h))
+                       src=(0.0, 0.0, pw * ww / w, ph * (z - zb) / h))
             z = zb
         b.lamp((x0 + x1) / 2, -1.6, z1 - 0.5, VIOLET if n % 2 else CYAN, 5.0, 1.2)
     elif k == "loft":
@@ -350,7 +381,7 @@ def dress_hall(b, layout):
     for x in (6.6, 8.2, 22.6):
         place(b, "ticket_machine", x, 0.0, 4.8, col=STEEL)
         b.lamp(x, 3.4, 1.2, CYAN, 3.2, 0.7)
-    place(b, "line_map", 29.2, 1.5, 5.2, col=(0.7, 0.7, 0.7))
+    place(b, "line_map", 30.5, 1.5, 5.2, col=(0.7, 0.7, 0.7))
     for x in (24.6, 43.4):  # suitcases nobody came back for
         place(b, "cargo", x, 0.0, 3.6, col=(0.5, 0.46, 0.44))
     for x in (36.0, 41.0):
@@ -477,7 +508,7 @@ def dress_back(b, layout):
     cables(b, x0, X(9700), top + 0.1, 3.0)
     for x in (X(9300), X(9620), X(9960), X(10260)):
         b.lamp(x, 2.0, zf + 2.6, CYAN if x < X(9700) else LAMP, 7.5, 1.0)
-    sign(b, "sign_way_out", X(layout["relay"]["x"]), zf + 3.7, 3.4, LAMP)
+    sign(b, "sign_way_out", X(layout["relay"]["x"]) - 1.3, zf + 3.7, 3.4, LAMP)
     relay = X(layout["relay"]["x"])
     # A service lift with its light on: the way out.
     b.box(relay - 1.3, relay + 1.3, 3.6, 5.8, zf, zf + 3.6, STEEL, "tex_plate")
