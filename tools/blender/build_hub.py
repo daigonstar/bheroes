@@ -91,10 +91,30 @@ def load_pieces():
 
 # ---------------------------------------------------------------- small helpers
 
-def panel(b, name, cx, zb, y, w, h=None, mode="cut", col=WHITE, flip=False):
-    """A picture fitted onto a panel w metres wide (and h tall, or in proportion)."""
+KIT_DEPTH = 0.0  # how far back a piece stands in the hub, while it's built on its own
+
+
+def panel(b, name, cx, zb, y, w, h=None, mode="cut", col=WHITE):
+    """A picture on a panel w metres wide (and h tall, or its own height). One
+    picture pixel is one game pixel, like the heroes: nothing is stretched. Too
+    big and it's cut (sides evenly, then the bottom); too short and it repeats."""
     pw, ph = cw.piece_size(name)
-    b.card(cx - w / 2, cx + w / 2, zb, zb + (h or w * ph / pw), y, name, mode, col=col, flip=flip)
+    k = cw.TEXEL_M / 2 * cw.depth_scale(y + KIT_DEPTH)  # metres per picture pixel
+    nw = min(int(pw), round(w / k))
+    left = round(h / k) if h else int(ph)
+    if h and abs(left - ph) <= 1:
+        left = int(ph)
+    u, z = (int(pw) - nw) // 2, zb + (h or ph * k)
+    while left > 0:
+        n = min(int(ph), left)
+        b.card(cx - nw * k / 2, cx + nw * k / 2, z - n * k, z, y, name, mode, col=col, src=(u, 0, u + nw, n))
+        z -= n * k
+        left -= n
+
+
+def trim(b, name, x0, x1, z0, z1, y, col=WHITE):
+    """A run of a tile-set piece at the tile set's pixel size (2 game pixels)."""
+    cw.strip(b, name, x0, x1, z0, z1, y, scale=cw.depth_scale(y + KIT_DEPTH), col=col)
 
 
 def slope(b, x0, x1, y0, z0, y1, z1, thick, col, mat="lit"):
@@ -617,22 +637,24 @@ def shelf_door(b, x, y, z):
 
 
 def vault_hatch(b, x, y, z):
-    """The sealed way down to the bunker's inner levels. Opens later in the story."""
-    b.box(x - 1.15, x + 1.15, y, y + 0.3, z, z + 2.5, N(0.6), "tex_steel")
-    b.cyl((x, y - 0.02, z + 1.25), 1.02, 0.1, "y", IRON, 16)
-    b.cyl((x, y - 0.1, z + 1.25), 0.9, 0.1, "y", C["steel"], 16)
-    b.cyl((x, y - 0.17, z + 1.25), 0.3, 0.06, "y", hexcol("a33a2a"), 12)
+    """The sealed way down to the bunker's inner levels. Opens later in the story.
+    The round door is taller than the heroes, even this far back."""
+    b.box(x - 1.3, x + 1.3, y, y + 0.3, z, z + 2.8, N(0.6), "tex_steel")
+    zc = z + 1.38
+    b.cyl((x, y - 0.02, zc), 1.24, 0.1, "y", IRON, 16)
+    b.cyl((x, y - 0.1, zc), 1.1, 0.1, "y", C["steel"], 16)
+    b.cyl((x, y - 0.17, zc), 0.34, 0.06, "y", hexcol("a33a2a"), 12)
     for i in range(3):
         a = i * math.pi / 3
-        dx, dz = math.cos(a) * 0.42, math.sin(a) * 0.42
-        cable(b, [(x - dx, y - 0.22, z + 1.25 - dz), (x + dx, y - 0.22, z + 1.25 + dz)], 0.03, hexcol("a33a2a"))
-    for i in range(10):
-        a = i * math.pi / 5
-        b.cyl((x + math.cos(a) * 0.76, y - 0.16, z + 1.25 + math.sin(a) * 0.76), 0.05, 0.05, "y", IRON, 6)
-    cw.tiled_cards(b, "hazard_edge", x - 1.15, x + 1.1, z + 2.5, y - 0.02, height=0.34)
-    b.box(x + 0.92, x + 1.08, y - 0.04, y, z + 1.6, z + 1.9, BLACK)
-    b.box(x + 0.95, x + 1.05, y - 0.05, y - 0.04, z + 1.78, z + 1.86, C["n_red"], "neon")
-    b.lamp(x + 0.6, y - 0.7, z + 1.8, "ff4a3a", 3.0, 0.9)
+        dx, dz = math.cos(a) * 0.48, math.sin(a) * 0.48
+        cable(b, [(x - dx, y - 0.22, zc - dz), (x + dx, y - 0.22, zc + dz)], 0.03, hexcol("a33a2a"))
+    for i in range(12):
+        a = i * math.pi / 6
+        b.cyl((x + math.cos(a) * 0.94, y - 0.16, zc + math.sin(a) * 0.94), 0.05, 0.05, "y", IRON, 6)
+    trim(b, "hazard_edge", x - 1.3, x + 1.3, z + 2.8, z + 3.14, y - 0.02)
+    b.box(x + 1.1, x + 1.26, y - 0.04, y, z + 2.3, z + 2.6, BLACK)
+    b.box(x + 1.13, x + 1.23, y - 0.05, y - 0.04, z + 2.48, z + 2.56, C["n_red"], "neon")
+    b.lamp(x + 0.6, y - 0.7, z + 1.9, "ff4a3a", 3.0, 0.9)
 
 
 def big_window(b, x, y, z, w=4.4, h=3.6):
@@ -709,7 +731,7 @@ def freight_lift(b, x, y, z):
         b.box(bx, bx + 0.03, y + 1.82, y + 1.85, z, z + 2.7, C["steel"])
         gx = x - 1.12 + i * 0.07
         b.box(gx, gx + 0.03, y + 0.04, y + 0.08, z + 0.08, z + 2.68, C["steel"])
-    cw.tiled_cards(b, "hazard_edge", x - 1.2, x + 1.2, z + 2.8, y - 0.02, height=0.2)
+    trim(b, "hazard_edge", x - 1.2, x + 1.2, z + 2.8, z + 2.8 + 0.2, y - 0.02)
     b.box(x - 0.7, x + 0.7, y - 0.05, y, z + 3.12, z + 3.2, C["n_cyan"], "neon")
     b.box(x + 1.34, x + 1.52, y - 0.04, y + 0.1, z + 1.1, z + 1.5, IRON)
     b.box(x + 1.38, x + 1.48, y - 0.06, y - 0.04, z + 1.32, z + 1.4, C["n_cyan"], "neon")
@@ -727,7 +749,7 @@ def blast_door(b, x, y, z):
         b.box(x + 1.02, x + 1.22, y, y + 0.2, z + zz - 0.12, z + zz + 0.12, IRON)
     b.cyl((x, y - 0.1, z + 1.3), 0.3, 0.06, "y", hexcol("b0642a"), 12)
     b.cyl((x, y - 0.12, z + 1.3), 0.2, 0.06, "y", IRON, 12)
-    cw.tiled_cards(b, "hazard_edge", x - 0.95, x + 0.95, z + 0.14, y - 0.02, height=0.26)
+    trim(b, "hazard_edge", x - 0.95, x + 0.95, z + 0.14, z + 0.14 + 0.26, y - 0.02)
 
 
 def generator(b, x, y, z):
@@ -857,7 +879,7 @@ def solid(b, s):
     elif k == "loft":
         b.box(x0, x1, FRONT + 0.1, BACK, z0, z1, N(0.95), "tex_floor_plate")
         b.box(x0, x1, FRONT + 0.08, FRONT + 0.1, z0 - 0.06, z1, GIRDER)
-        cw.tiled_cards(b, "hazard_edge", x0, x1, z0, FRONT + 0.07, height=z1 - z0, col=(0.6, 0.6, 0.6))
+        trim(b, "hazard_edge", x0, x1, z0, z1, FRONT + 0.07, col=(0.6, 0.6, 0.6))
         for x in (x0 + 0.1, x1 - 0.26):
             b.box(x, x + 0.16, 0.5, 0.66, 0.0, z0, GIRDER)
             b.box(x, x + 0.16, FRONT + 0.15, BACK, z0 - 0.2, z0, GIRDER)
@@ -884,7 +906,7 @@ def solid(b, s):
         b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, N(0.98), "tex_rock")
         b.box(x0, x1, FRONT - 0.03, FRONT, z0, z0 + 0.35, N(1.0), "tex_bunker_wall")  # the lining
         b.box(x0, x1, FRONT - 0.06, FRONT - 0.03, z0, z0 + 0.06, GIRDER)
-        cw.tiled_cards(b, "pipe_run", x0 + 0.1, x1, z0 + 0.7, FRONT - 0.05, height=0.6, col=(0.45, 0.42, 0.45))
+        trim(b, "pipe_run", x0 + 0.1, x1, z0 + 0.55, z0 + 1.52, FRONT - 0.05, col=(0.45, 0.42, 0.45))
     else:
         b.box(x0, x1, FRONT, 1.0, z0, z1, C["concrete"], "tex_concrete")
 
@@ -908,7 +930,7 @@ def floors(b, x0, x1, z0, z1):
         b.box(a, c, FRONT - 0.04, FRONT, z1 - 0.3, z1, N(1.0), "tex_bunker_wall")
         b.box(a, c, FRONT - 0.06, FRONT - 0.04, z1 - 0.06, z1, GIRDER)
     b.box(x0, x1, FRONT, BACK, z0, z1 - 0.06, N(0.98), "tex_rock")
-    cw.tiled_cards(b, "pipe_run", x0, x1, z1 - 1.1, FRONT - 0.03, height=0.6, col=(0.5, 0.48, 0.5))
+    trim(b, "pipe_run", x0, x1, z1 - 1.45, z1 - 0.48, FRONT - 0.03, col=(0.5, 0.48, 0.5))
 
 
 def pipe(b, x0, x1, y, z, r, col):
@@ -948,8 +970,7 @@ def landing(b):
     b.lamp(4.2, 0.6, 5.0, "8fb8ff", 7.5, 2.4)
     pipe(b, -1.0, S0, BACK - 0.35, 4.1, 0.13, hexcol("6a4a3a"))
     pipe(b, -1.0, S0, BACK - 0.3, 3.75, 0.07, C["steel"])
-    cw.card_at(b, "graffiti_b", 7.7, 1.5, BACK - 0.02, scale=0.7, col=(0.4, 0.4, 0.42))
-    cw.card_at(b, "junction_a", 3.2, 1.5, BACK - 0.03, scale=0.7)
+    cw.card_at(b, "graffiti_b", 7.7, 1.5, BACK - 0.02, scale=cw.depth_scale(BACK), col=(0.4, 0.4, 0.42))
 
 
 def shell(b):
@@ -1018,7 +1039,7 @@ FURNITURE = [
     # loft
     ("goods_shelf", 35.6, 3.2, 3.75, "shelf_books", 1.4, 1.9), ("low_table", 33.2, 2.2, 3.75),
     # bunk room
-    ("bunk_bed", 48.0, 2.5, 0.0), ("lockers", 50.5, 3.2, 0.0), ("shrine_shelf", 52.3, 3.55, 0.1), ("training_post", 53.3, 1.5, 0.0), ("vault_hatch", 54.75, 3.5, 0.0),
+    ("bunk_bed", 48.0, 2.5, 0.0), ("lockers", 50.5, 3.2, 0.0), ("shrine_shelf", 52.3, 3.55, 0.1), ("training_post", 53.3, 1.5, 0.0), ("vault_hatch", 54.65, 3.5, 0.0),
     # attic
     ("noodle_crate", 11.2, 2.0, 4.75), ("noodle_crate", 11.9, 2.3, 4.75), ("noodle_crate", 11.5, 2.1, 5.17), ("goods_shelf", 16.0, 3.4, 4.75, "shelf_books", 1.4, 1.3), ("noodle_crate", 19.0, 2.4, 4.75),
 ]
@@ -1068,7 +1089,9 @@ PIECES = {f.__name__: f for f in (
 
 
 def build_kit(names):
+    global KIT_DEPTH
     for name in names:
+        KIT_DEPTH = next((f[2] for f in FURNITURE if f[0] == name), 0.0)
         cw.clear_scene()
         b = Builder(name, chunked=False)
         PIECES[name](b, 0.0, 0.0, 0.0)

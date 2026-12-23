@@ -4,13 +4,13 @@ The hub's 3D models need surfaces Cinder Ward's tile set doesn't have: bunker
 concrete, rock, tatami, kitchen tiles, posters, screens. This draws simple ones so the
 hub can be built and played now. They are meant to be replaced by Robb's own
 sheets (docs/hub_sprite_prompts.md, sheets hub_surfaces and hub_panels): save
-a PNG of the same name and shape over one in assets/textures/hub/ and the
+a PNG of the same name and size over one in assets/textures/hub/ and the
 model wears it. Running this script again puts the stand-ins back.
 
     python3 tools/make_hub_textures.py [name ...]      (needs Pillow)
 
 SURFACES tile, at 20 art pixels per metre (like Cinder Ward's).
-CARDS are fitted whole onto one panel, at 40 art pixels per metre.
+Pictures are drawn larger, then shrunk to the size they have on screen (FITTED).
 """
 import math
 import os
@@ -21,6 +21,15 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "assets", "textures", "hub")
+
+# The pictures' sizes in pixels. On screen one of their pixels is one game pixel,
+# so each is exactly as big as its panel looks at its place in the room. Same
+# numbers in tools/slice_hub.py.
+FITTED = {
+    "mission_wall": (85, 55), "photo_wall": (39, 26), "poster_fight": (24, 34), "poster_band": (24, 34),
+    "screen_map": (26, 17), "screen_comms": (26, 17), "screen_text": (26, 17), "screen_static": (26, 17),
+    "shelf_noodles": (30, 63), "scroll": (13, 37), "jukebox_face": (28, 43), "vending_face": (34, 62),
+    "server_face": (25, 57), "noren": (65, 26)}
 
 
 def rgb(h):
@@ -472,7 +481,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     everything = {**SURFACES, **CARDS}
     for name in sys.argv[1:] or everything:
-        everything[name]().save(os.path.join(OUT, name + ".png"))
+        im = everything[name]()
+        if name in FITTED:
+            im = im.resize(FITTED[name], Image.BOX)
+            im.putalpha(im.getchannel("A").point(lambda v: 255 if v > 110 else 0))
+        im.save(os.path.join(OUT, name + ".png"))
     print(f"hub textures: {len(sys.argv[1:] or everything)} written to {OUT}")
 
 
