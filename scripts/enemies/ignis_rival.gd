@@ -23,6 +23,9 @@ signal read_you(first: bool)
 signal locked_blades
 
 const FLAME := Color(1.0, 0.45, 0.18)
+## His own sheet, once it's drawn (docs/dock19_art_prompts.md). Until then he
+## borrows the hero sheet set in the scene.
+const OWN_SHEET := "res://assets/enemies/ignis_rival/anims.json"
 const REMEMBERS := 6
 const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
 	"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]
@@ -79,6 +82,12 @@ var _burst := EnemyMove.make(&"burst", {
 	"anim": &"super", "windup": 0.22, "active": 0.2, "recovery": 0.5, "cooldown": 0.5, "armour": true,
 	"hitbox": Rect2(-60, -84, 120, 84), "damage": 7, "knockback": Vector2(280, -130), "shake": 3.0,
 })
+
+
+func _ready() -> void:
+	if ResourceLoader.exists(OWN_SHEET) or FileAccess.file_exists(OWN_SHEET):
+		sprite_sheet = OWN_SHEET
+	super()
 
 
 func move_color(_move: EnemyMove) -> Color:

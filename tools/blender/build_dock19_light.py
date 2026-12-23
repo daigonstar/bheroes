@@ -52,8 +52,8 @@ def tower(b, top):
     band, z, i = 2.4, 0.0, 0
     while z < top - 0.5:
         h = min(band, top - 0.4 - z)
-        r = R0 + (R1 - R0) * (z / top)
-        b.cyl((CX, CY, z + h / 2), r, h, "z", BRIGHT if i % 2 else (0.95, 0.92, 0.9), 20, "tex_light_red" if i % 2 else "tex_light_white")
+        r, r_top = (R0 + (R1 - R0) * (v / top) for v in (z, z + h))
+        dock.drum(b, CX, CY, z, z + h, r, r_top, (0.4, 0.39, 0.41), "tex_light_red" if i % 2 else "tex_light_white", 20)
         if i % 2 == 0 and 2.0 < z < top - 2.4:  # a window in every white band
             y = CY - r - 0.06
             b.box(CX - 0.55, CX + 0.55, y - 0.1, y + 0.4, z + 0.5, z + 2.0, BRIGHT, "tex_concrete")

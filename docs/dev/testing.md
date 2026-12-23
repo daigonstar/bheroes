@@ -41,6 +41,8 @@ play out with a window; the results are printed in the Output panel.
 | `connections_test` | every stage and the bunker | the whole game hangs together: every door leads somewhere and back, every quest can be finished, everything in `data/` can be found, a second visit remembers the first, and Cinder Ward, Ward-7 and the bunker lead to each other. It also lists music still to make |
 | `ward7_test` | Ward-7 | the layout and 3D set, every jump to the relay including the moving platforms, the Flame Dash hut, falls, lasers, searchlights, and mission clear |
 | `ward7_fights_test` | Ward-7 | the samurai's stance, the rail-lancer's aimed shot, and the whole relay captain fight with Kuro and Volt, including starting over |
+| `dock19_areas_test` | Dock 19 | every jump on the docks and in Harbour Row, the Drydock, the Quarantine Sheds and the Harbour Light, a round trip through every door, all five side quests, and a fall in the water |
+| `dock19_fights_test` | Dock 19 | the burner, the loader's charge, and the whole Ignis duel: he reads a repeated attack, the lock, the burning deck, Renji falling, and Sakura ending it |
 | `stage_mechanics_test` | synthetic arena | new Cinder Ward gear (`Gale Edge`, `Runner's Visor`, `Surge Coil`), `FlameGate`, Petal Jump loft height, `ArcHazard` cycle, `PitZone` rescue and lethal falls, `AmbushArena` lock-in/clear/reset, and `StageLayout` export |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |

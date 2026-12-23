@@ -1,0 +1,41 @@
+{
+  "id": "dock19_ruy",
+  "output": "assets/npcs/dock19_ruy",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 70,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "dock19_ruy.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

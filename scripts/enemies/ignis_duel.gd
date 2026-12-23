@@ -55,7 +55,7 @@ func _begin_fight() -> void:
 	_take += 1
 	_renji_alone()
 	ignis = IGNIS_SCENE.instantiate() as IgnisRival
-	ignis.position = Vector2(arena_right - 330.0, floor_y)
+	ignis.position = Vector2(minf(hero.global_position.x + 330.0, arena_right - 200.0), floor_y)
 	ignis.facing = -1
 	ignis.frozen = true
 	get_parent().add_child(ignis)

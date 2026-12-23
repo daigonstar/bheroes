@@ -14,6 +14,7 @@ What makes it Dock 19: black water you can always see, cold steel, and orange
 fire. The water is at SEA, below every quay, and runs back to the skyline.
 """
 import json
+import math
 import os
 import random
 import sys
@@ -49,6 +50,18 @@ def bar(b, x0, z0, x1, z1, y, t, col=STEEL, mat="tex_metal", d=None):
     # corners: bottom ring at the front/back, wound so the faces point outward
     b.hull([(a[0], y, a[1]), (f[0], y, f[1]), (f[0], y + d, f[1]), (a[0], y + d, a[1]),
             (c[0], y, c[1]), (e[0], y, e[1]), (e[0], y + d, e[1]), (c[0], y + d, c[1])], col, mat)
+
+
+def drum(b, x, y, z0, z1, r0, r1, col, mat, segs=16):
+    """An upright round wall with its texture on (cw's cyl has plain colour).
+    r0 and r1 are the radius at the bottom and the top."""
+    for i in range(segs):
+        a, c = (2 * math.pi * (i + k) / segs for k in (0, 1))
+        if math.sin(a) > 0.4 and math.sin(c) > 0.4:
+            continue  # round the back, never seen
+        ring = [(x + r * math.cos(t), y + r * math.sin(t), z) for z, big in ((z0, r0), (z1, r1))
+                for r, t in ((big, a), (big, c), (big * 0.5, c), (big * 0.5, a))]
+        b.hull(ring, col, mat)
 
 
 def sea(b, x0, x1, dry=()):
@@ -532,10 +545,10 @@ def dress_pier(b, layout):
     b.box(251.0, 287.0, y + 1.94, y + 2.0, 8.0, 9.0, tuple(v * 0.7 for v in hexcol(TEAL)), "neon")
     b.box(240.0, 292.0, y - 0.06, y, 5.3, 5.6, tuple(v * 0.7 for v in hexcol(TEAL)), "neon")
     sign(b, "sign_meridian", 246.6, 2.6, y - 0.2, TEAL)
-    sign(b, "sign_cure", 266.4, 0.6, y - 0.2, TEAL)
+    sign(b, "sign_cure", 266.4, 1.5, y - 0.2, TEAL)
     x = 251.0
     while x < 290.0:
-        if not 262.4 < x < 270.4:
+        if not (262.4 < x < 270.4 or 258.0 < x < 263.0):
             place(b, "porthole", x, 2.8, y - 0.1, mode="glow", col=(0.6, 0.9, 1.0))
         x += 2.6
     relay = X(layout["relay"]["x"])
