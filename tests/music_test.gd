@@ -83,6 +83,19 @@ func _run() -> void:
 	await wait(0.3)
 	check(Music.current == &"" and not Music.is_playing(), "stop() fades to silence")
 
+	# --- Borrowed tracks ----------------------------------------------------
+	for t: StringName in Music.BORROWED:
+		check(Music.has_track(t) and not Music.BORROWED.has(Music.BORROWED[t]), "%s has something to play" % t)
+	var real := tone(2.0)
+	Music.add_track(&"metro_hall", real)
+	check(Music.find_stream(&"metro_hall") == real, "a track of its own wins over the borrowed one")
+	Music.add_track(&"metro_hall", null)
+	Music.play(&"cinder_dojo", 0.0)
+	var shared := Music.active_player()
+	Music.play(&"cinder_dojo_memory", 0.0)
+	check(Music.active_player() == shared and shared.playing, "two names sharing a song don't restart it")
+	Music.stop(0.0)
+
 	# --- Looping ----------------------------------------------------------
 	var mp3 := AudioStreamMP3.new()
 	Music._set_looping(mp3, true)

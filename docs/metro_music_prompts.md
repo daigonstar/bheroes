@@ -11,7 +11,7 @@ One prompt for each track Chapter 3 needs. The style is **guitar-led cyberpunk m
 
 If a version still comes out too electronic, put `electric guitars, real drums, live band` at the very start of the prompt. The first words count the most.
 
-The boss song, "Keep the Shell" (`boss_glass_choir`), is in the game (Robb, 23 December 2026). It plays whole, and its last chord rings on under the opening as it starts again. **The other seven are still to make**; until then those places keep playing whatever was on before.
+The boss song, "Keep the Shell" (`boss_glass_choir`), is in the game (Robb, 23 December 2026). It plays whole, and its last chord rings on under the opening as it starts again. **The other seven are still to make**; until then those places [borrow a finished track](dev/music.md#borrowed-tracks).
 
 | File name | Plays in | Speed | Key |
 |---|---|---|---|

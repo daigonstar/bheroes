@@ -4,7 +4,7 @@
 
 One prompt for each track the City Centre needs. The style is **guitar-led cyberpunk metalcore**, like the other wards, with one difference: this ward is rich, bright and untouched, so the street tracks are cleaner and catchier, and the heaviness is something that keeps pushing through from underneath. The nearer you get to Ward Zero, the more of it there is. Synths stay a faint background. Everything is instrumental except the boss fight, which has lyrics.
 
-The arcade keeps the street's music going until its own track is in.
+The arcade [borrows a finished track](dev/music.md#borrowed-tracks) until its own is in.
 
 ## How to use them
 
