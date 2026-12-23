@@ -287,7 +287,13 @@ Row 1 (4): a full round city tree threaded with tiny warm lights (tree_lights); 
 Row 2 (3): a long, wealthy traditional Japanese house wall with paper screens glowing amber and a deep tiled eave (garden_house); a seamless square of clipped dark green hedge (hedge); a slatted wooden city bench (bench).
 ```
 
-### Sheet 5: surfaces
+### Sheet 5: surfaces (done)
+
+Painted and in the game since 23 December. The sheet is
+`art_source/tilesets/centre/surfaces_sheet.png`, sliced by
+`tools/slice_centre_surfaces.py`. To change one, repaint it on the sheet and run
+the script again. If a tile looks too bright under the lamps, lower its level in
+the script.
 
 | File | Pixels |
 |---|---|

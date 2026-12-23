@@ -2,37 +2,37 @@
  "tower_blue": {
   "size": [
    192,
-   216
+   192
   ]
  },
  "tower_violet": {
   "size": [
    192,
-   216
+   192
   ]
  },
  "tower_white": {
   "size": [
-   256,
-   216
+   192,
+   192
   ]
  },
  "pale_stone": {
   "size": [
    192,
-   128
+   192
   ]
  },
  "light_paving": {
   "size": [
-   128,
-   128
+   192,
+   192
   ]
  },
  "wet_road": {
   "size": [
-   256,
-   192
+   164,
+   164
   ]
  },
  "zebra": {
@@ -43,20 +43,20 @@
  },
  "clinic_tile": {
   "size": [
-   128,
-   128
+   192,
+   192
   ]
  },
  "clinic_floor": {
   "size": [
-   128,
-   64
+   192,
+   192
   ]
  },
  "ward_panel": {
   "size": [
-   128,
-   128
+   192,
+   192
   ]
  },
  "loom_weave": {
@@ -97,14 +97,14 @@
  },
  "back_brick": {
   "size": [
-   128,
-   96
+   192,
+   192
   ]
  },
  "station_tile": {
   "size": [
-   128,
-   128
+   192,
+   192
   ]
  },
  "quarantine_wall": {
