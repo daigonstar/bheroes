@@ -12,6 +12,8 @@ signal closed
 
 const SLOTS: Array[StringName] = [&"weapon", &"body", &"head", &"acc1", &"acc2"]
 const SLOT_NAMES := {&"weapon": "Weapon", &"body": "Body", &"head": "Head", &"acc1": "Accessory", &"acc2": "Accessory"}
+const PAGE_NAMES := {&"lore": "WARD LORE", &"quests": "SIDE QUESTS", &"bunker": "BACK TO THE BUNKER", &"quit": "SAVE AND QUIT"}
+const PAGE_COLORS := {&"lore": Color(0.35, 0.92, 1.0), &"quests": QuestLog.GOLD, &"bunker": Color(1, 0.78, 0.45), &"quit": Color(1.0, 0.52, 0.45)}
 const PANEL := Rect2(80, 40, 480, 270)
 const ROW_H := 14.0
 const LORE_ROWS := 14
@@ -109,6 +111,7 @@ func open() -> void:
 	is_open = true
 	visible = true
 	column = 0
+	slot_index = mini(slot_index, SLOTS.size() + _pages().size() - 1)
 	_shown = Party.lead
 	lore_mode = false
 	lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
@@ -135,20 +138,25 @@ func close() -> void:
 ## Choose a slot (column 0) or equip the highlighted item (column 1).
 func _accept() -> void:
 	if column == 0:
-		if slot_index == SLOTS.size():
-			Sfx.play(&"ui_accept")
-			lore_mode = true
-			lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
-			return
-		if slot_index == SLOTS.size() + 1:
-			Sfx.play(&"ui_accept")
-			quest_log.open()
-			queue_redraw()
-			return
-		if slot_index == SLOTS.size() + 2:
-			Sfx.play(&"ui_accept")
-			quit_to_title()
-			return
+		match _page():
+			&"lore":
+				Sfx.play(&"ui_accept")
+				lore_mode = true
+				lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
+				return
+			&"quests":
+				Sfx.play(&"ui_accept")
+				quest_log.open()
+				queue_redraw()
+				return
+			&"bunker":
+				Sfx.play(&"ui_accept")
+				go_to_bunker()
+				return
+			&"quit":
+				Sfx.play(&"ui_accept")
+				quit_to_title()
+				return
 		Sfx.play(&"ui_accept")
 		_refresh_options()
 		column = 1
@@ -177,10 +185,32 @@ func quit_to_title() -> void:
 	get_tree().change_scene_to_file(TITLE_SCENE)
 
 
+## Leave a ward that's open to walk around in. The hub saves on arrival.
+func go_to_bunker() -> void:
+	is_open = false
+	Engine.time_scale = 1.0
+	get_tree().paused = false
+	get_tree().change_scene_to_file(Saves.HUB_SCENE)
+
+
+## The rows under the equipment slots.
+func _pages() -> Array[StringName]:
+	var level := get_tree().current_scene as CinderWardLevel
+	if level and level.can_leave():
+		return [&"lore", &"quests", &"bunker", &"quit"]
+	return [&"lore", &"quests", &"quit"]
+
+
+## The row the cursor is on, or &"" on an equipment slot.
+func _page() -> StringName:
+	var i := slot_index - SLOTS.size()
+	return _pages()[i] if i >= 0 and i < _pages().size() else &""
+
+
 func _move(step: int) -> void:
 	Sfx.play(&"ui_move")
 	if column == 0:
-		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 3)
+		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + _pages().size())
 	elif not _options.is_empty():
 		item_index = wrapi(item_index + step, 0, _options.size())
 
@@ -338,36 +368,31 @@ func _draw_menu() -> void:
 				draw_texture_rect(empty_icon, Rect2(origin.x + 2, y, 18, 18), false, Color(1, 1, 1, 0.58))
 			_text(Vector2(origin.x + 24, y + 7), "-", Color(0.45, 0.43, 0.55))
 
-	# Ward Lore row below equipment slots.
-	var lore_y := top + SLOTS.size() * ROW_H * 1.4
-	if slot_index == SLOTS.size():
-		draw_rect(Rect2(origin.x - 4, lore_y - 2, 210, 20), Color(1, 1, 1, 0.16))
-		draw_rect(Rect2(origin.x - 4, lore_y - 2, 2, 20), Color(0.35, 0.92, 1.0))
-	_text(Vector2(origin.x + 4, lore_y - 1), "WARD LORE", Color(0.35, 0.92, 1.0))
-	_text(Vector2(origin.x + 13, lore_y + 7), "%d / %d found" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
-
-	# Side quests row below that.
-	var quest_y := lore_y + 20.0
-	if slot_index == SLOTS.size() + 1:
-		draw_rect(Rect2(origin.x - 4, quest_y - 2, 210, 20), Color(1, 1, 1, 0.16))
-		draw_rect(Rect2(origin.x - 4, quest_y - 2, 2, 20), QuestLog.GOLD)
-	_text(Vector2(origin.x + 4, quest_y - 1), "SIDE QUESTS", QuestLog.GOLD)
-	_text(Vector2(origin.x + 13, quest_y + 7), "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], Color.WHITE)
-
-	# Save and quit row at the end.
-	var quit_y := quest_y + 20.0
-	if slot_index == SLOTS.size() + 2:
-		draw_rect(Rect2(origin.x - 4, quit_y - 2, 210, 13), Color(1, 1, 1, 0.16))
-		draw_rect(Rect2(origin.x - 4, quit_y - 2, 2, 13), Color(1.0, 0.52, 0.45))
-	_text(Vector2(origin.x + 4, quit_y - 1), "SAVE AND QUIT", Color(1.0, 0.52, 0.45))
+	# The other pages, one line each.
+	var page_y := top + SLOTS.size() * ROW_H * 1.4
+	for page in _pages():
+		var color: Color = PAGE_COLORS[page]
+		if page == _page():
+			draw_rect(Rect2(origin.x - 4, page_y - 2, 210, 12), Color(1, 1, 1, 0.16))
+			draw_rect(Rect2(origin.x - 4, page_y - 2, 2, 12), color)
+		_text(Vector2(origin.x + 4, page_y - 1), PAGE_NAMES[page], color)
+		if page == &"lore":
+			_text(Vector2(origin.x + 100, page_y - 1), "%d / %d found" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
+		elif page == &"quests":
+			_text(Vector2(origin.x + 100, page_y - 1), "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], Color.WHITE)
+		page_y += 12.0
 
 	# Item list for the chosen slot.
 	var list_x := origin.x + 230
 	_text(Vector2(list_x, top - 12), "OWNED", Color(0.55, 0.53, 0.68))
-	if slot_index == SLOTS.size() + 1:
+	if _page() == &"quests":
 		_text(Vector2(list_x, top), "Side quests and collectables", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "A / Enter  open", Color(0.45, 0.43, 0.55))
-	elif slot_index == SLOTS.size() + 2:
+	elif _page() == &"bunker":
+		_text(Vector2(list_x, top), "Leave the ward and go home", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H), "Come back any time from the city map", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H * 2.0), "A / Enter  go", Color(0.45, 0.43, 0.55))
+	elif _page() == &"quit":
 		_text(Vector2(list_x, top), "Back to the title screen", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "Continue starts at your last checkpoint", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H * 2.0), "A / Enter  save and quit", Color(0.45, 0.43, 0.55))

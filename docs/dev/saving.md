@@ -14,6 +14,7 @@ to keep old saves working when you release an update.
   ends, when the boss or a mission is beaten, when you rest or shop in the
   bunker, and when you close the window.
 - The **terminal in the bunker** saves when you ask it to.
+- **Pause > Back to the bunker** is there in a ward whose chapter is finished.
 - **Pause > Save and quit** goes back to the title screen.
 - Continue puts you at the last checkpoint, healed, with everything you had.
   Ordinary enemies are back; a beaten boss stays beaten. If the mission was
@@ -72,6 +73,10 @@ to `_upgrade()` that turns the old shape into the new one.
 
 What happens in the odd cases:
 
+- **A save from before wards opened in order** keeps every ward it had been to,
+  and all the ones before it.
+- **An update that adds a chapter between two others** doesn't shut any ward
+  that was open.
 - **An id the game doesn't know** is set aside and written back into the next
   save, so it returns if the item does.
 - **A save from a newer version** isn't opened; its card says to update.

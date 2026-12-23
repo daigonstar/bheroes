@@ -314,6 +314,7 @@ func _run() -> void:
 	for i in range(1, missions.size()):
 		check(missions[i - 1].order < missions[i].order, "%s comes before %s" % [missions[i - 1].title, missions[i].title])
 	check(missions.all(func(m: MissionData) -> bool: return ResourceLoader.exists(m.scene)), "every mission's scene exists")
+	Settings.all_wards_open = false
 	var map := hub.world_map
 	for m in missions:
 		check(map.wards.any(func(w: WardData) -> bool: return w.mission == m.id), "%s has a ward on the map" % m.id)

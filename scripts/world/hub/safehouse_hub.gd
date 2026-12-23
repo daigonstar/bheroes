@@ -272,7 +272,9 @@ func travel(scene: String) -> void:
 	hero.process_mode = Node.PROCESS_MODE_DISABLED
 	var t := create_tween()
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.45)
-	t.tween_callback(get_tree().change_scene_to_file.bind(scene))
+	t.tween_callback(func() -> void:
+		Saves.visit(scene)
+		get_tree().change_scene_to_file(scene))
 
 
 # ------------------------------------------------------------------ the room

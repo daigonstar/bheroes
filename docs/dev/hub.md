@@ -87,15 +87,35 @@ Press Up at the glowing table. The map shows every ward in `data/wards/`:
 
 | Looks like | Means |
 |---|---|
-| Red | it has a mission you haven't finished |
+| Red | the story has reached it, and its mission isn't finished |
 | Gold | finished: that relay is ours, and you can go back |
-| Blue, "???" | its stage isn't in the game yet |
+| Blue, "???" | the story hasn't reached it yet, or its stage isn't in the game yet |
 
 Finished missions are part of the save ([saving.md](saving.md)).
 
+**Wards open in story order.** The first ward is open from the start. Every
+other one opens when the mission before it is finished, going by **Order** in
+`data/missions/`, and never shuts again. Two missions with the same Order open
+together, and both must be finished before the next one opens. Picking a ward
+that's too far on says which ward comes first.
+
+**Going back.** A finished ward opens to walk around in: its boss stays beaten,
+and the pause menu has **Back to the bunker**. To fight the boss again, reach
+the relay and choose "run it again" (while testing, R / Select does it at once).
+
+**Testing a ward further on.** On the title screen, set **Options > All wards
+(test)** to On. Every ward is then open on the map, and every pause menu has
+**Back to the bunker**, so a new game can go anywhere in seconds. It's kept
+until you turn it off, the map says when it's on, and players never see it: it
+only exists when you run the game from Godot or as a debug build.
+
+The rule is `Party.ward_open()` in `scripts/heroes/party.gd`, tested by
+`tests/story_order_test`.
+
 **Add a mission.** In the FileSystem dock, duplicate
 `data/missions/cinder_ward.tres`, then change its id, title, briefing, scene
-and order. The ward whose **Mission** is that id lights up by itself. All
+and order. The ward whose **Mission** is that id lights up by itself, once the
+story gets there. All
 eleven Season 1 wards are there already: look in `data/wards/` for the id.
 
 **Move or add a ward.** Edit or duplicate a file in `data/wards/`. **At** is its

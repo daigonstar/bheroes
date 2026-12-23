@@ -2,8 +2,9 @@ class_name WorldMap
 extends Control
 ## The city map, opened from the map table in the hub. It shows every ward in
 ## data/wards/ on a small 3D model of the city. A ward with a mission can be
-## picked; a cleared one turns gold, and its relay is ours. Wards that aren't in
-## the game yet show as "No signal", without their name.
+## picked once the story has reached it (Party.ward_open); a cleared one turns
+## gold, its relay is ours, and it stays open to go back to. Wards further on, or
+## not in the game yet, show as "No signal", without their name.
 ## Direction keys / stick to move, A or Enter to go, B or Esc to leave.
 
 signal closed
@@ -98,7 +99,7 @@ func mission_of(w: WardData) -> MissionData:
 
 
 func state_of(w: WardData) -> State:
-	if mission_of(w) == null:
+	if mission_of(w) == null or not Party.ward_open(w.mission):
 		return State.DARK
 	return State.OURS if Party.cleared_missions.has(w.mission) else State.OPEN
 
@@ -142,7 +143,10 @@ func _process(delta: float) -> void:
 func accept() -> void:
 	if selected == null or state_of(selected) == State.DARK:
 		Sfx.play(&"ui_back")
+		var next := _first_choice()
 		_notice = "Nothing coming through from there yet."
+		if next and state_of(next) == State.OPEN:
+			_notice = "Nothing from there yet. %s comes first." % next.title
 		return
 	Sfx.play(&"ui_accept")
 	ward_chosen.emit(selected)
@@ -235,6 +239,8 @@ func _draw() -> void:
 	for w in wards:
 		ours += int(state_of(w) == State.OURS)
 	_say(Vector2(19, 42), "Relays taken  %d / %d" % [ours, wards.size()], DIM)
+	if Settings.all_wards_open:
+		_say(Vector2(19, 54), "Testing: every ward is open", AMBER)
 	_draw_info()
 
 
@@ -310,7 +316,7 @@ func _draw_info() -> void:
 	_say(Vector2(INFO.position.x, top + 16), "%s   %s" % [WardData.LAYER_NAMES[selected.layer], STATE_NAMES[state]], c, 8, null,
 		HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
 	var m := mission_of(selected)
-	if m:
+	if m and state != State.DARK:
 		_say(Vector2(x, top + 33), m.title, AMBER)
 		_say(Vector2(x, top + 46), m.briefing, PAPER)
 	else:

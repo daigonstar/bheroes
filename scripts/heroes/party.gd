@@ -83,6 +83,9 @@ var quests_done: Array[StringName] = []
 
 ## Ids of the missions finished so far, for the city map in the hub.
 var cleared_missions: Array[StringName] = []
+## Ids of the missions the story has reached, cleared or not. Kept so that a ward
+## never shuts again, even if an update adds a chapter before it (see ward_open).
+var opened_missions: Array[StringName] = []
 
 ## Ids from a save that this version of the game doesn't know, by list. They
 ## wait here and go back into the next save, so nothing a player had is lost.
@@ -141,6 +144,7 @@ func reset() -> void:
 	quests_active.clear()
 	quests_done.clear()
 	cleared_missions.clear()
+	opened_missions.clear()
 	_unknown.clear()
 	quick_item = &"ember_tonic"
 	restore_hp()
@@ -155,7 +159,51 @@ func clear_mission(scene_path: String) -> void:
 	for m in MissionData.all():
 		if m.scene == scene_path and not cleared_missions.has(m.id):
 			cleared_missions.append(m.id)
+			reach(m.id)
 			mission_finished.emit(m.id)
+
+
+## Whether the crew can go to this mission's ward yet, by the city map or by a
+## door from another ward. Wards open in story order: one opens when the mission
+## before it (the next lower Order) is cleared, and then stays open for good. If
+## several share that Order, all of them have to be cleared.
+func ward_open(mission_id: StringName) -> bool:
+	return Settings.all_wards_open or _story_reached(mission_id)
+
+
+func _story_reached(mission_id: StringName) -> bool:
+	if cleared_missions.has(mission_id) or opened_missions.has(mission_id):
+		return true
+	var missions := MissionData.all()
+	for m in missions:
+		if m.id == mission_id:
+			var earlier := missions.filter(func(other: MissionData) -> bool: return other.order < m.order)
+			return earlier.all(func(other: MissionData) -> bool: return other.order < earlier[-1].order or cleared_missions.has(other.id))
+	return false
+
+
+## The story has got this far: this mission and every one before it are open, and
+## so is whatever that leads to.
+func reach(mission_id: StringName) -> void:
+	var missions := MissionData.all()
+	for m in missions:
+		if m.id == mission_id:
+			for other in missions:
+				if not opened_missions.has(other.id) and (other.order <= m.order or _story_reached(other.id)):
+					opened_missions.append(other.id)
+
+
+## For a save from before wards opened in order, when the map led everywhere:
+## whatever ward they've been to stays open.
+func _reach_from_old_save() -> void:
+	for id: StringName in cleared_missions.duplicate():
+		reach(id)
+	for thing: CollectableData in collectables.values():
+		if keepsakes.has(thing.id):
+			reach(thing.ward)
+	for quest: QuestData in quests.values():
+		if quests_active.has(quest.id) or quests_done.has(quest.id):
+			reach(quest.ward)
 
 
 # --- Saving (docs/dev/saving.md) ----------------------------------------
@@ -181,6 +229,7 @@ func save_state() -> Dictionary:
 		"quests_active": quests_active + _set_aside("quests_active"),
 		"quests_done": quests_done + _set_aside("quests_done"),
 		"cleared_missions": cleared_missions.duplicate(),
+		"opened_missions": opened_missions.duplicate(),
 	}
 
 
@@ -201,6 +250,9 @@ func load_state(data: Dictionary) -> void:
 	quests_active = _known(data, "quests_active", quests)
 	quests_done = _known(data, "quests_done", quests)
 	cleared_missions = _ids(data, "cleared_missions")
+	opened_missions = _ids(data, "opened_missions")
+	if not data.has("opened_missions"):
+		_reach_from_old_save()
 	if data.get("supplies") is Dictionary:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)

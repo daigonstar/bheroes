@@ -102,6 +102,8 @@ func load_game(from_slot: int) -> String:
 	slot = from_slot
 	play_time = _number(data.get("play_time"))
 	_place = _dict(data.get("place"))
+	if not _dict(data.get("party")).has("opened_missions"):  # from before wards opened in order
+		Party.reach(StringName(str(_place.get("place", ""))))
 	_arrival = {}
 	_wait = -1.0
 	var scene := scene_of(StringName(str(_place.get("place", HUB))))
@@ -151,6 +153,16 @@ func save_now() -> bool:
 ## doors (see WardDoor). The boss of a ward that's been cleared stays beaten.
 func arrive(ward: StringName, door: String) -> void:
 	_arrival = {"place": str(ward), "arrive": door, "boss_beaten": Party.cleared_missions.has(ward)}
+
+
+## Going to a stage from the bunker or from the stage before it. A ward that's
+## been cleared opens to walk around in, with its boss still beaten; one that
+## hasn't starts from the beginning.
+func visit(scene: String) -> void:
+	_arrival = {}
+	for m in MissionData.all():
+		if m.scene == scene and Party.cleared_missions.has(m.id):
+			arrive(m.id, "")
 
 
 ## A stage asks this once when it starts: where in here to put the hero. Empty
