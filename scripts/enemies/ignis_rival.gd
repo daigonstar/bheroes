@@ -23,9 +23,6 @@ signal read_you(first: bool)
 signal locked_blades
 
 const FLAME := Color(1.0, 0.45, 0.18)
-## His own sheet, once it's drawn (docs/dock19_art_prompts.md). Until then he
-## borrows the hero sheet set in the scene.
-const OWN_SHEET := "res://assets/enemies/ignis_rival/anims.json"
 const REMEMBERS := 6
 const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
 	"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]
@@ -38,6 +35,8 @@ const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage
 ## Second half of the fight: faster, and the ring comes twice.
 var angry := false
 
+## What he does instead of his idle stance while the fight is paused.
+var _pose := &""
 var _queue: Array[EnemyMove] = []
 var _seen: Array[StringName] = []
 var _taken := 0
@@ -82,12 +81,6 @@ var _burst := EnemyMove.make(&"burst", {
 	"anim": &"super", "windup": 0.22, "active": 0.2, "recovery": 0.5, "cooldown": 0.5, "armour": true,
 	"hitbox": Rect2(-60, -84, 120, 84), "damage": 7, "knockback": Vector2(280, -130), "shake": 3.0,
 })
-
-
-func _ready() -> void:
-	if ResourceLoader.exists(OWN_SHEET) or FileAccess.file_exists(OWN_SHEET):
-		sprite_sheet = OWN_SHEET
-	super()
 
 
 func move_color(_move: EnemyMove) -> Color:
@@ -253,11 +246,26 @@ func _block(hit: HitInfo) -> void:
 	_has_read = true
 
 
+## Play a row for the talking parts, and stay in its last frame. It lasts until
+## the next pose or until he is fighting again.
+func strike_pose(anim: StringName) -> void:
+	_pose = &""
+	_play(anim, true)
+	_pose = anim
+
+
+func _play(anim: StringName, restart := false) -> void:
+	if frozen and _pose != &"" and anim == &"idle":
+		return
+	super(anim, restart)
+
+
 ## Fight paused: drop whatever he was doing and stand there.
 func _stop() -> void:
 	_queue.clear()
 	_seen.clear()
 	current_move = null
+	_pose = &""
 	frozen = true
 	velocity = Vector2.ZERO
 	_enter(State.IDLE)
@@ -277,7 +285,7 @@ func stagger(time: float) -> void:
 	super(time)
 
 
-## The stand-in sheet has no launched or knocked-out rows, only a knockdown.
+## His sheet has no launched or knocked-out rows, only a knockdown.
 func _resolve(anim: StringName) -> StringName:
 	if anim in [&"launched", &"ko"] and not _has_anim(anim):
 		return &"knockdown"

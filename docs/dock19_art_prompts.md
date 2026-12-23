@@ -1,10 +1,10 @@
 # Dock 19 art prompts (Nano Banana 3)
 
-What Dock 19 still needs from you. The stage is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. **Ignis first** makes the biggest difference: today his fight uses the old Beacon Fighter picture sheet.
+What Dock 19 still needs from you. The stage is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. **Ignis is done and in the game**; his prompts stay here in case you want to redraw a sheet.
 
 | Character | id | Height | Sheets | Frames | Stand-in today |
 |---|---|---|---|---|---|
-| Ignis, the rival (boss) | `ignis_rival` | 72 px | 4 | 96 | `ignis.png` |
+| Ignis, the rival (boss) | `ignis_rival` | 72 px | 4 | 96 | none, his own art is in |
 | Syndicate burner | `burner` | 72 px | 2 | 38 | `stage2_magma_trooper.png` |
 | Cargo loader | `loader_mech` | 116 px | 2 | 45 | `stage1_boss_enforcer.png` |
 
@@ -87,7 +87,7 @@ Row 3 - throw (5): pulls a small flat slate from his belt and throws it underarm
 Row 4 - leave, looping (4): back turned, one hand lifted in half a wave, head slightly turned.
 ```
 
-Sheet 4 is for the talking parts of the duel. The game plays without it, and I'll wire those four rows in when the sheet arrives.
+Sheet 4 is for the talking parts of the duel (`ignis_duel.gd` plays its rows). **All four sheets are drawn and in the game.** To change one, replace its PNG and pack again. The manifest splits the big attacks into a wind-up and a strike (`heavy_windup`, `heavy`), so the strike lands when the hit does.
 
 ## Syndicate burner (`burner`, 72 px)
 

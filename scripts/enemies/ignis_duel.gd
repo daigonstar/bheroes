@@ -91,6 +91,7 @@ func _opening() -> void:
 		await scene.wait(1.1)
 		if take != _take:
 			return
+		ignis.strike_pose(&"idle")
 		await scene.say(meeting)
 	else:
 		await scene.say(again)
@@ -113,7 +114,7 @@ func _throw_loader() -> void:
 	spr.play(&"ko")
 	get_parent().add_child(spr)
 	_props.append(spr)
-	ignis._play(&"heavy", true)
+	ignis.strike_pose(&"heavy")
 	Sfx.play(&"van_impact")
 	GameFeel.shake(6.0, 0.4)
 	AttackFx.impact(get_parent(), ignis.position + Vector2(-26, -44), FLAME, 60.0)
@@ -140,7 +141,7 @@ func _on_locked() -> void:
 	ignis.global_position = Vector2(clampf(hero.global_position.x + side * 40.0, arena_left + 60.0, arena_right - 60.0), floor_y)
 	ignis.facing = -side
 	hero.facing = side
-	ignis._play(&"block", true)
+	ignis.strike_pose(&"lock")
 	AttackFx.guard_impact(get_parent(), ignis.global_position + Vector2(-side * 20, -42), FLAME, 40.0)
 	GameFeel.shake(3.0, 0.3)
 	await scene.say(locked)
@@ -216,7 +217,7 @@ func _ending() -> void:
 	hero.velocity = Vector2(-side * 240.0, -120.0)
 	ignis.facing = -side
 	ignis.velocity = Vector2(side * 260.0, -140.0)
-	ignis._play(&"hurt", true)
+	ignis.strike_pose(&"hurt")
 	await scene.wait(0.5)
 	if is_instance_valid(sakura):
 		sakura.play(&"idle")
@@ -226,22 +227,27 @@ func _ending() -> void:
 		GameFeel.spark(get_parent(), ignis.global_position + Vector2(-side * 14, -40), Color(0.6, 0.6, 0.65), 16)
 	if is_instance_valid(sakura):
 		sakura.facing = side
+	ignis.strike_pose(&"flustered")
 	await scene.say(flustered)
 	volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(clampf(mid - side * 170.0, arena_left + 40.0, arena_right - 40.0), floor_y), side, CYAN)
 	await scene.wait(0.6)
 	await scene.say(volt_says)
 	# Backs away from her, straight over a crate.
 	if not scene.skipped:
-		ignis._play(&"knockdown", true)
+		ignis.strike_pose(&"knockdown")
 		ignis.set_physics_process(false)
 		Sfx.play(&"land_hard")
 		GameFeel.shake(2.0, 0.2)
 		var fall := create_tween()
 		fall.tween_property(ignis, ^"global_position:x", clampf(ignis.global_position.x + side * 34.0, arena_left + 40.0, arena_right - 40.0), 0.4)
 		await scene.wait(1.0)
-		ignis.sprite.play(&"idle")
 		await _throw_slate()
-	await scene.say(goodbye)
+	await scene.say(goodbye.slice(0, 1))
+	# Says the last of it over his shoulder.
+	if is_instance_valid(ignis) and not scene.skipped:
+		_turn_to_go()
+		ignis.strike_pose(&"leave")
+	await scene.say(goodbye.slice(1))
 	if is_instance_valid(ignis):
 		_ignis_leaves()
 	await scene.wait(0.8)
@@ -249,13 +255,17 @@ func _ending() -> void:
 	_finish()
 
 
-## The data-slate, end over end, into Renji's hands.
+## The data-slate, underarm and without looking, end over end to Renji.
 func _throw_slate() -> void:
+	ignis.strike_pose(&"throw")
+	await scene.wait(0.33)  # the row draws the slate until it has left his hand
+	if scene.skipped or not is_instance_valid(ignis):
+		return
 	var slate := Polygon2D.new()
 	slate.polygon = PackedVector2Array([Vector2(-7, -5), Vector2(7, -5), Vector2(7, 5), Vector2(-7, 5)])
-	slate.color = Color(0.5, 0.95, 1.0)
+	slate.color = Color(0.55, 0.68, 0.74)
 	slate.z_index = 12
-	slate.position = ignis.position + Vector2(0, -44)
+	slate.position = ignis.position + Vector2(ignis.facing * 40, -45)
 	get_parent().add_child(slate)
 	_props.append(slate)
 	Sfx.play(&"swing_light")
@@ -273,12 +283,16 @@ func _throw_slate() -> void:
 	Sfx.play(&"pickup")
 
 
+func _turn_to_go() -> void:
+	ignis.set_physics_process(false)
+	ignis.facing = 1
+	ignis.visual.scale.x = 1.0
+
+
 ## Up and over the warehouse roof, without looking back.
 func _ignis_leaves() -> void:
+	_turn_to_go()
 	var who := ignis
-	who.set_physics_process(false)
-	who.facing = 1
-	who.visual.scale.x = 1.0
 	who.sprite.play(&"rise")
 	Sfx.play(&"flame_dash")
 	GameFeel.spark(get_parent(), who.global_position, FLAME, 24)

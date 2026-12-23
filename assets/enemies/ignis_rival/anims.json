@@ -1,0 +1,131 @@
+{
+  "id": "ignis_rival",
+  "source": "art_source/enemies/ignis_rival/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 208,
+  "cell_h": 144,
+  "anchor_x": 88,
+  "anchor_y": 134,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "run": {
+      "row": 1,
+      "frames": 8,
+      "fps": 14,
+      "loop": true
+    },
+    "light": {
+      "row": 2,
+      "frames": 6,
+      "fps": 16,
+      "loop": false
+    },
+    "heavy_windup": {
+      "row": 3,
+      "frames": 2,
+      "fps": 6,
+      "loop": false
+    },
+    "heavy": {
+      "row": 4,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "sweep": {
+      "row": 5,
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "special_windup": {
+      "row": 6,
+      "frames": 2,
+      "fps": 5,
+      "loop": false
+    },
+    "special": {
+      "row": 7,
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    },
+    "special2": {
+      "row": 8,
+      "frames": 7,
+      "fps": 8,
+      "loop": false
+    },
+    "super_windup": {
+      "row": 9,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "super": {
+      "row": 10,
+      "frames": 5,
+      "fps": 8,
+      "loop": false
+    },
+    "block": {
+      "row": 11,
+      "frames": 4,
+      "fps": 10,
+      "loop": true
+    },
+    "hurt": {
+      "row": 12,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "stagger": {
+      "row": 13,
+      "frames": 5,
+      "fps": 10,
+      "loop": true
+    },
+    "knockdown": {
+      "row": 14,
+      "frames": 5,
+      "fps": 10,
+      "loop": false
+    },
+    "rise": {
+      "row": 15,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "lock": {
+      "row": 16,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "flustered": {
+      "row": 17,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "throw": {
+      "row": 18,
+      "frames": 5,
+      "fps": 12,
+      "loop": false
+    },
+    "leave": {
+      "row": 19,
+      "frames": 4,
+      "fps": 5,
+      "loop": false
+    }
+  }
+}
