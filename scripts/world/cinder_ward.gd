@@ -191,7 +191,11 @@ func _resume(place: Dictionary) -> void:
 	if at:
 		hero.global_position = at.global_position
 		_update_progress()  # the light, rain and music here
-	var side := get_node_or_null(str(place.get("side", ""))) as Node2D
+	var door := get_node_or_null(str(place.get("arrive", ""))) as Node2D  # came from another ward
+	if door and area_at(door.global_position) == null:
+		hero.global_position = door.global_position
+		_update_progress()
+	var side := door if door else get_node_or_null(str(place.get("side", ""))) as Node2D
 	if side and area_at(side.global_position):
 		hero.global_position = side.global_position
 		_inside_building = true

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_housekeeping"
+title = "Housekeeping Book"
+location = "Flat 40-01"
+category = "Letter"
+body = "The family has not used the flat this year. I dust it on Fridays. I have left the small room as it was, with the curtain open, because she always asked for it open. C. Hanamori."
+accent = Color(0.86, 0.72, 0.95, 1)

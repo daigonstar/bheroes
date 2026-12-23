@@ -136,6 +136,13 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 	if not doors.is_empty():
 		out["doors"] = doors
 
+	var exits := []
+	for e in _children(root, ^"Stage/Exits", "WardDoor"):
+		exits.append({"id": String(e.name).to_snake_case(),
+			"x": _num(e.global_position.x), "y": _num(e.global_position.y), "ward": String(e.ward)})
+	if not exits.is_empty():
+		out["exits"] = exits
+
 	var areas := []
 	for a in _children(root, ^"Stage/Areas", "SideArea"):
 		areas.append({"id": String(a.name).to_snake_case(),

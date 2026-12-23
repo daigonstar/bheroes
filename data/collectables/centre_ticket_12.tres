@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_ticket_12"
+title = "Number 000001"
+ward = &"city_centre"
+kind = 0
+set_name = "Meridian tickets"
+body = "The first one ever sold. It's been round the whole city and ended up in a drain."
+color = Color(0.6, 0.9, 0.55, 1)

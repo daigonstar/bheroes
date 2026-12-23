@@ -27,6 +27,9 @@
     {"id":"cellar_stairs","x":150,"y":0,"style":"door","label":"UP TO BLOCK 9","inside":false},
     {"id":"roof_stairs","x":3150,"y":0,"style":"door","label":"UP TO THE ROOFS","inside":false}
   ],
+  "exits": [
+    {"id":"line_seven","x":2990,"y":0,"ward":"city_centre"}
+  ],
   "side_areas": [
     {"id":"area","x":0,"y":-420,"w":3300,"h":530}
   ],

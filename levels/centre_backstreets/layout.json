@@ -27,7 +27,8 @@
   "zones": [],
   "doors": [
     {"id":"crossing_end","x":140,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false},
-    {"id":"station_end","x":2270,"y":0,"style":"door","label":"STATION SIDE GATE","inside":false}
+    {"id":"station_end","x":2270,"y":0,"style":"door","label":"STATION SIDE GATE","inside":false},
+    {"id":"drinks_machine","x":880,"y":0,"style":"door","label":"KNOCK ON THE DRINKS MACHINE","inside":false}
   ],
   "side_areas": [
     {"id":"area","x":0,"y":-640,"w":2400,"h":740}

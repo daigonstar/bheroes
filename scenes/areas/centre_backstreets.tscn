@@ -255,6 +255,13 @@ position = Vector2(1720, 0)
 script = ExtResource("lore")
 lore_id = &"centre_rent_book"
 
+[node name="DrinksMachine" type="Area2D" parent="Stage/Doors"]
+position = Vector2(880, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../NightMarket/Stage/Doors/LaneEnd")
+label = "KNOCK ON THE DRINKS MACHINE"
+style = "door"
+
 [node name="Draught" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(780, -202)
 item_id = &"phase_draught"

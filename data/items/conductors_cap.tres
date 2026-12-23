@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"conductors_cap"
+display_name = "Conductor's Cap"
+description = "Meridian Line, night staff. The badge says ALL WARDS."
+slot = 2
+icon_color = Color(0.35, 0.5, 0.9, 1)
+defense = 4
+max_hp = 20

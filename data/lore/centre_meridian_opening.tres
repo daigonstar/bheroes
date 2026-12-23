@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_meridian_opening"
+title = "Opening Day"
+location = "The Interchange"
+category = "History"
+body = "The first ticket was sold to a welder from the Foundry side who wanted to see the sea. The second was sold to a harbour kid who had never seen anything else. They were married on Line 7."
+accent = Color(1, 0.8, 0.45, 1)

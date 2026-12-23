@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
 [ext_resource type="PackedScene" path="res://assets/3d/ward7/freight_canyon_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 
 [node name="FreightCanyon" type="Node2D"]
 script = ExtResource("district")
@@ -335,12 +336,6 @@ script = ExtResource("place")
 mark_id = &"ward7_box_lost"
 size = Vector2(120, 80)
 
-[node name="Dock19Gate" type="Area2D" parent="Stage/Quests"]
-position = Vector2(4720, 0)
-script = ExtResource("talk")
-prompt = "LOOK"
-lines = PackedStringArray("RENJI: Dock 19. Welded from the harbour side.", "RENJI: Whoever closed it was in a hurry.")
-
 [node name="Story" type="Node2D" parent="Stage"]
 
 [node name="Enter" type="Node2D" parent="Stage/Story"]
@@ -348,6 +343,19 @@ position = Vector2(240, 0)
 script = ExtResource("beat")
 lines = PackedStringArray("SAKURA: So this is where the cranes drop things.", "RENJI: Boxes with air holes.")
 x_range = 500
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="FreightGate" type="Area2D" parent="Stage/Exits"]
+position = Vector2(4720, 0)
+script = ExtResource("wdoor")
+ward = &"dock19"
+arrive_at = "Stage/Exits/FreightGate"
+sign = "DOCK 19"
+prompt = "FREIGHT GATE TO DOCK 19"
+shut_lines = PackedStringArray("RENJI: Dock 19. Welded from the harbour side.", "RENJI: Whoever closed it was in a hurry.")
+size = Vector2(60, 56)
+needs = Array[StringName]([&"dock19_freight_gate"])
 
 [node name="Set3D" type="Node3D" parent="."]
 

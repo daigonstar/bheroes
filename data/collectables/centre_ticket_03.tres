@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_ticket_03"
+title = "Terraces, first class"
+ward = &"city_centre"
+kind = 0
+set_name = "Meridian tickets"
+body = "Heavy card, gold edge. It has never been punched."
+color = Color(0.6, 0.9, 0.55, 1)

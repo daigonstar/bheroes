@@ -291,7 +291,7 @@ func _connected() -> void:
 		if not node.is_queued_for_deletion():
 			Party.mark(node.collectable_id)
 	var found := Party.collectable_count(&"dock19")
-	check(found.x == found.y and found.y == 11, "every tally and core is placed somewhere (%d of %d)" % [found.x, found.y])
+	check(found.x == found.y and found.y == 12, "every tally, core and stamp is placed somewhere (%d of %d)" % [found.x, found.y])
 
 	# Into the water: back to the last safe ground, not lost.
 	stage.get_node("Enemies").free()

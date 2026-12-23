@@ -27,7 +27,8 @@
   "zones": [],
   "doors": [
     {"id":"street_stairs","x":140,"y":0,"style":"door","label":"UP TO THE CROSSING","inside":false},
-    {"id":"lane_gate","x":620,"y":0,"style":"door","label":"THE BACK LANES","inside":false}
+    {"id":"lane_gate","x":620,"y":0,"style":"door","label":"THE BACK LANES","inside":false},
+    {"id":"lower_stairs","x":2090,"y":216,"style":"door","label":"DOWN TO THE INTERCHANGE","inside":false}
   ],
   "side_areas": [
     {"id":"area","x":0,"y":-300,"w":2600,"h":620}

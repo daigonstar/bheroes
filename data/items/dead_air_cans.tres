@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dead_air_cans"
+display_name = "Dead Air Headphones"
+description = "Kit's spare set, taped at the hinge. You can hear the city thinking."
+slot = 2
+icon_color = Color(0.5, 1, 0.7, 1)
+attack = 5
+speed_mult = 1.04

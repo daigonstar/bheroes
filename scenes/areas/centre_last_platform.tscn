@@ -179,7 +179,7 @@ script = ExtResource("giver")
 quest_id = &"centre_other_side"
 offer = PackedStringArray("HARUTO: Shh. Listen.", "HARUTO: Three knocks. Then a wait. Then three knocks. It's been every evening since the spring.", "HARUTO: The notice says there's nobody there. I sweep this platform. I know what nobody sounds like.", "HARUTO: Try the wall. Low down, up on the sign gantry, and by the last carriage. If they answer, I'm not mad.")
 remind = PackedStringArray("HARUTO: Low on the wall, up on the gantry, by the last carriage. Knock, then wait.")
-finish = PackedStringArray("RENJI: They answered. All three.", "HARUTO: Then how many of them are there?", "SAKURA: A whole ward. Tell them the noodle shop on Lantern Row is open. They'll know what it means.")
+finish = PackedStringArray("RENJI: They answered. All three.", "HARUTO: Then how many of them are there?", "SAKURA: A whole ward. Tell them the noodle shop on Lantern Row is open. They'll know what it means.", "HARUTO: Then take this. Staff key, the stairs by the last carriage. There's a whole station under this one.", "HARUTO: Every line used to meet down there. Somebody only has to switch them on from the far end.")
 after = PackedStringArray("HARUTO: We've got as far as the alphabet. She's quicker than me.")
 
 [node name="KnockLow" type="Area2D" parent="Stage/Quests"]
@@ -237,6 +237,15 @@ collectable_id = &"centre_toy_train"
 position = Vector2(1700, 112)
 script = ExtResource("keepsake")
 collectable_id = &"centre_core_train"
+
+[node name="LowerStairs" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2090, 216)
+script = ExtResource("door")
+target_path = NodePath("../../../../Interchange/Stage/Doors/StairsUp")
+label = "DOWN TO THE INTERCHANGE"
+style = "door"
+locked_until = &"centre_other_side"
+locked_label = "LOCKED: STAFF ONLY"
 
 [node name="Tonic" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(1220, 216)

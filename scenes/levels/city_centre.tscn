@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3]
+[gd_scene load_steps=55 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/centre/city_centre.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/city_centre_set.glb" id="glb"]
@@ -46,6 +46,12 @@
 [ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="menu"]
 [ext_resource type="Script" path="res://scripts/ui/area_banner.gd" id="banner"]
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="caption"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_interchange.tscn" id="area_interchange"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_high_platform.tscn" id="area_high_platform"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_night_market.tscn" id="area_night_market"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_hidden_rooms.tscn" id="area_hidden_rooms"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_buried_river.tscn" id="area_buried_river"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 2
@@ -964,6 +970,58 @@ position = Vector2(7840, -760)
 script = ExtResource("keepsake")
 collectable_id = &"centre_core_heights"
 
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="TruckRoad" type="Area2D" parent="Stage/Exits"]
+position = Vector2(300, 0)
+script = ExtResource("wdoor")
+ward = &"dock19"
+arrive_at = "Stage/Exits/TruckRoad"
+sign = "DOCK 19"
+prompt = "TRUCK ROAD TO DOCK 19"
+shut_lines = PackedStringArray("RENJI: The road back to the docks. Not while they're watching the gate.")
+size = Vector2(40, 56)
+needs_cleared = Array[StringName]([&"dock19"])
+
+[node name="PlazaDrain" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4560, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/BuriedRiver/Stage/Doors/PlazaLadder")
+label = "DOWN THE DRAIN"
+style = "hatch"
+opens_from_other_side = &"centre_drain_open"
+
+[node name="WatchDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(6240, -560)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/HiddenRooms/Stage/Doors/WatchDoor")
+label = "NO NAME ON THE DOOR"
+style = "door"
+
+[node name="StudioDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(7640, -600)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/HiddenRooms/Stage/Doors/StudioDoor")
+label = "BEHIND THE SCREEN"
+style = "door"
+
+[node name="HighDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(8400, -600)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/HighPlatform/Stage/Doors/StairsDown")
+label = "THE HIGH PLATFORM"
+style = "door"
+
+[node name="WardThree" type="Area2D" parent="Stage/Exits"]
+position = Vector2(2080, 0)
+script = ExtResource("wdoor")
+ward = &"ward3"
+arrive_at = ""
+sign = "WARD-3"
+prompt = "WARD-3"
+shut_lines = PackedStringArray("GUARD: Ward-3 is closed for its own good. Mind the barrier.", "RENJI: That clock's an hour behind.", "SAKURA: It's been an hour behind since we got here.")
+size = Vector2(60, 56)
+
 [node name="Decor" type="Node2D" parent="."]
 
 [node name="GardenPlace" type="Marker2D" parent="."]
@@ -1097,6 +1155,21 @@ position = Vector2(0, 11000)
 
 [node name="Recovery" parent="Areas" instance=ExtResource("area_recovery")]
 position = Vector2(0, 13000)
+
+[node name="Interchange" parent="Areas" instance=ExtResource("area_interchange")]
+position = Vector2(0, 15000)
+
+[node name="HighPlatform" parent="Areas" instance=ExtResource("area_high_platform")]
+position = Vector2(0, 17500)
+
+[node name="NightMarket" parent="Areas" instance=ExtResource("area_night_market")]
+position = Vector2(0, 19000)
+
+[node name="HiddenRooms" parent="Areas" instance=ExtResource("area_hidden_rooms")]
+position = Vector2(0, 21000)
+
+[node name="BuriedRiver" parent="Areas" instance=ExtResource("area_buried_river")]
+position = Vector2(0, 23500)
 
 [node name="Enemies" type="Node2D" parent="."]
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"courier_goggles"
+display_name = "Wall-Jumper's Goggles"
+description = "They belonged to a courier who beat the quarantine wall by a minute."
+slot = 2
+icon_color = Color(0.5, 0.8, 1, 1)
+defense = 3
+speed_mult = 1.07

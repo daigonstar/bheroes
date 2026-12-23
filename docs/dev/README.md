@@ -32,6 +32,7 @@ that step needs.
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
 | [city-centre.md](city-centre.md) | The City Centre ward: its areas, the crowd and big screens, Chiyo's quest, Director Shirane |
+| [ward-connections.md](ward-connections.md) | How the wards join up, and how to add a way from one to another |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |
 | [saving.md](saving.md) | What the game saves, what to do when you add something, and keeping old saves working after an update |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |

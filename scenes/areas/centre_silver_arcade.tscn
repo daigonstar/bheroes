@@ -269,6 +269,22 @@ position = Vector2(1520, -486)
 script = ExtResource("keepsake")
 collectable_id = &"centre_toy_vending"
 
+[node name="GiftLight" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1230, 0)
+script = ExtResource("switch")
+mark_id = &"centre_gift_light"
+lines = PackedStringArray("MACHINE: WINNER! WINNER! PLEASE TAKE YOUR FRIENDLY LIGHT.", "RENJI: It's shaped like a fish.", "SAKURA: It's perfect.")
+style = "none"
+prompt = "THE PRIZE COUNTER"
+needs = Array[StringName]([&"centre_met_nozomi"])
+not_yet = PackedStringArray("SAKURA: A wall of things that light up. We'd need somebody to win one for.")
+size = Vector2(60, 56)
+
+[node name="Scores" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(560, -486)
+script = ExtResource("keepsake")
+collectable_id = &"centre_mem_scores"
+
 [node name="Tonic" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(440, -162)
 item_id = &"ember_tonic"

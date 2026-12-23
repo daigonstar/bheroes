@@ -116,6 +116,9 @@
     {"id":"kiln_in","x":90,"y":17000,"style":"door","label":"THE QUIET BLOCK","inside":false},
     {"id":"kiln_roof_door","x":1800,"y":15300,"style":"door","label":"ACROSS THE ROOFS","inside":false}
   ],
+  "exits": [
+    {"id":"roofs_to_ward_seven","x":1690,"y":15300,"ward":"ward7"}
+  ],
   "side_areas": [
     {"id":"cinder_stack","x":0,"y":8940,"w":2000,"h":2170},
     {"id":"downworks","x":0,"y":12000,"w":1800,"h":2210},

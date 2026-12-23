@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rail_spike"
+display_name = "Last Spike"
+description = "Pulled from the end of the Meridian Line and given an edge. It still hums when a train is coming."
+slot = 0
+hero_id = &"renji"
+icon_color = Color(1, 0.7, 0.4, 1)
+attack = 13
+blade_tint = Color(1, 0.7, 0.4, 0.6)

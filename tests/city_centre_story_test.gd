@@ -192,8 +192,89 @@ func _side_quests() -> void:
 	use(arcade, "Panel")
 	use(arcade, "Miki")
 	check(Party.quests_done.has(&"centre_continue") and Party.owned.has(&"arcade_visor"), "Miki's quest can be finished")
+	await _hidden_places()
 	var quests := Party.quest_count(&"city_centre")
-	check(quests.x == quests.y and quests.y == 7, "all 7 side quests can be finished (%d of %d)" % [quests.x, quests.y])
+	check(quests.x == quests.y and quests.y == 11, "all 11 side quests can be finished (%d of %d)" % [quests.x, quests.y])
+
+
+func _hidden_places() -> void:
+	print("The hidden half of the ward")
+	var station := area("Interchange")
+	var market := area("NightMarket")
+	var stairs: BuildingDoor = area("LastPlatform").get_node("Stage/Doors/LowerStairs")
+	check(not stairs.locked(), "Haruto's key opens the stairs under the station")
+	Party.quests_done.erase(&"centre_other_side")
+	check(stairs.locked() and not stairs.travel(hero), "...and without it they're locked")
+	Party.quests_done.append(&"centre_other_side")
+	var back_way: BuildingDoor = market.get_node("Stage/Doors/FarEnd")
+	check(not back_way.travel(hero), "the market's far door is bolted")
+	check((station.get_node("Stage/Doors/MarketStairs") as BuildingDoor).travel(hero) and back_way.travel(hero), "...until it's opened from the station")
+	await frames(20)
+	check(not Party.has_mark(&"centre_interchange"), "the Interchange isn't found by its back door alone")
+	await stand_at(station.to_global(Vector2(330, 0)))
+	check(Party.has_mark(&"centre_interchange"), "walking into the hall finds it")
+
+	# Nozomi and Gran only come once the train runs.
+	var nozomi: QuestGiver = station.get_node("Stage/Quests/Nozomi")
+	check(not nozomi.present() and not station.get_node("People/Nozomi").sprite.visible, "nobody is waiting by Line 3 yet")
+	var bun: QuestSwitch = market.get_node("Stage/Quests/Bun")
+	bun.use()
+	check(not bun.used(), "nobody has asked for a bun yet")
+	Party.mark(&"line3_power")
+	await frames(5)
+	check(nozomi.present() and nozomi.visible and station.get_node("People/Nozomi").sprite.visible, "Nozomi is there once Line 3 has power")
+	use(station, "Nozomi")
+	bun.use()
+	use(area("SkylineGardens"), "GiftFlower")
+	use(area("SilverArcade"), "GiftLight")
+	use(station, "Nozomi")
+	check(Party.quests_done.has(&"centre_who_knocks") and Party.owned.has(&"knocking_stone"), "Who Knocks can be finished")
+
+	use(area("HiddenRooms"), "Kit")
+	for part: Array in [[area("HighPlatform"), "Mast"], [market, "Relay"], [area("BuriedRiver"), "Aerial"]]:
+		use(part[0], part[1])
+	use(area("HiddenRooms"), "Kit")
+	check(Party.quests_done.has(&"centre_dead_air"), "Dead Air can be finished")
+
+	use(market, "BunStall")
+	for e in ["Fee1", "Fee2", "Fee3"]:
+		(market.get_node("Enemies/" + e) as Enemy).take_hit(hit(9999, true))
+	await frames(5)
+	use(market, "BunStall")
+	check(Party.quests_done.has(&"centre_night_prices"), "the three collectors can be beaten for the bun stall")
+
+	use(station, "StampDesk")
+	for id: StringName in [&"centre_stamp", &"cinder_stamp", &"ward7_stamp"]:
+		Party.mark(id)
+	use(station, "StampDesk")
+	check(not Party.quests_done.has(&"centre_all_wards"), "three stamps aren't enough")
+	Party.mark(&"dock19_stamp")
+	use(station, "StampDesk")
+	check(Party.quests_done.has(&"centre_all_wards"), "four stamps finish the book")
+
+	# Shopping: a price, a purchase, one of each.
+	var stall: MarketStall = market.get_node("Stage/Stalls/CloakStall")
+	Party.credits = 100
+	stall.use()
+	stall.use()
+	check(not Party.owned.has(&"blackout_cloak") and Party.credits == 100, "the cloak can't be had for less than its price")
+	Party.credits = 1000
+	stall.use()
+	check(Party.owned.has(&"blackout_cloak") and Party.credits == 1000 - stall.price and not stall.usable(), "it can be bought, once")
+	var spike: MarketStall = market.get_node("Stage/Stalls/SpikeStall")
+	check(not spike.open(), "the spike isn't for sale before the clinic falls")
+	var tonic: MarketStall = market.get_node("Stage/Stalls/TonicStall")
+	var had := Party.count_of(&"ember_tonic")
+	tonic.use()
+	tonic.use()
+	check(Party.count_of(&"ember_tonic") == had + 1, "a tonic can be bought")
+	hero.hp = 5
+	Party.set_hp(&"renji", 5)
+	use(station, "Bench")
+	check(Party.get_hp(&"renji") == Party.max_hp_of(&"renji") and hero.hp == Party.max_hp_of(&"renji"), "sitting on the bench brings everyone back to full")
+	use(station, "Map")
+	check(StoryCaption.talking(get_tree()), "the line map says what's running")
+	StoryCaption.hush(get_tree())
 
 
 func _ambush(arena: AmbushArena, what: String) -> void:
