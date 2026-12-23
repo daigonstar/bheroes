@@ -1,0 +1,74 @@
+@tool
+class_name KeepsakePickup
+extends Area2D
+## A collectable lying in the world: a name tag, an Ember Core, a Hollow's lost
+## memory. Touch it to keep it. Its name and words come from the file with the
+## same id in data/collectables/.
+
+@export var collectable_id: StringName = &""
+
+var _t := 0.0
+var _data: CollectableData
+
+
+func _ready() -> void:
+	collision_layer = 0
+	collision_mask = 2
+	monitorable = false
+	z_index = 5
+	if Engine.is_editor_hint():
+		return
+	_data = Party.get_collectable(collectable_id)
+	if _data == null:
+		push_warning("%s: no data/collectables file has the id '%s'." % [name, collectable_id])
+	if Party.has_mark(collectable_id):
+		queue_free()
+		return
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(22, 28)
+	shape.shape = rect
+	shape.position = Vector2(0, -14)
+	add_child(shape)
+	body_entered.connect(_on_body_entered)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	queue_redraw()
+
+
+func _on_body_entered(body: Node) -> void:
+	if not body is HeroController or not Party.mark(collectable_id):
+		return
+	(body as HeroController).play_action(&"pick_up")
+	Sfx.play(&"pickup")
+	GameFeel.spark(get_parent(), global_position + Vector2(0, -16), _data.color if _data else Color.WHITE, 22)
+	queue_free()
+
+
+func _draw() -> void:
+	var kind := _data.kind if _data else CollectableData.Kind.KEEPSAKE
+	var c := _data.color if _data else Color(1.0, 0.72, 0.38)
+	var y := -18.0 + roundf(sin(_t * 2.6) * 2.0)
+	draw_circle(Vector2(0, y), 13.0, Color(c, 0.12 + 0.06 * sin(_t * 5.0)))
+	match kind:
+		CollectableData.Kind.EMBER_CORE:
+			for i in 3:
+				var r := 8.0 - i * 2.5
+				var pts := PackedVector2Array([Vector2(0, y - r * 1.2), Vector2(r, y), Vector2(0, y + r * 1.2), Vector2(-r, y)])
+				draw_colored_polygon(pts, c.darkened(0.45 - i * 0.22).lightened(0.3 if i == 2 else 0.0))
+		CollectableData.Kind.MEMORY:
+			# A torn, glowing scrap.
+			var pts := PackedVector2Array([Vector2(-6, y - 5), Vector2(1, y - 7), Vector2(7, y - 3), Vector2(4, y + 6), Vector2(-5, y + 5)])
+			draw_colored_polygon(pts, Color(c, 0.85))
+			draw_polyline(pts + PackedVector2Array([pts[0]]), Color(1, 1, 1, 0.8), 1.0)
+		_:
+			# A hanging wooden tag with a name brushed down it.
+			draw_line(Vector2(0, y - 12), Vector2(0, y - 8), c.darkened(0.3), 1.0)
+			draw_rect(Rect2(-4, y - 8, 8, 17), Color(0.2, 0.11, 0.07))
+			draw_rect(Rect2(-3, y - 7, 6, 15), c)
+			for i in 3:
+				draw_rect(Rect2(-1.5, y - 5 + i * 4, 3, 2), Color(0.18, 0.1, 0.08))
+	if Engine.is_editor_hint():
+		StageDraw.label(self, Vector2(10, -20), String(collectable_id), c)

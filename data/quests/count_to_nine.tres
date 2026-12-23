@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "See what the children left on the wall"
+needs = Array[StringName]([&"market_wall"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Find the class register at the Line 3 siding"
+needs = Array[StringName]([&"mem_register"])
+
+[resource]
+script = ExtResource("1")
+id = &"count_to_nine"
+title = "Count to Nine"
+ward = &"cinder_ward"
+giver = "the teacher"
+place = "Market Row"
+summary = "A teacher counts to nine and starts again. The class drew on the market wall before they left, and a Beacon runner took somebody out through the old Line 3 siding."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &""
+reward_credits = 200
+reward_xp = 120
+ending = "All nine got out. Miss Imai has stopped counting. She wants to know what happened to the runner who went back for her. So do we."

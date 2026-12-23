@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"siding_tally"
+title = "Runner's Tally"
+location = "Line 3 Siding"
+category = "Field Note"
+body = "Scratched by the train door in fours: a tally of trips. Beside the last mark: '9 small ones through. Dry feet. Going back for the teacher, then home. Keep my bunk. O.'"
+accent = Color(0.65, 1, 0.75, 1)

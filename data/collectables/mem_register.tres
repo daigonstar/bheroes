@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mem_register"
+title = "The class register"
+ward = &"cinder_ward"
+kind = 2
+set_name = "Lost memories"
+body = "Nine names, ticked. Under them, in another hand: 'All nine out on foot, through the siding, with the runner from the Beacon. Oda went back for their teacher.'"
+color = Color(0.6, 0.9, 1, 1)

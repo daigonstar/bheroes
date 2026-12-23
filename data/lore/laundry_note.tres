@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"laundry_note"
+title = "Note Pinned to a Line"
+location = "Laundry Court"
+category = "Field Note"
+body = "'Lost property is in the basket on the second landing. Photos, one glove, a very small shoe. I'm not throwing any of it out. They'll be back for it.'"
+accent = Color(0.7, 0.9, 1, 1)

@@ -11,6 +11,8 @@ signal started
 signal cleared
 signal reset
 
+## A mark to leave when the fight is won, for a side quest step (optional).
+@export var mark_id: StringName = &""
 @export var width := 560.0:
 	set(v):
 		width = maxf(v, 64.0)
@@ -160,6 +162,7 @@ func _clear_arena() -> void:
 	Sfx.play_at(&"aegis_break", global_position + Vector2(width, -40))
 	GameFeel.spark(get_parent(), global_position + Vector2(0, -48), Color(0.35, 0.95, 1.0), 18)
 	GameFeel.spark(get_parent(), global_position + Vector2(width, -48), Color(0.35, 0.95, 1.0), 18)
+	Party.mark(mark_id)
 	cleared.emit()
 
 

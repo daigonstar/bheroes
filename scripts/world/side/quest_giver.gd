@@ -1,0 +1,84 @@
+@tool
+class_name QuestGiver
+extends Interactable
+## Someone (or something) that gives a side quest, reminds you of it and
+## finishes it. Stand it on the person and pick their Quest. Lines are written
+## "NAME: what they say", like a StoryBeat, and show while you keep control.
+
+## The id of the quest in data/quests/.
+@export var quest_id: StringName = &""
+## Said the first time. Starts the quest.
+@export var offer := PackedStringArray()
+## Said while there are still steps to do.
+@export var remind := PackedStringArray()
+## Said when every step is done. Finishes the quest and gives the reward.
+@export var finish := PackedStringArray()
+## Said after that.
+@export var after := PackedStringArray()
+## A mark left the first time they're spoken to, for a "talk to" step.
+@export var talk_mark: StringName = &""
+@export_group("Hollow")
+## The Hollow this quest wakes, if it's about one.
+@export var hollow: NodePath
+## What they say over and over once they are awake.
+@export var awake_line := ""
+
+
+func _ready() -> void:
+	super()
+	if not Engine.is_editor_hint():
+		add_to_group(&"quest_giver")
+		if Party.quests_done.has(quest_id):
+			_wake()
+
+
+func usable() -> bool:
+	return not Party.quests_done.has(quest_id) or not after.is_empty()
+
+
+func _use() -> void:
+	Party.mark(talk_mark)
+	StoryCaption.hush(get_tree())
+	if Party.quests_done.has(quest_id):
+		_say(after)
+	elif not Party.quests_active.has(quest_id):
+		Sfx.play(&"ui_accept")
+		_say(offer)
+		Party.start_quest(quest_id)
+	elif Party.finish_quest(quest_id):
+		_wake()
+		_say(finish)
+	else:
+		_say(remind)
+
+
+func _say(lines: PackedStringArray) -> void:
+	StoryCaption.say(get_tree(), lines)
+
+
+func _wake() -> void:
+	var who := get_node_or_null(hollow) as Hollow
+	if who:
+		who.wake(awake_line)
+
+
+func _draw() -> void:
+	super()
+	if Engine.is_editor_hint() or _hero or not Party.get_quest(quest_id) or Party.quests_done.has(quest_id):
+		return
+	# A small marker so a quest is never missed: a diamond, filled when it can be finished.
+	var c := accent
+	var at := Vector2(0, -92)
+	var pts := PackedVector2Array([at + Vector2(0, -6), at + Vector2(5, 0), at + Vector2(0, 6), at + Vector2(-5, 0)])
+	if Party.quests_active.has(quest_id) and not Party.quest_ready(quest_id):
+		c = Color(c, 0.45)
+	draw_colored_polygon(pts, Color(0.05, 0.03, 0.08, 0.85))
+	if Party.quest_ready(quest_id) and Party.quests_active.has(quest_id):
+		draw_colored_polygon(pts, c)
+	draw_polyline(pts + PackedVector2Array([pts[0]]), c, 1.0)
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if not Engine.is_editor_hint() and Engine.get_process_frames() % 20 == 0:
+		queue_redraw()

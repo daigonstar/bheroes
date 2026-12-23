@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"market_drawings"
+title = "Drawings on the Shutter"
+location = "Market Row"
+category = "Field Note"
+body = "Nine chalk children holding hands with one tall teacher. A tenth person stands at the end with a lamp on their belt and big boots. Under them: 'ODA KNOWS THE WAY.'"
+accent = Color(0.65, 1, 0.75, 1)

@@ -8,7 +8,8 @@ const GROUP := &"story_caption"
 const BOX := Rect2(120, 268, 400, 34)
 const COLORS := {
 	"RENJI": Color(1.0, 0.62, 0.3), "SAKURA": Color(1.0, 0.66, 0.85), "KURO": Color(0.72, 0.6, 1.0),
-	"VOLT": Color(0.4, 0.95, 1.0), "CAPTAIN": Color(1.0, 0.4, 0.36),
+	"VOLT": Color(0.4, 0.95, 1.0), "CAPTAIN": Color(1.0, 0.4, 0.36), "IGNIS": Color(1.0, 0.46, 0.26), "TAKEDA": Color(0.95, 0.88, 0.7),
+	"HANA": Color(1.0, 0.78, 0.5), "MR. OKABE": Color(0.75, 0.9, 0.7), "MISS IMAI": Color(0.65, 0.85, 1.0),
 }
 
 var _queue: Array[String] = []
