@@ -13,6 +13,7 @@ signal consumable_used(item: ConsumableData, hero_id: StringName)
 signal hero_fell(hero: HeroData, replacement: HeroData)
 signal xp_changed(hero_id: StringName)
 signal leveled_up(hero_id: StringName, level: int)
+signal lore_discovered(entry: LoreData)
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
@@ -54,6 +55,11 @@ var quick_item: StringName = &""
 ## Money for the hub shop, earned from enemies.
 var credits := 0
 
+## Ward lore entries loaded from data/lore/. lore_found stores ids discovered.
+const LORE_DIR := "res://data/lore"
+var lore_items := {}
+var lore_found: Array[StringName] = []
+
 
 func _ready() -> void:
 	for path in ROSTER_PATHS:
@@ -68,6 +74,11 @@ func _ready() -> void:
 		var cons := load(CONSUMABLES_DIR.path_join(file)) as ConsumableData
 		if cons:
 			consumables[cons.id] = cons
+	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(LORE_DIR)):
+		for file in ResourceLoader.list_directory(LORE_DIR):
+			var entry := load(LORE_DIR.path_join(file)) as LoreData
+			if entry:
+				lore_items[entry.id] = entry
 	reset()
 
 
@@ -83,6 +94,7 @@ func reset() -> void:
 		give(item_id, false)
 	supplies = STARTING_SUPPLIES.duplicate()
 	credits = 0
+	lore_found.clear()
 	quick_item = &"ember_tonic"
 	restore_hp()
 	lead = get_hero(main_hero)
@@ -391,3 +403,29 @@ func _add_xp(hero_id: StringName, amount: int) -> void:
 	if get_level(hero_id) >= LEVEL_CAP:
 		xp[hero_id] = 0
 	xp_changed.emit(hero_id)
+
+
+# --- Lore ---------------------------------------------------------------
+
+func get_lore(lore_id: StringName) -> LoreData:
+	return lore_items.get(lore_id)
+
+
+func discover_lore(lore_id: StringName) -> bool:
+	var entry := get_lore(lore_id)
+	if entry == null:
+		return false
+	if lore_found.has(lore_id):
+		return false
+	lore_found.append(lore_id)
+	lore_discovered.emit(entry)
+	return true
+
+
+func found_lore_entries() -> Array[LoreData]:
+	var out: Array[LoreData] = []
+	for id in lore_found:
+		var entry := get_lore(id)
+		if entry:
+			out.append(entry)
+	return out

@@ -23,9 +23,10 @@ const LAMP_DEPTH := 2.0
 
 const STYLES := {
 	"street": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "debris", "fence_chain", "crates"]},
+	"residential": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "fence_chain", "debris"]},
 	"yard": {"top": ["cables_a", "cables_b"], "bottom": ["fence_barbed", "crates", "debris", "insulators_b"]},
 	"tunnel": {"top": ["pipe_run", "tunnel_cables", "cables_hang"], "bottom": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"]},
-	"rooftop": {"top": [], "bottom": ["parapet_a", "cabinets", "smoke_vent", "parapet_b"]},
+	"rooftop": {"top": [], "bottom": ["cabinets", "smoke_vent"]},
 }
 
 var lamps: Array = []
@@ -100,13 +101,14 @@ func _build_foreground() -> void:
 	var bottom: Array = pieces["bottom"]
 	x = fx0 + 120.0
 	var i := 0
-	while x < fx1 - 40.0:
+	var y_off := 232.0 if style == "rooftop" else 196.0
+	while not bottom.is_empty() and x < fx1 - 40.0:
 		var spr := _sprite(bottom[i % bottom.size()])
-		spr.position = Vector2(x, ground * 1.1 + 196 - spr.texture.get_height() * 0.8).round()
+		spr.position = Vector2(x, ground * 1.1 + y_off - spr.texture.get_height() * 0.8).round()
 		spr.flip_h = rng.randf() < 0.5
 		spr.modulate = Color(0.16, 0.15, 0.2)
 		fg.add_child(spr)
-		x += rng.randf_range(260, 480)
+		x += rng.randf_range(340, 560) if style == "rooftop" else rng.randf_range(260, 480)
 		i += 1
 
 

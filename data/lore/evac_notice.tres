@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"evac_notice"
+title = "Archon Evacuation Notice"
+location = "Noodle Street"
+category = "Posted Notice"
+body = "BY ORDER OF ARCHON MUNICIPAL AUTHORITY: Sector 1 through 4 residents are directed to proceed immediately to Line 3 Transit Platform. Personal belongings exceeding 5 kg are prohibited. The Hollowing is contained. Do not return for livestock or shop inventory."
+accent = Color(1, 0.62, 0.25, 1)

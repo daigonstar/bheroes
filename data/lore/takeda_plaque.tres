@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"takeda_plaque"
+title = "Shuttered Dojo Plaque"
+location = "Noodle Shop Upstairs"
+category = "Keepsake"
+body = "Hand-carved cedar taken down before the shutter dropped: 'Cinder-Ward Style — Heat breaks the shield. Force finishes what heat starts.' Two students' names are burned into the back beam: Renji and Ignis. Someone tucked a folded handkerchief behind the wood."
+accent = Color(1, 0.5, 0.2, 1)

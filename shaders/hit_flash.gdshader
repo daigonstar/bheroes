@@ -13,6 +13,8 @@ uniform float key_hue = 0.05;
 uniform float key_width = 0.09;
 uniform float key_min_sat = 0.55;
 uniform float key_min_val = 0.5;
+// Lift the low values in costume art so dark outfits stay readable at night.
+uniform float night_lift : hint_range(1.0, 1.6) = 1.22;
 // Thin cool edge on the outline so dark coats read against night scenes.
 // Off while rim_color's alpha is 0.
 uniform vec4 rim_color : source_color = vec4(0.6, 0.78, 1.0, 0.0);
@@ -33,6 +35,9 @@ vec3 hsv2rgb(vec3 c) {
 
 void fragment() {
 	vec4 c = texture(TEXTURE, UV) * COLOR;
+	// The levels use a strong night tint. Restore some separation in the
+	// costume shadows while keeping the scene's cool colour cast.
+	c.rgb = min(c.rgb * night_lift + vec3(0.018, 0.022, 0.035), vec3(1.0));
 	if (blade_tint.a > 0.0) {
 		vec3 hsv = rgb2hsv(c.rgb);
 		float dh = abs(fract(hsv.x - key_hue + 0.5) - 0.5);
@@ -41,12 +46,20 @@ void fragment() {
 			c.rgb = mix(c.rgb, hsv2rgb(vec3(tint.x, min(1.0, hsv.y * tint.y * 1.1), hsv.z)), blade_tint.a);
 		}
 	}
-	if (rim_color.a > 0.0 && c.a > 0.5) {
+	if (rim_color.a > 0.0) {
 		vec2 px = TEXTURE_PIXEL_SIZE;
-		float open_up = 1.0 - texture(TEXTURE, UV + vec2(0.0, -px.y)).a;
-		float open_side = max(1.0 - texture(TEXTURE, UV + vec2(-px.x, 0.0)).a, 1.0 - texture(TEXTURE, UV + vec2(px.x, 0.0)).a);
-		float edge = clamp(max(open_up, open_side * 0.7), 0.0, 1.0);
-		c.rgb = mix(c.rgb, rim_color.rgb, edge * rim_color.a);
+		float up = texture(TEXTURE, UV + vec2(0.0, -px.y)).a;
+		float down = texture(TEXTURE, UV + vec2(0.0, px.y)).a;
+		float left = texture(TEXTURE, UV + vec2(-px.x, 0.0)).a;
+		float right = texture(TEXTURE, UV + vec2(px.x, 0.0)).a;
+		float neighbours = max(max(up, down), max(left, right));
+		if (c.a > 0.5) {
+			float edge = 1.0 - min(min(up, down), min(left, right));
+			c.rgb = mix(c.rgb, rim_color.rgb, edge * rim_color.a * 0.72);
+		} else if (neighbours > 0.5) {
+			c.rgb = rim_color.rgb;
+			c.a = rim_color.a * 0.55 * COLOR.a;
+		}
 	}
 	c.rgb = mix(c.rgb, flash_color.rgb, flash * c.a);
 	COLOR = c;

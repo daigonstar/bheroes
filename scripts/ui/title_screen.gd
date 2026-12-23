@@ -17,7 +17,7 @@ extends Node2D
 ##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds (played
 ##                                                   through the Sfx autoload)
 
-enum State { INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
+enum State { COMIC, INTRO, PRESS_START, MENU, OPTIONS, LEAVING }
 
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
@@ -41,6 +41,19 @@ const OPTIONS := [&"fullscreen", &"music", &"sfx", &"back"]
 const OPTIONS_TEXT := {&"fullscreen": "Fullscreen", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
 
 const INTRO_TIME := 3.2
+const COMIC_PANEL_TIME := 3.4
+const COMIC_HEADLINES := [
+	"CINDER-WARD // THE LATE SHIFT",
+	"BEACON // ENCRYPTED MESSAGE",
+	"LINE 3 // ROUTE LOCKED",
+	"ARCHON COURIER // INTERCEPT",
+]
+const COMIC_LINES := [
+	["A burner comm breaks the rain-soaked silence.", "Lantern has a job that cannot wait."],
+	["LANTERN: Archon courier on Line 3. Four minutes.", "Escort has active Aegis. Recover the relay drive."],
+	["Renji accepts. Thermal core online. Katana lit.", "He heads for the tunnel before the van arrives."],
+	["The mag-van enters the station under armed guard.", "Renji steps into the headlights. Intercept begins."],
+]
 const CAMERA_FROM := Vector3(10.0, 3.0, 32.0)  ## metres; the street plane is z = 0
 const CAMERA_TRAVEL := 24.0  ## metres along the street
 const CAMERA_TRIP := 70.0  ## seconds for one pass down the street
@@ -48,6 +61,7 @@ const CAMERA_TRIP := 70.0  ## seconds for one pass down the street
 var state := State.INTRO
 var time := 0.0
 var state_time := 0.0
+var comic_index := 0
 var cursor := 0
 var option_cursor := 0
 var using_pad := false
@@ -55,6 +69,7 @@ var has_save := false  ## No save system yet: Continue stays locked.
 
 var _logo_tex: Texture2D
 var _foreground_tex: Texture2D
+var _comic_panels: Array[Texture2D] = []
 var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicker
 
 @onready var camera_3d: Camera3D = $Set3D/Camera3D
@@ -72,6 +87,10 @@ func _ready() -> void:
 		_logo_tex = load(LOGO_PATH)
 	if ResourceLoader.exists(FOREGROUND_PATH):
 		_foreground_tex = load(FOREGROUND_PATH)
+	for i in range(1, COMIC_HEADLINES.size() + 1):
+		var panel_path := "res://assets/ui/intro_panels/panel_%02d.png" % i
+		if ResourceLoader.exists(panel_path):
+			_comic_panels.append(load(panel_path) as Texture2D)
 	# Each letter of BEACON lights at its own moment during the intro.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -81,7 +100,7 @@ func _ready() -> void:
 	for y in 7:
 		img.set_pixel(0, y, Color(0.75, 0.82, 1.0, 0.12 + 0.06 * y))
 	$Rain/Particles.texture = ImageTexture.create_from_image(img)
-	fade.modulate.a = 1.0
+	fade.modulate.a = 0.0
 	_start_music()
 	_update_camera()
 
@@ -90,6 +109,9 @@ func _process(delta: float) -> void:
 	time += delta
 	state_time += delta
 	match state:
+		State.COMIC:
+			if state_time >= COMIC_PANEL_TIME:
+				_next_comic_panel()
 		State.INTRO:
 			fade.modulate.a = clampf(1.0 - state_time / 1.4, 0.0, 1.0)
 			if state_time >= INTRO_TIME:
@@ -112,7 +134,13 @@ func _input(event: InputEvent) -> void:
 		using_pad = false
 	if not _is_press(event):
 		return
-	if state == State.INTRO:
+	if state == State.COMIC:
+		if _is_comic_skip(event):
+			_finish_comic()
+		else:
+			_next_comic_panel()
+		get_viewport().set_input_as_handled()
+	elif state == State.INTRO:
 		# Any button skips the intro straight to the lit logo.
 		_set_state(State.PRESS_START)
 		fade.modulate.a = 0.0
@@ -135,6 +163,30 @@ func _is_press(event: InputEvent) -> bool:
 func _set_state(s: State) -> void:
 	state = s
 	state_time = 0.0
+	if state == State.INTRO:
+		fade.modulate.a = 1.0
+
+
+func _is_comic_skip(event: InputEvent) -> bool:
+	if event is InputEventKey:
+		return event.keycode == KEY_ESCAPE
+	if event is InputEventJoypadButton:
+		return event.button_index == JOY_BUTTON_B
+	return false
+
+
+func _next_comic_panel() -> void:
+	if comic_index + 1 < COMIC_HEADLINES.size():
+		comic_index += 1
+		_set_state(State.COMIC)
+	else:
+		_finish_comic()
+
+
+func _finish_comic() -> void:
+	_set_state(State.LEAVING)
+	Music.stop(0.9)
+	_leave_to(NEW_GAME_SCENE)
 
 
 # --- Menu -------------------------------------------------------------------
@@ -175,9 +227,8 @@ func choose(item: StringName) -> void:
 	match item:
 		&"new_game":
 			_play(&"accept")
-			_set_state(State.LEAVING)
-			Music.stop(0.9)
-			_leave_to(NEW_GAME_SCENE)
+			comic_index = 0
+			_set_state(State.COMIC)
 		&"options":
 			_play(&"accept")
 			option_cursor = 0
@@ -338,6 +389,9 @@ func _draw_placeholder_rooftop() -> void:
 
 
 func _draw_ui() -> void:
+	if state == State.COMIC:
+		_draw_comic()
+		return
 	_draw_logo(Vector2(320, 92))
 	if state == State.MENU or state == State.OPTIONS:
 		_draw_band(206, 104)
@@ -350,6 +404,53 @@ func _draw_ui() -> void:
 		State.OPTIONS:
 			_draw_options(Vector2(320, 220))
 	_draw_footer()
+
+
+func _draw_comic() -> void:
+	if _comic_panels.is_empty():
+		return
+	var panel := mini(comic_index, _comic_panels.size() - 1)
+	ui.draw_texture_rect(_comic_panels[panel], Rect2(0, 0, 640, 360), false)
+	# Ink the art into a comic page and frame each beat like a printed panel.
+	ui.draw_rect(Rect2(0, 0, 640, 360), Color(INK, 0.10))
+	ui.draw_rect(Rect2(6, 6, 628, 348), Color(0.88, 0.77, 0.57), false, 2.0)
+	ui.draw_rect(Rect2(9, 9, 622, 342), Color(0.04, 0.035, 0.07, 0.72), false, 1.0)
+	ui.draw_rect(Rect2(0, 0, 640, 31), Color(INK, 0.92))
+	ui.draw_rect(Rect2(0, 31, 640, 2), AMBER)
+	ui.draw_string(FONT, Vector2(18, 22), COMIC_HEADLINES[panel], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, AMBER_HOT)
+	ui.draw_string(FONT, Vector2(574, 22), "%02d / %02d" % [panel + 1, COMIC_HEADLINES.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, STEEL)
+
+	if panel == 1:
+		# Lantern's dispatch is a diegetic panel insert, with a small cyan signal pulse.
+		var comm := Rect2(376, 63, 238, 128)
+		ui.draw_rect(comm, Color(0.015, 0.035, 0.07, 0.88))
+		ui.draw_rect(comm, Color("54d9ff"), false, 2.0)
+		ui.draw_rect(Rect2(comm.position + Vector2(9, 10), Vector2(7, 7)), Color("54d9ff"))
+		ui.draw_string(FONT, comm.position + Vector2(23, 17), "LANTERN // SECURE", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("86e7ff"))
+		ui.draw_line(comm.position + Vector2(10, 27), comm.position + Vector2(226, 27), Color("54d9ff", 0.65), 1.0)
+		ui.draw_string(FONT, comm.position + Vector2(12, 49), "ARCHON COURIER", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, STEEL)
+		ui.draw_string(FONT, comm.position + Vector2(12, 66), "LINE 3 // 04 MIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, AMBER_HOT)
+		ui.draw_string(FONT, comm.position + Vector2(12, 91), "RECOVER THE DRIVE", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("86e7ff"))
+		ui.draw_string(FONT, comm.position + Vector2(12, 112), "AEGIS ACTIVE", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("ff706c"))
+	elif panel == 3:
+		ui.draw_rect(Rect2(426, 210, 176, 23), Color(0.035, 0.025, 0.055, 0.9))
+		ui.draw_rect(Rect2(426, 210, 176, 23), Color("ff706c"), false, 2.0)
+		ui.draw_string(FONT, Vector2(437, 226), "AEGIS // ARMED", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("ffaaa2"))
+
+	ui.draw_rect(Rect2(10, 245, 620, 105), Color(INK, 0.91))
+	ui.draw_rect(Rect2(10, 245, 5, 105), Color("ff706c") if panel == 3 else AMBER)
+	ui.draw_string(FONT, Vector2(28, 269), "FIELD RECORD // %02d" % (panel + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, DIM)
+	for line_index in COMIC_LINES[panel].size():
+		var tint := AMBER_HOT if line_index == 0 else STEEL
+		ui.draw_string(FONT, Vector2(28, 293 + line_index * 17), COMIC_LINES[panel][line_index], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, tint)
+
+	# Tiny progress blocks make the page count clear even while the image changes.
+	for i in COMIC_HEADLINES.size():
+		var col := AMBER if i == panel else Color(STEEL, 0.30)
+		ui.draw_rect(Rect2(28 + i * 12, 326, 8, 3), col)
+	var action_hint := "A / NEXT     B / SKIP" if using_pad else "ANY KEY / NEXT     ESC / SKIP"
+	var hint_width := FONT.get_string_size(action_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	ui.draw_string(FONT, Vector2(612 - hint_width, 342), action_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(STEEL, 0.8))
 
 
 ## A soft dark band behind the menu so it reads over the lit windows.

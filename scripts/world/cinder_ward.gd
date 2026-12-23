@@ -13,7 +13,8 @@ extends Node2D
 ## the 3D set line up once the set is rebuilt. 40 game pixels = 1 metre.
 
 const CAMERA_DISTANCE := 12.0
-const RIM := Color(0.6, 0.78, 1.0, 0.6)
+const RIM := Color(0.54, 0.82, 1.0, 0.82)
+const PLATFORM_2D := preload("res://scripts/world/platform_2d.gd")
 
 ## Show the level blocks while playing (F1 toggles them too).
 @export var show_collision := false
@@ -26,12 +27,17 @@ const RIM := Color(0.6, 0.78, 1.0, 0.6)
 ## The stage as layout.json describes it, read from the scene's nodes.
 var layout: Dictionary
 var spawn := Vector2.ZERO
+## Last solid floor position the hero stood on, used by rooftop PitZone nodes.
+var last_safe_floor := Vector2.ZERO
 var mission_cleared := false
 var elapsed := 0.0
 var enemies_total := 0
 var enemies_beaten := 0
 var items_total := 0
 var items_found := 0
+var lore_total := 0
+var _inside_building := false
+var _default_bounds: Dictionary = {}
 
 var _checkpoints: Array = []
 var _zones: Array = []
@@ -49,6 +55,7 @@ var zone_music: StringName = &""
 @onready var rain: CPUParticles2D = $Rain/Particles
 @onready var zone_title: Label = $UI/ZoneTitle
 @onready var zone_sub: Label = $UI/ZoneSub
+@onready var area_banner: Control = $UI/AreaBanner
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
 @onready var ambient: CanvasModulate = $Ambient
@@ -70,11 +77,13 @@ func _ready() -> void:
 	_checkpoints = layout.get("checkpoints", [])
 	_zones = layout.get("zones", [])
 	spawn = hero.global_position
+	last_safe_floor = spawn
 	hero.died.connect(_on_hero_died)
 	camera.target = hero
 	camera.snap_to_target()
 	_setup_rain()
 	_build_art_zones()
+	_build_platforms_2d()
 	_set_rim(hero)
 	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
 		_set_rim(enemy)
@@ -88,10 +97,14 @@ func _ready() -> void:
 	Party.item_received.connect(func(_item: EquipmentData) -> void: items_found += 1)
 	$Relay.body_entered.connect(_on_relay_entered)
 	_setup_boss()
+	_setup_ambushes()
+	_setup_doors()
+	_setup_lore()
 	items_total += 1  # the Escort Sergeant's drop
 	clear_panel.visible = false
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
+	area_banner.modulate.a = 0.0
 	_sync_3d_camera()
 
 
@@ -100,6 +113,8 @@ func _process(delta: float) -> void:
 		return
 	if not mission_cleared:
 		elapsed += delta
+	if hero.is_on_floor() and hero.state == HeroController.State.MOVE and not _inside_building:
+		last_safe_floor = hero.global_position
 	_sync_3d_camera()
 	_update_progress()
 	if _toast_time > 0.0:
@@ -107,6 +122,7 @@ func _process(delta: float) -> void:
 		var a := clampf(minf(_toast_time, 3.2 - _toast_time) * 2.0, 0.0, 1.0)
 		zone_title.modulate.a = a
 		zone_sub.modulate.a = a
+		area_banner.modulate.a = a
 	rain.global_position = camera.get_screen_center_position() + Vector2(-60, -200)
 	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 2.5))
 
@@ -153,6 +169,30 @@ func _build_art_zones() -> void:
 		move_child(street, level_root.get_index())
 
 
+## Draws 2D pixel-art skins over climbable platforms and interior room shells.
+func _build_platforms_2d() -> void:
+	var plat: Node2D = PLATFORM_2D.new()
+	plat.name = "Platform2D"
+	plat.blocks = _blocks
+	for spec in [
+		["NoodleIntFloor", "NoodleIntCeil", "room_noodle", Color.html("ffb468")],
+		["TicketIntFloor", "TicketIntCeil", "room_ticket", Color.html("7fe8ff")],
+		["Apt3BIntFloor", "Apt3BIntCeil", "room_apt", Color.html("ffbe78")],
+	]:
+		var fl := level_root.get_node_or_null(NodePath(spec[0])) as SolidBlock
+		var cl := level_root.get_node_or_null(NodePath(spec[1])) as SolidBlock
+		if fl and cl:
+			var top_y := cl.global_position.y + cl.size.y
+			var bot_y := fl.global_position.y
+			plat.rooms.append({
+				"rect": Rect2(fl.global_position.x, top_y, fl.size.x, bot_y - top_y),
+				"tex": spec[2],
+				"light": spec[3],
+			})
+	add_child(plat)
+	move_child(plat, level_root.get_index() + 1)
+
+
 ## The Archon Escort fights in the rail tunnel; its van ends up as the wreck
 ## the layout lists, whose collider stays off until then.
 func _setup_boss() -> void:
@@ -181,6 +221,68 @@ func _setup_boss() -> void:
 			Music.play(zone_music, 1.5))
 
 
+func _setup_ambushes() -> void:
+	var ambushes := get_node_or_null(^"Stage/Ambushes")
+	if ambushes == null:
+		return
+	for node in ambushes.get_children():
+		if node is AmbushArena:
+			(node as AmbushArena).setup(hero, camera)
+
+
+func _setup_doors() -> void:
+	for node in get_tree().get_nodes_in_group(&"cinder_door"):
+		var door := node as BuildingDoor
+		if door:
+			door.entered.connect(_on_door_entered)
+
+
+func _setup_lore() -> void:
+	for node in get_tree().get_nodes_in_group(&"cinder_lore"):
+		var pickup := node as LorePickup
+		if pickup:
+			lore_total += 1
+			pickup.examined.connect(_on_lore_examined)
+
+
+func _on_door_entered(_from_door: BuildingDoor, dest: BuildingDoor) -> void:
+	_inside_building = dest.inside_building
+	if _inside_building:
+		rain.emitting = false
+		_ambient_target = Color.html("7a7692")
+		_toast_time = 0.0
+		zone_title.modulate.a = 0.0
+		zone_sub.modulate.a = 0.0
+		area_banner.modulate.a = 0.0
+		if dest.interior_bounds.size != Vector2.ZERO:
+			var r := dest.interior_bounds
+			camera.limit_left = int(r.position.x)
+			camera.limit_right = int(r.end.x)
+			camera.limit_top = int(r.position.y)
+			camera.limit_bottom = int(r.end.y)
+	else:
+		_restore_camera_bounds()
+		_zone_index = -1  # refresh rain/ambient for exterior zone
+		_update_progress()
+	last_safe_floor = dest.global_position
+	camera.snap_to_target()
+	_sync_3d_camera()
+
+
+func _on_lore_examined(entry: LoreData) -> void:
+	zone_title.text = entry.title
+	zone_sub.text = "%s  —  added to Ward Lore (Pause)" % entry.category
+	_toast_time = 3.2
+
+
+func _restore_camera_bounds() -> void:
+	var b := _default_bounds
+	camera.limit_left = int(b.get("left", 0))
+	camera.limit_right = int(b.get("right", 6400))
+	camera.limit_top = int(b.get("top", -700))
+	camera.limit_bottom = int(b.get("bottom", 260))
+
+
 func _set_rim(node: Node) -> void:
 	var spr := node.get("sprite") as CanvasItem
 	if spr and spr.material is ShaderMaterial:
@@ -188,11 +290,8 @@ func _set_rim(node: Node) -> void:
 
 
 func _setup_camera() -> void:
-	var b: Dictionary = layout.get("bounds", {})
-	camera.limit_left = int(b.get("left", 0))
-	camera.limit_right = int(b.get("right", 6400))
-	camera.limit_top = int(b.get("top", -700))
-	camera.limit_bottom = int(b.get("bottom", 260))
+	_default_bounds = layout.get("bounds", {})
+	_restore_camera_bounds()
 	var half_height := get_viewport_rect().size.y * 0.5 / px_per_metre
 	camera_3d.fov = rad_to_deg(2.0 * atan(half_height / CAMERA_DISTANCE))
 
@@ -205,6 +304,8 @@ func _sync_3d_camera() -> void:
 
 
 func _update_progress() -> void:
+	if _inside_building:
+		return
 	var x := hero.global_position.x
 	for cp in _checkpoints:
 		if x >= float(cp["x"]):
@@ -249,9 +350,12 @@ func _on_relay_entered(body: Node) -> void:
 		return
 	mission_cleared = true
 	hero.play_action(&"victory")
+	var hud := get_node_or_null(^"UI/HUD")
+	if hud and hud.has_method(&"show_banner"):
+		hud.call(&"show_banner", "ward_clear", 2.4)
 	Music.play(&"mission_clear", 0.5)
 	var secs := int(elapsed)
-	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nArchon Escort  %s\nEnemies beaten  %d / %d\nGear found  %d / %d\n\nR to run it again" % [
+	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nArchon Escort  %s\nEnemies beaten  %d / %d\nGear found  %d / %d\nLore found  %d / %d\n\nR to run it again" % [
 		secs / 60, secs % 60, "down" if boss.phase == 3 else "evaded", enemies_beaten, enemies_total,
-		mini(items_found, items_total), items_total]
+		mini(items_found, items_total), items_total, Party.lore_found.size(), lore_total]
 	clear_panel.visible = true

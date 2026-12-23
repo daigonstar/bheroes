@@ -41,3 +41,5 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/sfx_test.tscn
       - name: Run party test
         run: timeout 300 ./godot --headless --path . res://tests/party_test.tscn
+      - name: Run stage mechanics test
+        run: timeout 300 ./godot --headless --path . res://tests/stage_mechanics_test.tscn

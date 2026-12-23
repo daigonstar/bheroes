@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
 [ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
 
 [ext_resource type="Shader" path="res://shaders/beacon_beam.gdshader" id="4_beam"]
+[ext_resource type="Sky" path="res://assets/textures/cinder_ward/cinder_ward_sky.tres" id="5_sky"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_tower"]
 size = Vector3(5, 48, 5)
@@ -38,8 +39,8 @@ shading_mode = 0
 albedo_color = Color(1, 0.85, 0.6, 1)
 
 [sub_resource type="Environment" id="Environment_title"]
-background_mode = 1
-background_color = Color(0.045, 0.04, 0.08, 1)
+background_mode = 2
+sky = ExtResource("5_sky")
 ambient_light_source = 2
 ambient_light_color = Color(0.42, 0.4, 0.62, 1)
 ambient_light_energy = 0.9

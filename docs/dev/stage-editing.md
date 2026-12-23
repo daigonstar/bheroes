@@ -37,6 +37,10 @@ The scene dock is laid out like this:
 | `Stage/Zones` | Where zone names pop up, rain turns on/off, the light changes (green dashed lines). |
 | `Stage/Checkpoints` | Respawn points (yellow flags). |
 | `Stage/BossArena` | (when the stage has a boss) where the fight's walls close (red lines). |
+| `Stage/Gates` | `FlameGate` barriers that shatter only on Renji's Flame Dash. |
+| `Stage/Hazards` | `ArcHazard` timed electrical conduits and live rails. |
+| `Stage/Pits` | `PitZone` rooftop chasms that deal fall damage and return the hero to a safe ledge. |
+| `Stage/Ambushes` | `AmbushArena` temporary combat lock-ins that open once their wave is beaten. |
 | `Decor` | Your own 2D sprites. Empty to start with. |
 | `Enemies`, `Items` | Troopers and pickups. |
 | `Hero` | Where the hero starts. |
@@ -143,6 +147,28 @@ A block that a script brings to life, like the boss's van, has **Live**
 ticked in the Inspector. The Blender build leaves live blocks out of the 3D
 background, because the game places their model itself. Keep the block's
 name as it is, since the boss script finds it by name.
+
+## Gates, hazards, chasms and ambushes
+
+- **Flame Dash gates (`Stage/Gates`, `FlameGate`)**: solid barriers that ignore
+  normal attacks and shatter when Renji Flame Dashes through them. Set **Size**
+  in the Inspector and place a solid ceiling block above the gate if you want to
+  prevent jumping over it.
+- **Electrical hazards (`Stage/Hazards`, `ArcHazard`)**: place on a floor
+  surface (`y` = floor height). **Width** and **Height** set the arc area;
+  **Idle Time**, **Warn Time**, **Active Time**, **Phase Offset** and **Damage**
+  tune the discharge cycle.
+- **Rooftop chasms (`Stage/Pits`, `PitZone`)**: place in the gap below two
+  rooftops. Falling in deals **Fall Damage** and places a surviving hero back on
+  **Fallback Spawn** (or the stage's last recorded safe floor spot when left at
+  `(0, 0)`).
+- **Ambush lock-ins (`Stage/Ambushes`, `AmbushArena`)**: works like a mini boss
+  arena. When the hero passes `x + Trigger Offset`, glowing walls close at the
+  left and right edges until every `cinder_enemy` inside `[x, x + Width]` is
+  defeated.
+
+Saving the scene exports all four lists into `layout.json` so the Blender build
+adds door frames, busbar insulators and lighting automatically.
 
 ## Camera bounds
 

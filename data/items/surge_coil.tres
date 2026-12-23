@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_sc"]
+
+[resource]
+script = ExtResource("1_sc")
+id = &"surge_coil"
+display_name = "Surge Coil"
+description = "Copper grounding loop pulled from a dead maglev rectifier. Feeds stray charge back into your strikes."
+slot = 3
+icon_color = Color(0.95, 0.55, 1, 1)
+attack = 2
+max_hp = 15

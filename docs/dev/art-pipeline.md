@@ -129,6 +129,8 @@ blender --background --python tools/blender/build_cinder_ward.py
 (or `pip install bpy` in a Python 3.11 venv and `python tools/blender/build_cinder_ward.py`).
 Godot reimports the `.glb` when you switch back to the editor.
 
+The title screen and Cinder Ward share `assets/textures/cinder_ward/cinder_ward_sky.tres`, a panorama sky made from `assets/textures/cinder_ward/cinder_sky.png`. Regenerate the 2:1 pixel-art panorama with `python3 tools/make_cinder_sky.py`. `scripts/world/ps1_set.gd` adds extra texture repetition to distant city facades at runtime so the windows and panel seams remain visible at game distance.
+
 **Heads-up**: the script overwrites the `.blend` every time. Hand edits in
 that file are lost on the next build. To change the set, change the script
 (each area has a `dress_*` function, and props like `crate`, `street_lamp`,
