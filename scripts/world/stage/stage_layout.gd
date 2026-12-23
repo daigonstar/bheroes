@@ -14,6 +14,7 @@ extends RefCounted
 ##   Hero              where the hero starts
 ##   Stage/BossArena   (optional) StageBossArena
 ##   Stage/Platforms/  (optional) MovingPlatform nodes
+##   Stage/Areas/      (optional) SideArea nodes, in a SideDistrict scene
 ##   Relay             (optional) the goal
 
 const COMMENT := "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre."
@@ -134,6 +135,14 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 			"style": d.style, "label": d.label, "inside": d.inside_building})
 	if not doors.is_empty():
 		out["doors"] = doors
+
+	var areas := []
+	for a in _children(root, ^"Stage/Areas", "SideArea"):
+		areas.append({"id": String(a.name).to_snake_case(),
+			"x": _num(a.global_position.x), "y": _num(a.global_position.y),
+			"w": _num(a.size.x), "h": _num(a.size.y)})
+	if not areas.is_empty():
+		out["side_areas"] = areas
 
 	var lore := []
 	for l in _children(root, ^"Stage/Lore", "LorePickup"):

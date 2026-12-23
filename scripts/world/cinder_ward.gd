@@ -351,6 +351,7 @@ func _enter_area(area: SideArea, at := Vector2.ZERO) -> void:
 		return
 	var left := side_area
 	side_area = area
+	StoryCaption.hush(get_tree())  # nobody finishes a sentence about the place they left
 	var here := area.district() if area else null
 	for district: SideDistrict in get_tree().get_nodes_in_group(&"side_district"):
 		district.set_shown(district == here)
@@ -372,6 +373,12 @@ func _enter_area(area: SideArea, at := Vector2.ZERO) -> void:
 		zone_title.text = area.title
 		zone_sub.text = area.subtitle
 		_toast_time = 3.2
+
+
+## Go straight to a light level, without the usual slow change (MemoryScene).
+func hold_light(color: Color) -> void:
+	_ambient_target = color
+	ambient.color = color
 
 
 ## Checkpoints inside a side area work like the main route's: the last one

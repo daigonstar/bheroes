@@ -35,6 +35,19 @@ static func hush(tree: SceneTree) -> void:
 		box.queue_redraw()
 
 
+## Whether anything is being said or waiting to be.
+static func talking(tree: SceneTree) -> bool:
+	var box := tree.get_first_node_in_group(GROUP) as StoryCaption
+	return box != null and box.is_talking()
+
+
+## Cut the line that's showing short and go on to the next.
+static func next(tree: SceneTree) -> void:
+	var box := tree.get_first_node_in_group(GROUP) as StoryCaption
+	if box and box._left > 0.12:
+		box._left = 0.12
+
+
 func _ready() -> void:
 	add_to_group(GROUP)
 	set_anchors_preset(Control.PRESET_FULL_RECT)

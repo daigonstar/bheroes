@@ -18,6 +18,9 @@ is paused.
 | `cinder_yard` | Sector 4: Transformer Yard | `Stage/Zones/TransformerYard` |
 | `cinder_tunnel` | Transit Tunnel, on through the dark tunnel and Service Shaft | `Stage/Zones/CourierLine` |
 | `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
+| `cinder_lantern_row` | Cinder Ward: Lantern Row | `scenes/levels/cinder_side.tscn` → `Stage/Areas/LanternRow` → **Music** |
+| `cinder_dojo` | the old dojo | the same scene, `Stage/Areas/OldDojo` |
+| `cinder_dojo_memory` | Renji's memory in the dojo | the same scene, `Quests/Memory` → **Music** |
 | `boss_escort` | Archon Escort fight; the zone's track comes back when it ends or resets | `Stage/BossArena` → **Music** |
 | `ward7_rooftops` | Ward-7: the rooftops, cranes and slaughterhouse roof, and the crown | `scenes/levels/ward7.tscn` → `Stage/Zones/Rooftops` and `Crown` |
 | `ward7_killing_floor` | Ward-7: inside the slaughterhouse | `Stage/Zones/KillingFloor` |

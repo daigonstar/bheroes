@@ -125,14 +125,14 @@ func _run() -> void:
 	check(hero.is_on_floor() and absf(hero.global_position.y) < 1.0, "hero starts on Noodle Street")
 	check(level.enemies_total == 43, "43 enemies placed across 8 stretches (%d)" % level.enemies_total)
 	check(level.items_total == 7, "7 pieces of gear counted for mission clear (%d)" % level.items_total)
-	check(get_tree().get_nodes_in_group(&"hollow").size() == 10, "10 Hollows stand in the ward")
+	check(get_tree().get_nodes_in_group(&"hollow").size() == 12, "12 Hollows stand in the ward, side areas included")
 	check((level.layout.get("gates", []) as Array).size() == 2, "2 Flame Dash gates placed")
 	check((level.layout.get("hazards", []) as Array).size() == 6, "6 electrical arc hazards placed")
 	check((level.layout.get("pits", []) as Array).size() == 2, "2 rooftop chasm pit zones placed")
 	check((level.layout.get("ambushes", []) as Array).size() == 2, "2 combat ambush lock-ins placed")
-	check((level.layout.get("doors", []) as Array).size() == 12, "12 linked building doors/windows placed")
-	check((level.layout.get("lore", []) as Array).size() == 8 and level.lore_total == 8,
-		"8 Cinder Ward lore entries placed (%d)" % level.lore_total)
+	check((level.layout.get("doors", []) as Array).size() == 18, "18 linked building doors/windows placed")
+	check((level.layout.get("lore", []) as Array).size() == 8 and level.lore_total == 15,
+		"8 lore entries placed on the main route, 15 with the side areas (%d)" % level.lore_total)
 
 	# Remove enemies, hazards and boss so the route checks purely verify traversal geometry.
 	level.get_node("Enemies").queue_free()

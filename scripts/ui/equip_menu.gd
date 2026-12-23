@@ -42,6 +42,7 @@ func _ready() -> void:
 	visible = false
 	quest_log = QuestLog.new()
 	add_child(quest_log)
+	quest_log.closed.connect(queue_redraw)
 	Party.equipment_changed.connect(queue_redraw)
 	Party.lead_changed.connect(func(_h: HeroData) -> void:
 		_shown = Party.lead
@@ -140,6 +141,7 @@ func _accept() -> void:
 		if slot_index == SLOTS.size() + 1:
 			Sfx.play(&"ui_accept")
 			quest_log.open()
+			queue_redraw()
 			return
 		Sfx.play(&"ui_accept")
 		_refresh_options()
@@ -260,7 +262,7 @@ func _text(pos: Vector2, text: String, color := Color(0.85, 0.83, 0.95), size :=
 
 func _draw() -> void:
 	_label_count = 0
-	if is_open:
+	if is_open and not quest_log.is_open:  # its page covers this one
 		_draw_menu()
 	for i in range(_label_count, _labels.size()):
 		_labels[i].visible = false

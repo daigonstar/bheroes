@@ -19,6 +19,8 @@ const CARD_GAIN := 2.3
 
 ## This set's own texture folder. Anything missing there comes from Cinder Ward's.
 @export_dir var own_textures := ""
+## More folders to look in after that one, before Cinder Ward's.
+@export var more_textures: PackedStringArray = []
 @export var snap_lines := 180.0
 @export var light_energy_scale := 1.0
 
@@ -70,8 +72,10 @@ func _material_for(name: String) -> Material:
 		return _textured[key]
 	var file := key.trim_prefix(mode + "_") + ".png"
 	var path := TEXTURE_DIR + file
-	if own_textures != "" and ResourceLoader.exists(own_textures.path_join(file)):
-		path = own_textures.path_join(file)
+	for folder: String in PackedStringArray([own_textures]) + more_textures:
+		if folder != "" and ResourceLoader.exists(folder.path_join(file)):
+			path = folder.path_join(file)
+			break
 	var result: Material = _neon if mode == "glow" else _lit
 	if ResourceLoader.exists(path):
 		var mat := ShaderMaterial.new()
