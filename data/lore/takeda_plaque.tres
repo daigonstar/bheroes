@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_lore")
 id = &"takeda_plaque"
-title = "Shuttered Dojo Plaque"
-location = "Noodle Shop Upstairs"
+title = "Cedar Dojo Plaque"
+location = "The Old Dojo"
 category = "Keepsake"
-body = "Hand-carved cedar taken down before the shutter dropped: 'Cinder-Ward Style — Heat breaks the shield. Force finishes what heat starts.' Two students' names are burned into the back beam: Renji and Ignis. Someone tucked a folded handkerchief behind the wood."
-accent = Color(1, 0.5, 0.2, 1)
+body = "Hand-carved cedar, black along one edge: 'Cinder-Ward Style. Heat breaks the shield. Force finishes what heat starts.' Two students' names are burned into the back beam above it: Renji and Ignis."
+accent = Color(0.95, 0.75, 0.42, 1)

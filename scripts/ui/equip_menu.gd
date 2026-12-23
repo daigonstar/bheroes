@@ -24,6 +24,8 @@ var slot_index := 0
 var item_index := 0
 var lore_mode := false
 var lore_index := 0
+## The side quest page (scripts/ui/quest_log.gd), over this menu while it's open.
+var quest_log: QuestLog
 ## Whose gear is shown.
 var _shown: HeroData
 var _options: Array = []  # EquipmentData, or null for "remove"
@@ -38,6 +40,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
+	quest_log = QuestLog.new()
+	add_child(quest_log)
 	Party.equipment_changed.connect(queue_redraw)
 	Party.lead_changed.connect(func(_h: HeroData) -> void:
 		_shown = Party.lead
@@ -51,6 +55,13 @@ func _process(delta: float) -> void:
 	if not is_open:
 		if Input.is_action_just_pressed(&"pause"):
 			open()
+		return
+	if quest_log.is_open:
+		if Input.is_action_just_pressed(&"pause"):
+			quest_log.close()
+			close()
+		else:
+			quest_log.handle_input()
 		return
 	if lore_mode:
 		if Input.is_action_just_pressed(&"pause"):
@@ -126,6 +137,10 @@ func _accept() -> void:
 			lore_mode = true
 			lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
 			return
+		if slot_index == SLOTS.size() + 1:
+			Sfx.play(&"ui_accept")
+			quest_log.open()
+			return
 		Sfx.play(&"ui_accept")
 		_refresh_options()
 		column = 1
@@ -144,7 +159,7 @@ func _accept() -> void:
 func _move(step: int) -> void:
 	Sfx.play(&"ui_move")
 	if column == 0:
-		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 1)
+		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 2)
 	elif not _options.is_empty():
 		item_index = wrapi(item_index + step, 0, _options.size())
 
@@ -310,10 +325,21 @@ func _draw_menu() -> void:
 	_text(Vector2(origin.x + 4, lore_y - 1), "WARD LORE", Color(0.35, 0.92, 1.0))
 	_text(Vector2(origin.x + 13, lore_y + 7), "%d / %d found" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
 
+	# Side quests row below that.
+	var quest_y := lore_y + 20.0
+	if slot_index == SLOTS.size() + 1:
+		draw_rect(Rect2(origin.x - 4, quest_y - 2, 210, 20), Color(1, 1, 1, 0.16))
+		draw_rect(Rect2(origin.x - 4, quest_y - 2, 2, 20), QuestLog.GOLD)
+	_text(Vector2(origin.x + 4, quest_y - 1), "SIDE QUESTS", QuestLog.GOLD)
+	_text(Vector2(origin.x + 13, quest_y + 7), "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], Color.WHITE)
+
 	# Item list for the chosen slot.
 	var list_x := origin.x + 230
 	_text(Vector2(list_x, top - 12), "OWNED", Color(0.55, 0.53, 0.68))
-	if slot_index >= SLOTS.size():
+	if slot_index == SLOTS.size() + 1:
+		_text(Vector2(list_x, top), "Side quests and collectables", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H), "A / Enter  open", Color(0.45, 0.43, 0.55))
+	elif slot_index >= SLOTS.size():
 		_text(Vector2(list_x, top), "Read notes, logs and plaques", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "A / Enter  open archive", Color(0.45, 0.43, 0.55))
 	elif column == 1:
