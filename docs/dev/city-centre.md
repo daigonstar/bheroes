@@ -17,6 +17,11 @@ everything is and how to change it. The words used here are in the
 | The Skyline Gardens, a tower up to a roof garden | `scenes/areas/centre_skyline_gardens.tscn` | y 8000 |
 | Meridian Station and the last platform | `scenes/areas/centre_last_platform.tscn` | y 11000 |
 | Recovery, the ward visitors are shown | `scenes/areas/centre_recovery.tscn` | y 13000 |
+| The Interchange, under the last platform | `scenes/areas/centre_interchange.tscn` | y 15000 |
+| The High Platform, over Neon Heights | `scenes/areas/centre_high_platform.tscn` | y 17500 |
+| The Night Market | `scenes/areas/centre_night_market.tscn` | y 19000 |
+| Three hidden rooms: Dead Air, Flat 40-01, the watching room | `scenes/areas/centre_hidden_rooms.tscn` | y 21000 |
+| The Buried River, under the plaza | `scenes/areas/centre_buried_river.tscn` | y 23500 |
 
 The main street runs left to right: the intake bay (x 0), Hikari Crossing
 (1300), the plaza (4300), the clinic lobby (5200), up the staff stairs to Neon
@@ -35,6 +40,33 @@ x -1600 (`GardenPlace`) and bed twelve, past the end wall of Recovery
 | Skyline Gardens | 4130 | the tower lobby |
 | Clinic service lift | 5070 | Recovery; bolted until you have come out by it |
 | Recovery | 9300, in Ward Zero | Recovery |
+
+## The hidden half
+
+The centre is also the way to most other wards: see
+[ward-connections.md](ward-connections.md).
+
+| Place | How you get in | What's there |
+|---|---|---|
+| Interchange | the locked stairs on the last platform. Haruto hands over the key when his quest is done | the train lines, a bench that heals and saves, the line map, the stamp book. Nozomi and Gran arrive once Line 3 runs |
+| High Platform | the stairhead on the last roof of Neon Heights | Line 7, two gates for later, an aerial |
+| Night Market | the drinks machine in the Back Lanes. A second door joins the Interchange, opened from there | five stalls, the bun stall, three collectors upstairs, an aerial |
+| Dead Air | the door under the big screen, on the roofs | Kit's pirate radio station |
+| Flat 40-01 | the gallery of the Skyline Gardens. Sakura has a key | the Kurogane family's flat. It never says why she left |
+| The watching room | a door with no name on the clinic roof | screens on Renji. It is only about being watched, so keep it that way |
+| Buried River | the hatch in the Interchange. Its ladder opens the drain on the plaza from below | a climb, an aerial, the grate to the aqueduct |
+
+Three spots are for abilities the crew doesn't have yet and only say a line: a
+laser grid in the market, a welded door by the river and a ledge past the High
+Platform. The stuck clock in the Interchange is another.
+
+A stall is a `MarketStall` (`market_stall.gd`): pick an **Item Id**, a **Price**
+for gear, and **Opens After** to keep it shut until a mission is cleared. Up
+asks the price and Up again pays it.
+
+Anything you press Up on, and any person, can stay away until a mark is left
+(**Appears After**). A `BuildingDoor` can be locked until a quest is done
+(**Locked Until**).
 
 ## The crowd
 
@@ -67,14 +99,19 @@ screens show the crew's faces and the crowd turns to stare.
 | Unlicensed | Juno, the crossing | three power boxes | Juno's Pick |
 | Continue? | Miki, the arcade | the fight on floor three, then the panel on floor four | Player One Visor |
 | Receipts | Mr. Arisugawa, the gardens | three loose pages | Donor's Pin |
-| The Other Side of the Wall | Haruto, the last platform | three places to knock | credits and XP |
+| The Other Side of the Wall | Haruto, the last platform | three places to knock | the key to the Interchange, credits and XP |
+| All Wards | the stamp book, the Interchange | a stamp here, in Cinder-Ward, in Ward-7 and at Dock 19 | Conductor's Cap |
+| Who Knocks | Nozomi, the Interchange, once Line 3 runs | a bun, a flower and something that lights up | Knocking Stone |
+| Somebody Put the Prices Up | the bun stall, the Night Market | beat three collectors | Lucky Ladle |
+| Dead Air | Kit, behind the big screen | three aerials | Dead Air Headphones |
 
 Joss is the father Wick writes to in Cinder Ward's Bottle Post. If that quest
 is done, Joss gets the letters (**Also Done** and **Finish Extra** on his
 `QuestGiver`).
 
-There are 17 things to find: twelve capsule toys, three Ember Cores and two
-memories that quests need. There are 14 notes to read.
+There are 32 things to find: twelve capsule toys, twelve Meridian tickets,
+three Ember Cores, a station stamp and four lost memories. There are 26 notes to
+read.
 
 ### Chiyo
 
@@ -117,7 +154,8 @@ She uses the Escort Sergeant's sheet, tinted, until hers is made.
 | Place | Command |
 |---|---|
 | the main street | `python tools/blender/build_city_centre.py` |
-| an area | `python tools/blender/build_centre_<name>.py`, e.g. `build_centre_backstreets.py` |
+| the five hidden areas | `python tools/blender/build_centre_hidden.py`, or add one name, e.g. `night_market` |
+| any other area | `python tools/blender/build_centre_<name>.py`, e.g. `build_centre_backstreets.py` |
 
 3. Run the two tests:
 
@@ -138,4 +176,4 @@ build scripts, floor tops use the darker `FOOTING` colour for that reason.
 - Art: every person is a simple stand-in from `tools/make_centre_people.py`, and
   the signs, shops and screens come from `tools/make_centre_textures.py`.
   Prompts: [centre_art_prompts.md](../centre_art_prompts.md).
-- Music: all ten tracks. Prompts: [centre_music_prompts.md](../centre_music_prompts.md).
+- Music: all thirteen tracks. Prompts: [centre_music_prompts.md](../centre_music_prompts.md).

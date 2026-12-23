@@ -1,0 +1,47 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"studio_left","kind":"studio_wall","x":-64,"y":-420,"w":64,"h":620},
+    {"id":"studio_right","kind":"studio_wall","x":800,"y":-420,"w":64,"h":620},
+    {"id":"studio_floor","kind":"studio_floor","x":0,"y":0,"w":800,"h":200},
+    {"id":"studio_ceiling","kind":"studio_wall","x":0,"y":-420,"w":800,"h":140},
+    {"id":"flat_left","kind":"flat_wall","x":1136,"y":-420,"w":64,"h":620},
+    {"id":"flat_right","kind":"flat_wall","x":2000,"y":-420,"w":64,"h":620},
+    {"id":"flat_floor","kind":"flat_floor","x":1200,"y":0,"w":800,"h":200},
+    {"id":"flat_ceiling","kind":"flat_wall","x":1200,"y":-420,"w":800,"h":140},
+    {"id":"watch_left","kind":"watch_wall","x":2336,"y":-420,"w":64,"h":620},
+    {"id":"watch_right","kind":"watch_wall","x":3200,"y":-420,"w":64,"h":620},
+    {"id":"watch_floor","kind":"watch_floor","x":2400,"y":0,"w":800,"h":200},
+    {"id":"watch_ceiling","kind":"watch_wall","x":2400,"y":-420,"w":800,"h":140},
+    {"id":"amp","kind":"amp","x":420,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"rack","kind":"amp","x":560,"y":-108,"w":120,"h":8,"one_way":true},
+    {"id":"shelf","kind":"shelf","x":1720,"y":-54,"w":110,"h":8,"one_way":true},
+    {"id":"shelf_top","kind":"shelf","x":1860,"y":-108,"w":110,"h":8,"one_way":true},
+    {"id":"desk","kind":"console","x":2720,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"bank","kind":"console","x":2880,"y":-108,"w":130,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":90,"spawn":[130,0]},
+    {"x":1290,"spawn":[1330,0]},
+    {"x":2490,"spawn":[2530,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"studio_door","x":100,"y":0,"style":"door","label":"OUT TO THE ROOFS","inside":false},
+    {"id":"flat_door","x":1300,"y":0,"style":"door","label":"OUT TO THE GALLERY","inside":false},
+    {"id":"watch_door","x":2500,"y":0,"style":"door","label":"OUT TO THE CLINIC ROOF","inside":false}
+  ],
+  "side_areas": [
+    {"id":"studio","x":0,"y":-280,"w":800,"h":380},
+    {"id":"flat","x":1200,"y":-280,"w":800,"h":380},
+    {"id":"watching","x":2400,"y":-280,"w":800,"h":380}
+  ],
+  "lore": [
+    {"id":"lore_playlist","lore_id":"centre_playlist","x":700,"y":0},
+    {"id":"lore_housekeeping","lore_id":"centre_housekeeping","x":1560,"y":0},
+    {"id":"lore_heights","lore_id":"centre_small_room","x":1780,"y":-54},
+    {"id":"lore_shift","lore_id":"centre_watch_log","x":3120,"y":0}
+  ]
+}

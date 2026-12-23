@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Bring a hot bun from the night market"
+needs = Array[StringName]([&"centre_gift_bun"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Bring a real flower from the roof garden"
+needs = Array[StringName]([&"centre_gift_flower"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Bring something that lights up from the Silver Arcade"
+needs = Array[StringName]([&"centre_gift_light"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_who_knocks"
+title = "Who Knocks"
+ward = &"city_centre"
+giver = "Nozomi"
+place = "The Interchange"
+summary = "Nozomi has spent a year knocking on a wall. Now the train runs, and Nozomi would like some of the city, please."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_item = &"knocking_stone"
+reward_credits = 0
+reward_xp = 240
+ending = "Nozomi put the flower in a noodle cup on the platform edge. The whole siding comes to look at it."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Turn the aerial on the high platform"
+needs = Array[StringName]([&"centre_mast_1"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Turn the aerial in the night market"
+needs = Array[StringName]([&"centre_mast_2"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Turn the aerial in the buried river"
+needs = Array[StringName]([&"centre_mast_3"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_dead_air"
+title = "Dead Air"
+ward = &"city_centre"
+giver = "Kit"
+place = "Behind the big screen"
+summary = "A pirate station with one presenter, three aerials and, on a good night, six listeners."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_item = &"dead_air_cans"
+reward_credits = 120
+reward_xp = 240
+ending = "Dead Air, ninety-one point nothing. Tonight's request came from Cinder-Ward, and tomorrow's is from Ward-7."

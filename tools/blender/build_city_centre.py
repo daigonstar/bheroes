@@ -408,6 +408,24 @@ def shopfronts(b, layout):
     b.lamp(lane, 0.8, 2.4, WARM, 4.0, 1.0)
 
 
+def dress_hidden_doors(b, layout):
+    """The ways into the places that aren't on any sign (build_centre_hidden.py)."""
+    at = {d["id"]: (X(d["x"]), Z(d["y"])) for d in layout["doors"]}
+    for name, tex, light in (("watch_door", "clinic_tile", VIOLET), ("studio_door", "pale_stone", PINK), ("high_door", "pale_stone", GOLD)):
+        x, z = at[name]  # a stairhead on the roof
+        b.box(x - 1.2, x + 1.2, 1.2, 3.4, z, z + 3.1, SHADE, "tex_" + tex)
+        b.box(x - 1.3, x + 1.3, 1.1, 3.5, z + 3.1, z + 3.25, PALE, "tex_pale_stone")
+        door(b, "door_service", x, z, 1.05, light)
+    x, z = at["high_door"]  # and a stair going on up from it
+    for k in range(9):
+        b.box(x + 1.4 + k * 0.42, x + 1.95 + k * 0.42, 1.6, 3.0, z + 0.3 + k * 0.42, z + 0.4 + k * 0.42, PALE, "tex_pale_stone")
+    x, z = at["plaza_drain"]
+    b.box(x - 0.6, x + 0.6, -0.3, 0.8, z, z + 0.05, GRATE, "tex_plat_grate")
+    for sx in (x - 0.66, x + 0.6):
+        b.box(sx, sx + 0.06, -0.34, 0.84, z, z + 0.08, CLEAN, "tex_pale_stone")
+    b.lamp(x, 0.0, z + 0.7, CYAN, 3.0, 0.8)
+
+
 def dress_plaza(b, layout):
     y = 9.0
     b.box(107.5, 130.0, y, y + 6.0, 0.0, 17.0, DUSK, "tex_tower_white")
@@ -573,6 +591,7 @@ def build_set(layout):
     dress_lobby(b, layout)
     dress_roofs(b, layout)
     dress_zero(b, layout)
+    dress_hidden_doors(b, layout)
     dress_studio(b, layout)
     garden(b)
     far = cw.Builder("skyline", chunked=False)

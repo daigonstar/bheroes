@@ -1,0 +1,316 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/hidden_rooms_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="HiddenRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_hidden_rooms/layout.json"
+blender_script = "res://tools/blender/build_centre_hidden.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="StudioLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "studio_wall"
+
+[node name="StudioRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "studio_wall"
+
+[node name="StudioFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "studio_floor"
+
+[node name="StudioCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "studio_wall"
+
+[node name="FlatLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1136, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "flat_wall"
+
+[node name="FlatRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "flat_wall"
+
+[node name="FlatFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "flat_floor"
+
+[node name="FlatCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "flat_wall"
+
+[node name="WatchLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(2336, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "watch_wall"
+
+[node name="WatchRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3200, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "watch_wall"
+
+[node name="WatchFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "watch_floor"
+
+[node name="WatchCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "watch_wall"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Studio" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -280)
+script = ExtResource("area")
+title = "DEAD AIR"
+subtitle = "Behind the big screen"
+size = Vector2(800, 380)
+ambient = Color(0.66, 0.74, 0.78, 1)
+rain = false
+music = &"centre_dead_air"
+
+[node name="Flat" type="Node2D" parent="Stage/Areas"]
+position = Vector2(1200, -280)
+script = ExtResource("area")
+title = "FLAT 40-01"
+subtitle = "Kurogane House, city address"
+size = Vector2(800, 380)
+ambient = Color(0.8, 0.72, 0.74, 1)
+rain = false
+music = &"centre_gardens"
+
+[node name="Watching" type="Node2D" parent="Stage/Areas"]
+position = Vector2(2400, -280)
+script = ExtResource("area")
+title = "THE WATCHING ROOM"
+subtitle = "No name on the door"
+size = Vector2(800, 380)
+ambient = Color(0.62, 0.62, 0.84, 1)
+rain = false
+music = &"centre_ward_zero"
+
+[node name="Amp" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -54)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "amp"
+
+[node name="Rack" type="StaticBody2D" parent="Level"]
+position = Vector2(560, -108)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "amp"
+
+[node name="Shelf" type="StaticBody2D" parent="Level"]
+position = Vector2(1720, -54)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "shelf"
+
+[node name="ShelfTop" type="StaticBody2D" parent="Level"]
+position = Vector2(1860, -108)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "shelf"
+
+[node name="Desk" type="StaticBody2D" parent="Level"]
+position = Vector2(2720, -54)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "console"
+
+[node name="Bank" type="StaticBody2D" parent="Level"]
+position = Vector2(2880, -108)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "console"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="StudioDoor" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(130, 0)
+script = ExtResource("cp")
+
+[node name="FlatDoor" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1330, 0)
+script = ExtResource("cp")
+
+[node name="WatchDoor" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2530, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="StudioDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(100, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/StudioDoor")
+label = "OUT TO THE ROOFS"
+style = "door"
+
+[node name="FlatDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1300, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../SkylineGardens/Stage/Doors/FlatDoor")
+label = "OUT TO THE GALLERY"
+style = "door"
+
+[node name="WatchDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2500, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/WatchDoor")
+label = "OUT TO THE CLINIC ROOF"
+style = "door"
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Kit" type="Area2D" parent="Stage/Quests"]
+position = Vector2(300, 0)
+script = ExtResource("giver")
+quest_id = &"centre_dead_air"
+offer = PackedStringArray("KIT: You're the ones off the—don't touch that. You're the ones off the telly!", "KIT: Dead Air, ninety-one point nothing. We play what people hum past the wall. Six listeners. Or none, it's hard to tell.", "KIT: I've got three aerials and they've all been knocked. The high platform, the night market, and one down the drain. Turn them back for me?")
+remind = PackedStringArray("KIT: The high platform, the night market, and down the buried river. Point them at me.")
+finish = PackedStringArray("KIT: Listen. Listen! Somebody's answering. From Cinder-Ward!", "SAKURA: What are they saying?", "KIT: They want a request. They want the noodle shop jingle.", "KIT: Have my spare set. You can hear the city think in those.")
+after = PackedStringArray("KIT: Two hundred and eleven listeners. I've started combing my hair.")
+talk_mark = &"centre_met_kit"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Ticket7" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(610, -108)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_07"
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LorePlaylist" type="Area2D" parent="Stage/Lore"]
+position = Vector2(700, 0)
+script = ExtResource("lore")
+lore_id = &"centre_playlist"
+
+[node name="Kit" type="Node2D" parent="People"]
+position = Vector2(330, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_kit"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Flat" type="Node2D" parent="Stage/Story"]
+position = Vector2(1400, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: You have a key.", "SAKURA: I've always had a key.", "SAKURA: The House kept it for when we came to town. I had the small room. You could see the crossing.")
+x_range = 240.0
+
+[node name="Window" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1640, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("SAKURA: I used to count the people crossing until I fell asleep. I never got past a thousand.", "RENJI: What did you do when you woke up?", "SAKURA: Started again.")
+prompt = "THE WINDOW"
+
+[node name="Ticket8" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1910, -108)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_08"
+
+[node name="LoreHousekeeping" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1560, 0)
+script = ExtResource("lore")
+lore_id = &"centre_housekeeping"
+
+[node name="LoreHeights" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1780, -54)
+script = ExtResource("lore")
+lore_id = &"centre_small_room"
+
+[node name="Watch" type="Node2D" parent="Stage/Story"]
+position = Vector2(2600, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: Screens.", "SAKURA: That's our street. That's the noodle shop. That's...", "RENJI: That's me.")
+x_range = 240.0
+
+[node name="Screens" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2660, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("SAKURA: Two of these have never been switched to anything else. The labels are worn off.", "RENJI: One's me. The other's just snow.", "SAKURA: Why you?", "RENJI: Ask whoever kept the chair warm.")
+prompt = "THE SCREENS"
+
+[node name="Watcher1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(3080, 0)
+
+[node name="Ticket9" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2930, -108)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_09"
+
+[node name="LoreShift" type="Area2D" parent="Stage/Lore"]
+position = Vector2(3120, 0)
+script = ExtResource("lore")
+lore_id = &"centre_watch_log"
+
+[node name="WatchTonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2780, -54)
+item_id = &"ember_tonic"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

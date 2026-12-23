@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="drone"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
 
 [node name="CinderSide" type="Node2D"]
 script = ExtResource("district")
@@ -537,6 +539,36 @@ position = Vector2(230, 7000)
 script = ExtResource("beat")
 x_range = 600.0
 lines = PackedStringArray("SAKURA: The doors were opened from the inside. By hand.", "RENJI: Then somebody got them open. Good.")
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="LineThree" type="Area2D" parent="Stage/Exits"]
+position = Vector2(740, 7000)
+script = ExtResource("wdoor")
+ward = &"city_centre"
+arrive_at = "Areas/Interchange/Stage/Exits/LineThree"
+sign = "LINE 3"
+prompt = "LINE 3 TO THE CITY CENTRE"
+shut_lines = PackedStringArray("RENJI: The old Line 3. It used to go all the way in.", "SAKURA: No power, and no idea what's at the other end.")
+size = Vector2(60, 56)
+needs = Array[StringName]([&"centre_interchange", &"line3_power"])
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="LineThreePower" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1260, 7000)
+script = ExtResource("switch")
+mark_id = &"line3_power"
+lines = PackedStringArray("RENJI: That's the rail live.", "SAKURA: Listen to it. It's been waiting to do that for a year.")
+style = "valve"
+prompt = "LINE 3 POWER"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Stamp" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(840, 7000)
+script = ExtResource("keep")
+collectable_id = &"cinder_stamp"
 
 [node name="Quests" type="Node2D" parent="."]
 

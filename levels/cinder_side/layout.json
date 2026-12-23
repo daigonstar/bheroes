@@ -72,6 +72,9 @@
     {"id":"market_out","x":1830,"y":5600,"style":"door","label":"OUT BY THE TOWER","inside":false},
     {"id":"siding_in","x":90,"y":7000,"style":"door","label":"LINE 3 PLATFORM","inside":false}
   ],
+  "exits": [
+    {"id":"line_three","x":740,"y":7000,"ward":"city_centre"}
+  ],
   "side_areas": [
     {"id":"lantern_row","x":0,"y":2100,"w":1760,"h":410},
     {"id":"old_dojo","x":2000,"y":2100,"w":1600,"h":410},

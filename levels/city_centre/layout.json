@@ -107,7 +107,14 @@
     {"id":"arcade_window","x":3330,"y":-262,"style":"window","label":"INTO THE ARCADE","inside":false},
     {"id":"gardens_door","x":4130,"y":0,"style":"door","label":"SKYLINE GARDENS","inside":false},
     {"id":"service_door","x":5070,"y":0,"style":"door","label":"CLINIC SERVICE LIFT","inside":false},
-    {"id":"recovery_door","x":9300,"y":0,"style":"door","label":"RECOVERY","inside":false}
+    {"id":"recovery_door","x":9300,"y":0,"style":"door","label":"RECOVERY","inside":false},
+    {"id":"plaza_drain","x":4560,"y":0,"style":"hatch","label":"DOWN THE DRAIN","inside":false},
+    {"id":"watch_door","x":6240,"y":-560,"style":"door","label":"NO NAME ON THE DOOR","inside":false},
+    {"id":"studio_door","x":7640,"y":-600,"style":"door","label":"BEHIND THE SCREEN","inside":false},
+    {"id":"high_door","x":8400,"y":-600,"style":"door","label":"THE HIGH PLATFORM","inside":false}
+  ],
+  "exits": [
+    {"id":"truck_road","x":300,"y":0,"ward":"dock19"}
   ],
   "lore": [
     {"id":"lore_ledger","lore_id":"centre_intake_ledger","x":470,"y":0},

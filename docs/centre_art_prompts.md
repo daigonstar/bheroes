@@ -9,7 +9,7 @@ What the City Centre still needs from you. The ward is playable now with stand-i
 | Director Shirane (boss) | 4 | the Escort Sergeant, tinted white |
 | Chiyo, young Chiyo, Sakura as a child | 3 | simple drawn figures (`tools/make_centre_people.py`) |
 | Twelve passers-by | 12 small ones | the same |
-| Eleven people with something to say | 11 small ones | the same |
+| Sixteen people with something to say | 16 small ones | the same |
 | Screens, shopfronts, signs and surfaces | 5 | drawn by `tools/make_centre_textures.py` |
 
 The buildings, lifts and gondola are 3D and need nothing.
@@ -191,6 +191,11 @@ Draw no stall, counter, wall or floor.
 | `centre_guard` | the guard, clinic lobby | 74 px | a clinic security guard: clean white armour vest over a blue-grey uniform, a white helmet with a cyan visor, hands behind the back, unarmed | perfectly still, one slow turn of the head | one flat palm raised: this way is closed |
 | `centre_broker` | the pawnbroker, Back Lanes | 68 px | a pawnbroker in their sixties: white hair under a green cap, a brown cardigan with a brass loupe on a chain, broad and slow | polishing the loupe on a sleeve | holding something small up to the light, then lowering it |
 | `centre_guest` | a guest, Skyline Gardens | 70 px | a gala guest in their forties: black hair in a high bun, a long crimson dress with a gold collar, a glass in one hand | swaying a little to music | a hand to the chest, sympathetic and not very interested |
+| `centre_nozomi` | Nozomi, the Interchange | 50 px | Nozomi, a child of about nine from Cinder-Ward who has never been past the wall until today: dark bob, an orange raincoat too big for them, a cream scarf, mended boots, a smooth stone in one hand | up on tiptoe to see further, then down again | both arms out, telling a story much bigger than they are |
+| `centre_nozomi_gran` | Gran, the Interchange | 62 px | Gran, in her seventies, Nozomi's grandmother: white hair in a bun, a long moss-green coat with an orange lining, a little stooped, a cloth bundle at her feet | hands folded, looking slowly around the station | a small nod, one hand resting on the air at a child's height |
+| `centre_kit` | Kit, Dead Air | 68 px | Kit, about nineteen, who runs a pirate radio station alone: spiky mint-green hair flattened by big taped headphones, a dark green jumper with a white badge, rolled sleeves | nodding along to something only they can hear | leaning in to a microphone that isn't there, one finger in the air |
+| `centre_stall_1` | stallholder, the Night Market | 68 px | a stallholder in their fifties: a mustard flat cap, a rust-red apron over a grey jumper, broad, rolled sleeves | wiping hands on the apron | holding out something wrapped in paper |
+| `centre_stall_2` | stallholder, the Night Market | 66 px | a stallholder in their sixties: pale lilac hair in a bun, a long navy work coat with an orange collar, pockets full of tools | arms folded, watching the lane | tapping a palm: that's the price |
 | `centre_waiter` | a waiter, Skyline Gardens | 70 px | a young waiter: white jacket, black trousers, black bow tie, a tray held on the fingertips, scuffed outer-ward boots | tray level, eyes on the floor | leaning in, speaking behind the tray |
 
 ---

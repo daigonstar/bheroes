@@ -1,0 +1,289 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/buried_river_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="BuriedRiver" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_buried_river/layout.json"
+blender_script = "res://tools/blender/build_centre_hidden.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -900)
+script = ExtResource("solid")
+size = Vector2(64, 1100)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, -900)
+script = ExtResource("solid")
+size = Vector2(64, 1100)
+kind = "wall"
+
+[node name="Bed" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2400, 200)
+kind = "river_bed"
+
+[node name="Block1" type="StaticBody2D" parent="Level"]
+position = Vector2(480, -44)
+script = ExtResource("solid")
+size = Vector2(90, 44)
+kind = "drain_block"
+
+[node name="Pipe1" type="StaticBody2D" parent="Level"]
+position = Vector2(860, -54)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe2" type="StaticBody2D" parent="Level"]
+position = Vector2(1020, -108)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe3" type="StaticBody2D" parent="Level"]
+position = Vector2(860, -162)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe4" type="StaticBody2D" parent="Level"]
+position = Vector2(1020, -216)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe5" type="StaticBody2D" parent="Level"]
+position = Vector2(860, -270)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe6" type="StaticBody2D" parent="Level"]
+position = Vector2(1020, -324)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe7" type="StaticBody2D" parent="Level"]
+position = Vector2(860, -378)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Pipe8" type="StaticBody2D" parent="Level"]
+position = Vector2(1020, -432)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Culvert" type="StaticBody2D" parent="Level"]
+position = Vector2(1190, -486)
+script = ExtResource("solid")
+size = Vector2(620, 16)
+kind = "culvert"
+
+[node name="Drop1" type="StaticBody2D" parent="Level"]
+position = Vector2(1850, -432)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Drop2" type="StaticBody2D" parent="Level"]
+position = Vector2(1990, -378)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Low1" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -54)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Low2" type="StaticBody2D" parent="Level"]
+position = Vector2(1660, -108)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "pipe"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -900)
+script = ExtResource("solid")
+size = Vector2(2400, 160)
+kind = "ceiling"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -740)
+script = ExtResource("area")
+title = "THE BURIED RIVER"
+subtitle = "They paved it and forgot it"
+size = Vector2(2400, 840)
+ambient = Color(0.6, 0.7, 0.76, 1)
+rain = false
+music = &"centre_underpass"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Hatch" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(170, 0)
+script = ExtResource("cp")
+
+[node name="Climb" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(820, 0)
+script = ExtResource("cp")
+
+[node name="Top" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1250, -486)
+script = ExtResource("cp")
+
+[node name="Far" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2100, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="HatchEnd" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../Interchange/Stage/Doors/DrainHatch")
+label = "UP TO THE INTERCHANGE"
+style = "hatch"
+
+[node name="PlazaLadder" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2220, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/PlazaDrain")
+label = "LADDER TO THE PLAZA"
+style = "hatch"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="River" type="Node2D" parent="Stage/Story"]
+position = Vector2(280, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: There's a river under the plaza.", "RENJI: There's a river under everything. They just put a fountain on this one.")
+x_range = 240.0
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="Aqueduct" type="Area2D" parent="Stage/Exits"]
+position = Vector2(2330, 0)
+script = ExtResource("wdoor")
+ward = &"aqueduct"
+arrive_at = ""
+sign = ""
+prompt = "THE AQUEDUCT"
+shut_lines = PackedStringArray("RENJI: Old grate. Past it, the whole river goes down.", "SAKURA: I can hear how far. Let's not, today.")
+size = Vector2(60, 56)
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Aerial" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1740, -486)
+script = ExtResource("switch")
+mark_id = &"centre_mast_3"
+lines = PackedStringArray("KIT: Three! Oh, that's the sea. That's the actual sea. Come back up, come back up!")
+style = "valve"
+prompt = "TURN THE AERIAL"
+needs = Array[StringName]([&"centre_met_kit"])
+not_yet = PackedStringArray("RENJI: An aerial. In a drain.")
+
+[node name="SealedDoor" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1960, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("SAKURA: Welded, then painted, then welded again.", "RENJI: Somebody with a proper torch could open that. A big one.")
+prompt = "LOOK"
+
+[node name="Drain1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(700, -160)
+
+[node name="Drain2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(1420, 0)
+
+[node name="Drain3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1880, 0)
+aegis_max = 24
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Ticket10" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2060, -378)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_10"
+
+[node name="Ticket11" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1740, -108)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_11"
+
+[node name="Ticket12" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1210, -486)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_12"
+
+[node name="Fuse" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1520, -486)
+script = ExtResource("keepsake")
+collectable_id = &"centre_mem_fuse"
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreSurvey" type="Area2D" parent="Stage/Lore"]
+position = Vector2(400, 0)
+script = ExtResource("lore")
+lore_id = &"centre_river_survey"
+
+[node name="RiverTonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1080, -432)
+item_id = &"ember_tonic"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

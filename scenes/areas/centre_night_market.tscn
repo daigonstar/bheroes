@@ -1,0 +1,313 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/centre/market_stall.gd" id="stall"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_fight.gd" id="qfight"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/centre/crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/night_market_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="NightMarket" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_night_market/layout.json"
+blender_script = "res://tools/blender/build_centre_hidden.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -600)
+script = ExtResource("solid")
+size = Vector2(64, 800)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2200, -600)
+script = ExtResource("solid")
+size = Vector2(64, 800)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2200, 200)
+kind = "market_floor"
+
+[node name="Shelf1" type="StaticBody2D" parent="Level"]
+position = Vector2(560, -54)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "shutter_box"
+
+[node name="Shelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(720, -108)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "shutter_box"
+
+[node name="Upper" type="StaticBody2D" parent="Level"]
+position = Vector2(880, -162)
+script = ExtResource("solid")
+size = Vector2(860, 16)
+kind = "mezzanine"
+
+[node name="Shelf3" type="StaticBody2D" parent="Level"]
+position = Vector2(1780, -108)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "shutter_box"
+
+[node name="Shelf4" type="StaticBody2D" parent="Level"]
+position = Vector2(1920, -54)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "shutter_box"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -600)
+script = ExtResource("solid")
+size = Vector2(2200, 160)
+kind = "ceiling"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -440)
+script = ExtResource("area")
+title = "THE NIGHT MARKET"
+subtitle = "Closed for refurbishment since spring"
+size = Vector2(2200, 540)
+ambient = Color(0.84, 0.72, 0.8, 1)
+rain = false
+music = &"centre_night_market"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Lane" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(170, 0)
+script = ExtResource("cp")
+
+[node name="Stalls" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1000, 0)
+script = ExtResource("cp")
+
+[node name="Far" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1960, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="LaneEnd" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../Backstreets/Stage/Doors/DrinksMachine")
+label = "BACK LANES"
+style = "door"
+
+[node name="FarEnd" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2070, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../Interchange/Stage/Doors/MarketStairs")
+label = "THE INTERCHANGE"
+style = "door"
+opens_from_other_side = &"centre_market_open"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="In" type="Node2D" parent="Stage/Story"]
+position = Vector2(260, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: There's a whole street down here.", "RENJI: Nobody's looked at us once. I like it.")
+x_range = 240.0
+
+[node name="Stalls" type="Node2D" parent="Stage"]
+
+[node name="TonicStall" type="Area2D" parent="Stage/Stalls"]
+position = Vector2(460, 0)
+script = ExtResource("stall")
+size = Vector2(50, 56)
+item_id = &"ember_tonic"
+pitch = PackedStringArray("STALL: Same as the chemist's upstairs, without the photograph.")
+
+[node name="DraughtStall" type="Area2D" parent="Stage/Stalls"]
+position = Vector2(760, 0)
+script = ExtResource("stall")
+size = Vector2(50, 56)
+item_id = &"phase_draught"
+pitch = PackedStringArray("STALL: Fell off a clinic van. I was standing behind it with my arms out.")
+
+[node name="CloakStall" type="Area2D" parent="Stage/Stalls"]
+position = Vector2(1090, 0)
+script = ExtResource("stall")
+size = Vector2(50, 56)
+item_id = &"blackout_cloak"
+pitch = PackedStringArray("STALL: Cut from a cinema curtain. The street cameras can't make you out. Neither can waiters.")
+price = 420
+
+[node name="SpikeStall" type="Area2D" parent="Stage/Stalls"]
+position = Vector2(1300, 0)
+script = ExtResource("stall")
+size = Vector2(50, 56)
+item_id = &"rail_spike"
+pitch = PackedStringArray("STALL: Last spike out of the Meridian Line, that. Hits like a timetable.")
+price = 520
+opens_after = &"city_centre"
+shut_lines = PackedStringArray("STALL: Not tonight. Come back when the clinic's stopped buying everything I've got.")
+
+[node name="BootStall" type="Area2D" parent="Stage/Stalls"]
+position = Vector2(1510, 0)
+script = ExtResource("stall")
+size = Vector2(50, 56)
+item_id = &"courier_goggles"
+pitch = PackedStringArray("STALL: Courier's own. They outran the wall by a minute.")
+price = 360
+opens_after = &"dock19"
+shut_lines = PackedStringArray("STALL: Waiting on a box from the docks. It's always tomorrow.")
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="BunStall" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1700, 0)
+script = ExtResource("giver")
+quest_id = &"centre_night_prices"
+offer = PackedStringArray("STALL: Bun? They're free if you're from past the wall. You are, aren't you? It's the boots.", "STALL: Trouble is, somebody's put prices up. Three of them, by the back shutters. They take half and call it a fee.", "STALL: I'm not asking. I'm just saying it out loud, near you.")
+remind = PackedStringArray("STALL: Upstairs, by the back shutters. Three of them. Mind the lanterns.")
+finish = PackedStringArray("STALL: Quiet up there. Lovely.", "STALL: Take what you like, for as long as you like. And that's off the wall, it was my mum's.")
+after = PackedStringArray("STALL: Free for you. Free for them. I do the sums on Sundays and then I burn them.")
+
+[node name="Bun" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1780, 0)
+script = ExtResource("switch")
+mark_id = &"centre_gift_bun"
+lines = PackedStringArray("STALL: For a little one? Then it's two. Keep it under your coat.")
+style = "none"
+prompt = "A HOT BUN"
+needs = Array[StringName]([&"centre_met_nozomi"])
+not_yet = PackedStringArray("STALL: Eat that here, while it's hot. No? Suit yourself.")
+
+[node name="Fee" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1300, -162)
+script = ExtResource("qfight")
+mark_id = &"centre_fee_paid"
+size = Vector2(860, 120)
+
+[node name="Fee1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
+position = Vector2(1180, -162)
+
+[node name="Fee2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1420, -162)
+
+[node name="Fee3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1600, -162)
+aegis_max = 24
+
+[node name="Relay" type="Area2D" parent="Stage/Quests"]
+position = Vector2(930, -162)
+script = ExtResource("switch")
+mark_id = &"centre_mast_2"
+lines = PackedStringArray("KIT: Two! I can hear frying. I'm so hungry.")
+style = "valve"
+prompt = "TURN THE AERIAL"
+needs = Array[StringName]([&"centre_met_kit"])
+not_yet = PackedStringArray("SAKURA: Another home-made aerial. Somebody's running a station.")
+
+[node name="LaserGrid" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2000, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("RENJI: Laser grid across the vault. Too tight for a dash.", "SAKURA: Kuro would be through it before we'd finished talking.")
+prompt = "LOOK"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Ticket5" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1690, -162)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_05"
+
+[node name="Ticket6" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(780, -108)
+script = ExtResource("keepsake")
+collectable_id = &"centre_ticket_06"
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreLease" type="Area2D" parent="Stage/Lore"]
+position = Vector2(330, 0)
+script = ExtResource("lore")
+lore_id = &"centre_market_lease"
+
+[node name="LorePrices" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1050, -162)
+script = ExtResource("lore")
+lore_id = &"centre_stall_rules"
+
+[node name="Stall1" type="Node2D" parent="People"]
+position = Vector2(490, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_stall_1"
+anim = &"idle"
+depth = 1.0
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Stall2" type="Node2D" parent="People"]
+position = Vector2(1120, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_stall_2"
+anim = &"idle"
+depth = 1.0
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="BunSeller" type="Node2D" parent="People"]
+position = Vector2(1730, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_stall_1"
+anim = &"idle"
+depth = 1.0
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Crowds" type="Node2D" parent="."]
+
+[node name="Shoppers" type="Node2D" parent="Crowds"]
+position = Vector2(260, 0)
+script = ExtResource("crowd")
+width = 1500.0
+count = 9
+near = 1.2
+far = 2.6
+shuffle = 61
+walkers = 0.35
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

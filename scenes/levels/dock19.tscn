@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/dock19.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/dock19/dock19_set.glb" id="glb"]
@@ -42,6 +42,7 @@
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6_camera"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 
 [sub_resource type="Environment" id="Environment_dock19"]
 background_mode = 2
@@ -788,6 +789,44 @@ mark_id = &"dock19_joss_cab"
 prompt = "SEARCH THE CAB"
 style = "none"
 lines = PackedStringArray("SAKURA: His lamp's here. Still trimmed. He meant to come back for it.", "RENJI: 'If found, return to J. Arlen, or to Wick, who will argue.'")
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="TruckRoad" type="Area2D" parent="Stage/Exits"]
+position = Vector2(50, 0)
+script = ExtResource("wdoor")
+ward = &"city_centre"
+arrive_at = "Stage/Exits/TruckRoad"
+sign = "CITY CENTRE"
+prompt = "TRUCK ROAD TO THE CITY CENTRE"
+shut_lines = PackedStringArray("SAKURA: The trucks go that way. We don't, yet. Not without the manifest.")
+size = Vector2(40, 56)
+needs_cleared = Array[StringName]([&"dock19"])
+
+[node name="FreightGate" type="Area2D" parent="Stage/Exits"]
+position = Vector2(190, 0)
+script = ExtResource("wdoor")
+ward = &"ward7"
+arrive_at = "Areas/FreightCanyon/Stage/Exits/FreightGate"
+sign = "WARD-7"
+prompt = "FREIGHT GATE TO WARD-7"
+shut_lines = PackedStringArray("RENJI: The other side of the Ward-7 freight gate. Welded on this side.")
+size = Vector2(40, 56)
+needs = Array[StringName]([&"dock19_freight_gate"])
+
+[node name="CutWeld" type="Area2D" parent="Stage/Quests"]
+position = Vector2(245, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_freight_gate"
+lines = PackedStringArray("RENJI: Stand back.", "SAKURA: That's one way to open a door.", "RENJI: It's how it was closed.")
+style = "none"
+prompt = "CUT THE WELD"
+size = Vector2(36, 56)
+
+[node name="Stamp" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(360, 0)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_stamp"
 
 [node name="Decor" type="Node2D" parent="."]
 

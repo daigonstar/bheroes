@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Beat the three collectors on the upper floor of the night market"
+needs = Array[StringName]([&"centre_fee_paid"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_night_prices"
+title = "Somebody Put the Prices Up"
+ward = &"city_centre"
+giver = "The bun stall"
+place = "The night market"
+summary = "Three men by the back shutters take half of what every stall earns, and call it a fee."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"lucky_ladle"
+reward_credits = 180
+reward_xp = 200
+ending = "The prices went back down by morning. One of the three came back a week later and asked if there was any work."

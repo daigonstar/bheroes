@@ -41,6 +41,8 @@ var play_time := 0.0
 
 ## The last known place, e.g. {"place": "ward7", "checkpoint": "Stage/Checkpoints/Checkpoint3"}.
 var _place := {}
+## Where a WardDoor is leading, until the ward it leads to has opened.
+var _arrival := {}
 ## True from loading a save until the stage it leads to has picked it up.
 var _resuming := false
 var _wait := -1.0
@@ -86,6 +88,7 @@ func new_game(in_slot: int) -> void:
 	slot = in_slot
 	play_time = 0.0
 	_place = {}
+	_arrival = {}
 	_resuming = false
 	_wait = -1.0
 
@@ -99,6 +102,7 @@ func load_game(from_slot: int) -> String:
 	slot = from_slot
 	play_time = _number(data.get("play_time"))
 	_place = _dict(data.get("place"))
+	_arrival = {}
 	_wait = -1.0
 	var scene := scene_of(StringName(str(_place.get("place", HUB))))
 	_resuming = true
@@ -143,9 +147,21 @@ func save_now() -> bool:
 	return ok
 
 
+## The next stage to open is this ward, and the hero comes in at one of its
+## doors (see WardDoor). The boss of a ward that's been cleared stays beaten.
+func arrive(ward: StringName, door: String) -> void:
+	_arrival = {"place": str(ward), "arrive": door, "boss_beaten": Party.cleared_missions.has(ward)}
+
+
 ## A stage asks this once when it starts: where in here to put the hero. Empty
-## unless the player has just loaded a save made in this place.
+## unless the player has just loaded a save made in this place, or has come
+## through a door from another ward.
 func take_place(place: StringName) -> Dictionary:
+	var arrival := _arrival
+	_arrival = {}
+	if str(arrival.get("place", "")) == place and place != &"":
+		_resuming = false
+		return arrival
 	if not _resuming:
 		return {}
 	_resuming = false

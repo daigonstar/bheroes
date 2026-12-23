@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
 [ext_resource type="PackedScene" path="res://assets/3d/ward7/oath_hall_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
 
 [node name="OathHall" type="Node2D"]
 script = ExtResource("district")
@@ -241,12 +243,6 @@ remind = PackedStringArray("JIRO: My tag is up in the rafters. And he'll come lo
 finish = PackedStringArray("JIRO: That's it. That's my handwriting. I was so proud of the J.", "RENJI: What will you do?", "JIRO: Ines needs someone to carry pots. I'm good at carrying.")
 after = PackedStringArray("JIRO: I keep waiting to feel brave. Sakura says that's just hunger.")
 
-[node name="Monorail" type="Area2D" parent="Stage/Quests"]
-position = Vector2(2990, 0)
-script = ExtResource("talk")
-prompt = "LOOK"
-lines = PackedStringArray("RENJI: Monorail platform. Line 7, up to the terraces. No power on the rail.", "SAKURA: So that's how they get up there. Not tonight, though.")
-
 [node name="Story" type="Node2D" parent="Stage"]
 
 [node name="Enter" type="Node2D" parent="Stage/Story"]
@@ -260,6 +256,32 @@ position = Vector2(1660, 0)
 script = ExtResource("beat")
 lines = PackedStringArray("OATHKEEPER: You came in with your shoes on.", "RENJI: I'm not staying.")
 x_range = 240
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="LineSeven" type="Area2D" parent="Stage/Exits"]
+position = Vector2(2990, 0)
+script = ExtResource("wdoor")
+ward = &"city_centre"
+arrive_at = "Areas/HighPlatform/Stage/Exits/LineSeven"
+sign = "LINE 7"
+prompt = "LINE 7 TO THE CITY CENTRE"
+shut_lines = PackedStringArray("RENJI: Monorail platform. Line 7, up to the terraces.", "SAKURA: So that's how they get up there. Not tonight, though.")
+size = Vector2(40, 56)
+needs = Array[StringName]([&"centre_interchange", &"line7_power"])
+
+[node name="LineSevenPower" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3060, 0)
+script = ExtResource("switch")
+mark_id = &"line7_power"
+lines = PackedStringArray("RENJI: Rail's humming.", "SAKURA: Up on the terraces, a very old bell just rang.")
+style = "valve"
+prompt = "LINE 7 POWER"
+
+[node name="Stamp" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2760, 0)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_stamp"
 
 [node name="Set3D" type="Node3D" parent="."]
 

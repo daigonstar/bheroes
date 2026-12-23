@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_stall_rules"
+title = "Market Rules"
+location = "The night market"
+category = "Note"
+body = "One. No names. Two. No clinic talk while people are eating. Three. If the lights go out, everyone picks up the stall next to theirs, not their own. That way nobody runs early."
+accent = Color(1, 0.8, 0.45, 1)

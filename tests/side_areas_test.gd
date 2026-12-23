@@ -153,7 +153,7 @@ func _run() -> void:
 		if placed.has(id):
 			await take(id)
 			check(placed.get(id, 0) == 1 and Party.has_mark(id), "%s can be found" % Party.collectables[id].title)
-	check(placed.size() == 11 and Party.collectable_count(&"cinder_ward") == Vector2i(9, 15), "9 of the ward's 15 collectables are down these alleys")
+	check(placed.size() == 12 and Party.collectable_count(&"cinder_ward") == Vector2i(10, 16), "10 of the ward's 16 collectables are down these alleys")
 	check(Party.max_hp_of(&"renji") == base + 3 * Party.CORE_HP, "three Ember Cores raise max HP")
 
 	# The climbs. The memory is marked as seen, or the way across the hall would start it.
@@ -219,7 +219,7 @@ func _run() -> void:
 	menu.open()
 	menu.slot_index = 6
 	menu._accept()
-	check(menu.quest_log.is_open and menu.quest_log.rows().size() == 6, "the side quest page lists 4 quests and 2 sets")
+	check(menu.quest_log.is_open and menu.quest_log.rows().size() == 7, "the side quest page lists 4 quests and 3 sets")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	check(menu._labels.all(func(l: Label) -> bool: return not l.visible), "and hides the equipment page behind it")

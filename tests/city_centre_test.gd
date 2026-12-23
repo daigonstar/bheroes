@@ -1,6 +1,6 @@
 extends Node
 ## Headless test of the City Centre's routes: every jump and lift in the main
-## street, the roofs and the five side areas is made with real inputs.
+## street, the roofs and the ten side areas is made with real inputs.
 ## Run:  godot --headless --path . --fixed-fps 60 res://tests/city_centre_test.tscn
 
 const HERO := preload("res://scenes/heroes/hero.tscn")
@@ -106,6 +106,56 @@ const ROUTES := {
 		["floor to the first gallery", Vector2(830, 0), 1, -54],
 		["gallery 1 to 2", Vector2(970, -54), 1, -108],
 		["gallery 2 to the records", Vector2(1150, -108), 1, -162],
+	],
+	"centre_interchange": [
+		["hall to step 1", Vector2(600, 0), 1, -54],
+		["step 1 to 2", Vector2(750, -54), 1, -108],
+		["step 2 to the gallery", Vector2(910, -108), 1, -162],
+		["gallery to gantry 1", Vector2(1710, -162), 1, -216],
+		["gantry 1 to 2", Vector2(1750, -216), -1, -270],
+		["gantry 2 to the high walk", Vector2(1580, -270), -1, -324],
+		["low platform back to stair 2", Vector2(2280, 162), -1, 108],
+		["stair 2 to 1", Vector2(2180, 108), -1, 54],
+		["stair 1 to the hall", Vector2(2110, 54), -1, 0],
+	],
+	"centre_high_platform": [
+		["deck to rib 1", Vector2(430, 0), 1, -54],
+		["rib 1 to 2", Vector2(590, -54), 1, -108],
+		["rib 2 to 3", Vector2(760, -108), 1, -162],
+		["rib 3 to the canopy", Vector2(930, -162), 1, -216],
+		["canopy to the mast", Vector2(1530, -216), 1, -270],
+		["mast 1 to 2", Vector2(1590, -270), -1, -324],
+		["mast 2 to the aerial", Vector2(1450, -324), -1, -378],
+	],
+	"centre_night_market": [
+		["market to shutter 1", Vector2(520, 0), 1, -54],
+		["shutter 1 to 2", Vector2(670, -54), 1, -108],
+		["shutter 2 to the upper floor", Vector2(830, -108), 1, -162],
+		["far side, market to shutter 4", Vector2(2070, 0), -1, -54],
+		["shutter 4 to 3", Vector2(1930, -54), -1, -108],
+		["shutter 3 to the upper floor", Vector2(1790, -108), -1, -162],
+	],
+	"centre_hidden_rooms": [
+		["studio floor to the amp", Vector2(380, 0), 1, -54],
+		["amp to the rack", Vector2(530, -54), 1, -108],
+		["flat floor to the shelf", Vector2(1680, 0), 1, -54],
+		["shelf to the top shelf", Vector2(1815, -54), 1, -108],
+		["watching room to the desk", Vector2(2680, 0), 1, -54],
+		["desk to the bank", Vector2(2840, -54), 1, -108],
+	],
+	"centre_buried_river": [
+		["river bed to the block", Vector2(445, 0), 1, -44],
+		["river bed to pipe 1", Vector2(820, 0), 1, -54],
+		["pipe 1 to 2", Vector2(980, -54), 1, -108],
+		["pipe 2 to 3", Vector2(1030, -108), -1, -162],
+		["pipe 3 to 4", Vector2(980, -162), 1, -216],
+		["pipe 4 to 5", Vector2(1030, -216), -1, -270],
+		["pipe 5 to 6", Vector2(980, -270), 1, -324],
+		["pipe 6 to 7", Vector2(1030, -324), -1, -378],
+		["pipe 7 to 8", Vector2(980, -378), 1, -432],
+		["pipe 8 to the culvert", Vector2(1140, -432), 1, -486],
+		["river bed to the low pipe", Vector2(1460, 0), 1, -54],
+		["low pipe to the ticket", Vector2(1610, -54), 1, -108],
 	],
 }
 

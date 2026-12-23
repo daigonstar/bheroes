@@ -85,7 +85,7 @@ def dress(b, layout):
         x += 4.2
         i += 1
     for d in layout["doors"]:
-        door(b, "door_service", door_x(d, BACK - 0.12, WIDTH), 0.0, BACK - 0.12, WHITE)
+        door(b, "door_service", door_x(d, BACK - 0.12, WIDTH), Z(d["y"]), BACK - 0.12, WHITE)
     glow_card(b, "sign_station", 8.6, 3.2, BACK - 0.3, WHITE, 5.0, 0.9)
     # The departure board.
     b.box(9.2, 14.2, BACK - 0.3, BACK - 0.1, 0.9, 2.6, SHADE, "tex_metal")

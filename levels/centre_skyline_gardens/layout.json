@@ -31,7 +31,8 @@
     {"id":"guest_lift","style":"lift","x":1190,"y":-20,"w":140,"dx":0,"dy":-380}
   ],
   "doors": [
-    {"id":"lobby_door","x":130,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false}
+    {"id":"lobby_door","x":130,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false},
+    {"id":"flat_door","x":420,"y":-400,"style":"door","label":"FLAT 40-01","inside":false}
   ],
   "side_areas": [
     {"id":"area","x":0,"y":-1360,"w":1400,"h":1460}

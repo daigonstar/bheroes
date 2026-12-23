@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="drone"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 
 [node name="CinderHeights" type="Node2D"]
 script = ExtResource("district")
@@ -948,6 +949,19 @@ script = ExtResource("beat")
 x_range = 500.0
 y_range = 120.0
 lines = PackedStringArray("SAKURA: Renji. Is that a garden?")
+
+[node name="Exits" type="Node2D" parent="Stage"]
+
+[node name="RoofsToWardSeven" type="Area2D" parent="Stage/Exits"]
+position = Vector2(1690, 15300)
+script = ExtResource("wdoor")
+ward = &"ward7"
+arrive_at = "Stage/Exits/RoofsToCinder"
+sign = "WARD-7"
+prompt = "OVER THE ROOFS TO WARD-7"
+shut_lines = PackedStringArray("RENJI: Ward-7, over there. It's a long way to jump with somebody shooting.")
+size = Vector2(60, 56)
+needs_cleared = Array[StringName]([&"cinder_ward"])
 
 [node name="Quests" type="Node2D" parent="."]
 

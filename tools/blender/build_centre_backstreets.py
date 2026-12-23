@@ -74,6 +74,16 @@ def dress(b, layout):
         b.lamp(x + 2.2, -0.5, 6.2, (PINK, BLUE)[i % 2], 6.5, 0.8)
     b.box(0.0, right, BACK - 0.3, BACK - 0.16, 3.1, 3.24, SHADE, "tex_metal")
     for d in layout["doors"]:
+        if d["id"] == "drinks_machine":  # it hums, and it isn't plugged in
+            x, y = door_x(d, 1.5, WIDTH), 1.5
+            b.box(x - 0.85, x + 0.85, y, y + 0.7, 0.0, 2.7, (0.5, 0.14, 0.2), "tex_metal")
+            b.box(x - 0.7, x + 0.7, y - 0.04, y, 1.2, 2.5, tuple(c * 0.55 for c in hexcol(WHITE)), "neon")
+            for k in range(12):
+                cx, cz = x - 0.6 + (k % 4) * 0.33, 1.28 + (k // 4) * 0.42
+                b.box(cx, cx + 0.18, y - 0.1, y - 0.04, cz, cz + 0.3, hexcol((PINK, CYAN, GOLD, BLUE)[k * 5 % 4]), "neon")
+            b.box(x - 0.5, x + 0.5, y - 0.06, y, 0.35, 0.7, (0.03, 0.03, 0.05), "neon")
+            b.lamp(x, y - 1.2, 1.8, WHITE, 4.5, 1.1)
+            continue
         door(b, "door_service", door_x(d, BACK - 0.35, WIDTH), 0.0, BACK - 0.35, WARM)
     # Rei's wall.
     for x in (6.6, 10.0, 13.2):

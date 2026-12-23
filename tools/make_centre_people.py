@@ -224,6 +224,12 @@ PEOPLE = {
     "centre_broker": P("6a4a3a", "3a3240", "e0dcd8", "cap", "d", hat="4a6a5a", trim="d8b060", wide=1),
     "centre_guest": P("a83a5a", "a83a5a", "1c1824", "bun", "c", cut="dress", trim="ffd890"),
     "centre_waiter": P("f4f4fa", "20202e", "2a2430", "short", "b", cut="suit", trim="1c1c28"),
+    # Behind the scenes: the Interchange, the night market and the studio.
+    "centre_nozomi": P("e8a03c", "4a3a5a", "2a2030", "bob", "b", trim="fff0d0", tall=-20, prop="scarf"),
+    "centre_nozomi_gran": P("5a6a5e", "46424e", "d8d4d8", "bun", "b", cut="long", trim="e8a03c", stoop=4, tall=-6),
+    "centre_kit": P("2e4a44", "2a2a3e", "9affc0", "spiky", "c", trim="6affa8", badge="ffffff"),
+    "centre_stall_1": P("7a3a34", "3a3240", "2a2222", "cap", "d", hat="d8b060", trim="f0e0c8", wide=1),
+    "centre_stall_2": P("3e4a7a", "343048", "c0b8c8", "bun", "a", cut="long", trim="ff9a6a"),
 }
 
 

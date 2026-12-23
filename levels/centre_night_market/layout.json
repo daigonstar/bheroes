@@ -1,0 +1,33 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-600,"w":64,"h":800},
+    {"id":"wall_right","kind":"wall","x":2200,"y":-600,"w":64,"h":800},
+    {"id":"floor","kind":"market_floor","x":0,"y":0,"w":2200,"h":200},
+    {"id":"shelf_1","kind":"shutter_box","x":560,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"shelf_2","kind":"shutter_box","x":720,"y":-108,"w":120,"h":8,"one_way":true},
+    {"id":"upper","kind":"mezzanine","x":880,"y":-162,"w":860,"h":16},
+    {"id":"shelf_3","kind":"shutter_box","x":1780,"y":-108,"w":120,"h":8,"one_way":true},
+    {"id":"shelf_4","kind":"shutter_box","x":1920,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-600,"w":2200,"h":160}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":960,"spawn":[1000,0]},
+    {"x":1920,"spawn":[1960,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"lane_end","x":130,"y":0,"style":"door","label":"BACK LANES","inside":false},
+    {"id":"far_end","x":2070,"y":0,"style":"door","label":"THE INTERCHANGE","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-440,"w":2200,"h":540}
+  ],
+  "lore": [
+    {"id":"lore_lease","lore_id":"centre_market_lease","x":330,"y":0},
+    {"id":"lore_prices","lore_id":"centre_stall_rules","x":1050,"y":-162}
+  ]
+}

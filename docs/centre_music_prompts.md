@@ -18,12 +18,15 @@ If a version comes out too electronic, put `electric guitars, real drums, live b
 | `centre_crossing` | Hikari Crossing and the plaza | 128 BPM | A major |
 | `centre_arcade` | The Silver Arcade | 150 BPM | E minor |
 | `centre_backstreets` | The Back Lanes | 90 BPM | F sharp minor |
-| `centre_gardens` | The Skyline Gardens | 104 BPM | D major |
-| `centre_underpass` | Meridian Station and the last platform | 76 BPM | C minor |
+| `centre_gardens` | The Skyline Gardens and Flat 40-01 | 104 BPM | D major |
+| `centre_underpass` | Meridian Station, the last platform and the Buried River | 76 BPM | C minor |
 | `centre_clinic` | The Cure Clinic, front and back | 84 BPM | B minor |
-| `centre_heights` | Neon Heights, the roofs | 156 BPM | A minor |
-| `centre_ward_zero` | Ward Zero | 112 BPM | C sharp minor |
+| `centre_heights` | Neon Heights, the roofs, and the High Platform | 156 BPM | A minor |
+| `centre_ward_zero` | Ward Zero and the watching room | 112 BPM | C sharp minor |
 | `centre_chiyo` | Chiyo: the garden memory and bed twelve | 60 BPM | G major |
+| `centre_interchange` | The Interchange | 92 BPM | E minor |
+| `centre_night_market` | The Night Market | 118 BPM | D minor |
+| `centre_dead_air` | Dead Air, Kit's pirate station | 164 BPM | G major |
 | `boss_clinic_director` | The Director Shirane fight | 152 BPM | C sharp minor |
 
 The speeds and keys are my suggestion. `boss_clinic_director` shares its key with `centre_ward_zero`, because one fades into the other. If you only make three to start with, make `centre_crossing`, `centre_chiyo` and the boss.
@@ -179,6 +182,57 @@ A quiet piece for solo clean electric guitar with a little koto, for the saddest
 No drums, no synths, no distortion.
 Structure: [Solo clean guitar lullaby] -> [Koto answers] -> [Lullaby again, softer] -> [The second phrase missing, silence].
 Instrumental only. It ends in silence, not a fade.
+```
+
+## `centre_interchange`: The Interchange
+
+**Suno, Styles box**
+
+```text
+guitar-driven metalcore, live band, down-tuned electric guitars, dark cyberpunk mood, instrumental, 92 BPM, E minor, hushed, patient, a big empty station that is only asleep. A slow, warm clean guitar riff with long echoes repeats like a train that never arrives, over a deep, steady bass guitar and brushed live drums. Muted down-tuned chugs come in underneath, one more each time, like carriages coupling. Every sixteen bars the whole band opens into a broad, hopeful half-time riff with a singing lead guitar, then lets it go quiet again. Punchy organic mix, guitars loudest, only a faint synth pad far in the background, steady energy, video game loop
+```
+
+**Google**
+
+```text
+Guitar-driven metalcore played by a live band, for a dark cyberpunk action video game. 92 BPM, in E minor. Mood: hushed, patient, a big empty station that is only asleep. A slow, warm clean guitar riff with long echoes repeats like a train that never arrives, over a deep, steady bass guitar and brushed live drums. Muted down-tuned chugs come in underneath, one more each time, like carriages coupling. Every sixteen bars the whole band opens into a broad, hopeful half-time riff with a singing lead guitar, then lets it go quiet again.
+The electric guitars are the loudest instrument and carry the melody. Synths only as a faint background pad, no synth lead, no arpeggios.
+Structure: [Echoing clean riff] -> [Bass and brushed drums] -> [Muted chugs building] -> [Broad half-time riff with lead guitar] -> [Echoing clean riff].
+Full-length track, steady energy, no fade out. Instrumental only.
+```
+
+## `centre_night_market`: The Night Market
+
+**Suno, Styles box**
+
+```text
+guitar-driven metalcore, live band, down-tuned electric guitars, dark cyberpunk mood, instrumental, 118 BPM, D minor, warm, crowded, secret, everybody eating. A swaggering, swung riff on two gritty mid-gain electric guitars trades phrases with a growling bass guitar, over loose live drums with rim clicks and cowbell. A shamisen-like picked guitar figure decorates the gaps. The heavy down-tuned version of the riff stomps in every sixteen bars with half-time drums, then everyone goes back to the swing. Punchy organic mix, guitars loudest, only a faint synth pad far in the background, steady energy, video game loop
+```
+
+**Google**
+
+```text
+Guitar-driven metalcore played by a live band, for a dark cyberpunk action video game. 118 BPM, in D minor. Mood: warm, crowded, secret, everybody eating. A swaggering, swung riff on two gritty mid-gain electric guitars trades phrases with a growling bass guitar, over loose live drums with rim clicks and cowbell. A shamisen-like picked guitar figure decorates the gaps. The heavy down-tuned version of the riff stomps in every sixteen bars with half-time drums, then everyone goes back to the swing.
+The electric guitars are the loudest instrument and carry the melody. Synths only as a faint background pad, no synth lead, no arpeggios.
+Structure: [Swung gritty riff] -> [Bass answers] -> [Picked guitar figure] -> [Half-time stomp] -> [Swung gritty riff].
+Full-length track, steady energy, no fade out. Instrumental only.
+```
+
+## `centre_dead_air`: Dead Air, Kit's pirate station
+
+**Suno, Styles box**
+
+```text
+guitar-driven metalcore, live band, down-tuned electric guitars, dark cyberpunk mood, instrumental, 164 BPM, G major, cheap, fast, delighted, recorded in a cupboard. Scrappy, fast melodic hardcore with a live band in a tiny room: two bright overdriven electric guitars, a busy picked bass guitar and rattling live drums. A big, silly, sing-along lead guitar hook. A sudden down-tuned breakdown that sounds as if somebody dared them to, then straight back into the hook at full speed. Punchy organic mix, guitars loudest, only a faint synth pad far in the background, steady energy, video game loop
+```
+
+**Google**
+
+```text
+Guitar-driven metalcore played by a live band, for a dark cyberpunk action video game. 164 BPM, in G major. Mood: cheap, fast, delighted, recorded in a cupboard. Scrappy, fast melodic hardcore with a live band in a tiny room: two bright overdriven electric guitars, a busy picked bass guitar and rattling live drums. A big, silly, sing-along lead guitar hook. A sudden down-tuned breakdown that sounds as if somebody dared them to, then straight back into the hook at full speed.
+The electric guitars are the loudest instrument and carry the melody. Synths only as a faint background pad, no synth lead, no arpeggios.
+Structure: [Count-in on sticks] -> [Fast melodic riff] -> [Sing-along lead hook] -> [Short breakdown] -> [Lead hook again].
+Full-length track, steady energy, no fade out. Instrumental only.
 ```
 
 ## `boss_clinic_director`: "Do No Harm", the Director Shirane fight

@@ -24,6 +24,8 @@ extends Node2D
 @export var tint := Color(0.85, 0.78, 0.74)
 ## Set to a hero's id and they only show while someone else is leading.
 @export var hero_id: StringName = &""
+## They only show once this mark has been left. Empty: always there.
+@export var appears_after: StringName = &""
 ## An anims.json to borrow until this character has a sheet.
 @export_file("*.json") var stand_in := ""
 ## Which of its animations to borrow; it holds the last frame.
@@ -41,6 +43,13 @@ func _ready() -> void:
 		return
 	if hero_id != &"":
 		Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh())
+	set_process(appears_after != &"")
+
+
+func _process(_delta: float) -> void:
+	if not Engine.is_editor_hint() and sprite:
+		sprite.visible = Party.has_mark(appears_after)
+		set_process(not sprite.visible)
 
 
 ## Called by the hub with its Set3D node.

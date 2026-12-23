@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_watch_log"
+title = "Shift Log"
+location = "The watching room"
+category = "Archon Surveillance"
+body = "Subject R, 19:40. Crossed the street. Bought noodles. Subject R, 19:55. Gave half to a cat. No instruction received. Log it anyway. We log everything about these two and nobody has ever told us what we are waiting for."
+accent = Color(0.75, 0.5, 1, 1)

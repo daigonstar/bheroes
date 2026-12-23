@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Stamp the book at the Interchange"
+needs = Array[StringName]([&"centre_stamp"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Stamp it at the Line 3 siding in Cinder-Ward"
+needs = Array[StringName]([&"cinder_stamp"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Stamp it at the Line 7 platform in Ward-7"
+needs = Array[StringName]([&"ward7_stamp"])
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+text = "Stamp it at the Harbour Gate of Dock 19"
+needs = Array[StringName]([&"dock19_stamp"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_all_wards"
+title = "All Wards"
+ward = &"city_centre"
+giver = "The stamp desk"
+place = "The Interchange"
+summary = "The old Meridian Line gave you a stamp at the end of every line. There is one book left on the desk, and it is empty."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+reward_item = &"conductors_cap"
+reward_credits = 150
+reward_xp = 240
+ending = "Four stamps, four wards, one book. The conductor who left it on the desk had filled in the last page already. It says: come back."

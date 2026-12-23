@@ -259,6 +259,23 @@ position = Vector2(130, -1048)
 script = ExtResource("keepsake")
 collectable_id = &"centre_toy_gold"
 
+[node name="FlatDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(420, -400)
+script = ExtResource("door")
+target_path = NodePath("../../../../HiddenRooms/Stage/Doors/FlatDoor")
+label = "FLAT 40-01"
+style = "door"
+
+[node name="GiftFlower" type="Area2D" parent="Stage/Quests"]
+position = Vector2(900, -940)
+script = ExtResource("switch")
+mark_id = &"centre_gift_flower"
+lines = PackedStringArray("SAKURA: One. They've got four hundred.", "RENJI: You counted?", "SAKURA: I was brought up to.")
+style = "none"
+prompt = "PICK A FLOWER"
+needs = Array[StringName]([&"centre_met_nozomi"])
+not_yet = PackedStringArray("SAKURA: Real ones. They have someone who comes in and warms the soil.")
+
 [node name="Tonic" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(600, -400)
 item_id = &"ember_tonic"

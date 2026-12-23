@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_ticket_06"
+title = "Ward-3, school party"
+ward = &"city_centre"
+kind = 0
+set_name = "Meridian tickets"
+body = "Admits thirty and one teacher. Thirty names on the back, all in the same careful hand."
+color = Color(0.6, 0.9, 0.55, 1)

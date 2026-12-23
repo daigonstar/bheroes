@@ -79,6 +79,20 @@ func _draw() -> void:
 			draw_colored_polygon(bowl, c)
 			draw_rect(Rect2(-8, y - 1, 16, 2), Color(0.08, 0.07, 0.13))
 			draw_rect(Rect2(-5, y - 5, 2, 3), Color.WHITE)
+		_ when _data and _data.set_name == "Station stamps":
+			# A rubber stamp on its wooden handle, over an ink pad.
+			draw_rect(Rect2(-9, y + 5, 18, 5), Color(0.08, 0.07, 0.13))
+			draw_rect(Rect2(-8, y + 6, 16, 3), c.darkened(0.35))
+			draw_rect(Rect2(-6, y - 1, 12, 5), c)
+			draw_rect(Rect2(-2, y - 7, 4, 6), Color(0.55, 0.36, 0.22))
+			draw_circle(Vector2(0, y - 9), 4.0, Color(0.7, 0.48, 0.3))
+		_ when _data and _data.set_name == "Meridian tickets":
+			# A punched card ticket.
+			draw_rect(Rect2(-10, y - 6, 20, 12), Color(0.08, 0.07, 0.13))
+			draw_rect(Rect2(-9, y - 5, 18, 10), Color(0.93, 0.87, 0.72))
+			draw_rect(Rect2(-9, y - 5, 18, 3), c)
+			draw_rect(Rect2(-6, y, 8, 1), Color(0.4, 0.34, 0.3))
+			draw_circle(Vector2(6, y + 1), 1.6, Color(0.08, 0.07, 0.13))
 		_:
 			# A hanging wooden tag with a name brushed down it.
 			draw_line(Vector2(0, y - 12), Vector2(0, y - 8), c.darkened(0.3), 1.0)

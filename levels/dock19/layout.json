@@ -100,6 +100,10 @@
     {"id":"shed_door","x":4380,"y":0,"style":"door","label":"THE QUARANTINE SHEDS","inside":false},
     {"id":"cab_cable","x":3550,"y":-240,"style":"hatch","label":"CABLE TO THE HARBOUR LIGHT","inside":false}
   ],
+  "exits": [
+    {"id":"truck_road","x":50,"y":0,"ward":"city_centre"},
+    {"id":"freight_gate","x":190,"y":0,"ward":"ward7"}
+  ],
   "lore": [
     {"id":"lore_gate_order","lore_id":"dock19_gate_order","x":720,"y":0},
     {"id":"lore_crane_book","lore_id":"dock19_crane_book","x":3450,"y":-240},
