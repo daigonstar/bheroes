@@ -503,6 +503,10 @@ func _play(anim: StringName, restart := false) -> void:
 	if sprite.sprite_frames == null:
 		return
 	var a := _resolve(anim)
+	var frames := sprite.sprite_frames
+	if not restart and sprite.animation == a and not sprite.is_playing() \
+			and not frames.get_animation_loop(a) and sprite.frame == frames.get_frame_count(a) - 1:
+		return  # played through once: hold the last frame
 	if restart or sprite.animation != a or not sprite.is_playing():
 		sprite.play(a)
 		if restart:

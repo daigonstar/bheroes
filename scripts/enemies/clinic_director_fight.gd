@@ -38,6 +38,7 @@ func _begin_fight() -> void:
 	director = DIRECTOR_SCENE.instantiate() as ClinicDirector
 	director.position = Vector2(arena_right - 190.0, floor_y)
 	director.facing = -1
+	director.ceiling_height = ceiling_height
 	get_parent().add_child(director)
 	director.hooked_up.connect(_on_hooked_up)
 	director.defeated.connect(_on_director_defeated)

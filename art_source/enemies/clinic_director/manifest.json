@@ -10,7 +10,9 @@
     156
   ],
   "height": 112,
-  "colours": 32,
+  "colours": 96,
+  "effect_mode": "magenta",
+  "effect_palette_weight": 3,
   "sheets": [
     {
       "file": "clinic_director_01.png",
@@ -75,8 +77,13 @@
         ],
         [
           {
+            "name": "shock_slam_windup",
+            "frames": 2,
+            "fps": 4
+          },
+          {
             "name": "shock_slam",
-            "frames": 8,
+            "frames": 6,
             "fps": 11
           }
         ],
@@ -93,14 +100,19 @@
       "file": "clinic_director_03.png",
       "ref": [
         0,
-        6
+        7
       ],
       "rows": [
         [
           {
+            "name": "overcharge_windup",
+            "frames": 4,
+            "fps": 4
+          },
+          {
             "name": "overcharge",
-            "frames": 8,
-            "fps": 10
+            "frames": 4,
+            "fps": 6
           }
         ]
       ]
@@ -123,8 +135,7 @@
           {
             "name": "stagger",
             "frames": 5,
-            "fps": 10,
-            "loop": true
+            "fps": 10
           }
         ],
         [
