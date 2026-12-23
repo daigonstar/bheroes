@@ -19,6 +19,10 @@ is paused.
 | `cinder_tunnel` | Transit Tunnel, on through the dark tunnel and Service Shaft | `Stage/Zones/CourierLine` |
 | `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
 | `boss_escort` | Archon Escort fight; the zone's track comes back when it ends or resets | `Stage/BossArena` → **Music** |
+| `ward7_rooftops` | Ward-7: the rooftops, cranes and slaughterhouse roof, and the crown | `scenes/levels/ward7.tscn` → `Stage/Zones/Rooftops` and `Crown` |
+| `ward7_killing_floor` | Ward-7: inside the slaughterhouse | `Stage/Zones/KillingFloor` |
+| `ward7_tower` | Ward-7: the climb | `Stage/Zones/RelayTower` |
+| `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | (later) the hub | the hub scene, once it exists |
 

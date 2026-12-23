@@ -113,6 +113,47 @@ SERGEANT_ANIMS = {
     "ko": (3, [3], 10, True),
 }
 
+# Ward-7 stand-ins until Robb's sheets exist (docs/ward7_art_prompts.md).
+SAMURAI_ANIMS = {
+    "idle": (1, [3], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 12, True),
+    "guard": (3, [0], 6, True),
+    "cut_1": (1, [0, 1], 14, False),
+    "cut_2": (1, [1, 2], 14, False),
+    "cut_3": (1, [0, 2, 3], 12, False),
+    "dash_cut": (1, [0, 2], 12, False),
+    "riposte": (1, [3, 2], 14, False),
+    "hurt": (3, [1], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+
+LANCER_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "shoot": (0, [0], 10, False),
+    "attack": (1, [0, 1, 2, 3], 10, False),
+    "hurt": (3, [1], 10, False),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+
+CAPTAIN_ANIMS = {
+    "idle": (1, [3], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 9, True),
+    "guard": (3, [0], 6, True),
+    "sweep_1": (1, [0, 1], 12, False),
+    "sweep_2": (1, [3, 2], 12, False),
+    "cleave": (1, [0, 2], 8, False),
+    "draw_cut": (1, [0, 1, 2], 12, False),
+    "leap": (1, [0, 3], 8, False),
+    "overclock": (3, [0, 1], 8, True),
+    "hurt": (3, [1], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+
 JOBS = [
     # (kind, id, source sheet, frame-data file, key in it, anims, scale)
     ("heroes", "sakura", "games/sprites/sakura.png", "streets_heroes.json", "sakura", HERO_ANIMS, 0.5),
@@ -121,6 +162,11 @@ JOBS = [
     ("enemies", "bruiser", "games/streets/assets/enemies/s1_bruiser.png", "streets_enemies.json", "s1_bruiser", BRUISER_ANIMS, 0.56),
     ("enemies", "hollow", "games/streets/assets/enemies/s1_hollow.png", "streets_enemies.json", "s1_hollow", HOLLOW_ANIMS, 0.38),
     ("enemies", "escort_sergeant", "games/streets/assets/enemies/s1_boss_bruiser.png", "streets_enemies.json", "s1_boss_bruiser", SERGEANT_ANIMS, 0.5),
+    ("enemies", "red_samurai", "games/streets/assets/enemies/s1_shinobi.png", "streets_enemies.json", "s1_shinobi", SAMURAI_ANIMS, 0.5),
+    ("enemies", "rail_lancer", "games/streets/assets/enemies/s1_trooper.png", "streets_enemies.json", "s1_trooper", LANCER_ANIMS, 0.42),
+    ("enemies", "relay_captain", "games/streets/assets/enemies/s1_boss_shinobi.png", "streets_enemies.json", "s1_boss_shinobi", CAPTAIN_ANIMS, 0.56),
+    ("heroes", "kuro", "games/sprites/kuro.png", "streets_heroes.json", "kuro", HERO_ANIMS, 0.56),
+    ("heroes", "volt", "games/sprites/volt.png", "streets_heroes.json", "volt", HERO_ANIMS, 0.54),
 ]
 
 PAD = 2  # empty pixels around each frame inside its cell
@@ -239,7 +285,7 @@ def build_drone():
 
 # Enemies with final sheets packed from art_source/enemies/ (pack_hero_sheets.py).
 # Their placeholders are kept above for reference but not rebuilt.
-PACKED = {"trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone"}
+PACKED = {"sakura", "trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone"}
 
 
 if __name__ == "__main__":

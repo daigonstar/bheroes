@@ -271,5 +271,7 @@ func _run() -> void:
 	await frames(5)
 	check(level.mission_cleared and level.clear_panel.visible, "reaching the Beacon relay clears the mission")
 
+	check(ResourceLoader.exists(level.next_stage) and level.next_stage_name in level.clear_label.text, "the clear panel offers the next ward")
+
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)

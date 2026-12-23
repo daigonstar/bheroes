@@ -1,5 +1,5 @@
 {
-  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_cinder_ward.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
   "px_per_metre": 40,
   "bounds": {"left":0,"right":20720,"top":-1800,"bottom":320},
   "spawn": [80,0],

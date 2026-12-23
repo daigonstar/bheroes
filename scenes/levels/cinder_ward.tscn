@@ -49,6 +49,8 @@ size = Vector2(90, 120)
 
 [node name="CinderWard" type="Node2D"]
 script = ExtResource("1_level")
+next_stage = "res://scenes/levels/ward7.tscn"
+next_stage_name = "Ward-7"
 
 [node name="Set3D" type="Node3D" parent="."]
 

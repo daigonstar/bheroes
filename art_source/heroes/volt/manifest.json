@@ -1,0 +1,48 @@
+{
+  "id": "volt",
+  "output": "assets/heroes/volt",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    108
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "volt_00_arrival.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "fall",
+            "frames": 4,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "special",
+            "frames": 10,
+            "fps": 12
+          }
+        ]
+      ]
+    }
+  ]
+}

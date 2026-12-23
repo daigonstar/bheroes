@@ -1,14 +1,14 @@
 @tool
 class_name CinderWardLevel
 extends Node2D
-## Cinder Ward: a playable 5-minute run from the noodle shop, through the
-## transformer yard and the transit tunnel, up the service shaft to the Beacon
-## relay. Everything about the stage's shape is placed by hand in the scene
+## The script on every stage's root node. It was written for Cinder Ward (a
+## 5-minute run from the noodle shop to the Beacon relay) and Ward-7 uses it too
+## (scripts/world/ward7.gd extends it). Everything about the stage's shape is placed by hand in the scene
 ## (docs/dev/stage-editing.md):
 ##   Level/            SolidBlock nodes, the ground and platforms
 ##   Stage/            camera bounds, art zones, zone names and music, checkpoints
 ##   Decor/            any 2D sprites you drop in
-## Saving the scene writes levels/cinder_ward/layout.json (Stage Tools
+## Saving the scene writes the stage's layout.json (Stage Tools
 ## plugin), which the Blender script builds the 3D set from, so collision and
 ## the 3D set line up once the set is rebuilt. 40 game pixels = 1 metre.
 
@@ -24,6 +24,20 @@ const PLATFORM_2D := preload("res://scripts/world/platform_2d.gd")
 @export_file("*.py") var blender_script := "res://tools/blender/build_cinder_ward.py"
 @export var px_per_metre := 40.0
 
+@export_group("Mission clear")
+## Headline on the panel at the end of the stage.
+@export var clear_title := "RELAY HACKED"
+## What the panel calls this stage's boss.
+@export var boss_label := "Archon Escort"
+## Gear the boss drops, counted in "Gear found". 0 if it drops nothing.
+@export var boss_drops := 1
+## The stage that follows. The panel then offers to carry on with the party as
+## it is (levels, gear and health). Empty: only "run it again".
+@export_file("*.tscn") var next_stage := ""
+## The next stage's name on the panel.
+@export var next_stage_name := ""
+@export_group("")
+
 ## The stage as layout.json describes it, read from the scene's nodes.
 var layout: Dictionary
 var spawn := Vector2.ZERO
@@ -36,6 +50,7 @@ var enemies_beaten := 0
 var items_total := 0
 var items_found := 0
 var lore_total := 0
+var _lore_ids: Array[StringName] = []
 var _inside_building := false
 var _default_bounds: Dictionary = {}
 
@@ -43,6 +58,8 @@ var _checkpoints: Array = []
 var _zones: Array = []
 var _zone_index := -1
 var _toast_time := 0.0
+## Seconds since the clear panel came up, so a mashed button can't skip it.
+var _clear_age := 0.0
 var _blocks: Array[SolidBlock] = []
 var _ambient_target := Color.WHITE
 ## The music the zone the hero is in asks for (the boss fight plays over it).
@@ -59,7 +76,8 @@ var zone_music: StringName = &""
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
 @onready var ambient: CanvasModulate = $Ambient
-@onready var boss: ArchonEscort = $ArchonEscort
+## The boss fight: the StageBoss placed directly under the stage's root.
+@onready var boss: StageBoss = _find_boss()
 
 
 func _ready() -> void:
@@ -100,7 +118,8 @@ func _ready() -> void:
 	_setup_ambushes()
 	_setup_doors()
 	_setup_lore()
-	items_total += 1  # the Escort Sergeant's drop
+	if boss:
+		items_total += boss_drops
 	clear_panel.visible = false
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
@@ -113,7 +132,9 @@ func _process(delta: float) -> void:
 		return
 	if not mission_cleared:
 		elapsed += delta
-	if hero.is_on_floor() and hero.state == HeroController.State.MOVE and not _inside_building:
+	else:
+		_clear_age += delta
+	if hero.is_on_floor() and hero.state == HeroController.State.MOVE and not _inside_building and not _riding_platform():
 		last_safe_floor = hero.global_position
 	_sync_3d_camera()
 	_update_progress()
@@ -127,10 +148,28 @@ func _process(delta: float) -> void:
 	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 2.5))
 
 
+func _find_boss() -> StageBoss:
+	for child in get_children():
+		if child is StageBoss:
+			return child
+	return null
+
+
+## Standing on something that moves: not a place to put a fallen hero back.
+func _riding_platform() -> bool:
+	for i in hero.get_slide_collision_count():
+		if hero.get_slide_collision(i).get_collider() is AnimatableBody2D:
+			return true
+	return false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
-	if event.is_action_pressed(&"reset_room"):
+	if mission_cleared and next_stage != "" and _clear_age > 0.8 and event.is_action_pressed(&"ui_accept"):
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file(next_stage)
+	elif event.is_action_pressed(&"reset_room"):
 		Engine.time_scale = 1.0
 		Party.reset()
 		get_tree().reload_current_scene()
@@ -193,17 +232,19 @@ func _build_platforms_2d() -> void:
 	move_child(plat, level_root.get_index() + 1)
 
 
-## The Archon Escort fights in the rail tunnel; its van ends up as the wreck
-## the layout lists, whose collider stays off until then.
+## Hands the boss its arena from Stage/BossArena. Cinder Ward's van ends up as
+## the VanWreck block, whose collider stays off until then.
 func _setup_boss() -> void:
+	if boss == null:
+		return
 	var arena: Dictionary = layout.get("boss_arena", {})
 	boss.arena_left = float(arena.get("left", boss.arena_left))
 	boss.arena_right = float(arena.get("right", boss.arena_right))
 	boss.trigger_x = float(arena.get("trigger_x", boss.trigger_x))
 	boss.floor_y = float(arena.get("floor", boss.floor_y))
 	var wreck := level_root.get_node_or_null(^"VanWreck") as CollisionObject2D
-	if wreck:
-		boss.wreck_center_x = wreck.position.x + (wreck as SolidBlock).size.x / 2.0
+	if wreck and boss is ArchonEscort:
+		(boss as ArchonEscort).wreck_center_x = wreck.position.x + (wreck as SolidBlock).size.x / 2.0
 	boss.setup(hero, camera, $Set3D, wreck)
 	boss.started.connect(func() -> void:
 		for t in get_tree().get_nodes_in_group(&"boss_trooper"):
@@ -242,6 +283,7 @@ func _setup_lore() -> void:
 		var pickup := node as LorePickup
 		if pickup:
 			lore_total += 1
+			_lore_ids.append(pickup.lore_id)
 			pickup.examined.connect(_on_lore_examined)
 
 
@@ -324,7 +366,7 @@ func _update_progress() -> void:
 		for i in zi + 1:
 			if String(_zones[i].get("music", "")) != "":
 				zone_music = StringName(_zones[i]["music"])
-		if boss.phase not in [1, 2]:
+		if boss == null or boss.phase not in [1, 2]:
 			Music.play(zone_music)
 		if String(z.get("name", "")) != "":
 			zone_title.text = z["name"]
@@ -359,7 +401,16 @@ func _on_relay_entered(body: Node) -> void:
 		hud.call(&"show_banner", "ward_clear", 2.4)
 	Music.play(&"mission_clear", 0.5)
 	var secs := int(elapsed)
-	clear_label.text = "RELAY HACKED\nMission clear\n\nTime  %d:%02d\nArchon Escort  %s\nEnemies beaten  %d / %d\nGear found  %d / %d\nLore found  %d / %d\n\nR to run it again" % [
-		secs / 60, secs % 60, "down" if boss.phase == 3 else "evaded", enemies_beaten, enemies_total,
-		mini(items_found, items_total), items_total, Party.lore_found.size(), lore_total]
+	var lore_found := _lore_ids.filter(func(id: StringName) -> bool: return Party.lore_found.has(id)).size()
+	var lines := PackedStringArray([clear_title, "Mission clear", "", "Time  %d:%02d" % [secs / 60, secs % 60]])
+	if boss:
+		lines.append("%s  %s" % [boss_label, "down" if boss.phase == 3 else "evaded"])
+	lines.append("Enemies beaten  %d / %d" % [enemies_beaten, enemies_total])
+	lines.append("Gear found  %d / %d" % [mini(items_found, items_total), items_total])
+	lines.append("Lore found  %d / %d" % [lore_found, lore_total])
+	lines.append("")
+	if next_stage != "":
+		lines.append("Enter / A  on to %s" % next_stage_name)
+	lines.append("R / Select  run it again")
+	clear_label.text = "\n".join(lines)
 	clear_panel.visible = true

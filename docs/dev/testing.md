@@ -35,6 +35,8 @@ play out with a window; the results are printed in the Output panel.
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
 | `ledge_test` | test room | for every hero: only ledges right at the hands are grabbed, the hands hang on the ledge top, and `ledge_reach` matches the hand in the `ledge_grab` art |
 | `cinder_ward_test` | Cinder Ward | the 440 m stage blocks and layout, the 3D set and lights load, every jump, rooftop chasm bridge, Flame Dash vault and Sakura Petal Jump loft on the route can be cleared |
+| `ward7_test` | Ward-7 | the layout and 3D set, every jump to the relay including the moving platforms, the Flame Dash hut, falls, lasers, searchlights, and mission clear |
+| `ward7_fights_test` | Ward-7 | the samurai's stance, the rail-lancer's aimed shot, and the whole relay captain fight with Kuro and Volt, including starting over |
 | `stage_mechanics_test` | synthetic arena | new Cinder Ward gear (`Gale Edge`, `Runner's Visor`, `Surge Coil`), `FlameGate`, Petal Jump loft height, `ArcHazard` cycle, `PitZone` rescue and lethal falls, `AmbushArena` lock-in/clear/reset, and `StageLayout` export |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |

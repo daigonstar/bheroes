@@ -1,0 +1,134 @@
+{
+ "roof_tar": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "wall_rust": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "abattoir_tile": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "abattoir_floor": {
+  "size": [
+   192,
+   96
+  ]
+ },
+ "sawtooth_glass": {
+  "size": [
+   128,
+   80
+  ]
+ },
+ "container_red": {
+  "size": [
+   128,
+   104
+  ]
+ },
+ "container_teal": {
+  "size": [
+   128,
+   104
+  ]
+ },
+ "facade_brick": {
+  "size": [
+   192,
+   240
+  ]
+ },
+ "facade_slate": {
+  "size": [
+   192,
+   240
+  ]
+ },
+ "lattice_tower": {
+  "size": [
+   160,
+   160
+  ]
+ },
+ "lattice_girder": {
+  "size": [
+   192,
+   40
+  ]
+ },
+ "hook": {
+  "size": [
+   24,
+   72
+  ]
+ },
+ "cold_slab": {
+  "size": [
+   48,
+   128
+  ]
+ },
+ "freezer_door": {
+  "size": [
+   112,
+   120
+  ]
+ },
+ "pen_bars": {
+  "size": [
+   128,
+   88
+  ]
+ },
+ "laundry": {
+  "size": [
+   168,
+   68
+  ]
+ },
+ "big_dish": {
+  "size": [
+   176,
+   176
+  ]
+ },
+ "sign_red_circuit": {
+  "size": [
+   60,
+   184
+  ]
+ },
+ "sign_ox": {
+  "size": [
+   128,
+   96
+  ]
+ },
+ "billboard_eye": {
+  "size": [
+   224,
+   120
+  ]
+ },
+ "sign_arrow": {
+  "size": [
+   80,
+   44
+  ]
+ },
+ "relay_screen": {
+  "size": [
+   96,
+   64
+  ]
+ }
+}

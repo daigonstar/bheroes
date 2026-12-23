@@ -1,0 +1,89 @@
+{
+  "id": "relay_captain",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_boss_shinobi.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 182,
+  "cell_h": 123,
+  "anchor_x": 79,
+  "anchor_y": 121,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 9,
+      "loop": true
+    },
+    "guard": {
+      "row": 2,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "sweep_1": {
+      "row": 3,
+      "frames": 2,
+      "fps": 12,
+      "loop": false
+    },
+    "sweep_2": {
+      "row": 4,
+      "frames": 2,
+      "fps": 12,
+      "loop": false
+    },
+    "cleave": {
+      "row": 5,
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "draw_cut": {
+      "row": 6,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "leap": {
+      "row": 7,
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "overclock": {
+      "row": 8,
+      "frames": 2,
+      "fps": 8,
+      "loop": true
+    },
+    "hurt": {
+      "row": 9,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 10,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "launched": {
+      "row": 11,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 12,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

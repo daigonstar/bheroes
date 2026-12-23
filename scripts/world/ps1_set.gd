@@ -12,10 +12,13 @@ extends Node3D
 
 const LIT_SHADER := preload("res://shaders/ps1_lit.gdshader")
 const NEON_SHADER := preload("res://shaders/ps1_neon.gdshader")
+## Textures every stage can use. A stage's own folder (texture_dir) is looked in first.
 const TEXTURE_DIR := "res://assets/textures/cinder_ward/"
 ## Tiling textures sit on the set's dark vertex colours; cards are drawn white.
 const CARD_GAIN := 2.3
 
+## This stage's own texture folder. Anything missing there comes from Cinder Ward's.
+@export_dir var texture_dir := TEXTURE_DIR
 @export var snap_lines := 180.0
 @export var light_energy_scale := 1.0
 
@@ -65,7 +68,10 @@ func _material_for(name: String) -> Material:
 		return _lit
 	if _textured.has(key):
 		return _textured[key]
-	var path := TEXTURE_DIR + key.trim_prefix(mode + "_") + ".png"
+	var file := key.trim_prefix(mode + "_") + ".png"
+	var path := texture_dir.path_join(file)
+	if not ResourceLoader.exists(path):
+		path = TEXTURE_DIR + file
 	var result: Material = _neon if mode == "glow" else _lit
 	if ResourceLoader.exists(path):
 		var mat := ShaderMaterial.new()

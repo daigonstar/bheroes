@@ -1,5 +1,5 @@
 class_name ArchonEscort
-extends Node2D
+extends StageBoss
 ## The Archon Escort boss fight in the rail tunnel (Cinder Ward, Chapter 1).
 ## Phase 1 is the mag-van (MagVan, 3D); phase 2 is the Escort Sergeant
 ## (EscortSergeant, 2D). Passing trigger_x closes the arena, locks the camera
@@ -7,69 +7,37 @@ extends Node2D
 ## the trigger again. Beating it leaves the van as the wreck in the layout
 ## (its collider switches on) and recovers the data drive.
 
-signal started
-signal phase_changed(phase: int)
-signal beaten
-## The fight went back to the start (the hero died mid-fight).
-signal fight_reset
-
 const TROOPER_SCENE := preload("res://scenes/enemies/trooper.tscn")
 const SERGEANT_SCENE := preload("res://scenes/enemies/escort_sergeant.tscn")
-const BOSS_BAR := preload("res://scripts/ui/boss_bar.gd")
 const MAX_TROOPERS := 2
 
-@export var arena_left := 3740.0
-@export var arena_right := 5000.0
-@export var trigger_x := 3900.0
-@export var floor_y := 150.0
 ## Where the van ends up, matching the van_wreck solid in layout.json.
 @export var wreck_center_x := 4590.0
 ## Story beat: at half the van's health Sakura cuts the turret.
 @export var sakura_cuts_turret := true
 
-var phase := 0  # 0 waiting, 1 van, 2 sergeant, 3 beaten
 var van: MagVan
 var sergeant: EscortSergeant
-var hero: HeroController
-var camera: Camera2D
-var set_root: Node3D
 var wreck_solid: CollisionObject2D
-var bar: BossBar
 
-var _walls: Array[StaticBody2D] = []
 var _troopers: Array[Node] = []
-var _old_limits := Vector2i.ZERO
 var _cut_done := false
 var _floor_3d: StaticBody3D
 
 
 func _ready() -> void:
-	add_to_group(&"boss")
-	var layer := CanvasLayer.new()
-	layer.layer = 5
-	add_child(layer)
-	bar = BOSS_BAR.new()
-	layer.add_child(bar)
-	bar.visible = false
+	super._ready()
 	_set_wreck_solid(false)
 
 
-## Hook up the level's pieces. Call before the hero can reach the trigger.
-func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, p_wreck: CollisionObject2D) -> void:
-	hero = p_hero
-	camera = p_camera
-	set_root = p_set_root
+func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, p_wreck: CollisionObject2D = null) -> void:
+	super.setup(p_hero, p_camera, p_set_root, p_wreck)
 	wreck_solid = p_wreck
 	_set_wreck_solid(false)
-	if hero:
-		hero.died.connect(_on_hero_died)
 
 
-func _physics_process(_delta: float) -> void:
-	if phase == 0 and hero and hero.state != HeroController.State.DEAD \
-			and hero.global_position.x >= trigger_x and hero.global_position.x < arena_right \
-			and absf(hero.global_position.y - floor_y) < 120.0:
-		start_fight()
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
 	var alive: Array[Node] = []
 	for t in _troopers:
 		if is_instance_valid(t) and t.state != Enemy.State.DEAD:
@@ -80,9 +48,7 @@ func _physics_process(_delta: float) -> void:
 		_sakura_wave()
 
 
-func start_fight() -> void:
-	phase = 1
-	_close_arena()
+func _begin_fight() -> void:
 	van = MagVan.new()
 	van.name = "MagVan"
 	van.set_root = set_root
@@ -95,37 +61,6 @@ func start_fight() -> void:
 	van.projector_destroyed.connect(_on_van_destroyed)
 	bar.show_boss("ARCHON ESCORT", "Mag-van, Aegis projector", van.projector_hp, van.projector_max)
 	_add_floor_3d()
-	started.emit()
-	phase_changed.emit(1)
-
-
-func _close_arena() -> void:
-	for x in [arena_left - 16.0, arena_right]:
-		var wall := StaticBody2D.new()
-		wall.collision_layer = 1
-		var shape := CollisionShape2D.new()
-		var rect := RectangleShape2D.new()
-		rect.size = Vector2(16, 400)
-		shape.shape = rect
-		shape.position = Vector2(8, -200)
-		wall.add_child(shape)
-		wall.position = Vector2(x, floor_y)
-		add_child(wall)
-		_walls.append(wall)
-	if camera:
-		_old_limits = Vector2i(camera.limit_left, camera.limit_right)
-		camera.limit_left = int(arena_left - 16.0)
-		camera.limit_right = int(arena_right + 16.0)
-	GameFeel.shake(2.0, 0.3)
-
-
-func _open_arena() -> void:
-	for w in _walls:
-		w.queue_free()
-	_walls.clear()
-	if camera and _old_limits != Vector2i.ZERO:
-		camera.limit_left = _old_limits.x
-		camera.limit_right = _old_limits.y
 
 
 func _deploy_trooper(at: Vector2) -> void:
@@ -196,18 +131,8 @@ func _on_sergeant_defeated(_e: Node) -> void:
 	beaten.emit()
 
 
-func _on_hero_died() -> void:
-	if phase in [0, 3]:
-		return
-	await get_tree().create_timer(1.2, false).timeout
-	# The sergeant can go down in the same moment as the hero: that's a win.
-	if phase != 3:
-		reset_fight()
-
-
-## Back to the start: van and sergeant gone, arena open, trigger armed.
-func reset_fight() -> void:
-	phase = 0
+## Van and sergeant gone, wreck out of the way.
+func _clear_fight() -> void:
 	_cut_done = false
 	if is_instance_valid(van):
 		van.queue_free()
@@ -217,11 +142,8 @@ func reset_fight() -> void:
 		t.queue_free()
 	_troopers.clear()
 	_set_wreck_solid(false)
-	_open_arena()
-	bar.visible = false
 	if is_instance_valid(_floor_3d):
 		_floor_3d.queue_free()
-	fight_reset.emit()
 
 
 ## Skip the fight (tests, or a save where it's done): the wreck in place.

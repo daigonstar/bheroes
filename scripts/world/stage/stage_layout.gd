@@ -13,9 +13,10 @@ extends RefCounted
 ##   Stage/Checkpoints/ StageCheckpoint nodes
 ##   Hero              where the hero starts
 ##   Stage/BossArena   (optional) StageBossArena
+##   Stage/Platforms/  (optional) MovingPlatform nodes
 ##   Relay             (optional) the goal
 
-const COMMENT := "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_cinder_ward.py builds the 3D set from it. 40 px = 1 Blender metre."
+const COMMENT := "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre."
 
 
 static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
@@ -86,6 +87,28 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 			"w": _num(h.width), "h": _num(h.height)})
 	if not hazards.is_empty():
 		out["hazards"] = hazards
+
+	var lasers := []
+	for l in _children(root, ^"Stage/Hazards", "LaserGrid"):
+		lasers.append({"id": String(l.name).to_snake_case(),
+			"x": _num(l.global_position.x), "y": _num(l.global_position.y),
+			"w": _num(l.width), "h": _num(l.height), "sealed": l.sealed})
+	if not lasers.is_empty():
+		out["lasers"] = lasers
+
+	var platforms := []
+	for m in _children(root, ^"Stage/Platforms", "MovingPlatform"):
+		platforms.append({"id": String(m.name).to_snake_case(), "style": m.style,
+			"x": _num(m.global_position.x), "y": _num(m.global_position.y), "w": _num(m.size.x),
+			"dx": _num(m.travel.x), "dy": _num(m.travel.y)})
+	if not platforms.is_empty():
+		out["platforms"] = platforms
+
+	var lights := []
+	for l in _children(root, ^"Stage/SearchLights", "SearchLight"):
+		lights.append({"x": _num(l.global_position.x), "y": _num(l.global_position.y)})
+	if not lights.is_empty():
+		out["search_lights"] = lights
 
 	var pits := []
 	for p in _children(root, ^"Stage/Pits", "PitZone"):

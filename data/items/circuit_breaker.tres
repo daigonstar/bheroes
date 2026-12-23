@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"circuit_breaker"
+display_name = "Circuit Breaker"
+description = "The captain's reflex governor. Someone sheared the safety off it."
+slot = 3
+icon_color = Color(1, 0.36, 0.3, 1)
+attack = 4
+speed_mult = 1.06
