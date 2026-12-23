@@ -1,0 +1,338 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/burner.tscn" id="burner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="Script" path="res://scripts/world/stage/flame_gate.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/stage/laser_grid.gd" id="laser"]
+[ext_resource type="Script" path="res://scripts/world/stage/arc_hazard.gd" id="arc"]
+[ext_resource type="PackedScene" path="res://assets/3d/dock19/sheds_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="QuarantineSheds" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/dock19_sheds/layout.json"
+blender_script = "res://tools/blender/build_dock19_sheds.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -620)
+script = ExtResource("solid")
+size = Vector2(64, 730)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3700, -620)
+script = ExtResource("solid")
+size = Vector2(64, 730)
+kind = "wall"
+
+[node name="ShedFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3700, 200)
+kind = "shed_floor"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -520)
+script = ExtResource("solid")
+size = Vector2(3700, 150)
+kind = "ceiling"
+
+[node name="Frame1" type="StaticBody2D" parent="Level"]
+position = Vector2(460, -54)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "shed_walk"
+
+[node name="Frame2" type="StaticBody2D" parent="Level"]
+position = Vector2(655, -108)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "shed_walk"
+
+[node name="PenWalk1" type="StaticBody2D" parent="Level"]
+position = Vector2(850, -162)
+script = ExtResource("solid")
+size = Vector2(360, 8)
+one_way = true
+kind = "shed_walk"
+
+[node name="PenWalk2" type="StaticBody2D" parent="Level"]
+position = Vector2(1275, -162)
+script = ExtResource("solid")
+size = Vector2(360, 8)
+one_way = true
+kind = "shed_walk"
+
+[node name="Frame3" type="StaticBody2D" parent="Level"]
+position = Vector2(2300, -54)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "shed_walk"
+
+[node name="Frame4" type="StaticBody2D" parent="Level"]
+position = Vector2(2475, -108)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "shed_walk"
+
+[node name="RegisterCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1840, -54)
+script = ExtResource("solid")
+size = Vector2(90, 54)
+kind = "crate"
+
+[node name="RegisterRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(1980, -110)
+script = ExtResource("solid")
+size = Vector2(250, 20)
+kind = "backroom_roof"
+
+[node name="RegisterEnd" type="StaticBody2D" parent="Level"]
+position = Vector2(2214, -90)
+script = ExtResource("solid")
+size = Vector2(16, 90)
+kind = "backroom_wall"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="ShedTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(820, 0)
+aegis_max = 24
+
+[node name="ShedLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(1540, -162)
+range_max = 340.0
+
+[node name="ShedBurner" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("burner")]
+position = Vector2(1420, 0)
+
+[node name="BayRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(2960, 0)
+
+[node name="BayTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(3060, 0)
+aegis_max = 24
+
+[node name="BayBurner" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("burner")]
+position = Vector2(3160, 0)
+
+[node name="BayDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(3000, -200)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2550, -108)
+item_id = &"ember_tonic"
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Ilse" type="Node2D" parent="People"]
+position = Vector2(2360, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_ilse"
+depth = 0.8
+tint = Color(0.86, 0.96, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="Ama" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2480, 0)
+line = "—shoes by the door, and then we can—"
+anim = &"idle_c"
+face_left = true
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -420)
+script = ExtResource("area")
+title = "THE QUARANTINE SHEDS"
+subtitle = "Your cure starts here"
+size = Vector2(3700, 530)
+ambient = Color(0.8, 0.9, 0.92, 1)
+rain = false
+music = &"dock19_sheds"
+
+[node name="ShedStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(210, 0)
+script = ExtResource("cp")
+
+[node name="ShedPens" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1000, 0)
+script = ExtResource("cp")
+
+[node name="ShedRegister" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1780, 0)
+script = ExtResource("cp")
+
+[node name="ShedBay" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2600, 0)
+script = ExtResource("cp")
+
+[node name="ShedCellar" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3480, 0)
+script = ExtResource("cp")
+
+[node name="QuayDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(170, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/ShedDoor")
+label = "THE BURNING QUAY"
+style = "door"
+
+[node name="CellarDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3540, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../Drydock/Stage/Doors/OutfallDoor")
+label = "DOWN THE OUTFALL"
+style = "door"
+
+[node name="LorePoster" type="Area2D" parent="Stage/Lore"]
+position = Vector2(340, 0)
+script = ExtResource("lore")
+lore_id = &"dock19_intake_poster"
+
+[node name="LoreRota" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2280, 0)
+script = ExtResource("lore")
+lore_id = &"dock19_nurse_rota"
+
+[node name="TallyPen" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1120, 0)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_tally_pen"
+
+[node name="IlseQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2400, 0)
+script = ExtResource("giver")
+quest_id = &"dock19_left_behind"
+hollow = NodePath("../../../People/Ama")
+awake_line = "Ama. A, M, A. Write it on your hand if you like."
+offer = PackedStringArray("ILSE: Not a step closer. She's had enough people in boots.", "SAKURA: We're not with them.", "ILSE: No. You looked at her face first.", "ILSE: They took everyone on the list, and she wasn't on the list. So I stayed. It's two degrees in here and there are men in my loading bay with torches.")
+remind = PackedStringArray("ILSE: The men in the bay. Then the heaters, one at each end.")
+finish = PackedStringArray("ILSE: That's better. There. Warm hands.", "AMA: ...Ama. My name's Ama. Is there anything to eat?", "ILSE: I have half a bread roll and I am going to cry on it.")
+after = PackedStringArray("ILSE: The poster says cure. I nursed four hundred of them. I'd like to meet one who came back.")
+
+[node name="IlseFlask" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2330, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_flask_sheds"
+needs = Array[StringName]([&"dock19_kettle_asked"])
+prompt = "ILSE"
+style = "none"
+not_yet = PackedStringArray("ILSE: I'm listening for the boiler. It used to tick.")
+lines = PackedStringArray("ILSE: Marek sent this? Tell him he's a dreadful cook and I love him.")
+
+[node name="Register" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2110, 0)
+script = ExtResource("switch")
+mark_id = &"wick_father_shipped"
+prompt = "READ THE REGISTER"
+style = "none"
+lines = PackedStringArray("SAKURA: Arlen... Arlen, J. Crane fitter. Bed fifty-seven, hold two.", "RENJI: 'Condition: walking, talking, asks about his child.' Shipped nine days ago. City centre.", "SAKURA: He's alive, then. Wick's dad is alive.")
+
+[node name="Heater1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(560, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_heater_1"
+prompt = "TURN ON"
+style = "valve"
+lines = PackedStringArray("SAKURA: One heater, ticking.")
+
+[node name="Heater2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3400, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_heater_2"
+prompt = "TURN ON"
+style = "valve"
+lines = PackedStringArray("RENJI: That's this end warm.")
+
+[node name="Sheds" type="Node2D" parent="Stage/Story"]
+position = Vector2(300, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: It's so clean. That's worse, somehow.", "RENJI: Four hundred beds. Look at the shoes.")
+x_range = 600.0
+
+[node name="BayFight" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(2680, 0)
+script = ExtResource("ambush")
+mark_id = &"dock19_sheds_clear"
+width = 600.0
+trigger_offset = 130.0
+
+[node name="RegisterGate" type="StaticBody2D" parent="Stage/Gates"]
+position = Vector2(1980, -90)
+script = ExtResource("gate")
+size = Vector2(16, 90)
+
+[node name="PenLasers" type="Node2D" parent="Stage/Hazards"]
+position = Vector2(1224, -162)
+script = ExtResource("laser")
+width = 20.0
+height = 208.0
+idle_time = 1.6
+warn_time = 0.6
+active_time = 1.0
+damage = 12
+
+[node name="FloorArc" type="Node2D" parent="Stage/Hazards"]
+position = Vector2(1560, 0)
+script = ExtResource("arc")
+width = 110.0
+height = 26.0
+damage = 12
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7")

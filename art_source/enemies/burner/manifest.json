@@ -1,0 +1,94 @@
+{
+  "id": "burner",
+  "output": "assets/enemies/burner",
+  "cell": [
+    200,
+    112
+  ],
+  "anchor": [
+    80,
+    104
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "burner_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "spray",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "splash",
+            "frames": 6,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "burner_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 3,
+            "fps": 8
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -42,6 +42,8 @@ const EMBER_PER_PARRY := 20.0
 @export var follow_party := true
 ## Off in the hub: Tab / RB does nothing and the HUD hides the bench.
 @export var can_switch := true
+## On in a duel: if this hero falls, nobody tags in for them.
+var fights_alone := false
 
 var input: HeroInput = LocalInput.new()
 var state := State.MOVE
@@ -730,7 +732,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 ## only when the whole party is down does `died` fire (the level handles the
 ## checkpoint).
 func _fall() -> void:
-	if not follow_party or not Party.has_other_living():
+	if not follow_party or fights_alone or not Party.has_other_living():
 		died.emit()
 		return
 	await get_tree().create_timer(FALL_SWITCH_DELAY, false).timeout

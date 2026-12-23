@@ -83,6 +83,7 @@ func _run() -> void:
 	await _broadcast()
 	level.free()
 	await _second_visit()
+	await _saved_halfway()
 	print("%d failure(s)" % failures.size())
 	Sfx.stop_all()
 	Music.stop(0.0)
@@ -293,3 +294,27 @@ func _second_visit() -> void:
 	check(not level.get_node("Stage/Quests/ChiyoMemory").usable() and not level.get_node("Stage/Quests/BenchTicket").usable(), "the bench is empty")
 	check(get_tree().get_nodes_in_group(Crowd.GROUP).all(func(c: Crowd) -> bool: return c.mood == Crowd.Mood.WARY), "the crowd is still wary")
 	level.free()
+
+
+## Saving in the middle of Chiyo's quest and carrying on another day.
+func _saved_halfway() -> void:
+	print("Saved halfway through Chiyo's quest")
+	for part: Array in [
+			["on the way", [&"centre_chiyo_stop_1"], 2020.0],
+			["at the bench", [&"centre_chiyo_stop_1", &"centre_chiyo_stop_2", &"centre_chiyo_stop_3", &"centre_chiyo_bench"], 4690.0]]:
+		Party.reset()
+		Party.start_quest(&"centre_walk_me")
+		for m: StringName in part[1]:
+			Party.mark(m)
+		var saved: Dictionary = JSON.parse_string(JSON.stringify(Party.save_state()))
+		Party.reset()
+		Party.load_state(saved)
+		level = load("res://scenes/levels/city_centre.tscn").instantiate()
+		add_child(level)
+		hero = level.hero
+		hero.input = input
+		await frames(20)
+		var walk: ChiyoWalk = level.get_node("Stage/Quests/Chiyo")
+		check(Party.quests_active.has(&"centre_walk_me") and walk.npc.sprite.visible and absf(walk._x - part[2]) < 3.0, "%s: she is where you left her" % part[0])
+		check(area("Backstreets").get_node("Stage/Keepsakes/Cord").visible == Party.has_mark(&"centre_chiyo_bench"), "...and the cord is only out once you've sat with her")
+		level.free()

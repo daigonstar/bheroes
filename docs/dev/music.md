@@ -43,6 +43,14 @@ is paused.
 | `centre_underpass` | City Centre: Meridian Station | `scenes/areas/centre_last_platform.tscn` |
 | `centre_chiyo` | City Centre: the garden memory and bed twelve | `Stage/Quests/ChiyoMemory` and Recovery's `Bed12` |
 | `boss_clinic_director` | City Centre: Director Shirane | `Stage/BossArena` → **Music** |
+| `dock19_quay` | Dock 19: the harbour gate and the crane line | `scenes/levels/dock19.tscn` → `Stage/Zones` |
+| `dock19_fire` | Dock 19: the burning quay, up to the barge | the same |
+| `dock19_hold` | Dock 19: inside the barge, holds one and two | the same |
+| `boss_ignis` | the duel with Ignis | `Stage/BossArena` → **Music** |
+| `dock19_row` | Dock 19: harbour Row, the fishing street | `scenes/areas/dock19_harbour_row.tscn` → `Stage/Areas` |
+| `dock19_drydock` | Dock 19: the Drydock | `scenes/areas/dock19_drydock.tscn` → `Stage/Areas` |
+| `dock19_sheds` | Dock 19: the Quarantine Sheds | `scenes/areas/dock19_sheds.tscn` → `Stage/Areas` |
+| `dock19_light` | Dock 19: the Harbour Light, up to the great lamp | `scenes/areas/dock19_light.tscn` → `Stage/Areas` |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room ([prompts](../hub_music_prompts.md)) | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
@@ -55,6 +63,7 @@ naming your file to match.
 Prompts for the tall Cinder Ward areas: [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md).
 Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
 Prompts for the City Centre: [centre_music_prompts.md](../centre_music_prompts.md).
+Prompts for the Dock 19 tracks, with the words to the Ignis song: [dock19_music_prompts.md](../dock19_music_prompts.md).
 
 ## Add a track
 

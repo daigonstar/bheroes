@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_manifest"
+title = "The Barge Manifest"
+location = "The Barge"
+category = "Data-Slate"
+body = "HOLD ONE: Aegis cores, experimental, 24. HOLD TWO: patients, 212, outer wards. Consignee: Archon Cure Clinic, City Centre, intake bay. Onward by transport MERIDIAN. Returns: none."
+accent = Color(0.5, 0.94, 1.0, 1)

@@ -1,0 +1,178 @@
+{
+  "id": "ignis_rival",
+  "output": "assets/enemies/ignis_rival",
+  "cell": [
+    208,
+    144
+  ],
+  "anchor": [
+    88,
+    134
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "ignis_rival_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 8,
+            "fps": 14,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "light",
+            "frames": 6,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 8,
+            "fps": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "ignis_rival_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "sweep",
+            "frames": 6,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "special",
+            "frames": 8,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "special2",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "super",
+            "frames": 8,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "ignis_rival_03_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "block",
+            "frames": 4,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 3,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "knockdown",
+            "frames": 5,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "rise",
+            "frames": 3,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "ignis_rival_04_scene.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "lock",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "flustered",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "throw",
+            "frames": 5,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "leave",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

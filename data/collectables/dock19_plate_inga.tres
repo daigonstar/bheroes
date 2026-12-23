@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_plate_inga"
+title = "Nameplate: INGA"
+ward = &"dock19"
+kind = 2
+set_name = "Lost memories"
+body = "A tiny crab is engraved after the name."
+color = Color(0.6, 0.9, 1.0, 1)

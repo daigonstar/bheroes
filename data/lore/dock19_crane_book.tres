@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_crane_book"
+title = "Crane Four, Shift Book"
+location = "Crane Line"
+category = "Work Log"
+body = "21:00 lifted 40 crates, no weights given. 22:10 lifted a box with holes drilled in it. Asked what breathes in there. Told to mind the wind. 22:15 set it down as gently as I ever set anything. J. Arlen."
+accent = Color(1.0, 0.82, 0.54, 1)

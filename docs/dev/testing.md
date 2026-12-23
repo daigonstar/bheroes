@@ -43,6 +43,8 @@ play out with a window; the results are printed in the Output panel.
 | `ward7_fights_test` | Ward-7 | the samurai's stance, the rail-lancer's aimed shot, and the whole relay captain fight with Kuro and Volt, including starting over |
 | `city_centre_test` | City Centre | every jump and lift in the street, on the roofs and in the five side areas, and that every line of talk fits its caption. Add `--fixed-fps 60` to run it faster |
 | `city_centre_story_test` | City Centre | Chiyo's quest from start to end, the other six side quests, both locked fights, Director Shirane, the broadcast, and coming back afterwards. Add `--fixed-fps 60` |
+| `dock19_areas_test` | Dock 19 | every jump on the docks and in Harbour Row, the Drydock, the Quarantine Sheds and the Harbour Light, a round trip through every door, all five side quests, and a fall in the water |
+| `dock19_fights_test` | Dock 19 | the burner, the loader's charge, and the whole Ignis duel: he reads a repeated attack, the lock, the burning deck, Renji falling, and Sakura ending it |
 | `stage_mechanics_test` | synthetic arena | new Cinder Ward gear (`Gale Edge`, `Runner's Visor`, `Surge Coil`), `FlameGate`, Petal Jump loft height, `ArcHazard` cycle, `PitZone` rescue and lethal falls, `AmbushArena` lock-in/clear/reset, and `StageLayout` export |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `save_test` | every stage and the bunker | everything the party has comes back, continuing at checkpoints and in side areas, damaged, newer and older saves, the slot screen, and that a new variable in `party.gd` isn't forgotten |

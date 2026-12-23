@@ -24,6 +24,11 @@ extends Interactable
 @export var finish_only := false
 ## A mark left the first time they're spoken to, for a "talk to" step.
 @export var talk_mark: StringName = &""
+@export_group("If another quest wasn't done")
+## When this quest isn't finished yet, the lines below replace Offer, so nobody
+## talks about something that hasn't happened.
+@export var follows_quest: StringName = &""
+@export var offer_without := PackedStringArray()
 @export_group("Hollow")
 ## The Hollow this quest wakes, if it's about one.
 @export var hollow: NodePath
@@ -56,7 +61,7 @@ func _use() -> void:
 		_say(after)
 	elif not Party.quests_active.has(quest_id):
 		Sfx.play(&"ui_accept")
-		_say(offer)
+		_say(offer if follows_quest == &"" or Party.quests_done.has(follows_quest) else offer_without)
 		Party.start_quest(quest_id)
 	elif Party.finish_quest(quest_id):
 		_wake()

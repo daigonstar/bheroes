@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_hold_two"
+title = "Bunk Tags"
+location = "The Barge"
+category = "Cargo Label"
+body = "Every bunk has a tag on string. Bed 56, F, 60s, Sector 6. Bed 57, M, 30s, crane fitter. Bed 58, F, about 8. In the box marked COMPLAINTS someone has put a tick each time, all the way down."
+accent = Color(0.81, 0.91, 0.88, 1)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_drain_shelf"
+title = "A Shelf By The Outfall"
+location = "The Drydock"
+category = "Kept Things"
+body = "Where the storm drain lets out, someone put up a shelf. Eleven bottles, washed and stood in a row, each with a child's letter dried flat beside it. A pencilled note says: Joss, these are yours. Didn't like to read them."
+accent = Color(0.62, 0.94, 0.86, 1)

@@ -1,0 +1,44 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-1200,"w":64,"h":1310},
+    {"id":"wall_right","kind":"wall","x":1800,"y":-1200,"w":64,"h":1310},
+    {"id":"breakwater","kind":"breakwater","x":0,"y":0,"w":1800,"h":200},
+    {"id":"tier_1","kind":"light_tier","x":960,"y":-54,"w":170,"h":8,"one_way":true},
+    {"id":"tier_2","kind":"light_tier","x":1175,"y":-108,"w":170,"h":8,"one_way":true},
+    {"id":"tier_3","kind":"light_tier","x":1390,"y":-162,"w":170,"h":8,"one_way":true},
+    {"id":"tier_4","kind":"light_tier","x":1175,"y":-216,"w":170,"h":8,"one_way":true},
+    {"id":"tier_5","kind":"light_tier","x":960,"y":-270,"w":170,"h":8,"one_way":true},
+    {"id":"spare_ledge","kind":"ledge_stone","x":600,"y":-430,"w":150,"h":8,"one_way":true},
+    {"id":"tier_6","kind":"light_tier","x":960,"y":-540,"w":170,"h":8,"one_way":true},
+    {"id":"tier_7","kind":"light_tier","x":1175,"y":-594,"w":170,"h":8,"one_way":true},
+    {"id":"tier_8","kind":"light_tier","x":1390,"y":-648,"w":170,"h":8,"one_way":true},
+    {"id":"tier_9","kind":"light_tier","x":1175,"y":-702,"w":170,"h":8,"one_way":true},
+    {"id":"tier_10","kind":"light_tier","x":960,"y":-756,"w":170,"h":8,"one_way":true},
+    {"id":"gallery","kind":"light_gallery","x":1175,"y":-810,"w":420,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":170,"spawn":[210,0]},
+    {"x":880,"spawn":[920,0]},
+    {"x":1000,"spawn":[1040,-270]},
+    {"x":1000,"spawn":[1040,-540]},
+    {"x":1260,"spawn":[1300,-810]}
+  ],
+  "zones": [],
+  "platforms": [
+    {"id":"clockwork_lift","style":"hoist","x":800,"y":-280,"w":110,"dx":0,"dy":-264}
+  ],
+  "doors": [
+    {"id":"break_door","x":170,"y":0,"style":"door","label":"HARBOUR ROW","inside":false},
+    {"id":"cable_door","x":1230,"y":-810,"style":"hatch","label":"DOWN THE CABLE TO CRANE FOUR","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-1080,"w":1800,"h":1190}
+  ],
+  "lore": [
+    {"id":"lore_keepers_log","lore_id":"dock19_keepers_log","x":1100,"y":-756},
+    {"id":"lore_lens_card","lore_id":"dock19_lens_card","x":1560,"y":-810}
+  ]
+}

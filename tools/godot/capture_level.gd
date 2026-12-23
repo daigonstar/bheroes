@@ -36,6 +36,8 @@ func _run() -> void:
 		var p := spot.split(",")
 		hero.global_position = Vector2(p[0].to_float(), p[1].to_float())
 		hero.velocity = Vector2.ZERO
+		if level.has_method("area_at"):  # off the main route: use that place's camera box and light
+			level.call("_enter_area", level.call("area_at", hero.global_position), hero.global_position)
 		level.get_node("Camera").snap_to_target()
 		for f in 40:
 			await process_frame

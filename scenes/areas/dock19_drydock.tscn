@@ -1,0 +1,440 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/loader_mech.tscn" id="loader_mech"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/burner.tscn" id="burner"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="Script" path="res://scripts/world/stage/fire_jet.gd" id="jet"]
+[ext_resource type="PackedScene" path="res://assets/3d/dock19/drydock_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Drydock" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/dock19_drydock/layout.json"
+blender_script = "res://tools/blender/build_dock19_drydock.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -1000)
+script = ExtResource("solid")
+size = Vector2(64, 1110)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, -1000)
+script = ExtResource("solid")
+size = Vector2(64, 1110)
+kind = "wall"
+
+[node name="DockFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2400, 200)
+kind = "dock_floor"
+
+[node name="TopLedge" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -620)
+script = ExtResource("solid")
+size = Vector2(420, 40)
+kind = "ledge"
+
+[node name="Stair1" type="StaticBody2D" parent="Level"]
+position = Vector2(470, -54)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair2" type="StaticBody2D" parent="Level"]
+position = Vector2(680, -108)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair3" type="StaticBody2D" parent="Level"]
+position = Vector2(470, -162)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair4" type="StaticBody2D" parent="Level"]
+position = Vector2(680, -216)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair5" type="StaticBody2D" parent="Level"]
+position = Vector2(470, -270)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair6" type="StaticBody2D" parent="Level"]
+position = Vector2(680, -324)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair7" type="StaticBody2D" parent="Level"]
+position = Vector2(470, -378)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair8" type="StaticBody2D" parent="Level"]
+position = Vector2(680, -432)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair9" type="StaticBody2D" parent="Level"]
+position = Vector2(470, -486)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair10" type="StaticBody2D" parent="Level"]
+position = Vector2(680, -540)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Stair11" type="StaticBody2D" parent="Level"]
+position = Vector2(470, -594)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="ShipWalk" type="StaticBody2D" parent="Level"]
+position = Vector2(900, -324)
+script = ExtResource("solid")
+size = Vector2(990, 8)
+one_way = true
+kind = "ship_walk"
+
+[node name="Bow1" type="StaticBody2D" parent="Level"]
+position = Vector2(1940, -54)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow2" type="StaticBody2D" parent="Level"]
+position = Vector2(2130, -108)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow3" type="StaticBody2D" parent="Level"]
+position = Vector2(1940, -162)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow4" type="StaticBody2D" parent="Level"]
+position = Vector2(2130, -216)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow5" type="StaticBody2D" parent="Level"]
+position = Vector2(1940, -270)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow6" type="StaticBody2D" parent="Level"]
+position = Vector2(2130, -324)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow7" type="StaticBody2D" parent="Level"]
+position = Vector2(1940, -378)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow8" type="StaticBody2D" parent="Level"]
+position = Vector2(2130, -432)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Bow9" type="StaticBody2D" parent="Level"]
+position = Vector2(1940, -486)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Wheelhouse" type="StaticBody2D" parent="Level"]
+position = Vector2(1640, -486)
+script = ExtResource("solid")
+size = Vector2(250, 8)
+one_way = true
+kind = "ship_walk"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="ScaffoldDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(860, -480)
+
+[node name="WalkTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1300, -324)
+rifle = true
+sight_range = 280.0
+
+[node name="BowDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(2060, -330)
+
+[node name="DockMech" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("loader_mech")]
+position = Vector2(1500, 0)
+
+[node name="DockBurner" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("burner")]
+position = Vector2(1660, 0)
+
+[node name="DockTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1400, 0)
+aegis_max = 24
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1100, -324)
+item_id = &"ember_tonic"
+
+[node name="Draught" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2200, 0)
+item_id = &"phase_draught"
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Sefa" type="Node2D" parent="People"]
+position = Vector2(240, -620)
+script = ExtResource("npc")
+sheet_id = &"dock19_sefa"
+depth = 0.8
+tint = Color(0.94, 0.82, 0.76, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="Ruy" type="Node2D" parent="People"]
+position = Vector2(330, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_ruy"
+depth = 0.8
+tint = Color(0.8, 0.78, 0.72, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_c"
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -900)
+script = ExtResource("area")
+title = "THE DRYDOCK"
+subtitle = "The Glad Tiding, unfinished"
+size = Vector2(2400, 1010)
+ambient = Color(0.8, 0.82, 0.9, 1)
+rain = true
+music = &"dock19_drydock"
+
+[node name="DryTop" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(150, -620)
+script = ExtResource("cp")
+
+[node name="DryMid" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(740, -324)
+script = ExtResource("cp")
+
+[node name="DryFloor" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(420, 0)
+script = ExtResource("cp")
+
+[node name="DryWalk" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(960, -324)
+script = ExtResource("cp")
+
+[node name="DryBow" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2190, -324)
+script = ExtResource("cp")
+
+[node name="QuayStairs" type="Area2D" parent="Stage/Doors"]
+position = Vector2(70, -620)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/DryDoor")
+label = "UP TO THE QUAY"
+style = "door"
+
+[node name="SlipDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(370, -620)
+script = ExtResource("door")
+target_path = NodePath("../../../../HarbourRow/Stage/Doors/SlipDoor")
+label = "HARBOUR ROW"
+style = "door"
+
+[node name="OutfallDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(120, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../QuarantineSheds/Stage/Doors/CellarDoor")
+label = "THROUGH THE OUTFALL"
+style = "door"
+
+[node name="LoreHullLog" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1500, -324)
+script = ExtResource("lore")
+lore_id = &"dock19_hull_log"
+
+[node name="LoreDrainShelf" type="Area2D" parent="Stage/Lore"]
+position = Vector2(220, 0)
+script = ExtResource("lore")
+lore_id = &"dock19_drain_shelf"
+
+[node name="PlateBram" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(760, -540)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_plate_bram"
+
+[node name="PlateInga" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1200, -324)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_plate_inga"
+
+[node name="PlateJoss" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2010, -162)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_plate_joss"
+
+[node name="PlateSefa" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2200, -432)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_plate_sefa"
+
+[node name="TallyKeel" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2310, 0)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_tally_keel"
+
+[node name="TallyBridge" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1700, -486)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_tally_bridge"
+
+[node name="CoreBridge" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1820, -486)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_core_bridge"
+
+[node name="SefaQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(210, -620)
+script = ExtResource("giver")
+quest_id = &"dock19_hull_names"
+offer = PackedStringArray("SEFA: That's the Glad Tiding. Thirty of us built her for the ferry run.", "SEFA: Archon bought her for a hospital ship, so they said. Then their loaders pulled our names off her for scrap.", "SEFA: Four plates. They'll have dropped them all over the scaffold. And if you should trip over those loaders while you're down there...")
+remind = PackedStringArray("SEFA: Four brass plates, and those loaders off my floor.")
+finish = PackedStringArray("SEFA: Bram, Inga, Joss, and me. All four.", "SAKURA: This one says 'and Wick, who held the bolts'.", "SEFA: She was five. She held them very seriously.", "SEFA: I've something for you. I made it on a bad day, from a good keel.")
+after = PackedStringArray("SEFA: They go on the inside this time. Let them try and scrap that.")
+
+[node name="JossLocker" type="Area2D" parent="Stage/Quests"]
+position = Vector2(520, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_joss_locker"
+prompt = "OPEN"
+style = "none"
+sound = &"ui_accept"
+lines = PackedStringArray("SAKURA: 'J. ARLEN'. Boots, a flask, and a drawing of two people holding one lantern.", "RENJI: There's a gap on the shelf. The lamp's gone with him, or somebody has it.")
+
+[node name="RuyFlask" type="Area2D" parent="Stage/Quests"]
+position = Vector2(300, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_flask_dry"
+needs = Array[StringName]([&"dock19_kettle_asked"])
+prompt = "RUY"
+style = "none"
+not_yet = PackedStringArray("RUY: Can't stop. If this pump stops, she floods, and Sefa kills me.")
+lines = PackedStringArray("RUY: Marek's soup? Put it where I can reach. No, closer. You're a saint.")
+
+[node name="Ship" type="Node2D" parent="Stage/Story"]
+position = Vector2(120, -620)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: They were building a ship in the middle of all this?", "RENJI: Finishing one. Slowly, by the look of it.")
+x_range = 500.0
+y_range = 100.0
+
+[node name="DockFight" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(1140, 0)
+script = ExtResource("ambush")
+mark_id = &"dock19_drydock_clear"
+width = 640.0
+trigger_offset = 130.0
+
+[node name="DockJet" type="Node2D" parent="Stage/Hazards"]
+position = Vector2(900, 0)
+script = ExtResource("jet")
+width = 80.0
+height = 74.0
+idle_time = 1.8
+warn_time = 0.6
+active_time = 0.9
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7")

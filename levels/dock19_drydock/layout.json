@@ -1,0 +1,56 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-1000,"w":64,"h":1110},
+    {"id":"wall_right","kind":"wall","x":2400,"y":-1000,"w":64,"h":1110},
+    {"id":"dock_floor","kind":"dock_floor","x":0,"y":0,"w":2400,"h":200},
+    {"id":"top_ledge","kind":"ledge","x":0,"y":-620,"w":420,"h":40},
+    {"id":"stair_1","kind":"scaffold","x":470,"y":-54,"w":170,"h":8,"one_way":true},
+    {"id":"stair_2","kind":"scaffold","x":680,"y":-108,"w":170,"h":8,"one_way":true},
+    {"id":"stair_3","kind":"scaffold","x":470,"y":-162,"w":170,"h":8,"one_way":true},
+    {"id":"stair_4","kind":"scaffold","x":680,"y":-216,"w":170,"h":8,"one_way":true},
+    {"id":"stair_5","kind":"scaffold","x":470,"y":-270,"w":170,"h":8,"one_way":true},
+    {"id":"stair_6","kind":"scaffold","x":680,"y":-324,"w":170,"h":8,"one_way":true},
+    {"id":"stair_7","kind":"scaffold","x":470,"y":-378,"w":170,"h":8,"one_way":true},
+    {"id":"stair_8","kind":"scaffold","x":680,"y":-432,"w":170,"h":8,"one_way":true},
+    {"id":"stair_9","kind":"scaffold","x":470,"y":-486,"w":170,"h":8,"one_way":true},
+    {"id":"stair_10","kind":"scaffold","x":680,"y":-540,"w":170,"h":8,"one_way":true},
+    {"id":"stair_11","kind":"scaffold","x":470,"y":-594,"w":170,"h":8,"one_way":true},
+    {"id":"ship_walk","kind":"ship_walk","x":900,"y":-324,"w":990,"h":8,"one_way":true},
+    {"id":"bow_1","kind":"scaffold","x":1940,"y":-54,"w":150,"h":8,"one_way":true},
+    {"id":"bow_2","kind":"scaffold","x":2130,"y":-108,"w":150,"h":8,"one_way":true},
+    {"id":"bow_3","kind":"scaffold","x":1940,"y":-162,"w":150,"h":8,"one_way":true},
+    {"id":"bow_4","kind":"scaffold","x":2130,"y":-216,"w":150,"h":8,"one_way":true},
+    {"id":"bow_5","kind":"scaffold","x":1940,"y":-270,"w":150,"h":8,"one_way":true},
+    {"id":"bow_6","kind":"scaffold","x":2130,"y":-324,"w":150,"h":8,"one_way":true},
+    {"id":"bow_7","kind":"scaffold","x":1940,"y":-378,"w":150,"h":8,"one_way":true},
+    {"id":"bow_8","kind":"scaffold","x":2130,"y":-432,"w":150,"h":8,"one_way":true},
+    {"id":"bow_9","kind":"scaffold","x":1940,"y":-486,"w":150,"h":8,"one_way":true},
+    {"id":"wheelhouse","kind":"ship_walk","x":1640,"y":-486,"w":250,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":110,"spawn":[150,-620]},
+    {"x":380,"spawn":[420,0]},
+    {"x":700,"spawn":[740,-324]},
+    {"x":920,"spawn":[960,-324]},
+    {"x":2150,"spawn":[2190,-324]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"dock_fight","left":1140,"right":1780,"trigger_x":1270,"floor":0}
+  ],
+  "doors": [
+    {"id":"quay_stairs","x":70,"y":-620,"style":"door","label":"UP TO THE QUAY","inside":false},
+    {"id":"slip_door","x":370,"y":-620,"style":"door","label":"HARBOUR ROW","inside":false},
+    {"id":"outfall_door","x":120,"y":0,"style":"door","label":"THROUGH THE OUTFALL","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-900,"w":2400,"h":1010}
+  ],
+  "lore": [
+    {"id":"lore_hull_log","lore_id":"dock19_hull_log","x":1500,"y":-324},
+    {"id":"lore_drain_shelf","lore_id":"dock19_drain_shelf","x":220,"y":0}
+  ]
+}

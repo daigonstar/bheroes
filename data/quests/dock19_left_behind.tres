@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear the guards out of the loading bay"
+needs = Array[StringName]([&"dock19_sheds_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Turn both heaters back on"
+needs = Array[StringName]([&"dock19_heater_1", &"dock19_heater_2"])
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_left_behind"
+title = "Nobody Signed For"
+ward = &"dock19"
+giver = "Sister Ilse"
+place = "Quarantine Sheds"
+summary = "When the sheds were emptied one patient wasn't on any list, so nobody took her. Ilse stayed too. The heating has been off for two days."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_credits = 200
+reward_xp = 170
+ending = "Her name is Ama. She was never on a list, and Ilse has decided to keep it that way."

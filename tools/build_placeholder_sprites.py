@@ -154,6 +154,30 @@ CAPTAIN_ANIMS = {
     "ko": (3, [3], 10, True),
 }
 
+# Dock 19 stand-ins until Robb's sheets exist (docs/dock19_art_prompts.md).
+BURNER_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 8, True),
+    "spray_windup": (1, [0], 6, True),
+    "spray": (1, [2], 6, True),
+    "splash": (1, [2, 0], 8, False),
+    "hurt": (3, [2], 10, False),
+    "launched": (2, [2], 10, True),
+    "ko": (2, [2], 10, True),
+}
+
+LOADER_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [2, 3, 4, 3], 6, True),
+    "swing": (1, [0, 1, 2], 10, False),
+    "stomp": (2, [0, 1, 2], 8, False),
+    "haul_windup": (3, [2], 8, True),
+    "haul": (0, [3, 4], 12, True),
+    "hurt": (1, [2], 10, False),
+    "stagger": (2, [2], 10, True),
+    "ko": (2, [2], 10, True),
+}
+
 JOBS = [
     # (kind, id, source sheet, frame-data file, key in it, anims, scale)
     ("heroes", "sakura", "games/sprites/sakura.png", "streets_heroes.json", "sakura", HERO_ANIMS, 0.5),
@@ -179,6 +203,10 @@ TAKEDA_ANIMS = {
 JOBS += [
     ("heroes", "ignis", "games/sprites/ignis.png", "streets_heroes.json", "ignis", IGNIS_ANIMS, 0.57),
     ("npcs", "takeda", "games/sprites/takeda.png", "streets_heroes.json", "takeda", TAKEDA_ANIMS, 0.43),
+]
+JOBS += [
+    ("enemies", "burner", "games/streets/assets/enemies/stage2_magma_trooper.png", "streets_enemies.json", "stage2_magma_trooper", BURNER_ANIMS, 0.58),
+    ("enemies", "loader_mech", "games/streets/assets/enemies/stage1_boss_enforcer.png", "streets_enemies.json", "stage1_boss_enforcer", LOADER_ANIMS, 0.76),
 ]
 # Rows that live in another sheet: (character, animation) -> sheet, data file, key, row, frames, fps, loop, scale.
 EXTRA = {("takeda", "kneel"): ("games/sprites/takeda_defeat.png", "streets_boss_sheets.json", "takeda_defeat", 0, [4], 6, True, 0.43)}

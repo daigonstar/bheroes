@@ -1,0 +1,102 @@
+{
+  "id": "loader_mech",
+  "output": "assets/enemies/loader_mech",
+  "cell": [
+    280,
+    168
+  ],
+  "anchor": [
+    128,
+    158
+  ],
+  "height": 116,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "loader_mech_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 4,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "swing",
+            "frames": 7,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "stomp",
+            "frames": 6,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "loader_mech_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "haul_windup",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "haul",
+            "frames": 6,
+            "fps": 14,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 4,
+            "fps": 7
+          }
+        ]
+      ]
+    }
+  ]
+}
