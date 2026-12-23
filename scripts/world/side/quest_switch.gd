@@ -1,0 +1,86 @@
+@tool
+class_name QuestSwitch
+extends Interactable
+## Something in the world to use once with Up, for a side quest step: a steam
+## valve to turn, a letterbox to post through, a whistle to pull. Leaves its
+## mark, and can wait until other marks have been left first.
+
+@export var mark_id: StringName = &""
+## Marks the party needs before this does anything.
+@export var needs: Array[StringName] = []
+## Said when it's tried too early. One "NAME: words" each.
+@export var not_yet := PackedStringArray()
+## Said when it works.
+@export var lines := PackedStringArray()
+@export_enum("valve", "letterbox", "whistle", "none") var style := "valve":
+	set(v):
+		style = v
+		queue_redraw()
+## A sound effect from docs/dev/sound-effects.md.
+@export var sound: StringName = &"ui_accept"
+
+var _turn := 0.0
+
+
+func _ready() -> void:
+	super()
+	if used():
+		_turn = 1.0
+
+
+func used() -> bool:
+	return not Engine.is_editor_hint() and Party.has_mark(mark_id)
+
+
+func usable() -> bool:
+	return not used()
+
+
+func _use() -> void:
+	StoryCaption.hush(get_tree())
+	if not needs.all(Party.has_mark):
+		Sfx.play(&"ui_back")
+		StoryCaption.say(get_tree(), not_yet)
+		return
+	if not Party.mark(mark_id):
+		return
+	Sfx.play(sound)
+	GameFeel.spark(get_parent(), global_position + Vector2(0, -44), accent, 14)
+	StoryCaption.say(get_tree(), lines)
+	var tween := create_tween()
+	tween.tween_method(func(v: float) -> void:
+		_turn = v
+		queue_redraw(), 0.0, 1.0, 0.7)
+	if style == "whistle":
+		GameFeel.shake(3.0, 0.8)
+
+
+func _draw() -> void:
+	super()
+	var dark := Color(0.09, 0.08, 0.12)
+	var lamp := Color(0.45, 1.0, 0.6) if used() else accent
+	match style:
+		"valve":
+			var hub := Vector2(0, -44)
+			draw_rect(Rect2(-3, -36, 6, 36), Color(0.24, 0.23, 0.29))
+			draw_arc(hub, 12.0, 0.0, TAU, 20, dark, 6.0)
+			draw_arc(hub, 12.0, 0.0, TAU, 20, Color(0.72, 0.26, 0.2), 3.0)
+			for i in 4:
+				var arm := Vector2.from_angle(i * PI / 2.0 + _turn * TAU) * 11.0
+				draw_line(hub, hub + arm, Color(0.72, 0.26, 0.2), 2.0)
+			draw_rect(Rect2(-2, -46, 4, 4), Color(0.85, 0.75, 0.6))
+			draw_rect(Rect2(10, -30, 4, 4), lamp)
+		"letterbox":
+			draw_rect(Rect2(-13, -46, 26, 20), dark)
+			draw_rect(Rect2(-12, -45, 24, 18), Color(0.55, 0.42, 0.3))
+			draw_rect(Rect2(-8, -39, 16, 3), dark)
+			if used():
+				draw_rect(Rect2(-6, -43, 12, 6), Color(0.94, 0.9, 0.8))
+			draw_rect(Rect2(-1, -32, 3, 3), lamp)
+		"whistle":
+			draw_rect(Rect2(27, -92, 6, 92), Color(0.3, 0.29, 0.36))
+			draw_rect(Rect2(22, -112, 16, 22), Color(0.78, 0.6, 0.32))
+			draw_rect(Rect2(22, -104, 16, 3), dark)
+			var pull := 6.0 * sin(_turn * PI)
+			draw_line(Vector2(22, -96), Vector2(12, -50 + pull), Color(0.8, 0.75, 0.65), 1.0)
+			draw_rect(Rect2(9, -50 + pull, 6, 8), lamp)

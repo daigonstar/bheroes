@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"drain_marks"
+title = "High Water Marks"
+location = "The Downworks"
+category = "Notice"
+body = "Painted lines up the wall, a year beside each. By the highest: 'Shelter 4 flooded. Everybody out and dry. Moved up to 9.' Then, smaller: 'Tell nobody 9 is still open.'"
+accent = Color(0.6, 0.9, 0.95, 1)

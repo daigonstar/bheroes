@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mem_satchel"
+title = "The postman's bag"
+ward = &"cinder_ward"
+kind = 2
+set_name = "Lost memories"
+body = "Three letters left in it, sorted in order: 12, 23, 31."
+color = Color(0.78, 0.86, 1, 1)

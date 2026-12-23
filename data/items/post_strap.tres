@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_sc"]
+
+[resource]
+script = ExtResource("1_sc")
+id = &"post_strap"
+display_name = "Postman's Strap"
+description = "It spreads the weight. Mr. Lund swears by it."
+slot = 3
+icon_color = Color(0.7, 0.8, 1, 1)
+defense = 3
+max_hp = 10

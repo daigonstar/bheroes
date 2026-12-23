@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_sc"]
+
+[resource]
+script = ExtResource("1_sc")
+id = &"harbour_glass"
+display_name = "Harbour Glass"
+description = "The best glass Wick ever found. Hold it up and the drain looks like the sea."
+slot = 3
+icon_color = Color(0.55, 0.95, 0.9, 1)
+max_hp = 25

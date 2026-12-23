@@ -1402,6 +1402,15 @@ def build_doors3d(b, doors):
         if did.endswith("_hatch"):
             service_hatch(b, cx, zf)
             continue
+        if did.endswith("_drain"):
+            drain_mouth(b, cx, zf)
+            continue
+        if did == "stack_gate":
+            stack_gate(b, cx, zf)
+            continue
+        if did.endswith("_stair"):
+            stair_head(b, cx, zf)
+            continue
         is_win = d.get("style") == "window"
         if "ticket" in did or "rail" in did:
             theme = "ticket"
@@ -1437,7 +1446,7 @@ def build_doors3d(b, doors):
 # What marks each side alley from the street: light colour, and what hangs over it.
 ALLEYS = {"lantern_row_alley": ("ff9a50", "lanterns"), "dojo_back_alley": ("8aa0ff", None),
           "laundry_alley": ("7fd8ff", "laundry"), "market_row_alley": ("ffb04a", "lanterns"),
-          "market_east_alley": ("ffb04a", "lanterns")}
+          "market_east_alley": ("ffb04a", "lanterns"), "kiln_heights_alley": ("8aa8ff", "laundry")}
 
 
 def alley_entrance(b, cx, did):
@@ -1484,6 +1493,64 @@ def service_hatch(b, cx, zf):
     b.box(cx - 0.5, cx + 0.9, 2.0, 2.72, zf, zf + 0.3, C["concrete_dk"], "tex_slab")  # a step up
     b.box(cx + 0.05, cx + 0.6, y - 0.16, y - 0.14, zb, zb + 1.9, tuple(v * 0.2 for v in hexcol("ff9a3c")), "neon")
     b.lamp(cx + 0.3, y - 1.2, zb + 1.6, "ff9a3c", 5.0, 1.5)
+
+
+def dark_way_in(b, cx, z, y, half_w, h, hexc):
+    """The black opening of a way in, with its light coming up from inside."""
+    col = hexcol(hexc)
+    b.box(cx - half_w, cx + half_w, y - 0.04, y + 0.02, z, z + h, C["black"], "lit", grime=0)
+    for i in range(3):
+        s = half_w * (0.8 - i * 0.2)
+        b.box(cx - s, cx + s, y - 0.06 - i * 0.01, y - 0.05 - i * 0.01, z, z + h * (0.72 - i * 0.16),
+              tuple(v * (0.06 + 0.05 * i) for v in col), "neon")
+    b.lamp(cx, y - 1.0, z + h * 0.8, hexc, 5.0, 1.4)
+
+
+def drain_mouth(b, cx, zf):
+    """A storm drain big enough to walk into, its grille swung open."""
+    y = SF - 0.75  # stands out from the wall of lock-ups
+    b.box(cx - 1.5, cx + 1.5, y, SF + 0.1, zf, zf + 2.9, C["concrete"], "tex_slab")
+    b.box(cx - 1.65, cx + 1.65, y - 0.12, SF + 0.1, zf + 2.9, zf + 3.1, C["concrete_dk"], "tex_concrete")
+    arch_rib(b, cx, zf, 1.05, 2.75, y - 0.02)
+    dark_way_in(b, cx, zf, y - 0.02, 0.9, 2.45, "58d8d0")
+    for i in range(5):  # the grille, hinged on the right and folded back
+        x = cx + 1.02 + i * 0.13
+        b.box(x, x + 0.05, y - 0.62 + i * 0.05, y - 0.56 + i * 0.05, zf + 0.1, zf + 2.3, C["steel_dk"])
+    for z in (0.5, 1.9):
+        b.box(cx + 1.0, cx + 1.62, y - 0.52, y - 0.44, zf + z, zf + z + 0.08, C["steel_dk"])
+    b.box(cx - 0.7, cx + 0.7, -0.4, y - 0.1, zf, zf + 0.012, hexcol("2e6a70"), "lit", grime=0)  # wet trail to the kerb
+    b.box(cx - 0.3, cx + 0.3, y - 0.3, y - 0.12, zf + 3.14, zf + 3.24, hexcol("58d8d0"), "neon")
+    b.lamp(cx, y - 1.1, zf + 2.8, "58d8d0", 6.0, 1.8)
+    strip(b, "hazard_edge", cx - 1.5, cx + 1.5, zf + 2.62, zf + 2.86, y - 0.05, scale=depth_scale(y))
+
+
+def stack_gate(b, cx, zf):
+    """The works gate to the incinerator, and the dead chimney behind it."""
+    y = 2.0
+    for x in (cx - 1.7, cx + 1.7):
+        b.box(x - 0.35, x + 0.35, y - 0.2, y + 0.7, zf, zf + 3.6, C["brick_dk"], "tex_brick")
+        b.box(x - 0.45, x + 0.45, y - 0.3, y + 0.8, zf + 3.6, zf + 3.8, C["concrete"], "tex_slab")
+    b.box(cx - 2.0, cx + 2.0, y - 0.1, y + 0.3, zf + 3.0, zf + 3.4, C["steel_dk"], "tex_metal")
+    b.box(cx - 1.4, cx + 1.4, y + 0.1, y + 0.7, zf, zf + 3.0, C["steel_dk"], "tex_metal")
+    dark_way_in(b, cx, zf, y + 0.08, 0.95, 2.6, "ff7a30")
+    b.box(cx - 1.3, cx + 1.3, y - 0.14, y - 0.1, zf + 3.16, zf + 3.22, hexcol("ff7a30"), "neon")
+    for x in (cx - 1.7, cx + 1.7):
+        b.box(x - 0.16, x + 0.16, y - 0.4, y - 0.2, zf + 2.5, zf + 2.86, hexcol("ffb070"), "neon")
+        b.lamp(x, y - 1.3, zf + 2.4, "ff9a50", 6.0, 2.0)
+    # the chimney the ward was named for, with one beacon still going
+    for i in range(6):
+        b.cyl((cx + 7.0, 26.0, 4.0 + i * 9.0), 3.4 - i * 0.22, 9.0, "z", C["brick_dk"], 14, "tex_brick")
+        b.cyl((cx + 7.0, 26.0, 8.4 + i * 9.0), 3.55 - i * 0.22, 0.5, "z", C["steel_dk"], 14)
+    b.box(cx + 5.4, cx + 8.6, 22.9, 23.1, 51.0, 51.5, hexcol("ff4a3a"), "neon")
+
+
+def stair_head(b, cx, zf):
+    """The little hut on a roof where the stairs come out."""
+    y = 1.5
+    b.box(cx - 1.4, cx + 1.4, y, y + 2.4, zf, zf + 3.0, C["concrete"], "tex_concrete")
+    b.box(cx - 1.55, cx + 1.55, y - 0.2, y + 2.5, zf + 3.0, zf + 3.2, C["concrete_dk"], "tex_slab")
+    b.box(cx - 0.98, cx + 0.98, y - 0.06, y, zf, zf + 2.62, C["steel_dk"], "tex_metal")
+    dark_way_in(b, cx, zf, y - 0.06, 0.8, 2.45, "ffc46b")
 
 
 def transformer3d(b, x0, x1, z0, z1, y0=-0.52, y1=1.2):

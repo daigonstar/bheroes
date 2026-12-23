@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Turn the three steam valves"
+needs = Array[StringName]([&"stack_valve_1", &"stack_valve_2", &"stack_valve_3"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Pull the whistle at the top of the stack"
+needs = Array[StringName]([&"stack_whistle"])
+
+[resource]
+script = ExtResource("1")
+id = &"six_oclock"
+title = "Six O'Clock"
+ward = &"cinder_ward"
+giver = "Mags, by the furnaces"
+place = "The Cinder Stack"
+summary = "Mags blew the six o'clock whistle for thirty years. It told the whole ward when to go home. It needs steam from three valves, and somebody to climb up and pull it."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"stoker_gloves"
+reward_credits = 80
+reward_xp = 100
+ending = "The whistle blew over Cinder Ward for the first time in three years. Mags says it was four minutes late."
