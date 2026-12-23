@@ -23,11 +23,22 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_ward7_textures as base  # noqa: E402
 from make_ward7_textures import noise, rgb, shade, surface  # noqa: E402
+from slice_centre_surfaces import TILES as PAINTED  # noqa: E402
 
 ROOT = base.ROOT
 OUT = base.OUT = ROOT / "assets/textures/centre"
 PIECES = base.PIECES = {}
-save = base.save
+
+
+def save(name, img, colours=32):
+    """Save a stand-in, unless Robb's painted one is there (slice_centre_surfaces.py)."""
+    if name in PAINTED and (OUT / f"{name}.png").exists():
+        w, h = Image.open(OUT / f"{name}.png").size
+        PIECES[name] = {"size": [w * 2, h * 2]}
+    else:
+        base.save(name, img, colours)
+
+
 SMALL = ImageFont.truetype(str(ROOT / "assets/fonts/Silkscreen-Regular.ttf"), 8)
 
 
