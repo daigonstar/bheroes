@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find the three glass reeds that were his, in the Robing Cars"
+needs = Array[StringName]([&"metro_reed_kitchen", &"metro_reed_song", &"metro_reed_name"])
+
+[resource]
+script = ExtResource("1")
+id = &"metro_what_he_gave"
+title = "What He Gave"
+ward = &"flooded_metro"
+giver = "Marn, a seamstress"
+place = "The Robing Cars"
+summary = "Marn's brother Davi gave the Choir one memory to make a bad night stop. Then he gave them another. They keep what they take in reeds of glass."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"unpicked_habit"
+reward_credits = 90
+reward_xp = 190
+ending = "Davi knows his sister's name, one song and one kitchen. Marn says she can work with that."

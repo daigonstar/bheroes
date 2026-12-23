@@ -678,6 +678,8 @@ func take_hit(hit: HitInfo) -> bool:
 	var damage := maxi(1, hit.damage - stats.defense)
 	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
+	if hit.ember_drain > 0.0:
+		_set_ember(ember - hit.ember_drain)
 	_flash = 1.0
 	velocity = hit.knockback
 	if hit.facing != 0:

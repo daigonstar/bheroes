@@ -1,0 +1,293 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/star_mark.gd" id="starmark"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="PackedScene" path="res://assets/3d/metro/halt_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="MeridianHalt" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/metro_halt/layout.json"
+blender_script = "res://tools/blender/build_metro_halt.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -680)
+script = ExtResource("solid")
+size = Vector2(64, 790)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3000, -680)
+script = ExtResource("solid")
+size = Vector2(64, 790)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3000, 200)
+kind = "halt_floor"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -650)
+script = ExtResource("solid")
+size = Vector2(3000, 140)
+kind = "ceiling"
+
+[node name="Bench1" type="StaticBody2D" parent="Level"]
+position = Vector2(640, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "crate"
+
+[node name="Kiosk" type="StaticBody2D" parent="Level"]
+position = Vector2(780, -102)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "stall_roof"
+
+[node name="Arch1" type="StaticBody2D" parent="Level"]
+position = Vector2(1010, -156)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Balcony" type="StaticBody2D" parent="Level"]
+position = Vector2(1220, -208)
+script = ExtResource("solid")
+size = Vector2(560, 14)
+one_way = true
+kind = "mezzanine"
+
+[node name="HighStep" type="StaticBody2D" parent="Level"]
+position = Vector2(1840, -258)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="StarBalcony" type="StaticBody2D" parent="Level"]
+position = Vector2(2360, -352)
+script = ExtResource("solid")
+size = Vector2(220, 14)
+one_way = true
+kind = "mezzanine"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="HaltTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(900, 0)
+aegis_max = 24
+
+[node name="HaltBlade" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(1180, 0)
+
+[node name="HaltLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(1680, -208)
+range_max = 340.0
+
+[node name="HaltDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1500, -330)
+
+[node name="LineRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(2120, 0)
+
+[node name="LineBlade" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(2300, 0)
+
+[node name="LineTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(2380, 0)
+aegis_max = 24
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -480)
+script = ExtResource("area")
+title = "MERIDIAN HALT"
+subtitle = "Line 4, all wards"
+size = Vector2(3000, 590)
+ambient = Color(0.86, 0.84, 0.94, 1)
+rain = false
+music = &"metro_halt"
+
+[node name="HaltStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(290, 0)
+script = ExtResource("cp")
+
+[node name="HaltMiddle" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1330, 0)
+script = ExtResource("cp")
+
+[node name="HaltPlatform" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2560, 0)
+script = ExtResource("cp")
+
+[node name="PumpTunnel" type="Area2D" parent="Stage/Doors"]
+position = Vector2(150, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../PumpRooms/Stage/Doors/HaltTunnel")
+label = "THE PUMP ROOMS"
+style = "door"
+
+[node name="RobingDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(400, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../RobingCars/Stage/Doors/FarEnd")
+label = "THE ROBING CARS"
+style = "door"
+
+[node name="ShrineStair" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1560, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/HaltStair")
+label = "BEHIND THE SHRINE"
+style = "door"
+
+[node name="LoreBoard" type="Area2D" parent="Stage/Lore"]
+position = Vector2(560, 0)
+script = ExtResource("lore")
+lore_id = &"metro_line_board"
+
+[node name="LoreChalk" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2860, 0)
+script = ExtResource("lore")
+lore_id = &"metro_chalk_arrow"
+
+[node name="TicketAny" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1100, -156)
+script = ExtResource("keepsake")
+collectable_id = &"metro_ticket_halt"
+
+[node name="Stamp" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2730, 0)
+script = ExtResource("keepsake")
+collectable_id = &"metro_stamp"
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(860, -102)
+item_id = &"ember_tonic"
+
+[node name="Ampoule" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2520, -352)
+item_id = &"phoenix_ampoule"
+
+[node name="HaltStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2010, -296)
+script = ExtResource("star")
+size = Vector2(100, 10)
+
+[node name="HaltStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2170, -330)
+script = ExtResource("star")
+size = Vector2(130, 10)
+
+[node name="Breaker1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1420, -208)
+script = ExtResource("switch")
+mark_id = &"metro_breaker_1"
+prompt = "THROW THE BREAKER"
+style = "valve"
+lines = PackedStringArray("RENJI: One.")
+
+[node name="Breaker2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1950, 0)
+script = ExtResource("switch")
+mark_id = &"metro_breaker_2"
+prompt = "THROW THE BREAKER"
+style = "valve"
+lines = PackedStringArray("SAKURA: Two! Something under the floor just woke up.")
+
+[node name="LineLever" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2640, 0)
+script = ExtResource("switch")
+mark_id = &"metro_line_4_powered"
+prompt = "PULL THE LEVER"
+style = "whistle"
+lines = PackedStringArray("SAKURA: Look at the lamps. They go on and on.", "RENJI: All the way to the city centre.", "SAKURA: Somebody at the other end just got a fright.")
+needs = Array[StringName]([&"metro_breaker_1", &"metro_breaker_2"])
+not_yet = PackedStringArray("RENJI: Dead. It wants both breakers first.")
+
+[node name="SpeakerHalt" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1480, 0)
+script = ExtResource("switch")
+mark_id = &"metro_speaker_halt"
+prompt = "THUMP THE SPEAKER"
+style = "none"
+lines = PackedStringArray("SAKURA: It says 'please'. This one sounds hopeful.")
+
+[node name="StarHalt" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2430, -352)
+script = ExtResource("starmark")
+mark_id = &"metro_star_halt"
+prompt = "READ THE STARS"
+lines = PackedStringArray("RENJI: The last one. It points up. Everything down here points out, and this points up.")
+
+[node name="Arrive" type="Node2D" parent="Stage/Story"]
+position = Vector2(450, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: It's beautiful. Why would you shut this?", "RENJI: Because you could go anywhere from it.")
+x_range = 400.0
+
+[node name="LineFight" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(1860, 0)
+script = ExtResource("ambush")
+width = 640.0
+trigger_offset = 140.0
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")

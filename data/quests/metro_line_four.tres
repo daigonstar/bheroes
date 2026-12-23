@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Throw both breakers at Meridian Halt"
+needs = Array[StringName]([&"metro_breaker_1", &"metro_breaker_2"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Pull the platform lever at Meridian Halt"
+needs = Array[StringName]([&"metro_line_4_powered"])
+
+[resource]
+script = ExtResource("1")
+id = &"metro_line_four"
+title = "A Line To Anywhere"
+ward = &"flooded_metro"
+giver = "Kit, aged ten and a half"
+place = "The Dry Concourse"
+summary = "Kit has a map of the Meridian Line made of string. One piece of string goes all the way to the city centre, if somebody would only turn it on."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"signal_edge"
+reward_credits = 100
+reward_xp = 170
+ending = "The lamps on Line 4 are lit from the metro to the city centre. Kit has moved one drawing pin."

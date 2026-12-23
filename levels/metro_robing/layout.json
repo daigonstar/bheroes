@@ -1,0 +1,36 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-570,"w":64,"h":680},
+    {"id":"wall_right","kind":"wall","x":3000,"y":-570,"w":64,"h":680},
+    {"id":"floor","kind":"car_floor","x":0,"y":0,"w":3000,"h":200},
+    {"id":"roof","kind":"car_roof","x":0,"y":-400,"w":3000,"h":150},
+    {"id":"seat_1","kind":"seats","x":560,"y":-46,"w":110,"h":46},
+    {"id":"rack_1","kind":"rack","x":710,"y":-98,"w":200,"h":8,"one_way":true},
+    {"id":"rack_2","kind":"rack","x":970,"y":-150,"w":200,"h":8,"one_way":true},
+    {"id":"seat_2","kind":"seats","x":1420,"y":-46,"w":110,"h":46},
+    {"id":"vestry_top","kind":"rack","x":1590,"y":-98,"w":220,"h":8,"one_way":true},
+    {"id":"vestry_top_2","kind":"rack","x":1870,"y":-150,"w":170,"h":8,"one_way":true},
+    {"id":"seat_3","kind":"seats","x":2250,"y":-46,"w":110,"h":46},
+    {"id":"rack_3","kind":"rack","x":2410,"y":-98,"w":170,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":170,"spawn":[210,0]},
+    {"x":1290,"spawn":[1330,0]},
+    {"x":2740,"spawn":[2780,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"tunnel_door","x":170,"y":0,"style":"door","label":"THE CHOIR TUNNEL","inside":false},
+    {"id":"far_end","x":2850,"y":0,"style":"door","label":"MERIDIAN HALT","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-370,"w":3000,"h":480}
+  ],
+  "lore": [
+    {"id":"lore_diary","lore_id":"metro_novice_diary","x":1040,"y":0},
+    {"id":"lore_vestry","lore_id":"metro_vestry_list","x":1520,"y":0}
+  ]
+}

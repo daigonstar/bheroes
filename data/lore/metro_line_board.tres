@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_line_board"
+title = "Departure Board, Line 4"
+location = "Meridian Halt"
+category = "Transit Record"
+body = "MERIDIAN LINE, ALL WARDS. Every twelve minutes, every day, a flat fare to anywhere. The last row of the board is still lit: CITY CENTRE, DELAYED. Archon closed the line the year the walls between the wards went up."
+accent = Color(0.62, 0.82, 1.0, 1)

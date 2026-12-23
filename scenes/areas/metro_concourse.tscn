@@ -1,0 +1,303 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="PackedScene" path="res://assets/3d/metro/concourse_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="DryConcourse" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/metro_concourse/layout.json"
+blender_script = "res://tools/blender/build_metro_concourse.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -680)
+script = ExtResource("solid")
+size = Vector2(64, 790)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3000, -680)
+script = ExtResource("solid")
+size = Vector2(64, 790)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3000, 200)
+kind = "concourse_floor"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -640)
+script = ExtResource("solid")
+size = Vector2(3000, 130)
+kind = "ceiling"
+
+[node name="BathCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(900, -48)
+script = ExtResource("solid")
+size = Vector2(90, 48)
+kind = "crate"
+
+[node name="StallRoof1" type="StaticBody2D" parent="Level"]
+position = Vector2(1020, -100)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "stall_roof"
+
+[node name="StallRoof2" type="StaticBody2D" parent="Level"]
+position = Vector2(1230, -154)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "stall_roof"
+
+[node name="Mezzanine" type="StaticBody2D" parent="Level"]
+position = Vector2(1440, -208)
+script = ExtResource("solid")
+size = Vector2(980, 14)
+one_way = true
+kind = "mezzanine"
+
+[node name="ClockStep1" type="StaticBody2D" parent="Level"]
+position = Vector2(2470, -262)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="ClockStep2" type="StaticBody2D" parent="Level"]
+position = Vector2(2310, -316)
+script = ExtResource("solid")
+size = Vector2(110, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="ClockLedge" type="StaticBody2D" parent="Level"]
+position = Vector2(2110, -364)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "scaffold"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -480)
+script = ExtResource("area")
+title = "THE DRY CONCOURSE"
+subtitle = "63 people, boots off"
+size = Vector2(3000, 590)
+ambient = Color(0.96, 0.9, 0.86, 1)
+rain = false
+music = &"metro_concourse"
+
+[node name="Otta" type="Node2D" parent="People"]
+position = Vector2(560, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_otta"
+depth = 0.8
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="Kit" type="Node2D" parent="People"]
+position = Vector2(1740, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_kit"
+depth = 0.8
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="Ives" type="Node2D" parent="People"]
+position = Vector2(1980, -208)
+script = ExtResource("npc")
+sheet_id = &"metro_ives"
+depth = 0.8
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+flip = true
+
+[node name="Sleeper" type="Node2D" parent="People"]
+position = Vector2(2560, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_folk_2"
+depth = 2.0
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="Cook" type="Node2D" parent="People"]
+position = Vector2(1130, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_folk_1"
+depth = 1.2
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+anim = &"talk"
+
+[node name="Reader" type="Node2D" parent="People"]
+position = Vector2(2240, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_folk_3"
+depth = 1.6
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+anim = &"talk"
+
+[node name="Pair" type="Node2D" parent="People"]
+position = Vector2(2300, 0)
+script = ExtResource("npc")
+sheet_id = &"metro_folk_4"
+depth = 1.7
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+flip = true
+
+[node name="ConcStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(210, 0)
+script = ExtResource("cp")
+
+[node name="ConcMiddle" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1500, 0)
+script = ExtResource("cp")
+
+[node name="ConcEnd" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2780, 0)
+script = ExtResource("cp")
+
+[node name="HallDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(170, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/ConcourseDoor")
+label = "THE STATION HALL"
+style = "door"
+
+[node name="WaterStair" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2840, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../PumpRooms/Stage/Doors/ConcourseHatch")
+label = "THE PUMP ROOMS"
+style = "door"
+
+[node name="LoreRules" type="Area2D" parent="Stage/Lore"]
+position = Vector2(340, 0)
+script = ExtResource("lore")
+lore_id = &"metro_house_rules"
+
+[node name="LoreCount" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2680, 0)
+script = ExtResource("lore")
+lore_id = &"metro_head_count"
+
+[node name="TicketRing" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2380, -208)
+script = ExtResource("keepsake")
+collectable_id = &"metro_ticket_concourse"
+
+[node name="ClockCore" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2150, -364)
+script = ExtResource("keepsake")
+collectable_id = &"metro_core_gallery"
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1300, -154)
+item_id = &"ember_tonic"
+
+[node name="Arrive" type="Node2D" parent="Stage/Story"]
+position = Vector2(240, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: There are people down here. There's a washing line.", "RENJI: Boots off, it says.", "SAKURA: You're actually doing it.")
+
+[node name="OttaQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(600, 0)
+script = ExtResource("giver")
+quest_id = &"metro_last_call"
+offer = PackedStringArray("OTTA: Stand clear of the doors, please. Sorry. Habit. I was the stationmaster. I suppose I still am.", "OTTA: The night they locked the gates I was halfway through an announcement. The speakers cut out on 'please'.", "RENJI: Please what?", "OTTA: Nobody knows. That's the trouble. Folk get lost in those tunnels and the only voices they hear are the Choir's.", "OTTA: Three speakers. One up behind Ives, one in the Robing Cars, one at Meridian Halt. A good thump should do it.")
+remind = PackedStringArray("OTTA: Mezzanine, Robing Cars, Meridian Halt. Thump, don't kick. They're older than you.")
+finish = PackedStringArray("OTTA: Is it... Oh. That's me. That's me coming back round the tunnels.", "OTTA: Attention, please. The last train has gone. The lights are on at the Dry Concourse, and there is soup.", "OTTA: If you can hear this, walk towards it. Mind the gap.", "SAKURA: ...That was perfect.", "OTTA: I had time to rehearse.")
+after = PackedStringArray("OTTA: Two came in last night. Two! Kit had to ask me what comes after sixty-three.")
+
+[node name="KitQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1780, 0)
+script = ExtResource("giver")
+quest_id = &"metro_line_four"
+offer = PackedStringArray("KIT: Don't step on Sector 6. That's string. It's a map.", "KIT: Line 4 went everywhere. All the wards. This bit goes to the city centre, where the screens are bigger than houses.", "SAKURA: What's this knot?", "KIT: That's us. If somebody threw the two breakers at Meridian Halt and pulled the big lever, the lamps would come on the whole way.", "KIT: I'd do it, but I'm ten and a half. They said eleven.")
+remind = PackedStringArray("KIT: Two breakers, then the lever. One's up high. The lever's on the platform.")
+finish = PackedStringArray("KIT: It hummed! The string hummed! I'm not making it up.", "RENJI: I believe you.", "KIT: So I made a sword. Out of a points lever. I was told not to.", "SAKURA: It's the best one I've ever been given.", "KIT: It's green because green means go.")
+after = PackedStringArray("KIT: When I'm eleven I'm going to go to the end of every single line. You can come.")
+
+[node name="IvesQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1940, -208)
+script = ExtResource("giver")
+quest_id = &"metro_ceiling"
+offer = PackedStringArray("IVES: Mind the paint. That's the Heron up there, and that's the Two Brothers. I used to work nights. You look up a lot.", "IVES: There are children here who've never seen it. They think I'm inventing it.", "IVES: Three stars I can't place. A woman told me she'd scratched them on the walls for me. Pump Rooms, Robing Cars, Meridian Halt.", "IVES: I looked. Bare walls. She said I'd need somebody with better eyes. She never got her feet wet, that one.", "RENJI: What woman?", "IVES: Purple. Very rude about my Heron.")
+remind = PackedStringArray("IVES: Pump Rooms, Robing Cars, Meridian Halt. If you see nothing, come back when you can see something.")
+finish = PackedStringArray("IVES: There. And there. And... oh, of course it was there. How did I lose that one?", "SAKURA: It looks so deep. Like you could fall into it.", "IVES: That's how you know it's right.", "RENJI: We had a hole in our roof. You could see that one from the floor.", "IVES: Then you know what I'm talking about. Take the chart. I've got the ceiling.")
+after = PackedStringArray("IVES: Fourteen of them asleep on the floor last night, and every one of them on their back.")
+
+[node name="SpeakerMezz" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1560, -208)
+script = ExtResource("switch")
+mark_id = &"metro_speaker_concourse"
+prompt = "THUMP THE SPEAKER"
+style = "none"
+lines = PackedStringArray("SAKURA: It said 'please'. In a very small voice.")
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")

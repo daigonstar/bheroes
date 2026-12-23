@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_vestry_list"
+title = "Vestry List"
+location = "The Robing Cars"
+category = "Choir Record"
+body = "Shelf 1: weddings. Shelf 2: mothers, mostly singing. Shelf 3: dogs. Shelf 4: last words. The Loom only wants shelf 4. We are told to break the others. Nobody has. Please do not tell the Cantor."
+accent = Color(0.78, 0.6, 1.0, 1)

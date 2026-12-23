@@ -1,0 +1,212 @@
+{
+ "ballast": {
+  "size": [
+   128,
+   64
+  ]
+ },
+ "bed_roll": {
+  "size": [
+   104,
+   44
+  ]
+ },
+ "black_water": {
+  "size": [
+   256,
+   192
+  ]
+ },
+ "cables": {
+  "size": [
+   240,
+   128
+  ]
+ },
+ "candles": {
+  "size": [
+   80,
+   28
+  ]
+ },
+ "car_floor": {
+  "size": [
+   128,
+   64
+  ]
+ },
+ "car_inside": {
+  "size": [
+   192,
+   160
+  ]
+ },
+ "car_side": {
+  "size": [
+   256,
+   112
+  ]
+ },
+ "concourse_tile": {
+  "size": [
+   128,
+   160
+  ]
+ },
+ "fork_banner": {
+  "size": [
+   80,
+   168
+  ]
+ },
+ "halt_tile": {
+  "size": [
+   128,
+   160
+  ]
+ },
+ "line_map": {
+  "size": [
+   220,
+   60
+  ]
+ },
+ "mirror": {
+  "size": [
+   96,
+   128
+  ]
+ },
+ "nave_floor": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "nave_wall": {
+  "size": [
+   128,
+   192
+  ]
+ },
+ "painted_sky": {
+  "size": [
+   512,
+   128
+  ]
+ },
+ "platform_slab": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "pump_wall": {
+  "size": [
+   128,
+   192
+  ]
+ },
+ "rack_cold": {
+  "size": [
+   80,
+   144
+  ]
+ },
+ "rack_violet": {
+  "size": [
+   80,
+   144
+  ]
+ },
+ "reed_shelf": {
+  "size": [
+   144,
+   112
+  ]
+ },
+ "sign_line3": {
+  "size": [
+   208,
+   64
+  ]
+ },
+ "sign_line4": {
+  "size": [
+   208,
+   64
+  ]
+ },
+ "sign_meridian_halt": {
+  "size": [
+   330,
+   54
+  ]
+ },
+ "sign_pumps": {
+  "size": [
+   134,
+   50
+  ]
+ },
+ "sign_soup": {
+  "size": [
+   110,
+   50
+  ]
+ },
+ "sign_way_out": {
+  "size": [
+   182,
+   50
+  ]
+ },
+ "station_clock": {
+  "size": [
+   68,
+   80
+  ]
+ },
+ "station_tile": {
+  "size": [
+   128,
+   160
+  ]
+ },
+ "string_map": {
+  "size": [
+   120,
+   88
+  ]
+ },
+ "tactile": {
+  "size": [
+   64,
+   16
+  ]
+ },
+ "ticket_machine": {
+  "size": [
+   52,
+   80
+  ]
+ },
+ "tunnel_ring": {
+  "size": [
+   192,
+   128
+  ]
+ },
+ "turnstile": {
+  "size": [
+   68,
+   48
+  ]
+ },
+ "washing": {
+  "size": [
+   192,
+   68
+  ]
+ }
+}

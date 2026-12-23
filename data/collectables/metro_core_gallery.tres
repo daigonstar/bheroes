@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_core_gallery"
+title = "Clock core"
+ward = &"flooded_metro"
+kind = 1
+set_name = "Ember Cores"
+body = "It ran the station clock. The clock stopped at 23:44 and nobody had the heart to start it."
+color = Color(1.0, 0.5, 0.24, 1)

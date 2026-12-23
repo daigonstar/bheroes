@@ -19,6 +19,8 @@ var hitstun := 0.35
 var launches := false
 ## Goes through guard and parry (grabs). Telegraphed with a red flash.
 var unblockable := false
+## Super meter a hit takes from the hero (see HitInfo).
+var ember_drain := 0.0
 ## Forward speed set when the active part starts.
 var lunge := 0.0
 ## Can't be interrupted by ordinary hits while winding up or swinging.
@@ -44,6 +46,7 @@ func make_hit(facing: int, source: Node2D) -> HitInfo:
 	hit.hitstun = hitstun
 	hit.launches = launches
 	hit.unblockable = unblockable
+	hit.ember_drain = ember_drain
 	hit.hitstop = hitstop
 	hit.shake = shake
 	hit.source = source

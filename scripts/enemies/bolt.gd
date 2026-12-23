@@ -11,6 +11,8 @@ var damage := 8
 var knockback := Vector2(120, -60)
 var hitstun := 0.3
 var launches := false
+## Super meter this takes with it (see HitInfo).
+var ember_drain := 0.0
 var life := 3.0
 var size := Vector2(10, 4)
 var color := Color(0.4, 0.95, 1.0)
@@ -52,6 +54,7 @@ func _physics_process(delta: float) -> void:
 		hit.knockback = Vector2(knockback.x * dir, knockback.y)
 		hit.hitstun = hitstun
 		hit.launches = launches
+		hit.ember_drain = ember_drain
 		hit.hitstop = 0.05
 		hit.shake = 1.5
 		hit.facing = dir

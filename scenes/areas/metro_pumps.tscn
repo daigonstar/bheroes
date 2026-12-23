@@ -1,0 +1,432 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/choir_zealot.tscn" id="choir_zealot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/choir_chanter.tscn" id="choir_chanter"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/star_mark.gd" id="starmark"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="Script" path="res://scripts/world/stage/arc_hazard.gd" id="arc"]
+[ext_resource type="PackedScene" path="res://assets/3d/metro/pumps_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="PumpRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/metro_pumps/layout.json"
+blender_script = "res://tools/blender/build_metro_pumps.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -1260)
+script = ExtResource("solid")
+size = Vector2(64, 1370)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1800, -1260)
+script = ExtResource("solid")
+size = Vector2(64, 1370)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(1800, 200)
+kind = "pump_floor"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -1230)
+script = ExtResource("solid")
+size = Vector2(1800, 130)
+kind = "ceiling"
+
+[node name="TopLanding" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -860)
+script = ExtResource("solid")
+size = Vector2(380, 60)
+kind = "landing"
+
+[node name="Tier1" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -54)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier2" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -108)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier3" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -162)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier4" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -216)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier5" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -270)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier6" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -324)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier7" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -378)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier8" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -432)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier9" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -486)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier10" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -540)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier11" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -594)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier12" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -648)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier13" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -702)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier14" type="StaticBody2D" parent="Level"]
+position = Vector2(650, -756)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="Tier15" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -810)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "tier"
+
+[node name="PipeWalk1" type="StaticBody2D" parent="Level"]
+position = Vector2(880, -216)
+script = ExtResource("solid")
+size = Vector2(380, 12)
+one_way = true
+kind = "pipe_walk"
+
+[node name="PipeWalk2" type="StaticBody2D" parent="Level"]
+position = Vector2(880, -432)
+script = ExtResource("solid")
+size = Vector2(380, 12)
+one_way = true
+kind = "pipe_walk"
+
+[node name="PipeWalk3" type="StaticBody2D" parent="Level"]
+position = Vector2(880, -648)
+script = ExtResource("solid")
+size = Vector2(380, 12)
+one_way = true
+kind = "pipe_walk"
+
+[node name="StarLedge" type="StaticBody2D" parent="Level"]
+position = Vector2(1560, -756)
+script = ExtResource("solid")
+size = Vector2(150, 12)
+one_way = true
+kind = "pipe_walk"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="TierDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1000, -720)
+
+[node name="WalkZealot1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1100, -648)
+
+[node name="WalkZealot2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1080, -432)
+
+[node name="TierDrone2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(700, -500)
+
+[node name="WalkChanter" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_chanter")]
+position = Vector2(1190, -432)
+
+[node name="PumpZealot1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1080, 0)
+submerged = true
+
+[node name="PumpZealot2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1260, 0)
+submerged = true
+
+[node name="PumpZealot3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(1370, 0)
+submerged = true
+
+[node name="PumpChanter" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_chanter")]
+position = Vector2(1430, 0)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -1060)
+script = ExtResource("area")
+title = "THE PUMP ROOMS"
+subtitle = "Keep it below the fourth rung"
+size = Vector2(1800, 1170)
+ambient = Color(0.78, 0.88, 0.92, 1)
+rain = false
+music = &"metro_pumps"
+
+[node name="Pell" type="Node2D" parent="People"]
+position = Vector2(300, -860)
+script = ExtResource("npc")
+sheet_id = &"metro_pell"
+depth = 0.8
+tint = Color(0.9, 0.9, 1.0, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+
+[node name="PumpTop" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(120, -860)
+script = ExtResource("cp")
+
+[node name="PumpTier10" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(740, -540)
+script = ExtResource("cp")
+
+[node name="PumpTier5" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(500, -270)
+script = ExtResource("cp")
+
+[node name="PumpFloor" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(300, 0)
+script = ExtResource("cp")
+
+[node name="PumpDrain" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1640, 0)
+script = ExtResource("cp")
+
+[node name="HallHatch" type="Area2D" parent="Stage/Doors"]
+position = Vector2(60, -860)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/PumpHatch")
+label = "THE DROWNED PLATFORM"
+style = "hatch"
+
+[node name="ConcourseHatch" type="Area2D" parent="Stage/Doors"]
+position = Vector2(180, -860)
+script = ExtResource("door")
+target_path = NodePath("../../../../DryConcourse/Stage/Doors/WaterStair")
+label = "THE DRY CONCOURSE"
+style = "door"
+
+[node name="HaltTunnel" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1720, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../MeridianHalt/Stage/Doors/PumpTunnel")
+label = "MERIDIAN HALT"
+style = "door"
+
+[node name="LorePumpLog" type="Area2D" parent="Stage/Lore"]
+position = Vector2(240, -860)
+script = ExtResource("lore")
+lore_id = &"metro_pump_log"
+
+[node name="LoreDrain" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1570, 0)
+script = ExtResource("lore")
+lore_id = &"metro_deep_drain"
+
+[node name="TicketWax" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1230, -216)
+script = ExtResource("keepsake")
+collectable_id = &"metro_ticket_pumps"
+
+[node name="TonicWalk" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(960, -648)
+item_id = &"ember_tonic"
+
+[node name="DraughtStar" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1650, -756)
+item_id = &"phase_draught"
+
+[node name="PumpStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1310, -692)
+script = ExtResource("star")
+size = Vector2(90, 10)
+
+[node name="PumpStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1440, -730)
+script = ExtResource("star")
+size = Vector2(80, 10)
+
+[node name="PellQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(330, -860)
+script = ExtResource("giver")
+quest_id = &"metro_low_water"
+offer = PackedStringArray("PELL: You're dry. How are you dry? Never mind. Can you turn a wheel?", "PELL: Three pumps. Two have stopped. If the last one goes, the Concourse floods, and nobody up there knows how close it is.", "RENJI: You didn't tell them.", "PELL: They'd stop sleeping. Get the Choir off my pump floor, then open the valves on the way back up. Lowest first or the pipes burst.")
+remind = PackedStringArray("PELL: Clear the floor. Then the valves, lowest first. Listen for the thump.")
+finish = PackedStringArray("PELL: Hear that? All three. I haven't heard all three since I had hair.", "PELL: Second rung and dropping. There'll be things showing on the Drowned Platform by now.", "PELL: Here. I made it out of the old sluice gate. It held for thirty years, so I trust it.", "RENJI: Tell them upstairs. They'd want to thank you.", "PELL: ...Maybe at supper.")
+after = PackedStringArray("PELL: I told them. There was a cake. I don't know what it was made of and I'm not asking.")
+
+[node name="Valve1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1140, -216)
+script = ExtResource("switch")
+mark_id = &"metro_valve_1"
+prompt = "TURN"
+style = "valve"
+lines = PackedStringArray("SAKURA: One. The whole wall just burped.")
+needs = Array[StringName]([&"metro_pump_clear"])
+not_yet = PackedStringArray("RENJI: They'd only shut it again. Clear the floor first.")
+
+[node name="Valve2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1160, -432)
+script = ExtResource("switch")
+mark_id = &"metro_valve_2"
+prompt = "TURN"
+style = "valve"
+lines = PackedStringArray("RENJI: Two.")
+needs = Array[StringName]([&"metro_valve_1"])
+not_yet = PackedStringArray("SAKURA: Lowest first, or the pipes burst.")
+
+[node name="Valve3" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1160, -648)
+script = ExtResource("switch")
+mark_id = &"metro_valve_3"
+prompt = "TURN"
+style = "valve"
+lines = PackedStringArray("SAKURA: Three! Look at the water. It's going down.")
+needs = Array[StringName]([&"metro_valve_2"])
+not_yet = PackedStringArray("SAKURA: Lowest first, or the pipes burst.")
+
+[node name="StarPumps" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1600, -756)
+script = ExtResource("starmark")
+mark_id = &"metro_star_pumps"
+prompt = "READ THE STARS"
+lines = PackedStringArray("RENJI: Four lines and a hook. I've seen that one. There was a hole in our roof.")
+
+[node name="Arrive" type="Node2D" parent="Stage/Story"]
+position = Vector2(200, -860)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: That's a long way down.", "RENJI: Water's a long way up.")
+y_range = 60.0
+x_range = 200.0
+
+[node name="Drain" type="Node2D" parent="Stage/Story"]
+position = Vector2(1480, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: Somewhere past that grating there's a waterfall.", "VOLT: The Sector 9 aqueduct. The hatch opens from the far side only.")
+y_range = 100.0
+x_range = 200.0
+
+[node name="PumpFight" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(860, 0)
+script = ExtResource("ambush")
+mark_id = &"metro_pump_clear"
+width = 640.0
+trigger_offset = 130.0
+
+[node name="PipeArc" type="Node2D" parent="Stage/Hazards"]
+position = Vector2(960, -432)
+script = ExtResource("arc")
+width = 90.0
+height = 26.0
+phase_offset = 0.0
+damage = 12
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")

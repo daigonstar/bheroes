@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Mend the loudspeakers: Dry Concourse, Robing Cars, Meridian Halt"
+needs = Array[StringName]([&"metro_speaker_concourse", &"metro_speaker_robing", &"metro_speaker_halt"])
+
+[resource]
+script = ExtResource("1")
+id = &"metro_last_call"
+title = "The Last Call"
+ward = &"flooded_metro"
+giver = "Otta, stationmaster"
+place = "The Dry Concourse"
+summary = "The loudspeakers went dead in the middle of Otta's announcement on the night the gates locked. People lost in the tunnels steer by voices, and the only voices down there are the Choir's."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"stationmasters_whistle"
+reward_credits = 130
+reward_xp = 160
+ending = "Otta finished her sentence. Before midnight two people walked in out of the dark, and the number on the wall went up for the first time."

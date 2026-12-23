@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"signal_edge"
+display_name = "Signal Edge"
+description = "A points lever, ground to an edge by a ten-year-old who was told not to. Green for go."
+slot = 0
+icon_color = Color(0.45, 1.0, 0.62, 1)
+hero_id = &"sakura"
+attack = 8
+speed_mult = 1.04
+blade_tint = Color(0.45, 1.0, 0.62, 0.7)

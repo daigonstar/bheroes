@@ -208,6 +208,48 @@ JOBS += [
     ("enemies", "burner", "games/streets/assets/enemies/stage2_magma_trooper.png", "streets_enemies.json", "stage2_magma_trooper", BURNER_ANIMS, 0.58),
     ("enemies", "loader_mech", "games/streets/assets/enemies/stage1_boss_enforcer.png", "streets_enemies.json", "stage1_boss_enforcer", LOADER_ANIMS, 0.76),
 ]
+# The flooded metro's stand-ins until Robb's sheets exist (docs/metro_art_prompts.md).
+ZEALOT_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 9, True),
+    "thrust": (1, [0, 2, 3], 11, False),
+    "pulse": (1, [1, 2, 3], 9, False),
+    "hurt": (3, [0], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+CHANTER_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 8, True),
+    "chant_windup": (1, [0, 1], 3, True),
+    "chant": (1, [1], 8, False),
+    "shove": (1, [1, 3], 10, False),
+    "hurt": (3, [0], 10, False),
+    "stagger": (3, [1], 10, True),
+    "launched": (3, [2], 10, True),
+    "ko": (3, [3], 10, True),
+}
+CANTOR_ANIMS = {
+    "idle": (0, [0], 6, True),
+    "walk": (0, [0, 1, 2, 3, 4, 5], 8, True),
+    "toll_1": (1, [0, 3], 12, False),
+    "toll_2": (1, [3, 2], 10, False),
+    "procession": (1, [1, 2], 8, False),
+    "shards": (1, [1, 2], 6, False),
+    "sink": (1, [1], 6, True),
+    "rise": (1, [1, 0], 14, False),
+    "refrain": (1, [0, 1], 3, True),
+    "hurt": (3, [0], 10, False),
+    "stagger": (3, [1], 10, True),
+    "ko": (3, [3], 10, True),
+}
+JOBS += [
+    ("enemies", "choir_zealot", "games/streets/assets/enemies/s1_choir.png", "streets_enemies.json", "s1_choir", ZEALOT_ANIMS, 0.48),
+    ("enemies", "choir_chanter", "games/streets/assets/enemies/s1_choir.png", "streets_enemies.json", "s1_choir", CHANTER_ANIMS, 0.48),
+    ("enemies", "arch_cantor", "games/streets/assets/enemies/s1_boss_choir.png", "streets_enemies.json", "s1_boss_choir", CANTOR_ANIMS, 0.5),
+    ("heroes", "astrella", "games/sprites/astrella.png", "streets_heroes.json", "astrella", HERO_ANIMS, 0.56),
+]
 # Rows that live in another sheet: (character, animation) -> sheet, data file, key, row, frames, fps, loop, scale.
 EXTRA = {("takeda", "kneel"): ("games/sprites/takeda_defeat.png", "streets_boss_sheets.json", "takeda_defeat", 0, [4], 6, True, 0.43)}
 

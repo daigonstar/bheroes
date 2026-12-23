@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_ticket_concourse"
+title = "Return, folded small"
+ward = &"flooded_metro"
+kind = 0
+set_name = "Return tickets"
+body = "Folded into a ring, about the right size for a finger. She said yes, going by the ink."
+color = Color(0.95, 0.86, 0.6, 1)

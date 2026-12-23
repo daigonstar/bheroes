@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_drivers_note"
+title = "A Note In The Cab"
+location = "The Drowned Platform"
+category = "Handwritten Note"
+body = "They told me to pull away with four cars and leave four. I said there were people on the platform. They said the people were being looked after. I looked in the mirror the whole way round the curve."
+accent = Color(0.62, 0.82, 1.0, 1)

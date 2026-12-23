@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_choir_tract"
+title = "What Flesh Forgets"
+location = "The Choir Tunnel"
+category = "Choir Tract"
+body = "Are you tired? Is there a day you go back to every night? Bring it to us. We take the day and leave you the rest. It does not hurt afterwards. Nothing does."
+accent = Color(0.78, 0.6, 1.0, 1)
