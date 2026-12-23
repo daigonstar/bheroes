@@ -1,11 +1,11 @@
 {
   "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_cinder_ward.py builds the 3D set from it. 40 px = 1 Blender metre.",
   "px_per_metre": 40,
-  "bounds": {"left":0,"right":2240,"top":-300,"bottom":60},
+  "bounds": {"left":0,"right":3056,"top":-300,"bottom":60},
   "spawn": [110,0],
   "art_zones": [],
   "solids": [
-    {"id":"floor","kind":"floor","x":0,"y":0,"w":2240,"h":200},
+    {"id":"floor","kind":"floor","x":0,"y":0,"w":3056,"h":200},
     {"id":"wall_left","kind":"outer_wall","x":-40,"y":-600,"w":40,"h":600},
     {"id":"shop_wall","kind":"divider","x":360,"y":-600,"w":16,"h":500},
     {"id":"landing_roof_left","kind":"mass","x":0,"y":-600,"w":124,"h":390},
@@ -18,15 +18,17 @@
     {"id":"stair_high","kind":"stair","x":1510,"y":-100,"w":60,"h":8,"one_way":true},
     {"id":"stair_low","kind":"stair","x":1580,"y":-50,"w":60,"h":8,"one_way":true},
     {"id":"bunk_wall","kind":"divider","x":1840,"y":-180,"w":16,"h":80},
-    {"id":"block_above","kind":"mass","x":1840,"y":-600,"w":400,"h":420},
+    {"id":"wash_wall","kind":"divider","x":2520,"y":-180,"w":16,"h":76},
+    {"id":"block_above","kind":"mass","x":1840,"y":-600,"w":1216,"h":420},
     {"id":"roof","kind":"roof","x":376,"y":-600,"w":1464,"h":316},
-    {"id":"wall_right","kind":"outer_wall","x":2240,"y":-600,"w":40,"h":800}
+    {"id":"wall_right","kind":"outer_wall","x":3056,"y":-600,"w":40,"h":800}
   ],
   "checkpoints": [],
   "zones": [
     {"x":0,"name":"Cinder-Ward","sub":"Forty metres down","rain":true,"ambient":"756e99","music":"hub"},
     {"x":372,"name":"Subaru's","sub":"Noodles, always open","rain":false,"ambient":"a89499","music":""},
     {"x":890,"name":"The bunker","sub":"Home, for now","rain":false,"ambient":"9e8f9e","music":""},
-    {"x":1850,"name":"","sub":"","rain":false,"ambient":"9e8c94","music":""}
+    {"x":1850,"name":"","sub":"","rain":false,"ambient":"9e8c94","music":""},
+    {"x":2530,"name":"","sub":"","rain":false,"ambient":"949ea8","music":""}
   ]
 }

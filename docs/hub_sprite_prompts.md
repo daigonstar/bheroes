@@ -23,6 +23,8 @@ The game runs without any of them: stand-in textures, a grey silhouette for Suba
 
 | 13 | `map_icons` | 5 markers for the city map | `art_source/hub/map_icons.png` | `python3 tools/slice_hub.py` |
 | 14 | `map_wards` | 11 small ward pictures for the city map | `art_source/hub/map_wards.png` | `python3 tools/slice_hub.py` |
+| 15 | `hub_rooms` | 4 pictures for the barracks, washroom and hidden room | `art_source/hub/hub_rooms.png` | `python3 tools/slice_hub.py` |
+| 16 | `hub_props_2` | 14 loose props for those rooms | `art_source/hub/hub_props_2.png` | `python3 tools/slice_hub.py` |
 
 **Start with 4, `subaru`, and 12, `lantern`**: they're the most visible gaps. 10 and 11 can wait until Kuro and Volt join the crew.
 
@@ -413,6 +415,53 @@ RULES:
 ```
 
 Names: `ward_cinder_ward`, `ward_ward7`, `ward_dock19`, `ward_foundry`, `ward_ward3`, `ward_monorail`, `ward_temple`, `ward_archon_spire`, `ward_flooded_metro`, `ward_aqueduct`, `ward_old_vault`.
+
+## 15. `hub_rooms`: pictures for the barracks and washroom
+
+These go on the 3D walls, like sheet 2.
+
+Attach: your finished `hub_panels.png` if you have it, otherwise the `art_source/tilesets/cinder_ward/` street sheet.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sheet of flat front-view panels for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS of 2 separate pieces, left to right, with a wide empty transparent gap between all pieces. Keep each piece's width : height ratio as given:
+Row 1: 1 (12 : 5) an old public bathhouse mural painted across square wall tiles: a blue snow-capped mountain over a calm bay, one small orange sun, dark green pines at the left edge, four tiles missing and showing bare cement; 2 (15 : 11) a dark green chalk duty board in a timber frame, six rows of chalk marks that suggest names but aren't real letters, small coloured ticks in columns, five of the six rows neatly struck through in red.
+Row 2: 1 (8 : 5) a dark timber board, solid edge to edge, with twelve small instant photos pinned on it in two rows of six, each a simple dark head-and-shoulders silhouette against a different faded colour, no facial features; 2 (1 : 2) a hanging shower curtain, pale grey-green with vertical folds, a sparse pattern of small faded red flowers, brass rings along the top, a darker damp hem.
+
+RULES:
+- Fully transparent alpha background around the pieces.
+- Every piece is one flat, solid, upright rectangle seen from straight ahead: no perspective, no side faces, no shadow behind it.
+- Chunky, crisp pixel art, one pixel size across the sheet, hard edges, no glow or blur.
+- Lived-in and slightly grimy. No readable words, letters, numbers, logos, faces or labels.
+```
+
+Names, in reading order: `bath_mural`, `rota_board`, `runner_photos`, `shower_curtain`.
+
+## 16. `hub_props_2`: loose props for the new rooms
+
+Like sheet 3: drag them onto `Decor` in the scene. The last one is for the very front, so it's almost black.
+
+Attach: your finished `hub_props.png` if you have it, otherwise the `art_source/tilesets/cinder_ward/` street sheet.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art prop sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 3 HORIZONTAL ROWS (14 separate props), left to right, resting on one baseline per row:
+Row 1 (5 props): 1 a low wooden bathhouse stool; 2 a cedar bath bucket with one brass band and a cloth over the rim; 3 a neat pile of three folded towels, cream, crimson and navy; 4 a small yellow rubber duck with one chipped eye; 5 a pair of worn straw slippers.
+Row 2 (5 props): 1 a wicker laundry basket overflowing with dark clothes; 2 a stuffed canvas kit bag with a rolled blanket strapped on top; 3 a battered acoustic guitar standing upright, one string missing, a strip of orange tape on the body; 4 a scatter of playing cards and two tin mugs, wide and flat; 5 a small dented tin radio with a bent aerial.
+Row 3 (4 props): 1 a string mop standing in a steel pail; 2 a red metal fire bucket full of sand; 3 three stubby candles burning in glass jars, close together, small hard-edged flames; 4 the end of a steel bunk bed with a coat hung over it, near-black, almost a silhouette, dim warm edge light.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, gritty and lived-in: warm browns, tarnished brass, faded reds and near-black, with small touches of neon orange or cyan.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge.
+- Seen from the side at eye level, like a side-scrolling game, no perspective from above.
+- Every prop is one connected piece. No people, no text, numbers, labels, floors or ground shadows.
+```
+
+Names and heights in game pixels, in reading order: `bath_stool` (14), `bath_bucket` (16), `towel_pile` (18), `rubber_duck` (10), `slippers_pair` (8), `laundry_basket` (26), `kit_bag` (24), `guitar` (44), `card_game` (10), `tin_radio` (16), `mop_and_pail` (56), `fire_bucket` (20), `candle_jars` (14), `foreground_bunk` (60).
 
 ---
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"bunker_plans"
+title = "Shelter 9 Blueprint"
+location = "Bunker, Lift Landing"
+category = "Old Record"
+body = "CIVIL SHELTER 9. Room for two hundred, three levels, one lift. Someone has drawn a line through the whole sheet and stamped it STRUCK FROM REGISTER. Under the stamp, in newer ink: 'If it isn't on their maps, they can't knock. Keep it that way.'"
+accent = Color(0.45, 0.7, 1, 1)

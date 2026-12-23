@@ -465,7 +465,72 @@ def photo_wall():
     return a.im
 
 
+def rota_board():
+    """Names and nights. Most of the names are struck out."""
+    a = Art(45, 33, "3a4a42", 41)
+    a.noise(0.06, 0.4)
+    for x in (13, 21, 29, 37):
+        a.line([(x, 3), (x, 30)], "5a6c62")
+    for i in range(6):
+        y = 4 + i * 4 + i // 2
+        a.rect(2, y, 6 + a.r.randrange(5), 2, "d8dcc8")
+        for k in range(4):
+            if a.r.random() < 0.7:
+                a.rect(15 + k * 8, y, 3, 2, a.r.choice(("d8dcc8", "e0b050", "8fc0b0")))
+        if i not in (2,):
+            a.line([(1, y + 1), (43, y)], "c04a3a")
+    a.rect(0, 0, 45, 1, "7a5236")
+    a.rect(0, 32, 45, 1, "7a5236")
+    return a.im
+
+
+def shower_curtain():
+    a = Art(31, 62, "a8bcb6", 42)
+    for x in range(0, 31, 5):
+        a.rect(x, 0, 2, 62, "8ba29c")
+        a.rect(x + 3, 0, 1, 62, "c4d4ce")
+        a.rect(x + 1, 0, 2, 1, "d8b060")
+    for y in range(8, 58, 10):
+        for x in range(3 + (y // 10 % 2) * 5, 30, 10):
+            a.rect(x, y, 3, 3, "d0705a")
+            a.rect(x + 1, y + 1, 1, 1, "f0dca0")
+    a.rect(0, 57, 31, 5, "7f8f86")
+    return a.im
+
+
+def bath_mural():
+    """The painted mountain every old bathhouse has, with tiles missing."""
+    a = Art(108, 45, "7fb4c8", 43)
+    a.rect(0, 0, 108, 12, "9fc8d0")
+    a.d.polygon([(18, 34), (46, 9), (58, 9), (90, 34)], fill=(*rgb("4a6a94"), 255))
+    a.d.polygon([(39, 15), (46, 9), (58, 9), (66, 15), (60, 14), (56, 18), (50, 14), (45, 18)], fill=(*rgb("eef4f0"), 255))
+    a.rect(0, 33, 108, 12, "2f7a8c")
+    for i in range(16):
+        a.rect(a.r.randrange(100), 34 + a.r.randrange(10), a.r.randrange(4, 10), 1, "8fd0d0")
+    a.d.polygon([(0, 26), (12, 22), (24, 33), (0, 36)], fill=(*rgb("3a6a4a"), 255))
+    a.oval(82, 4, 10, 10, "e8704a")
+    for x in range(0, 108, 9):
+        a.line([(x, 0), (x, 44)], "5f93a6")
+    for y in range(0, 45, 9):
+        a.line([(0, y), (107, y)], "5f93a6")
+    for x, y in ((9, 0), (72, 27), (99, 36), (27, 36)):
+        a.rect(x + 1, y + 1, 8, 8, "6a6862")
+    return a.im
+
+
+def runner_photos():
+    a = Art(48, 30, "2e221e", 44)
+    for i in range(12):
+        x, y = 1 + (i % 6) * 8, 1 + (i // 6) * 15 + i % 2
+        a.rect(x, y, 7, 11, "e2d6b4")
+        a.rect(x + 1, y + 1, 5, 7, ("4a5a6a", "6a4a42", "4a6a54", "5c4a6a")[i % 4])
+        a.rect(x + 2, y + 2, 3, 3, ("c89a78", "a87a5a", "e0b898")[i % 3])
+        a.rect(x + 1, y + 5, 5, 3, "2a2630")
+    return a.im
+
+
 CARDS = {
+    "rota_board": rota_board, "shower_curtain": shower_curtain, "bath_mural": bath_mural, "runner_photos": runner_photos,
     "noren": noren, "menu_board": menu_board, "mission_wall": mission_wall,
     "shelf_bottles": lambda: shelf_goods(31, ("3f7a4c", "8a5a2a", "a03a3a", "2f6a7a", "c9a640", "d8d0b8")),
     "shelf_books": lambda: shelf_goods(32, ("6a2a2a", "2a4a6a", "4a5a2a", "a08040", "4a3050", "c0b090")),

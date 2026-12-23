@@ -31,7 +31,7 @@ is paused.
 | `ward7_oath_hall` | Ward-7: the Oath Hall | `scenes/areas/ward7_oath_hall.tscn` → `Stage/Areas/Area` → **Music** |
 | `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
-| `hub` | the bunker, every room | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
+| `hub` | the bunker, every room ([prompts](../hub_music_prompts.md)) | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
 The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and

@@ -84,6 +84,9 @@ func _process(delta: float) -> void:
 		door.update(Vector2(at.x, -at.y), delta)
 	for cover: SecretCover in $Secrets.get_children():
 		cover.update(hero.global_position + Vector2(0, -20), delta)
+		for s: HubStation in $Stations.get_children():
+			if cover.hides(s.global_position + Vector2(0, -20)):
+				s.modulate.a = 1.0 - cover.modulate.a  # no lights giving the secret away
 	_find_station()
 	if station and not _busy and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
 		use(station)
@@ -119,8 +122,7 @@ func use(s: HubStation) -> void:
 		_speaker.talk(true)
 	match s.action:
 		HubStation.Action.TALK:
-			_open_panel()
-			panel.talk(s.lines)
+			_talk_at(s)
 		HubStation.Action.SHOP:
 			_say_then(s.lines, open_shop)
 		HubStation.Action.MAP:
@@ -129,6 +131,30 @@ func use(s: HubStation) -> void:
 			rest()
 		HubStation.Action.TRAVEL:
 			travel(s.scene)
+
+
+## Talk, then whatever comes with it: a gift, or something to read.
+func _talk_at(s: HubStation) -> void:
+	_open_panel()
+	var lines := s.lines
+	if s.gift_ready():
+		lines = s.gift_lines
+		Party.give(s.gift_item)
+		Sfx.play(&"pickup")
+	elif s.gift_item != &"" and Party.owned.has(s.gift_item):
+		lines = s.done_lines
+	var entry := Party.get_lore(s.lore_id)
+	if entry == null:
+		panel.talk(lines)
+	elif lines.is_empty():
+		_read(entry)
+	else:
+		panel.talk(lines, _read.bind(entry))
+
+
+func _read(entry: LoreData) -> void:
+	Party.discover_lore(entry.id)
+	panel.talk(HubPanel.split_pages(entry.body), Callable(), entry.title)
 
 
 ## The pause menu would open on the same Esc / Start press that closes the
