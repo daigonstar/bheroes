@@ -10,7 +10,7 @@ What the City Centre still needs from you. The ward is playable now with stand-i
 | Chiyo, young Chiyo, Sakura as a child | 3 | simple drawn figures (`tools/make_centre_people.py`) |
 | Twelve passers-by | 12 small ones | the same |
 | Sixteen people with something to say | 16 small ones | the same |
-| Screens, shopfronts, signs and surfaces | 5 | drawn by `tools/make_centre_textures.py` |
+| The clinic cradle | 1 picture | drawn by `tools/make_centre_textures.py` |
 
 The buildings, lifts and gondola are 3D and need nothing.
 
@@ -202,90 +202,31 @@ Draw no stall, counter, wall or floor.
 
 ## Screens, shops, signs and surfaces
 
-These are the pictures on the 3D set. Each one in the game is a PNG in `assets/textures/centre/`. Send me a finished sheet and I'll slice it, or crop each piece yourself and save it over the PNG of the same name **at the same pixel size**. Nothing needs rebuilding.
+These are the pictures on the 3D set. Each one in the game is a PNG in `assets/textures/centre/`.
 
-Image tools often misspell words. If a sign comes out wrong, keep the picture and leave the words to me, or keep the one that is in the game.
+### One piece to redraw: the clinic cradle
 
-### Sheet 1: the big screens
-
-| File | Pixels |
-|---|---|
-| `screen_voss.png` | 176 x 100 |
-| `screen_cure.png` | 176 x 100 |
-| `screen_soda.png` | 176 x 100 |
-| `screen_fund.png` | 176 x 100 |
-| `screen_truth.png` | 176 x 100 |
-| `screen_wanted.png` | 176 x 100 |
+The first drawing was a baby in a hospital incubator. Everyone in these is a grown adult, one of them in the ward's saddest scene, so the simple stand-in is still in the game. Send this one on its own.
 
 ```text
-Create a 16:9 sheet of six 32-bit era pixel-art GIANT VIDEO BILLBOARD PICTURES for a glamorous cyberpunk city crossing (PlayStation 1 / Sega Saturn era). Flat, straight-on, each one a wide rectangle of exactly the same size (16:9), with clear transparent gaps. One consistent chunky pixel size, hard edges, faint horizontal scan lines, bright and glossy, no real brands.
+Create one 32-bit era pixel-art PROP for a cyberpunk city clinic (PlayStation 1 / Sega Saturn era), straight-on side view on a fully transparent background. One consistent chunky pixel size, hard edges, no soft glow, no words.
 
-EXACT LAYOUT: 2 ROWS of 3:
-Row 1: a calm, handsome, silver-haired technology founder in a high dark collar, facing the viewer like a saint, violet and pink rings behind the head, room for words on the right (screen_voss); a clean blue medical cross in a ring on pale cyan, room for words (screen_cure); a fizzing can of soda on orange and pink with bubbles (screen_soda).
-Row 2: a green and dark blue charity progress bar nearly full, with small hearts (screen_fund); dim security-camera footage of rows of people lying still in white beds under violet cables, room for words at the bottom (screen_truth); a red wanted screen with four dark head-and-shoulders silhouettes on white cards and a red band across the bottom (screen_wanted).
+A long, low white medical pod, 2 metres long and about waist high, like a sleek hospital bed, not an incubator. A GROWN ADULT with dark hair lies flat on their back inside it, head on the left, feet reaching the right end, asleep under a pale sheet with the shoulders showing. The head is small next to the long body. A low curved clear hood over the whole length, a pale blue stripe along the side, a small green status light, short solid legs, no wheels. The whole pod is about twice as wide as it is tall.
 ```
 
-### Sheet 2: shopfronts
+### Sheets 1 to 4: screens, shopfronts, props and gardens (done)
 
-| File | Pixels |
-|---|---|
-| `shop_clothes.png` | 112 x 62 |
-| `shop_cafe.png` | 112 x 62 |
-| `shop_screens.png` | 112 x 62 |
-| `shop_sweets.png` | 112 x 62 |
-| `clinic_doors.png` | 64 x 54 |
-| `reception.png` | 120 x 26 |
+Robb painted all four on 23 December 2026. They are `screens_sheet.png`, `shopfronts_sheet.png`, `props_sheet.png` and `gardens_sheet.png` in `art_source/tilesets/centre/`, and `tools/slice_centre_props.py` cuts them up. What it changes on the way:
 
-```text
-Create a 16:9 sheet of 32-bit era pixel-art SHOPFRONTS for a rich, spotless cyberpunk shopping street at night (PlayStation 1 / Sega Saturn era). Straight-on side views, transparent background, clear gaps, one consistent chunky pixel size, hard edges, warm light inside the windows, no real brands. A door in them is a little taller than a person.
+- The words on the screens are added by the script, in the game's own fonts.
+- Voss's hair is darkened to charcoal streaked with silver, to match his portrait in `references/lodestone-beacon/games/portraits/voss.png`.
+- The ground line under the shopfronts is cut off, and so is the red brick behind the posters.
+- The clinic doors are saved twice: `clinic_doors`, and `glass_doors` without the crosses, for the arcade and the gardens.
+- The reception desk is one end of the painted desk and its mirror image, without the room behind it.
 
-EXACT LAYOUT: 2 ROWS of 3:
-Row 1: fashion shop with three mannequins behind glass, plum sign band (shop_clothes); cafe with two people at a window bar, hanging lamps, brown sign band (shop_cafe); electronics shop with a wall of small coloured displays, blue sign band (shop_screens).
-Row 2: sweet shop with shelves of jars, raspberry sign band (shop_sweets); wide frosted blue automatic clinic doors in a white frame (clinic_doors); long white clinic reception desk with a pale blue stripe (reception).
-```
+To change a piece, repaint it on its sheet and run `python3 tools/slice_centre_props.py` (needs `pip install pillow numpy scipy`). If you change a piece's size in that script, rebuild the 3D too: [the ward's guide](dev/city-centre.md) says how.
 
-### Sheet 3: the arcade, the lanes and the clinic
-
-| File | Pixels |
-|---|---|
-| `claw_pink.png` | 28 x 44 |
-| `claw_blue.png` | 28 x 44 |
-| `cabinet_a.png` | 24 x 40 |
-| `cabinet_b.png` | 24 x 40 |
-| `cabinet_c.png` | 24 x 40 |
-| `capsule_machines.png` | 48 x 36 |
-| `pawn_shelves.png` | 72 x 48 |
-| `missing_posters.png` | 64 x 44 |
-| `cradle.png` | 56 x 42 |
-| `line_spool.png` | 30 x 26 |
-
-```text
-Create a 16:9 sheet of 32-bit era pixel-art PROPS for a cyberpunk city (PlayStation 1 / Sega Saturn era), straight-on side views on a fully transparent background, each separate with generous empty space. One consistent chunky pixel size, hard edges, no soft glow, no readable words, no real brands.
-
-EXACT LAYOUT: 2 ROWS of 5:
-Row 1: pink claw machine full of plush bears (claw_pink); the same machine in blue (claw_blue); three different upright arcade cabinets seen from the front, purple, red and teal (cabinet_a, cabinet_b, cabinet_c).
-Row 2: a wall of six round capsule-toy machines (capsule_machines); pawnshop shelves crowded with clocks, a violin, a tea set and lamps (pawn_shelves); a patch of brick wall covered with overlapping paper posters of faces (missing_posters); a white hospital cradle with a curved clear hood and a person asleep under a sheet, seen from the side (cradle); a steel spool wound with thick violet cable (line_spool).
-```
-
-### Sheet 4: gardens and trees
-
-| File | Pixels |
-|---|---|
-| `tree_lights.png` | 56 x 84 |
-| `plum_tree.png` | 56 x 84 |
-| `planter.png` | 48 x 24 |
-| `hedge.png` | 64 x 32 |
-| `garden_house.png` | 160 x 76 |
-| `stone_lantern.png` | 22 x 36 |
-| `bench.png` | 52 x 20 |
-
-```text
-Create a 16:9 sheet of 32-bit era pixel-art GARDEN PIECES (PlayStation 1 / Sega Saturn era), straight-on side views on a fully transparent background, each separate with generous empty space. One consistent chunky pixel size, hard edges, no soft glow.
-
-EXACT LAYOUT: 2 ROWS:
-Row 1 (4): a full round city tree threaded with tiny warm lights (tree_lights); an old plum tree in full pink blossom, bent trunk (plum_tree); a long dark planter with low clipped shrubs (planter); a stone garden lantern, lit (stone_lantern).
-Row 2 (3): a long, wealthy traditional Japanese house wall with paper screens glowing amber and a deep tiled eave (garden_house); a seamless square of clipped dark green hedge (hedge); a slatted wooden city bench (bench).
-```
+Still stand-ins: the tall signs, the name signs, the back doors, the train, the cradle.
 
 ### Sheet 5: surfaces (done)
 

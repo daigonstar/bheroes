@@ -174,8 +174,9 @@ build scripts, floor tops use the darker `FOOTING` colour for that reason.
 ## Still to make
 
 - Art: every person is a simple stand-in from `tools/make_centre_people.py`, and
-  the signs, shops and screens come from `tools/make_centre_textures.py`. The
-  walls, floors and towers are Robb's, sliced from one sheet by
-  `tools/slice_centre_surfaces.py`.
+  the signs, back doors, train and clinic cradle come from
+  `tools/make_centre_textures.py`. The walls, floors and towers are Robb's,
+  sliced by `tools/slice_centre_surfaces.py`, and so are the screens, shopfronts,
+  machines and garden pieces, sliced by `tools/slice_centre_props.py`.
   Prompts: [centre_art_prompts.md](../centre_art_prompts.md).
 - Music: all thirteen tracks. Prompts: [centre_music_prompts.md](../centre_music_prompts.md).

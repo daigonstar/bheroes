@@ -87,12 +87,12 @@ def dress(b, layout):
         door(b, "door_service", door_x(d, BACK - 0.35, WIDTH), 0.0, BACK - 0.35, WARM)
     # Rei's wall.
     for x in (6.6, 10.0, 13.2):
-        place(b, "missing_posters", x, 0.35, BACK - 0.32, col=(0.6, 0.58, 0.56))
+        place(b, "missing_posters", x, 0.75, BACK - 0.32, col=(0.6, 0.58, 0.56))
     # The pawnshop, open to the lane.
     b.box(27.6, 37.4, 1.9, 2.1, 0.0, 6.6, (0.3, 0.22, 0.2), "tex_wood")
-    for x in (29.6, 33.4):
+    for x in (28.9, 31.6, 34.3):
         place(b, "pawn_shelves", x, 0.0, 1.6, col=(0.6, 0.56, 0.54))
-        place(b, "pawn_shelves", x, 2.5, 1.6, col=(0.5, 0.47, 0.46))
+        place(b, "pawn_shelves", x, 2.95, 1.6, col=(0.5, 0.47, 0.46))
     glow_card(b, "blade_pawn", 36.6, 1.2, 1.4, GOLD, 4.5, 1.0)
     for x in (30.0, 34.6):
         b.lamp(x, 0.0, 3.2, GOLD, 5.5, 1.3)

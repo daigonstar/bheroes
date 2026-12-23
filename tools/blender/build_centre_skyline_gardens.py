@@ -72,7 +72,7 @@ def dress(b, layout):
             if z == GALLERY and x > 28.0 or z == GALA and x < 13.0:
                 continue
             b.lamp(x, -0.6, z + 2.2, (WARM, WHITE)[i % 2], 5.5, 0.9)
-    door(b, "clinic_doors", door_x(layout["doors"][0], BACK - 0.12, WIDTH), 0.0, BACK - 0.12, GOLD)
+    door(b, "glass_doors", door_x(layout["doors"][0], BACK - 0.12, WIDTH), 0.0, BACK - 0.12, GOLD)
     glow_card(b, "sign_gardens", 9.4, 3.2, BACK - 0.3, GOLD, 5.0, 0.9)
     for x in (8.0, 16.6, 25.4):
         place(b, "planter", x, 0.0, 2.4, col=CARD)

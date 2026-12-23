@@ -23,7 +23,10 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_ward7_textures as base  # noqa: E402
 from make_ward7_textures import noise, rgb, shade, surface  # noqa: E402
-from slice_centre_surfaces import TILES as PAINTED  # noqa: E402
+from slice_centre_props import PIECES as CARDS  # noqa: E402
+from slice_centre_surfaces import TILES as SURFACES  # noqa: E402
+
+PAINTED = {*CARDS, *SURFACES, "glass_doors"}
 
 ROOT = base.ROOT
 OUT = base.OUT = ROOT / "assets/textures/centre"
@@ -31,7 +34,7 @@ PIECES = base.PIECES = {}
 
 
 def save(name, img, colours=32):
-    """Save a stand-in, unless Robb's painted one is there (slice_centre_surfaces.py)."""
+    """Save a stand-in, unless Robb's painted one is there (slice_centre_surfaces.py, slice_centre_props.py)."""
     if name in PAINTED and (OUT / f"{name}.png").exists():
         w, h = Image.open(OUT / f"{name}.png").size
         PIECES[name] = {"size": [w * 2, h * 2]}
@@ -814,6 +817,7 @@ def main():
     flat_sign("sign_recovery", "RECOVERY", "2a6ab0", "eaf6ff")
     skies()
     (OUT / "centre_sky.tres").write_text((ROOT / "assets/textures/ward7/ward7_sky.tres").read_text().replace("ward7", "centre"))
+    save("glass_doors", None)
     (OUT / "pieces.json").write_text(json.dumps(PIECES, indent=1) + "\n")
     print(f"{len(PIECES)} textures in {OUT.relative_to(ROOT)}")
 

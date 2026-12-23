@@ -342,7 +342,7 @@ def dress_crossing(b, layout):
     for x, z, y, piece in ((36.0, 1.2, 23.6, "shop_cafe"), (56.0, 0.0, 22.8, "shop_screens"), (66.0, 0.0, 19.8, "shop_clothes")):
         place(b, piece, x, z, y, col=(0.7, 0.7, 0.74))
     # Trees with lights in them, along the kerb.
-    for x in (34.8, 53.6):
+    for x in (39.2, 53.6):
         place(b, "tree_lights", x, 0.0, 3.2, col=(0.66, 0.68, 0.6))
         b.lamp(x, 1.8, 2.8, GOLD, 4.5, 0.8)
 
@@ -353,11 +353,11 @@ def shopfronts(b, layout):
     b.box(56.0, 107.5, y, y + 8.0, 0.0, 12.6, PALE, "tex_pale_stone")
     for i, (x0, x1, top, tex) in enumerate(((56.0, 68.0, 16.5, "tower_blue"), (68.0, 80.0, 13.6, "tower_violet"),
                                             (80.0, 96.0, 19.0, "tower_white"), (96.0, 107.5, 22.0, "tower_blue"))):
-        b.box(x0, x1, y - 0.05, y + 9.0, 3.85, top, DUSK, "tex_" + tex)
+        b.box(x0, x1, y - 0.05, y + 9.0, 4.75, top, DUSK, "tex_" + tex)
         b.box(x0 - 0.1, x1 + 0.1, y - 0.2, y + 9.0, top, top + 0.35, PALE, "tex_pale_stone")
         b.box(x0, x1, y - 0.26, y - 0.2, top + 0.1, top + 0.22, hexcol((CYAN, PINK, BLUE, GOLD)[i]), "neon")
-        b.box(x0, x1, y - 0.14, y - 0.05, 3.8, 4.0, CLEAN, "tex_pale_stone")
-        b.box(x0, x1, y - 0.2, y - 0.14, 3.86, 3.94, hexcol((WARM, PINK, CYAN, GOLD)[i]), "neon")
+        b.box(x0, x1, y - 0.14, y - 0.05, 4.7, 4.9, CLEAN, "tex_pale_stone")
+        b.box(x0, x1, y - 0.2, y - 0.14, 4.76, 4.84, hexcol((WARM, PINK, CYAN, GOLD)[i]), "neon")
         for k in range(3):
             b.lamp(x0 + (k + 0.5) * (x1 - x0) / 3, y - 1.6, 6.2 + k, (BLUE, PINK, WHITE)[(i + k) % 3], 6.5, 0.9)
     doors = {d["id"]: X(d["x"]) for d in layout["doors"]}
@@ -366,9 +366,9 @@ def shopfronts(b, layout):
     w = cw.piece_size("shop_cafe")[0] * cw.TEXEL_M * depth_scale(y - 0.1)
     x, i = 59.4, 0
     while x < 107.0:
-        near = [d for d in doors.values() if abs(d - x) < w / 2 + 0.9]
+        near = [d for d in doors.values() if abs(d - x) < w / 2 + 1.5]
         if near:
-            x = max(near) + w / 2 + 0.95
+            x = max(near) + w / 2 + 1.55
         if x + w / 2 > 107.4:
             break
         place(b, shop[i % 4], x, 0.0, y - 0.1, col=(0.74, 0.74, 0.78))
@@ -377,9 +377,9 @@ def shopfronts(b, layout):
         i += 1
     door(b, "door_service", doors["station_stairs"], 0.0, y - 0.1, WHITE)
     sign(b, "sign_station", doors["station_stairs"], 4.15, y - 0.25, WHITE)
-    door(b, "clinic_doors", doors["arcade_door"], 0.0, y - 0.1, PINK)
+    door(b, "glass_doors", doors["arcade_door"], 0.0, y - 0.1, PINK)
     sign(b, "sign_arcade", doors["arcade_door"], 4.15, y - 0.25, PINK)
-    door(b, "clinic_doors", doors["gardens_door"], 0.0, y - 0.1, GOLD)
+    door(b, "glass_doors", doors["gardens_door"], 0.0, y - 0.1, GOLD)
     sign(b, "sign_gardens", doors["gardens_door"], 4.15, y - 0.25, GOLD)
     # The arcade's second-floor windows, over the footbridge. One is open.
     bridge, wx = Z(-262), doors["arcade_window"]
@@ -445,7 +445,7 @@ def dress_plaza(b, layout):
     b.box(110.0, 129.0, y - 0.1, y, 0.0, 5.0, CLINIC, "tex_clinic_tile")
     for x in (113.0, 126.0):
         door(b, "clinic_doors", x, 0.0, y - 0.2, CYAN)
-    sign(b, "sign_clinic", 119.5, 6.4, y - 0.2, CYAN)
+    sign(b, "sign_clinic", 119.5, 7.5, y - 0.2, CYAN)
     screen(b, "screen_fund", 119.5, 9.8, y - 0.8, CYAN, 1.6)
     for x in (109.6, 116.2, 123.0, 128.4):
         place(b, "tree_lights", x, 0.0, 5.6, col=(0.62, 0.64, 0.58))
