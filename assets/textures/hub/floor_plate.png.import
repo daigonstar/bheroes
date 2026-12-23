@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5i315tve8n2r"
-path="res://.godot/imported/plaster.png-09ed3315dc6f5dbb9b10ef21f412905c.ctex"
+uid="uid://da6dhxf7ds5mc"
+path="res://.godot/imported/floor_plate.png-f223ed73a358e89ad0ddcb2c5f42069a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/hub/plaster.png"
-dest_files=["res://.godot/imported/plaster.png-09ed3315dc6f5dbb9b10ef21f412905c.ctex"]
+source_file="res://assets/textures/hub/floor_plate.png"
+dest_files=["res://.godot/imported/floor_plate.png-f223ed73a358e89ad0ddcb2c5f42069a.ctex"]
 
 [params]
 

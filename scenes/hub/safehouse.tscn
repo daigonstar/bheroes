@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/safehouse_hub.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2"]
@@ -16,15 +16,17 @@
 [ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_door.gd" id="15"]
 [ext_resource type="Script" path="res://scripts/world/hub/secret_cover.gd" id="16"]
-[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/brick.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/textures/hub/rock.png" id="17"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://assets/3d/hub/kit/fan_blades.glb" id="19"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_spinner.gd" id="20"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
-background_color = Color(0.05, 0.042, 0.085, 1)
+background_color = Color(0.03, 0.028, 0.045, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.56, 0.45, 0.5, 1)
-ambient_light_energy = 1.2
+ambient_light_color = Color(0.48, 0.48, 0.52, 1)
+ambient_light_energy = 1.7
 fog_enabled = true
 fog_light_color = Color(0.2, 0.16, 0.3, 1)
 fog_density = 0.008
@@ -71,17 +73,27 @@ own_textures = "res://assets/textures/hub"
 
 [node name="Mesh" parent="Set3D/Doors/ShelfDoor/Model" instance=ExtResource("4")]
 
+[node name="AirShaftFan" type="Node3D" parent="Set3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.3, 4.8, -4.15)
+script = ExtResource("20")
+
+[node name="Model" type="Node3D" parent="Set3D/AirShaftFan"]
+script = ExtResource("2")
+own_textures = "res://assets/textures/hub"
+
+[node name="Mesh" parent="Set3D/AirShaftFan/Model" instance=ExtResource("19")]
+
 [node name="Ambient" type="CanvasModulate" parent="."]
 
 [node name="Rain" type="CPUParticles2D" parent="."]
 z_index = 5
-position = Vector2(200, -330)
-amount = 130
+position = Vector2(168, -330)
+amount = 34
 lifetime = 0.62
 preprocess = 1.0
 emission_shape = 3
-emission_rect_extents = Vector2(190, 10)
-direction = Vector2(-0.1, 1)
+emission_rect_extents = Vector2(34, 10)
+direction = Vector2(0, 1)
 spread = 1.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 560.0
@@ -107,6 +119,18 @@ position = Vector2(360, -600)
 script = ExtResource("10")
 size = Vector2(16, 500)
 kind = "divider"
+
+[node name="LandingRoofLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -600)
+script = ExtResource("10")
+size = Vector2(124, 390)
+kind = "mass"
+
+[node name="LandingRoofRight" type="StaticBody2D" parent="Level"]
+position = Vector2(212, -600)
+script = ExtResource("10")
+size = Vector2(148, 390)
+kind = "mass"
 
 [node name="CrawlspaceFloor" type="StaticBody2D" parent="Level"]
 position = Vector2(376, -190)
@@ -187,11 +211,11 @@ size = Vector2(2240, 360)
 
 [node name="Zones" type="Node2D" parent="Stage"]
 
-[node name="BackAlley" type="Node2D" parent="Stage/Zones"]
+[node name="LiftLanding" type="Node2D" parent="Stage/Zones"]
 position = Vector2(0, -120)
 script = ExtResource("12")
 title = "Cinder-Ward"
-subtitle = "Behind the noodle shop"
+subtitle = "Forty metres down"
 rain = true
 ambient = Color(0.46, 0.43, 0.6, 1)
 music = &"hub"
@@ -199,15 +223,15 @@ music = &"hub"
 [node name="NoodleBar" type="Node2D" parent="Stage/Zones"]
 position = Vector2(372, -120)
 script = ExtResource("12")
-title = ""
-subtitle = ""
+title = "Subaru's"
+subtitle = "Noodles, always open"
 rain = false
 ambient = Color(0.66, 0.58, 0.6, 1)
 
-[node name="Safehouse" type="Node2D" parent="Stage/Zones"]
+[node name="Commons" type="Node2D" parent="Stage/Zones"]
 position = Vector2(890, -120)
 script = ExtResource("12")
-title = "The safehouse"
+title = "The bunker"
 subtitle = "Home, for now"
 rain = false
 ambient = Color(0.62, 0.56, 0.62, 1)
@@ -232,15 +256,15 @@ prompt_height = 88.0
 lines = PackedStringArray()
 scene = "res://scenes/levels/cinder_ward.tscn"
 
-[node name="Owner" type="Area2D" parent="Stations"]
+[node name="Subaru" type="Area2D" parent="Stations"]
 position = Vector2(590, 0)
 script = ExtResource("13")
 action = 1
 prompt = "Buy"
 size = Vector2(130, 60)
 prompt_height = 88.0
-lines = PackedStringArray("Owner: You're dripping on my floor again. Sit. Eat something hot.", "Owner: And stock up before you go back out there.")
-speaker = NodePath("../../People/ShopOwner")
+lines = PackedStringArray("Subaru: You're dripping on my floor again. Sit. Eat something hot.", "Subaru: And stock up before you go back out there.")
+speaker = NodePath("../../People/Subaru")
 
 [node name="MissionBoard" type="Area2D" parent="Stations"]
 position = Vector2(1050, 0)
@@ -315,14 +339,14 @@ action = 0
 prompt = "Look"
 size = Vector2(60, 60)
 prompt_height = 88.0
-lines = PackedStringArray("Welded shut. Water knocks on the other side.", "Someone painted METRO on it, then painted over it.")
+lines = PackedStringArray("Locked from the inside. Air moves behind it.", "Whoever built this place built it deeper than it looks.")
 
 [node name="People" type="Node2D" parent="."]
 
-[node name="ShopOwner" type="Node2D" parent="People"]
+[node name="Subaru" type="Node2D" parent="People"]
 position = Vector2(640, 0)
 script = ExtResource("14")
-sheet_id = &"noodle_owner"
+sheet_id = &"subaru"
 depth = 2.2
 tint = Color(1.0, 0.88, 0.76, 1)
 
@@ -362,6 +386,7 @@ position = Vector2(110, 0)
 position = Vector2(376, -300)
 script = ExtResource("16")
 size = Vector2(504, 110)
+shade = Color(0.36, 0.3, 0.34, 1)
 texture = ExtResource("17")
 
 [node name="Camera" type="Camera2D" parent="."]

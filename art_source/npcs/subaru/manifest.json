@@ -1,6 +1,6 @@
 {
-  "id": "noodle_owner",
-  "output": "assets/npcs/noodle_owner",
+  "id": "subaru",
+  "output": "assets/npcs/subaru",
   "cell": [
     120,
     96
@@ -13,7 +13,7 @@
   "colours": 32,
   "sheets": [
     {
-      "file": "noodle_owner.png",
+      "file": "subaru.png",
       "ref": [
         0,
         0

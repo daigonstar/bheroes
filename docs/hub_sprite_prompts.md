@@ -1,26 +1,26 @@
-# Safehouse hub: sprite and texture prompts (Nano Banana 3)
+# Bunker hub: sprite and texture prompts (Nano Banana 3)
 
-Everything 2D the first hub needs: `scenes/hub/safehouse.tscn`, Renji's safehouse behind the Cinder-Ward noodle shop. The rooms and furniture are already 3D models. These sheets put your art **on** them (1 and 2), **in front** of them (3), and **people** in them (4 to 11).
+Everything 2D the first hub needs: `scenes/hub/safehouse.tscn`, the crew's underground bunker below Cinder-Ward, with Subaru's noodle shop inside it. The rooms and furniture are already 3D models. These sheets put your art **on** them (1 and 2), **in front** of them (3), and **people** in them (4 to 11).
 
-The game runs without any of them: stand-in textures, a grey silhouette for the owner, and Renji and Sakura borrow a pose from their fighting sheets.
+The game runs without any of them: stand-in textures, a grey silhouette for Subaru, and Renji and Sakura borrow a pose from their fighting sheets.
 
 ## What to make, in order
 
 | # | Sheet | What it is | Save as | Then run |
 |---|---|---|---|---|
-| 1 | `hub_surfaces` | 9 tiling textures | `art_source/hub/hub_surfaces.png` | `python3 tools/slice_hub.py` |
+| 1 | `hub_surfaces` | 11 tiling textures | `art_source/hub/hub_surfaces.png` | `python3 tools/slice_hub.py` |
 | 2 | `hub_panels` | 18 pictures on the furniture | `art_source/hub/hub_panels.png` | `python3 tools/slice_hub.py` |
 | 3 | `hub_props` | 18 loose 2D props | `art_source/hub/hub_props.png` | `python3 tools/slice_hub.py` |
-| 4 | `noodle_owner` | Noodle shop owner, 68 px, 34 frames (the counter; sells supplies) | `art_source/npcs/noodle_owner/noodle_owner.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/noodle_owner/manifest.json` |
+| 4 | `subaru` | Subaru, who runs the noodle shop, 68 px, 34 frames (the counter; sells supplies) | `art_source/npcs/subaru/subaru.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/subaru/manifest.json` |
 | 5 | `sakura_hub` | Sakura at home, 68 px, 34 frames (the sofa, whenever someone else leads) | `art_source/npcs/sakura_hub/sakura_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/sakura_hub/manifest.json` |
 | 6 | `renji_hub` | Renji at home, 72 px, 30 frames (under the loft, whenever someone else leads) | `art_source/npcs/renji_hub/renji_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/renji_hub/manifest.json` |
 | 7 | `old_regular` | Old regular, 60 px, 24 frames (a bar stool) | `art_source/npcs/old_regular/old_regular.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/old_regular/manifest.json` |
-| 8 | `courier` | Night courier, 64 px, 24 frames (the back alley) | `art_source/npcs/courier/courier.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/courier/manifest.json` |
+| 8 | `courier` | Night courier, 64 px, 24 frames (the lift landing) | `art_source/npcs/courier/courier.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/courier/manifest.json` |
 | 9 | `stray_cat` | Stray cat, 16 px at the shoulder, 30 frames (anywhere; it's a cat) | `art_source/npcs/stray_cat/stray_cat.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/stray_cat/manifest.json` |
 | 10 | `kuro_hub` | Kuro at home, 70 px, 24 frames (joins after Episode 2) | `art_source/npcs/kuro_hub/kuro_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/kuro_hub/manifest.json` |
 | 11 | `volt_hub` | Volt at home, 68 px, 26 frames (joins after Episode 2) | `art_source/npcs/volt_hub/volt_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/volt_hub/manifest.json` |
 
-**Start with 4, `noodle_owner`**: it's the most visible gap. 10 and 11 can wait until Kuro and Volt join the crew.
+**Start with 4, `subaru`**: it's the most visible gap. 10 and 11 can wait until Kuro and Volt join the crew.
 
 ## How to run them
 
@@ -35,30 +35,30 @@ The game runs without any of them: stand-in textures, a grey silhouette for the 
 
 ## 1. `hub_surfaces`: tiling textures
 
-Attach: `art_source/tilesets/cinder_ward/street_sheet.png` (for pixel size and mood).
+Attach: `art_source/tilesets/cinder_ward/` street sheet (for pixel size and mood).
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art texture sheet of seamless tiling materials for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
 
-EXACT LAYOUT: 3 ROWS of 3 equal SQUARE swatches (9 in total), left to right, with a wide empty transparent gap between all swatches:
-Row 1: 1 warm worn timber floorboards running left to right, staggered joints, a few nail heads, one darker board; 2 dark stained wall panelling, narrow upright boards, scuffed; 3 woven straw tatami mat, fine even weave, slightly faded, no border.
-Row 2: 1 old cream plaster, a few hairline cracks and stains, very even overall; 2 small square glazed kitchen tiles, pale green-grey, dark grout, a few chipped; 3 worn crimson rug with a simple repeating geometric border-free pattern in ochre and navy.
-Row 3: 1 patched indigo quilt, small squares with sashiko-style white stitching; 2 cracked oxblood sofa leather, subtle creases; 3 brushed steel sheet with faint horizontal scratches and sparse rivets.
+EXACT LAYOUT: 3 ROWS of equal SQUARE swatches, 4 + 4 + 3 (11 in total), left to right, with a wide empty transparent gap between all swatches:
+Row 1: 1 old poured bunker concrete, grey-green, two tall panels with thin form lines, small round form holes and a few rust runs; 2 dark layered bedrock cut through sideways, broken brown-grey strata, a few lighter stones; 3 worn steel tread plate with a small raised diamond pattern, scuffed shiny in places; 4 brushed steel sheet with faint horizontal scratches and sparse rivets.
+Row 2: 1 warm worn timber boards running left to right, staggered joints, a few nail heads, one darker board; 2 dark stained wall panelling, narrow upright boards, scuffed; 3 woven straw tatami mat, fine even weave, slightly faded, no border; 4 small square glazed kitchen tiles, pale green-grey, dark grout, a few chipped.
+Row 3: 1 worn crimson rug with a simple repeating geometric border-free pattern in ochre and navy; 2 patched indigo quilt, small squares with sashiko-style white stitching; 3 cracked oxblood sofa leather, subtle creases.
 
 RULES:
 - Fully transparent alpha background around the swatches.
 - Every swatch is a perfect square filled edge to edge with ONE material, seen flat from straight ahead, no perspective.
 - Every swatch tiles seamlessly: its left edge continues into its right edge and its top into its bottom.
 - Even lighting: no shadows, highlights, vignettes or gradients across a swatch (the game lights them).
-- Chunky, crisp pixel art, about 40 x 40 large pixels per swatch, same pixel size on all nine. No blur.
+- Chunky, crisp pixel art, about 40 x 40 large pixels per swatch, same pixel size on all of them. No blur.
 - Mid-tone, slightly desaturated colours. No text, numbers, labels, borders or frames.
 ```
 
-Names the slicer gives them, in reading order: `planks`, `planks_dark`, `tatami`, `plaster`, `wall_tiles`, `rug`, `quilt`, `leather`, `steel`.
+Names the slicer gives them, in reading order: `bunker_wall`, `rock`, `floor_plate`, `steel`, `planks`, `planks_dark`, `tatami`, `wall_tiles`, `rug`, `quilt`, `leather`.
 
 ## 2. `hub_panels`: pictures on the furniture
 
-Attach: `art_source/tilesets/cinder_ward/street_sheet.png`.
+Attach: `art_source/tilesets/cinder_ward/` street sheet.
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art sheet of flat front-view panels, signs and screens for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
@@ -82,7 +82,7 @@ Names, in reading order: `noren`, `menu_board`, `mission_wall`, `shelf_bottles`,
 
 These sit in front of the 3D rooms, by the hero or closer to the camera. The last row is for the very front, so it's almost black.
 
-Attach: `art_source/tilesets/cinder_ward/street_sheet.png`.
+Attach: `art_source/tilesets/cinder_ward/` street sheet.
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art prop sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
@@ -91,7 +91,7 @@ EXACT LAYOUT: 4 HORIZONTAL ROWS (18 separate props), left to right, resting on o
 Row 1 (5 props): 1 a neat stack of three red noodle bowls; 2 a small tray with soy bottle, chilli jar and chopsticks; 3 a short rail with four ladles and a strainer hanging from it; 4 two stacked bamboo steamer baskets; 5 a chipped ceramic beckoning cat.
 Row 2 (5 props): 1 a flat square indigo floor cushion; 2 a small leaning pile of empty takeout boxes; 3 a pair of muddy black boots, one fallen over; 4 a dented metal bin holding three wet umbrellas; 5 an open grey equipment case with cables spilling out.
 Row 3 (5 props): 1 a stubborn leafy plant in a paint tin; 2 a trailing plant in a hanging tin, seen from the front with its cord; 3 a crooked standing lamp with a warm paper shade; 4 a taped-up heavy bag on a short chain; 5 a loose coil of thick black cable.
-Row 4 (3 props): 1 a long horizontal run of near-black pipes and valves, about 4 times wider than tall, almost a silhouette; 2 a near-black stack of crates and sacks, almost a silhouette, dim warm edge light; 3 a long near-black timber beam with a hanging cloth, about 5 times wider than tall, almost a silhouette.
+Row 4 (3 props): 1 a long horizontal run of near-black pipes and valves, about 4 times wider than tall, almost a silhouette; 2 a near-black stack of crates and sacks, almost a silhouette, dim warm edge light; 3 a long near-black steel girder with a loop of cable hanging off it, about 5 times wider than tall, almost a silhouette.
 
 BACKGROUND AND TECHNICAL RULES:
 - Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
@@ -106,16 +106,16 @@ Names and heights in game pixels, in reading order: `counter_bowls` (24), `sauce
 
 ---
 
-## 4. `noodle_owner`: Noodle shop owner
+## 4. `subaru`: Subaru, who runs the noodle shop
 
-They stand behind the counter, so the game hides them below the waist, but draw the whole body. They have no name yet in the story: that's yours to pick. Their lines are on `Stations/Owner` in the scene.
+They stand behind the counter, so the game hides them below the waist, but draw the whole body. Their lines are on `Stations/Subaru` in the scene. Their age and look here are my guess, so change the CHARACTER paragraph if you see them differently.
 
 Attach: `art_source/heroes/renji/renji_01_locomotion.png` (for pixel size and shading only).
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
 
-CHARACTER: the owner of a back-street noodle shop, a sturdy, unhurried person in their sixties who has seen everything twice. Grey hair tied up under a faded indigo headband, deep laugh lines, rolled sleeves over strong forearms with old burn scars, a cream work shirt, a long dark-indigo apron with a flour handprint, a checked towel over one shoulder. No weapons, no armour, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+CHARACTER: Subaru, who runs the noodle shop inside an underground bunker, a sturdy, unhurried person in their sixties who has seen everything twice. Grey hair tied up under a faded indigo headband, deep laugh lines, rolled sleeves over strong forearms with old burn scars, a cream work shirt, a long dark-indigo apron with a flour handprint, a checked towel over one shoulder. No weapons, no armour, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
 
 EXACT LAYOUT: 5 HORIZONTAL ROWS (34 sprites), left to right:
 Row 1 - idle, looping (6): standing relaxed, hands resting at waist height as if on a counter, slow breathing, one blink on frame 5. Frame 1 is a plain upright standing pose.
@@ -198,7 +198,7 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## 7. `old_regular`: Old regular
 
-Attach: your finished `noodle_owner.png`.
+Attach: your finished `subaru.png`.
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
@@ -225,7 +225,7 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## 8. `courier`: Night courier
 
-Attach: your finished `noodle_owner.png`.
+Attach: your finished `subaru.png`.
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
@@ -340,6 +340,6 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## Not in this list, on purpose
 
-- **Lantern, the med-bay and Volt's lab** belong to the bunker, which opens in Episode 7.
+- **Lantern, the med-bay and Volt's lab** belong to the bunker's inner levels, behind the locked hatch, which open in Episode 7.
 - **Ignis** keeps to the docks and **Astrella** only visits, so neither has a spot here.
 - **Dialogue portraits, menu and shop frames** are already in `docs/ui_art_prompts.md`.

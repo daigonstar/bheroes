@@ -20,7 +20,7 @@ is paused.
 | `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
 | `boss_escort` | Archon Escort fight; the zone's track comes back when it ends or resets | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
-| `hub` | the safehouse, every room | `scenes/hub/safehouse.tscn` → `Stage/Zones/BackAlley` → **Music** |
+| `hub` | the bunker, every room | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
 The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and

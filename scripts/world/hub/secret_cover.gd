@@ -1,7 +1,7 @@
 @tool
 class_name SecretCover
 extends Node2D
-## A false wall over a hidden space. It looks like plain brick until the hero
+## A false wall over a hidden space. It looks like plain rock until the hero
 ## is inside it, then fades out; it fades back when they leave.
 
 @export var size := Vector2(200, 100):
@@ -14,6 +14,9 @@ extends Node2D
 
 func _ready() -> void:
 	z_index = 30
+	var flat := CanvasItemMaterial.new()  # lamps behind the wall mustn't light it
+	flat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = flat
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 
 
