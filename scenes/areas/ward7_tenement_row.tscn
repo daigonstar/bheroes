@@ -1,0 +1,375 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://assets/3d/ward7/tenement_row_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_bounds.gd" id="bounds"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_art_zone.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/flame_gate.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
+
+[node name="TenementRow" type="Node2D"]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -900)
+script = ExtResource("solid")
+size = Vector2(64, 1100)
+kind = "wall"
+
+[node name="Street" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(4640, 200)
+kind = "street"
+
+[node name="FireEscape1" type="StaticBody2D" parent="Level"]
+position = Vector2(760, -54)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "balcony"
+
+[node name="FireEscape2" type="StaticBody2D" parent="Level"]
+position = Vector2(950, -108)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "balcony"
+
+[node name="FireEscape3" type="StaticBody2D" parent="Level"]
+position = Vector2(760, -162)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "balcony"
+
+[node name="FireEscape4" type="StaticBody2D" parent="Level"]
+position = Vector2(950, -216)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "balcony"
+
+[node name="RoofPorch" type="StaticBody2D" parent="Level"]
+position = Vector2(700, -270)
+script = ExtResource("solid")
+size = Vector2(220, 8)
+one_way = true
+kind = "balcony"
+
+[node name="MarketCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1540, -40)
+script = ExtResource("solid")
+size = Vector2(64, 40)
+kind = "crate"
+
+[node name="Stall1" type="StaticBody2D" parent="Level"]
+position = Vector2(1620, -84)
+script = ExtResource("solid")
+size = Vector2(160, 8)
+one_way = true
+kind = "stall"
+
+[node name="Stall2" type="StaticBody2D" parent="Level"]
+position = Vector2(1850, -84)
+script = ExtResource("solid")
+size = Vector2(160, 8)
+one_way = true
+kind = "stall"
+
+[node name="Stall3" type="StaticBody2D" parent="Level"]
+position = Vector2(2080, -100)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "stall"
+
+[node name="Plank1" type="StaticBody2D" parent="Level"]
+position = Vector2(2330, -150)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "plank"
+
+[node name="Plank2" type="StaticBody2D" parent="Level"]
+position = Vector2(2120, -204)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "plank"
+
+[node name="Plank3" type="StaticBody2D" parent="Level"]
+position = Vector2(1900, -250)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "plank"
+
+[node name="Plank4" type="StaticBody2D" parent="Level"]
+position = Vector2(1680, -296)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "plank"
+
+[node name="Stall4" type="StaticBody2D" parent="Level"]
+position = Vector2(2580, -84)
+script = ExtResource("solid")
+size = Vector2(160, 8)
+one_way = true
+kind = "stall"
+
+[node name="BackroomCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(2920, -54)
+script = ExtResource("solid")
+size = Vector2(80, 54)
+kind = "crate"
+
+[node name="BackroomRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(3060, -110)
+script = ExtResource("solid")
+size = Vector2(260, 20)
+kind = "backroom_roof"
+
+[node name="BackroomEnd" type="StaticBody2D" parent="Level"]
+position = Vector2(3304, -90)
+script = ExtResource("solid")
+size = Vector2(16, 90)
+kind = "backroom_wall"
+
+[node name="Landing1" type="StaticBody2D" parent="Level"]
+position = Vector2(3560, -54)
+script = ExtResource("solid")
+size = Vector2(220, 8)
+one_way = true
+kind = "landing"
+
+[node name="Landing2" type="StaticBody2D" parent="Level"]
+position = Vector2(3840, -108)
+script = ExtResource("solid")
+size = Vector2(260, 8)
+one_way = true
+kind = "landing"
+
+[node name="Landing3" type="StaticBody2D" parent="Level"]
+position = Vector2(4160, -162)
+script = ExtResource("solid")
+size = Vector2(300, 8)
+one_way = true
+kind = "landing"
+
+[node name="Landing4" type="StaticBody2D" parent="Level"]
+position = Vector2(3860, -216)
+script = ExtResource("solid")
+size = Vector2(240, 8)
+one_way = true
+kind = "landing"
+
+[node name="Landing5" type="StaticBody2D" parent="Level"]
+position = Vector2(3540, -270)
+script = ExtResource("solid")
+size = Vector2(260, 8)
+one_way = true
+kind = "landing"
+
+[node name="Landing6" type="StaticBody2D" parent="Level"]
+position = Vector2(3860, -324)
+script = ExtResource("solid")
+size = Vector2(220, 8)
+one_way = true
+kind = "landing"
+
+[node name="RoofLanding" type="StaticBody2D" parent="Level"]
+position = Vector2(4130, -378)
+script = ExtResource("solid")
+size = Vector2(380, 8)
+one_way = true
+kind = "landing"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(4640, -900)
+script = ExtResource("solid")
+size = Vector2(64, 1100)
+kind = "wall"
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Bounds" type="Node2D" parent="Stage"]
+position = Vector2(0, -700)
+script = ExtResource("bounds")
+size = Vector2(4640, 810)
+
+[node name="ArtZones" type="Node2D" parent="Stage"]
+
+[node name="Row" type="Node2D" parent="Stage/ArtZones"]
+position = Vector2(-64, 0)
+script = ExtResource("art")
+style = "bare"
+width = 4760.0
+
+[node name="Zones" type="Node2D" parent="Stage"]
+
+[node name="Row" type="Node2D" parent="Stage/Zones"]
+position = Vector2(0, 0)
+script = ExtResource("zone")
+title = "TENEMENT ROW"
+subtitle = "Under the roofs"
+rain = true
+ambient = Color(0.88, 0.82, 0.88, 1)
+music = &"ward7_street"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Start" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(160, 0)
+script = ExtResource("cp")
+
+[node name="Market" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1560, 0)
+script = ExtResource("cp")
+
+[node name="Block9" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3440, 0)
+script = ExtResource("cp")
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="BackroomGate" type="StaticBody2D" parent="Stage/Gates"]
+position = Vector2(3060, -90)
+script = ExtResource("gate")
+size = Vector2(16, 90)
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="CinderStairs" type="Area2D" parent="Stage/Doors"]
+position = Vector2(96, 0)
+script = ExtResource("door")
+label = "CINDER STAIRS"
+style = "door"
+inside_building = true
+
+[node name="RoofPorchDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(800, -270)
+script = ExtResource("door")
+label = "UP TO THE ROOFS"
+style = "hatch"
+inside_building = true
+
+[node name="Block9Door" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3960, 0)
+script = ExtResource("door")
+label = "BLOCK 9"
+style = "door"
+inside_building = true
+
+[node name="Block9Roof" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4400, -378)
+script = ExtResource("door")
+label = "UP TO THE ROOFS"
+style = "hatch"
+inside_building = true
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreRent" type="Area2D" parent="Stage/Lore"]
+position = Vector2(500, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_rent_notice"
+
+[node name="LoreRota" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2045, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_stall_rota"
+
+[node name="LoreRegister" type="Area2D" parent="Stage/Lore"]
+position = Vector2(4250, -378)
+script = ExtResource("lore")
+lore_id = &"ward7_block9_register"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Shakedown" type="Node2D" parent="Stage/Story"]
+position = Vector2(300, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAMURAI: Sixth day. You know what the lights cost.", "RENJI: They're done paying.")
+
+[node name="MarketHello" type="Node2D" parent="Stage/Story"]
+position = Vector2(1500, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: People. Still selling soup.", "SAKURA: Somebody has to. Come on, act like you've met a crowd before.")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Collector1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(460, 0)
+
+[node name="Collector2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(620, 0)
+
+[node name="RowTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1240, 0)
+aegis_max = 24
+
+[node name="BlockRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(3720, 0)
+
+[node name="StairTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(3980, -108)
+aegis_max = 24
+
+[node name="StairSamurai" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(4320, -162)
+
+[node name="StairDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(3760, -350)
+
+[node name="StairRifle" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(3640, -270)
+rifle = true
+sight_range = 280.0
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Broth" type="Node2D" parent="People"]
+position = Vector2(1700, 0)
+script = ExtResource("npc")
+sheet_id = &"ward7_ines"
+depth = 1.1
+
+[node name="Lanterns" type="Node2D" parent="People"]
+position = Vector2(1930, 0)
+script = ExtResource("npc")
+sheet_id = &"ward7_sato"
+depth = 1.1
+flip = true
+
+[node name="Resident1" type="Node2D" parent="People"]
+position = Vector2(2300, 0)
+script = ExtResource("npc")
+sheet_id = &"ward7_resident_a"
+depth = 1.1
+
+[node name="Resident2" type="Node2D" parent="People"]
+position = Vector2(2660, 0)
+script = ExtResource("npc")
+sheet_id = &"ward7_resident_b"
+depth = 1.1
+flip = true
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/ward7"

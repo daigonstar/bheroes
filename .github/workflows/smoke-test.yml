@@ -45,6 +45,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/stage_mechanics_test.tscn
       - name: Run Ward-7 test
         run: timeout 300 ./godot --headless --path . res://tests/ward7_test.tscn
+      - name: Ward-7 areas test (street routes)
+        run: timeout 300 ./godot --headless --path . res://tests/ward7_areas_test.tscn
       - name: Run Ward-7 fights test
         run: timeout 300 ./godot --headless --path . res://tests/ward7_fights_test.tscn
       - name: Run safehouse hub test

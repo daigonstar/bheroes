@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"ward7_rent_notice"
+title = "Red Circuit Rent Notice"
+location = "Tenement Row"
+category = "Posted Notice"
+body = "Water, light and quiet nights are provided by the Red Circuit. Collection is every sixth day. Those who cannot pay in credits may pay in copper, medicine or names. Under the stamp, in a child's handwriting: 'we have no more names'."
+accent = Color(1, 0.42, 0.36, 1)
