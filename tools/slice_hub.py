@@ -30,16 +30,17 @@ SHEETS = {
         "pieces": [("bunker_wall", (80, 80)), ("rock", (80, 80)), ("floor_plate", (40, 40)), ("steel", (40, 40)),
                    ("planks", (40, 40)), ("planks_dark", (40, 40)), ("tatami", (40, 40)), ("wall_tiles", (40, 40)),
                    ("rug", (40, 40)), ("quilt", (20, 20)), ("leather", (20, 20))]},
-    # pictures fitted onto the furniture: exactly this size, or the model stretches them
+    # pictures on the furniture: exactly this size, so one of their pixels is one game
+    # pixel in the room (same numbers in make_hub_textures.py)
     "hub_panels": {
         "out": TEXTURES, "rows": [3, 5, 4, 6], "trim": 0.0,
-        "pieces": [("noren", (80, 32)), ("menu_board", (80, 24)), ("mission_wall", (112, 72)),
-                   ("shelf_bottles", (60, 52)), ("shelf_books", (60, 52)), ("photo_wall", (48, 32)),
-                   ("poster_fight", (28, 40)), ("poster_band", (28, 40)),
-                   ("screen_map", (56, 36)), ("screen_comms", (56, 36)), ("screen_text", (56, 36)),
-                   ("screen_static", (56, 36)),
-                   ("shelf_noodles", (40, 84)), ("shoji", (40, 80)), ("scroll", (18, 52)),
-                   ("jukebox_face", (36, 56)), ("vending_face", (40, 72)), ("server_face", (32, 72))]},
+        "pieces": [("noren", (65, 26)), ("menu_board", (80, 24)), ("mission_wall", (85, 55)),
+                   ("shelf_bottles", (60, 52)), ("shelf_books", (60, 52)), ("photo_wall", (39, 26)),
+                   ("poster_fight", (24, 34)), ("poster_band", (24, 34)),
+                   ("screen_map", (26, 17)), ("screen_comms", (26, 17)), ("screen_text", (26, 17)),
+                   ("screen_static", (26, 17)),
+                   ("shelf_noodles", (30, 63)), ("shoji", (40, 80)), ("scroll", (13, 37)),
+                   ("jukebox_face", (28, 43)), ("vending_face", (34, 62)), ("server_face", (25, 57))]},
     # loose props: this many pixels tall, width follows
     "hub_props": {
         "out": DECOR, "rows": [5, 5, 5, 3], "trim": 0.0,

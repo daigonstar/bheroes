@@ -109,6 +109,14 @@ how far back, and height. Change the numbers, then rebuild from **Project >
 Tools** in Godot, the same way as Cinder Ward. If you move something you can
 use, move its station too.
 
+**Keep one scale.** Heroes are 72 px (1.8 m) tall. In `build_hub.py`, `panel()`
+shows a picture at one game pixel per picture pixel, like the heroes, and
+`trim()` shows Cinder Ward's tile pieces at two, like the walls. Both cut or
+repeat a picture to fit; neither stretches it. So a picture in
+`assets/textures/hub/` must keep its size in pixels: `tools/slice_hub.py` does
+that for you. Doors people could use need to look taller than the heroes, even
+at the back of a room.
+
 Every piece is also its own model in `assets/3d/hub/kit/`, so you can drag a
 sofa or a jukebox into another stage.
 
