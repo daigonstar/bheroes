@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Answer the knocking at three places along the wall"
+needs = Array[StringName]([&"centre_knock_1", &"centre_knock_2", &"centre_knock_3"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_other_side"
+title = "The Other Side of the Wall"
+ward = &"city_centre"
+giver = "Haruto"
+place = "Meridian Station"
+summary = "Someone is knocking on the far side of the quarantine wall at the end of the last platform."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_credits = 160
+reward_xp = 200
+ending = "Haruto goes down every evening now. So does whoever is on the other side."

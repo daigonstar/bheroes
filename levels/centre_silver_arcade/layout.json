@@ -1,0 +1,43 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-760,"w":64,"h":960},
+    {"id":"wall_right","kind":"wall","x":1600,"y":-760,"w":64,"h":960},
+    {"id":"floor_1","kind":"floor","x":0,"y":0,"w":1600,"h":200},
+    {"id":"roof","kind":"roof","x":0,"y":-760,"w":1600,"h":120},
+    {"id":"floor_2a","kind":"slab","x":0,"y":-162,"w":1180,"h":16},
+    {"id":"floor_2b","kind":"slab","x":1360,"y":-162,"w":240,"h":16},
+    {"id":"floor_3a","kind":"slab","x":0,"y":-324,"w":240,"h":16},
+    {"id":"floor_3b","kind":"slab","x":420,"y":-324,"w":1180,"h":16},
+    {"id":"floor_4a","kind":"slab","x":0,"y":-486,"w":1180,"h":16},
+    {"id":"floor_4b","kind":"slab","x":1360,"y":-486,"w":240,"h":16},
+    {"id":"step_a_1","kind":"step","x":1200,"y":-54,"w":140,"h":8,"one_way":true},
+    {"id":"step_a_2","kind":"step","x":1200,"y":-108,"w":140,"h":8,"one_way":true},
+    {"id":"step_b_1","kind":"step","x":260,"y":-216,"w":140,"h":8,"one_way":true},
+    {"id":"step_b_2","kind":"step","x":260,"y":-270,"w":140,"h":8,"one_way":true},
+    {"id":"step_c_1","kind":"step","x":1200,"y":-378,"w":140,"h":8,"one_way":true},
+    {"id":"step_c_2","kind":"step","x":1200,"y":-432,"w":140,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":120,"spawn":[160,0]},
+    {"x":420,"spawn":[460,-324]},
+    {"x":1060,"spawn":[1100,-486]},
+    {"x":1380,"spawn":[1420,-162]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"game_ambush","left":500,"right":1100,"trigger_x":610,"floor":-324}
+  ],
+  "doors": [
+    {"id":"street_door","x":130,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false},
+    {"id":"bridge_window","x":820,"y":-486,"style":"window","label":"OUT TO THE FOOTBRIDGE","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-640,"w":1600,"h":740}
+  ],
+  "lore": [
+    {"id":"lore_manual","lore_id":"centre_game_manual","x":470,"y":-324}
+  ]
+}

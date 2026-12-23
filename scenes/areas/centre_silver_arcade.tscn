@@ -1,0 +1,322 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/centre/crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/silver_arcade_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="SilverArcade" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_silver_arcade/layout.json"
+blender_script = "res://tools/blender/build_centre_silver_arcade.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -760)
+script = ExtResource("solid")
+size = Vector2(64, 960)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1600, -760)
+script = ExtResource("solid")
+size = Vector2(64, 960)
+kind = "wall"
+
+[node name="Floor1" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(1600, 200)
+kind = "floor"
+
+[node name="Roof" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -760)
+script = ExtResource("solid")
+size = Vector2(1600, 120)
+kind = "roof"
+
+[node name="Floor2A" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -162)
+script = ExtResource("solid")
+size = Vector2(1180, 16)
+kind = "slab"
+
+[node name="Floor2B" type="StaticBody2D" parent="Level"]
+position = Vector2(1360, -162)
+script = ExtResource("solid")
+size = Vector2(240, 16)
+kind = "slab"
+
+[node name="Floor3A" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -324)
+script = ExtResource("solid")
+size = Vector2(240, 16)
+kind = "slab"
+
+[node name="Floor3B" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -324)
+script = ExtResource("solid")
+size = Vector2(1180, 16)
+kind = "slab"
+
+[node name="Floor4A" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -486)
+script = ExtResource("solid")
+size = Vector2(1180, 16)
+kind = "slab"
+
+[node name="Floor4B" type="StaticBody2D" parent="Level"]
+position = Vector2(1360, -486)
+script = ExtResource("solid")
+size = Vector2(240, 16)
+kind = "slab"
+
+[node name="StepA1" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -54)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "step"
+
+[node name="StepA2" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -108)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "step"
+
+[node name="StepB1" type="StaticBody2D" parent="Level"]
+position = Vector2(260, -216)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "step"
+
+[node name="StepB2" type="StaticBody2D" parent="Level"]
+position = Vector2(260, -270)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "step"
+
+[node name="StepC1" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -378)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "step"
+
+[node name="StepC2" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -432)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "step"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -640)
+script = ExtResource("area")
+title = "SILVER ARCADE"
+subtitle = "Four floors. One more go."
+size = Vector2(1600, 740)
+ambient = Color(0.9, 0.84, 1, 1)
+rain = false
+music = &"centre_arcade"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Door" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(160, 0)
+script = ExtResource("cp")
+
+[node name="Second" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1420, -162)
+script = ExtResource("cp")
+
+[node name="Third" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(460, -324)
+script = ExtResource("cp")
+
+[node name="Fourth" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1100, -486)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="StreetDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/ArcadeDoor")
+label = "OUT TO THE CROSSING"
+style = "door"
+
+[node name="BridgeWindow" type="Area2D" parent="Stage/Doors"]
+position = Vector2(820, -486)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/ArcadeWindow")
+label = "OUT TO THE FOOTBRIDGE"
+style = "window"
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="GameAmbush" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(500, -324)
+script = ExtResource("ambush")
+width = 600.0
+trigger_offset = 110.0
+mark_id = &"centre_arcade_clear"
+
+[node name="Target1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(800, -430)
+
+[node name="Target2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(950, -420)
+
+[node name="Target3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1000, -324)
+aegis_max = 24
+
+[node name="Target4" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1060, -324)
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Miki" type="Area2D" parent="Stage/Quests"]
+position = Vector2(700, 0)
+script = ExtResource("giver")
+quest_id = &"centre_continue"
+offer = PackedStringArray("MIKI: See the table? Every score on it's mine, bar one.", "MIKI: Outer Ward Defence, third floor. The house drones used to shoot foam. Somebody turned that off and nobody will say who.", "MIKI: Clear it. Then open the service panel on the top floor and tell me what it's running.")
+remind = PackedStringArray("MIKI: Third floor for the machine, top floor for the panel. Don't stand still in there.")
+finish = PackedStringArray("SAKURA: The targets are photographs. Real ones. One of them's wearing a dock jacket.", "MIKI: ...I've put four hundred hours into that machine.", "MIKI: I never once looked at who I was shooting.", "MIKI: Take the visor. I don't want to be player one of that.")
+after = PackedStringArray("MIKI: I'm on the claw machines now. The bears had it coming, but at least they're bears.")
+
+[node name="Panel" type="Area2D" parent="Stage/Quests"]
+position = Vector2(300, -486)
+script = ExtResource("switch")
+mark_id = &"centre_arcade_panel"
+lines = PackedStringArray("SAKURA: It's pulling faces from a list. 'Intake, outer wards. Reuse approved.'", "RENJI: They made a game out of the manifest.")
+prompt = "SERVICE PANEL"
+style = "none"
+
+[node name="PowerArcade" type="Area2D" parent="Stage/Quests"]
+position = Vector2(560, -162)
+script = ExtResource("switch")
+mark_id = &"centre_power_3"
+lines = PackedStringArray("SAKURA: Same timer. Nine o'clock, every night.")
+prompt = "POWER BOX"
+style = "valve"
+sound = &"turret_cut"
+
+[node name="PosterArcade" type="Area2D" parent="Stage/Quests"]
+position = Vector2(980, 0)
+script = ExtResource("switch")
+mark_id = &"centre_poster_arcade"
+lines = PackedStringArray("SAKURA: Next to the prize counter. Everyone looks at the prize counter.")
+style = "none"
+prompt = "PUT UP A POSTER"
+
+[node name="Collector" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1460, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("COLLECTOR: I've got eleven of the set. The twelfth's gold, and it isn't in any machine. I've checked. I have checked so much.")
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreManual" type="Area2D" parent="Stage/Lore"]
+position = Vector2(470, -324)
+script = ExtResource("lore")
+lore_id = &"centre_game_manual"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="ToyFrog" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(80, -162)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_frog"
+
+[node name="ToyVillain" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1500, -324)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_villain"
+
+[node name="ToyVending" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1520, -486)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_vending"
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(440, -162)
+item_id = &"ember_tonic"
+
+[node name="Miki" type="Node2D" parent="People"]
+position = Vector2(730, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_miki"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Collector" type="Node2D" parent="People"]
+position = Vector2(1490, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_crowd_09"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Crowds" type="Node2D" parent="."]
+
+[node name="Players" type="Node2D" parent="Crowds"]
+position = Vector2(180, 0)
+script = ExtResource("crowd")
+width = 960.0
+count = 9
+near = 0.7
+far = 2.2
+shuffle = 11
+walkers = 0.25
+
+[node name="Players2" type="Node2D" parent="Crowds"]
+position = Vector2(120, -162)
+script = ExtResource("crowd")
+width = 980.0
+count = 6
+near = 0.7
+far = 2.0
+shuffle = 12
+walkers = 0.3
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

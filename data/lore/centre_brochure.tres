@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_brochure"
+title = "Clinic Brochure"
+location = "Cure Clinic lobby"
+category = "Leaflet"
+body = "Forgetting words? Losing afternoons? Come early. Treatment is painless and most patients say nothing about it at all. Please bring one personal item. It will be kept for you."
+accent = Color(0.7, 0.85, 1, 1)

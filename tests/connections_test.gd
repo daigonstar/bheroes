@@ -159,25 +159,33 @@ func wait_for_scene(path: String) -> bool:
 	return false
 
 
-## The road between the stages, the way a player presses it.
+## The road between the stages, the way a player presses it: each stage leads on
+## to its Next Stage, or back to the bunker if that one isn't in the game yet.
+## A stage that nothing leads to yet is opened from the bunker's map.
 func check_road() -> void:
 	print("From stage to stage")
 	Party.reset()
 	var missions := MissionData.all()
+	var titles := {}
+	for m in missions:
+		titles[m.scene] = m.title
 	get_tree().change_scene_to_file(missions[0].scene)
 	check(await wait_for_scene(missions[0].scene), "New Game's stage opens")
 	Party.credits = 77
-	var level := get_tree().current_scene as CinderWardLevel
-	level._on_relay_entered(level.hero)
-	await get_tree().create_timer(1.2).timeout
-	await press(&"ui_accept")
-	check(await wait_for_scene(missions[1].scene), "clearing Cinder Ward leads on to Ward-7")
-	level = get_tree().current_scene as CinderWardLevel
-	check(Party.credits == 77, "money and gear come along")
-	level._on_relay_entered(level.hero)
-	await get_tree().create_timer(1.2).timeout
-	await press(&"move_up")
-	check(await wait_for_scene(HUB), "clearing Ward-7 leads to the bunker")
+	for m in missions:
+		if get_tree().current_scene.scene_file_path != m.scene:
+			get_tree().change_scene_to_file(m.scene)
+			check(await wait_for_scene(m.scene), "%s opens" % m.title)
+		check(Party.credits == 77, "money and gear are still there in %s" % m.title)
+		var level := get_tree().current_scene as CinderWardLevel
+		var onward := level.next_stage if titles.has(level.next_stage) else HUB
+		level._on_relay_entered(level.hero)
+		await get_tree().create_timer(1.2).timeout
+		await press(&"move_up" if onward == HUB else &"ui_accept")
+		check(await wait_for_scene(onward), "clearing %s leads to %s" % [m.title, titles.get(onward, "the bunker")])
+	if get_tree().current_scene.scene_file_path != HUB:
+		get_tree().change_scene_to_file(HUB)
+		await wait_for_scene(HUB)
 	for m in missions:
 		check(Party.cleared_missions.has(m.id), "the bunker knows %s is cleared" % m.title)
 	for m in missions:

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear Outer Ward Defence on the third floor"
+needs = Array[StringName]([&"centre_arcade_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Open the machine's service panel on the top floor"
+needs = Array[StringName]([&"centre_arcade_panel"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_continue"
+title = "Continue?"
+ward = &"city_centre"
+giver = "Miki"
+place = "Silver Arcade"
+summary = "Outer Ward Defence is the most popular game in the arcade. Nobody has finished it since somebody turned its safety down."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"arcade_visor"
+reward_credits = 120
+reward_xp = 200
+ending = "Miki took their name off the high score table. There are nine names left on it."

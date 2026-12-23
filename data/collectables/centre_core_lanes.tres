@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_core_lanes"
+title = "Ember Core"
+ward = &"city_centre"
+kind = 1
+set_name = "Ember Cores"
+body = "Hidden in a drainpipe over the Back Lanes. Someone meant to come back for it."
+color = Color(1, 0.55, 0.25, 1)

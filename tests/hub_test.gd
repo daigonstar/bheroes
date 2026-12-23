@@ -253,7 +253,9 @@ func _run() -> void:
 	# --- City map -------------------------------------------------------------
 	var missions := MissionData.all()
 	check(missions.size() > 0, "there is a mission to play")
-	check(MissionData.all().map(func(m: MissionData) -> StringName: return m.id) == [&"cinder_ward", &"ward7"], "Cinder Ward comes before Ward-7")
+	check(missions[0].id == &"cinder_ward", "Cinder Ward is the first mission")
+	for i in range(1, missions.size()):
+		check(missions[i - 1].order < missions[i].order, "%s comes before %s" % [missions[i - 1].title, missions[i].title])
 	check(missions.all(func(m: MissionData) -> bool: return ResourceLoader.exists(m.scene)), "every mission's scene exists")
 	var map := hub.world_map
 	for m in missions:

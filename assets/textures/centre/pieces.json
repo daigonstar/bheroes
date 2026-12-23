@@ -1,0 +1,422 @@
+{
+ "tower_blue": {
+  "size": [
+   192,
+   216
+  ]
+ },
+ "tower_violet": {
+  "size": [
+   192,
+   216
+  ]
+ },
+ "tower_white": {
+  "size": [
+   256,
+   216
+  ]
+ },
+ "pale_stone": {
+  "size": [
+   192,
+   128
+  ]
+ },
+ "light_paving": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "wet_road": {
+  "size": [
+   256,
+   192
+  ]
+ },
+ "zebra": {
+  "size": [
+   80,
+   128
+  ]
+ },
+ "clinic_tile": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "clinic_floor": {
+  "size": [
+   128,
+   64
+  ]
+ },
+ "ward_panel": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "loom_weave": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "arcade_wall": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "carpet": {
+  "size": [
+   128,
+   64
+  ]
+ },
+ "gala_wall": {
+  "size": [
+   128,
+   192
+  ]
+ },
+ "marble": {
+  "size": [
+   192,
+   96
+  ]
+ },
+ "hedge": {
+  "size": [
+   128,
+   64
+  ]
+ },
+ "back_brick": {
+  "size": [
+   128,
+   96
+  ]
+ },
+ "station_tile": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "quarantine_wall": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "shop_clothes": {
+  "size": [
+   224,
+   124
+  ]
+ },
+ "shop_cafe": {
+  "size": [
+   224,
+   124
+  ]
+ },
+ "shop_screens": {
+  "size": [
+   224,
+   124
+  ]
+ },
+ "shop_sweets": {
+  "size": [
+   224,
+   124
+  ]
+ },
+ "door_service": {
+  "size": [
+   60,
+   100
+  ]
+ },
+ "door_wood": {
+  "size": [
+   60,
+   100
+  ]
+ },
+ "door_ward": {
+  "size": [
+   60,
+   100
+  ]
+ },
+ "clinic_doors": {
+  "size": [
+   128,
+   108
+  ]
+ },
+ "claw_pink": {
+  "size": [
+   56,
+   88
+  ]
+ },
+ "claw_blue": {
+  "size": [
+   56,
+   88
+  ]
+ },
+ "cabinet_a": {
+  "size": [
+   48,
+   80
+  ]
+ },
+ "cabinet_b": {
+  "size": [
+   48,
+   80
+  ]
+ },
+ "cabinet_c": {
+  "size": [
+   48,
+   80
+  ]
+ },
+ "capsule_machines": {
+  "size": [
+   96,
+   72
+  ]
+ },
+ "cradle": {
+  "size": [
+   112,
+   84
+  ]
+ },
+ "line_spool": {
+  "size": [
+   60,
+   52
+  ]
+ },
+ "reception": {
+  "size": [
+   240,
+   52
+  ]
+ },
+ "bench": {
+  "size": [
+   104,
+   40
+  ]
+ },
+ "planter": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "missing_posters": {
+  "size": [
+   128,
+   88
+  ]
+ },
+ "tree_lights": {
+  "size": [
+   112,
+   168
+  ]
+ },
+ "plum_tree": {
+  "size": [
+   112,
+   168
+  ]
+ },
+ "turnstiles": {
+  "size": [
+   128,
+   52
+  ]
+ },
+ "train_side": {
+  "size": [
+   256,
+   116
+  ]
+ },
+ "pawn_shelves": {
+  "size": [
+   144,
+   96
+  ]
+ },
+ "garden_house": {
+  "size": [
+   320,
+   152
+  ]
+ },
+ "stone_lantern": {
+  "size": [
+   44,
+   72
+  ]
+ },
+ "screen_voss": {
+  "size": [
+   352,
+   200
+  ]
+ },
+ "screen_cure": {
+  "size": [
+   352,
+   200
+  ]
+ },
+ "screen_soda": {
+  "size": [
+   352,
+   200
+  ]
+ },
+ "screen_fund": {
+  "size": [
+   352,
+   200
+  ]
+ },
+ "screen_truth": {
+  "size": [
+   352,
+   200
+  ]
+ },
+ "screen_wanted": {
+  "size": [
+   352,
+   200
+  ]
+ },
+ "tall_voss": {
+  "size": [
+   88,
+   256
+  ]
+ },
+ "tall_neon": {
+  "size": [
+   88,
+   256
+  ]
+ },
+ "tall_volt": {
+  "size": [
+   88,
+   256
+  ]
+ },
+ "tall_music": {
+  "size": [
+   88,
+   256
+  ]
+ },
+ "blade_karaoke": {
+  "size": [
+   36,
+   144
+  ]
+ },
+ "blade_books": {
+  "size": [
+   36,
+   108
+  ]
+ },
+ "blade_hotel": {
+  "size": [
+   36,
+   108
+  ]
+ },
+ "blade_ramen": {
+  "size": [
+   36,
+   108
+  ]
+ },
+ "blade_pawn": {
+  "size": [
+   36,
+   90
+  ]
+ },
+ "blade_bar": {
+  "size": [
+   36,
+   72
+  ]
+ },
+ "sign_arcade": {
+  "size": [
+   198,
+   44
+  ]
+ },
+ "sign_clinic": {
+  "size": [
+   258,
+   44
+  ]
+ },
+ "sign_gardens": {
+  "size": [
+   228,
+   44
+  ]
+ },
+ "sign_station": {
+  "size": [
+   230,
+   44
+  ]
+ },
+ "sign_closed": {
+  "size": [
+   284,
+   36
+  ]
+ },
+ "sign_intake": {
+  "size": [
+   106,
+   44
+  ]
+ },
+ "sign_staff": {
+  "size": [
+   126,
+   36
+  ]
+ },
+ "sign_recovery": {
+  "size": [
+   142,
+   44
+  ]
+ }
+}

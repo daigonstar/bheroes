@@ -1,0 +1,38 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-900,"w":64,"h":1100},
+    {"id":"wall_right","kind":"wall","x":2400,"y":-900,"w":64,"h":1100},
+    {"id":"lane","kind":"lane","x":0,"y":0,"w":2400,"h":200},
+    {"id":"bins","kind":"bins","x":560,"y":-40,"w":100,"h":40},
+    {"id":"fire_1","kind":"fire","x":700,"y":-94,"w":120,"h":8,"one_way":true},
+    {"id":"fire_2","kind":"fire","x":870,"y":-148,"w":130,"h":8,"one_way":true},
+    {"id":"fire_3","kind":"fire","x":700,"y":-202,"w":130,"h":8,"one_way":true},
+    {"id":"fire_4","kind":"fire","x":870,"y":-256,"w":150,"h":8,"one_way":true},
+    {"id":"low_roof","kind":"low_roof","x":1060,"y":-300,"w":420,"h":60},
+    {"id":"pipe_1","kind":"fire","x":1520,"y":-300,"w":120,"h":8,"one_way":true},
+    {"id":"pipe_2","kind":"fire","x":1690,"y":-352,"w":130,"h":8,"one_way":true},
+    {"id":"pipe_3","kind":"fire","x":1870,"y":-404,"w":150,"h":8,"one_way":true},
+    {"id":"shelf_1","kind":"shelf","x":1130,"y":-54,"w":110,"h":8,"one_way":true},
+    {"id":"shelf_2","kind":"shelf","x":1280,"y":-108,"w":110,"h":8,"one_way":true},
+    {"id":"shelf_3","kind":"shelf","x":1130,"y":-162,"w":110,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":1000,"spawn":[1040,0]},
+    {"x":1600,"spawn":[1640,0]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"crossing_end","x":140,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false},
+    {"id":"station_end","x":2270,"y":0,"style":"door","label":"STATION SIDE GATE","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-640,"w":2400,"h":740}
+  ],
+  "lore": [
+    {"id":"lore_rent","lore_id":"centre_rent_book","x":1720,"y":0}
+  ]
+}

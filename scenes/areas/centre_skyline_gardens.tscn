@@ -1,0 +1,321 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/moving_platform.gd" id="mover"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/centre/crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/skyline_gardens_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="SkylineGardens" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_skyline_gardens/layout.json"
+blender_script = "res://tools/blender/build_centre_skyline_gardens.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -1500)
+script = ExtResource("solid")
+size = Vector2(64, 1700)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1400, -1500)
+script = ExtResource("solid")
+size = Vector2(64, 1700)
+kind = "wall"
+
+[node name="Lobby" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(1400, 200)
+kind = "lobby"
+
+[node name="Gallery" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -400)
+script = ExtResource("solid")
+size = Vector2(1120, 20)
+kind = "slab"
+
+[node name="Hedge1" type="StaticBody2D" parent="Level"]
+position = Vector2(900, -454)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="Hedge2" type="StaticBody2D" parent="Level"]
+position = Vector2(740, -508)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="Hedge3" type="StaticBody2D" parent="Level"]
+position = Vector2(580, -562)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="Hedge4" type="StaticBody2D" parent="Level"]
+position = Vector2(410, -616)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="GalaFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(540, -670)
+script = ExtResource("solid")
+size = Vector2(860, 20)
+kind = "slab"
+
+[node name="Terrace1" type="StaticBody2D" parent="Level"]
+position = Vector2(1260, -724)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="Terrace2" type="StaticBody2D" parent="Level"]
+position = Vector2(1100, -778)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="Terrace3" type="StaticBody2D" parent="Level"]
+position = Vector2(1260, -832)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="Terrace4" type="StaticBody2D" parent="Level"]
+position = Vector2(1110, -886)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "planter_step"
+
+[node name="RoofGarden" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -940)
+script = ExtResource("solid")
+size = Vector2(1080, 20)
+kind = "roof_garden"
+
+[node name="Pergola1" type="StaticBody2D" parent="Level"]
+position = Vector2(240, -994)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pergola"
+
+[node name="Pergola2" type="StaticBody2D" parent="Level"]
+position = Vector2(70, -1048)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "pergola"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -1360)
+script = ExtResource("area")
+title = "SKYLINE GARDENS"
+subtitle = "Residents and guests"
+size = Vector2(1400, 1460)
+ambient = Color(0.96, 0.92, 0.96, 1)
+rain = false
+music = &"centre_gardens"
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="GuestLift" type="AnimatableBody2D" parent="Stage/Platforms"]
+position = Vector2(1190, -20)
+script = ExtResource("mover")
+size = Vector2(140, 12)
+travel = Vector2(0, -380)
+travel_time = 3.6
+style = "lift"
+texture_dir = "res://assets/textures/centre"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Door" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(160, 0)
+script = ExtResource("cp")
+
+[node name="Gallery" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1060, -400)
+script = ExtResource("cp")
+
+[node name="Gala" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(600, -670)
+script = ExtResource("cp")
+
+[node name="Roof" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1020, -940)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="LobbyDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/GardensDoor")
+label = "OUT TO THE CROSSING"
+style = "door"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Gala" type="Node2D" parent="Stage/Story"]
+position = Vector2(640, -670)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: Stand up straight. Don't touch the glasses.", "RENJI: I've been to a party.", "SAKURA: Name one.")
+y_range = 60.0
+
+[node name="Roof" type="Node2D" parent="Stage/Story"]
+position = Vector2(560, -940)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: You could fit the whole of our street up here.", "SAKURA: They planted the hedge so you can't see it.")
+y_range = 60.0
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Arisugawa" type="Area2D" parent="Stage/Quests"]
+position = Vector2(960, -670)
+script = ExtResource("giver")
+quest_id = &"centre_receipts"
+offer = PackedStringArray("MR. ARISUGAWA: You're not on the list. Good. I'm tired of the list.", "MR. ARISUGAWA: Nine years I've paid for beds. I asked for a receipt last month. One receipt. They sent me a bear.", "MR. ARISUGAWA: There are three pages of accounts I'm told don't exist. One's in the office on the gallery. One blew off the clinic roof. One, they won't say.")
+remind = PackedStringArray("MR. ARISUGAWA: The gallery office, the clinic roof, and wherever it is they won't say.")
+finish = PackedStringArray("MR. ARISUGAWA: Sixty beds. I alone have paid for ninety.", "RENJI: None of it bought a bed.", "MR. ARISUGAWA: No. ...No, I see that.", "MR. ARISUGAWA: Take this off my coat, would you? I can't seem to undo it.")
+after = PackedStringArray("MR. ARISUGAWA: I'm going to ask them again. Loudly, this time, and at dinner.")
+
+[node name="PageGarden" type="Area2D" parent="Stage/Quests"]
+position = Vector2(180, -400)
+script = ExtResource("switch")
+mark_id = &"centre_page_garden"
+lines = PackedStringArray("SAKURA: 'Garden Circle, families: one thousand nine hundred and four. Send bears.'")
+style = "none"
+prompt = "LOOSE PAGE"
+
+[node name="PosterGardens" type="Area2D" parent="Stage/Quests"]
+position = Vector2(760, -940)
+script = ExtResource("switch")
+mark_id = &"centre_poster_gardens"
+lines = PackedStringArray("SAKURA: Right on the hedge. Let them walk round it.")
+style = "none"
+prompt = "PUT UP A POSTER"
+
+[node name="Guest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1180, -670)
+script = ExtResource("talk")
+lines = PackedStringArray("GUEST: The outer wards? Oh, I couldn't. I give, though. I find it's kinder not to look.")
+
+[node name="Waiter" type="Area2D" parent="Stage/Quests"]
+position = Vector2(760, -670)
+script = ExtResource("talk")
+lines = PackedStringArray("WAITER: I'm from the Foundry side. Don't tell them, they'll want me tested.", "WAITER: Eat something. The little round ones. Nobody counts them.")
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreDonors" type="Area2D" parent="Stage/Lore"]
+position = Vector2(420, 0)
+script = ExtResource("lore")
+lore_id = &"centre_donor_wall"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="ToyRamen" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(60, -400)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_ramen"
+
+[node name="ToyGold" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(130, -1048)
+script = ExtResource("keepsake")
+collectable_id = &"centre_toy_gold"
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(600, -400)
+item_id = &"ember_tonic"
+
+[node name="Arisugawa" type="Node2D" parent="People"]
+position = Vector2(990, -670)
+script = ExtResource("npc")
+sheet_id = &"centre_arisugawa"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Guest" type="Node2D" parent="People"]
+position = Vector2(1210, -670)
+script = ExtResource("npc")
+sheet_id = &"centre_guest"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Waiter" type="Node2D" parent="People"]
+position = Vector2(790, -670)
+script = ExtResource("npc")
+sheet_id = &"centre_waiter"
+anim = &"idle"
+depth = 0.5
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Crowds" type="Node2D" parent="."]
+
+[node name="Guests" type="Node2D" parent="Crowds"]
+position = Vector2(620, -670)
+script = ExtResource("crowd")
+width = 700.0
+count = 6
+near = 0.9
+far = 2.4
+shuffle = 31
+walkers = 0.15
+
+[node name="LobbyGuests" type="Node2D" parent="Crowds"]
+position = Vector2(300, 0)
+script = ExtResource("crowd")
+width = 800.0
+count = 5
+near = 1.0
+far = 2.6
+shuffle = 32
+walkers = 0.4
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

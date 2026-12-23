@@ -118,6 +118,18 @@ def dock19(m, x, y, z, rng):
     m.box(x, y + 1.0, z, z + 0.5, 1.6, 0.4)
 
 
+def city_centre(m, x, y, z, rng):
+    """Slim bright towers round an open crossing, with the big screens facing in."""
+    for i, (dx, dy, h) in enumerate(((-1.0, 0.75, 1.9), (-0.5, 0.95, 1.5), (0.05, 0.85, 2.3), (0.6, 0.95, 1.7), (1.05, 0.7, 2.0),
+                                     (-1.1, 0.05, 1.3), (1.15, 0.0, 1.45), (-1.0, -0.65, 0.8), (1.0, -0.65, 0.9))):
+        m.box(x + dx, y + dy, z, z + h, 0.38, 0.36)
+        m.box(x + dx, y + dy, z + h, z + h + 0.14, 0.24)
+    for dx, dy in ((-0.62, 0.42), (0.1, 0.5), (0.72, 0.38)):       # the screens
+        m.box(x + dx, y + dy, z + 0.45, z + 0.95, 0.5, 0.06)
+    for i in range(5):                                            # the crossing's stripes
+        m.box(x - 0.5 + i * 0.25, y - 0.3, z, z + 0.04, 0.12, 0.7)
+
+
 def foundry(m, x, y, z, rng):
     """Furnace halls and four chimneys."""
     m.box(x - 0.3, y - 0.2, z, z + 0.65, 1.5, 0.9)

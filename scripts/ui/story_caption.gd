@@ -10,6 +10,9 @@ const COLORS := {
 	"RENJI": Color(1.0, 0.62, 0.3), "SAKURA": Color(1.0, 0.66, 0.85), "KURO": Color(0.72, 0.6, 1.0),
 	"VOLT": Color(0.4, 0.95, 1.0), "CAPTAIN": Color(1.0, 0.4, 0.36), "IGNIS": Color(1.0, 0.46, 0.26), "TAKEDA": Color(0.95, 0.88, 0.7),
 	"HANA": Color(1.0, 0.78, 0.5), "MR. OKABE": Color(0.75, 0.9, 0.7), "MISS IMAI": Color(0.65, 0.85, 1.0),
+	"CHIYO": Color(0.86, 0.72, 0.95), "LITTLE SAKURA": Color(1.0, 0.66, 0.85), "VOSS": Color(0.72, 0.5, 1.0),
+	"SHIRANE": Color(0.8, 0.9, 1.0), "REI": Color(1.0, 0.85, 0.4), "JUNO": Color(1.0, 0.45, 0.62), "MIKI": Color(0.5, 0.95, 1.0),
+	"MR. ARISUGAWA": Color(0.9, 0.78, 0.5), "HARUTO": Color(0.95, 0.65, 0.45), "JOSS": Color(1.0, 0.7, 0.42),
 }
 
 var _queue: Array[String] = []

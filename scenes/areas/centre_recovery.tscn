@@ -1,0 +1,236 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/centre/chiyo_goodbye.gd" id="goodbye"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/recovery_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Recovery" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_recovery/layout.json"
+blender_script = "res://tools/blender/build_centre_recovery.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -700)
+script = ExtResource("solid")
+size = Vector2(64, 900)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2140, -700)
+script = ExtResource("solid")
+size = Vector2(40, 900)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2140, 200)
+kind = "floor"
+
+[node name="RoomFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(2180, 0)
+script = ExtResource("solid")
+size = Vector2(680, 200)
+kind = "floor"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -700)
+script = ExtResource("solid")
+size = Vector2(2860, 440)
+kind = "ceiling"
+
+[node name="Gallery1" type="StaticBody2D" parent="Level"]
+position = Vector2(860, -54)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Gallery2" type="StaticBody2D" parent="Level"]
+position = Vector2(1030, -108)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Gallery3" type="StaticBody2D" parent="Level"]
+position = Vector2(1210, -162)
+script = ExtResource("solid")
+size = Vector2(240, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -260)
+script = ExtResource("area")
+title = "RECOVERY"
+subtitle = "Please do not wake them"
+size = Vector2(2140, 360)
+ambient = Color(0.8, 0.86, 0.98, 1)
+rain = false
+music = &"centre_clinic"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Door" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(170, 0)
+script = ExtResource("cp")
+
+[node name="Beds" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(980, 0)
+script = ExtResource("cp")
+
+[node name="End" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1560, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="WardDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(140, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/RecoveryDoor")
+label = "WARD ZERO"
+style = "door"
+
+[node name="ServiceLift" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1980, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/ServiceDoor")
+label = "SERVICE LIFT TO THE PLAZA"
+style = "door"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Beds" type="Node2D" parent="Stage/Story"]
+position = Vector2(230, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: Sixty beds. Everyone facing the same way.", "RENJI: This is the part they show people.")
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Joss" type="Area2D" parent="Stage/Quests"]
+position = Vector2(660, 0)
+script = ExtResource("giver")
+quest_id = &"centre_returns_none"
+offer = PackedStringArray("PATIENT: —mind the step, there's a light out on the—", "RENJI: That's a dock crew patch. He came off the MERIDIAN.", "SAKURA: He's only been in a night or two. There are three feeds on this row. Shut them off, gently.", "RENJI: And find out who he is. Somebody wrote it down once.")
+remind = PackedStringArray("PATIENT: —mind the step, there's a light out on the—", "SAKURA: Three valves, and a card with his name on it. The records are up on the gallery.")
+finish = PackedStringArray("PATIENT: —a light out on the... on the stair.", "SAKURA: Joss Arlen. Crane fitter, Dock 19.", "JOSS: That's right. That's me. Is it still tonight?", "JOSS: My Wick's on their own. Nine years old. There's a lamp, I said I'd be back before the oil...", "RENJI: Wick's safe. Cinder Ward. The whole street's keeping an eye on them.", "JOSS: On Wick? They'll need more than the one street.")
+after = PackedStringArray("JOSS: Legs first. Then the wall. Then home. I've fitted cranes in worse weather.")
+also_done = &"bottle_post"
+finish_extra = PackedStringArray("SAKURA: We were asked to give you these. Four letters. Nobody's read them.", "SAKURA: And to tell you: I've still got the lamp. Tell him it's dry.", "JOSS: ...Dry. Good. That's the... yes. That's good.", "JOSS: Would you give me a minute.")
+size = Vector2(60, 56)
+prompt = "SIT WITH HIM"
+
+[node name="Valve1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(420, 0)
+script = ExtResource("switch")
+mark_id = &"centre_valve_1"
+lines = PackedStringArray("SAKURA: One. Slowly.")
+prompt = "FEED VALVE"
+style = "valve"
+
+[node name="Valve2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(940, 0)
+script = ExtResource("switch")
+mark_id = &"centre_valve_2"
+lines = PackedStringArray("RENJI: Two. The light over his bed just changed.")
+prompt = "FEED VALVE"
+style = "valve"
+
+[node name="Valve3" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1420, -162)
+script = ExtResource("switch")
+mark_id = &"centre_valve_3"
+lines = PackedStringArray("SAKURA: Three. Listen. He's breathing on his own.")
+prompt = "FEED VALVE"
+style = "valve"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="KinCard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1270, -162)
+script = ExtResource("keepsake")
+collectable_id = &"centre_mem_kin"
+
+[node name="Bed12" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1700, 0)
+script = ExtResource("goodbye")
+mark_id = &"centre_chiyo_gone"
+size = Vector2(70, 56)
+prompt = "BED TWELVE"
+place = NodePath("../../../Bed12Place")
+music = &"centre_chiyo"
+light = Color(0.74, 0.78, 0.95, 1)
+before = PackedStringArray("SAKURA: Bed twelve. That's her coat.", "RENJI: I'll be right here.")
+found = PackedStringArray("SAKURA: Chiyo. It's me. I got your cord.", "CHIYO: —it's only the crossing, but there are so many—", "CHIYO: —it's only the crossing, but there are so—")
+tying = PackedStringArray("SAKURA: Give me your hand. Under...", "CHIYO: —only the crossing, but—")
+knows = PackedStringArray("CHIYO: ...then over.", "CHIYO: Miss Sakura. Have you eaten?", "SAKURA: I'm late. I said I'd walk you to the door. I'm so sorry.", "CHIYO: You're here. Aren't you here?")
+last = PackedStringArray("CHIYO: So many lights. Hold the cord, now.", "CHIYO: Hold the...")
+after = PackedStringArray("RENJI: We're not leaving her in this place.", "SAKURA: No.")
+
+[node name="NameCard" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1800, 0)
+script = ExtResource("giver")
+quest_id = &"centre_walk_me"
+offer = PackedStringArray()
+remind = PackedStringArray()
+finish = PackedStringArray("SAKURA: 'Bed twelve. Hanamori, C. Outcome: calm.'", "SAKURA: She wound it round my hand while she was talking. I never even felt her do it.")
+after = PackedStringArray("SAKURA: Under, then over.")
+prompt = "HER NAME CARD"
+finish_only = true
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreMemo" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1540, 0)
+script = ExtResource("lore")
+lore_id = &"centre_staff_memo"
+
+[node name="Draught" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1120, 0)
+item_id = &"phase_draught"
+
+[node name="Joss" type="Node2D" parent="People"]
+position = Vector2(690, 0)
+script = ExtResource("npc")
+sheet_id = &"centre_joss"
+anim = &"idle"
+depth = 0.7
+tint = Color(0.95, 0.92, 0.98, 1)
+flip = true
+
+[node name="Bed12Place" type="Marker2D" parent="."]
+position = Vector2(2520, 0)
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.75
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")

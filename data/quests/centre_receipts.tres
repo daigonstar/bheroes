@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find three pages of the clinic's accounts: the garden office, the clinic roof and Ward Zero"
+needs = Array[StringName]([&"centre_page_garden", &"centre_page_roof", &"centre_page_zero"])
+
+[resource]
+script = ExtResource("1")
+id = &"centre_receipts"
+title = "Receipts"
+ward = &"city_centre"
+giver = "Mr. Arisugawa"
+place = "Skyline Gardens"
+summary = "Mr. Arisugawa has given the cure more money than anyone in the city, and has never once been sent a receipt."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"donors_pin"
+reward_credits = 300
+reward_xp = 200
+ending = "Mr. Arisugawa cancelled one payment. The clinic rang within the minute to ask if he was feeling well."

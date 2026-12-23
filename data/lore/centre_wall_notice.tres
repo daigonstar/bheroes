@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"centre_wall_notice"
+title = "Quarantine Notice"
+location = "Meridian Station"
+category = "Public Notice"
+body = "This platform is closed for your health. There is no one on the other side. If you hear someone on the other side, tell a member of staff."
+accent = Color(1, 0.6, 0.7, 1)

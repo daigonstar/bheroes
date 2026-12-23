@@ -1,0 +1,122 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "bounds": {"left":0,"right":11760,"top":-1000,"bottom":90},
+  "spawn": [80,0],
+  "art_zones": [
+    {"x0":-64,"x1":1300,"style":"bare","ground":0},
+    {"x0":1300,"x1":5200,"style":"bare","ground":0},
+    {"x0":5200,"x1":6900,"style":"bare","ground":0},
+    {"x0":6900,"x1":8760,"style":"bare","ground":-560},
+    {"x0":8760,"x1":11760,"style":"bare","ground":0}
+  ],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-1000,"w":64,"h":1260},
+    {"id":"bay_floor","kind":"bay_floor","x":0,"y":0,"w":1300,"h":260},
+    {"id":"bay_roof","kind":"bay_roof","x":0,"y":-760,"w":1180,"h":500},
+    {"id":"bay_crate_1","kind":"crate","x":560,"y":-40,"w":110,"h":40},
+    {"id":"gantry_1","kind":"gantry","x":710,"y":-94,"w":130,"h":8,"one_way":true},
+    {"id":"gantry_2","kind":"gantry","x":880,"y":-148,"w":180,"h":8,"one_way":true},
+    {"id":"street","kind":"street","x":1300,"y":0,"w":3000,"h":260},
+    {"id":"awning_1","kind":"awning","x":2250,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"awning_2","kind":"awning","x":2420,"y":-106,"w":130,"h":8,"one_way":true},
+    {"id":"awning_3","kind":"awning","x":2590,"y":-158,"w":130,"h":8,"one_way":true},
+    {"id":"awning_4","kind":"awning","x":2760,"y":-210,"w":140,"h":8,"one_way":true},
+    {"id":"footbridge","kind":"footbridge","x":2940,"y":-262,"w":700,"h":8,"one_way":true},
+    {"id":"awning_5","kind":"awning","x":3680,"y":-210,"w":120,"h":8,"one_way":true},
+    {"id":"awning_6","kind":"awning","x":3830,"y":-158,"w":120,"h":8,"one_way":true},
+    {"id":"awning_7","kind":"awning","x":3680,"y":-106,"w":120,"h":8,"one_way":true},
+    {"id":"awning_8","kind":"awning","x":3830,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"sign_ledge_1","kind":"sign_ledge","x":3060,"y":-316,"w":120,"h":8,"one_way":true},
+    {"id":"sign_ledge_2","kind":"sign_ledge","x":3230,"y":-370,"w":120,"h":8,"one_way":true},
+    {"id":"sign_ledge_3","kind":"sign_ledge","x":3400,"y":-424,"w":140,"h":8,"one_way":true},
+    {"id":"screen_top","kind":"sign_ledge","x":3580,"y":-478,"w":150,"h":8,"one_way":true},
+    {"id":"plaza","kind":"plaza","x":4300,"y":0,"w":900,"h":260},
+    {"id":"lobby","kind":"lobby_floor","x":5200,"y":0,"w":1700,"h":260},
+    {"id":"clinic_front","kind":"clinic_mass","x":5200,"y":-560,"w":1300,"h":360},
+    {"id":"stair_1","kind":"stair","x":6560,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"stair_2","kind":"stair","x":6730,"y":-108,"w":130,"h":8,"one_way":true},
+    {"id":"stair_3","kind":"stair","x":6560,"y":-162,"w":150,"h":8,"one_way":true},
+    {"id":"stair_top","kind":"stair","x":6560,"y":-560,"w":150,"h":8,"one_way":true},
+    {"id":"roof_unit_1","kind":"roof_step","x":5760,"y":-614,"w":120,"h":8,"one_way":true},
+    {"id":"roof_unit_2","kind":"roof_step","x":5580,"y":-666,"w":130,"h":8,"one_way":true},
+    {"id":"roof_1","kind":"heights","x":6900,"y":-560,"w":420,"h":820},
+    {"id":"roof_2","kind":"heights","x":7375,"y":-600,"w":360,"h":860},
+    {"id":"board_1","kind":"board","x":7430,"y":-654,"w":120,"h":8,"one_way":true},
+    {"id":"board_2","kind":"board","x":7600,"y":-706,"w":120,"h":8,"one_way":true},
+    {"id":"board_3","kind":"board","x":7770,"y":-760,"w":140,"h":8,"one_way":true},
+    {"id":"roof_3","kind":"heights","x":8115,"y":-600,"w":645,"h":860},
+    {"id":"zero_floor","kind":"zero_floor","x":8760,"y":0,"w":1640,"h":260},
+    {"id":"zero_roof","kind":"zero_roof","x":8900,"y":-1000,"w":1500,"h":740},
+    {"id":"rack_1","kind":"rack","x":9420,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"rack_2","kind":"rack","x":9600,"y":-106,"w":130,"h":8,"one_way":true},
+    {"id":"rack_3","kind":"rack","x":9780,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"arena_floor","kind":"zero_floor","x":10400,"y":0,"w":900,"h":260},
+    {"id":"arena_roof","kind":"zero_roof","x":10400,"y":-1000,"w":900,"h":680},
+    {"id":"broadcast_floor","kind":"studio_floor","x":11300,"y":0,"w":460,"h":260},
+    {"id":"broadcast_roof","kind":"studio_roof","x":11300,"y":-1000,"w":460,"h":780},
+    {"id":"wall_right","kind":"wall","x":11760,"y":-1000,"w":64,"h":1260}
+  ],
+  "checkpoints": [
+    {"x":20,"spawn":[60,0]},
+    {"x":1340,"spawn":[1360,0]},
+    {"x":2680,"spawn":[2700,0]},
+    {"x":4340,"spawn":[4360,0]},
+    {"x":5260,"spawn":[5300,0]},
+    {"x":6920,"spawn":[6960,-560]},
+    {"x":8150,"spawn":[8180,-600]},
+    {"x":8920,"spawn":[8960,0]},
+    {"x":10160,"spawn":[10200,0]}
+  ],
+  "zones": [
+    {"x":0,"name":"INTAKE BAY","sub":"Behind the Cure Clinic","rain":false,"ambient":"b8c2eb","music":"centre_clinic"},
+    {"x":1300,"name":"HIKARI CROSSING","sub":"City Centre","rain":false,"ambient":"f0ebff","music":"centre_crossing"},
+    {"x":4300,"name":"CLINIC PLAZA","sub":"Walk in. Sit down. Get well.","rain":false,"ambient":"ebf0ff","music":""},
+    {"x":5200,"name":"THE CURE CLINIC","sub":"Please take a number","rain":false,"ambient":"faffff","music":"centre_clinic"},
+    {"x":6900,"name":"NEON HEIGHTS","sub":"Above the signs","rain":false,"ambient":"d6d1ff","music":"centre_heights"},
+    {"x":8760,"name":"WARD ZERO","sub":"Not on the map in the lobby","rain":false,"ambient":"b3b3e6","music":"centre_ward_zero"},
+    {"x":11300,"name":"BROADCAST ROOM","sub":"Every screen in the city","rain":false,"ambient":"c7c7fa","music":""}
+  ],
+  "boss_arena": {"left":10400,"right":11300,"trigger_x":10550,"floor":0,"music":"boss_clinic_director"},
+  "relay": {"x":11680,"y":0},
+  "lasers": [
+    {"id":"staff_gate","x":6868,"y":0,"w":24,"h":120,"sealed":true},
+    {"id":"zero_lasers_1","x":9060,"y":0,"w":24,"h":260,"sealed":false},
+    {"id":"zero_lasers_2","x":9190,"y":0,"w":24,"h":260,"sealed":false},
+    {"id":"zero_lasers_3","x":10040,"y":0,"w":24,"h":260,"sealed":false}
+  ],
+  "platforms": [
+    {"id":"staff_lift","style":"lift","x":6770,"y":-200,"w":120,"dx":0,"dy":-350},
+    {"id":"gondola","style":"gondola","x":7745,"y":-600,"w":110,"dx":250,"dy":0},
+    {"id":"skylight_lift","style":"lift","x":8770,"y":-20,"w":120,"dx":0,"dy":-576}
+  ],
+  "search_lights": [
+    {"x":8670,"y":-860}
+  ],
+  "pits": [
+    {"id":"roof_gap_1","x":7320,"y":-330,"w":55,"h":160},
+    {"id":"roof_gap_2","x":7735,"y":-330,"w":380,"h":160}
+  ],
+  "ambushes": [
+    {"id":"zero_ambush","left":9400,"right":9960,"trigger_x":9510,"floor":0}
+  ],
+  "doors": [
+    {"id":"lane_door","x":1420,"y":0,"style":"door","label":"THE BACK LANES","inside":false},
+    {"id":"station_stairs","x":3130,"y":0,"style":"door","label":"MERIDIAN STATION","inside":false},
+    {"id":"arcade_door","x":3480,"y":0,"style":"door","label":"SILVER ARCADE","inside":false},
+    {"id":"arcade_window","x":3330,"y":-262,"style":"window","label":"INTO THE ARCADE","inside":false},
+    {"id":"gardens_door","x":4130,"y":0,"style":"door","label":"SKYLINE GARDENS","inside":false},
+    {"id":"service_door","x":5070,"y":0,"style":"door","label":"CLINIC SERVICE LIFT","inside":false},
+    {"id":"recovery_door","x":9300,"y":0,"style":"door","label":"RECOVERY","inside":false}
+  ],
+  "lore": [
+    {"id":"lore_ledger","lore_id":"centre_intake_ledger","x":470,"y":0},
+    {"id":"lore_address","lore_id":"centre_address","x":2160,"y":0},
+    {"id":"lore_bridge","lore_id":"centre_bridge_plate","x":3020,"y":-262},
+    {"id":"lore_brochure","lore_id":"centre_brochure","x":5560,"y":0},
+    {"id":"lore_window","lore_id":"centre_window_note","x":7280,"y":-560},
+    {"id":"lore_observer","lore_id":"centre_observer","x":8620,"y":-600},
+    {"id":"lore_cradle","lore_id":"centre_cradle_spec","x":9240,"y":0},
+    {"id":"lore_dispatch","lore_id":"centre_dispatch","x":11400,"y":0}
+  ]
+}
