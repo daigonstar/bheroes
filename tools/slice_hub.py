@@ -49,6 +49,15 @@ SHEETS = {
                    ("umbrella_stand", 44), ("ammo_case", 24), ("potted_plant", 44), ("hanging_plant", 40),
                    ("floor_lamp", 72), ("punch_bag", 80), ("cable_coil", 18), ("foreground_pipes", 40),
                    ("foreground_crates", 56), ("foreground_beam", 30)]},
+    # the barracks and washroom
+    "hub_rooms": {
+        "out": TEXTURES, "rows": [2, 2], "trim": 0.0,
+        "pieces": [("bath_mural", (108, 45)), ("rota_board", (45, 33)), ("runner_photos", (48, 30)), ("shower_curtain", (31, 62))]},
+    "hub_props_2": {
+        "out": DECOR, "rows": [5, 5, 4], "trim": 0.0,
+        "pieces": [("bath_stool", 14), ("bath_bucket", 16), ("towel_pile", 18), ("rubber_duck", 10), ("slippers_pair", 8),
+                   ("laundry_basket", 26), ("kit_bag", 24), ("guitar", 44), ("card_game", 10), ("tin_radio", 16),
+                   ("mop_and_pail", 56), ("fire_bucket", 20), ("candle_jars", 14), ("foreground_bunk", 60)]},
     # the city map screen
     "map_icons": {
         "out": CITY_MAP, "rows": [5], "trim": 0.0,

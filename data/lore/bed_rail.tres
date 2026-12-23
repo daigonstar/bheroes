@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"bed_rail"
+title = "Marks on a Bed Rail"
+location = "Bunker, Barracks"
+category = "Scratched Metal"
+body = "Somebody counted their nights down here in fives, scratched into the rail with a key. Sixty-one marks, each one shallower than the last. After that there is only a line of small letters: 'Stopped counting. Slept.'"
+accent = Color(0.8, 0.75, 0.7, 1)

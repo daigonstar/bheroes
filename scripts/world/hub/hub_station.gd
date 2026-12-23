@@ -30,6 +30,26 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL }
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
 
+@export_group("Lore")
+## The id of an entry in data/lore/. It's read out after Lines, and kept in the
+## pause menu. A small light blinks here until it has been read.
+@export var lore_id: StringName = &""
+## Where the light is, from the station's own spot.
+@export var glint := Vector2(0, -52):
+	set(v):
+		glint = v
+		queue_redraw()
+
+@export_group("Gift")
+## Something it hands over, once: an item id from data/items/.
+@export var gift_item: StringName = &""
+## The crew must own this item first. It isn't used up.
+@export var needs_item: StringName = &""
+## Said when the gift is given.
+@export var gift_lines: PackedStringArray = []
+## Said ever after.
+@export var done_lines: PackedStringArray = []
+
 ## True while the hero stands here and can use it.
 var active := false:
 	set(v):
@@ -38,12 +58,30 @@ var active := false:
 			queue_redraw()
 
 
+var _t := 0.0
+
+
 func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 2  # hero body
 	monitorable = false
 	z_index = 40
 	_rebuild()
+
+
+func _process(delta: float) -> void:
+	if lore_id != &"" and not Engine.is_editor_hint() and unread():
+		_t += delta
+		queue_redraw()
+
+
+func unread() -> bool:
+	return lore_id != &"" and not Party.lore_found.has(lore_id)
+
+
+## True when using it now would hand over the gift.
+func gift_ready() -> bool:
+	return gift_item != &"" and not Party.owned.has(gift_item) and (needs_item == &"" or Party.owned.has(needs_item))
 
 
 func usable() -> bool:
@@ -70,8 +108,14 @@ func _draw() -> void:
 	var c := Color(1, 0.78, 0.45)
 	if Engine.is_editor_hint():
 		draw_rect(Rect2(-size.x / 2.0, -size.y, size.x, size.y), Color(c, 0.6), false, 1.0)
+		if lore_id != &"":
+			draw_circle(glint, 2.0, Color(0.6, 0.95, 1.0))
 		StageDraw.label(self, Vector2(-size.x / 2.0, -size.y - 4), "%s (%s)" % [name, prompt], c)
 		return
+	if unread() and not active:
+		var s := 2.0 + roundf(1.5 + 1.5 * sin(_t * 4.0))
+		draw_line(glint - Vector2(s, 0), glint + Vector2(s + 1, 0), Color(0.6, 0.95, 1.0, 0.9), 1.0)
+		draw_line(glint - Vector2(0, s), glint + Vector2(0, s + 1), Color(0.6, 0.95, 1.0, 0.9), 1.0)
 	if not active:
 		return
 	var font := ThemeDB.get_project_theme().default_font

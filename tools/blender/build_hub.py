@@ -619,6 +619,142 @@ def washing_line(b, x0, x1, y, z):
         b.box(px - w / 2, px - w / 2 + 0.06, y - 0.018, y, pz - h, pz, tuple(v * 0.75 for v in col))
 
 
+# ---------------------------------------------------------------- barracks and washroom
+
+def footlocker(b, x, y, z, col="4f5a44"):
+    c = hexcol(col)
+    b.box(x - 0.42, x + 0.42, y, y + 0.45, z, z + 0.36, c)
+    b.box(x - 0.44, x + 0.44, y - 0.02, y + 0.47, z + 0.36, z + 0.46, tuple(v * 1.2 for v in c))
+    for s in (-0.3, 0.24):
+        b.box(x + s, x + s + 0.06, y - 0.03, y - 0.02, z, z + 0.46, IRON)
+    b.box(x - 0.05, x + 0.05, y - 0.04, y - 0.02, z + 0.28, z + 0.4, BRASS)
+
+
+def mess_table(b, x, y, z):
+    """Where the card game never quite ends."""
+    b.box(x - 1.0, x + 1.0, y, y + 0.7, z + 0.7, z + 0.77, N(1.2), "tex_planks")
+    for sx in (-0.9, 0.82):
+        b.box(x + sx, x + sx + 0.08, y + 0.05, y + 0.65, z, z + 0.7, IRON)
+    for side in (y - 0.42, y + 0.84):
+        b.box(x - 0.85, x + 0.85, side, side + 0.26, z + 0.4, z + 0.46, WOOD_LT)
+        for sx in (-0.7, 0.64):
+            b.box(x + sx, x + sx + 0.06, side + 0.04, side + 0.22, z, z + 0.4, IRON)
+    for i, (dx, dy) in enumerate(((-0.5, 0.15), (-0.42, 0.17), (-0.34, 0.15), (0.3, 0.42), (0.38, 0.44), (0.0, 0.3))):  # cards
+        b.box(x + dx, x + dx + 0.07, y + dy, y + dy + 0.1, z + 0.77, z + 0.776, CREAM if i % 3 else RED)
+    for dx, c in ((-0.75, "8a3a2a"), (0.62, "3a5a6a")):                     # tin mugs
+        b.cyl((x + dx, y + 0.3, z + 0.83), 0.05, 0.12, "z", hexcol(c), 8)
+    bowl(b, x + 0.1, y + 0.15, z + 0.77, hexcol("2f5a7a"), full=False)
+
+
+def rota(b, x, y, z):
+    """The duty rota, long out of date, under its own lamp."""
+    b.box(x - 0.8, x + 0.8, y, y + 0.08, z - 0.05, z + 1.12, WOOD_DK)
+    panel(b, "rota_board", x, z, y - 0.01, 1.48, 1.08, col=(0.8, 0.78, 0.76))
+    b.box(x - 0.5, x + 0.5, y - 0.2, y - 0.1, z + 1.2, z + 1.26, hexcol("2f4a3e"))
+    b.box(x - 0.44, x + 0.44, y - 0.18, y - 0.12, z + 1.18, z + 1.2, C["n_warm"], "neon")
+
+
+def basins(b, x, y, z):
+    """One long trough, three taps, three mirrors, one of them cracked."""
+    b.box(x - 1.5, x + 1.5, y, y + 0.55, z + 0.72, z + 0.95, hexcol("a8b0aa"))
+    b.box(x - 1.42, x + 1.42, y + 0.06, y + 0.48, z + 0.93, z + 0.96, hexcol("4a5654"))
+    for sx in (-1.3, 1.2):
+        b.box(x + sx, x + sx + 0.1, y + 0.1, y + 0.45, z, z + 0.72, C["steel"])
+    b.cyl((x, y + 0.3, z + 0.4), 0.05, 0.7, "z", C["rust"], 8)
+    for i, dx in enumerate((-1.0, 0.0, 1.0)):
+        b.box(x + dx - 0.02, x + dx + 0.02, y + 0.46, y + 0.5, z + 0.95, z + 1.16, BRASS)
+        b.box(x + dx - 0.02, x + dx + 0.02, y + 0.28, y + 0.5, z + 1.14, z + 1.18, BRASS)
+        b.box(x + dx - 0.36, x + dx + 0.36, y + 0.62, y + 0.68, z + 1.36, z + 2.2, C["steel"])
+        b.box(x + dx - 0.31, x + dx + 0.31, y + 0.61, y + 0.62, z + 1.41, z + 2.15, hexcol("5f7f86"))
+        for k in range(3):                                                 # the shine
+            b.hull([(x + dx - 0.26 + k * 0.16, y + 0.6, z + 1.5), (x + dx - 0.2 + k * 0.16, y + 0.6, z + 1.5), (x + dx - 0.2 + k * 0.16, y + 0.61, z + 1.5), (x + dx - 0.26 + k * 0.16, y + 0.61, z + 1.5),
+                    (x + dx - 0.08 + k * 0.16, y + 0.6, z + 2.05), (x + dx - 0.04 + k * 0.16, y + 0.6, z + 2.05), (x + dx - 0.04 + k * 0.16, y + 0.61, z + 2.05), (x + dx - 0.08 + k * 0.16, y + 0.61, z + 2.05)], hexcol("9fc0c4"))
+        b.box(x + dx - 0.3, x + dx + 0.3, y + 0.56, y + 0.62, z + 2.28, z + 2.33, hexcol("dff4ff"), "neon")
+    cable(b, [(x + 0.8, y + 0.59, z + 2.1), (x + 1.02, y + 0.59, z + 1.8), (x + 0.95, y + 0.59, z + 1.62), (x + 1.2, y + 0.59, z + 1.45)], 0.008, BLACK)
+    for dx, c in ((-1.3, "d0502e"), (-0.6, "3a7a8a"), (0.45, "e0b040")):    # cups and brushes
+        b.cyl((x + dx, y + 0.52, z + 1.0), 0.045, 0.1, "z", hexcol(c), 7)
+        b.box(x + dx, x + dx + 0.015, y + 0.51, y + 0.525, z + 1.02, z + 1.18, CREAM)
+    b.lamp(x, y - 0.3, z + 2.2, "d4f0ff", 6.0, 1.5)
+
+
+def shower_stall(b, x, y, z, curtain=True):
+    """Tiled stall. The door side stays open unless the curtain is drawn."""
+    b.box(x - 0.62, x + 0.62, y + 0.95, y + 1.0, z, z + 2.45, N(1.0), "tex_wall_tiles")
+    for sx in (-0.66, 0.6):
+        b.box(x + sx, x + sx + 0.06, y, y + 1.0, z, z + 2.45, N(0.8), "tex_wall_tiles")
+    b.box(x - 0.66, x + 0.66, y - 0.02, y + 1.0, z, z + 0.1, hexcol("8a948e"))
+    b.box(x - 0.66, x + 0.66, y - 0.02, y + 0.03, z + 2.4, z + 2.46, C["steel"])
+    b.box(x - 0.02, x + 0.02, y + 0.9, y + 0.94, z + 1.1, z + 2.2, BRASS)
+    b.box(x - 0.02, x + 0.02, y + 0.6, y + 0.94, z + 2.18, z + 2.22, BRASS)
+    b.cyl((x, y + 0.6, z + 2.14), 0.12, 0.06, "z", BRASS, 10)
+    if curtain:
+        panel(b, "shower_curtain", x - 0.1, z + 0.36, y - 0.03, 0.98, 2.04, col=(0.44, 0.44, 0.46))
+
+
+def cubicle(b, x, y, z):
+    """The one door in the bunker that locks."""
+    b.box(x - 0.7, x + 0.7, y + 1.0, y + 1.05, z, z + 2.6, N(0.7), "tex_steel")
+    for sx in (-0.74, 0.68):
+        b.box(x + sx, x + sx + 0.06, y, y + 1.05, z, z + 2.6, GIRDER)
+    b.box(x - 0.74, x + 0.74, y - 0.02, y + 0.06, z + 2.52, z + 2.6, GIRDER)
+    b.box(x - 0.64, x + 0.64, y - 0.02, y + 0.02, z + 0.2, z + 2.5, hexcol("5a3f38"))
+    for i in range(4):
+        b.box(x - 0.55, x + 0.55, y - 0.035, y - 0.02, z + 0.36 + i * 0.53, z + 0.8 + i * 0.53, hexcol("6d4c42"))
+    b.box(x + 0.44, x + 0.56, y - 0.06, y - 0.03, z + 1.16, z + 1.28, BRASS)
+    b.box(x + 0.44, x + 0.56, y - 0.045, y - 0.03, z + 1.34, z + 1.4, C["n_green"], "neon")
+
+
+def soak_tub(b, x, y, z):
+    """A cedar soaking tub, too big for the room and worth it."""
+    b.cyl((x, y + 0.75, z + 0.45), 0.82, 0.9, "z", WOOD_LT, 14)
+    for zz in (0.18, 0.7):
+        b.cyl((x, y + 0.75, z + zz), 0.845, 0.06, "z", BRASS, 14)
+    b.cyl((x, y + 0.75, z + 0.905), 0.74, 0.02, "z", hexcol("4f9a98"), 14)
+    b.cyl((x - 0.2, y + 0.6, z + 0.918), 0.22, 0.01, "z", hexcol("8fd0cc"), 10)
+    b.box(x + 0.7, x + 0.76, y + 1.3, y + 1.36, z, z + 1.35, BRASS)
+    b.box(x + 0.4, x + 0.76, y + 1.3, y + 1.36, z + 1.3, z + 1.36, BRASS)
+    b.box(x - 1.25, x - 0.85, y + 0.2, y + 0.6, z, z + 0.26, WOOD)           # step
+    b.cyl((x - 1.05, y + 0.38, z + 0.36), 0.13, 0.2, "z", WOOD_LT, 9)       # bucket
+    b.taper(x + 0.3, y + 0.42, z + 0.92, z + 1.0, 0.07, 0.05, 0.05, 0.04, hexcol("f0c030"))   # somebody's duck
+    b.taper(x + 0.34, y + 0.42, z + 1.0, z + 1.06, 0.035, 0.035, 0.03, 0.03, hexcol("f0c030"))
+    b.box(x + 0.37, x + 0.4, y + 0.41, y + 0.43, z + 1.02, z + 1.035, C["n_orange"])
+
+
+def washing_machine(b, x, y, z):
+    b.box(x - 0.42, x + 0.42, y, y + 0.7, z + 0.04, z + 1.0, hexcol("a09c8e"))
+    b.box(x - 0.42, x + 0.42, y - 0.01, y, z + 0.84, z + 1.0, hexcol("5a6468"))
+    b.cyl((x, y - 0.02, z + 0.46), 0.3, 0.06, "y", C["steel"], 14)
+    b.cyl((x, y - 0.05, z + 0.46), 0.22, 0.03, "y", hexcol("33545c"), 12)
+    b.box(x + 0.14, x + 0.3, y - 0.02, y - 0.01, z + 0.89, z + 0.95, C["n_green"], "neon")
+    b.box(x - 0.34, x + 0.3, y + 0.08, y + 0.55, z + 1.0, z + 1.12, hexcol("8a3a4a"))          # folded, for now
+    b.box(x - 0.3, x + 0.26, y + 0.1, y + 0.52, z + 1.12, z + 1.22, CREAM)
+
+
+def towel_rail(b, x, y, z):
+    for sx in (-0.8, 0.76):
+        b.box(x + sx, x + sx + 0.04, y - 0.12, y, z + 1.6, z + 1.64, BRASS)
+    b.box(x - 0.8, x + 0.8, y - 0.14, y - 0.1, z + 1.6, z + 1.64, BRASS)
+    for dx, c, h in ((-0.5, "c8c0b0", 0.7), (0.0, "8a3a4a", 0.55), (0.48, "33466e", 0.75)):
+        b.box(x + dx - 0.18, x + dx + 0.18, y - 0.17, y - 0.09, z + 1.63 - h, z + 1.66, hexcol(c))
+        b.box(x + dx - 0.18, x + dx + 0.18, y - 0.175, y - 0.17, z + 1.72 - h, z + 1.77 - h, tuple(v * 0.7 for v in hexcol(c)))
+
+
+def runner_wall(b, x, y, z):
+    """Twelve hooks for twelve runners' pins, their pictures, and candles."""
+    b.box(x - 1.1, x + 1.1, y, y + 0.06, z + 0.95, z + 2.35, N(0.9), "tex_planks")
+    panel(b, "runner_photos", x, z + 1.4, y - 0.02, 1.6, col=(0.5, 0.48, 0.45))
+    for i in range(12):
+        hx = x - 0.88 + i * 0.16
+        b.box(hx - 0.012, hx + 0.012, y - 0.06, y, z + 1.2, z + 1.23, IRON)
+        if i != 8:                                                         # one hook is empty
+            b.gem((hx, y - 0.06, z + 1.14), 0.035, 0.06, C["n_warm"])
+    b.box(x - 1.0, x + 1.0, y - 0.3, y, z + 0.6, z + 0.67, WOOD_LT)
+    for dx, h in ((-0.8, 0.2), (-0.62, 0.12), (-0.1, 0.16), (0.5, 0.22), (0.72, 0.1)):
+        b.cyl((x + dx, y - 0.15, z + 0.67 + h / 2), 0.045, h, "z", hexcol("c8b088"), 7)
+        b.gem((x + dx, y - 0.15, z + 0.72 + h), 0.02, 0.05, C["n_warm"])
+    b.lamp(x, y - 0.7, z + 1.2, "ffa850", 5.0, 1.9)
+
+
 # ---------------------------------------------------------------- doors, lift, air shaft, landing
 
 def shelf_door(b, x, y, z):
@@ -851,7 +987,8 @@ def ceiling_fan(b, x, y, z):
 
 # ---------------------------------------------------------------- the building itself
 
-S0, M0, B0, B1 = 9.0, 22.0, 46.0, 56.0  # shop, main room, bunk room, end (metres)
+# shop, main room, barracks, washroom, its end wall, the end of the hidden store (metres)
+S0, M0, B0, W0, W1, B1 = 9.0, 22.0, 46.0, 63.0, 72.0, 76.4
 
 
 def solid(b, s):
@@ -922,7 +1059,8 @@ def rail(b, x0, x1, y, z, h=0.8):
 
 def floors(b, x0, x1, z0, z1):
     """Each room's floor, and the ground it's dug into."""
-    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, B0, "tex_floor_plate", 0.9), (B0, x1, "tex_tatami", 0.95)):
+    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, B0, "tex_floor_plate", 0.9), (B0, W0, "tex_tatami", 0.95),
+                         (W0, W1, "tex_wall_tiles", 0.75), (W1, x1, "tex_floor_plate", 0.6)):
         a, c = max(a, x0), min(c, x1)
         if c <= a:
             continue
@@ -1005,14 +1143,22 @@ def shell(b):
     b.box(S0, M0, BACK, BACK + 0.3, 4.3, 7.1, N(0.6), "tex_steel")
     for x in (10.5, 13.5, 16.5, 19.5):
         b.box(x, x + 0.18, BACK - 0.12, BACK, 4.75, 7.1, GIRDER)
-    # bunk room: matting, plank panels, and the concrete showing above them
+    # barracks: matting, plank panels, and the concrete showing above them
     b.ao_ground = 0.0
     b.box(B0, B1, BACK, BACK + 0.3, 0.0, 4.5, N(0.85), "tex_bunker_wall")
-    b.box(B0, B1, BACK - 0.05, BACK, 0.0, 1.0, N(0.85), "tex_planks_dark")
-    b.box(B0, B1, BACK - 0.09, BACK, 1.0, 1.07, WOOD)
+    b.box(B0, W0, BACK - 0.05, BACK, 0.0, 1.0, N(0.85), "tex_planks_dark")
+    b.box(B0, W0, BACK - 0.09, BACK, 1.0, 1.07, WOOD)
+    # washroom: tiled to the ceiling pipes, a painted view of a mountain over the tub
+    b.box(W0, W1, BACK - 0.06, BACK, 0.0, 2.9, N(0.95), "tex_wall_tiles")
+    b.box(W0, W1, BACK - 0.1, BACK, 2.9, 3.0, hexcol("3a6a6a"))
+    # its end wall. In front of it there's a gap, and wet footprints go through.
+    b.box(W1, W1 + 0.3, 0.7, BACK, 0.0, 4.5, N(0.8), "tex_wall_tiles")
     b.ao_ground = None
-    for x in (46.5, 49.3, 53.35):
+    for x in (46.5, 49.3, 53.9, 58.5, 62.55, 68.0):
         rib(b, x, 4.5, 0.18)
+    for i in range(7):                                    # the footprints
+        fx, fy = 70.2 + i * 0.36, -0.12 + 0.2 * (i % 2)
+        b.box(fx, fx + 0.2, fy, fy + 0.08, 0.0, 0.006, hexcol("9fc6c8"))
     pipe(b, B0, B1, BACK - 0.3, 4.05, 0.1, hexcol("6a4a3a"))
     cable(b, [(M0 + 0.3, 3.8, 5.2), (29.0, 3.8, 4.9), (34.0, 3.8, 5.1), (B0 - 0.2, 3.8, 4.8)], 0.03)
 
@@ -1039,7 +1185,14 @@ FURNITURE = [
     # loft
     ("goods_shelf", 35.6, 3.2, 3.75, "shelf_books", 1.4, 1.9), ("low_table", 33.2, 2.2, 3.75),
     # bunk room
-    ("bunk_bed", 48.0, 2.5, 0.0), ("lockers", 50.5, 3.2, 0.0), ("shrine_shelf", 52.3, 3.55, 0.1), ("training_post", 53.3, 1.5, 0.0), ("vault_hatch", 54.65, 3.5, 0.0),
+    ("bunk_bed", 48.0, 2.5, 0.0), ("bunk_bed", 50.75, 2.5, 0.0), ("bunk_bed", 55.4, 2.5, 0.0), ("rota", 53.0, 3.9, 1.05),
+    ("footlocker", 47.6, 1.7, 0.0), ("footlocker", 50.4, 1.75, 0.0, "5a4632"), ("footlocker", 55.0, 1.7, 0.0, "3a4a5a"), ("mess_table", 53.0, 1.3, 0.0),
+    ("lockers", 57.6, 3.2, 0.0), ("shrine_shelf", 59.4, 3.55, 0.1), ("training_post", 60.0, 1.5, 0.0), ("vault_hatch", 61.2, 3.5, 0.0),
+    # washroom
+    ("washing_machine", 63.9, 2.9, 0.0), ("basins", 66.0, 3.2, 0.0), ("cubicle", 68.05, 2.7, 0.0), ("shower_stall", 69.5, 2.7, 0.0),
+    ("shower_stall", 70.85, 2.7, 0.0, False), ("soak_tub", 66.2, 0.75, 0.0), ("towel_rail", 64.0, 3.85, 0.0),
+    # the hidden store behind it
+    ("runner_wall", 74.2, 3.7, 0.0), ("low_table", 75.3, 2.2, 0.0), ("noodle_crate", 73.0, 2.4, 0.0), ("noodle_crate", 73.05, 2.45, 0.42), ("footlocker", 73.1, 1.4, 0.0, "6a4a2a"),
     # attic
     ("noodle_crate", 11.2, 2.0, 4.75), ("noodle_crate", 11.9, 2.3, 4.75), ("noodle_crate", 11.5, 2.1, 5.17), ("goods_shelf", 16.0, 3.4, 4.75, "shelf_books", 1.4, 1.3), ("noodle_crate", 19.0, 2.4, 4.75),
 ]
@@ -1049,7 +1202,15 @@ def dress(b):
     for name, x, y, z, *extra in FURNITURE:
         PIECES[name](b, x, y, z, *extra)
     vent_fan(b, 26.3, BACK, 2.95)  # its blades turn, so they're a node in the scene
-    # noodle bar: lanterns, menu, curtain
+    # the shelter's old plans, framed by the lift
+    b.box(4.0, 5.2, BACK - 0.14, BACK - 0.08, 1.15, 2.05, WOOD_DK)
+    b.box(4.06, 5.14, BACK - 0.15, BACK - 0.14, 1.21, 1.99, hexcol("24507a"))
+    for px0, px1, pz0, pz1 in ((4.15, 5.05, 1.86, 1.88), (4.15, 5.05, 1.62, 1.64), (4.15, 5.05, 1.38, 1.4), (4.15, 4.17, 1.38, 1.88),
+                               (5.03, 5.05, 1.38, 1.88), (4.5, 4.52, 1.62, 1.88), (4.8, 4.82, 1.38, 1.62)):
+        b.box(px0, px1, BACK - 0.16, BACK - 0.15, pz0, pz1, hexcol("a8d0e8"))
+    # noodle bar: lanterns, menu, curtain, the tab book
+    b.box(17.4, 17.72, 1.08, 1.34, 1.02, 1.07, hexcol("7a2f2a"))
+    b.box(17.42, 17.7, 1.1, 1.32, 1.07, 1.085, CREAM)
     for i, x in enumerate((11.8, 13.6, 15.4, 17.2)):
         paper_lantern(b, x, 1.2, 4.1, ("ff9a50", "ffc060")[i % 2], light=i % 2 == 0, drop=1.05)
     panel(b, "menu_board", 12.7, 2.55, BACK - 0.1, 2.6)
@@ -1072,9 +1233,19 @@ def dress(b):
     b.box(30.2, 32.2, 1.4, 2.6, 3.75, 3.85, N(0.9), "tex_tatami")
     b.box(30.25, 31.9, 1.45, 2.4, 3.85, 3.95, N(1.0), "tex_quilt")
     # bunk room
-    cage_bulb(b, 50.2, 1.4, 4.4, 0.8, "ffb868", rng=8.0, energy=2.6)
+    for x in (49.4, 53.0, 58.6):
+        cage_bulb(b, x, 1.4, 4.4, 0.8, "ffb868", rng=8.0, energy=2.4)
     washing_line(b, 46.5, 49.7, 1.9, 3.6)
-    b.box(49.6, 53.0, 0.4, 2.6, 0.0, 0.02, N(0.8), "tex_rug")
+    washing_line(b, 54.1, 57.4, 2.1, 3.7)
+    b.box(51.2, 54.8, 0.4, 3.0, 0.0, 0.02, N(0.8), "tex_rug")
+    # washroom
+    panel(b, "bath_mural", 66.0, 2.52, BACK - 0.12, 3.6, col=(0.45, 0.45, 0.47))
+    b.box(67.85, 68.2, 2.64, 2.66, 1.42, 1.9, CREAM)     # the rules, on the one door everyone reads
+    for i in range(6):
+        b.box(67.9, 68.12 - 0.03 * (i % 3), 2.63, 2.64, 1.5 + i * 0.06, 1.52 + i * 0.06, IRON)
+    for x in (65.0, 69.8):
+        cage_bulb(b, x, 1.4, 4.4, 0.7, "cfeaff", rng=7.5, energy=2.2)
+    pipe(b, W0, W1, BACK - 0.5, 3.75, 0.09, BRASS)
     # duct: a little cold light through the grilles
     b.lamp(12.5, 1.5, 6.4, "8fb8ff", 5.0, 2.0)
     b.lamp(18.5, 1.5, 6.4, "8fb8ff", 5.0, 1.8)
@@ -1084,7 +1255,7 @@ PIECES = {f.__name__: f for f in (
     noodle_counter, bar_stool, stove_range, drinks_fridge, goods_shelf, noodle_crate,
     holo_table, mission_board, comms_rig, server_rack, save_terminal, weapon_rack, workbench,
     sofa, low_table, tv_stack, jukebox, vending_machine,
-    bunk_bed, lockers, shrine_shelf, training_post, water_heater,
+    bunk_bed, lockers, shrine_shelf, footlocker, mess_table, rota, basins, shower_stall, cubicle, soak_tub, washing_machine, towel_rail, runner_wall, training_post, water_heater,
     shelf_door, vault_hatch, big_window, vent_fan, fan_blades, freight_lift, blast_door, generator, noodle_sign, back_door, alley_gate, gas_bottles, bicycle)}
 
 

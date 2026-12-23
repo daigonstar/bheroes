@@ -14,6 +14,7 @@ const SLOTS: Array[StringName] = [&"weapon", &"body", &"head", &"acc1", &"acc2"]
 const SLOT_NAMES := {&"weapon": "Weapon", &"body": "Body", &"head": "Head", &"acc1": "Accessory", &"acc2": "Accessory"}
 const PANEL := Rect2(80, 40, 480, 270)
 const ROW_H := 14.0
+const LORE_ROWS := 14
 const ICON_DIR := "res://assets/ui/ui_icons/"
 const SHOP_UI_DIR := "res://assets/ui/ui_shop_save/"
 const DISPLAY_FONT := preload("res://assets/fonts/BarlowCondensed-BoldItalic.ttf")
@@ -389,6 +390,11 @@ func _draw_menu() -> void:
 		_text(Vector2(origin.x + 300, PANEL.end.y - 14), _notice, Color(0.5, 1, 0.6, clampf(_notice_time, 0.0, 1.0)))
 
 
+## The list shows LORE_ROWS entries and scrolls to keep the chosen one in view.
+func lore_first_row(count: int) -> int:
+	return clampi(lore_index - LORE_ROWS / 2, 0, maxi(count - LORE_ROWS, 0))
+
+
 func _draw_lore_menu(origin: Vector2, lead: HeroData) -> void:
 	_text(origin, "WARD LORE", Color(0.35, 0.92, 1.0), 16)
 	_text(origin + Vector2(150, 6), "%d / %d ARCHIVED" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
@@ -398,13 +404,18 @@ func _draw_lore_menu(origin: Vector2, lead: HeroData) -> void:
 		_text(Vector2(origin.x, top + 10), "No ward records found yet.", Color(0.6, 0.58, 0.7))
 		_text(Vector2(origin.x, top + 24), "Press Up at glowing terminals, plaques and doors.", Color(0.45, 0.43, 0.55))
 	else:
-		for i in entries.size():
+		var first := lore_first_row(entries.size())
+		for i in range(first, mini(first + LORE_ROWS, entries.size())):
 			var e := entries[i]
-			var y := top + i * ROW_H
+			var y := top + (i - first) * ROW_H
 			if i == lore_index:
 				draw_rect(Rect2(origin.x - 4, y - 1, 185, ROW_H), Color(1, 1, 1, 0.16))
 				draw_rect(Rect2(origin.x - 4, y - 1, 2, ROW_H), e.accent)
 			_text(Vector2(origin.x + 4, y + 1), e.title, Color.WHITE if i == lore_index else Color(0.7, 0.68, 0.8))
+		if entries.size() > LORE_ROWS:
+			var track := LORE_ROWS * ROW_H
+			draw_rect(Rect2(origin.x + 184, top - 1, 2, track), Color(1, 1, 1, 0.12))
+			draw_rect(Rect2(origin.x + 184, top - 1 + track * first / entries.size(), 2, track * LORE_ROWS / entries.size()), Color(0.35, 0.92, 1.0))
 		var cur := entries[clampi(lore_index, 0, entries.size() - 1)]
 		var rx := origin.x + 200
 		_text(Vector2(rx, top - 2), cur.title, cur.accent.lightened(0.25))

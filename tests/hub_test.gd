@@ -81,13 +81,13 @@ func _run() -> void:
 	input.axis = 1.0
 	var door: HubDoor = hub.get_node("Set3D/Doors/ShelfDoor")
 	var opened := 0.0
-	for i in 1500:
+	for i in 2000:
 		await frames(1)
 		opened = maxf(opened, door.open)
-		if hero.global_position.x > 2200:
+		if hero.global_position.x > 2800:
 			break
 	input.axis = 0.0
-	check(hero.global_position.x > 2200, "one walk goes from the lift through every room")
+	check(hero.global_position.x > 2800, "one walk goes from the lift through every room")
 	check(opened > 0.95, "the bookshelf door slides open on the way")
 	await frames(40)
 	check(door.open == 0.0, "...and shuts again behind")
@@ -116,6 +116,66 @@ func _run() -> void:
 	await stand_at(Vector2(560, 0))
 	await frames(40)
 	check(cover.modulate.a > 0.95, "the false wall comes back when you leave")
+
+	# --- The hidden room behind the washroom --------------------------------
+	var tiles: SecretCover = hub.get_node("Secrets/RunnersRoom")
+	await stand_at(Vector2(2820, 0))
+	check(tiles.modulate.a > 0.95 and station("RunnerWall").modulate.a < 0.05, "the end wall looks solid from the washroom")
+	input.axis = 1.0
+	for i in 200:
+		await frames(1)
+		if hero.global_position.x > 3015:
+			break
+	input.axis = 0.0
+	check(tiles.modulate.a < 0.05, "...but you can walk through it")
+	check(Party.owned.has(&"lantern_badge"), "the runner's pin is in the hidden room")
+
+	# --- Things to read -----------------------------------------------------
+	var readable := 0
+	for s: HubStation in hub.get_node("Stations").get_children():
+		if s.lore_id == &"":
+			continue
+		readable += 1
+		await stand_at(Vector2(s.global_position.x, 0))
+		await frames(20)
+		check(hub.station == s and s.unread(), "%s can be read" % s.name)
+		await press(&"move_up")
+		for i in 30:
+			await frames(6)
+			if not hub.panel.is_open:
+				break
+			await press(&"ui_accept")
+		await frames(15)
+		check(not hub.panel.is_open and Party.lore_found.has(s.lore_id), "...to the end, and it's kept")
+	check(readable == 8, "there are 8 pieces of lore in the bunker")
+	for entry: LoreData in Party.lore_items.values():
+		var pages := HubPanel.split_pages(entry.body)
+		check(" ".join(pages) == entry.body and Array(pages).all(func(p: String) -> bool: return p.length() <= HubPanel.PAGE_CHARS),
+			"%s fits the talk box without losing a word" % entry.id)
+
+	# --- The drinks machine ---------------------------------------------------
+	var machine := station("DrinksMachine")
+	Party.owned.erase(&"lucky_coin")
+	check(not machine.gift_ready(), "the drinks machine wants an old coin")
+	Party.give(&"lucky_coin")
+	await stand_at(Vector2(808, 0))
+	check(hub.station == machine and machine.gift_ready(), "...and the Lucky Coin will do")
+	await press(&"move_up")
+	check(Party.owned.has(&"hot_can") and Party.owned.has(&"lucky_coin"), "it drops a hot can and gives the coin back")
+	await frames(12)
+	await press(&"ui_cancel")
+	await frames(15)
+	check(not machine.gift_ready(), "...only once")
+
+	# --- The lore list scrolls --------------------------------------------------
+	var menu := hub.equip_menu
+	menu.lore_index = 0
+	check(menu.lore_first_row(20) == 0, "the lore list starts at the top")
+	menu.lore_index = 19
+	check(menu.lore_first_row(20) + menu.LORE_ROWS == 20, "...and scrolls to the last entry")
+	menu.lore_index = 0
+	await stand_at(Vector2(560, 0))
+	await frames(10)
 
 	# --- Shop -------------------------------------------------------------
 	check(hub.station == station("Subaru"), "standing at the counter offers the shop")
