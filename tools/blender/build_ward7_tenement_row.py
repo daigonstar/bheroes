@@ -51,11 +51,13 @@ def rail_gap(layout, s):
     return None
 
 
-def open_window(b, x, z):
-    """One of the house front's own windows, thrown open. Put its door at
-    x = 25 + 48 * n and y = -(16 + 80 * n) game pixels, where the painted windows are."""
+def open_window(b, x, z, front):
+    """One of the house front's own windows, thrown open. The painted ones repeat
+    every 75 game pixels across and 100 up. To move a door, change it in
+    OPEN_WINDOWS (tools/slice_ward7.py) too, which lines the painting up with it."""
     y, t = WALL - 0.03, cw.TEXEL_M
-    b.card(x - 14.5 * t, x + 14.5 * t, z - 3 * t, z + 22 * t, y, "window_open", "cut", col=(0.85, 0.78, 0.74))
+    w, h = cw.piece_size("window_open_" + front)
+    b.card(x - w / 2 * t, x + w / 2 * t, z - 3 * t, z + (h - 3) * t, y, "window_open_" + front, "cut", col=(0.6, 0.55, 0.52))
     b.box(x - 0.45, x + 0.45, y - 0.14, y, z - 0.1, z, BRIGHT, "tex_slab")
     b.lamp(x, y - 1.2, z + 0.6, AMBER, 3.2, 0.42)
 
@@ -155,7 +157,7 @@ def dress(b, layout):
     # Doors on the street, open windows up on the balconies.
     for d in layout.get("doors", []):
         if d["style"] == "window":
-            open_window(b, X(d["x"]), Z(d["y"]))
+            open_window(b, X(d["x"]), Z(d["y"]), "slate" if X(d["x"]) < 30.5 else "brick")
         else:
             doorway(b, door_x(d, WALL, 4640.0), Z(d["y"]))
     for x in (2.4, 46.0, 65.0):  # homes nobody will open
@@ -170,11 +172,11 @@ def dress(b, layout):
     lantern_string(b, 38.0, 76.0, 4.3)
     for piece, x, z, col in (("sign_kanji_orange", 17.5, 3.6, AMBER), ("sign_cyan_pink", 36.0, 3.7, "ff5cb8"),
                              ("sign_kanji_orange", 58.0, 3.6, AMBER), ("sign_cyan_pink", 71.5, 3.7, "3ff0ff"),
-                             ("sign_red_circuit", 88.8, 4.2, RED), ("sign_red_circuit", 113.0, 4.6, RED),
-                             ("sign_arrow", 101.5, 3.7, RED)):
+                             ("sign_red_circuit", 114.2, 3.3, RED),
+                             ("sign_arrow", 107.5, 4.8, RED)):
         sign(b, piece, x, z, WALL - 0.2, col)
     # Washing between the flats.
-    for x, z in ((9.0, 6.6), (24.0, 4.6), (56.0, 9.0), (90.0, 5.4), (105.0, 12.2)):
+    for x, z in ((9.0, 6.6), (24.6, 9.0), (56.0, 9.0), (90.0, 5.4), (105.0, 12.2)):
         place(b, "laundry", x, z, 1.5, col=(0.5, 0.45, 0.5))
     # Street furniture, all behind the hero.
     for piece, x, y in (("trash_can", 5.6, 1.3), ("crates", 12.6, 1.5), ("junction_box", 16.0, 2.2), ("trash_can", 34.6, 1.4),

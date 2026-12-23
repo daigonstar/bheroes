@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlyy0n15l7hnn"
-path="res://.godot/imported/window_open.png-18e055d638b670e9d11e3b460cf82ec1.ctex"
+uid="uid://bx0lpr0ubysvs"
+path="res://.godot/imported/window_open_brick.png-66f96cb00e231e28100d5b63348c92fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ward7/window_open.png"
-dest_files=["res://.godot/imported/window_open.png-18e055d638b670e9d11e3b460cf82ec1.ctex"]
+source_file="res://assets/textures/ward7/window_open_brick.png"
+dest_files=["res://.godot/imported/window_open_brick.png-66f96cb00e231e28100d5b63348c92fe.ctex"]
 
 [params]
 
