@@ -21,6 +21,8 @@ Conventions (match scripts/world/ps1_set.gd):
     materials "tex_<name>" = lit surface multiplied by a tiling texture.
   * UVs are in texture pixels (one art pixel = 0.05 m, the 2D tiles' density);
     the shader divides by the texture size, so any texture tiles at that density.
+  * Pictures keep one pixel size: a card at depth y uses scale=depth_scale(y), and
+    strip() or src= shows part of a piece instead of squashing it. Heroes are 1.8 m.
   * Empties named  lamp_RRGGBB_<range m>_<energy>  become OmniLight3D in Godot.
 """
 import json
@@ -109,6 +111,12 @@ def piece_size(name):
     return w / 2.0, h / 2.0
 
 
+def depth_scale(y):
+    """Card scale that makes a tile-set pixel 2 game pixels on screen at depth y
+    (the camera is 12 m in front of the play plane)."""
+    return (12.0 + y) / 12.0
+
+
 def is_glow(mat):
     return mat == "neon" or mat.startswith("glow_")
 
@@ -179,8 +187,9 @@ class Builder:
                 u, v = box_uv(loop.vert.co, n)
                 loop[uv].uv = (u * uv_scale, v * uv_scale)
 
-    def card(self, x0, x1, z0, z1, y, piece, mode="cut", col=WHITE, flip=False):
-        """A quad facing the camera (-Y) with a whole texture piece fitted onto it.
+    def card(self, x0, x1, z0, z1, y, piece, mode="cut", col=WHITE, flip=False, src=None):
+        """A quad facing the camera (-Y) with a whole texture piece fitted onto it,
+        or only the part src = (left, top, right, bottom) in art pixels.
         mode: "cut" (lit, alpha cut-out), "glow" (unlit, alpha cut-out) or "tex"."""
         w, h = piece_size(piece)
         mat = f"{mode}_{piece}"
@@ -189,8 +198,10 @@ class Builder:
         uv = bm.loops.layers.uv["UVMap"]
         vs = [bm.verts.new(c) for c in ((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1))]
         f = bm.faces.new(vs)
-        u0, u1 = (w, 0.0) if flip else (0.0, w)
-        for loop, (u, v) in zip(f.loops, ((u0, h), (u1, h), (u1, 0.0), (u0, 0.0))):
+        u0, v0, u1, v1 = src or (0.0, 0.0, w, h)
+        if flip:
+            u0, u1 = u1, u0
+        for loop, (u, v) in zip(f.loops, ((u0, v1), (u1, v1), (u1, v0), (u0, v0))):
             ao = self._ao(loop.vert.co.z) if mode != "glow" else 1.0
             loop[cl] = (col[0] * ao, col[1] * ao, col[2] * ao, 1.0)
             loop[uv].uv = (u, v)
@@ -256,6 +267,12 @@ class Builder:
     def to_objects(self, mats, parent=None):
         objs = []
         for (chunk, mat), bm in sorted(self.meshes.items()):
+            # The pieces above write v downward, like the pictures. The glTF
+            # exporter turns v over, so turn it first or every picture lands upside down.
+            uv = bm.loops.layers.uv["UVMap"]
+            for face in bm.faces:
+                for loop in face.loops:
+                    loop[uv].uv.y = 1.0 - loop[uv].uv.y
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
             me = bpy.data.meshes.new(f"{self.name}_{chunk:02d}_{mat}")
             bm.to_mesh(me)
@@ -303,7 +320,9 @@ def windows(b, x0, x1, z0, z1, y, lit_chance=0.35, cols=("n_window", "n_window_c
 
 
 def building(b, x0, x1, height, col, y=FY, depth=8.0, base=0.0, win_from=3.0, ac=True, lit=0.35, tex=None):
-    b.box(x0, x1, y, y + depth, base, base + height, col, tex or wall_texture(col))
+    tex = tex or wall_texture(col)
+    # painted facades hold whole windows, so they need the skyline's density to look full size
+    b.box(x0, x1, y, y + depth, base, base + height, col, tex, uv_scale=0.36 if tex.startswith("tex_city_") else 1.0)
     b.box(x0 - 0.15, x1 + 0.15, y - 0.25, y + depth, base + height, base + height + 0.35, C["concrete_dk"],
           "tex_concrete")
     windows(b, x0, x1, base + win_from, base + height, y, lit)
@@ -553,7 +572,7 @@ def skyline(b, x0, x1, y0, y1, hmin, hmax, col, seed, gap=None, uv_scale=0.24,
         tcol = (min(0.52, col[0] * 1.45), min(0.50, col[1] * 1.45), min(0.62, col[2] * 1.45))
         b.box(x, x + w, y, y + depth, -14, h, tcol, tex, grime=0.05, uv_scale=uv_scale)
         # Cornice ledge and stepped architectural crown / setback tower
-        b.box(x - 0.25, x + w + 0.25, y - 0.25, y + depth, h, h + 0.45, C["concrete_dk"], "tex_concrete", uv_scale=0.5)
+        b.box(x - 0.25, x + w + 0.25, y - 0.25, y + depth, h, h + 0.45, C["concrete_dk"], "tex_concrete", uv_scale=uv_scale * 1.5)
         crown_roll = r.random()
         top_z = h + 0.45
         if crown_roll < 0.48:
@@ -571,7 +590,7 @@ def skyline(b, x0, x1, y0, y1, hmin, hmax, col, seed, gap=None, uv_scale=0.24,
         # Vertical structural pilaster ribs on tall megatowers for 3D parallax relief
         if w >= 13.0 and r.random() < 0.65:
             for rx in (x + 0.4, x + w * 0.5 - 0.35, x + w - 1.1):
-                b.box(rx, rx + 0.7, y - 0.35, y, -10, h, C["steel_dk"], "tex_metal", uv_scale=0.45)
+                b.box(rx, rx + 0.7, y - 0.35, y, -10, h, C["steel_dk"], "tex_metal", uv_scale=uv_scale * 1.5)
         # Emissive accent windows & mechanical sky-bands
         if r.random() < 0.55:
             bz = r.uniform(max(4.0, h * 0.45), max(6.0, h - 3.0))
@@ -596,7 +615,7 @@ def skyline(b, x0, x1, y0, y1, hmin, hmax, col, seed, gap=None, uv_scale=0.24,
         if prev_x1 is not None and (x - prev_x1) < 7.5 and min(h, prev_h) > 16.0 and r.random() < 0.4:
             bz = r.uniform(10.0, min(h, prev_h) - 3.5)
             by = (y + prev_y) * 0.5 + 1.5
-            b.box(prev_x1 - 0.4, x + 0.4, by, by + 2.2, bz, bz + 1.1, C["steel_dk"], "tex_metal", uv_scale=0.5)
+            b.box(prev_x1 - 0.4, x + 0.4, by, by + 2.2, bz, bz + 1.1, C["steel_dk"], "tex_metal", uv_scale=uv_scale * 1.5)
             b.box(prev_x1 - 0.2, x + 0.2, by - 0.08, by, bz + 0.4, bz + 0.58, C["n_cyan"], "neon")
         # Rooftop spire masts & aviation beacons
         if r.random() < 0.45:
@@ -820,8 +839,8 @@ def dress_street(b):
         b.box(ax1 - 0.1, ax1, SF, 6.0, 0.0, 12.0, C["teal_grey"], "tex_metal")
         b.box(ax0, ax1, SF, 6.0, -0.02, 0.0, C["sidewalk"], "tex_paving")
         sign(b, s_piece, (ax0 + ax1) / 2, 2.4, 5.94, s_hex)
-        prop_card(b, "trash_can", ax0 + 0.4, y=4.6, scale=0.7, back=C["steel_dk"])
-        prop_card(b, "crates", ax1 - 0.5, y=5.2, scale=0.8)
+        prop_card(b, "trash_can", ax0 + 0.4, y=4.6, scale=1.0, back=C["steel_dk"])
+        prop_card(b, "crates", ax1 - 0.5, y=5.2, scale=1.0)
 
     # ground-floor shopfronts and market bays
     shutter_bays(b, 0.2, 8.0, ("shutter_1", "shutter_2", "shutter_4"))
@@ -846,16 +865,16 @@ def dress_street(b):
     # glowing neon signs & lanterns across street, market and back-alleys
     for piece, cx, zb, col_hex, sc in (
         ("sign_kanji_orange", 3.3, 3.5, "ff7a2e", 1.0),
-        ("lanterns", 12.5, 2.35, "ff9a50", 0.7),
+        ("lanterns", 12.5, 2.35, "ff9a50", 1.0),
         ("sign_neon_red_cyan", 17.0, 3.4, "ff4a58", 1.0),
         ("sign_vent_pink", 25.6, 3.4, "ff5cb8", 1.0),
         ("neon_frame", 28.6, 3.5, "6fe8ff", 1.0),
         ("sign_neon_orange", 36.2, 3.5, "ff8a3a", 1.0),
-        ("lanterns", 43.8, 2.5, "ff9a50", 0.75),
+        ("lanterns", 43.8, 2.5, "ff9a50", 1.0),
         ("sign_cyan_pink", 49.5, 3.6, "3ff0ff", 1.0),
         ("sign_kanji_orange", 60.5, 3.5, "ff7a2e", 1.0),
         ("neon_frame", 67.2, 3.6, "6fe8ff", 1.0),
-        ("sign_neon_red_cyan", 75.4, 3.4, "ff4a58", 0.95),
+        ("sign_neon_red_cyan", 75.4, 3.4, "ff4a58", 1.0),
         ("sign_vent_pink", 90.8, 3.5, "ff5cb8", 1.0),
         ("sign_neon_orange", 101.0, 3.8, "ff8a3a", 1.0),
         ("sign_cyan_pink", 109.5, 3.5, "3ff0ff", 1.0),
@@ -869,20 +888,20 @@ def dress_street(b):
                         ("vent_grille", 106.0, 5.4)):
         decal(b, piece, x, z, SF - 0.06)
     for px_pipe in (27.6, 51.5, 82.5, 104.0):
-        decal(b, "pipes", px_pipe, 11.5, SF - 0.05, scale=0.8)
+        decal(b, "pipes", px_pipe, 11.5, SF - 0.05)
 
     # ladders linking fire escapes
-    b.card(20.2 - 0.45, 20.2 + 0.45, 1.9, 4.4, 0.2, "ladder_long", "cut")
-    b.card(21.6 - 0.45, 21.6 + 0.45, 3.5, 5.9, 0.2, "ladder_long", "cut")
-    b.card(54.8 - 0.45, 54.8 + 0.45, 2.5, 4.9, 0.2, "ladder_long", "cut")
+    strip(b, "ladder_long", 20.2 - 0.5, 20.2 + 0.5, 1.9, 4.4, 0.2)
+    strip(b, "ladder_long", 21.6 - 0.5, 21.6 + 0.5, 3.5, 5.9, 0.2)
+    strip(b, "ladder_long", 54.8 - 0.5, 54.8 + 0.5, 2.5, 4.9, 0.2)
 
     # street props, market stalls and ambush courtyard beacons
     for tx in (7.5, 16.5, 41.2, 58.6, 74.2, 93.0):
-        prop_card(b, "trash_can", tx, scale=0.7, back=C["steel_dk"])
+        prop_card(b, "trash_can", tx, back=C["steel_dk"])
     for sx, sp in ((28.8, "stall_a"), (43.5, "stall_b"), (60.2, "stall_a")):
         prop_card(b, sp, sx, y=-0.1, back=C["wood"], depth=0.5)
     for cx_cr in (31.0, 50.8, 66.5, 88.8):
-        prop_card(b, "crates", cx_cr, scale=0.85)
+        prop_card(b, "crates", cx_cr)
     for bx in (95.5, 111.5):  # back-alley ambush perimeter warning lamps
         card_at(b, "red_lamps", bx, 2.8, SF - 0.08, scale=1.0, mode="glow")
         b.lamp(bx, -0.4, 2.8, "ff3b3b", 5.5, 1.0)
@@ -997,7 +1016,7 @@ def awning3d(b, x0, x1, z, y_front=-0.45, y_wall=SF):
     # Crisp metallic front support rail right along the walkable edge z
     b.box(x0 - 0.03, x1 + 0.03, y_front - 0.03, y_front + 0.10, z - 0.08, z,
           (0.66, 0.68, 0.74), "tex_plat_grate", grime=0.02)
-    tiled_cards(b, "plat_awning_valance", x0, x1, z - 0.44, y_front - 0.04, height=0.38)
+    tiled_cards(b, "plat_awning_valance", x0, x1, z - 0.52, y_front - 0.04)
     for bx in (x0 + 0.18, x1 - 0.23):  # brackets back to the wall
         b.hull([(bx, y_front + 0.1, z - 0.06), (bx + 0.06, y_front + 0.1, z - 0.06), (bx + 0.06, y_wall, z + 0.85),
                 (bx, y_wall, z + 0.85), (bx, y_front + 0.1, z - 0.01), (bx + 0.06, y_front + 0.1, z - 0.01),
@@ -1031,8 +1050,8 @@ def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
     b.box(x0, x1, -0.48, y_wall, z - 0.22, z - 0.06, (0.56, 0.48, 0.42), "tex_plat_beam", grime=0.04)
     b.box(x0 - 0.03, x1 + 0.03, -0.52, y_wall, z - 0.06, z, (0.66, 0.62, 0.56), "tex_plat_grate", grime=0.02)
     cap_w = min(0.28, (x1 - x0) * 0.18)
-    b.card(x0 - 0.03, x0 - 0.03 + cap_w, z - 0.22, z, -0.53, "hazard_edge", "cut")
-    b.card(x1 + 0.03 - cap_w, x1 + 0.03, z - 0.22, z, -0.53, "hazard_edge", "cut")
+    strip(b, "hazard_edge", x0 - 0.03, x0 - 0.03 + cap_w, z - 0.22, z, -0.53)
+    strip(b, "hazard_edge", x1 + 0.03 - cap_w, x1 + 0.03, z - 0.22, z, -0.53)
     tiled_cards(b, "plat_balcony_rail", x0 - 0.05, x1 + 0.05, z - 0.18, 0.44, height=0.95, col=(0.88, 0.84, 0.80))
     for bx in (x0 + 0.28, x1 - 0.36):
         b.hull([(bx, y_wall - 0.06, z - 0.9), (bx + 0.07, y_wall - 0.06, z - 0.9), (bx + 0.07, y_wall, z - 0.9),
@@ -1040,7 +1059,7 @@ def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
                 (bx + 0.07, -0.35, z - 0.22), (bx, -0.35, z - 0.22)], C["rust"])
     if ladder:
         lx, lz0, lz1 = ladder
-        b.card(lx - 0.45, lx + 0.45, lz0, lz1 + 0.9, 0.35, "ladder_long", "cut")
+        strip(b, "ladder_long", lx - 0.5, lx + 0.5, lz0, lz1 + 0.9, 0.35)
 
 
 def skybridge3d(b, x0, x1, z):
@@ -1048,16 +1067,18 @@ def skybridge3d(b, x0, x1, z):
     rear railing behind the hero, and neon strips underneath."""
     b.box(x0, x1, -0.58, SF, z - 0.38, z - 0.07, (0.56, 0.60, 0.68), "tex_plat_beam", grime=0.03)
     b.box(x0 - 0.04, x1 + 0.04, -0.62, SF, z - 0.07, z, (0.68, 0.72, 0.80), "tex_plat_grate", grime=0.02)
-    b.card(x0 - 0.04, x0 + 0.32, z - 0.36, z, -0.63, "hazard_edge", "cut")
-    b.card(x1 - 0.32, x1 + 0.04, z - 0.36, z, -0.63, "hazard_edge", "cut")
+    strip(b, "hazard_edge", x0 - 0.04, x0 + 0.32, z - 0.36, z, -0.63)
+    strip(b, "hazard_edge", x1 - 0.32, x1 + 0.04, z - 0.36, z, -0.63)
     names = ("catwalk_1", "catwalk_2", "catwalk_ladder", "catwalk_1", "catwalk_3", "catwalk_2")
     x = x0 - 0.1
     i = 0
-    while x < x1 + 0.05:
+    while x < x1 + 0.05:  # railing from end to end, a hair past the deck
         n = names[i % len(names)]
         w, h = piece_size(n)
         W = w * TEXEL_M
-        b.card(x, x + W, z + 0.55 - h * TEXEL_M, z + 0.55, 0.48, n, "cut", col=(0.82, 0.84, 0.90))
+        xe = min(x + W, x1 + 0.1)
+        b.card(x, xe, z + 0.55 - h * TEXEL_M, z + 0.55, 0.48, n, "cut", col=(0.82, 0.84, 0.90),
+               src=(0.0, 0.0, w * (xe - x) / W, h))
         x += W
         i += 1
     x = x0 + 1.5
@@ -1225,15 +1246,33 @@ def tiled_cards(b, piece, x0, x1, zb, y, height=None, mode="cut", col=WHITE, nam
         w, h = piece_size(n)
         k = 1.0 if height is None else height / (h * TEXEL_M)
         W = w * TEXEL_M * k
-        b.card(x, x + W, zb, zb + h * TEXEL_M * k, y, n, mode, col=col)
+        xe = min(x + W, x1)  # cut the last one off, so nothing sticks out past the end
+        b.card(x, xe, zb, zb + h * TEXEL_M * k, y, n, mode, col=col, src=(0.0, 0.0, w * (xe - x) / W, h))
         x += W
         i += 1
 
 
-def card_at(b, piece, cx, zb, y, scale=1.0, mode="cut", col=WHITE, flip=False):
+def strip(b, piece, x0, x1, z0, z1, y, scale=1.0, col=WHITE):
+    """Fill x0..x1, z0..z1 with a piece at its own pixel size, repeated sideways
+    and downward from the top left corner and cut off at the edges."""
     w, h = piece_size(piece)
     W, H = w * TEXEL_M * scale, h * TEXEL_M * scale
-    b.card(cx - W / 2, cx + W / 2, zb, zb + H, y, piece, mode, col=col, flip=flip)
+    x = x0
+    while x < x1 - 0.001:
+        xe = min(x + W, x1)
+        z = z1
+        while z > z0 + 0.001:
+            ze = max(z - H, z0)
+            b.card(x, xe, ze, z, y, piece, "cut", col=col,
+                   src=(0.0, 0.0, w * (xe - x) / W, h * (z - ze) / H))
+            z = ze
+        x = xe
+
+
+def card_at(b, piece, cx, zb, y, scale=1.0, mode="cut", col=WHITE, flip=False, src=None):
+    w, h = piece_size(piece) if src is None else (src[2] - src[0], src[3] - src[1])
+    W, H = w * TEXEL_M * scale, h * TEXEL_M * scale
+    b.card(cx - W / 2, cx + W / 2, zb, zb + H, y, piece, mode, col=col, flip=flip, src=src)
     return W, H
 
 
@@ -1275,7 +1314,7 @@ def detailed_solid(b, s, zx0, zx1):
             y_back = TW if is_tunnel else (2.4 if ("stash" in s["id"] or is_tower_shaft) else 6.0)
             b.box(x0, x1, y_front, y_back, z0, z1, C["brick_dk"] if is_tower_shaft else C["concrete"], tex)
             if "stash_roof" in s["id"]:
-                tiled_cards(b, "hazard_edge", x0, x1, z0, y_front - 0.02, height=0.35)
+                strip(b, "hazard_edge", x0, x1, z0, z0 + 0.35, y_front - 0.02)
     elif k == "interior":
         # Interior rooms are dressed on the 2D plane by Platform2D; keep only a clean dark 3D shell behind y=0.8
         b.box(x0, x1, 0.85, 1.8, z0, z1, C["black"], "lit", grime=0)
@@ -1292,13 +1331,14 @@ def detailed_solid(b, s, zx0, zx1):
         catwalk3d(b, x0, x1, z1, tunnel=in_tunnel, rooftop=(on_rooftop or in_tower))
     elif k == "step":
         b.box(x0, x1, -1.5, 6.0, z0, z1, C["concrete"], "tex_slab")
-        tiled_cards(b, "hazard_edge", x0, x1, z1 - 0.55, -1.52, height=0.6)
+        strip(b, "hazard_edge", x0, x1, z1 - 0.55, z1 + 0.05, -1.52, scale=depth_scale(-1.52))
     elif k == "tunnel_floor":
         b.box(x0, x1, -1.5, TW, z0, z1, C["concrete"], "tex_slab")
         b.box(x0, x1, -1.55, -1.5, z1 - 1.2, z1, C["concrete"], "tex_tunnel_tiles")
         if x1 <= SHAFT_X[0] + 10.0:
-            tiled_cards(b, "rail_track", x0, min(x1, SHAFT_X[0]), z1 - 0.05, 2.2, height=0.75, col=(0.8, 0.8, 0.85))
-        tiled_cards(b, "pipe_run", x0, x1, z1 - 1.25, -1.6, height=0.55)
+            strip(b, "rail_track", x0, min(x1, SHAFT_X[0]), z1 - 0.05, z1 + 0.70, 2.2, scale=depth_scale(2.2),
+                  col=(0.8, 0.8, 0.85))
+        strip(b, "pipe_run", x0, x1, z1 - 1.25, z1 - 0.34, -1.6, scale=depth_scale(-1.6))
     elif k == "ceiling":
         b.box(x0, x1, -1.5, TW + 1.0, z0, z1, C["concrete_dk"], "tex_slab")
         x = x0 + 2.0
@@ -1307,14 +1347,14 @@ def detailed_solid(b, s, zx0, zx1):
             b.lamp(x + 0.8, 0.0, z0 - 0.8, "ffd9a0", 8.0, 1.1)
             x += 9.0
         b.box(x0 - 0.8, x0, -1.6, TW, z0 - 0.6, z1, C["concrete"], "tex_slab")  # portal frame
-        tiled_cards(b, "hazard_edge", x0 - 0.8, x0 + 0.1, z0 - 0.6, -1.62, height=0.5)
+        strip(b, "hazard_edge", x0 - 0.8, x0 + 0.1, z0 - 0.6, z0 - 0.1, -1.62, scale=depth_scale(-1.62))
     elif k == "van":
         if not s.get("live"):  # a live van is the boss; Godot places the kit model
             mag_van(b, x0, x1, z0, z1)
-            tiled_cards(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, -1.08, height=0.3)
+            strip(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, z0 + 0.66, -1.08, scale=depth_scale(-1.08))
         b.lamp((x0 + x1) / 2, -2.6, z1 + 0.6, "ffb070", 4.0, 0.9)  # work lamp over the wreck
-        card_at(b, "rubble_c", x0 - 0.6, z0, 0.6, scale=0.8)
-        card_at(b, "rubble_a", x1 + 0.7, z0, 0.7, scale=0.8)
+        card_at(b, "rubble_c", x0 - 0.6, z0, 0.6, scale=1.0)
+        card_at(b, "rubble_a", x1 + 0.7, z0, 0.7, scale=1.0)
     elif k == "rooftop":
         rooftop3d(b, x0, x1, z0, z1)
     b.ao_ground = None
@@ -1328,7 +1368,7 @@ def build_gates3d(b, gates):
         cx = (x0 + x1) / 2
         b.box(x0 - 0.08, x1 + 0.08, -0.55, 0.65, z1 - 0.18, z1 + 0.05, C["steel_dk"], "tex_metal")
         b.box(x0 - 0.08, x1 + 0.08, 0.45, 0.75, z0, z1, C["steel_dk"], "tex_metal")
-        card_at(b, "hazard_frame", cx, z0, 0.42, scale=max(0.8, (z1 - z0) / 3.2))
+        card_at(b, "hazard_frame", cx, z0, 0.42)
         b.lamp(cx - 0.4, -0.6, (z0 + z1) / 2, "ff8a3a", 4.5, 1.0)
 
 
@@ -1339,10 +1379,10 @@ def build_hazards3d(b, hazards):
         zf = Z(h["y"])
         cx = (x0 + x1) / 2
         b.box(x0 - 0.1, x1 + 0.1, -0.45, 0.55, zf - 0.14, zf + 0.03, C["steel_dk"], "tex_metal")
-        tiled_cards(b, "hazard_edge", x0, x1, zf - 0.3, -0.48, height=0.28)
+        strip(b, "hazard_edge", x0, x1, zf - 0.3, zf - 0.02, -0.48)
         for ix in (x0 + 0.25, x1 - 0.25):
-            card_at(b, "insulators_b", ix, zf, 0.42, scale=0.45)
-        card_at(b, "junction_spark", cx, zf, 0.5, scale=0.65, mode="glow")
+            card_at(b, "insulators_b_small", ix, zf, 0.42)
+        card_at(b, "junction_spark", cx, zf, 0.5, mode="glow", src=(12.0, 4.0, 40.0, 30.0))  # the box, without its loose wires
         b.lamp(cx, -0.5, zf + 0.45, "3ff0ff", 4.5, 0.85)
 
 
@@ -1394,7 +1434,8 @@ def transformer3d(b, x0, x1, z0, z1, y0=-0.52, y1=1.2):
     n = max(1, int((x1 - x0) // 1.4))
     for i in range(n):
         cx = x0 + (i + 0.5) * (x1 - x0) / n
-        card_at(b, "insulators_a" if i % 2 == 0 else "insulators_b", cx, z1, max(0.55, (y0 + y1) / 2), scale=0.55)
+        yi = max(0.55, (y0 + y1) / 2)
+        card_at(b, "insulators_a_small" if i % 2 == 0 else "insulators_b_small", cx, z1, yi, scale=depth_scale(yi))
     b.box(x1 - 0.4, x1 - 0.2, y0 - 0.05, y0 - 0.03, z1 - 0.9, z1 - 0.75, C["n_cyan"], "neon")
     b.lamp(x1 - 0.3, y0 - 0.6, z1 - 0.8, "3ff0ff", 3.5, 0.6)
 
@@ -1406,9 +1447,9 @@ def catwalk3d(b, x0, x1, z, tunnel=False, rooftop=False):
     b.box(x0, x1, -0.48, back, z - 0.20, z - 0.06, (0.56, 0.60, 0.68), "tex_plat_beam", grime=0.03)
     b.box(x0 - 0.03, x1 + 0.03, -0.52, back, z - 0.06, z, (0.68, 0.72, 0.80), "tex_plat_grate", grime=0.02)
     cap_w = min(0.32, (x1 - x0) * 0.20)
-    b.card(x0 - 0.03, x0 - 0.03 + cap_w, z - 0.20, z, -0.53, "hazard_edge", "cut")
-    b.card(x1 + 0.03 - cap_w, x1 + 0.03, z - 0.20, z, -0.53, "hazard_edge", "cut")
-    tiled_cards(b, "plat_truss", x0, x1, z - 0.54, -0.49, height=0.34)
+    strip(b, "hazard_edge", x0 - 0.03, x0 - 0.03 + cap_w, z - 0.20, z, -0.53)
+    strip(b, "hazard_edge", x1 + 0.03 - cap_w, x1 + 0.03, z - 0.20, z, -0.53)
+    strip(b, "plat_truss", x0, x1, z - 0.90, z - 0.20, -0.49)
     if tunnel:
         tiled_cards(b, "tunnel_catwalk", x0 - 0.05, x1, z + 0.35 - 1.25, 0.46, height=1.25, col=(0.82, 0.84, 0.88))
         for x in (x0 + 0.3, x1 - 0.4):
@@ -1433,13 +1474,12 @@ def catwalk3d(b, x0, x1, z, tunnel=False, rooftop=False):
 def rooftop3d(b, x0, x1, z0, z1):
     """A rooftop building mass: front face stays strictly at or below z1 (y=-0.55)
     so it never occludes the hero or adjacent chasm bridges; parapets sit behind y=0."""
-    b.box(x0, x1, -0.55, 8.0, z0, z1, C["plaster_pu"], "tex_city_tenement", uv_scale=0.55)
+    b.box(x0, x1, -0.55, 8.0, z0, z1, C["plaster_pu"], "tex_concrete")
     b.box(x0 - 0.12, x1 + 0.12, -0.62, 8.0, z1 - 0.18, z1, C["concrete"], "tex_slab")
     detailed_windows(b, x0 + 0.8, x1 - 0.8, z0 + 3.0, z1 - 0.7, -0.55, 0.35)
     b.ao_ground = None
     # Rear safety parapet behind the play plane (y = 0.95) so hero & platforms stand cleanly in front
-    tiled_cards(b, "parapet_a", x0 + 0.2, x1 - 0.2, z1 - 0.05, 0.95, height=0.95,
-                col=(0.72, 0.72, 0.78), names=("parapet_a", "parapet_b"))
+    strip(b, "parapet_a", x0 + 0.2, x1 - 0.2, z1 - 0.05, z1 + 0.90, 0.95, scale=depth_scale(0.95), col=(0.72, 0.72, 0.78))
 
 
 def dress_yard3d(b):
@@ -1452,7 +1492,11 @@ def dress_yard3d(b):
         (166.0, 171.0), (174.0, 179.0), (183.0, 189.0), (194.0, 200.0), (208.0, 214.0),
         (218.0, 224.0), (227.0, 232.0),
     )):
-        transformer3d(b, x0, x1, 0.0, 2.4 + (i % 3) * 0.6, y0=6.0, y1=8.2)
+        base = (i % 3) * 0.5  # each stands on a plinth, so the row still has uneven tops
+        cx = (x0 + x1) / 2
+        if base:
+            b.box(cx - 2.6, cx + 2.6, 5.8, 8.4, 0.0, base, C["concrete_dk"], "tex_concrete")
+        transformer3d(b, cx - 2.3, cx + 2.3, base, base + 2.38, y0=6.0, y1=8.2)
     for px_ in (122.0, 138.0, 154.0, 170.0, 188.0, 206.0, 224.0):
         pylon(b, px_, 10.0)
     for z in (8.8, 12.8):
@@ -1491,7 +1535,7 @@ def dress_yard3d(b):
     neon_sign(b, 132.0, 4.6, 3.0, 0.8, "n_red", y=14.0)
     neon_sign(b, 203.0, 6.2, 3.4, 0.9, "n_cyan", y=12.4)
     for bx in (117.5, 180.8, 233.0):
-        card_at(b, "beacons_red", bx, 7.6, 14.2 if bx < 179.0 else 12.6, scale=0.75, mode="glow")
+        card_at(b, "beacons_red", bx, 7.6, 14.2 if bx < 179.0 else 12.6, scale=1.25, mode="glow", src=(0.0, 0.0, 12.0, 12.0))
     for ox in (148.0, 195.0, 226.0):
         observer_drone(b, ox, 3.0, 6.5)
     building(b, 112.0, 176.0, 30.0, C["far2"], y=30.0, ac=False, lit=0.2)
@@ -1501,12 +1545,47 @@ def dress_yard3d(b):
     b.ao_ground = None
 
 
+def arch_rib(b, cx, z0, half_w, height, y, steps=12):
+    """A concrete tunnel rib: a thick dark arch with a thin raised lip inside it.
+    Built as geometry, because the tile-set arch is far too small to stretch over a tunnel."""
+    for outer, inner, front, col in ((1.0, 0.82, 0.30, C["concrete_dk"]), (0.82, 0.77, 0.42, C["concrete"])):
+        for i in range(steps):
+            a0, a1 = math.pi * i / steps, math.pi * (i + 1) / steps
+            def at(a, k):
+                return cx - math.cos(a) * half_w * k, z0 + math.sin(a) * height * k
+            (ox0, oz0), (ox1, oz1) = at(a0, outer), at(a1, outer)
+            (ix0, iz0), (ix1, iz1) = at(a0, inner), at(a1, inner)
+            b.hull([(ix0, y - front, iz0), (ix1, y - front, iz1), (ix1, y, iz1), (ix0, y, iz0),
+                    (ox0, y - front, oz0), (ox1, y - front, oz1), (ox1, y, oz1), (ox0, y, oz0)], col, "tex_concrete")
+
+
+def beacon(b, cx, z, y):
+    """A small red warning light on its own post (the light alone, cut from the beacons piece)."""
+    b.box(cx - 0.04, cx + 0.04, y, y + 0.08, z - 1.2, z, C["steel_dk"])
+    card_at(b, "beacons_red", cx, z, y - 0.02, scale=depth_scale(y), mode="glow", src=(0.0, 0.0, 12.0, 12.0))
+
+
+def mast(b, piece, cx, z, y, pole=1.2):
+    """A roof antenna at the tile set's pixel size, raised on a steel pole."""
+    b.box(cx - 0.08, cx + 0.08, y, y + 0.16, z, z + pole + 0.3, C["steel_dk"], "tex_metal")
+    b.box(cx - 0.35, cx + 0.35, y - 0.1, y + 0.3, z, z + 0.15, C["steel"], "tex_metal")
+    card_at(b, piece, cx, z + pole, y - 0.05, scale=depth_scale(y))
+
+
+def roof_gear(b, piece, cx, z, y):
+    """Antennas go up on a pole; dishes and radars stand on the roof."""
+    if piece.startswith("antenna"):
+        mast(b, piece, cx, z, y)
+    else:
+        card_at(b, piece, cx, z, y, scale=depth_scale(y))
+
+
 def dress_tunnel3d(b):
     """Steps under the overpass, Abandoned Line 3 Platform, and the Archon Escort rail tunnel (x 235 to 343 m)."""
     overpass(b, 230.0, 262.0, 11.0, y=1.5, depth=10.0)
     b.box(235.0, 248.0, 4.0, 6.0, -4.0, 9.6, C["concrete"], "tex_slab")  # retaining wall
-    card_at(b, "graffiti_b", 238.5, 0.0, 3.96, scale=1.6)
-    card_at(b, "warn_wall", 243.0, -1.25, 3.96, scale=1.4)
+    card_at(b, "graffiti_b", 238.5, 0.0, 3.96, scale=depth_scale(3.96))
+    card_at(b, "warn_wall", 243.0, -1.25, 3.96, scale=depth_scale(3.96))
     neon_sign(b, 241.0, 4.0, 2.2, 0.7, "n_orange", y=4.0)
     street_lamp3d(b, 237.0, 1.0)
 
@@ -1515,44 +1594,42 @@ def dress_tunnel3d(b):
     b.box(243.0, x1, TW, TW + 1.0, -3.75, 2.75, C["concrete"], "tex_tunnel_tiles")
     # Abandoned passenger concourse raised rear platform & departure boards (246 to 285 m)
     b.box(246.0, 284.0, 2.7, TW, -3.75, -3.15, C["concrete_dk"], "tex_paving")
-    tiled_cards(b, "hazard_edge", 246.0, 284.0, -3.45, 2.68, height=0.32)
+    strip(b, "hazard_edge", 246.0, 284.0, -3.45, -3.13, 2.68, scale=depth_scale(2.68))
     for sx, col_name in ((252.0, "n_cyan"), (266.0, "n_orange"), (279.0, "n_pink")):
         neon_sign(b, sx, -0.4, 2.0, 0.55, col_name, y=3.85)
 
-    x = x0 + 1.0
+    x = x0 + 7.6
     while x < x1:  # arch ribs along the full 98 m tunnel
-        w, h = piece_size("tunnel_arch")
-        k = 6.5 / (h * TEXEL_M)
-        b.card(x, x + w * TEXEL_M * k, -3.75, 2.75, TW - 0.05, "tunnel_arch", "cut", col=(0.75, 0.72, 0.7))
-        x += w * TEXEL_M * k + 1.8
+        arch_rib(b, x, -3.75, 6.6, 6.5, TW - 0.05)
+        x += 15.0
 
     for x, piece in (
-        (249.5, "door_orange"), (255.0, "graffiti_a"), (261.0, "door_hazard"), (269.5, "graffiti_b"),
-        (274.0, "warn_wall"), (283.0, "door_grey"), (290.5, "graffiti_c"), (296.0, "leak_wall"),
-        (304.5, "door_orange"), (309.0, "graffiti_a"), (319.5, "door_hazard"), (324.0, "warn_wall"),
-        (331.0, "door_grey"), (338.5, "leak_wall"),
+        (249.5, "door_orange_tall"), (255.0, "graffiti_a"), (261.0, "door_hazard_tall"), (269.5, "graffiti_b"),
+        (274.0, "warn_wall"), (283.0, "door_grey_tall"), (290.5, "graffiti_c"), (296.0, "leak_wall"),
+        (304.5, "door_orange_tall"), (309.0, "graffiti_a"), (319.5, "door_hazard_tall"), (324.0, "warn_wall"),
+        (331.0, "door_grey_tall"), (338.5, "leak_wall"),
     ):
-        card_at(b, piece, x, -3.75 if x > 284.0 else -3.15, TW - 0.07, scale=1.4)
+        card_at(b, piece, x, -3.75 if x > 284.0 else -3.15, TW - 0.07, scale=depth_scale(TW))
 
     # Rectifier stash room interior lighting (x 275.5 to 282.5 m = 11020 to 11300 px)
-    card_at(b, "neon_circuit", 279.5, -2.9, TW - 0.2, scale=1.1, mode="glow")
+    card_at(b, "neon_circuit", 279.5, -2.9, TW - 0.2, scale=depth_scale(TW), mode="glow")
     b.lamp(279.5, 0.6, -2.5, "c878ff", 5.5, 1.2)
 
-    card_at(b, "door_vault", 314.0, -3.75, TW - 0.07, scale=2.0)  # sealed Loom vault door in boss arena
+    card_at(b, "door_vault_tall", 314.0, -3.75, TW - 0.07, scale=depth_scale(TW))  # sealed Loom vault door in boss arena
     b.lamp(314.0, TW - 1.2, -1.5, "ff9a3c", 5.0, 0.9)
-    tiled_cards(b, "pipe_run", x0, x1, 1.1, TW - 0.1, height=0.8)
-    tiled_cards(b, "tunnel_cables", x0, x1, 0.4, TW - 0.12, height=0.7)
+    strip(b, "pipe_run", x0, x1, 1.3, 2.7, TW - 0.12, scale=depth_scale(TW))
+    strip(b, "tunnel_cables", x0, x1, -0.35, 1.58, TW - 0.1, scale=depth_scale(TW))
 
     x_lamp = x0 + 4.0
     while x_lamp < x1 - 2.0:
-        card_at(b, "cage_lamps", x_lamp, 0.9, TW - 0.4, scale=1.2, mode="glow")
+        card_at(b, "cage_lamps", x_lamp, 0.9, TW - 0.4, scale=depth_scale(TW), mode="glow")
         b.lamp(x_lamp, TW - 1.4, 0.6, "ffc46b", 6.5, 0.9)
         x_lamp += 10.5
 
     for idx, x_rub in enumerate(range(248, 341, 11)):
-        card_at(b, ("rubble_a", "rubble_b", "rubble_c", "rubble_d")[idx % 4], float(x_rub), -3.75, TW - 0.5, scale=1.1)
+        card_at(b, ("rubble_a", "rubble_b", "rubble_c", "rubble_d")[idx % 4], float(x_rub), -3.75, TW - 0.5, scale=depth_scale(TW))
     for x_red in (298.0, 326.0, 336.0):
-        card_at(b, "red_lamps", x_red, 0.2, TW - 0.3, scale=1.2, mode="glow")
+        card_at(b, "red_lamps", x_red, 0.2, TW - 0.3, scale=depth_scale(TW), mode="glow")
         b.lamp(x_red, 2.6, 0.2, "ff3b3b", 6.0, 1.0)
     b.ao_ground = None
 
@@ -1561,12 +1638,12 @@ def dress_shaft3d(b):
     """Station exit stairwell climbing from tunnel floor (-3.75 m) up to street (0 m)."""
     x0, x1 = SHAFT_X
     b.box(x0, x1, TW, TW + 1.0, -3.75, 4.8, C["concrete"], "tex_tunnel_tiles")
-    tiled_cards(b, "pipe_run", x0, x1, -0.8, TW - 0.12, height=0.6)
+    strip(b, "pipe_run", x0, x1, -1.6, -0.2, TW - 0.12, scale=depth_scale(TW))
     for lx, lz, piece, col_hex in (
         (345.5, -0.6, "fluoro_warm", "ff9a3c"),
         (350.0, 1.8, "fluoro", "3ff0ff"),
     ):
-        card_at(b, piece, lx, lz, TW - 0.3, mode="glow")
+        card_at(b, piece, lx, lz, TW - 0.3, scale=depth_scale(TW), mode="glow")
         b.lamp(lx, 1.8, lz, col_hex, 7.5, 1.0)
 
 
@@ -1575,9 +1652,9 @@ def dress_residential3d(b):
     b.ao_ground = 0.0
     specs = (
         (353.0, 367.0, 11.5, C["brick"], "tex_brick", 0.45),
-        (368.0, 382.0, 12.5, C["brick_dk"], "tex_city_tenement", 0.35),
+        (368.0, 382.0, 12.5, C["brick_dk"], "tex_brick", 0.35),
         (383.0, 396.0, 11.0, C["brick"], "tex_brick", 0.4),
-        (397.0, 412.0, 13.0, C["brick_dk"], "tex_city_tenement", 0.32),
+        (397.0, 412.0, 13.0, C["brick_dk"], "tex_brick", 0.32),
         (413.0, 428.5, 14.5, C["plaster_pu"], "tex_concrete", 0.38),
     )
     for bx0, bx1, h, col, tex, lit in specs:
@@ -1588,13 +1665,13 @@ def dress_residential3d(b):
     b.lamp(427.2, 0.4, 1.6, "ffc46b", 6.0, 1.15)  # Apt 3B lobby doorway pool
 
     # Vertical Tower Ascent Chimney (x 429..440 m = 17160..17600 px, z 0 -> 14.0 m)
-    b.box(428.8, 440.2, 1.8, 8.5, 0.0, 16.2, C["brick_dk"], "tex_city_tenement", uv_scale=0.55)
+    b.box(428.8, 440.2, 1.8, 8.5, 0.0, 16.2, C["brick_dk"], "tex_brick")
     # Recessed industrial elevator/lightwell back channel & horizontal steel tie-beams
-    b.box(429.7, 439.8, 1.55, 1.8, 0.0, 14.8, C["steel_dk"], "tex_city_industrial", uv_scale=0.6)
+    b.box(429.7, 439.8, 1.55, 1.8, 0.0, 14.8, C["steel_dk"], "tex_corrugated")
     for zz in (2.8, 5.6, 8.4, 11.2, 14.0):
         b.box(429.4, 440.0, 1.35, 1.6, zz - 0.14, zz + 0.14, C["steel"], "tex_metal")
-        card_at(b, "xbrace", 434.8, zz - 2.6, 1.5, scale=0.85, col=(0.68, 0.70, 0.78))
-    b.card(431.2, 432.1, 0.4, 13.8, 1.48, "ladder_long", "cut")
+        card_at(b, "xbrace", 434.8, zz - 2.4, 1.3, scale=depth_scale(1.3), col=(0.68, 0.70, 0.78))
+    strip(b, "ladder_long", 431.1, 432.2, 0.4, 13.8, 1.3, scale=depth_scale(1.3))
     for lx, lz, hexcol_ in (
         (432.0, 1.8, "ffc46b"),
         (437.2, 4.6, "3ff0ff"),
@@ -1613,46 +1690,46 @@ def dress_rooftop3d(b):
     b.ao_ground = zr
     # Roof 1: West Tenement (362+dx to 378+dx m)
     water_tank(b, 366.0 + dx, zr, 4.5)
-    card_at(b, "tarp", 370.5 + dx, zr, 2.2, scale=1.3)
+    card_at(b, "tarp", 370.5 + dx, zr, 2.2, scale=depth_scale(2.2))
     card_at(b, "smoke_vent", 374.2 + dx, zr, 1.6, scale=1.0)
-    for x, piece, sc in ((364.0 + dx, "antenna_b", 2.2), (372.0 + dx, "dish_a", 1.15), (376.8 + dx, "antenna_c", 2.1)):
-        card_at(b, piece, x, zr, 4.0, scale=sc)
-    card_at(b, "beacons_red", 377.6 + dx, zr + 1.2, 0.8, scale=0.7, mode="glow")
+    for x, piece in ((364.0 + dx, "antenna_b"), (372.0 + dx, "dish_a"), (376.8 + dx, "antenna_c")):
+        roof_gear(b, piece, x, zr, 4.0)
+    beacon(b, 377.6 + dx, zr + 1.2, 0.8)
     b.lamp(377.4 + dx, -0.3, zr + 1.4, "ff5a5a", 5.5, 0.9)
 
     # Chasm 1 & Chasm 2 lower canyon roofs kept well BELOW zr so chasm bridges silhouette against open sky & cityscape
     for cx0, cx1 in ((377.5 + dx, 387.0 + dx), (403.8 + dx, 412.2 + dx)):
-        b.box(cx0, cx1, 12.0, 20.0, -6.0, zr - 3.6, C["brick_dk"], "tex_city_tenement", uv_scale=0.45)
+        b.box(cx0, cx1, 12.0, 20.0, -6.0, zr - 3.6, C["brick_dk"], "tex_brick")
         b.lamp((cx0 + cx1) / 2, 0.4, zr + 0.6, "3ff0ff", 7.5, 0.95)
 
     # Roof 2: Mid Tenement & Penthouse Dish Loft
-    card_at(b, "beacons_red", 386.9 + dx, zr + 1.2, 0.8, scale=0.7, mode="glow")
+    beacon(b, 386.9 + dx, zr + 1.2, 0.8)
     card_at(b, "cabinets", 389.5 + dx, zr, 1.5, scale=1.05)
     card_at(b, "smoke_vent", 400.5 + dx, zr, 1.8, scale=1.0)
     water_tank(b, 402.0 + dx, zr, 4.8)
-    for x, piece, sc in ((388.5 + dx, "dish_b", 1.25), (395.6 + dx, "radar", 1.35), (403.2 + dx, "antenna_d", 2.3)):
+    for x, piece in ((388.5 + dx, "dish_b"), (395.6 + dx, "radar"), (403.2 + dx, "antenna_d")):
         z_mount = zr + 4.15 if 393.5 + dx <= x <= 397.5 + dx else zr
-        card_at(b, piece, x, z_mount, 2.2 if 393.5 + dx <= x <= 397.5 + dx else 4.0, scale=sc)
+        roof_gear(b, piece, x, z_mount, 2.2 if 393.5 + dx <= x <= 397.5 + dx else 4.0)
     b.lamp(395.6 + dx, -0.2, zr + 4.6, "ffc46b", 6.0, 1.15)  # highlights the Petal Jump dish loft
-    card_at(b, "beacons_red", 404.1 + dx, zr + 1.2, 0.8, scale=0.7, mode="glow")
+    beacon(b, 404.1 + dx, zr + 1.2, 0.8)
 
     # Roof 3: Relay Plaza & Final Stand
-    card_at(b, "beacons_red", 411.9 + dx, zr + 1.2, 0.8, scale=0.7, mode="glow")
+    beacon(b, 411.9 + dx, zr + 1.2, 0.8)
     water_tank(b, 415.0 + dx, zr, 4.5)
-    card_at(b, "tarp", 419.5 + dx, zr, 2.2, scale=1.3)
+    card_at(b, "tarp", 419.5 + dx, zr, 2.2, scale=depth_scale(2.2))
     card_at(b, "cabinets", 424.5 + dx, zr, 1.5, scale=1.05)
     card_at(b, "smoke_vent", 427.5 + dx, zr, 1.8, scale=1.0)
     for bx in (413.5 + dx, 428.0 + dx):  # rooftop ambush perimeter lamps
         b.lamp(bx, -0.4, zr + 1.8, "ff7a3c", 6.5, 1.1)
-    for x, piece, sc in ((413.0 + dx, "antenna_b", 2.2), (422.0 + dx, "dish_b", 1.25), (437.5 + dx, "antenna_a", 2.6),
-                         (439.5 + dx, "radar", 1.15), (430.0 + dx, "dish_c", 1.15)):
-        card_at(b, piece, x, zr, 4.0, scale=sc)
+    for x, piece in ((413.0 + dx, "antenna_b"), (422.0 + dx, "dish_b"), (437.5 + dx, "antenna_a"),
+                         (439.5 + dx, "radar"), (430.0 + dx, "dish_c")):
+        roof_gear(b, piece, x, zr, 4.0)
 
     relay_mast(b, X(RELAY["x"]), zr)
     for dxx, piece, hexcol_ in ((-2.4, "coil_cyan", "3ff0ff"), (2.4, "coil_pink", "ff5cb8")):
         card_at(b, piece, X(RELAY["x"]) + dxx, zr, 1.4, scale=1.05, mode="glow")
         b.lamp(X(RELAY["x"]) + dxx, 0.6, zr + 1.0, hexcol_, 5.5, 1.1)
-    card_at(b, "beacons_red", 436.0 + dx, zr + 3.6, 5.4, scale=0.7, mode="glow")
+    beacon(b, 436.0 + dx, zr + 3.6, 5.4)
     neon_sign(b, 437.0 + dx, zr + 1.5, 0.8, 3.0, "n_cyan", y=5.5)
     b.ao_ground = None
 
