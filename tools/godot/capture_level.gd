@@ -2,6 +2,8 @@ extends SceneTree
 ## Saves screenshots of a level at a few hero positions, for reviewing the 3D
 ## set without playing. Needs a real renderer (not --headless):
 ##   godot --path . --script res://tools/godot/capture_level.gd -- out_dir x,y x,y ...
+## Add quiet before the positions to leave out the enemies, story lines and HUD.
+## Another stage: put its scene before the positions, e.g. res://scenes/levels/ward7.tscn
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -11,10 +13,24 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out_dir := args[0] if args.size() > 0 else "user://captures"
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var level: Node = load("res://scenes/levels/cinder_ward.tscn").instantiate()
+	if args.size() > 0:
+		args.remove_at(0)
+	var scene := "res://scenes/levels/cinder_ward.tscn"
+	if args.size() > 0 and args[0].ends_with(".tscn"):
+		scene = args[0]
+		args.remove_at(0)
+	var quiet := args.size() > 0 and args[0] == "quiet"
+	if quiet:
+		args.remove_at(0)
+	var level: Node = load(scene).instantiate()
 	root.add_child(level)
+	if quiet:
+		for path in [^"Enemies", ^"Stage/Ambushes", ^"Stage/Story"]:
+			if level.has_node(path):
+				level.get_node(path).free()
+		level.get_node("UI").visible = false
 	var hero: Node2D = level.get_node("Hero")
-	var spots := args.slice(1) if args.size() > 1 else PackedStringArray(["120,0"])
+	var spots := args if args.size() > 0 else PackedStringArray(["120,0"])
 	var i := 0
 	for spot in spots:
 		var p := spot.split(",")

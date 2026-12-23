@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_charm_locker"
+title = "Charm for lost things"
+ward = &"ward7"
+kind = 0
+set_name = "Paper charms"
+body = "Someone kept a locker of other people's belongings, all folded, all labelled."
+color = Color(1, 0.82, 0.6, 1)

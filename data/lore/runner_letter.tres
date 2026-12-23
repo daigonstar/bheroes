@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"runner_letter"
+title = "Oda's Letter"
+location = "Bunker, Behind the Washroom"
+category = "Unsent Letter"
+body = "Nobody builds a bunker with only one place to hide. We found this room by the draught and kept it for the pins, one for each of us. I'm taking the Line 3 job, so I left mine on the hook and my lucky coin in the roof over the shop. If I'm late, let the kid with the big appetite find it. The drinks machine likes it better than money. Don't let Lantern sit up. Oda."
+accent = Color(1, 0.78, 0.4, 1)

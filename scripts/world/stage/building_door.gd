@@ -21,6 +21,10 @@ signal entered(door: BuildingDoor, target: BuildingDoor)
 @export var inside_building := false
 @export var accent := Color(1.0, 0.72, 0.35)
 
+## Bolted from this side until someone comes through from the other one. Give
+## the lock a name; opening it leaves that mark, so it stays open.
+@export var opens_from_other_side: StringName = &""
+
 var _hero_inside := false
 var _hero: HeroController
 var _cooldown := 0.0
@@ -70,6 +74,10 @@ func _process(delta: float) -> void:
 		travel(_hero)
 
 
+func bolted() -> bool:
+	return opens_from_other_side != &"" and not Engine.is_editor_hint() and not Party.has_mark(opens_from_other_side)
+
+
 func target_door() -> BuildingDoor:
 	if target_path.is_empty():
 		return null
@@ -81,6 +89,11 @@ func travel(hero: HeroController) -> bool:
 	var dest := target_door()
 	if dest == null or hero == null:
 		return false
+	if bolted():
+		Sfx.play_at(&"ui_back", global_position)
+		return false
+	if dest.bolted():
+		Party.mark(dest.opens_from_other_side)
 	dest._cooldown = 0.28
 	_cooldown = 0.28
 	hero.play_action(&"interact")
@@ -116,6 +129,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-12.0, -2.0, 24.0, 2.0), Color(accent.r, accent.g, accent.b, alpha))
 	if _hero_inside or Engine.is_editor_hint():
 		var font := ThemeDB.fallback_font
+		var label := "BOLTED FROM THE OTHER SIDE" if bolted() else self.label
 		var text_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		var box_w: float = 20.0 + text_width + 14.0
 		var prompt_y := -78.0

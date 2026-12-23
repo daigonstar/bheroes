@@ -1,0 +1,41 @@
+{
+  "id": "takeda",
+  "output": "assets/npcs/takeda",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "takeda.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "stand",
+            "frames": 6,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "kneel",
+            "frames": 4,
+            "fps": 5,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

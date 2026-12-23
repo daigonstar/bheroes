@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"reflex_invoice"
+title = "Unsigned Invoice"
+location = "Killing Floor Catwalk"
+category = "Invoice"
+body = "Reflex lattice, temple pattern, 9 units. Origin: recovered. Condition: used. Fitting takes one night; tremor passes in a week or it does not. No returns. Do not ask the Captain where the pattern came from."
+accent = Color(1, 0.42, 0.36, 1)

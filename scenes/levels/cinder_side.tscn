@@ -1,0 +1,770 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_side/cinder_side_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_lamp.gd" id="lamp"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_place.gd" id="qplace"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keep"]
+[ext_resource type="Script" path="res://scripts/world/side/dojo_memory.gd" id="memory"]
+[ext_resource type="Script" path="res://scripts/world/side/name_board.gd" id="board"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+
+[node name="CinderSide" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/cinder_side/layout.json"
+blender_script = "res://tools/blender/build_cinder_side.py"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Side" type="Node3D" parent="Set3D"]
+script = ExtResource("set")
+own_textures = "res://assets/textures/cinder_side"
+more_textures = PackedStringArray("res://assets/textures/hub")
+light_energy_scale = 1.5
+
+[node name="CinderSideSet" parent="Set3D/Side" instance=ExtResource("glb")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="RowGround" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 2400)
+script = ExtResource("solid")
+size = Vector2(1760, 160)
+kind = "street"
+
+[node name="RowWallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-20, 1980)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="RowWallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1760, 1980)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="RowAwning1" type="StaticBody2D" parent="Level"]
+position = Vector2(430, 2340)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "awning"
+
+[node name="RowAc" type="StaticBody2D" parent="Level"]
+position = Vector2(610, 2288)
+script = ExtResource("solid")
+size = Vector2(60, 24)
+kind = "ac"
+
+[node name="RowBalcony1" type="StaticBody2D" parent="Level"]
+position = Vector2(730, 2254)
+script = ExtResource("solid")
+size = Vector2(230, 8)
+one_way = true
+kind = "balcony"
+
+[node name="RowBalcony2" type="StaticBody2D" parent="Level"]
+position = Vector2(1010, 2250)
+script = ExtResource("solid")
+size = Vector2(190, 8)
+one_way = true
+kind = "balcony"
+
+[node name="RowAwning2" type="StaticBody2D" parent="Level"]
+position = Vector2(1250, 2338)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "awning"
+
+[node name="DojoYard" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, 2400)
+script = ExtResource("solid")
+size = Vector2(460, 160)
+kind = "street"
+
+[node name="DojoFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(2460, 2400)
+script = ExtResource("solid")
+size = Vector2(720, 160)
+kind = "dojo_floor"
+
+[node name="DojoGarden" type="StaticBody2D" parent="Level"]
+position = Vector2(3180, 2400)
+script = ExtResource("solid")
+size = Vector2(420, 160)
+kind = "street"
+
+[node name="DojoWallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1980, 1980)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="DojoWallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3600, 1980)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="DojoRubble" type="StaticBody2D" parent="Level"]
+position = Vector2(3060, 2342)
+script = ExtResource("solid")
+size = Vector2(90, 58)
+kind = "rubble"
+
+[node name="DojoBeam3" type="StaticBody2D" parent="Level"]
+position = Vector2(2940, 2280)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "rafter"
+
+[node name="DojoBeam2" type="StaticBody2D" parent="Level"]
+position = Vector2(2740, 2242)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "rafter"
+
+[node name="DojoBeam1" type="StaticBody2D" parent="Level"]
+position = Vector2(2530, 2204)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "rafter"
+
+[node name="MemoryFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(3900, 2400)
+script = ExtResource("solid")
+size = Vector2(640, 160)
+kind = "memory_floor"
+
+[node name="CourtGround" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 4000)
+script = ExtResource("solid")
+size = Vector2(960, 160)
+kind = "street"
+
+[node name="CourtWallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-20, 3000)
+script = ExtResource("solid")
+size = Vector2(20, 1000)
+kind = "side_wall"
+
+[node name="CourtWallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(960, 3000)
+script = ExtResource("solid")
+size = Vector2(20, 1000)
+kind = "side_wall"
+
+[node name="CourtDumpster" type="StaticBody2D" parent="Level"]
+position = Vector2(250, 3954)
+script = ExtResource("solid")
+size = Vector2(70, 46)
+kind = "dumpster"
+
+[node name="CourtLanding1" type="StaticBody2D" parent="Level"]
+position = Vector2(350, 3900)
+script = ExtResource("solid")
+size = Vector2(200, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding2" type="StaticBody2D" parent="Level"]
+position = Vector2(590, 3846)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding3" type="StaticBody2D" parent="Level"]
+position = Vector2(800, 3792)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding4" type="StaticBody2D" parent="Level"]
+position = Vector2(510, 3738)
+script = ExtResource("solid")
+size = Vector2(250, 10)
+one_way = true
+kind = "skybridge"
+
+[node name="CourtLanding5" type="StaticBody2D" parent="Level"]
+position = Vector2(200, 3684)
+script = ExtResource("solid")
+size = Vector2(270, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding6" type="StaticBody2D" parent="Level"]
+position = Vector2(20, 3630)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding7" type="StaticBody2D" parent="Level"]
+position = Vector2(200, 3576)
+script = ExtResource("solid")
+size = Vector2(220, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding8" type="StaticBody2D" parent="Level"]
+position = Vector2(470, 3522)
+script = ExtResource("solid")
+size = Vector2(230, 8)
+one_way = true
+kind = "balcony"
+
+[node name="CourtLanding9" type="StaticBody2D" parent="Level"]
+position = Vector2(740, 3468)
+script = ExtResource("solid")
+size = Vector2(210, 8)
+one_way = true
+kind = "balcony"
+
+[node name="MarketGround" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 5600)
+script = ExtResource("solid")
+size = Vector2(1900, 160)
+kind = "street"
+
+[node name="MarketWallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-20, 5180)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="MarketWallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1900, 5180)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="MarketCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(470, 5560)
+script = ExtResource("solid")
+size = Vector2(50, 40)
+kind = "crate"
+
+[node name="MarketAwning1" type="StaticBody2D" parent="Level"]
+position = Vector2(560, 5514)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "awning"
+
+[node name="MarketRoof1" type="StaticBody2D" parent="Level"]
+position = Vector2(770, 5460)
+script = ExtResource("solid")
+size = Vector2(210, 8)
+one_way = true
+kind = "balcony"
+
+[node name="MarketRoof2" type="StaticBody2D" parent="Level"]
+position = Vector2(1020, 5440)
+script = ExtResource("solid")
+size = Vector2(190, 8)
+one_way = true
+kind = "catwalk"
+
+[node name="MarketRoof3" type="StaticBody2D" parent="Level"]
+position = Vector2(1250, 5428)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "balcony"
+
+[node name="MarketAwning2" type="StaticBody2D" parent="Level"]
+position = Vector2(1490, 5516)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "awning"
+
+[node name="SidingGround" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 7000)
+script = ExtResource("solid")
+size = Vector2(1500, 160)
+kind = "tunnel_floor"
+
+[node name="SidingWallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-20, 6580)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="SidingWallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, 6580)
+script = ExtResource("solid")
+size = Vector2(20, 420)
+kind = "side_wall"
+
+[node name="SidingCrate1" type="StaticBody2D" parent="Level"]
+position = Vector2(344, 6956)
+script = ExtResource("solid")
+size = Vector2(54, 44)
+kind = "crate"
+
+[node name="SidingCrate3" type="StaticBody2D" parent="Level"]
+position = Vector2(398, 6916)
+script = ExtResource("solid")
+size = Vector2(52, 84)
+kind = "crate"
+
+[node name="SidingTrainRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(470, 6876)
+script = ExtResource("solid")
+size = Vector2(520, 8)
+one_way = true
+kind = "train_roof"
+
+[node name="SidingCrate2" type="StaticBody2D" parent="Level"]
+position = Vector2(1010, 6952)
+script = ExtResource("solid")
+size = Vector2(56, 48)
+kind = "crate"
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="LanternRow" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 2100)
+script = ExtResource("area")
+title = "Lantern Row"
+subtitle = "Off Noodle Street"
+size = Vector2(1760, 410)
+ambient = Color(0.56, 0.5, 0.62, 1)
+rain = true
+music = &"cinder_lantern_row"
+
+[node name="OldDojo" type="Node2D" parent="Stage/Areas"]
+position = Vector2(2000, 2100)
+script = ExtResource("area")
+title = "The Old Dojo"
+subtitle = "Cinder-Ward Style"
+size = Vector2(1600, 410)
+ambient = Color(0.6, 0.55, 0.68, 1)
+rain = true
+music = &"cinder_dojo"
+
+[node name="LaundryCourt" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 3220)
+script = ExtResource("area")
+title = "Laundry Court"
+subtitle = "Behind the back alleys"
+size = Vector2(960, 890)
+ambient = Color(0.52, 0.54, 0.68, 1)
+rain = true
+
+[node name="MarketRow" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 5300)
+script = ExtResource("area")
+title = "Market Row"
+subtitle = "The last market day"
+size = Vector2(1900, 410)
+ambient = Color(0.57, 0.52, 0.62, 1)
+rain = true
+
+[node name="Siding" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 6700)
+script = ExtResource("area")
+title = "Line 3 Siding"
+subtitle = "Where the trains were left"
+size = Vector2(1500, 410)
+ambient = Color(0.55, 0.57, 0.64, 1)
+rain = false
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="RowIn" type="Area2D" parent="Stage/Doors"]
+position = Vector2(80, 2400)
+script = ExtResource("door")
+target_path = NodePath("../../../../Stage/Doors/LanternRowAlley")
+label = "NOODLE STREET"
+
+[node name="RowDojoGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1660, 2400)
+script = ExtResource("door")
+target_path = NodePath("../DojoIn")
+label = "DOJO GATE"
+
+[node name="DojoIn" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2080, 2400)
+script = ExtResource("door")
+target_path = NodePath("../RowDojoGate")
+label = "LANTERN ROW"
+
+[node name="DojoBackLane" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3530, 2400)
+script = ExtResource("door")
+target_path = NodePath("../../../../Stage/Doors/DojoBackAlley")
+label = "BACK LANE TO NOODLE STREET"
+
+[node name="CourtIn" type="Area2D" parent="Stage/Doors"]
+position = Vector2(90, 4000)
+script = ExtResource("door")
+target_path = NodePath("../../../../Stage/Doors/LaundryAlley")
+label = "BACK ALLEYS"
+
+[node name="MarketIn" type="Area2D" parent="Stage/Doors"]
+position = Vector2(80, 5600)
+script = ExtResource("door")
+target_path = NodePath("../../../../Stage/Doors/MarketRowAlley")
+label = "THE BLOCKS"
+
+[node name="MarketOut" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1830, 5600)
+script = ExtResource("door")
+target_path = NodePath("../../../../Stage/Doors/MarketEastAlley")
+label = "OUT BY THE TOWER"
+
+[node name="SidingIn" type="Area2D" parent="Stage/Doors"]
+position = Vector2(90, 7000)
+script = ExtResource("door")
+target_path = NodePath("../../../../Stage/Doors/SidingHatch")
+label = "LINE 3 PLATFORM"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="SideCheckpoint1" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1500, 2400)
+script = ExtResource("cp")
+
+[node name="SideCheckpoint2" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2560, 2400)
+script = ExtResource("cp")
+
+[node name="SideCheckpoint3" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(560, 3738)
+script = ExtResource("cp")
+
+[node name="SideCheckpoint4" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1560, 5600)
+script = ExtResource("cp")
+
+[node name="SideCheckpoint5" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1120, 7000)
+script = ExtResource("cp")
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="MarketAmbush" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(880, 5600)
+script = ExtResource("ambush")
+width = 640.0
+trigger_offset = 150.0
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreLanternOrder" type="Area2D" parent="Stage/Lore"]
+position = Vector2(650, 2400)
+script = ExtResource("lore")
+lore_id = &"lantern_order"
+
+[node name="LoreCollectorTag" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2250, 2400)
+script = ExtResource("lore")
+lore_id = &"collector_tag"
+
+[node name="LoreHeightMarks" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2520, 2400)
+script = ExtResource("lore")
+lore_id = &"height_marks"
+
+[node name="LoreTakedaPlaque" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2990, 2400)
+script = ExtResource("lore")
+lore_id = &"takeda_plaque"
+
+[node name="LoreLaundryNote" type="Area2D" parent="Stage/Lore"]
+position = Vector2(430, 3900)
+script = ExtResource("lore")
+lore_id = &"laundry_note"
+
+[node name="LoreMarketDrawings" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1700, 5600)
+script = ExtResource("lore")
+lore_id = &"market_drawings"
+
+[node name="LoreSidingTally" type="Area2D" parent="Stage/Lore"]
+position = Vector2(930, 7000)
+script = ExtResource("lore")
+lore_id = &"siding_tally"
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="RowBeat" type="Node2D" parent="Stage/Story"]
+position = Vector2(200, 2400)
+script = ExtResource("beat")
+x_range = 600.0
+lines = PackedStringArray("SAKURA: Somebody lived down here. Look at all the lanterns.", "RENJI: Everybody lived down here.")
+
+[node name="YardBeat" type="Node2D" parent="Stage/Story"]
+position = Vector2(2170, 2400)
+script = ExtResource("beat")
+x_range = 600.0
+lines = PackedStringArray("RENJI: Gate used to stick. You had to lift it.")
+
+[node name="MarketBeat" type="Node2D" parent="Stage/Story"]
+position = Vector2(420, 5600)
+script = ExtResource("beat")
+x_range = 600.0
+lines = PackedStringArray("SAKURA: Renji. There's chalk all down the kerb.", "RENJI: Kids. Keep your eyes up, though.")
+
+[node name="SidingBeat" type="Node2D" parent="Stage/Story"]
+position = Vector2(230, 7000)
+script = ExtResource("beat")
+x_range = 600.0
+lines = PackedStringArray("SAKURA: The doors were opened from the inside. By hand.", "RENJI: Then somebody got them open. Good.")
+
+[node name="Quests" type="Node2D" parent="."]
+
+[node name="HanaMori" parent="Quests" instance=ExtResource("hollow")]
+position = Vector2(860, 2400)
+line = "—leave one lit, so he can find the way ho—"
+anim = &"idle_b"
+face_left = true
+
+[node name="Hana" type="Area2D" parent="Quests"]
+position = Vector2(860, 2400)
+script = ExtResource("giver")
+quest_id = &"leave_one_lit"
+offer = PackedStringArray("HANA: —leave one lit, so he can find the way ho—", "RENJI: The Row's dark. She'd have hated that.", "SAKURA: Then we light them. There are four still hanging.")
+remind = PackedStringArray("HANA: —leave one lit, so he can—", "SAKURA: Four lanterns. Two of them are up on the ledges.")
+finish = PackedStringArray("HANA: ...Who hung those crooked?", "SAKURA: That was him.", "HANA: Renji? You got tall. Takeda's boy, in my light, dripping on my step.", "RENJI: Evening, Hana.", "HANA: Take the little one. It never blows out. I'll mind the Row.")
+after = PackedStringArray("HANA: One stays lit. That's the rule. Off you go.")
+hollow = NodePath("../HanaMori")
+awake_line = "Crooked. Every one of them. Leave them, they're lovely."
+prompt = "LISTEN"
+
+[node name="Lantern1" type="Area2D" parent="Quests"]
+position = Vector2(320, 2400)
+script = ExtResource("lamp")
+prompt = "LIGHT IT"
+size = Vector2(30, 56)
+mark_id = &"lantern_1"
+
+[node name="Lantern2" type="Area2D" parent="Quests"]
+position = Vector2(810, 2254)
+script = ExtResource("lamp")
+prompt = "LIGHT IT"
+size = Vector2(30, 56)
+mark_id = &"lantern_2"
+
+[node name="Lantern3" type="Area2D" parent="Quests"]
+position = Vector2(1105, 2250)
+script = ExtResource("lamp")
+prompt = "LIGHT IT"
+size = Vector2(30, 56)
+mark_id = &"lantern_3"
+
+[node name="Lantern4" type="Area2D" parent="Quests"]
+position = Vector2(1440, 2400)
+script = ExtResource("lamp")
+prompt = "LIGHT IT"
+size = Vector2(30, 56)
+mark_id = &"lantern_4"
+
+[node name="Board" type="Node2D" parent="Quests"]
+position = Vector2(2700, 2336)
+script = ExtResource("board")
+
+[node name="BoardGiver" type="Area2D" parent="Quests"]
+position = Vector2(2700, 2400)
+script = ExtResource("giver")
+quest_id = &"name_board"
+prompt = "NAME BOARD"
+size = Vector2(84, 60)
+offer = PackedStringArray("RENJI: Everyone who trained here had a tag. Six pegs, no tags.", "SAKURA: Looters wouldn't want them. They'll have been dropped.", "RENJI: All over the ward, then. If we see one, we bring it home.")
+remind = PackedStringArray("RENJI: Still pegs empty.")
+finish = PackedStringArray("RENJI: Emi. Goro. Hana. Sato. Tomo.", "SAKURA: There's nothing written on the last one.", "RENJI: Somebody was starting on Monday.", "SAKURA: ...We keep the peg for them.", "RENJI: Yeah. We keep the peg.")
+after = PackedStringArray("RENJI: Full house.")
+
+[node name="ImaiHollow" parent="Quests" instance=ExtResource("hollow")]
+position = Vector2(270, 5600)
+line = "—seven, eight... count them again, there should be ni—"
+anim = &"idle_c"
+
+[node name="MissImai" type="Area2D" parent="Quests"]
+position = Vector2(270, 5600)
+script = ExtResource("giver")
+quest_id = &"count_to_nine"
+prompt = "LISTEN"
+offer = PackedStringArray("MISS IMAI: —seven, eight... count them again, there should be ni—", "SAKURA: She's a teacher. She's still counting her class.", "RENJI: Then we find out where the class went.")
+remind = PackedStringArray("MISS IMAI: —seven, eight...", "RENJI: The far wall, then the siding under Line 3. Somebody wrote it down.")
+finish = PackedStringArray("SAKURA: Miss? We found your register. Look. All nine are ticked.", "MISS IMAI: ...eight. Nine. Nine! They got out?", "RENJI: On foot. With a runner from the Beacon.", "MISS IMAI: The one with the lamp. Oda said they'd come back for me. Did they?", "RENJI: We don't know. We'll find out.")
+after = PackedStringArray("MISS IMAI: Nine. I keep saying it. Nine.")
+hollow = NodePath("../ImaiHollow")
+awake_line = "Nine. All nine."
+
+[node name="MarketWall" type="Area2D" parent="Quests"]
+position = Vector2(1700, 5600)
+script = ExtResource("qplace")
+mark_id = &"market_wall"
+size = Vector2(150, 120)
+
+[node name="Memory" type="Area2D" parent="Quests"]
+position = Vector2(2850, 2400)
+script = ExtResource("memory")
+prompt = "REMEMBER"
+size = Vector2(60, 70)
+mark_id = &"memory_dojo"
+place = NodePath("../MemoryPlace")
+light = Color(0.86, 0.72, 0.56, 1)
+music = &"cinder_dojo_memory"
+before = PackedStringArray("SAKURA: This is where you grew up?", "RENJI: Ten years. The board was there. He stood about where you are.")
+before_sakura = PackedStringArray("RENJI: Hold on. I know this floor.", "SAKURA: Take as long as you need.")
+training = PackedStringArray("TAKEDA: Again.", "IGNIS: We've done it a hundred times, old man!", "TAKEDA: Then this is a hundred and one. Heat breaks the shield.", "RENJI: Force finishes what heat starts.", "IGNIS: He means hit it twice! Why does it have to be a poem?", "TAKEDA: You will forget a lesson, Ignis. You won't forget a poem.")
+names = PackedStringArray("TAKEDA: There. Now the house knows who to wait up for.", "IGNIS: You spelled mine right! Renji, look, he spelled mine right!", "RENJI: I'm looking.")
+night = PackedStringArray("IGNIS: Renji! The roof's going!", "RENJI: Not without him!", "TAKEDA: Stay... back. Both of you.")
+taken = PackedStringArray("RENJI: Get away from him!", "TAKEDA: Look after each other. That's the whole lesson.")
+after = PackedStringArray("RENJI: We couldn't get to him.", "SAKURA: You were hurt. You were both hurt.", "RENJI: ...Yeah.", "SAKURA: And Ignis? Where's he now?", "RENJI: Another day.", "SAKURA: Okay. Another day.")
+
+[node name="MemoryPlace" type="Marker2D" parent="Quests"]
+position = Vector2(4220, 2400)
+
+[node name="Finds" type="Node2D" parent="."]
+
+[node name="TagGoro" type="Area2D" parent="Finds"]
+position = Vector2(1170, 2250)
+script = ExtResource("keep")
+collectable_id = &"tag_goro"
+
+[node name="TagEmi" type="Area2D" parent="Finds"]
+position = Vector2(915, 3792)
+script = ExtResource("keep")
+collectable_id = &"tag_emi"
+
+[node name="TagSato" type="Area2D" parent="Finds"]
+position = Vector2(1350, 5428)
+script = ExtResource("keep")
+collectable_id = &"tag_sato"
+
+[node name="TagTomo" type="Area2D" parent="Finds"]
+position = Vector2(720, 6876)
+script = ExtResource("keep")
+collectable_id = &"tag_tomo"
+
+[node name="CoreDojo" type="Area2D" parent="Finds"]
+position = Vector2(2580, 2204)
+script = ExtResource("keep")
+collectable_id = &"core_dojo"
+
+[node name="CoreLaundry" type="Area2D" parent="Finds"]
+position = Vector2(890, 3468)
+script = ExtResource("keep")
+collectable_id = &"core_laundry"
+
+[node name="CoreMarket" type="Area2D" parent="Finds"]
+position = Vector2(870, 5460)
+script = ExtResource("keep")
+collectable_id = &"core_market"
+
+[node name="MemPhoto" type="Area2D" parent="Finds"]
+position = Vector2(260, 3684)
+script = ExtResource("keep")
+collectable_id = &"mem_photo"
+
+[node name="MemRegister" type="Area2D" parent="Finds"]
+position = Vector2(1420, 7000)
+script = ExtResource("keep")
+collectable_id = &"mem_register"
+
+[node name="RowTonic" parent="Finds" instance=ExtResource("pickup")]
+position = Vector2(1330, 2338)
+item_id = &"ember_tonic"
+
+[node name="CourtTonic" parent="Finds" instance=ExtResource("pickup")]
+position = Vector2(90, 3630)
+item_id = &"ember_tonic"
+
+[node name="SidingDraught" parent="Finds" instance=ExtResource("pickup")]
+position = Vector2(560, 7000)
+item_id = &"phase_draught"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="RowTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1160, 2400)
+respawn_time = -1.0
+aegis_max = 24
+
+[node name="RowDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(1300, 2280)
+
+[node name="CourtBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
+position = Vector2(760, 4000)
+respawn_time = -1.0
+
+[node name="CourtDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(640, 3770)
+
+[node name="CourtTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(620, 3738)
+respawn_time = -1.0
+rifle = true
+sight_range = 260.0
+
+[node name="CourtDrone2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(330, 3500)
+
+[node name="CourtRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot")]
+position = Vector2(590, 3522)
+respawn_time = -1.0
+
+[node name="MarketTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1140, 5600)
+respawn_time = -1.0
+aegis_max = 24
+
+[node name="MarketRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot")]
+position = Vector2(1290, 5600)
+respawn_time = -1.0
+
+[node name="MarketTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1400, 5600)
+respawn_time = -1.0
+rifle = true
+sight_range = 300.0
+
+[node name="MarketDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(1220, 5480)
+
+[node name="SidingTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(640, 7000)
+respawn_time = -1.0
+aegis_max = 24
+
+[node name="SidingDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(840, 6910)
+
+[node name="SidingRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot")]
+position = Vector2(1180, 7000)
+respawn_time = -1.0
+
+[node name="SidingTrooper2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1310, 7000)
+respawn_time = -1.0
+rifle = true
+sight_range = 280.0

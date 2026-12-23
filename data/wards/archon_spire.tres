@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/ward_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"archon_spire"
+title = "Archon Spire"
+layer = 2
+at = Vector2(-3.6, 5.2)
+links = Array[StringName]([])
+mission = &"archon_spire"

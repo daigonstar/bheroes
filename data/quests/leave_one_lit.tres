@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Light the lanterns on Lantern Row"
+needs = Array[StringName]([&"lantern_1", &"lantern_2", &"lantern_3", &"lantern_4"])
+
+[resource]
+script = ExtResource("1")
+id = &"leave_one_lit"
+title = "Leave One Lit"
+ward = &"cinder_ward"
+giver = "the lantern maker"
+place = "Lantern Row"
+summary = "The Row went dark on the night of the Hollowing. The woman who made its lanterns still asks for one to be left lit, so someone can find the way home."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"paper_lantern"
+reward_credits = 80
+reward_xp = 80
+ending = "Hana Mori woke up under her own lanterns. She says the Row stays lit now."

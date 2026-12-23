@@ -40,6 +40,8 @@ const EMBER_PER_PARRY := 20.0
 @export var hero: HeroData
 ## Follow Party.lead and switch when it changes.
 @export var follow_party := true
+## Off in the hub: Tab / RB does nothing and the HUD hides the bench.
+@export var can_switch := true
 
 var input: HeroInput = LocalInput.new()
 var state := State.MOVE
@@ -324,7 +326,7 @@ func _state_move(delta: float) -> void:
 		Party.cycle_quick_item()
 	if input.just_pressed(&"use_item") and follow_party and Party.use_consumable():
 		return
-	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
+	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party and can_switch:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
 			Sfx.play(&"hero_switch")

@@ -1,0 +1,52 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-960,"w":64,"h":1070},
+    {"id":"wall_right","kind":"wall","x":4800,"y":-960,"w":64,"h":1070},
+    {"id":"yard","kind":"yard","x":0,"y":0,"w":4800,"h":200},
+    {"id":"step_crate_1","kind":"crate","x":430,"y":-48,"w":80,"h":48},
+    {"id":"container_a","kind":"container_red","x":530,"y":-100,"w":250,"h":100},
+    {"id":"container_b","kind":"container_teal","x":800,"y":-100,"w":330,"h":100},
+    {"id":"step_crate_2","kind":"crate","x":810,"y":-148,"w":64,"h":48},
+    {"id":"container_c","kind":"container_red","x":890,"y":-200,"w":240,"h":100},
+    {"id":"gantry_low","kind":"gantry","x":2700,"y":-170,"w":200,"h":8,"one_way":true},
+    {"id":"cab_walk","kind":"gantry","x":3420,"y":-190,"w":190,"h":8,"one_way":true},
+    {"id":"crane_walk","kind":"gantry","x":3650,"y":-244,"w":190,"h":8,"one_way":true},
+    {"id":"yard_crate","kind":"crate","x":3010,"y":-50,"w":90,"h":50},
+    {"id":"lost_roof","kind":"backroom_roof","x":3960,"y":-110,"w":280,"h":20},
+    {"id":"lost_end","kind":"backroom_wall","x":4224,"y":-90,"w":16,"h":90},
+    {"id":"gate_crate_1","kind":"crate","x":4440,"y":-48,"w":80,"h":48},
+    {"id":"gate_container","kind":"container_teal","x":4530,"y":-100,"w":140,"h":100}
+  ],
+  "checkpoints": [
+    {"x":130,"spawn":[170,0]},
+    {"x":1340,"spawn":[1380,0]},
+    {"x":2400,"spawn":[2440,0]},
+    {"x":3760,"spawn":[3800,0]}
+  ],
+  "zones": [],
+  "gates": [
+    {"id":"lost_gate","x":3960,"y":-90,"w":16,"h":90}
+  ],
+  "hazards": [
+    {"id":"live_rail_1","x":3180,"y":0,"w":90,"h":26}
+  ],
+  "platforms": [
+    {"id":"yard_hoist","style":"hoist","x":2540,"y":-14,"w":120,"dx":0,"dy":-156},
+    {"id":"crane_hoist","style":"hoist","x":2930,"y":-180,"w":120,"dx":340,"dy":0}
+  ],
+  "ambushes": [
+    {"id":"yard_ambush","left":1560,"right":2320,"trigger_x":1760,"floor":0}
+  ],
+  "doors": [
+    {"id":"cold_door","x":4310,"y":0,"style":"door","label":"THE COLD STORE","inside":false},
+    {"id":"row_gate","x":110,"y":0,"style":"door","label":"TENEMENT ROW","inside":false},
+    {"id":"crane_ladder","x":3745,"y":-244,"style":"door","label":"UP TO THE CRANES","inside":false}
+  ],
+  "lore": [
+    {"id":"lore_manifest","lore_id":"ward7_yard_manifest","x":1290,"y":0},
+    {"id":"lore_dock_19","lore_id":"ward7_dock19_notice","x":4390,"y":0}
+  ]
+}

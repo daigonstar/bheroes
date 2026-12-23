@@ -174,6 +174,9 @@ game pixels. In `build_cinder_ward.py`:
 - a railing or edge must end where its platform ends, or players will try to
   stand on it.
 
+In `build_ward7.py` the helpers `place()`, `row()` and `edge()` work out the
+scale from the depth for you. Copy those for a new stage.
+
 Screenshots of the level without playing it:
 
 ```

@@ -14,6 +14,11 @@ signal hero_fell(hero: HeroData, replacement: HeroData)
 signal xp_changed(hero_id: StringName)
 signal leveled_up(hero_id: StringName, level: int)
 signal lore_discovered(entry: LoreData)
+## A mark was left (see mark()): something was found, reached, lit or beaten.
+signal marked(id: StringName)
+signal quest_started(quest: QuestData)
+signal quest_advanced(quest: QuestData)
+signal quest_finished(quest: QuestData)
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
@@ -60,6 +65,23 @@ const LORE_DIR := "res://data/lore"
 var lore_items := {}
 var lore_found: Array[StringName] = []
 
+## Side quests and collectables (docs/dev/side-quests.md). What exists is loaded
+## from data/quests/ and data/collectables/; how far the party is, is these three
+## lists of names, so a save file only has to store them.
+const QUESTS_DIR := "res://data/quests"
+const COLLECTABLES_DIR := "res://data/collectables"
+## Extra max HP for every hero from each Ember Core.
+const CORE_HP := 10
+var quests := {}
+var collectables := {}
+## Every mark left so far: things found, places reached, lamps lit, groups beaten.
+var keepsakes: Array[StringName] = []
+var quests_active: Array[StringName] = []
+var quests_done: Array[StringName] = []
+
+## Ids of the missions finished so far, for the city map in the hub.
+var cleared_missions: Array[StringName] = []
+
 
 func _ready() -> void:
 	for path in ROSTER_PATHS:
@@ -78,6 +100,14 @@ func _ready() -> void:
 		var entry := load(LORE_DIR.path_join(file)) as LoreData
 		if entry:
 			lore_items[entry.id] = entry
+	for file in ResourceLoader.list_directory(QUESTS_DIR):
+		var quest := load(QUESTS_DIR.path_join(file)) as QuestData
+		if quest:
+			quests[quest.id] = quest
+	for file in ResourceLoader.list_directory(COLLECTABLES_DIR):
+		var thing := load(COLLECTABLES_DIR.path_join(file)) as CollectableData
+		if thing:
+			collectables[thing.id] = thing
 	reset()
 
 
@@ -94,12 +124,23 @@ func reset() -> void:
 	supplies = STARTING_SUPPLIES.duplicate()
 	credits = 0
 	lore_found.clear()
+	keepsakes.clear()
+	quests_active.clear()
+	quests_done.clear()
+	cleared_missions.clear()
 	quick_item = &"ember_tonic"
 	restore_hp()
 	lead = get_hero(main_hero)
 	if lead == null and not roster.is_empty():
 		lead = roster[0]
 	lead_changed.emit(lead)
+
+
+## Called when a stage is finished; finds the mission by its scene.
+func clear_mission(scene_path: String) -> void:
+	for m in MissionData.all():
+		if m.scene == scene_path and not cleared_missions.has(m.id):
+			cleared_missions.append(m.id)
 
 
 func get_hero(hero_id: StringName) -> HeroData:
@@ -331,7 +372,7 @@ func equip(hero_id: StringName, slot_key: StringName, item_id: StringName) -> bo
 	return true
 
 
-## What a hero has gained from levels alone, before any gear.
+## What a hero has gained for good, from levels and Ember Cores, before any gear.
 func growth_for(hero_id: StringName) -> EquipStats:
 	var stats := EquipStats.new()
 	var hero := get_hero(hero_id)
@@ -339,7 +380,7 @@ func growth_for(hero_id: StringName) -> EquipStats:
 		var gained := get_level(hero_id) - 1
 		stats.attack += floori(gained * hero.attack_growth)
 		stats.defense += floori(gained * hero.defense_growth)
-		stats.max_hp += floori(gained * hero.hp_growth)
+		stats.max_hp += floori(gained * hero.hp_growth) + ember_cores() * CORE_HP
 	return stats
 
 
@@ -435,3 +476,119 @@ func found_lore_entries() -> Array[LoreData]:
 		if entry:
 			out.append(entry)
 	return out
+
+
+# --- Side quests and collectables ---------------------------------------
+
+func has_mark(id: StringName) -> bool:
+	return keepsakes.has(id)
+
+
+## Remember that something happened: a thing was found, a place reached, a
+## group beaten. Returns false if it already had.
+func mark(id: StringName) -> bool:
+	if id == &"" or keepsakes.has(id):
+		return false
+	var thing := get_collectable(id)
+	if thing and thing.kind == CollectableData.Kind.EMBER_CORE:
+		_raise_max_hp(func() -> void: keepsakes.append(id))
+	else:
+		keepsakes.append(id)
+	marked.emit(id)
+	for quest_id in quests_active:
+		var quest := get_quest(quest_id)
+		if quest and quest.steps.any(func(s: QuestStep) -> bool: return s.needs.has(id)):
+			quest_advanced.emit(quest)
+	return true
+
+
+func get_quest(quest_id: StringName) -> QuestData:
+	return quests.get(quest_id)
+
+
+func get_collectable(id: StringName) -> CollectableData:
+	return collectables.get(id)
+
+
+func start_quest(quest_id: StringName) -> bool:
+	var quest := get_quest(quest_id)
+	if quest == null or quests_active.has(quest_id) or quests_done.has(quest_id):
+		return false
+	quests_active.append(quest_id)
+	quest_started.emit(quest)
+	return true
+
+
+## How many of a step's marks the party has: (done, needed).
+func step_progress(step: QuestStep) -> Vector2i:
+	return Vector2i(step.needs.filter(has_mark).size(), step.needs.size())
+
+
+## The first step still to do, or null once they're all done.
+func current_step(quest: QuestData) -> QuestStep:
+	for step in quest.steps:
+		var p := step_progress(step)
+		if p.x < p.y:
+			return step
+	return null
+
+
+## All steps done, so the giver can finish it.
+func quest_ready(quest_id: StringName) -> bool:
+	var quest := get_quest(quest_id)
+	return quest != null and not quests_done.has(quest_id) and current_step(quest) == null
+
+
+## Finish a quest and hand over its reward. False if it isn't ready.
+func finish_quest(quest_id: StringName) -> bool:
+	if not quest_ready(quest_id):
+		return false
+	var quest := get_quest(quest_id)
+	quests_active.erase(quest_id)
+	quests_done.append(quest_id)
+	quest_finished.emit(quest)
+	if quest.reward_item != &"":
+		give(quest.reward_item)
+	add_credits(quest.reward_credits)
+	gain_xp(quest.reward_xp)
+	return true
+
+
+## Quests of a ward: (finished, all of them).
+func quest_count(ward: StringName) -> Vector2i:
+	var all := quests.values().filter(func(q: QuestData) -> bool: return q.ward == ward)
+	return Vector2i(all.filter(func(q: QuestData) -> bool: return quests_done.has(q.id)).size(), all.size())
+
+
+## Collectables of a ward: (found, all of them). For the city map and the
+## mission clear panel. Quest memories aren't counted: the quests are.
+func collectable_count(ward: StringName) -> Vector2i:
+	var all := collectables.values().filter(func(c: CollectableData) -> bool:
+		return c.ward == ward and c.kind != CollectableData.Kind.MEMORY)
+	return Vector2i(all.filter(func(c: CollectableData) -> bool: return keepsakes.has(c.id)).size(), all.size())
+
+
+## One set of keepsakes in a ward, such as the dojo's name tags: (found, all).
+func set_count(set_name: String, ward: StringName) -> Vector2i:
+	var all := collectables.values().filter(func(c: CollectableData) -> bool:
+		return c.set_name == set_name and c.ward == ward and c.kind != CollectableData.Kind.MEMORY)
+	return Vector2i(all.filter(func(c: CollectableData) -> bool: return keepsakes.has(c.id)).size(), all.size())
+
+
+func ember_cores() -> int:
+	return keepsakes.filter(func(id: StringName) -> bool:
+		var c := get_collectable(id)
+		return c != null and c.kind == CollectableData.Kind.EMBER_CORE).size()
+
+
+## Runs change, then gives everyone standing the HP that fills the new room.
+func _raise_max_hp(change: Callable) -> void:
+	var before := {}
+	for hero in roster:
+		before[hero.id] = max_hp_of(hero.id)
+	change.call()
+	for hero in roster:
+		if get_hp(hero.id) > 0:
+			_hp[hero.id] = get_hp(hero.id) + max_hp_of(hero.id) - before[hero.id]
+		hp_changed.emit(hero.id, get_hp(hero.id), max_hp_of(hero.id))
+	equipment_changed.emit()

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"barracks_rota"
+title = "Runners' Rota"
+location = "Bunker, Barracks"
+category = "Duty Board"
+body = "Twelve runners, two to a shift. Most of the names have a line through them, drawn carefully, with a ruler. One has no line: 'Oda. Out to Line 3. Back by supper.' The date is two winters old. Across the bottom, in Lantern's square hand: 'Leave the beds made. Somebody will need them.'"
+accent = Color(0.55, 0.9, 0.75, 1)

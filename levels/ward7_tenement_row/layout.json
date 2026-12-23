@@ -1,0 +1,54 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-900,"w":64,"h":1100},
+    {"id":"street","kind":"street","x":0,"y":0,"w":4640,"h":200},
+    {"id":"fire_escape_1","kind":"balcony","x":760,"y":-54,"w":150,"h":8,"one_way":true},
+    {"id":"fire_escape_2","kind":"balcony","x":950,"y":-108,"w":150,"h":8,"one_way":true},
+    {"id":"fire_escape_3","kind":"balcony","x":760,"y":-162,"w":150,"h":8,"one_way":true},
+    {"id":"fire_escape_4","kind":"balcony","x":950,"y":-216,"w":150,"h":8,"one_way":true},
+    {"id":"roof_porch","kind":"balcony","x":700,"y":-256,"w":220,"h":8,"one_way":true},
+    {"id":"market_crate","kind":"crate","x":1540,"y":-40,"w":64,"h":40},
+    {"id":"stall_1","kind":"stall","x":1620,"y":-84,"w":160,"h":8,"one_way":true},
+    {"id":"stall_2","kind":"stall","x":1850,"y":-84,"w":160,"h":8,"one_way":true},
+    {"id":"stall_3","kind":"stall","x":2080,"y":-100,"w":180,"h":8,"one_way":true},
+    {"id":"plank_1","kind":"plank","x":2310,"y":-150,"w":140,"h":8,"one_way":true},
+    {"id":"plank_2","kind":"plank","x":2120,"y":-204,"w":140,"h":8,"one_way":true},
+    {"id":"plank_3","kind":"plank","x":1920,"y":-250,"w":150,"h":8,"one_way":true},
+    {"id":"plank_4","kind":"plank","x":1720,"y":-296,"w":150,"h":8,"one_way":true},
+    {"id":"stall_4","kind":"stall","x":2580,"y":-84,"w":160,"h":8,"one_way":true},
+    {"id":"backroom_crate","kind":"crate","x":2920,"y":-54,"w":80,"h":54},
+    {"id":"backroom_roof","kind":"backroom_roof","x":3060,"y":-110,"w":260,"h":20},
+    {"id":"backroom_end","kind":"backroom_wall","x":3304,"y":-90,"w":16,"h":90},
+    {"id":"landing_1","kind":"landing","x":3560,"y":-50,"w":220,"h":8,"one_way":true},
+    {"id":"landing_2","kind":"landing","x":3840,"y":-100,"w":260,"h":8,"one_way":true},
+    {"id":"landing_3","kind":"landing","x":4160,"y":-150,"w":300,"h":8,"one_way":true},
+    {"id":"landing_4","kind":"landing","x":3860,"y":-200,"w":240,"h":8,"one_way":true},
+    {"id":"landing_5","kind":"landing","x":3540,"y":-250,"w":260,"h":8,"one_way":true},
+    {"id":"landing_6","kind":"landing","x":3860,"y":-296,"w":220,"h":8,"one_way":true},
+    {"id":"roof_landing","kind":"landing","x":4130,"y":-336,"w":380,"h":8,"one_way":true},
+    {"id":"wall_right","kind":"wall","x":4640,"y":-900,"w":64,"h":1100}
+  ],
+  "checkpoints": [
+    {"x":120,"spawn":[160,0]},
+    {"x":1520,"spawn":[1560,0]},
+    {"x":3400,"spawn":[3440,0]}
+  ],
+  "zones": [],
+  "gates": [
+    {"id":"backroom_gate","x":3060,"y":-90,"w":16,"h":90}
+  ],
+  "doors": [
+    {"id":"roof_porch_door","x":793,"y":-256,"style":"window","label":"UP TO THE ROOFS","inside":false},
+    {"id":"block_9_roof_door","x":4393,"y":-336,"style":"window","label":"UP TO THE ROOFS","inside":false},
+    {"id":"cellar_door","x":3960,"y":0,"style":"door","label":"BLOCK 9 CELLAR","inside":false},
+    {"id":"freight_gate","x":4540,"y":0,"style":"door","label":"THE FREIGHT CANYON","inside":false}
+  ],
+  "lore": [
+    {"id":"lore_rent","lore_id":"ward7_rent_notice","x":500,"y":0},
+    {"id":"lore_rota","lore_id":"ward7_stall_rota","x":2045,"y":0},
+    {"id":"lore_register","lore_id":"ward7_block9_register","x":4250,"y":-336}
+  ]
+}

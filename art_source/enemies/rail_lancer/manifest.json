@@ -1,0 +1,96 @@
+{
+  "id": "rail_lancer",
+  "output": "assets/enemies/rail_lancer",
+  "cell": [
+    176,
+    96
+  ],
+  "anchor": [
+    72,
+    90
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "rail_lancer_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 4,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "shoot",
+            "frames": 8,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "attack",
+            "frames": 5,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "rail_lancer_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 3,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

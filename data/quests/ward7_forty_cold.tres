@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Look inside the three crates with the white hand"
+needs = Array[StringName]([&"ward7_box_siding", &"ward7_box_cab", &"ward7_box_lost"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_forty_cold"
+title = "Forty, All Cold"
+ward = &"ward7"
+giver = "Dov, the crane operator"
+place = "The Freight Canyon"
+summary = "Dov counted forty cold crates through the yard. Three were left behind, each marked with a white hand."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"docker_grip"
+reward_credits = 120
+reward_xp = 100
+ending = "Dov's log has a new column: how many come back. It is not empty."
