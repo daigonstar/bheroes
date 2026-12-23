@@ -31,6 +31,7 @@ that step needs.
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
+| [city-centre.md](city-centre.md) | The City Centre ward: its areas, the crowd and big screens, Chiyo's quest, Director Shirane |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [sound-effects.md](sound-effects.md) | Every sound effect, how to replace one with your own file, and how to add new ones |

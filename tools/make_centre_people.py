@@ -4,7 +4,8 @@ the crowd on the crossing, and everyone with something to say. Needs Pillow.
 
     python3 tools/make_centre_people.py
 
-Writes one folder each in assets/npcs/. Packing a real sheet writes over it:
+Writes one folder each in assets/npcs/. Packing a real sheet writes over it,
+and this script then leaves that person alone:
     python3 tools/pack_hero_sheets.py art_source/npcs/<id>/manifest.json
 Rows: idle (facing right), talk, walk, look (up at the screens), phone, sit (on a
 bench; only for people with sits=True).
@@ -209,7 +210,7 @@ PEOPLE = {
     "centre_crowd_12": P("8ab0d8", "3a4468", "1c1a28", "bob", "a", trim="ffffff", tall=-6),
     # People with something to say.
     "centre_chiyo": P("6a5a84", "4a4060", "c8c6d2", "bun", "a", cut="dress", trim="d8b87a", inner="f0e8dc", stoop=2, tall=-4, sits=True),
-    # The memory of the Kurogane garden, twenty years ago.
+    # The memory of the Kurogane garden, when Sakura was about eight.
     "centre_chiyo_young": P("6a5a84", "4a4060", "2a2232", "bun", "a", cut="dress", trim="d8b87a", inner="f0e8dc", tall=-3),
     "centre_sakura_child": P("f0eef8", "5a3050", "3a2430", "bob", "a", cut="short", trim="c84a78", tall=-22),
     "centre_rei": P("e0b43c", "343450", "241e30", "bob", "b", trim="f0f0f8", prop="bundle", tall=-2),
@@ -230,6 +231,9 @@ def main():
     for pid, look in PEOPLE.items():
         out = os.path.join(ROOT, pid)
         os.makedirs(out, exist_ok=True)
+        made = os.path.join(out, "anims.json")
+        if os.path.exists(made) and "stand-in" not in open(made).read():
+            continue  # a real sheet has been packed here: leave it alone
         rows = ROWS + ((("sit", 5),) if look.get("sits") else ())
         sheet = Image.new("RGBA", (W * FRAMES, H * len(rows)))
         for r, (pose, _) in enumerate(rows):

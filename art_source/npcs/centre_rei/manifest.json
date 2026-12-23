@@ -1,0 +1,41 @@
+{
+  "id": "centre_rei",
+  "output": "assets/npcs/centre_rei",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 66,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "centre_rei.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

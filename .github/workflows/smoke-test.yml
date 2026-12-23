@@ -55,5 +55,9 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/ward7_areas_test.tscn
       - name: Run Ward-7 fights test
         run: timeout 300 ./godot --headless --path . res://tests/ward7_fights_test.tscn
+      - name: City Centre test (routes and lifts)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_test.tscn
+      - name: City Centre story test (quests, boss, broadcast)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_story_test.tscn
       - name: Run safehouse hub test
         run: timeout 300 ./godot --headless --path . res://tests/hub_test.tscn

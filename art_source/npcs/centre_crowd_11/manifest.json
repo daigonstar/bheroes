@@ -1,0 +1,57 @@
+{
+  "id": "centre_crowd_11",
+  "output": "assets/npcs/centre_crowd_11",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 74,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "centre_crowd_11.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "look",
+            "frames": 6,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "phone",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}
