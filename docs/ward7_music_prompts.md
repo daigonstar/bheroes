@@ -11,7 +11,7 @@ One prompt for each track Ward-7 needs. The style is **guitar-led cyberpunk meta
 
 If a version still comes out too electronic, put `electric guitars, real drums, live band` at the very start of the prompt. The first words count the most.
 
-**In the game now** (made by Robb with Suno, 23 December 2026): `ward7_rooftops` "Wet Roof Loop", `ward7_street` "End of the Street", `ward7_killing_floor` "Wrong Loop", `ward7_tower` "Rising Tension" and `boss_relay_captain` "Blossoms in the Ash". Each one's ending rings out over its own opening, then it carries on from the **Loop Offset** in Godot's Import tab. To replace one, overwrite the file and set Loop Offset back to 0.
+**In the game now:** all eight tracks, made by Robb from these prompts on 23 December 2026. `ward7_rooftops` "Wet Roof Loop", `ward7_street` "End of the Street", `ward7_killing_floor` "Wrong Loop", `ward7_tower` "Rising Tension" `boss_relay_captain` "Blossoms in the Ash", and `ward7_yard`, `ward7_cold_store` and `ward7_oath_hall`. Each one's ending rings out over its own opening, then it carries on from the **Loop Offset** in Godot's Import tab. To replace one, overwrite the file and set Loop Offset back to 0.
 
 | File name | Plays in | Speed | Key |
 |---|---|---|---|
