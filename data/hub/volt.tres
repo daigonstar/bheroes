@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"volt_joined"
+first = PackedStringArray("Volt: I have assessed this bunker. Structure: sound. Morale: one couch.", "Volt: Lantern took a limiter out of my head six months ago. I have been deciding things since. I decided this.")
+lines = PackedStringArray("Volt: You average four hours and ten minutes of sleep. I am not judging. I am recording.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Volt: For eleven minutes I had no data. I did not enjoy it. I did not know I could not enjoy things.", "Volt: I logged the event as 'water in the line'. It is the first lie in my records.")
+lines = PackedStringArray("Volt: Sakura asked what I was thinking. I said 'nothing'. That was the second.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Volt: I am checking the manifest against the missing notices on that wall. Nineteen match so far.", "Volt: I will do all two hundred and twelve.")
+lines = PackedStringArray("Volt: Twenty-three match now.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Volt: Public opinion of us: minus eighty-one percent. But one viewer has replayed our footage nine times.", "Volt: I am rounding that up.")
+lines = PackedStringArray("Volt: Eleven viewers now. I check every hour. It is not necessary to check every hour.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

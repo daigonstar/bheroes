@@ -59,6 +59,8 @@ func _ready() -> void:
 	_setup_camera()
 	_setup_lights()
 	_setup_rain()
+	for s: HubStation in $Stations.get_children():
+		s.catch_up()
 	for npc: HubNpc in $People.get_children():
 		npc.build($Set3D)
 	for prop: HubProp in $Props.get_children():
@@ -94,7 +96,7 @@ func _process(delta: float) -> void:
 			if cover.hides(s.global_position + Vector2(0, -20)):
 				s.modulate.a = 1.0 - cover.modulate.a  # no lights giving the secret away
 	_find_station()
-	if station and not _busy and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
+	if station and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
 		use(station)
 
 
@@ -106,10 +108,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			block.modulate.a = 0.45
 
 
+## Nothing else is going on: no talk box, map, cutscene or way out.
+func is_free() -> bool:
+	return not _busy and not panel.is_open and not world_map.is_open \
+			and not $Scenes.get_children().any(func(s: HubScene) -> bool: return s.playing)
+
+
 ## The nearest station the hero is standing in, if they're free to use it.
 func _find_station() -> void:
 	var best: HubStation = null
-	if hero.state == HeroController.State.MOVE and hero.is_on_floor() and not _busy and not panel.is_open:
+	if hero.state == HeroController.State.MOVE and hero.is_on_floor() and is_free():
 		for s: HubStation in $Stations.get_children():
 			if s.usable() and s.overlaps_body(hero) and (best == null or \
 					absf(s.global_position.x - hero.global_position.x) < absf(best.global_position.x - hero.global_position.x)):
@@ -130,9 +138,9 @@ func use(s: HubStation) -> void:
 		HubStation.Action.TALK:
 			_talk_at(s)
 		HubStation.Action.SHOP:
-			_say_then(s.lines, open_shop)
+			_say_then(s.words(), open_shop)
 		HubStation.Action.MAP:
-			_say_then(s.lines, open_map)
+			_say_then(s.words(), open_map)
 		HubStation.Action.REST:
 			rest()
 		HubStation.Action.TRAVEL:
@@ -161,7 +169,7 @@ func save_game() -> void:
 ## Talk, then whatever comes with it: a gift, or something to read.
 func _talk_at(s: HubStation) -> void:
 	_open_panel()
-	var lines := s.lines
+	var lines := s.words()
 	if s.gift_ready():
 		lines = s.gift_lines
 		Party.give(s.gift_item)

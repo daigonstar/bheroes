@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="kuro_joined"]
+script = ExtResource("2")
+after = &"kuro_joined"
+first = PackedStringArray("Kuro: I'm not staying. I'm waiting for the rain to stop.")
+lines = PackedStringArray("Kuro: It hasn't stopped.")
+move_to = 1790.0
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Kuro: Those samurai fought with my clan's hands. I took back what I could carry. There's more.", "Kuro: I'm not staying. You're going the same way. That's all.")
+lines = PackedStringArray("Kuro: Don't sit there.")
+move_to = 1790.0
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Kuro: My clan had one rule about that station. I broke it. I'd like that noted.", "Kuro: The cat is not mine.")
+lines = PackedStringArray("Kuro: It follows me. I haven't encouraged it.")
+move_to = 1640.0
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Kuro: Somebody wrote those names down. All of them, in a column. Nobody wrote down ours.", "Kuro: If there's a door between you and the rest of that list, I'll hold it.")
+lines = PackedStringArray("Kuro: The one with the fists is an idiot. He also left us a clear way out. Both are true.")
+move_to = 1520.0
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Kuro: They put my shape on a wall. My clan managed four hundred years without that.", "Kuro: I moved my mat. It's a better line to the door.")
+lines = PackedStringArray("Kuro: A better line to the door. I said.")
+move_to = 1350.0
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

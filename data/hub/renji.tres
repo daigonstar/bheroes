@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Renji: Top bunk's yours. Don't thank me. It leaks.")
+lines = PackedStringArray("Renji: ...You left the lights on. Leave them on.")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Renji: Four of us. I work alone. I'm sure I said that to somebody.", "Renji: Volt's been timing how long I sleep. She says it isn't a number to be proud of.")
+lines = PackedStringArray("Renji: Leave Kuro the corner. He'll come in when he's cold.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Renji: When it had me, in the chapel, I couldn't find anybody. But I could hear you shouting.", "Renji: ...So. Good that you're loud.")
+lines = PackedStringArray("Renji: It was water in the line. That's all Lantern gets, until I know what she meant.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Renji: Takeda had us share a bunk. Ignis kicks.", "Renji: He read the list before he threw it. He always reads it.")
+lines = PackedStringArray("Renji: He'll turn up. He'll say he was passing.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Renji: On the screens I'm a black shape with a shadow for a face. Takeda used to say the same.", "Renji: You kept watching that crowd. So did I. One of them stayed.")
+lines = PackedStringArray("Renji: Eat something. Then sleep. I'll take the door.")
+
+[sub_resource type="Resource" id="centre_chiyo_gone"]
+script = ExtResource("2")
+after = &"centre_chiyo_gone"
+first = PackedStringArray("Renji: She told me you don't say when you're hungry. That somebody has to put it in front of you.", "Renji: ...So. It's in front of you.")
+lines = PackedStringArray("Renji: Doesn't have to be tonight. It'll keep.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("centre_chiyo_gone")])

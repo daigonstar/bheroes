@@ -600,6 +600,12 @@ func has_mark(id: StringName) -> bool:
 	return keepsakes.has(id)
 
 
+## Has the story got this far? Takes a mission's id (it's cleared), a mark or a
+## finished quest. Empty: always.
+func happened(id: StringName) -> bool:
+	return id == &"" or cleared_missions.has(id) or has_mark(id) or quests_done.has(id)
+
+
 ## Remember that something happened: a thing was found, a place reached, a
 ## group beaten. Returns false if it already had.
 func mark(id: StringName) -> bool:

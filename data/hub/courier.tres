@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Courier: No drones on Noodle Street! None! I went round the corner with no hands!")
+lines = PackedStringArray("Courier: Don't tell Subaru I leave the bike in here.")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Courier: Somebody's put a new chain on my bike. Cyan bolts. Didn't leave a bill.")
+lines = PackedStringArray("Courier: It does sixty now. I'm not supposed to say that.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Courier: There used to be bells under the road. Every night, for a year. Last night, nothing. I stopped the bike just to hear it.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Courier: There's a big fella up on a crane, eating noodles out of my delivery box. He tipped, so.")
+lines = PackedStringArray("Courier: Big fella asked how the kid was. I said which kid. He went red and left.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Courier: You're on six bins, two buses and my own delivery box. I put a sticker over it. It's a prawn.")
+lines = PackedStringArray("Courier: If they stop me, I'm just the noodles. Everybody lets the noodles through.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

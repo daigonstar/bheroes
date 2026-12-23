@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Old regular: I walked home down the middle of the road last night. The middle of it! Nobody told me to move along.")
+lines = PackedStringArray("Old regular: Forty years on the docks. This is the only stool that never moved under me.")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Old regular: That quiet lad wiped the rain off my stool for me. Never said a word. I turned round to thank him and he'd gone.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Old regular: Line 3, was it? I should have been on the last one. I stopped for a bowl.", "Old regular: Subaru's never charged me for the broth since. Never said why, either.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Old regular: Berth four. I tied boats up there for thirty years. Oranges, mostly.", "Old regular: If there's names on that list, read me some. Slowly. I knew a lot of people.")
+lines = PackedStringArray("Old regular: Arlen, you said? Joss Arlen, the crane fitter? That man owes me a coat. You bring him back.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Old regular: The screen in the chip shop says you're monsters. I told it you do your own washing-up.")
+lines = PackedStringArray("Old regular: They asked if I'd seen you. My eyes are terrible. Ask anyone.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

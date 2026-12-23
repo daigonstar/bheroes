@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+lines = PackedStringArray("Cedar, steam, and a rubber duck nobody will claim.", "The sign-up sheet for tonight says Sakura, Sakura, Sakura, Subaru, Sakura.")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+lines = PackedStringArray("Tonight's sheet: Sakura, Sakura, 'V. (maintenance)', Sakura, and a very small drawing of a knife.", "Under the knife: 'after everyone.'")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7")])

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Sakura: I get a bed. And a blanket. And a whole drawer. I haven't told anyone how happy I am about the drawer.", "Sakura: You said keep up. I'm keeping up.")
+lines = PackedStringArray("Sakura: This couch has a spring that stabs you. I respect it.")
+
+[sub_resource type="Resource" id="kuro_joined"]
+script = ExtResource("2")
+after = &"kuro_joined"
+first = PackedStringArray("Sakura: He just dropped out of the sky and told me I was loud. I'm not loud. Am I loud?")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Sakura: So there's four of us. Did you see Kuro's face when Volt said 'acceptable'? That was almost a face.", "Sakura: I told him good night. He said 'is it'. We're getting somewhere.")
+lines = PackedStringArray("Sakura: Kuro sleeps sitting up. By the far wall. With the cat on him. I've said nothing.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Sakura: You stopped moving, down there. When it sang at you. I was shouting and you weren't in there.", "Sakura: Don't do that again. That's all. Do you want half of this?")
+lines = PackedStringArray("Sakura: She said she'd end every one of us, and she still had better manners than Kuro.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Sakura: You grew up with somebody that loud, and you never said a word about him?", "Sakura: He called me kid. He also read every line of that manifest before he threw it at you. I think he's all right.")
+lines = PackedStringArray("Sakura: Do I look like a kid? Don't answer. Kuro already answered.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Sakura: They were looking at it. All those faces. Then one little speech, and they were looking at us instead.", "Sakura: But one of them didn't look away. One's a start. You said that. I'm stealing it.")
+lines = PackedStringArray("Sakura: Ward-3 next. I'm polishing until then. It helps.")
+quiet = true
+
+[sub_resource type="Resource" id="centre_chiyo_gone"]
+script = ExtResource("2")
+after = &"centre_chiyo_gone"
+first = PackedStringArray("Sakura: She used to say I'd grow into my hands.", "Sakura: I keep walking it again. The crossing, the bench, the lights.", "Sakura: You can sit. You don't have to say anything. You're good at that.")
+lines = PackedStringArray("Sakura: I'm all right. Sit a minute.")
+routine = PackedStringArray("sit")
+quiet = true
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("centre_chiyo_gone")])

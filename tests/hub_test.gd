@@ -65,6 +65,7 @@ func station(at: String) -> HubStation:
 func _run() -> void:
 	print("Safehouse hub test")
 	Party.reset()
+	Party.unlocked.assign([&"renji"])
 	hub = HUB.instantiate()
 	add_child(hub)
 	hero = hub.hero
@@ -133,7 +134,7 @@ func _run() -> void:
 	# --- Things to read -----------------------------------------------------
 	var readable := 0
 	for s: HubStation in hub.get_node("Stations").get_children():
-		if s.lore_id == &"":
+		if s.lore_id == &"" or not s.usable():
 			continue
 		readable += 1
 		await stand_at(Vector2(s.global_position.x, 0))
@@ -147,7 +148,7 @@ func _run() -> void:
 			await press(&"ui_accept")
 		await frames(15)
 		check(not hub.panel.is_open and Party.lore_found.has(s.lore_id), "...to the end, and it's kept")
-	check(readable == 8, "there are 8 pieces of lore in the bunker")
+	check(readable == 7, "there are 7 pieces of lore in the bunker to begin with")
 	for entry: LoreData in Party.lore_items.values():
 		var pages := HubPanel.split_pages(entry.body)
 		check(" ".join(pages) == entry.body and Array(pages).all(func(p: String) -> bool: return p.length() <= HubPanel.PAGE_CHARS),
@@ -235,11 +236,16 @@ func _run() -> void:
 	Party.credits = 0
 	for prop: HubProp in hub.get_node("Props").get_children():
 		var tall := prop.texture.get_height() if prop.texture else 0
-		check(tall > 0 and tall <= 60 and (prop.sprite != null) == (prop.depth >= 0.0), "%s is in the room, no taller than a hero" % prop.name)
+		check(tall > 0 and tall <= 60 and (prop.sprite != null) == (prop.depth >= 0.0 and prop.here()), "%s is in the room, no taller than a hero" % prop.name)
 
 	# --- People -------------------------------------------------------------
 	var sakura: HubNpc = hub.get_node("People/SakuraAtHome")
 	var renji: HubNpc = hub.get_node("People/RenjiAtHome")
+	check(not sakura.sprite.visible and not renji.sprite.visible and not station("Sakura").usable(), "nobody's on the sofa until Sakura joins")
+	for who in ["Kuro", "Volt"]:
+		check(not (hub.get_node("People/" + who) as HubNpc).sprite.visible and not station(who).usable(), "%s isn't here yet" % who)
+	Party.unlocked.append(&"sakura")
+	sakura._refresh()
 	check(sakura.sprite.visible and not renji.sprite.visible, "only the hero you aren't playing is at home")
 	await stand_at(Vector2(1290, 0))
 	check(hub.station == station("Sakura"), "you can talk to Sakura on the sofa")
@@ -347,6 +353,7 @@ func _run() -> void:
 	await press(&"ui_cancel")
 	await frames(15)
 	check(not map.is_open and not get_tree().paused, "B leaves the map and unpauses")
+	Party.mark(&"hub_scene_arrival")
 	Party.clear_mission(missions[0].scene)
 	hub.open_map()
 	check(map.state_of(home) == WorldMap.State.OURS, "clearing a mission turns its ward's relay into ours")
@@ -359,9 +366,97 @@ func _run() -> void:
 			check(ResourceLoader.exists(s.scene), "%s leads to a real scene" % s.name)
 	check(ResourceLoader.exists(SafehouseTravel.HUB_SCENE), "the way back to the hub is a real scene")
 
+	await _story()
+
 	Sfx.stop_all()
 	Music.stop(0.0)
 	hub.queue_free()
 	await frames(5)
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+
+# ------------------------------------------------------------------ the story
+
+const CHAPTERS: Array[StringName] = [&"cinder_ward", &"ward7", &"flooded_metro", &"dock19", &"city_centre"]
+const SCENES := ["Arrival", "FourOfUs", "WaterInTheLine", "ReturnsNone", "OnEveryScreen"]
+
+
+## A fresh bunker with the story as far as this many chapters.
+func _visit(chapters: int, scenes_seen := true) -> void:
+	hub.queue_free()
+	await frames(5)
+	Party.reset()
+	Party.unlocked.assign([&"renji", &"sakura"] if chapters > 0 else [&"renji"])
+	if chapters > 0:
+		Party.mark(&"sakura_joined")
+	if chapters > 1:
+		Party.mark(&"kuro_joined")
+		Party.mark(&"volt_joined")
+	for i in chapters:
+		Party.cleared_missions.append(CHAPTERS[i])
+	hub = HUB.instantiate()
+	add_child(hub)
+	hero = hub.hero
+	hero.input = input
+	if scenes_seen:
+		for s: HubScene in hub.get_node("Scenes").get_children():
+			Party.mark(s.mark_id)
+	await frames(10)
+
+
+func _shown(what: String) -> bool:
+	var sprite: Node3D = hub.get_node(what).sprite
+	return sprite != null and sprite.visible
+
+
+func _story() -> void:
+	print("The bunker as the story moves on")
+	var told := {}
+	for n in 6:
+		await _visit(n)
+		check(_shown("People/SakuraAtHome") == (n > 0) and _shown("People/Kuro") == (n > 1) and _shown("People/Volt") == (n > 1),
+			"chapter %d: the right people are here" % n)
+		for s: HubStation in hub.get_node("Stations").get_children():
+			if s.talks == null or not s.usable():
+				continue
+			if s.speaker != ^"" and s.name != &"Cat":
+				check(absf(s.position.x - (s.get_node(s.speaker) as Node2D).position.x) < 60.0, "%s's prompt is where they stand" % s.name)
+			var fresh := s.news() != null and (n == 0 or s.news().after == CHAPTERS[n - 1])
+			var first := s.words()
+			check(not first.is_empty(), "%s has something to say" % s.name)
+			check(s.news() == null and not s.words().is_empty(), "...the news is said once, then the usual")
+			if n > 0 and fresh:
+				check(not told.has(first), "...and it's new")
+				told[first] = true
+	await _visit(5)
+	check(_shown("Props/WantedSheet") and _shown("Props/KuroMatByTheSofa") and not _shown("Props/KuroMat"), "the rooms change too: posters go up, Kuro's mat comes closer")
+	check(not _shown("Props/PlumCandle"), "no candle for Chiyo yet")
+	Party.mark(&"centre_chiyo_gone")
+	check(station("Sakura").news().after == &"centre_chiyo_gone" and station("Sakura").news() != null, "Sakura has news after Chiyo")
+
+	print("Cutscenes")
+	for n in range(1, 6):
+		await _visit(n, false)
+		var scene: HubScene = hub.get_node("Scenes/" + SCENES[n - 1])
+		await stand_at(Vector2(930, 0))
+		check(not scene.playing, "%s waits for the main room" % scene.name)
+		input.axis = 1.0
+		for i in 60:
+			await frames(1)
+			if scene.playing:
+				break
+		input.axis = 0.0
+		check(scene.playing, "...and starts when you walk in")
+		check(hub.get_node("Scenes").get_children().filter(func(s: HubScene) -> bool: return s.playing).size() == 1, "...alone")
+		await press(&"move_up")
+		check(not hub.panel.is_open, "...and nobody can be talked to meanwhile")
+		await press(&"pause")
+		for i in 240:
+			await frames(1)
+			if not scene.playing:
+				break
+		check(not scene.playing and hero.input == input, "...and can be skipped")
+		await frames(30)
+		check(hub.get_node("Scenes").get_children().all(func(s: HubScene) -> bool: return not s.due()), "...and nothing old plays after it")
+		check(absf((hub.get_node("People/Kuro") as Node2D).position.x - station("Kuro").position.x) < 2.0, "...and everybody's back in place")

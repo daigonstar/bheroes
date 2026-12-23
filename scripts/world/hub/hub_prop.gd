@@ -16,6 +16,10 @@ extends Node2D
 		queue_redraw()
 ## Metres behind the play plane. Below 0: in front of the hero.
 @export_range(-4.0, 4.0, 0.05) var depth := 1.0
+## Only here from this point in the story on: a mission's id, a mark or a quest.
+@export var appears_after: StringName = &""
+## Gone once this has happened.
+@export var gone_after: StringName = &""
 @export var flip := false:
 	set(v):
 		flip = v
@@ -51,9 +55,14 @@ func _ready() -> void:
 		material = flat
 
 
+func here() -> bool:
+	return Party.happened(appears_after) and (gone_after == &"" or not Party.happened(gone_after))
+
+
 ## Called by the hub with its Set3D node.
 func build(set_3d: Node3D) -> void:
-	if depth < 0.0 or texture == null:
+	visible = here()
+	if depth < 0.0 or texture == null or not visible:
 		return
 	sprite = Sprite3D.new()
 	sprite.name = String(name)

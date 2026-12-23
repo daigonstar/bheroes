@@ -35,16 +35,20 @@ extends Node2D
 @export var tint := Color(0.85, 0.78, 0.74)
 ## Set to a hero's id and they only show while someone else is leading.
 @export var hero_id: StringName = &""
-## They only show once this mark has been left. Empty: always there.
+## They only show from this point in the story on: a mission's id, a mark or a
+## quest. Empty: always there.
 @export var appears_after: StringName = &""
 ## An anims.json to borrow until this character has a sheet.
 @export_file("*.json") var stand_in := ""
-## Which of its animations to borrow; it holds the last frame.
+## Which of its animations to borrow. One that loops keeps moving; any other
+## holds its last frame.
 @export var stand_in_anim: StringName = &"victory"
 
 const PPM := 40.0
 const CAMERA_DISTANCE := 12.0
 
+## No After Talk for now (HubTalk sets this).
+var quiet := false
 var sprite: AnimatedSprite3D
 var _step := 0
 var _loops := 0
@@ -70,7 +74,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or sprite == null:
 		return
 	if appears_after != &"":
-		sprite.visible = Party.has_mark(appears_after)
+		sprite.visible = Party.happened(appears_after)
 	if walks > 0.0 and sprite.animation == &"walk":
 		_stroll(delta)
 	elif walks <= 0.0:
@@ -130,6 +134,9 @@ func build(set_3d: Node3D) -> void:
 	sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
 	if borrowed and sprite.sprite_frames.has_animation(stand_in_anim):
 		sprite.animation = stand_in_anim
+		if sprite.sprite_frames.get_animation_loop(stand_in_anim):
+			sprite.play()
+			return _refresh()
 		sprite.frame = sprite.sprite_frames.get_frame_count(stand_in_anim) - 1
 	else:
 		var names := sprite.sprite_frames.get_animation_names()
@@ -175,13 +182,47 @@ func act(what: StringName) -> void:
 func talk(on: bool) -> void:
 	if sprite and sprite.is_playing() and sprite.sprite_frames.has_animation(&"talk"):
 		_talking = on
-		if not on and sprite.sprite_frames.has_animation(after_talk):
+		if not on and not quiet and sprite.sprite_frames.has_animation(after_talk):
 			act(after_talk)
 		else:
 			_carry_on()
 	elif sprite and walks > 0.0 and sprite.sprite_frames.has_animation(&"sit"):
 		_talking = on
 		act(&"sit" if on or after_talk == &"" else after_talk)
+
+
+## In a cutscene: moves their mouth while the line is theirs.
+func speak(on: bool) -> void:
+	if sprite and on != _talking:
+		_talking = on
+		_carry_on()
+
+
+## In a cutscene: turns to look left or right.
+func look(left: bool) -> void:
+	if sprite:
+		_face(left)
+
+
+## In a cutscene: crosses the room to x, in pixels from the left, and stops
+## there. People whose sheet has no steps in it stay where they are.
+func walk_to(x: float, speed: float) -> void:
+	var step := &"walk" if sprite.sprite_frames.has_animation(&"walk") else &"run"
+	if not sprite.sprite_frames.has_animation(step):
+		return
+	_face(x < position.x)
+	sprite.play(step)
+	while is_inside_tree() and not is_equal_approx(position.x, x):
+		place(move_toward(position.x, x, speed * get_process_delta_time()))
+		await get_tree().process_frame
+	_carry_on()
+
+
+## Puts them somewhere at once.
+func place(x: float) -> void:
+	position.x = x
+	if sprite:
+		sprite.global_position.x = global_position.x / PPM
 
 
 func _refresh() -> void:
