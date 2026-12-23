@@ -80,14 +80,16 @@ def legs(b, x0, x1, z, base):
         b.box(x, x + 0.15, 0.2, 0.36, base, z - 0.2, C["steel_dk"], "tex_metal")
 
 
-def catwalk(b, x0, x1, z, base=None):
+def catwalk(b, x0, x1, z, base=None, gap=None):
     """Steel deck with a bright walkable edge, hazard caps and a rail behind the hero."""
     b.box(x0, x1, -0.48, 1.0, z - 0.20, z - 0.06, (0.46, 0.48, 0.54), "tex_plat_beam")
     b.box(x0 - 0.03, x1 + 0.03, -0.52, 1.0, z - 0.06, z, GRATE, "tex_plat_grate")
     for cx in (x0 - 0.03, x1 - 0.27):
         edge(b, "hazard_edge", cx, cx + 0.3, z - 0.20, z, -0.53)
     edge(b, "plat_truss", x0, x1, z - 0.88, z - 0.20, -0.49, col=(0.7, 0.7, 0.75))
-    row(b, ("catwalk_1", "catwalk_2"), x0, x1, z - 0.95, 0.46, col=(0.6, 0.6, 0.66))
+    # gap = (left, right) leaves the rail open there, in front of a window you can use.
+    for r0, r1 in ([(x0, gap[0]), (gap[1], x1)] if gap else [(x0, x1)]):
+        row(b, ("catwalk_1", "catwalk_2"), r0, r1, z - 0.95, 0.46, col=(0.6, 0.6, 0.66))
     if base is not None:
         legs(b, x0, x1, z, base)
 
@@ -261,8 +263,18 @@ def cw_front():
     return WALL_Y - 0.1
 
 
-def dress_cranes(b):
+def ladder_down(b, x, z, drop=9.0):
+    """A ladder over the edge, for a door that leads down to another district."""
+    y = -0.72
+    strip(b, "ladder_long", x - 0.5, x + 0.5, z - drop, z + 0.9, y, scale=depth_scale(y))
+    b.lamp(x, -1.8, z + 1.2, AMBER, 4.5, 0.9)
+
+
+def dress_cranes(b, layout):
     """A freight canyon: two crane masts, a jib over the route, the street far below."""
+    for d in layout.get("doors", []):  # down to the yard (Freight Canyon)
+        if d["style"] == "door":
+            ladder_down(b, X(d["x"]), Z(d["y"]))
     for x in (78.0, 104.0, 126.0):
         for y, dx, col in ((5.0, 0.0, STEEL), (7.0, 0.8, (0.36, 0.33, 0.38))):
             z = -12.0
@@ -407,7 +419,7 @@ def build_set(layout):
     cw.build_gates3d(b, layout.get("gates", []))
     lasers3d(b, layout)
     dress_tenements(b, layout)
-    dress_cranes(b)
+    dress_cranes(b, layout)
     dress_slaughter_roof(b, layout)
     dress_killing_floor(b)
     dress_tower(b)

@@ -70,7 +70,7 @@ one_way = true
 kind = "balcony"
 
 [node name="RoofPorch" type="StaticBody2D" parent="Level"]
-position = Vector2(700, -270)
+position = Vector2(700, -256)
 script = ExtResource("solid")
 size = Vector2(220, 8)
 one_way = true
@@ -157,49 +157,49 @@ size = Vector2(16, 90)
 kind = "backroom_wall"
 
 [node name="Landing1" type="StaticBody2D" parent="Level"]
-position = Vector2(3560, -54)
+position = Vector2(3560, -50)
 script = ExtResource("solid")
 size = Vector2(220, 8)
 one_way = true
 kind = "landing"
 
 [node name="Landing2" type="StaticBody2D" parent="Level"]
-position = Vector2(3840, -108)
+position = Vector2(3840, -100)
 script = ExtResource("solid")
 size = Vector2(260, 8)
 one_way = true
 kind = "landing"
 
 [node name="Landing3" type="StaticBody2D" parent="Level"]
-position = Vector2(4160, -162)
+position = Vector2(4160, -150)
 script = ExtResource("solid")
 size = Vector2(300, 8)
 one_way = true
 kind = "landing"
 
 [node name="Landing4" type="StaticBody2D" parent="Level"]
-position = Vector2(3860, -216)
+position = Vector2(3860, -200)
 script = ExtResource("solid")
 size = Vector2(240, 8)
 one_way = true
 kind = "landing"
 
 [node name="Landing5" type="StaticBody2D" parent="Level"]
-position = Vector2(3540, -270)
+position = Vector2(3540, -250)
 script = ExtResource("solid")
 size = Vector2(260, 8)
 one_way = true
 kind = "landing"
 
 [node name="Landing6" type="StaticBody2D" parent="Level"]
-position = Vector2(3860, -324)
+position = Vector2(3860, -296)
 script = ExtResource("solid")
 size = Vector2(220, 8)
 one_way = true
 kind = "landing"
 
 [node name="RoofLanding" type="StaticBody2D" parent="Level"]
-position = Vector2(4130, -378)
+position = Vector2(4130, -336)
 script = ExtResource("solid")
 size = Vector2(380, 8)
 one_way = true
@@ -227,17 +227,17 @@ aegis_max = 24
 position = Vector2(3720, 0)
 
 [node name="StairTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
-position = Vector2(3980, -108)
+position = Vector2(3980, -100)
 aegis_max = 24
 
 [node name="StairSamurai" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
-position = Vector2(4320, -162)
+position = Vector2(4320, -150)
 
 [node name="StairDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
-position = Vector2(3760, -350)
+position = Vector2(3760, -340)
 
 [node name="StairRifle" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
-position = Vector2(3640, -270)
+position = Vector2(3640, -250)
 rifle = true
 sight_range = 280.0
 
@@ -267,18 +267,25 @@ size = Vector2(16, 90)
 [node name="Doors" type="Node2D" parent="Stage"]
 
 [node name="RoofPorchDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(800, -270)
+position = Vector2(793, -256)
 script = ExtResource("door")
 label = "UP TO THE ROOFS"
-style = "hatch"
+style = "window"
 target_path = NodePath("../../../../../Stage/Doors/StreetDoor1")
 
 [node name="Block9RoofDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(4400, -378)
+position = Vector2(4393, -336)
 script = ExtResource("door")
 label = "UP TO THE ROOFS"
-style = "hatch"
+style = "window"
 target_path = NodePath("../../../../../Stage/Doors/StreetDoor2")
+
+[node name="FreightGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4560, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../FreightCanyon/Stage/Doors/RowGate")
+label = "THE FREIGHT CANYON"
+style = "door"
 
 [node name="Lore" type="Node2D" parent="Stage"]
 
@@ -293,7 +300,7 @@ script = ExtResource("lore")
 lore_id = &"ward7_stall_rota"
 
 [node name="LoreRegister" type="Area2D" parent="Stage/Lore"]
-position = Vector2(4250, -378)
+position = Vector2(4250, -336)
 script = ExtResource("lore")
 lore_id = &"ward7_block9_register"
 
@@ -375,7 +382,7 @@ lines = PackedStringArray("RENJI: The stairs down to Cinder Ward. Chained from t
 [node name="Keepsakes" type="Node2D" parent="Stage"]
 
 [node name="CharmPorch" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(720, -270)
+position = Vector2(720, -256)
 script = ExtResource("keepsake")
 collectable_id = &"ward7_charm_porch"
 
@@ -390,7 +397,7 @@ script = ExtResource("keepsake")
 collectable_id = &"ward7_charm_shed"
 
 [node name="CharmStairs" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(3570, -270)
+position = Vector2(3570, -250)
 script = ExtResource("keepsake")
 collectable_id = &"ward7_charm_stairs"
 

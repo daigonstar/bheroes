@@ -1044,7 +1044,7 @@ def wall_ac(b, x0, x1, ztop, y_wall=SF, piece="plat_ac"):
                 (bx + 0.08, -0.22, z0 - 0.08), (bx, -0.22, z0 - 0.08)], C["steel_dk"])
 
 
-def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
+def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF, gap=None):
     """32-bit textured iron balcony: thick front deck beam + bright top grate at y=-0.48,
     hazard corner caps, and wrought-iron railing placed BEHIND the hero at y=0.44."""
     b.box(x0, x1, -0.48, y_wall, z - 0.22, z - 0.06, (0.56, 0.48, 0.42), "tex_plat_beam", grime=0.04)
@@ -1052,7 +1052,9 @@ def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
     cap_w = min(0.28, (x1 - x0) * 0.18)
     strip(b, "hazard_edge", x0 - 0.03, x0 - 0.03 + cap_w, z - 0.22, z, -0.53)
     strip(b, "hazard_edge", x1 + 0.03 - cap_w, x1 + 0.03, z - 0.22, z, -0.53)
-    tiled_cards(b, "plat_balcony_rail", x0 - 0.05, x1 + 0.05, z - 0.18, 0.44, height=0.95, col=(0.88, 0.84, 0.80))
+    # gap = (left, right) leaves the railing open there, in front of a window you can use.
+    for r0, r1 in ([(x0 - 0.05, gap[0]), (gap[1], x1 + 0.05)] if gap else [(x0 - 0.05, x1 + 0.05)]):
+        tiled_cards(b, "plat_balcony_rail", r0, r1, z - 0.18, 0.44, height=0.95, col=(0.88, 0.84, 0.80))
     for bx in (x0 + 0.28, x1 - 0.36):
         b.hull([(bx, y_wall - 0.06, z - 0.9), (bx + 0.07, y_wall - 0.06, z - 0.9), (bx + 0.07, y_wall, z - 0.9),
                 (bx, y_wall, z - 0.9), (bx, -0.42, z - 0.22), (bx + 0.07, -0.42, z - 0.22),

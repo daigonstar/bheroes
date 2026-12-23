@@ -116,7 +116,8 @@
   ],
   "doors": [
     {"id":"street_door_1","x":230,"y":0,"style":"hatch","label":"DOWN TO THE STREET","inside":false},
-    {"id":"street_door_2","x":2110,"y":0,"style":"hatch","label":"DOWN TO THE STREET","inside":false}
+    {"id":"street_door_2","x":2110,"y":0,"style":"hatch","label":"DOWN TO THE STREET","inside":false},
+    {"id":"yard_ladder","x":5040,"y":-80,"style":"door","label":"DOWN TO THE FREIGHT YARD","inside":false}
   ],
   "lore": [
     {"id":"lore_crew_tag","lore_id":"red_circuit_oath","x":800,"y":-140},

@@ -1,0 +1,349 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_place.gd" id="place"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/flame_gate.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="Script" path="res://scripts/world/stage/moving_platform.gd" id="mover"]
+[ext_resource type="Script" path="res://scripts/world/stage/arc_hazard.gd" id="arc"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://assets/3d/ward7/freight_canyon_set.glb" id="glb"]
+
+[node name="FreightCanyon" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward7_freight_canyon/layout.json"
+blender_script = "res://tools/blender/build_ward7_freight_canyon.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -960)
+script = ExtResource("solid")
+size = Vector2(64, 1070)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(4800, -960)
+script = ExtResource("solid")
+size = Vector2(64, 1070)
+kind = "wall"
+
+[node name="Yard" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(4800, 200)
+kind = "yard"
+
+[node name="StepCrate1" type="StaticBody2D" parent="Level"]
+position = Vector2(430, -48)
+script = ExtResource("solid")
+size = Vector2(80, 48)
+kind = "crate"
+
+[node name="ContainerA" type="StaticBody2D" parent="Level"]
+position = Vector2(530, -100)
+script = ExtResource("solid")
+size = Vector2(250, 100)
+kind = "container_red"
+
+[node name="ContainerB" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -100)
+script = ExtResource("solid")
+size = Vector2(330, 100)
+kind = "container_teal"
+
+[node name="StepCrate2" type="StaticBody2D" parent="Level"]
+position = Vector2(810, -148)
+script = ExtResource("solid")
+size = Vector2(64, 48)
+kind = "crate"
+
+[node name="ContainerC" type="StaticBody2D" parent="Level"]
+position = Vector2(890, -200)
+script = ExtResource("solid")
+size = Vector2(240, 100)
+kind = "container_red"
+
+[node name="GantryLow" type="StaticBody2D" parent="Level"]
+position = Vector2(2700, -170)
+script = ExtResource("solid")
+size = Vector2(200, 8)
+one_way = true
+kind = "gantry"
+
+[node name="CabWalk" type="StaticBody2D" parent="Level"]
+position = Vector2(3420, -190)
+script = ExtResource("solid")
+size = Vector2(190, 8)
+one_way = true
+kind = "gantry"
+
+[node name="CraneWalk" type="StaticBody2D" parent="Level"]
+position = Vector2(3650, -244)
+script = ExtResource("solid")
+size = Vector2(190, 8)
+one_way = true
+kind = "gantry"
+
+[node name="YardCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(3010, -50)
+script = ExtResource("solid")
+size = Vector2(90, 50)
+kind = "crate"
+
+[node name="LostRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(3960, -110)
+script = ExtResource("solid")
+size = Vector2(280, 20)
+kind = "backroom_roof"
+
+[node name="LostEnd" type="StaticBody2D" parent="Level"]
+position = Vector2(4224, -90)
+script = ExtResource("solid")
+size = Vector2(16, 90)
+kind = "backroom_wall"
+
+[node name="GateCrate1" type="StaticBody2D" parent="Level"]
+position = Vector2(4440, -48)
+script = ExtResource("solid")
+size = Vector2(80, 48)
+kind = "crate"
+
+[node name="GateContainer" type="StaticBody2D" parent="Level"]
+position = Vector2(4530, -100)
+script = ExtResource("solid")
+size = Vector2(140, 100)
+kind = "container_teal"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="SidingTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(660, -100)
+aegis_max = 24
+
+[node name="SidingDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1000, -330)
+
+[node name="AmbushBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
+position = Vector2(2140, 0)
+
+[node name="AmbushTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1960, 0)
+aegis_max = 24
+
+[node name="AmbushSamurai" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(2240, 0)
+
+[node name="RailLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(3420, 0)
+
+[node name="GateRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(3780, 0)
+
+[node name="GateSamurai" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(4350, 0)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(4180, 0)
+item_id = &"ember_tonic"
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Dov" type="Node2D" parent="People"]
+position = Vector2(1458, 0)
+script = ExtResource("npc")
+sheet_id = &"ward7_dov"
+depth = 0.8
+tint = Color(0.95, 0.84, 0.74, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+flip = true
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="YardAmbush" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(1560, 0)
+script = ExtResource("ambush")
+width = 760.0
+trigger_offset = 200.0
+mark_id = &"ward7_yard_clear"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -760)
+script = ExtResource("area")
+title = "THE FREIGHT CANYON"
+subtitle = "Under the cranes"
+size = Vector2(4800, 870)
+ambient = Color(0.86, 0.82, 0.9, 1)
+rain = true
+music = &"ward7_yard"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Start" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(170, 0)
+script = ExtResource("cp")
+
+[node name="Office" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1380, 0)
+script = ExtResource("cp")
+
+[node name="Hoist" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2440, 0)
+script = ExtResource("cp")
+
+[node name="Gate" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3800, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="RowGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../TenementRow/Stage/Doors/FreightGate")
+label = "TENEMENT ROW"
+style = "door"
+
+[node name="CraneLadder" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3745, -244)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/YardLadder")
+label = "UP TO THE CRANES"
+style = "door"
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="LostGate" type="StaticBody2D" parent="Stage/Gates"]
+position = Vector2(3960, -90)
+script = ExtResource("gate")
+size = Vector2(16, 90)
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="LiveRail1" type="Node2D" parent="Stage/Hazards"]
+position = Vector2(3180, 0)
+script = ExtResource("arc")
+width = 90.0
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="CharmStack" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1100, -200)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_stack"
+
+[node name="CharmGantry" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2870, -170)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_gantry"
+
+[node name="CharmGate" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(4640, -100)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_gate"
+
+[node name="CoreCab" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(3590, -190)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_core_cab"
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreManifest" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1290, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_yard_manifest"
+
+[node name="LoreDock19" type="Area2D" parent="Stage/Lore"]
+position = Vector2(4390, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_dock19_notice"
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="YardHoist" type="AnimatableBody2D" parent="Stage/Platforms"]
+position = Vector2(2540, -14)
+script = ExtResource("mover")
+size = Vector2(120, 12)
+travel = Vector2(0, -156)
+travel_time = 2.6
+
+[node name="CraneHoist" type="AnimatableBody2D" parent="Stage/Platforms"]
+position = Vector2(2930, -180)
+script = ExtResource("mover")
+size = Vector2(120, 12)
+travel = Vector2(340, 0)
+travel_time = 3.0
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="DovQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1420, 0)
+script = ExtResource("giver")
+quest_id = &"ward7_forty_cold"
+offer = PackedStringArray("DOV: I run the hoists. Ran. They run themselves now, dusk to four.", "DOV: Forty boxes came through this yard, all cold. Three never left. Somebody painted a white hand on them.", "DOV: I can't lift a door any more. Would you look? I need to know what I signed for.")
+remind = PackedStringArray("DOV: White hand on the side. One on the stack by the siding, one up at the crane cab, one shut in at the far end.")
+finish = PackedStringArray("RENJI: Benches. Belts. Food trays. They were moving people.", "DOV: ...I counted them. I thought that was the least I could do.", "SAKURA: You wrote it down. That's how we knew to look.", "DOV: Then take these. My hands are done lifting for anyone.")
+after = PackedStringArray("DOV: I start a new column tonight. How many come back.")
+
+[node name="Hand1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(960, -200)
+script = ExtResource("place")
+mark_id = &"ward7_box_siding"
+size = Vector2(110, 80)
+
+[node name="Hand2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3520, -190)
+script = ExtResource("place")
+mark_id = &"ward7_box_cab"
+size = Vector2(110, 80)
+
+[node name="Hand3" type="Area2D" parent="Stage/Quests"]
+position = Vector2(4120, 0)
+script = ExtResource("place")
+mark_id = &"ward7_box_lost"
+size = Vector2(120, 80)
+
+[node name="Dock19Gate" type="Area2D" parent="Stage/Quests"]
+position = Vector2(4720, 0)
+script = ExtResource("talk")
+prompt = "LOOK"
+lines = PackedStringArray("RENJI: Dock 19. Welded from the harbour side.", "RENJI: Whoever closed it was in a hurry.")
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Enter" type="Node2D" parent="Stage/Story"]
+position = Vector2(240, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: So this is where the cranes drop things.", "RENJI: Boxes with air holes.")
+x_range = 500
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/ward7"

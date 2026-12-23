@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_core_cab"
+title = "Hoist core"
+ward = &"ward7"
+kind = 1
+set_name = "Ember Cores"
+body = "It drove the big hoist for thirty years and never once dropped anything."
+color = Color(1, 0.5, 0.24, 1)

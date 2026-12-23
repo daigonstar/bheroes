@@ -23,6 +23,7 @@ is paused.
 | `ward7_killing_floor` | Ward-7: inside the slaughterhouse | `Stage/Zones/KillingFloor` |
 | `ward7_tower` | Ward-7: the climb | `Stage/Zones/RelayTower` |
 | `ward7_street` | Ward-7: Tenement Row, the street under the rooftops | `scenes/areas/ward7_tenement_row.tscn` → `Stage/Areas/Row` → **Music** |
+| `ward7_yard` | Ward-7: the Freight Canyon | `scenes/areas/ward7_freight_canyon.tscn` → `Stage/Areas/Area` → **Music** |
 | `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
@@ -31,7 +32,7 @@ The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and
 naming your file to match.
 
-Prompts for the Ward-7 tracks: [ward7_music_prompts.md](../ward7_music_prompts.md).
+Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
 
 ## Add a track
 

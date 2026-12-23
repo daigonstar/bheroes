@@ -181,6 +181,33 @@ def facade(name, base, seed, lit):
     save(name, img, 40)
 
 
+def window_open():
+    """One facade window (13 x 20) with both sashes swung out, seen from the balcony."""
+    img = Image.new("RGBA", (29, 25), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    frame, edge, glass = (58, 48, 62, 255), (122, 104, 116, 255), (52, 50, 78, 255)
+    d.rectangle((7, 1, 21, 22), fill=frame)
+    d.rectangle((8, 2, 20, 21), fill=(150, 82, 52, 255))  # a lit room
+    d.rectangle((8, 2, 20, 4), fill=(92, 48, 42, 255))
+    d.rectangle((13, 5, 15, 6), fill=(255, 226, 160, 255))  # its lamp
+    d.rectangle((8, 16, 20, 21), fill=(74, 40, 42, 255))
+    d.rectangle((8, 2, 9, 19), fill=(196, 150, 112, 255))  # curtains, pushed aside
+    d.rectangle((19, 2, 20, 17), fill=(196, 150, 112, 255))
+    d.line((10, 3, 10, 14), fill=(150, 104, 84, 255))
+    for x0, x1, drop in ((6, 1, 1), (22, 27, 1)):  # the sashes, turned towards us
+        step = 1 if x1 > x0 else -1
+        for i, x in enumerate(range(x0, x1 + step, step)):
+            o = i // 2
+            d.line((x, 1 + o - 1, x, 22 + o - 1), fill=glass)
+            d.point((x, o), fill=edge)
+            d.point((x, 21 + o), fill=edge)
+            d.point((x, 11 + o), fill=frame)
+        d.line((x1, 2, x1, 23), fill=edge)
+        d.line((x0, 0, x0, 21), fill=frame)
+    d.rectangle((6, 23, 22, 24), fill=edge)
+    save("window_open", img)
+
+
 def sawtooth_glass():
     img = Image.new("RGBA", (64, 40), (52, 48, 60, 255))
     d = ImageDraw.Draw(img)
@@ -412,6 +439,7 @@ def main():
     container("container_red", "8c3a34", 61)
     container("container_teal", "3a6a70", 62)
     facade("facade_brick", "6a4248", 71, 0.4)
+    window_open()
     facade("facade_slate", "4e4a66", 72, 0.3)
     lattice("lattice_tower", 80, 80, 1, 1, 5)
     lattice("lattice_girder", 96, 20, 6, 1, 3)

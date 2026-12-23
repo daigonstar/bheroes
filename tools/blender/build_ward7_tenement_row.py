@@ -43,7 +43,24 @@ def stall(b, x0, x1, z, i):
     b.lamp((x0 + x1) / 2, 0.4, min(z - 0.5, 1.6), PAPER, 4.5, 1.3)
 
 
-def solid(b, s, n):
+def rail_gap(layout, s):
+    """Where a balcony's railing opens for a window the hero can climb through."""
+    for d in layout.get("doors", []):
+        if d["style"] == "window" and d["y"] == s["y"] and s["x"] < d["x"] < s["x"] + s["w"]:
+            return X(d["x"]) - 0.75, X(d["x"]) + 0.75
+    return None
+
+
+def open_window(b, x, z):
+    """One of the house front's own windows, thrown open. Put its door at
+    x = 25 + 48 * n and y = -(16 + 80 * n) game pixels, where the painted windows are."""
+    y, t = WALL - 0.03, cw.TEXEL_M
+    b.card(x - 14.5 * t, x + 14.5 * t, z - 3 * t, z + 22 * t, y, "window_open", "cut", col=(0.85, 0.78, 0.74))
+    b.box(x - 0.45, x + 0.45, y - 0.14, y, z - 0.1, z, BRIGHT, "tex_slab")
+    b.lamp(x, y - 1.2, z + 0.6, AMBER, 3.2, 0.42)
+
+
+def solid(b, s, n, gap=None):
     x0, x1 = X(s["x"]), X(s["x"] + s["w"])
     z1, z0 = Z(s["y"]), Z(s["y"] + s["h"])
     k = s["kind"]
@@ -66,10 +83,10 @@ def solid(b, s, n):
             b.box(x, x + 0.05, 0.5, WALL, z1 - 0.16, z1 - 0.1, C["steel_dk"])
             b.box(x, x + 0.05, 0.5, 0.55, z1, z1 + 5.0, C["steel_dk"])
     elif k == "balcony":
-        cw.fire_escape(b, x0, x1, z1, None, y_wall=WALL)
-        b.lamp((x0 + x1) / 2, -0.6, z1 + 1.6, AMBER if n % 2 else RED, 4.0, 0.3)
+        cw.fire_escape(b, x0, x1, z1, None, y_wall=WALL, gap=gap)
+        b.lamp((x0 + x1) / 2, -0.6, z1 + 1.6, AMBER if n % 2 else RED, 4.0, 0.15)
     elif k == "landing":
-        catwalk(b, x0, x1, z1)
+        catwalk(b, x0, x1, z1, gap=gap)
         for x in (x0 + 0.4, x1 - 0.5):
             b.box(x, x + 0.1, 0.9, WALL, z1 - 0.2, z1 - 0.1, C["steel_dk"])
         b.lamp((x0 + x1) / 2, -0.6, z1 + 1.7, AMBER if n % 2 else RED, 4.5, 0.5)
@@ -135,9 +152,12 @@ def dress(b, layout):
     house(b, 62.5, 84.0, 17.5, False, (1, 3), doors=(65.0,))
     house(b, 86.5, 100.5, 19.0, True, (1, 2), doors=(99.0,))
     house(b, 100.5, 116.0, 18.0, False, (2, 1), doors=(104.0,))
-    # Every door in the scene, on the street or up on the balconies.
+    # Doors on the street, open windows up on the balconies.
     for d in layout.get("doors", []):
-        doorway(b, X(d["x"]), Z(d["y"]), "door3d_ticket" if d["style"] == "hatch" else "door3d_tenement")
+        if d["style"] == "window":
+            open_window(b, X(d["x"]), Z(d["y"]))
+        else:
+            doorway(b, X(d["x"]), Z(d["y"]))
     for x in (2.4, 46.0, 65.0, 99.0):  # homes nobody will open
         doorway(b, x)
     # Two alleys between the houses, lit from inside so they read as openings.
@@ -176,7 +196,7 @@ def main():
     cw.bpy.context.scene.collection.objects.link(root)
     b = cw.Builder("row")
     for n, s in enumerate(layout["solids"]):
-        solid(b, s, n)
+        solid(b, s, n, rail_gap(layout, s))
     cw.build_gates3d(b, layout.get("gates", []))
     dress(b, layout)
     far = cw.Builder("skyline", chunked=False)

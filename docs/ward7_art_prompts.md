@@ -216,9 +216,9 @@ Row 2 (6): a bolted X-braced steel tower section (lattice_tower); a long bolted 
 
 ---
 
-## People of Tenement Row
+## People of the streets
 
-The street under the rooftops has a night market. Four people stand in it, and today they borrow the Hollows' pictures. One small sheet each, 12 frames.
+Four people stand in Tenement Row's night market and one in the Freight Canyon. Today they borrow the Hollows' pictures. One small sheet each, 12 frames.
 
 | Person | Where they are | Height | Save as | Then run |
 |---|---|---|---|---|
@@ -226,6 +226,7 @@ The street under the rooftops has a night market. Four people stand in it, and t
 | Sato | lantern keeper | 70 px | `art_source/npcs/ward7_sato/ward7_sato.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_sato/manifest.json` |
 | The kid | lookout | 48 px | `art_source/npcs/ward7_kid/ward7_kid.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_kid/manifest.json` |
 | Resident | shopper | 68 px | `art_source/npcs/ward7_resident/ward7_resident.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_resident/manifest.json` |
+| Dov | crane operator | 70 px | `art_source/npcs/ward7_dov/ward7_dov.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_dov/manifest.json` |
 
 Attach your finished Renji sheet 1 for pixel size only, paste the **Style block** from the top of this page, then one of these. Their names, ages and looks are my suggestion: change the CHARACTER line if you see them differently.
 
@@ -271,6 +272,17 @@ EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
 Row 1 - idle, looping (6): weight on one leg, bag hanging, slow breathing, a glance over the shoulder on frame 4. Frame 1 is a plain upright standing pose.
 Row 2 - talk, looping (6): speaking quietly behind a raised hand.
 Draw no stall, counter, wall or floor.
+```
+
+### Dov
+
+```text
+CHARACTER: Dov, a retired crane operator in their late sixties, big-framed and stiff-backed, in a faded orange work coat with torn reflective strips, thick grey beard or scarf, a flat cap, a clipboard tucked under one arm, bare hands wrapped in old tape. No weapons, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): standing heavily, slow breathing, a glance down at the clipboard on frame 4. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): tapping the clipboard, then a slow shake of the head.
+Draw no hut, crate, wall or floor.
 ```
 
 ---
