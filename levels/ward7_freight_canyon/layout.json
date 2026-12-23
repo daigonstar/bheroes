@@ -41,6 +41,7 @@
     {"id":"yard_ambush","left":1560,"right":2320,"trigger_x":1760,"floor":0}
   ],
   "doors": [
+    {"id":"cold_door","x":4310,"y":0,"style":"door","label":"THE COLD STORE","inside":false},
     {"id":"row_gate","x":110,"y":0,"style":"door","label":"TENEMENT ROW","inside":false},
     {"id":"crane_ladder","x":3745,"y":-244,"style":"door","label":"UP TO THE CRANES","inside":false}
   ],

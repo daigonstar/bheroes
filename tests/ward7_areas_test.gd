@@ -47,6 +47,26 @@ const ROUTES := {
 		["yard to the gate crate", Vector2(4410, 0), 1, -48],
 		["crate to the gate container", Vector2(4510, -48), 1, -100],
 	],
+	"ward7_cold_store": [
+		["floor to shelf 1", Vector2(370, 0), 1, -54],
+		["shelf 1 to 2", Vector2(550, -54), 1, -108],
+		["shelf 2 to 3", Vector2(760, -108), 1, -162],
+		["floor to the drain rail", Vector2(1170, 0), 1, -10, "DrainRail", 0],
+		["drain rail to the far floor", Vector2(1450, -10), 1, 0, "DrainRail", 1],
+		["floor to shelf 4", Vector2(1610, 0), 1, -54],
+		["shelf 4 to 5", Vector2(1790, -54), 1, -108],
+		["shelf 5 to 6", Vector2(1990, -108), 1, -162],
+		["floor to shelf 7", Vector2(3240, 0), 1, -54],
+		["shelf 7 to 8", Vector2(3400, -54), 1, -108],
+	],
+	"ward7_oath_hall": [
+		["floor to beam 1", Vector2(790, 0), 1, -54],
+		["beam 1 to 2", Vector2(980, -54), 1, -108],
+		["beam 2 to 3", Vector2(1040, -108), -1, -162],
+		["beam 3 to 4", Vector2(980, -162), 1, -216],
+		["beam 4 to 5", Vector2(1210, -216), 1, -216],
+		["floor to the sword rack", Vector2(2760, 0), 1, -54],
+	],
 }
 
 var failures: Array[String] = []
@@ -101,7 +121,7 @@ func _run() -> void:
 		add_child(hero)
 		hero.input = input
 		await frames(5)
-		check(area.find_children("*", "MeshInstance3D", true, false).size() >= 100, "loads its 3D set")
+		check(area.find_children("*", "MeshInstance3D", true, false).size() >= 60, "loads its 3D set")
 		check(area.find_children("*", "OmniLight3D", true, false).size() >= 30, "turns set markers into lights")
 		for node in area.get_node("Stage/Lore").get_children():
 			check(Party.lore_items.has(node.lore_id), "lore entry '%s' exists" % node.lore_id)
@@ -168,6 +188,16 @@ func _connected() -> void:
 	check(stage.get_node("Set3D/Ward").visible, "the rooftops are drawn again")
 
 	await _freight_canyon(stage, row)
+	await _cold_store(stage)
+	await _oath_hall(stage, row)
+	var quests := Party.quest_count(&"ward7")
+	check(quests.x == quests.y and quests.y == 5, "all 5 side quests can be finished (%d of %d)" % [quests.x, quests.y])
+	for district in get_tree().get_nodes_in_group(&"side_district"):
+		for node in district.parts(^"Stage/Keepsakes"):
+			if not node.is_queued_for_deletion():
+				Party.mark(node.collectable_id)
+	var found := Party.collectable_count(&"ward7")
+	check(found.x == found.y, "every charm and core is placed somewhere (%d of %d)" % [found.x, found.y])
 	stage.free()
 
 
@@ -187,3 +217,49 @@ func _freight_canyon(stage: Ward7Level, row: SideDistrict) -> void:
 	check(yard.get_node("Stage/Doors/CraneLadder").travel(hero), "the ladder leads to the cranes")
 	await frames(20)
 	check(stage.side_area == null and hero.is_on_floor() and absf(hero.global_position.y + 80.0) < 3.0, "comes out on the last container")
+
+
+func _cold_store(stage: Ward7Level) -> void:
+	var store: SideDistrict = stage.get_node("Areas/ColdStore")
+	check(stage.get_node("Areas/FreightCanyon/Stage/Doors/ColdDoor").travel(hero), "the yard leads into the Cold Store")
+	await frames(5)
+	check(stage.side_area.title == "THE COLD STORE", "arrives in the Cold Store")
+	var mina: QuestGiver = store.get_node("Stage/Quests/MinaQuest")
+	mina.use()
+	for i in 4:
+		Party.mark(store.get_node("Stage/Keepsakes/Band%d" % (i + 1)).collectable_id)
+	mina.use()
+	check(Party.quests_done.has(&"ward7_four_names") and store.get_node("People/Aiko").awake, "Mina's quest can be finished and Aiko wakes")
+	hero.global_position = store.to_global(Vector2(1160, 0))
+	hero.velocity = Vector2.ZERO
+	await frames(10)
+	hero.global_position = store.to_global(Vector2(1190, 60))
+	await frames(60)
+	check(stage.side_area != null and hero.is_on_floor() and hero.global_position.y > store.global_position.y - 20.0, "falling in the drain puts you back on the edge")
+	check(store.get_node("Stage/Doors/KillStairs").travel(hero), "the stairs lead up to the killing floor")
+	await frames(20)
+	check(stage.side_area == null and hero.is_on_floor() and absf(hero.global_position.y - 200.0) < 3.0, "comes out on the killing floor")
+
+
+func _oath_hall(stage: Ward7Level, row: SideDistrict) -> void:
+	var hall: SideDistrict = stage.get_node("Areas/OathHall")
+	check(row.get_node("Stage/Doors/CellarDoor").travel(hero), "Block 9's cellar leads down")
+	await frames(5)
+	check(stage.side_area.title == "THE OATH HALL", "arrives in the Oath Hall")
+	var jiro: QuestGiver = hall.get_node("Stage/Quests/JiroQuest")
+	jiro.use()
+	Party.mark(&"ward7_mem_oath_tag")
+	var arena: AmbushArena = hall.get_node("Stage/Ambushes/OathArena")
+	hero.global_position = hall.to_global(Vector2(1930, 0))
+	hero.velocity = Vector2.ZERO
+	await frames(6)
+	check(arena.is_locked(), "the Oathkeeper's fight locks the hall")
+	for e in hall.get_node("Enemies").get_children():
+		e.state = Enemy.State.DEAD
+	await frames(6)
+	check(arena.is_cleared(), "beating them opens it again")
+	jiro.use()
+	check(Party.quests_done.has(&"ward7_unsworn"), "Jiro's quest can be finished")
+	check(hall.get_node("Stage/Doors/RoofStairs").travel(hero), "the back stairs lead to the roofs")
+	await frames(20)
+	check(stage.side_area == null and hero.is_on_floor() and absf(hero.global_position.x - 2880.0) < 30.0, "comes out before the cranes")

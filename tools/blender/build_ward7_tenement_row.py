@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z, hexcol  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, WARM,  # noqa: E402
-                         catwalk, edge, place, row, sign, tall, work_lamp)
+                         catwalk, door_x, edge, place, row, sign, tall, work_lamp)
 
 LAYOUT = os.path.join(ROOT, "levels", "ward7_tenement_row", "layout.json")
 WALL = 2.4  # the house fronts, behind the hero
@@ -157,8 +157,8 @@ def dress(b, layout):
         if d["style"] == "window":
             open_window(b, X(d["x"]), Z(d["y"]))
         else:
-            doorway(b, X(d["x"]), Z(d["y"]))
-    for x in (2.4, 46.0, 65.0, 99.0):  # homes nobody will open
+            doorway(b, door_x(d, WALL, 4640.0), Z(d["y"]))
+    for x in (2.4, 46.0, 65.0):  # homes nobody will open
         doorway(b, x)
     # Two alleys between the houses, lit from inside so they read as openings.
     for x0, x1, col in ((30.5, 33.0, "b45cff"), (84.0, 86.5, RED)):

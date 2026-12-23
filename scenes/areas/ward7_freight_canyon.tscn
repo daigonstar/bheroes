@@ -221,6 +221,13 @@ script = ExtResource("cp")
 
 [node name="Doors" type="Node2D" parent="Stage"]
 
+[node name="ColdDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4310, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../ColdStore/Stage/Doors/YardDoor")
+label = "THE COLD STORE"
+style = "door"
+
 [node name="RowGate" type="Area2D" parent="Stage/Doors"]
 position = Vector2(110, 0)
 script = ExtResource("door")

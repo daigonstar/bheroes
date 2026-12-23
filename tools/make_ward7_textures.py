@@ -142,6 +142,33 @@ def abattoir_floor():
     save("abattoir_floor", img)
 
 
+def shoji():
+    """Paper screens in a dark frame, lit from behind; a few panes torn."""
+    img = Image.new("RGBA", (48, 48), rgb("3a2422") + (255,))
+    d = ImageDraw.Draw(img)
+    r = random.Random(17)
+    for y in range(3, 45, 11):
+        for x in range(3, 45, 11):
+            c = r.choice(((226, 178, 120), (214, 160, 104), (232, 190, 136)))
+            d.rectangle((x, y, x + 8, y + 8), fill=c + (255,))
+            d.line((x, y + 8, x + 8, y + 8), fill=tuple(int(v * 0.8) for v in c) + (255,))
+            if r.random() < 0.12:
+                d.polygon(((x + 2, y + 1), (x + 7, y + 3), (x + 4, y + 7)), fill=(40, 22, 26, 255))
+    save("shoji", img)
+
+
+def dark_boards():
+    """Old polished floorboards, running left to right."""
+    img = surface(96, 48, "5a3630", 53, 0.22)
+    r = random.Random(53)
+    for y in range(0, 48, 8):
+        shade(img, (0, y, 95, y), 0.45)
+        shade(img, (0, y + 1, 95, y + 1), 1.25)
+        x = r.randrange(10, 86)
+        shade(img, (x, y, x, y + 7), 0.45)
+    save("dark_boards", img)
+
+
 def container(name, base, seed):
     img = surface(64, 52, base, seed, 0.24)
     for x in range(0, 64, 6):
@@ -439,7 +466,7 @@ def main():
     container("container_red", "8c3a34", 61)
     container("container_teal", "3a6a70", 62)
     facade("facade_brick", "6a4248", 71, 0.4)
-    window_open()
+    window_open(); shoji(); dark_boards()
     facade("facade_slate", "4e4a66", 72, 0.3)
     lattice("lattice_tower", 80, 80, 1, 1, 5)
     lattice("lattice_girder", 96, 20, 6, 1, 3)

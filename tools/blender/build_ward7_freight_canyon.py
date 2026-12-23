@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COOL, OUT_DIR, RED, ROOT, STEEL, WARM,  # noqa: E402
-                         catwalk, container, place, sign, work_lamp)
+                         catwalk, container, door_x, place, sign, work_lamp)
 from build_ward7_tenement_row import crates, doorway  # noqa: E402
 from build_ward7_tenement_row import solid as row_solid  # noqa: E402
 
@@ -101,7 +101,7 @@ def dress(b, layout):
     b.lamp(35.4, 0.6, 1.9, "ffb060", 5.0, 1.3)
     for d in layout.get("doors", []):
         if d["y"] == 0:
-            doorway(b, X(d["x"]), 0.0, "door3d_ticket")
+            doorway(b, door_x(d, 2.32, 4800.0), 0.0, "door3d_ticket")
         else:  # the ladder up to the cranes
             zf = Z(d["y"])
             cw.strip(b, "ladder_long", X(d["x"]) - 0.5, X(d["x"]) + 0.5, zf, zf + 9.0, 0.9, scale=cw.depth_scale(0.9))

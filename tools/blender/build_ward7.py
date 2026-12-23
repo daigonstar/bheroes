@@ -75,6 +75,14 @@ def sign(b, piece, cx, zb, y, light_hex):
 
 # ---------------------------------------------------------------- blocks
 
+def door_x(d, y, width):
+    """Where to draw a door at depth y so it stands behind the hero using it.
+    Near the ends of an area (width game pixels) the camera stops, and things
+    further back drift towards the middle of the screen."""
+    cam = min(max(d["x"], 320.0), width - 320.0)
+    return X(cam + (d["x"] - cam) * depth_scale(y))
+
+
 def legs(b, x0, x1, z, base):
     for x in (x0 + 0.2, x1 - 0.35):
         b.box(x, x + 0.15, 0.2, 0.36, base, z - 0.2, C["steel_dk"], "tex_metal")
@@ -273,7 +281,7 @@ def ladder_down(b, x, z, drop=9.0):
 def dress_cranes(b, layout):
     """A freight canyon: two crane masts, a jib over the route, the street far below."""
     for d in layout.get("doors", []):  # down to the yard (Freight Canyon)
-        if d["style"] == "door":
+        if d["style"] == "door" and X(d["x"]) < 130.0:
             ladder_down(b, X(d["x"]), Z(d["y"]))
     for x in (78.0, 104.0, 126.0):
         for y, dx, col in ((5.0, 0.0, STEEL), (7.0, 0.8, (0.36, 0.33, 0.38))):
@@ -324,7 +332,7 @@ def dress_slaughter_roof(b, layout):
     place(b, "cabinets", 154.6, z, 1.8)
 
 
-def dress_killing_floor(b):
+def dress_killing_floor(b, layout):
     zf, zc, back = Z(200), Z(-60), 4.0
     b.box(166.0, 216.7, back, back + 0.4, zf - 1.0, zc, COOL, "tex_abattoir_tile")
     b.box(166.0, 216.7, back - 0.08, back, zf, zf + 0.5, DIM, "tex_slab")
@@ -346,7 +354,8 @@ def dress_killing_floor(b):
             place(b, "cold_slab" if int(x * 3) % 4 else "hook", x, zc - (3.9 if int(x * 3) % 4 else 2.5), 2.1,
                     col=(0.42, 0.38, 0.42), flip=int(x) % 2 == 0)
         x += 1.55
-    for x in (175.0, 187.0, 201.0):
+    ways_down = [X(d["x"]) for d in layout.get("doors", []) if X(d["x"]) > 166.0]  # to the Cold Store
+    for x in [175.0, 187.0, 201.0] + ways_down:
         place(b, "freezer_door", x, zf, back - 0.12, col=(0.45, 0.48, 0.52))
         b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
     # Pens where the Hollows stand.
@@ -421,7 +430,7 @@ def build_set(layout):
     dress_tenements(b, layout)
     dress_cranes(b, layout)
     dress_slaughter_roof(b, layout)
-    dress_killing_floor(b)
+    dress_killing_floor(b, layout)
     dress_tower(b)
     dress_crown(b, layout)
     far = cw.Builder("skyline", chunked=False)

@@ -280,8 +280,15 @@ label = "UP TO THE ROOFS"
 style = "window"
 target_path = NodePath("../../../../../Stage/Doors/StreetDoor2")
 
+[node name="CellarDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3960, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../OathHall/Stage/Doors/CellarStairs")
+label = "BLOCK 9 CELLAR"
+style = "door"
+
 [node name="FreightGate" type="Area2D" parent="Stage/Doors"]
-position = Vector2(4560, 0)
+position = Vector2(4540, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../FreightCanyon/Stage/Doors/RowGate")
 label = "THE FREIGHT CANYON"
