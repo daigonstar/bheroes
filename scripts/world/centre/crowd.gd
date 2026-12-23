@@ -7,7 +7,8 @@ extends Node2D
 ##
 ## The looks come from every folder in assets/npcs/ named centre_crowd_01, _02
 ## and so on: add another folder and it joins in. Each needs the rows idle,
-## walk, look (up at the screens) and phone.
+## walk, look (up at the screens) and phone. A row can be a single picture:
+## people standing still breathe a little, so nobody looks frozen.
 
 enum Mood { BUSY, WATCHING, WARY }
 
@@ -17,6 +18,9 @@ const PPM := 40.0
 const CAMERA_DISTANCE := 12.0
 ## Nobody further than this from the middle of the screen is moved.
 const AWAKE := 620.0
+## How much taller someone gets as they breathe in, and how fast they breathe.
+const BREATH := 0.012
+const BREATH_SPEED := 1.9
 
 @export var width := 800.0:
 	set(v):
@@ -77,6 +81,7 @@ func _build() -> void:
 			"sprite": spr, "anchor": sheet.anchor, "cell": Vector2(sheet.cell_size), "depth": depth,
 			"x": _rng.randf_range(0.0, width), "dir": 1 if _rng.randf() < 0.5 else -1,
 			"speed": _rng.randf_range(26.0, 48.0), "walks": _rng.randf() < walkers, "left": 0.0,
+			"breath": _rng.randf() * TAU,
 		}
 		_people.append(who)
 		_next(who)
@@ -129,6 +134,8 @@ func _process(delta: float) -> void:
 				who["x"] = clampf(who["x"], 0.0, width)
 		elif mood == Mood.WARY and hero:
 			who["dir"] = 1 if hero.global_position.x > global_position.x + who["x"] else -1
+		who["breath"] += delta * BREATH_SPEED
+		spr.scale.y = 1.0 if spr.animation == &"walk" else 1.0 + BREATH * sin(who["breath"])
 		_place(who)
 
 

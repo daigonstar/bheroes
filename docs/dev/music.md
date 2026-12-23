@@ -42,6 +42,9 @@ is paused.
 | `centre_gardens` | City Centre: the Skyline Gardens | `scenes/areas/centre_skyline_gardens.tscn` |
 | `centre_underpass` | City Centre: Meridian Station | `scenes/areas/centre_last_platform.tscn` |
 | `centre_chiyo` | City Centre: the garden memory and bed twelve | `Stage/Quests/ChiyoMemory` and Recovery's `Bed12` |
+| `centre_interchange` | City Centre: the Interchange | `scenes/areas/centre_interchange.tscn` |
+| `centre_night_market` | City Centre: the Night Market | `scenes/areas/centre_night_market.tscn` |
+| `centre_dead_air` | City Centre: Dead Air, Kit's station | `scenes/areas/centre_hidden_rooms.tscn` |
 | `boss_clinic_director` | City Centre: Director Shirane | `Stage/BossArena` → **Music** |
 | `metro_hall` | Flooded Metro: the station hall, and behind the shrine | `scenes/levels/flooded_metro.tscn` → `Stage/Zones` |
 | `metro_tunnel` | Flooded Metro: the Choir tunnel | the same |

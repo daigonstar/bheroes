@@ -1,41 +1,16 @@
 {
   "id": "centre_crowd_08",
-  "source": "stand-in (tools/make_centre_people.py)",
+  "source": "art_source/npcs/centre_crowd_08/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 2, "fps": 0.5, "loop": true, "boxes": [[0, 0, 26, 72, 47, 21], [26, 0, 36, 72, 42, 21]]},
+    "look": {"row": 1, "frames": 1, "fps": 1, "loop": true, "boxes": [[62, 0, 26, 73, 47, 20]]},
+    "phone": {"row": 2, "frames": 1, "fps": 1, "loop": true, "boxes": [[88, 0, 36, 71, 42, 22]]},
+    "walk": {"row": 3, "frames": 4, "fps": 5, "loop": true, "boxes": [[124, 0, 40, 70, 40, 23], [164, 0, 26, 72, 47, 21], [190, 0, 40, 70, 40, 23], [230, 0, 26, 72, 47, 21]]}
   }
 }

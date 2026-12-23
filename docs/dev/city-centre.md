@@ -77,7 +77,10 @@ the 3D set and never get in the way.
 
 They pick their looks from every folder in `assets/npcs/` called
 `centre_crowd_01`, `centre_crowd_02` and so on. Add the next number and it
-joins in.
+joins in. Three painted sheets hold four people each, one per row
+(`art_source/npcs/centre_crowd/`), and each person's `manifest.json` says which
+row is theirs. Poses with one picture still move a little: `crowd.gd` makes
+everyone who stands still breathe.
 
 ## The big screens
 
@@ -175,9 +178,10 @@ build scripts, floor tops use the darker `FOOTING` colour for that reason.
 
 ## Still to make
 
-- Art: 31 people, the rail-lancer and 5 pictures for the set. The full list, with
-  prompts, is [centre_art_prompts.md](../centre_art_prompts.md). Until then the
-  people come from `tools/make_centre_people.py` and the set pieces from
+- Art: 23 pictures. The full list, with prompts, is
+  [centre_art_prompts.md](../centre_art_prompts.md). Until then those people
+  come from `tools/make_centre_people.py` and the set pieces from
   `tools/make_centre_textures.py`. What Robb has painted, and how to change it,
   is in [centre_art_done.md](../centre_art_done.md).
-- Music: all thirteen tracks. Prompts: [centre_music_prompts.md](../centre_music_prompts.md).
+- Music: one track, `centre_arcade` for the Silver Arcade. The other twelve are
+  Robb's. Prompt: [centre_music_prompts.md](../centre_music_prompts.md).

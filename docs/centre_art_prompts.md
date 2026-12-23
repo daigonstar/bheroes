@@ -2,15 +2,12 @@
 
 Only what is missing. Checked against the game on 23 December 2026: every person, enemy and set piece in the ward is either painted or on this list. The ward is playable now with stand-ins, so do these in any order. What's finished is in [centre_art_done.md](centre_art_done.md).
 
-**38 pictures to make: 31 people, 1 enemy (2 sheets) and 5 for the set.** Start with Chiyo, who carries the story, then the tall screens and the first few of the crowd.
+**23 pictures to make: 16 people with something to say, the rail-lancer (2) and 5 for the set.** Start with the tall screens, which are on the street the whole way along.
 
-### People (31, one sheet each)
+### People (16, one sheet each)
 
 | Done | Who | Save as |
 |---|---|---|
-| [ ] | Chiyo | `art_source/npcs/centre_chiyo/centre_chiyo.png` |
-| [ ] | Chiyo, eleven years ago | `art_source/npcs/centre_chiyo_young/centre_chiyo_young.png` |
-| [ ] | Sakura as a child | `art_source/npcs/centre_sakura_child/centre_sakura_child.png` |
 | [ ] | Rei, the Back Lanes | `art_source/npcs/centre_rei/centre_rei.png` |
 | [ ] | Juno, Hikari Crossing | `art_source/npcs/centre_juno/centre_juno.png` |
 | [ ] | Miki, Silver Arcade | `art_source/npcs/centre_miki/centre_miki.png` |
@@ -27,18 +24,6 @@ Only what is missing. Checked against the game on 23 December 2026: every person
 | [ ] | Stallholder in a mustard cap, the Night Market | `art_source/npcs/centre_stall_1/centre_stall_1.png` |
 | [ ] | Stallholder with lilac hair, the Night Market | `art_source/npcs/centre_stall_2/centre_stall_2.png` |
 | [ ] | A waiter, Skyline Gardens | `art_source/npcs/centre_waiter/centre_waiter.png` |
-| [ ] | Passer-by: young woman | `art_source/npcs/centre_crowd_01/centre_crowd_01.png` |
-| [ ] | Passer-by: office worker | `art_source/npcs/centre_crowd_02/centre_crowd_02.png` |
-| [ ] | Passer-by: person in a cream coat and red scarf | `art_source/npcs/centre_crowd_03/centre_crowd_03.png` |
-| [ ] | Passer-by: student | `art_source/npcs/centre_crowd_04/centre_crowd_04.png` |
-| [ ] | Passer-by: person with a lilac bob | `art_source/npcs/centre_crowd_05/centre_crowd_05.png` |
-| [ ] | Passer-by: man in his seventies | `art_source/npcs/centre_crowd_06/centre_crowd_06.png` |
-| [ ] | Passer-by: delivery rider | `art_source/npcs/centre_crowd_07/centre_crowd_07.png` |
-| [ ] | Passer-by: doctor off shift | `art_source/npcs/centre_crowd_08/centre_crowd_08.png` |
-| [ ] | Passer-by: broad man | `art_source/npcs/centre_crowd_09/centre_crowd_09.png` |
-| [ ] | Passer-by: person in a pink evening dress | `art_source/npcs/centre_crowd_10/centre_crowd_10.png` |
-| [ ] | Passer-by: tall security-firm manager | `art_source/npcs/centre_crowd_11/centre_crowd_11.png` |
-| [ ] | Passer-by: school student | `art_source/npcs/centre_crowd_12/centre_crowd_12.png` |
 
 ### Enemy (1, two sheets)
 
@@ -94,84 +79,6 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target, hero or duplicate.
 - No grid lines, ground shadows, text, numbers, labels or UI.
 ```
-
----
-
-## Chiyo (`centre_chiyo`, 64 px)
-
-She is the heart of the ward's side quest. Nothing about her is comic. She walks beside the player across the whole crossing, so the walk matters most.
-
-```text
-CHARACTER: Chiyo, a small, neat woman of about seventy who spent her life looking after someone else's house. Silver hair in a low bun with one plain wooden pin, a soft, lined, attentive face, a slight stoop. A well-kept faded violet kimono with a pale gold sash, a grey shawl, flat sandals with white socks, a small cloth purse held in both hands. Everything mended, nothing new. No weapons, no glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
-
-EXACT LAYOUT: 4 HORIZONTAL ROWS (26 sprites), left to right:
-Row 1 - idle, looping (6): standing with the purse in both hands, slow breathing, one blink on frame 5. Frame 1 is a plain upright standing pose.
-Row 2 - talk, looping (6): one hand lifted a little towards the person beside her, a small nod.
-Row 3 - walk, looping (8): short, careful, even steps, purse held close.
-Row 4 - sit, looping (6): sitting as if on a bench, back straight, hands folded over the purse in her lap, feet flat on the same baseline as the other rows, very slow breathing. The seat height is 18 pixels at final size.
-Draw no bench, wall or floor.
-```
-
-## Chiyo, eleven years ago (`centre_chiyo_young`, 66 px)
-
-Attach the finished Chiyo sheet as well.
-
-```text
-CHARACTER: the SAME woman as the attached Chiyo sheet, about sixty years old. Same face and same wooden hairpin, dark hair going grey at the temples in the same low bun, straight-backed. A deep violet kimono with a gold sash, sleeves tied back for work with a cord. No weapons, no glowing parts.
-
-EXACT LAYOUT: 3 HORIZONTAL ROWS (20 sprites), left to right:
-Row 1 - idle, looping (6): standing with hands folded, slow breathing. Frame 1 is a plain upright standing pose.
-Row 2 - talk, looping (6): both hands held out in front at waist height, tying a cord round someone's wrist, fingers moving gently.
-Row 3 - walk, looping (8): quick, quiet, practised steps.
-Draw no wall, floor or second person.
-```
-
-## Sakura as a child (`centre_sakura_child`, 46 px)
-
-Attach your finished Sakura sheet 1 for her colours.
-
-```text
-CHARACTER: Sakura from the attached sheet as a child of about eight. Same hair colour, cut in a short bob, same eyes. A white cotton practice jacket and dark red practice trousers, bare feet, small plasters on two fingers. Stubborn, tired, trying not to show it. Fully clothed, unhurt, no weapon, no glowing parts.
-
-EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
-Row 1 - idle, looping (6): standing still, one hand holding the other wrist, slow breathing, one blink. Frame 1 is a plain upright standing pose.
-Row 2 - talk, looping (6): looking up, holding one hand out palm up.
-Draw no wall, floor or second person.
-```
-
----
-
-## The crowd on Hikari Crossing
-
-Twelve passers-by, one sheet of 26 frames each. They stand behind the hero, so shapes and colours matter more than faces. The game picks from every folder called `centre_crowd_01`, `_02` and so on, so you can stop after any number, or add a thirteenth.
-
-Paste the Style block, then this with one CHARACTER line from the table:
-
-```text
-CHARACTER: <the line from the table>. An ordinary, comfortable city person on a night out. No weapons, no glowing parts except a phone screen. Same pixel size and shading as the attached sheet, but a completely different person.
-
-EXACT LAYOUT: 4 HORIZONTAL ROWS (26 sprites), left to right:
-Row 1 - idle, looping (6): waiting at a crossing, small weight shift. Frame 1 is a plain upright standing pose.
-Row 2 - walk, looping (8): relaxed city walk.
-Row 3 - look, looping (6): head tipped back, looking up at a giant screen, face lit from above.
-Row 4 - phone, looping (6): looking down at a phone held at chest height, thumb moving.
-Draw no wall, floor or other people.
-```
-
-| id | Height | CHARACTER line |
-|---|---|---|
-| `centre_crowd_01` | 68 px | young woman, long dark hair, short rose-pink coat, cream handbag, navy trousers |
-| `centre_crowd_02` | 72 px | office worker in a navy suit with a gold tie, short black hair, thin briefcase |
-| `centre_crowd_03` | 66 px | person with a brown bob in a long cream coat and a big red scarf |
-| `centre_crowd_04` | 70 px | student with spiky black hair, teal jacket, white headphones round the neck |
-| `centre_crowd_05` | 66 px | person with a lilac bob, violet jacket, yellow shoulder bag, platform shoes |
-| `centre_crowd_06` | 64 px | man in his seventies, long grey coat, pale blue scarf, walking cane, slight stoop |
-| `centre_crowd_07` | 70 px | delivery rider in an orange jacket and white cap, blue work trousers |
-| `centre_crowd_08` | 70 px | doctor off shift, long white coat over dark clothes, long auburn hair, clip-on badge |
-| `centre_crowd_09` | 72 px | broad man in a dark green quilted jacket, short dark hair, shopping bag |
-| `centre_crowd_10` | 64 px | person with a blonde bun in a bright pink evening dress with a white collar |
-| `centre_crowd_11` | 74 px | tall security-firm manager in a dark blue suit, cyan tie, shaved head, earpiece |
-| `centre_crowd_12` | 60 px | school student with a black bob, light blue uniform jacket, satchel; this one also appears alone at the end of the chapter, the only person still looking at the footage |
 
 ---
 

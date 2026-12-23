@@ -56,6 +56,10 @@ func _play_out() -> void:
 	student.position.y = -street_y
 	student.modulate.a = 0.0
 	create_tween().tween_property(student, ^"modulate:a", 1.0, 0.1 if _skip else 0.8)
+	# The picture may be a single frame, so let them breathe.
+	var breath := student.create_tween().set_loops()
+	breath.tween_property(student, ^"scale:y", student.scale.y * 1.012, 1.6).set_trans(Tween.TRANS_SINE)
+	breath.tween_property(student, ^"scale:y", student.scale.y, 1.6).set_trans(Tween.TRANS_SINE)
 	await wait(1.4)
 	await say(one_of_them)
 	await wait(1.0)

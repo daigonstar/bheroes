@@ -32,6 +32,11 @@ Usage:
     python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json [--debug DIR]
     python3 tools/pack_hero_sheets.py art_source/heroes/sakura/manifest.json [--debug DIR]
     python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json
+    python3 tools/pack_hero_sheets.py art_source/npcs/centre_crowd_*/manifest.json
+
+Several manifests can be packed in one go; ones whose sheet isn't drawn yet are
+passed over. Several people can share one sheet: each has their own manifest,
+and the rows that belong to somebody else say {"skip": true, "frames": N}.
 
 --debug writes an overlay per source sheet showing what was detected.
 Needs Pillow (works with or without numpy/scipy).
@@ -407,14 +412,25 @@ def layout_frames(anims, density: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("manifest")
+    ap.add_argument("manifests", nargs="+", metavar="manifest")
     ap.add_argument("--density", type=int, help="picture pixels per game pixel (default: the manifest's, or 3)")
     ap.add_argument("--debug", help="write detection overlays here")
     args = ap.parse_args()
+    for path in args.manifests:
+        if len(args.manifests) > 1:
+            folder = os.path.dirname(os.path.abspath(path))
+            with open(path) as fh:
+                missing = [s["file"] for s in json.load(fh)["sheets"] if not os.path.exists(os.path.join(folder, s["file"]))]
+            if missing:
+                print(f"{os.path.basename(folder)}: waiting for {', '.join(os.path.basename(m) for m in missing)}")
+                continue
+        pack(path, args)
 
-    with open(args.manifest) as fh:
+
+def pack(manifest, args):
+    with open(manifest) as fh:
         man = json.load(fh)
-    src_dir = os.path.dirname(os.path.abspath(args.manifest))
+    src_dir = os.path.dirname(os.path.abspath(manifest))
     # The manifest is in game pixels; the sheet holds `density` picture pixels for each.
     density = args.density or man.get("density", DENSITY)
     cell_w, cell_h = (v * density for v in man["cell"])
@@ -444,7 +460,7 @@ def main():
                 for i_idx, s in enumerate(row):
                     d.rectangle([s["x0"], s["y0"], s["x1"], s["y1"]], outline=(0, 255, 120), width=3)
                     d.text((s["x0"] + 4, s["y0"] + 2), f"{r_idx}.{i_idx}", fill=(255, 255, 0))
-            bg.convert("RGB").save(os.path.join(args.debug, sheet["file"].replace(".png", "_detect.png")))
+            bg.convert("RGB").save(os.path.join(args.debug, os.path.basename(sheet["file"]).replace(".png", "_detect.png")))
 
         if found != counts:
             continue
@@ -462,6 +478,9 @@ def main():
             row_bottom = max(s["y1"] for s in row)
             i = 0
             for spec in sheet["rows"][r_idx]:
+                if spec.get("skip"):
+                    i += spec["frames"]
+                    continue
                 cells = []
                 for s in row[i: i + spec["frames"]]:
                     spr = cut_sprite(im, runs_by_y, s)
@@ -539,7 +558,7 @@ def main():
     out_img.save(os.path.join(out_dir, "sheet.png"))
     meta = {
         "id": man["id"],
-        "source": os.path.relpath(args.manifest, ROOT) + " (built by tools/pack_hero_sheets.py)",
+        "source": os.path.relpath(manifest, ROOT) + " (built by tools/pack_hero_sheets.py)",
         "sheet": "sheet.png",
         "density": density,
         "cell_w": man["cell"][0],
