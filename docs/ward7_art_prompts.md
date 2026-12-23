@@ -227,6 +227,8 @@ Four people stand in Tenement Row's night market and one in the Freight Canyon. 
 | The kid | lookout | 48 px | `art_source/npcs/ward7_kid/ward7_kid.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_kid/manifest.json` |
 | Resident | shopper | 68 px | `art_source/npcs/ward7_resident/ward7_resident.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_resident/manifest.json` |
 | Dov | crane operator | 70 px | `art_source/npcs/ward7_dov/ward7_dov.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_dov/manifest.json` |
+| Mina | cook in the Cold Store | 68 px | `art_source/npcs/ward7_mina/ward7_mina.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_mina/manifest.json` |
+| Jiro | Red Circuit recruit | 70 px | `art_source/npcs/ward7_jiro/ward7_jiro.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/ward7_jiro/manifest.json` |
 
 Attach your finished Renji sheet 1 for pixel size only, paste the **Style block** from the top of this page, then one of these. Their names, ages and looks are my suggestion: change the CHARACTER line if you see them differently.
 
@@ -284,6 +286,30 @@ Row 1 - idle, looping (6): standing heavily, slow breathing, a glance down at th
 Row 2 - talk, looping (6): tapping the clipboard, then a slow shake of the head.
 Draw no hut, crate, wall or floor.
 ```
+
+### Mina
+
+```text
+CHARACTER: Mina, a slaughterhouse cook in their forties who keeps the heaters on for the people left in the freezers, sturdy, tired and steady. Dark hair tied under a white cook's cap, a padded freezer coat over a stained white apron, thick wool gloves with the fingertips cut off, a paper list folded in the apron pocket. No weapons. No glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): arms crossed against the cold, small visible breath, a glance to the side on frame 4. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): unfolding the paper list, reading from it, then folding it away.
+Draw no bed, door, wall or floor.
+```
+
+### Jiro
+
+```text
+CHARACTER: Jiro, a frightened gang recruit, twenty years old and thin, trying to stand like someone tougher. Shaved sides and messy black hair, a black jacket with red piping that is a size too large, the sleeve badge half unpicked, wrapped hands, bare neck where a name tag used to hang. No weapons, no mask. No glowing parts. Same pixel size and shading as the attached sheet, but a completely different person.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites), left to right:
+Row 1 - idle, looping (6): shifting weight from foot to foot, a quick look over the shoulder on frame 5. Frame 1 is a plain upright standing pose.
+Row 2 - talk, looping (6): low, urgent hand gestures close to the chest, then a glance up at the rafters.
+Draw no gate, lantern, wall or floor.
+```
+
+The Oathkeeper needs no sheet of their own: they use the Red Samurai's.
 
 ---
 

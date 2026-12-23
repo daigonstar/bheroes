@@ -19,8 +19,8 @@ If a version still comes out too electronic, put `electric guitars, real drums, 
 | `ward7_tower` | The climb up the relay tower | 160 BPM | E minor |
 | `boss_relay_captain` | The relay captain fight | 160 BPM | C minor |
 | `ward7_yard` | The Freight Canyon, the container yard | 132 BPM | D minor |
-| `ward7_cold_store` | The Cold Store (being built) | 72 BPM | C minor |
-| `ward7_oath_hall` | The Oath Hall (being built) | 140 BPM | C sharp minor |
+| `ward7_cold_store` | The Cold Store | 72 BPM | C minor |
+| `ward7_oath_hall` | The Oath Hall | 140 BPM | C sharp minor |
 
 The speeds and keys are my suggestion. `ward7_rooftops` carries on from Cinder Ward's rooftop track, and `ward7_street` shares its key because the game fades from one to the other when you go down to the street.
 
@@ -126,7 +126,7 @@ Structure: [Struck metal and taiko] -> [Groove riff] -> [Shakuhachi call] -> [Le
 Full-length track, steady energy, no fade out. Instrumental only.
 ```
 
-## `ward7_cold_store`: The Cold Store (being built)
+## `ward7_cold_store`: The Cold Store
 
 **Suno, Styles box**
 
@@ -143,7 +143,7 @@ Structure: [Clean guitar] -> [Koto answers] -> [Shakuhachi] -> [Heartbeat taiko 
 Full-length track, steady energy, no fade out. Instrumental only.
 ```
 
-## `ward7_oath_hall`: The Oath Hall (being built)
+## `ward7_oath_hall`: The Oath Hall
 
 **Suno, Styles box**
 

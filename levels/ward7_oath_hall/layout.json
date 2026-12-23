@@ -27,6 +27,9 @@
     {"id":"cellar_stairs","x":150,"y":0,"style":"door","label":"UP TO BLOCK 9","inside":false},
     {"id":"roof_stairs","x":3150,"y":0,"style":"door","label":"UP TO THE ROOFS","inside":false}
   ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-420,"w":3300,"h":530}
+  ],
   "lore": [
     {"id":"lore_oath_wall","lore_id":"ward7_oath_wall","x":700,"y":0},
     {"id":"lore_ledger","lore_id":"ward7_street_ledger","x":2560,"y":0}

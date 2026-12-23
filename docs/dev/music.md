@@ -27,6 +27,8 @@ is paused.
 | `ward7_tower` | Ward-7: the climb | `Stage/Zones/RelayTower` |
 | `ward7_street` | Ward-7: Tenement Row, the street under the rooftops | `scenes/areas/ward7_tenement_row.tscn` → `Stage/Areas/Row` → **Music** |
 | `ward7_yard` | Ward-7: the Freight Canyon | `scenes/areas/ward7_freight_canyon.tscn` → `Stage/Areas/Area` → **Music** |
+| `ward7_cold_store` | Ward-7: the Cold Store | `scenes/areas/ward7_cold_store.tscn` → `Stage/Areas/Area` → **Music** |
+| `ward7_oath_hall` | Ward-7: the Oath Hall | `scenes/areas/ward7_oath_hall.tscn` → `Stage/Areas/Area` → **Music** |
 | `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |

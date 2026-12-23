@@ -21,6 +21,7 @@ BACK = 4.2
 TOP = Z(-370)
 LACQUER = (0.62, 0.13, 0.11)
 TIMBER = (0.40, 0.27, 0.23)
+WALL = (0.66, 0.48, 0.42)
 PAPER = "ffb060"
 
 
@@ -62,13 +63,16 @@ def torii(b, x, y, h=5.4, w=5.6):
         b.box(px - 0.34 + side * 0.25, px + 0.34 + side * 0.25, y - 0.34, y + 0.34, 0.0, 0.4, C["black"])
     b.box(x - w / 2 - 0.5, x + w / 2 + 0.5, y - 0.16, y + 0.16, h - 1.3, h - 0.95, LACQUER)
     b.box(x - 0.24, x + 0.24, y - 0.1, y + 0.1, h - 0.95, h, LACQUER)
-    for side in (-1, 1):
-        x0, x1 = x, x + side * (w / 2 + 1.3)
-        lift = 0.35
-        for z, t, col in ((h, 0.34, LACQUER), (h + 0.34, 0.2, C["black"])):
-            pts = [(x0, y - 0.3, z), (x1, y - 0.3, z + lift), (x1, y + 0.3, z + lift), (x0, y + 0.3, z)]
-            pts += [(px, py, pz + t) for px, py, pz in pts]
-            b.hull(pts, col)
+    # The lintel is level across the middle and only its ends turn up.
+    reach = w / 2 + 1.1
+    for z, t, over, col in ((h, 0.34, 0.0, LACQUER), (h + 0.34, 0.2, 0.15, C["black"])):
+        b.box(x - reach * 0.6, x + reach * 0.6, y - 0.3, y + 0.3, z, z + t, col)
+        for side in (-1, 1):
+            for r0, r1, up0, up1 in ((0.6, 0.85, 0.0, 0.07), (0.85, 1.0, 0.07, 0.2)):
+                x0, x1 = x + side * reach * r0, x + side * (reach * r1 + (over if r1 == 1.0 else 0.0))
+                pts = [(x0, y - 0.3, z + up0), (x1, y - 0.3, z + up1), (x1, y + 0.3, z + up1), (x0, y + 0.3, z + up0)]
+                pts += [(px, py, pz + t) for px, py, pz in pts]
+                b.hull(pts, col)
 
 
 def banner(b, x, z0, z1, y):
@@ -99,13 +103,15 @@ def lanterns(b, x0, x1, z, y=1.4):
 
 def dress(b, layout):
     right = X(3300)
-    b.box(0.0, right, BACK, BACK + 0.3, 0.0, TOP, TIMBER, "tex_dark_boards")
+    b.box(0.0, right, BACK, BACK + 0.3, 0.0, TOP, WALL, "tex_dark_boards")
     # Paper screens between timber posts, lit from the rooms behind.
     x, i = 6.4, 0
     while x < 73.0:
         b.box(x, x + 4.4, BACK - 0.06, BACK, 0.35, 3.95, (0.52, 0.44, 0.40), "tex_shoji")
         b.box(x - 0.45, x, BACK - 0.3, BACK, 0.0, TOP, LACQUER if i % 3 == 0 else TIMBER, "tex_dark_boards")
         b.lamp(x + 2.2, BACK - 1.6, 2.2, PAPER, 5.5, 0.9)
+        if i % 2:
+            b.lamp(x + 2.2, BACK - 2.0, 6.2, PAPER, 7.0, 0.9)  # keeps the wall above the screens readable
         x += 4.85
         i += 1
     b.box(6.0, 73.4, BACK - 0.2, BACK, 3.95, 4.25, TIMBER, "tex_dark_boards")
@@ -123,7 +129,7 @@ def dress(b, layout):
     taiko(b, 44.6, 3.2)
     taiko(b, 57.4, 3.2)
     b.box(49.4, 52.6, 3.4, 4.1, 0.0, 0.7, TIMBER, "tex_dark_boards")  # the altar
-    sign(b, "sign_red_circuit", 51.0, 0.75, 3.35, RED)
+    sign(b, "sign_red_circuit", 51.0, 0.75, BACK - 0.3, RED)
     for x in (42.2, 60.0):
         b.lamp(x, -0.6, 2.4, RED, 7.0, 1.3)
     b.lamp(51.0, 0.6, 3.4, AMBER, 7.0, 1.3)
