@@ -1,6 +1,6 @@
 # Ward-7 music prompts (Suno and Google)
 
-One prompt for each track Ward-7 needs. The style is **guitar-led cyberpunk metalcore with Japanese instruments**. Electric guitars carry every tune, shamisen, koto, shakuhachi and taiko play around them, and synths are kept to a faint background. All are instrumental, so nothing fights the dialogue boxes.
+One prompt for each track Ward-7 needs. The style is **guitar-led cyberpunk metalcore with Japanese instruments**. Electric guitars carry every tune, shamisen, koto, shakuhachi and taiko play around them, and synths are kept to a faint background. All are instrumental except the boss fight, which has lyrics.
 
 ## How to use them
 
@@ -10,6 +10,8 @@ One prompt for each track Ward-7 needs. The style is **guitar-led cyberpunk meta
 4. Save it under the file name in the table (`.ogg` is best, `.mp3` and `.wav` work) in `assets/music/`. The game plays it with no code to change. Intros and loop points are in [dev/music.md](dev/music.md).
 
 If a version still comes out too electronic, put `electric guitars, real drums, live band` at the very start of the prompt. The first words count the most.
+
+**In the game now** (made by Robb with Suno, 23 December 2026): `ward7_rooftops` "Wet Roof Loop", `ward7_street` "End of the Street", `ward7_killing_floor` "Wrong Loop" and `ward7_tower` "Rising Tension". Each one's ending rings out over its own opening, then it carries on from the **Loop Offset** in Godot's Import tab. To replace one, overwrite the file and set Loop Offset back to 0.
 
 | File name | Plays in | Speed | Key |
 |---|---|---|---|
@@ -92,22 +94,154 @@ Structure: [Single guitar] -> [Taiko joins] -> [Second guitar and drums] -> [Sha
 Full-length track, steady energy, no fade out. Instrumental only.
 ```
 
-## `boss_relay_captain`: The relay captain fight
+## `boss_relay_captain`: "Blossoms in the Ash", the relay captain fight
+
+This one has **vocals**, like "Embers of Cinder Ward" in the Archon Escort fight. The captain screams the verses, and the clean chorus belongs to the duel itself.
+
+In Suno, turn **Instrumental off**. Google takes the same lyrics under its own prompt.
 
 **Suno, Styles box**
 
 ```text
-guitar-driven metalcore, live band, down-tuned electric guitars, Japanese instruments, dark cyberpunk mood, instrumental, 160 BPM, C minor, a sword duel on a rooftop. Ferocious drop-C metalcore riffing, precise double-kick, and a duel between a shredding lead guitar and a furious Tsugaru shamisen trading phrases like two blades. Taiko ensemble under the breakdown, sharp shakuhachi blasts as accents. One crushing half-time breakdown, then straight back to full speed. Punchy organic mix, guitars loudest, only a faint synth pad far in the background, steady energy, video game loop
+guitar-driven cyberpunk metalcore with vocals, live band, down-tuned electric guitars, Japanese instruments, character-action boss battle anthem, 160 BPM, C minor. Male harsh screamed verses, spat fast like sword strikes; huge soaring clean male chorus, melodic and heroic; gang shouts. Twin drop-C guitars carry everything: ferocious palm-muted riffing, precise double-kick, a harmonised lead hook under the chorus. Furious Tsugaru shamisen trades phrases with the lead guitar like two blades. Taiko on the big accents, sharp shakuhachi blasts, quiet koto in the bridge. One crushing half-time breakdown, then a shred duel of guitar against shamisen, then full speed again. Vocals and guitars loudest, punchy organic mix, only a faint synth pad far in the background
+```
+
+**Suno, Exclude styles**
+
+```text
+synth lead, synthwave, EDM, arpeggiator, techno, dubstep, trap, rap, pop, fade out
+```
+
+**Suno, Lyrics box**
+
+```text
+[Intro]
+[Taiko call, sharp shamisen strikes]
+(Hah! Hah!)
+[Explosive drop-C guitar riff]
+
+[Verse 1]
+[Harsh screamed vocals]
+RAIN ON THE RAIL! RED ON THE TILE!
+SCAVENGERS, YOU CLIMBED A WHILE!
+EVERY ROOF FROM THE ROW TO THE CRANES
+FLIES MY COLOURS! FEEDS MY FLAMES!
+SIXTH DAY COMES AND THE LANTERNS DIE!
+PAY ME IN COPPER, OR PAY ME IN KIND!
+
+[Pre-Chorus]
+[Gang shouts over taiko]
+ONE NAME! (OURS!)
+ONE STREET! (OURS!)
+ONE DEBT! (YOURS!)
+[Harsh scream]
+NOW DRAW!
+
+[Chorus]
+[Soaring clean vocals, harmonised lead guitar]
+Blossoms in the ash, falling where we stand,
+One breath, one blade, one borrowed hand!
+Faster than the thunder, faster than the rain,
+But the wind still carries every stolen name!
+Blossoms in the ash, scattered on the sky,
+Only one is walking off this roof tonight!
+
+[Post-Chorus]
+[Shamisen and lead guitar trade phrases]
+[Harsh scream]
+散れ！ (CHIRE!)
+
+[Verse 2]
+[Harsh screamed vocals, fast double-kick]
+I SOLD THIS STREET FOR A FASTER HAND!
+LIGHTNING STITCHED IN A TIRED MAN!
+PAID IT UPWARD! PAID IT ALL!
+THEY SENT ME WIRE AND WATCHED ME CRAWL!
+SOMEBODY DIED IN THE SPEED I WEAR!
+BLINK, LITTLE RONIN! I'M ALREADY THERE!
+
+[Pre-Chorus]
+[Gang shouts over taiko]
+ONE NAME! (OURS!)
+ONE STREET! (OURS!)
+ONE DEBT! (YOURS!)
+[Harsh scream]
+STEEL ON STEEL!
+
+[Chorus]
+[Soaring clean vocals, harmonised lead guitar]
+Blossoms in the ash, falling where we stand,
+One breath, one blade, one borrowed hand!
+Faster than the thunder, faster than the rain,
+But the wind still carries every stolen name!
+Blossoms in the ash, scattered on the sky,
+Only one is walking off this roof tonight!
+
+[Bridge]
+[Quiet koto and clean guitar, distant shakuhachi]
+[Soft clean vocal]
+Forty-two doors, and the lights are few...
+Who lived upstairs? I never knew...
+[Snare build, rising harsh scream]
+DON'T ASK ME WHAT THE NAMES ARE FOR!
+
+[Breakdown]
+[Brutal half-time breakdown, taiko ensemble, guttural screams]
+OVERCLOCK!
+BURN THE NERVE!
+THESE HANDS MOVE BEFORE I DO!
+WHOSE HANDS?
+WHOSE BLADE?
+散れ！ 散れ！ (CHIRE! CHIRE!)
+WHOSE! HANDS! ARE! THESE!
+
+[Solo]
+[Shredding lead guitar duels Tsugaru shamisen, double-kick]
+
+[Final Chorus]
+[Soaring clean vocals with harsh screamed backing, maximum intensity]
+Blossoms in the ash, falling where we stand!
+(FALLING WHERE WE STAND!)
+One breath, one blade, no more borrowed hand!
+Faster than the thunder, louder than the rain,
+Now the whole Row's calling every stolen name!
+(SAY THEIR NAMES!)
+Blossoms in the ash, burning up the sky,
+Only one is walking off this roof tonight!
+
+[Outro]
+[Main riff, taiko hits, harsh screams]
+ONE NAME!
+ONE STREET!
+OFF MY ROOF!
+[Sudden sharp final impact]
 ```
 
 **Google**
 
 ```text
-Guitar-driven metalcore played by a live band with traditional Japanese instruments, for a dark cyberpunk action video game. 160 BPM, in C minor. Mood: a sword duel on a rooftop. Ferocious drop-C metalcore riffing, precise double-kick, and a duel between a shredding lead guitar and a furious Tsugaru shamisen trading phrases like two blades. Taiko ensemble under the breakdown, sharp shakuhachi blasts as accents. One crushing half-time breakdown, then straight back to full speed.
-The electric guitars are the loudest instrument and carry the melody. Synths only as a faint background pad, no synth lead, no arpeggios.
-Structure: [Taiko call] -> [Main riff] -> [Shamisen and guitar duel] -> [Half-time breakdown with taiko] -> [Lead guitar solo] -> [Main riff].
-Full-length track, steady energy, no fade out. Instrumental only.
+Guitar-driven cyberpunk metalcore with vocals, played by a live band with traditional Japanese instruments: a boss battle anthem for a sword duel on a rooftop in the rain. 160 BPM, in C minor. Male harsh screamed verses, a huge soaring clean male chorus, and gang shouts. Twin down-tuned electric guitars carry everything: ferocious palm-muted riffing, precise double-kick drums and a harmonised lead hook under the chorus. A furious Tsugaru shamisen trades phrases with the lead guitar like two blades. Taiko on the big accents, sharp shakuhachi blasts, quiet koto in the bridge, one crushing half-time breakdown.
+The vocals and electric guitars are the loudest parts. Synths only as a faint background pad, no synth lead, no arpeggios. Full-length song, no fade out.
+
+Lyrics:
+(paste the lyrics above here)
 ```
+
+**Where the words come from**
+
+| Line | In the game |
+|---|---|
+| "Scavengers", "off my roof" | the captain's first line in the fight |
+| "Sixth day", "pay me in copper" | the Red Circuit's rent notice in the flats |
+| "One name, one street, one debt" | the oath painted on the Oath Hall's wall |
+| "Paid it upward", "they sent me wire" | the street ledger: everything goes up, used reflex rigs come back |
+| "Borrowed hand", "somebody died in the speed I wear" | the stolen Ash-Veil reflex ware Kuro comes to take back |
+| "Forty-two doors" | the Block 9 register |
+| "What the names are for" | the last, underlined line of the ledger |
+| "Overclock" | the captain's second phase, at half health |
+| "Chire" (散れ, "scatter", said to falling petals) | the mission's name, Blossoms in the Ash |
+
+The song never says who "upward" is or why anyone wants the names, so it gives nothing away this early.
 
 ## `ward7_yard`: The Freight Canyon, the container yard
 
