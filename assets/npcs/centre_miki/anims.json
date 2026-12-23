@@ -1,41 +1,14 @@
 {
   "id": "centre_miki",
-  "source": "stand-in (tools/make_centre_people.py)",
+  "source": "art_source/npcs/centre_miki/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 4, "fps": 4, "loop": true, "boxes": [[0, 0, 26, 66, 47, 27], [26, 0, 28, 67, 46, 26], [54, 0, 34, 66, 43, 27], [88, 0, 34, 66, 43, 27]]},
+    "talk": {"row": 1, "frames": 6, "fps": 7, "loop": true, "boxes": [[122, 0, 26, 66, 47, 27], [148, 0, 38, 67, 41, 26], [186, 0, 38, 66, 41, 27], [224, 0, 40, 66, 40, 27], [264, 0, 42, 66, 39, 27], [306, 0, 42, 66, 39, 27]]}
   }
 }

@@ -35,6 +35,7 @@ CLINIC = (0.40, 0.42, 0.47)  # white tile under strong lamps: any brighter and i
 FOOTING = (0.30, 0.30, 0.35)  # floor tops: the lamps sit close to them
 DUSK = (0.36, 0.35, 0.47)
 SHADE = (0.24, 0.23, 0.33)
+BLUE_DOOR, GOLD_DOOR = (0.33, 0.38, 0.50), (0.52, 0.43, 0.32)  # parcel lockers
 CARD = (0.44, 0.44, 0.50)  # lit pictures, so lamps don't bleach them
 WHITE, WARM, PINK, CYAN, VIOLET, BLUE, GOLD = "eef4ff", "ffcf94", "ff6fb8", "5fe0ff", "a86bff", "7f9cff", "ffc65a"
 
@@ -83,6 +84,27 @@ def awning(b, x0, x1, z, i, y_wall=2.5):
                 (x0 + k * w, -0.56, z), (x0 + (k + 1) * w, -0.56, z), (x0 + (k + 1) * w, -0.5, z), (x0 + k * w, -0.5, z)], tone)
     b.box(x0, x1, -0.6, -0.54, z - 0.03, z + 0.01, (0.85, 0.82, 0.8), "neon")
     b.lamp((x0 + x1) / 2, -0.6, z - 0.9, WARM, 4.5, 0.8)
+
+
+def lockers(b, x0, x1, z):
+    """A bank of parcel lockers, chest high: the step up to the awnings."""
+    b.box(x0, x1, -0.42, 0.7, 0.0, z - 0.06, PALE, "tex_pale_stone")
+    b.box(x0 - 0.04, x1 + 0.04, -0.5, 0.74, z - 0.06, z, GRATE, "tex_plat_grate")
+    n = max(3, round((x1 - x0) / 0.6))
+    w = (x1 - x0 - 0.12) / n
+    for k in range(n):
+        x = x0 + 0.06 + k * w
+        if k == n // 2:  # the screen you type your code into
+            b.box(x + 0.05, x + w - 0.05, -0.46, -0.42, 0.12, z - 0.16, SHADE, "tex_pale_stone")
+            b.box(x + 0.12, x + w - 0.12, -0.49, -0.46, z - 0.6, z - 0.28, hexcol(CYAN), "neon")
+            continue
+        rows = (0.1, 0.5, 0.86) if k % 2 else (0.1, 0.7)
+        for i, zz in enumerate(rows):
+            top = rows[i + 1] - 0.05 if i + 1 < len(rows) else z - 0.14
+            b.box(x + 0.03, x + w - 0.03, -0.46, -0.42, zz, top, BLUE_DOOR if (k + i) % 3 else GOLD_DOOR, "tex_pale_stone")
+            b.box(x + w - 0.14, x + w - 0.09, -0.48, -0.46, (zz + top) / 2 - 0.05, (zz + top) / 2 + 0.05, SHADE)
+    b.box(x0, x1, -0.54, -0.5, z - 0.14, z - 0.08, hexcol(CYAN), "neon")
+    b.lamp((x0 + x1) / 2, -1.2, z * 0.7, CYAN, 3.0, 0.6)
 
 
 def screen(b, piece, cx, zb, y, light=BLUE, energy=1.6):
@@ -150,7 +172,7 @@ def cradles(b, x0, x1, z, y, ceiling, step=3.3, col=CARD):
     i = 0
     while x + step / 2 <= x1 + 0.01:
         place(b, "cradle", x, z, y, col=col)
-        top = z + tall("cradle", y) * 0.8
+        top = z + tall("cradle", y) * 0.97
         for dx in (-0.5, 0.42):
             b.box(x + dx, x + dx + 0.06, y + 0.1, y + 0.16, top, ceiling, tuple(c * 0.85 for c in hexcol(VIOLET)), "neon")
         if i % 2 == 0:
@@ -231,6 +253,8 @@ def solid(b, s, n):
             x += 5.0
     elif k == "awning":
         awning(b, x0, x1, z1, n)
+    elif k == "lockers":
+        lockers(b, x0, x1, z1)
     elif k == "footbridge":
         b.box(x0, x1, -0.6, 2.5, z1 - 0.5, z1 - 0.08, PALE, "tex_pale_stone")
         b.box(x0 - 0.05, x1 + 0.05, -0.64, 2.5, z1 - 0.08, z1, GRATE, "tex_plat_grate")
@@ -307,8 +331,8 @@ def dress_bay(b, layout):
         for lx in (x - 2.3, x + 2.1):
             b.box(lx, lx + 0.2, 2.86, 2.92, 1.0, 1.3, hexcol("ff4a5a"), "neon")
         b.lamp(x, 1.6, 2.4, VIOLET if i == 1 else WHITE, 5.5, 1.1)
-    for x in (3.0, 10.4, 11.6, 18.2, 25.8, 27.2):
-        place(b, "cradle", x, 0.0, 2.1, col=CARD)
+    for x in (2.2, 10.3, 18.1, 25.0):
+        place(b, "cradle", x, 0.0, 2.1, col=(0.75, 0.75, 0.82))
     glow_card(b, "sign_intake", 14.2, 4.7, 2.8, CYAN)
     door(b, "clinic_doors", 28.0, 0.0, back - 0.1, CYAN)
     place(b, "line_spool", 21.6, 0.0, 1.5, col=CARD)

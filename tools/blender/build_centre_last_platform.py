@@ -47,13 +47,14 @@ def solid(b, s):
         b.box(x0, x1, -0.5, 2.6, z0 + 0.3, z1 - 0.06, DUSK, "tex_metal")
         b.box(x0 - 0.05, x1 + 0.05, -0.56, 2.65, z1 - 0.06, z1, GRATE, "tex_plate")
         b.box(x0 + 0.2, x1 - 0.2, -0.3, 2.4, z0, z0 + 0.3, C["steel_dk"])
-        w = cw.piece_size("train_side")[0] * cw.TEXEL_M * 0.96
+        wide, high = cw.piece_size("train_side")
+        w = wide * cw.TEXEL_M * 0.96
         x = x0
         while x < x1 - 0.1:
             xe = min(x + w, x1)
             h = z1 - z0 - 0.3
             b.card(x, xe, z0 + 0.3, z1 - 0.06, -0.52, "train_side", "cut", col=(0.62, 0.62, 0.68),
-                   src=(0.0, 0.0, 128.0 * (xe - x) / w, min(58.0, h / (cw.TEXEL_M * 0.96))))
+                   src=(0.0, 0.0, wide * (xe - x) / w, min(high, h / (cw.TEXEL_M * 0.96))))
             x += w
     elif k == "gantry":
         ledge(b, x0, x1, z1, CYAN, 1.2)

@@ -67,26 +67,26 @@
  },
  "arcade_wall": {
   "size": [
-   128,
-   128
+   256,
+   256
   ]
  },
  "carpet": {
   "size": [
-   128,
-   64
+   512,
+   256
   ]
  },
  "gala_wall": {
   "size": [
    128,
-   192
+   196
   ]
  },
  "marble": {
   "size": [
-   192,
-   96
+   512,
+   262
   ]
  },
  "hedge": {
@@ -110,7 +110,7 @@
  "quarantine_wall": {
   "size": [
    192,
-   192
+   196
   ]
  },
  "shop_clothes": {
@@ -139,19 +139,19 @@
  },
  "door_service": {
   "size": [
-   60,
+   64,
    100
   ]
  },
  "door_wood": {
   "size": [
-   60,
+   64,
    100
   ]
  },
  "door_ward": {
   "size": [
-   60,
+   64,
    100
   ]
  },
@@ -200,8 +200,9 @@
  "cradle": {
   "size": [
    112,
-   84
-  ]
+   40
+  ],
+  "density": 2
  },
  "line_spool": {
   "size": [
@@ -247,14 +248,14 @@
  },
  "turnstiles": {
   "size": [
-   128,
+   142,
    52
   ]
  },
  "train_side": {
   "size": [
-   256,
-   116
+   396,
+   98
   ]
  },
  "pawn_shelves": {
@@ -313,27 +314,31 @@
  },
  "tall_voss": {
   "size": [
-   88,
+   108,
    256
-  ]
+  ],
+  "density": 2
  },
  "tall_neon": {
   "size": [
-   88,
+   108,
    256
-  ]
+  ],
+  "density": 2
  },
  "tall_volt": {
   "size": [
-   88,
+   108,
    256
-  ]
+  ],
+  "density": 2
  },
  "tall_music": {
   "size": [
-   88,
+   108,
    256
-  ]
+  ],
+  "density": 2
  },
  "blade_karaoke": {
   "size": [
@@ -424,5 +429,12 @@
    160,
    96
   ]
+ },
+ "cradle_empty": {
+  "size": [
+   112,
+   40
+  ],
+  "density": 2
  }
 }

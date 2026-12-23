@@ -24,9 +24,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_ward7_textures as base  # noqa: E402
 from make_ward7_textures import noise, rgb, shade, surface  # noqa: E402
 from slice_centre_props import PIECES as CARDS  # noqa: E402
+from slice_centre_set import CARDS as SET_CARDS, TILES as SET_TILES  # noqa: E402
 from slice_centre_surfaces import TILES as SURFACES  # noqa: E402
 
-PAINTED = {*CARDS, *SURFACES, "glass_doors"}
+PAINTED = {*CARDS, *SURFACES, *SET_CARDS, *SET_TILES, "glass_doors"}
+DENSITY = {name: card[3] for name, card in SET_CARDS.items() if card[3] != 1}
 
 ROOT = base.ROOT
 OUT = base.OUT = ROOT / "assets/textures/centre"
@@ -34,10 +36,11 @@ PIECES = base.PIECES = {}
 
 
 def save(name, img, colours=32):
-    """Save a stand-in, unless Robb's painted one is there (slice_centre_surfaces.py, slice_centre_props.py)."""
+    """Save a stand-in, unless Robb's painted one is there (tools/slice_centre_*.py)."""
     if name in PAINTED and (OUT / f"{name}.png").exists():
         w, h = Image.open(OUT / f"{name}.png").size
-        PIECES[name] = {"size": [w * 2, h * 2]}
+        k = DENSITY.get(name, 1)  # pictures with extra detail are the same size in the game
+        PIECES[name] = {"size": [w * 2 // k, h * 2 // k]} | ({"density": k} if k != 1 else {})
     else:
         base.save(name, img, colours)
 
@@ -815,9 +818,11 @@ def main():
     flat_sign("sign_intake", "INTAKE", "ffffff", "3a6ab0")
     flat_sign("sign_staff", "STAFF ONLY", "ffffff", "b84a5a", size=12)
     flat_sign("sign_recovery", "RECOVERY", "2a6ab0", "eaf6ff")
-    skies()
+    if not (ROOT / "art_source/tilesets/centre/sky.png").exists():
+        skies()
     (OUT / "centre_sky.tres").write_text((ROOT / "assets/textures/ward7/ward7_sky.tres").read_text().replace("ward7", "centre"))
     save("glass_doors", None)
+    save("cradle_empty", None)
     (OUT / "pieces.json").write_text(json.dumps(PIECES, indent=1) + "\n")
     print(f"{len(PIECES)} textures in {OUT.relative_to(ROOT)}")
 

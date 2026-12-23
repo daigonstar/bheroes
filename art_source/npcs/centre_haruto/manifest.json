@@ -13,7 +13,7 @@
   "colours": 32,
   "sheets": [
     {
-      "file": "centre_haruto.png",
+      "file": "../centre_people/people_3.png",
       "ref": [
         0,
         0
@@ -22,17 +22,33 @@
         [
           {
             "name": "idle",
+            "frames": 4,
+            "fps": 4,
+            "loop": true
+          },
+          {
+            "name": "talk",
             "frames": 6,
-            "fps": 6,
+            "fps": 7,
             "loop": true
           }
         ],
         [
           {
-            "name": "talk",
-            "frames": 6,
-            "fps": 8,
-            "loop": true
+            "skip": true,
+            "frames": 10
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 10
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 10
           }
         ]
       ]

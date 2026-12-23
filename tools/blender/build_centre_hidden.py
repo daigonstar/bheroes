@@ -66,12 +66,13 @@ def carriage(b, x0, x1, z, y=2.7):
     """A train standing at the back of a platform."""
     b.box(x0, x1, y, y + 2.4, z + 0.35, z + 3.0, DUSK, "tex_metal")
     b.box(x0 - 0.05, x1 + 0.05, y - 0.06, y + 2.45, z + 3.0, z + 3.12, PALE, "tex_plate")
-    w = cw.piece_size("train_side")[0] * cw.TEXEL_M * (12.0 + y) / 12.0
-    h = 2.65
+    wide, high = cw.piece_size("train_side")
+    k = cw.TEXEL_M * (12.0 + y) / 12.0
+    w, h = wide * k, min(high * k, 2.65)
     x = x0
     while x < x1 - 0.1:
         xe = min(x + w, x1)
-        b.card(x, xe, z + 0.35, z + 0.35 + h, y - 0.04, "train_side", "cut", col=(0.62, 0.62, 0.68), src=(0.0, 0.0, 128.0 * (xe - x) / w, 58.0))
+        b.card(x, xe, z + 0.35, z + 0.35 + h, y - 0.04, "train_side", "cut", col=(0.62, 0.62, 0.68), src=(0.0, 0.0, wide * (xe - x) / w, h / k))
         x += w
 
 

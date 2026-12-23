@@ -150,12 +150,12 @@ script = ExtResource("solid")
 size = Vector2(3000, 260)
 kind = "street"
 
-[node name="Awning1" type="StaticBody2D" parent="Level"]
+[node name="Lockers1" type="StaticBody2D" parent="Level"]
 position = Vector2(2250, -54)
 script = ExtResource("solid")
 size = Vector2(120, 8)
 one_way = true
-kind = "awning"
+kind = "lockers"
 
 [node name="Awning2" type="StaticBody2D" parent="Level"]
 position = Vector2(2420, -106)
@@ -206,12 +206,12 @@ size = Vector2(120, 8)
 one_way = true
 kind = "awning"
 
-[node name="Awning8" type="StaticBody2D" parent="Level"]
+[node name="Lockers2" type="StaticBody2D" parent="Level"]
 position = Vector2(3830, -54)
 script = ExtResource("solid")
 size = Vector2(120, 8)
 one_way = true
-kind = "awning"
+kind = "lockers"
 
 [node name="SignLedge1" type="StaticBody2D" parent="Level"]
 position = Vector2(3060, -316)

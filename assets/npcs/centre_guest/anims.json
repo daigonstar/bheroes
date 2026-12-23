@@ -1,41 +1,14 @@
 {
   "id": "centre_guest",
-  "source": "stand-in (tools/make_centre_people.py)",
+  "source": "art_source/npcs/centre_guest/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 4, "fps": 4, "loop": true, "boxes": [[0, 0, 38, 72, 41, 21], [38, 0, 38, 72, 41, 21], [76, 0, 38, 72, 41, 21], [114, 0, 38, 72, 41, 21]]},
+    "talk": {"row": 1, "frames": 6, "fps": 7, "loop": true, "boxes": [[152, 0, 32, 72, 44, 21], [184, 0, 32, 73, 44, 20], [216, 0, 32, 72, 44, 21], [248, 0, 32, 72, 44, 21], [280, 0, 32, 72, 44, 21], [312, 0, 38, 72, 41, 21]]}
   }
 }

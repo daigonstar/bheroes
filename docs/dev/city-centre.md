@@ -173,15 +173,19 @@ The first makes every jump and rides every lift. The second plays Chiyo's quest
 from start to finish, every other side quest, both locked fights, the Director
 and the broadcast.
 
+In the main street, **Kind** `lockers` is a chest-high bank of parcel lockers:
+use it for the first step up to an `awning`. A jump clears about 54 px and a
+hero is 72 px tall, so an awning low enough to be the first step hangs at head
+height.
+
 **Floors under lamps burn out easily here**, because everything is pale. In the
 build scripts, floor tops use the darker `FOOTING` colour for that reason.
 
 ## Still to make
 
-- Art: 23 pictures. The full list, with prompts, is
-  [centre_art_prompts.md](../centre_art_prompts.md). Until then those people
-  come from `tools/make_centre_people.py` and the set pieces from
-  `tools/make_centre_textures.py`. What Robb has painted, and how to change it,
+- Art: 4 pictures (two sheets of people, two of the rail-lancer). The list,
+  with prompts, is [centre_art_prompts.md](../centre_art_prompts.md). Until
+  then those people come from `tools/make_centre_people.py`. What Robb has painted, and how to change it,
   is in [centre_art_done.md](../centre_art_done.md).
 - Music: one track, `centre_arcade` for the Silver Arcade. The other twelve are
   Robb's. Prompt: [centre_music_prompts.md](../centre_music_prompts.md).
