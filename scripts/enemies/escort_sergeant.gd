@@ -1,19 +1,21 @@
 class_name EscortSergeant
-extends Enemy
+extends BossBody
 ## The Escort Sergeant: phase 2 of the Archon Escort, the mag-van's
 ## commander in heavy Aegis armour with a shock baton, fought in the wreck's
-## headlights. His Aegis is a front wall that soaks a lot; breaking it (heavy,
-## Flame Dash, super) drops him into a long stagger. Mashing light hits into
-## the wall gets punished with a riposte.
+## headlights. His Aegis is a front wall that soaks a lot; two heavies (or Flame
+## Dashes) break it and drop him into a long stagger. Mashing light hits into
+## the wall gets punished with a riposte. Poise and parries: see BossBody.
 ##
 ## Moveset
 ##   baton_1/2/3   three-hit baton string; the third launches
 ##   shield_bash   armoured lunge behind the Aegis
 ##   shock_slam    overhead slam, a shockwave runs along the floor (jump it)
 ##   sidearm       three pulse-pistol shots when the hero keeps away
+##   grab          red flash: goes through a guard. Roll or jump
 ##   riposte       instant counter-swing after three blocked hits in a row
 ##   overcharge    below 45% HP, once: roars, calls a trooper, gets faster,
 ##                 and adds arc_sweep (a long electrified dash slash)
+##   last stand    below 25%: three shock slams in a row
 
 signal called_reinforcements(at: Vector2)
 signal overcharged
@@ -21,7 +23,6 @@ signal overcharged
 @export var close_range := 52.0
 
 var overcharge := false
-var _queue: Array[EnemyMove] = []
 var _blocked_streak := 0
 var _streak_time := 0.0
 
@@ -61,6 +62,16 @@ var _sweep := EnemyMove.make(&"arc_sweep", {
 	"hitbox": Rect2(-10, -70, 80, 66), "damage": 15, "knockback": Vector2(260, -200),
 	"launches": true, "lunge": 380.0, "shake": 4.0,
 })
+var _grab := EnemyMove.make(&"grab", {
+	"anim": &"shield_bash", "windup": 0.62, "active": 0.3, "recovery": 0.8, "cooldown": 1.0, "armour": true,
+	"hitbox": Rect2(4, -100, 42, 96), "damage": 20, "knockback": Vector2(-240, -260),
+	"launches": true, "unblockable": true, "lunge": 230.0, "hitstop": 0.14, "shake": 4.0,
+})
+var _slam_again := EnemyMove.make(&"shock_slam", {
+	"windup": 0.42, "active": 0.15, "recovery": 0.16, "cooldown": 0.0, "armour": true,
+	"hitbox": Rect2(10, -60, 70, 60), "damage": 14, "knockback": Vector2(180, -240),
+	"launches": true, "hitstop": 0.1, "shake": 5.0,
+})
 var _roar := EnemyMove.make(&"overcharge", {
 	"windup": 1.0, "active": 0.3, "recovery": 0.3, "cooldown": 0.4, "armour": true,
 })
@@ -78,8 +89,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _think(delta: float) -> void:
-	if not _queue.is_empty():
-		start_move(_queue.pop_front())
+	if _carry_on():
 		return
 	var target := find_target()
 	if target == null:
@@ -99,14 +109,19 @@ func _think(delta: float) -> void:
 		_play(&"walk" if dx > close_range else &"guard")
 		return
 	var pick: EnemyMove
-	if dx <= close_range:
-		pick = _baton_1 if _last_pick != &"baton_1" or randf() < 0.4 else _slam
+	if desperate and dx <= 260.0 and _last_pick != &"shock_slam":
+		pick = _slam_again
+	elif dx <= close_range:
+		if _last_pick == &"baton_1":
+			pick = _grab if randf() < 0.6 else _slam
+		else:
+			pick = _baton_1
 	elif dx <= 140.0:
 		var r := randf()
 		if overcharge and r < 0.35:
 			pick = _sweep
 		elif r < 0.65:
-			pick = _bash
+			pick = _bash if _last_pick != &"shield_bash" else _grab
 		else:
 			pick = _slam
 	elif dx <= 320.0:
@@ -119,21 +134,15 @@ func _think(delta: float) -> void:
 	_last_pick = pick.id
 	if pick == _baton_1:
 		_queue = [_baton_2, _baton_3]
+		if overcharge and randf() < 0.5:
+			_queue.append(_sweep)
+	elif pick == _slam_again:
+		_queue = [_slam_again, _slam]
 	start_move(pick)
 
 
-func start_move(move: EnemyMove) -> void:
-	super.start_move(move)
-	# Overcharged: everything winds up faster (stored on a copy per swing).
-	if overcharge and move != _roar:
-		var fast := EnemyMove.new()
-		for p in ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
-				"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]:
-			fast.set(p, move.get(p))
-		fast.windup *= 0.75
-		fast.cooldown *= 0.7
-		fast.damage += 2
-		current_move = fast
+func _punish_heal() -> EnemyMove:
+	return _sweep if overcharge else _bash
 
 
 func _windup_tick(move: EnemyMove, _delta: float) -> void:
@@ -156,6 +165,8 @@ func _move_started(move: EnemyMove) -> void:
 			_shot_timer = 0.0
 		&"overcharge":
 			overcharge = true
+			pace = 0.75
+			extra_damage = 3
 			Sfx.play(&"overcharge")
 			aegis_hp = aegis_max
 			walk_speed *= 1.2
@@ -196,18 +207,3 @@ func take_hit(hit: HitInfo) -> bool:
 			_queue.clear()
 			start_move(_riposte)
 	return result
-
-
-func stagger(time: float) -> void:
-	_queue.clear()
-	super.stagger(time)
-
-
-func _die(hit: HitInfo) -> void:
-	super._die(hit)
-	_queue.clear()
-
-
-## Beaten: he goes down on one knee and stays there (no one dies in Chapter 1).
-func _dead_tick(_delta: float) -> void:
-	sprite.modulate.a = 1.0

@@ -1,26 +1,28 @@
 class_name RelayCaptain
-extends Enemy
+extends BossBody
 ## The Red Circuit captain holding the Ward-7 relay, with an odachi longer
 ## than he is. Slow, huge arcs; the danger is standing where the blade ends.
-## Get inside the swing or jump it, then punish the recovery.
+## Get inside the swing or jump it, then punish the recovery. Poise and
+## parries: see BossBody.
 ##
 ## Moveset
 ##   sweep_1/2    two wide level cuts, the second turned back the other way
 ##   cleave       overhead chop: a shockwave runs along the roof (jump it)
 ##   draw_cut     sheathes, then crosses half the arena in one slash
 ##   leap         jumps at you and lands blade first when you keep away
-##   overclock    at half health, once: burns stolen reflex ware, faster from then on
+##   pommel       red flash: the hilt, straight through a guard. Roll it
+##   overclock    at half health, once: burns stolen reflex ware, faster from then on,
+##                and draw_cut comes two or three times in a row
+##   petals       last stand, below 25%: he sheathes the blade and cuts the whole
+##                roof along the red lines. Stand between them or roll through
 
 signal overclocked
 
 const RED := Color(1.0, 0.36, 0.3)
-const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
-	"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]
 
 @export var close_range := 84.0
 
 var is_overclocked := false
-var _queue: Array[EnemyMove] = []
 var _last_pick: StringName = &""
 var _sweep_1 := EnemyMove.make(&"sweep_1", {
 	"windup": 0.52, "active": 0.16, "recovery": 0.16, "cooldown": 0.0,
@@ -44,14 +46,28 @@ var _leap := EnemyMove.make(&"leap", {
 	"windup": 0.45, "active": 0.75, "recovery": 0.7, "cooldown": 1.0, "armour": true,
 	"hitbox": Rect2(-24, -56, 78, 62), "damage": 13, "knockback": Vector2(200, -170), "shake": 3.5,
 })
+var _draw_again := EnemyMove.make(&"draw_cut", {
+	"windup": 0.44, "active": 0.42, "recovery": 0.2, "cooldown": 0.0, "armour": true,
+	"hitbox": Rect2(-20, -66, 100, 58), "damage": 14, "knockback": Vector2(260, -160),
+	"launches": true, "lunge": 620.0, "shake": 4.0,
+})
+var _pommel := EnemyMove.make(&"pommel", {
+	"anim": &"sweep_1", "windup": 0.6, "active": 0.2, "recovery": 0.75, "cooldown": 0.8, "armour": true,
+	"hitbox": Rect2(0, -78, 58, 60), "damage": 19, "knockback": Vector2(300, -200),
+	"launches": true, "unblockable": true, "lunge": 260.0, "hitstop": 0.14, "shake": 4.0,
+})
+var _petals := EnemyMove.make(&"petals", {
+	"anim": &"overclock", "windup": 0.9, "active": 1.7, "recovery": 1.1, "cooldown": 0.8, "armour": true,
+})
+var _petal_clock := 0.0
+var _petal_rounds := 0
 var _roar := EnemyMove.make(&"overclock", {
 	"windup": 1.0, "active": 0.3, "recovery": 0.3, "cooldown": 0.4, "armour": true,
 })
 
 
 func _think(delta: float) -> void:
-	if not _queue.is_empty():
-		start_move(_queue.pop_front())
+	if _carry_on():
 		return
 	var target := find_target()
 	if target == null:
@@ -70,8 +86,13 @@ func _think(delta: float) -> void:
 		_play(&"guard" if near else &"walk")
 		return
 	var pick: EnemyMove
-	if dx <= close_range:
-		pick = _cleave if _last_pick == &"sweep_1" or randf() < 0.25 else _sweep_1
+	if desperate and _last_pick != &"petals" and randf() < 0.45:
+		pick = _petals
+	elif dx <= close_range:
+		if _last_pick == &"sweep_1":
+			pick = _pommel if randf() < 0.55 else _cleave
+		else:
+			pick = _sweep_1
 	elif dx <= 230.0:
 		pick = _draw_cut if _last_pick != &"draw_cut" else _leap
 	else:
@@ -79,19 +100,16 @@ func _think(delta: float) -> void:
 	_last_pick = pick.id
 	if pick == _sweep_1:
 		_queue = [_sweep_2]
+		if is_overclocked:
+			_queue.append(_cleave if randf() < 0.5 else _draw_cut)
+	elif pick == _draw_cut and is_overclocked:
+		pick = _draw_again
+		_queue = [_draw_again, _draw_cut] if randf() < 0.5 else [_draw_cut]
 	start_move(pick)
 
 
-func start_move(move: EnemyMove) -> void:
-	super.start_move(move)
-	if is_overclocked and move != _roar:
-		var fast := EnemyMove.new()
-		for p: String in COPIED:
-			fast.set(p, move.get(p))
-		fast.windup *= 0.78
-		fast.cooldown *= 0.6
-		fast.damage += 2
-		current_move = fast
+func _punish_heal() -> EnemyMove:
+	return _draw_cut
 
 
 func _windup_tick(move: EnemyMove, _delta: float) -> void:
@@ -111,8 +129,13 @@ func _move_started(move: EnemyMove) -> void:
 			var target := find_target()
 			var dx := target.global_position.x - global_position.x if target else facing * 160.0
 			velocity = Vector2(clampf(dx / 0.7, -420.0, 420.0), -340.0)
+		&"petals":
+			_petal_clock = 0.0
+			_petal_rounds = 3
 		&"overclock":
 			is_overclocked = true
+			pace = 0.78
+			extra_damage = 3
 			walk_speed *= 1.35
 			Sfx.play(&"overcharge")
 			GameFeel.shake(4.0, 0.4)
@@ -124,10 +147,33 @@ func _move_started(move: EnemyMove) -> void:
 func _active_tick(move: EnemyMove, delta: float) -> void:
 	if move.id == &"draw_cut":
 		velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+	elif move.id == &"petals":
+		_petal_clock -= delta
+		if _petal_clock <= 0.0 and _petal_rounds > 0:
+			_petal_clock = 0.6
+			_petal_rounds -= 1
+			_cut_the_roof()
 	elif move.id == &"leap" and not is_on_floor():
 		velocity.x -= velocity.x * 0.1 * delta
 	elif move.id == &"leap" and _state_time > 0.15 and _state_time < move.active:
 		_state_time = move.active  # landed: straight into the recovery
+
+
+## Slanting cuts across the roof: one through the hero, one to each side.
+func _cut_the_roof() -> void:
+	var target := find_target()
+	if target == null:
+		return
+	var lean := 0.5 if _petal_rounds % 2 == 0 else -0.5
+	for side: float in [-1.0, 0.0, 1.0]:
+		var foot := Vector2(target.global_position.x + side * 170.0, _floor())
+		var way := Vector2(lean, 1.0).normalized()
+		StrikeLine.warn(get_parent(), foot - way * 300.0, way, 300.0,
+			{"wait": 0.85, "damage": 15, "bite": bite, "color": RED, "source": self})
+
+
+func _floor() -> float:
+	return global_position.y - 2.0
 
 
 ## The base slows a move without a lunge to a stop; the leap has to keep flying.
@@ -138,20 +184,5 @@ func _run_state(delta: float) -> void:
 		velocity.x = vx
 
 
-func stagger(time: float) -> void:
-	_queue.clear()
-	super.stagger(time)
-
-
 func move_color(_move: EnemyMove) -> Color:
 	return RED
-
-
-func _die(hit: HitInfo) -> void:
-	super._die(hit)
-	_queue.clear()
-
-
-## Beaten, not killed: he goes down and stays down.
-func _dead_tick(_delta: float) -> void:
-	sprite.modulate.a = 1.0

@@ -13,6 +13,8 @@ var hitstun := 0.3
 var launches := false
 ## Super meter this takes with it (see HitInfo).
 var ember_drain := 0.0
+## See HitInfo. A boss's own shots get it from the boss.
+var bite := 0.0
 var life := 3.0
 var size := Vector2(10, 4)
 var color := Color(0.4, 0.95, 1.0)
@@ -55,6 +57,7 @@ func _physics_process(delta: float) -> void:
 		hit.hitstun = hitstun
 		hit.launches = launches
 		hit.ember_drain = ember_drain
+		hit.bite = maxf(bite, (source as BossBody).bite if is_instance_valid(source) and source is BossBody else 0.0)
 		hit.hitstop = 0.05
 		hit.shake = 1.5
 		hit.facing = dir

@@ -16,3 +16,15 @@ var breaks_aegis := false
 var unblockable := false
 ## Super meter (Ember) this takes from a hero it lands on: the Glass Choir's pulses.
 var ember_drain := 0.0
+## Share of the damage that armour can't take away (0 to 1). Bosses use it, so
+## good gear softens their hits but never turns them into a tickle. A blocked
+## hit with bite also costs a little health: only a parry or a dodge is free.
+var bite := 0.0
+
+
+func copy() -> HitInfo:
+	var hit := HitInfo.new()
+	for p in ["damage", "knockback", "hitstun", "launches", "hitstop", "shake", "facing", "source",
+			"breaks_aegis", "unblockable", "ember_drain", "bite"]:
+		hit.set(p, get(p))
+	return hit

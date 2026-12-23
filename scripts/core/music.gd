@@ -18,6 +18,7 @@ extends Node
 ## StageZone and the StageBossArena have a Music field. From a script:
 ##   Music.play(&"boss_escort")        crossfade to a track
 ##   Music.play(&"boss_escort", 0.3)   faster crossfade (seconds)
+##   Music.play_from(&"boss_escort", 9.0)   start 9 seconds in
 ##   Music.stop()                      fade out to silence
 
 ## Emitted when a different track is asked for (even one with no file yet).
@@ -95,6 +96,14 @@ func play(track: StringName, fade := DEFAULT_FADE) -> void:
 		return
 	_set_looping(stream, not PLAY_ONCE.has(track))
 	_fade_to(stream, fade)
+
+
+## Like play(), but from `seconds` into the song. If it's already playing it
+## jumps there. Boss fights use it to land on the moment the band comes in.
+func play_from(track: StringName, seconds: float, fade := DEFAULT_FADE) -> void:
+	play(track, fade)
+	if is_playing() and find_stream(track) != null:
+		active_player().seek(seconds)
 
 
 ## Fades the music out to silence.

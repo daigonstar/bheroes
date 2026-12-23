@@ -279,4 +279,4 @@ super_move = &"kurogane_storm"
 air_jumps = 1
 air_jump_velocity = 365.0
 air_jump_anim = &"petal_jump"
-dodge_speed = 315.0
+dodge_speed = 520.0

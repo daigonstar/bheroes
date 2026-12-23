@@ -11,6 +11,9 @@ const FADE := 0.35
 
 var to := Vector2.ZERO
 var color := Color(1.0, 0.35, 0.3)
+## See HitInfo.
+var bite := 0.0
+var unblockable := false
 var _age := 0.0
 
 
@@ -20,10 +23,12 @@ static func end_point(node: Node2D, from: Vector2, dir: Vector2, length: float) 
 	return result["position"] if not result.is_empty() else from + dir * length
 
 
-static func fire(parent: Node, from: Vector2, dir: Vector2, length: float, source: Node2D, damage := 14, tint := Color(1.0, 0.35, 0.3)) -> RailBeam:
+static func fire(parent: Node, from: Vector2, dir: Vector2, length: float, source: Node2D, damage := 14, tint := Color(1.0, 0.35, 0.3), p_bite := 0.0, p_unblockable := false) -> RailBeam:
 	var beam := RailBeam.new()
 	beam.position = from
 	beam.color = tint
+	beam.bite = p_bite
+	beam.unblockable = p_unblockable
 	beam.z_index = 16
 	parent.add_child(beam)
 	beam.to = end_point(beam, from, dir, length) - from
@@ -46,6 +51,8 @@ func _hit(source: Node2D, damage: int) -> void:
 			continue
 		var hit := HitInfo.new()
 		hit.damage = damage
+		hit.bite = bite
+		hit.unblockable = unblockable
 		hit.facing = 1 if to.x >= 0.0 else -1
 		hit.knockback = Vector2(190 * hit.facing, -110)
 		hit.hitstun = 0.35
