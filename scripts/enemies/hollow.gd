@@ -39,6 +39,8 @@ func _ready() -> void:
 func wake(new_line: String) -> void:
 	awake = true
 	line = new_line
+	if not is_node_ready():  # woken on an earlier visit, before this one has loaded
+		await ready
 	label.text = new_line
 	_t = 0.0
 	sprite.self_modulate = Color(1.0, 0.96, 0.9)
