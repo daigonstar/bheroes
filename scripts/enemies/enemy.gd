@@ -431,8 +431,14 @@ func _drop() -> void:
 	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
 	pickup.item_id = drop_item
 	pickup.position = position
-	get_parent().add_child.call_deferred(pickup)
+	_place_drop.call_deferred(pickup, get_parent())
 	drop_item = &""
+
+
+func _place_drop(pickup: ItemPickup, parent: Node) -> void:
+	parent.add_child(pickup)
+	if not pickup.is_queued_for_deletion():
+		pickup.drop_to_floor()
 
 
 ## Maybe leave a healing item behind. Each consumable has its own drop_weight
@@ -444,7 +450,7 @@ func _drop_supply() -> void:
 			var pickup := PICKUP_SCENE.instantiate() as ItemPickup
 			pickup.item_id = id
 			pickup.position = position
-			get_parent().add_child.call_deferred(pickup)
+			_place_drop.call_deferred(pickup, get_parent())
 			return
 
 

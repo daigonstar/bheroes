@@ -74,9 +74,14 @@ func open() -> void:
 func close() -> void:
 	is_open = false
 	visible = false
-	get_tree().paused = false
 	Sfx.play(&"menu_close")
 	closed.emit()
+	# B closes the menu and is also the dodge button. Stay paused until the
+	# next physics tick is over, so the hero never sees the press that closed it.
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	if not is_open:
+		get_tree().paused = false
 
 
 ## Choose a slot (column 0) or equip the highlighted item (column 1).
@@ -139,7 +144,7 @@ func _preview_stats() -> EquipStats:
 		return null
 	var hero_id := _hero_id()
 	var slot := SLOTS[slot_index]
-	var stats := EquipStats.new()
+	var stats := Party.growth_for(hero_id)
 	var candidate := _highlighted()
 	stats.add(candidate if slot == &"weapon" else Party.equipped(hero_id, &"weapon"))
 	for s in Party.SHARED_SLOTS:

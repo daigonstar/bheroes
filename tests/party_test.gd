@@ -62,6 +62,13 @@ func _run() -> void:
 	Party.set_hp(&"sakura", 0)
 	check(Party.use_consumable(&"phoenix_ampoule") and Party.get_hp(&"sakura") > 0, "revive brings Sakura back")
 
+	print("Levelling while down")
+	Party.reset()
+	Party.set_hp(&"sakura", 0)
+	Party.gain_xp(60)
+	check(Party.get_level(&"sakura") == 2, "a fallen hero still earns the bench share")
+	check(Party.get_hp(&"sakura") == 0 and Party.available().size() == 1, "levelling up doesn't revive them")
+
 	print("Falling in a level")
 	Party.reset()
 	var room: Node = load("res://scenes/rooms/test_room.tscn").instantiate()
@@ -98,5 +105,49 @@ func _run() -> void:
 	hit(hero, 9999)
 	await frames(90)
 	check(wiped, "last hero falling ends in a checkpoint")
+
+	print("The equip menu")
+	Party.reset()
+	Party.gain_xp(1000)
+	hero.respawn(pos)
+	await frames(20)
+	var menu: Control
+	for c in room.find_children("*", "Control", true, false):
+		if c.has_method(&"_preview_stats"):
+			menu = c
+	menu.open()
+	menu._accept()  # into the item list, on the weapon already worn
+	var now := Party.stats_for(&"renji")
+	var preview: EquipStats = menu._preview_stats()
+	check(Party.get_level(&"renji") > 1 and preview.attack == now.attack \
+		and preview.defense == now.defense and preview.max_hp == now.max_hp,
+		"previewing what's worn shows no change at level %d" % Party.get_level(&"renji"))
+	menu.column = 0
+	menu.close()
+	await frames(5)
+	hero.input = LocalInput.new()
+	# B is also dodge. The press can land at any point between physics ticks.
+	var dodged := false
+	for i in 8:
+		menu.open()
+		for j in 3 + i:
+			await get_tree().process_frame
+		press_b(true)
+		for j in 20:
+			await get_tree().process_frame
+			dodged = dodged or hero.state == HeroController.State.DODGE
+		press_b(false)
+		await frames(5)
+	check(not menu.is_open and not get_tree().paused, "B closes the menu")
+	check(not dodged, "closing with B doesn't make the hero dodge")
+	Sfx.stop_all()
+	await frames(5)
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures else 0)
+
+
+func press_b(down: bool) -> void:
+	var event := InputEventJoypadButton.new()
+	event.button_index = JOY_BUTTON_B
+	event.pressed = down
+	Input.parse_input_event(event)

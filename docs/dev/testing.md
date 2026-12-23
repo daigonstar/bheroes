@@ -38,7 +38,7 @@ play out with a window; the results are printed in the Output panel.
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
 | `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
-| `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up (arriving with the switching fix; may not be on `main` yet) |
+| `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up |
 
 When a test fails, the `FAIL` line says what. Run that one test again while
 you fix it.

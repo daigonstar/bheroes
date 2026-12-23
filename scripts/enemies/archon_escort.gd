@@ -200,7 +200,9 @@ func _on_hero_died() -> void:
 	if phase in [0, 3]:
 		return
 	await get_tree().create_timer(1.2, false).timeout
-	reset_fight()
+	# The sergeant can go down in the same moment as the hero: that's a win.
+	if phase != 3:
+		reset_fight()
 
 
 ## Back to the start: van and sergeant gone, arena open, trigger armed.

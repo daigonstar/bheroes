@@ -320,7 +320,8 @@ func equip(hero_id: StringName, slot_key: StringName, item_id: StringName) -> bo
 	return true
 
 
-func stats_for(hero_id: StringName) -> EquipStats:
+## What a hero has gained from levels alone, before any gear.
+func growth_for(hero_id: StringName) -> EquipStats:
 	var stats := EquipStats.new()
 	var hero := get_hero(hero_id)
 	if hero:
@@ -328,6 +329,11 @@ func stats_for(hero_id: StringName) -> EquipStats:
 		stats.attack += floori(gained * hero.attack_growth)
 		stats.defense += floori(gained * hero.defense_growth)
 		stats.max_hp += floori(gained * hero.hp_growth)
+	return stats
+
+
+func stats_for(hero_id: StringName) -> EquipStats:
+	var stats := growth_for(hero_id)
 	stats.add(get_item(weapons.get(hero_id, &"")))
 	for slot_key in SHARED_SLOTS:
 		stats.add(get_item(gear.get(slot_key, &"")))
@@ -383,10 +389,11 @@ func _add_xp(hero_id: StringName, amount: int) -> void:
 		xp[hero_id] -= xp_to_next(get_level(hero_id))
 		var old_max := max_hp_of(hero_id)
 		levels[hero_id] = get_level(hero_id) + 1
-		# The new max HP comes with the HP to fill it.
-		_hp[hero_id] = get_hp(hero_id) + (max_hp_of(hero_id) - old_max)
+		# The new max HP comes with the HP to fill it, but a fallen hero stays down.
+		if get_hp(hero_id) > 0:
+			_hp[hero_id] = get_hp(hero_id) + (max_hp_of(hero_id) - old_max)
 		leveled_up.emit(hero_id, levels[hero_id])
-		hp_changed.emit(hero_id, _hp[hero_id], max_hp_of(hero_id))
+		hp_changed.emit(hero_id, get_hp(hero_id), max_hp_of(hero_id))
 		equipment_changed.emit()
 	if get_level(hero_id) >= LEVEL_CAP:
 		xp[hero_id] = 0
