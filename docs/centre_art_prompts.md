@@ -1,24 +1,76 @@
-# City Centre art prompts (Nano Banana)
+# City Centre art still to make
 
-What the City Centre still needs from you. The ward is playable now with stand-ins, so you can do these in any order and each one drops in on its own.
+Only what is missing. Checked against the game on 23 December 2026: every person, enemy and set piece in the ward is either painted or on this list. The ward is playable now with stand-ins, so do these in any order. What's finished is in [centre_art_done.md](centre_art_done.md).
 
-**Start with these**, because they carry the story or are on screen the most: **Chiyo**, then the first few of the **crowd**.
+**38 pictures to make: 31 people, 1 enemy (2 sheets) and 5 for the set.** Start with Chiyo, who carries the story, then the tall screens and the first few of the crowd.
 
-| Who | Sheets | Stand-in today |
+### People (31, one sheet each)
+
+| Done | Who | Save as |
 |---|---|---|
-| Chiyo, young Chiyo, Sakura as a child | 3 | simple drawn figures (`tools/make_centre_people.py`) |
-| Twelve passers-by | 12 small ones | the same |
-| Sixteen people with something to say | 16 small ones | the same |
-| The clinic cradle | 1 picture | drawn by `tools/make_centre_textures.py` |
+| [ ] | Chiyo | `art_source/npcs/centre_chiyo/centre_chiyo.png` |
+| [ ] | Chiyo, eleven years ago | `art_source/npcs/centre_chiyo_young/centre_chiyo_young.png` |
+| [ ] | Sakura as a child | `art_source/npcs/centre_sakura_child/centre_sakura_child.png` |
+| [ ] | Rei, the Back Lanes | `art_source/npcs/centre_rei/centre_rei.png` |
+| [ ] | Juno, Hikari Crossing | `art_source/npcs/centre_juno/centre_juno.png` |
+| [ ] | Miki, Silver Arcade | `art_source/npcs/centre_miki/centre_miki.png` |
+| [ ] | Mr. Arisugawa, Skyline Gardens | `art_source/npcs/centre_arisugawa/centre_arisugawa.png` |
+| [ ] | Haruto, Meridian Station | `art_source/npcs/centre_haruto/centre_haruto.png` |
+| [ ] | Joss Arlen, bed four, Recovery | `art_source/npcs/centre_joss/centre_joss.png` |
+| [ ] | The receptionist, clinic lobby | `art_source/npcs/centre_receptionist/centre_receptionist.png` |
+| [ ] | The guard, clinic lobby | `art_source/npcs/centre_guard/centre_guard.png` |
+| [ ] | The pawnbroker, Back Lanes | `art_source/npcs/centre_broker/centre_broker.png` |
+| [ ] | A guest, Skyline Gardens | `art_source/npcs/centre_guest/centre_guest.png` |
+| [ ] | Nozomi, the Interchange | `art_source/npcs/centre_nozomi/centre_nozomi.png` |
+| [ ] | Gran, the Interchange | `art_source/npcs/centre_nozomi_gran/centre_nozomi_gran.png` |
+| [ ] | Kit, Dead Air | `art_source/npcs/centre_kit/centre_kit.png` |
+| [ ] | Stallholder in a mustard cap, the Night Market | `art_source/npcs/centre_stall_1/centre_stall_1.png` |
+| [ ] | Stallholder with lilac hair, the Night Market | `art_source/npcs/centre_stall_2/centre_stall_2.png` |
+| [ ] | A waiter, Skyline Gardens | `art_source/npcs/centre_waiter/centre_waiter.png` |
+| [ ] | Passer-by: young woman | `art_source/npcs/centre_crowd_01/centre_crowd_01.png` |
+| [ ] | Passer-by: office worker | `art_source/npcs/centre_crowd_02/centre_crowd_02.png` |
+| [ ] | Passer-by: person in a cream coat and red scarf | `art_source/npcs/centre_crowd_03/centre_crowd_03.png` |
+| [ ] | Passer-by: student | `art_source/npcs/centre_crowd_04/centre_crowd_04.png` |
+| [ ] | Passer-by: person with a lilac bob | `art_source/npcs/centre_crowd_05/centre_crowd_05.png` |
+| [ ] | Passer-by: man in his seventies | `art_source/npcs/centre_crowd_06/centre_crowd_06.png` |
+| [ ] | Passer-by: delivery rider | `art_source/npcs/centre_crowd_07/centre_crowd_07.png` |
+| [ ] | Passer-by: doctor off shift | `art_source/npcs/centre_crowd_08/centre_crowd_08.png` |
+| [ ] | Passer-by: broad man | `art_source/npcs/centre_crowd_09/centre_crowd_09.png` |
+| [ ] | Passer-by: person in a pink evening dress | `art_source/npcs/centre_crowd_10/centre_crowd_10.png` |
+| [ ] | Passer-by: tall security-firm manager | `art_source/npcs/centre_crowd_11/centre_crowd_11.png` |
+| [ ] | Passer-by: school student | `art_source/npcs/centre_crowd_12/centre_crowd_12.png` |
 
-The buildings, lifts and gondola are 3D and need nothing.
+### Enemy (1, two sheets)
 
-## How to run them
+| Done | Who | Save as |
+|---|---|---|
+| [ ] | Rail-lancer, sheet 1 | `art_source/enemies/rail_lancer/rail_lancer_01.png` |
+| [ ] | Rail-lancer, sheet 2 | `art_source/enemies/rail_lancer/rail_lancer_02_reactions.png` |
 
-1. Attach your finished Renji sheet 1, for pixel size only. For a second sheet of the same person attach **their finished sheet 1** too.
+The rail-lancer is shared with Ward-7, and two of them are up here (the High Platform and the watching room). The prompt is in the [Ward-7 list](https://github.com/daigonstar/bheroes/blob/main/docs/ward7_art_prompts.md). The troopers, riot troopers, bruiser and drones already have finished art.
+
+### The set (5 pictures)
+
+| Done | Picture | Save as |
+|---|---|---|
+| [ ] | The clinic cradle | `art_source/tilesets/centre/cradle.png` |
+| [ ] | Sheet 6: four tall street screens | `art_source/tilesets/centre/tall_screens_sheet.png` |
+| [ ] | Sheet 7: three back doors, the train, the ticket gates | `art_source/tilesets/centre/doors_train_sheet.png` |
+| [ ] | Sheet 8: six walls and floors | `art_source/tilesets/centre/surfaces_2_sheet.png` |
+| [ ] | The night sky | `art_source/tilesets/centre/sky.png` |
+
+**Nothing needed for:** the name signs and hanging shop signs (they are only words, written by a script in the game's own fonts), or the buildings, lifts and gondola, which are 3D.
+
+---
+
+## How to run the people
+
+1. Attach your finished Renji sheet 1, for pixel size only.
 2. Paste the **Style block**, then the person's block.
-3. Save the PNG in the person's folder, which is already there with its `manifest.json`: `art_source/npcs/<id>/<id>.png`.
+3. Save the PNG in the person's folder, which is already there with its `manifest.json`.
 4. Pack: `python3 tools/pack_hero_sheets.py art_source/npcs/<id>/manifest.json`. The game uses it straight away, and the stand-in script leaves packed people alone.
+
+The heights below are sizes in the game. **Draw them at least three times that tall**, so a 72 px person is 216 px or more on the sheet. Smaller drawings look soft.
 
 Names, ages and looks are my suggestion. Change the CHARACTER line if you see someone differently.
 
@@ -33,6 +85,7 @@ BACKGROUND AND TECHNICAL RULES:
 - Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
 - Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
 - Limited palette of about 32 colours, clean city-night colours: charcoal, navy, cream and off-white cloth with small bright accents, cool blue-white rim highlights. Glowing parts use ONE accent per character as named in the character block.
+- Draw big: a standing adult is at least 216 pixels tall on the sheet, and a child about 150.
 - Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row (airborne frames sit above it).
 - Generous empty space between every sprite and every row: no weapon, limb, cable or effect touches a neighbouring frame or the canvas edge.
 - Smooth animation: each row is a continuous sequence where every frame is a small, even step from the one before (anticipation, contact, follow-through), and looping rows end one step before frame 1.
@@ -40,49 +93,6 @@ BACKGROUND AND TECHNICAL RULES:
 - Body only: small sparks on a weapon are fine, but no large explosions, shockwaves, dust clouds or screen effects (the game draws those).
 - SOLO character only: never draw an opponent, target, hero or duplicate.
 - No grid lines, ground shadows, text, numbers, labels or UI.
-```
-
----
-
-## Director Shirane (`clinic_director`, 76 px, boss): done
-
-Robb drew all four on 23 December 2026, and they are in the fight. To change one, save it over the sheet of the same name in `art_source/enemies/clinic_director/originals/`, then run `python3 tools/clean_director_sheets.py` and `python3 tools/pack_hero_sheets.py art_source/enemies/clinic_director/manifest.json`.
-
-```text
-CHARACTER: Director Shirane, who runs a private clinic and sincerely believes in it. A tall woman in her fifties, upright and tidy, silver-black hair pinned in a flat, exact bun, tired kind eyes, no smile. A spotless floor-length white medical coat over a slim, pale grey powered brace that covers the legs, spine and right arm, with thin violet light lines running along it. In the right hand a long white stun baton with a violet tip; on the left forearm a folded, see-through hexagonal shield projector. Nothing about her is dirty or torn. Accent colour: violet (brace lines, baton tip, shield).
-```
-
-**Sheet 1** (`clinic_director_01.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (23 sprites), left to right:
-Row 1 - idle, looping (6): standing straight, baton held low behind the back like a ward sister on her rounds, slow breathing.
-Row 2 - walk, looping (8): unhurried, even walk, coat hem swaying.
-Row 3 - guard, looping (4): left forearm raised, small shield projector lit.
-Row 4 - baton_1 (5): 1 baton drawn back level with the shoulder (anticipation), 2-3 one short, exact horizontal strike, 4-5 baton returned to her side.
-```
-
-**Sheet 2** (`clinic_director_02.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (27 sprites), left to right:
-Row 1 - baton_3 (7): 1 baton low behind the hip, knees bent (anticipation), 2-4 a rising two-handed strike with a thin violet arc, 5-7 straightens her coat as she recovers.
-Row 2 - shield_bash (6): 1 crouched, forearm shield up in front of her (anticipation), 2-4 a long gliding rush behind the shield, coat streaming, 5-6 stops upright.
-Row 3 - shock_slam (8): 1-2 baton raised overhead in both hands, tip bright (anticipation, very clear), 3-4 driven straight down into the floor, 5-8 kneeling, then rising.
-Row 4 - sidearm (6): 1 right arm brace opens at the wrist (anticipation), 2-5 arm level, three small needle-thin shots with tiny recoil, 6 arm lowers.
-```
-
-**Sheet 3** (`clinic_director_03.png`)
-```text
-EXACT LAYOUT: 1 HORIZONTAL ROW (8 sprites), left to right:
-Row 1 - overcharge (8): 1-3 she reaches up, takes hold of a hanging violet cable and sets it into the socket at the back of her own neck, calm, eyes open; 4-6 head tips back, brace lines flare bright violet, coat lifts; 7-8 stands straight again, eyes violet.
-```
-
-**Sheet 4** (`clinic_director_04_reactions.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (14 sprites), left to right:
-Row 1 - hurt (2): struck in the side, then a hunched flinch.
-Row 2 - stagger, looping (5): down on one knee, shield flickering out, one hand on the floor.
-Row 3 - launched, looping (2): knocked into the air, coat open, limbs loose.
-Row 4 - ko (5): sinks to her knees, baton rolls from her hand, sits back against nothing with her head down, still breathing. She is beaten, not dead.
 ```
 
 ---
@@ -199,11 +209,11 @@ Draw no stall, counter, wall or floor.
 
 ---
 
-## Screens, shops, signs and surfaces
+## The set
 
-These are the pictures on the 3D set. Each one in the game is a PNG in `assets/textures/centre/`.
+Send me these when they're painted: each needs a small slicing script before the game can use it, like the earlier sheets did.
 
-### One piece to redraw: the clinic cradle
+### The clinic cradle
 
 The first drawing was a baby in a hospital incubator. Everyone in these is a grown adult, one of them in the ward's saddest scene, so the simple stand-in is still in the game. Send this one on its own.
 
@@ -213,48 +223,42 @@ Create one 32-bit era pixel-art PROP for a cyberpunk city clinic (PlayStation 1 
 A long, low white medical pod, 2 metres long and about waist high, like a sleek hospital bed, not an incubator. A GROWN ADULT with dark hair lies flat on their back inside it, head on the left, feet reaching the right end, asleep under a pale sheet with the shoulders showing. The head is small next to the long body. A low curved clear hood over the whole length, a pale blue stripe along the side, a small green status light, short solid legs, no wheels. The whole pod is about twice as wide as it is tall.
 ```
 
-### Sheets 1 to 4: screens, shopfronts, props and gardens (done)
+### Sheet 6: tall street screens
 
-Robb painted all four on 23 December 2026. They are `screens_sheet.png`, `shopfronts_sheet.png`, `props_sheet.png` and `gardens_sheet.png` in `art_source/tilesets/centre/`, and `tools/slice_centre_props.py` cuts them up. What it changes on the way:
-
-- The words on the screens are added by the script, in the game's own fonts.
-- Voss's hair is darkened to charcoal streaked with silver, to match his portrait in `references/lodestone-beacon/games/portraits/voss.png`.
-- The ground line under the shopfronts is cut off, and so is the red brick behind the posters.
-- The clinic doors are saved twice: `clinic_doors`, and `glass_doors` without the crosses, for the arcade and the gardens.
-- The reception desk is one end of the painted desk and its mirror image, without the room behind it.
-
-To change a piece, repaint it on its sheet and run `python3 tools/slice_centre_props.py` (needs `pip install pillow numpy scipy`). If you change a piece's size in that script, rebuild the 3D too: [the ward's guide](dev/city-centre.md) says how.
-
-Still stand-ins: the tall signs, the name signs, the back doors, the train, the cradle.
-
-### Sheet 5: surfaces (done)
-
-Painted and in the game since 23 December. The sheet is
-`art_source/tilesets/centre/surfaces_sheet.png`, sliced by
-`tools/slice_centre_surfaces.py`. To change one, repaint it on the sheet and run
-the script again. If a tile looks too bright under the lamps, lower its level in
-the script.
-
-| File | Pixels |
-|---|---|
-| `tower_blue.png` | 96 x 108 |
-| `tower_violet.png` | 96 x 108 |
-| `tower_white.png` | 128 x 108 |
-| `pale_stone.png` | 96 x 64 |
-| `light_paving.png` | 64 x 64 |
-| `wet_road.png` | 128 x 96 |
-| `clinic_tile.png` | 64 x 64 |
-| `clinic_floor.png` | 64 x 32 |
-| `ward_panel.png` | 64 x 64 |
-| `loom_weave.png` | 96 x 96 |
-| `back_brick.png` | 64 x 48 |
-| `station_tile.png` | 64 x 64 |
+Attach `references/lodestone-beacon/games/portraits/voss.png` for Voss's face. The words (HE SEES US ALL, NIGHT MODE, ZAP NOODLE, LIVE TONIGHT) are added afterwards.
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a rich cyberpunk city centre and a private clinic (PlayStation 1 / Sega Saturn era). Flat, straight-on views, evenly lit, no perspective, no cast light, no text. One consistent chunky pixel size, hard edges, clean and well kept, never rusty. Every tile repeats seamlessly on all four edges.
+Create a 16:9 sheet of 32-bit era pixel-art VERTICAL VIDEO SCREENS for a rich cyberpunk city centre at night (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast shadows. One consistent chunky pixel size, hard edges, no soft glow. No words, letters or numbers anywhere.
 
-EXACT LAYOUT: 3 ROWS of 4 tiles with clear transparent gaps:
-Row 1: blue glass tower wall with lit and dark office windows (tower_blue); the same in violet glass (tower_violet); white-framed tower wall with a band of windows (tower_white); smooth pale stone panels (pale_stone).
-Row 2: light square paving (light_paving); wet dark road with neon reflections (wet_road); white clinic wall tile with fine grey joints (clinic_tile); pale polished clinic floor strips (clinic_floor).
-Row 3: dark violet-grey machine room panels (ward_panel); a black wall woven with thin violet glowing threads like a loom (loom_weave); dark blue-violet brick (back_brick); old cream and blue underground station tile with a red line (station_tile).
+Transparent background. EXACT LAYOUT: 1 ROW of 4 tall screens of identical size with clear gaps between them. Each is about 3 times as tall as it is wide, with a thin dark frame. Keep the picture in the top half and leave the bottom half a plain colour fade with nothing on it.
+1 (tall_voss): the man from the attached portrait, charcoal hair streaked with silver, dark high collar, calm and kindly, looking slightly down at us, on deep violet fading to pink.
+2 (tall_neon): a sleek pair of dark glasses with cyan light rings, on navy fading to cyan.
+3 (tall_volt): a steaming cup of noodles struck by a cartoon lightning bolt, on orange fading to yellow.
+4 (tall_music): a singer in silhouette at a microphone with sound waves behind, on hot pink fading to violet.
+```
+
+### Sheet 7: back doors, train and ticket gates
+
+```text
+Create a 16:9 sheet of 32-bit era pixel-art DOORS AND STATION PIECES for a rich cyberpunk city centre at night (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast shadows. One consistent chunky pixel size, hard edges, no soft glow. No words, letters or numbers anywhere.
+
+Transparent background, clear gaps between pieces. EXACT LAYOUT: 2 ROWS.
+Row 1 - three closed single doors of identical size, each 3 wide to 5 tall, flat bottom edge: a blue-grey steel service door with a small lit yellow window (door_service); a dark reddish-brown panelled wooden door with a brass handle (door_wood); a clean pale grey clinic ward door with a pale blue window (door_ward).
+Row 2 - one long side view of part of a parked commuter train, a little more than twice as wide as tall: cream-grey body, one orange stripe, two warm lit windows and two pairs of doors, left and right ends cut straight so copies join into a longer train (train_side); a row of four waist-high steel ticket gates with small red lights and closed red barriers, about 5 wide to 2 tall (turnstiles).
+```
+
+### Sheet 8: walls and floors
+
+```text
+Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a rich cyberpunk city centre at night (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast shadows. One consistent chunky pixel size, hard edges, no soft glow. No words, letters or numbers anywhere.
+
+Fully opaque tiles with clear transparent gaps between them. Every tile repeats seamlessly on all four edges. EXACT LAYOUT: 2 ROWS of 3 tiles.
+Row 1: deep violet games arcade wall with small scattered neon shapes in pink, cyan and yellow, square (arcade_wall); dark plum arcade carpet with looping pink and cyan curves, 2 wide to 1 tall (carpet); dark wine-red panelled ballroom wall with thin gold rails, 2 wide to 3 tall (gala_wall).
+Row 2: polished mauve-grey marble with fine darker veins, 2 wide to 1 tall (marble); riveted grey steel quarantine barrier with a yellow and black hazard strip along the bottom, square (quarantine_wall); a pedestrian crossing seen from above, one worn off-white stripe on the left half and dark wet road on the right half, 5 wide to 8 tall (zebra).
+```
+
+### The night sky
+
+```text
+Create a 2:1 wide 32-bit era pixel-art NIGHT SKY PANORAMA for a rich cyberpunk city centre (PlayStation 1 / Sega Saturn era), at the largest resolution available. The left and right edges must join seamlessly. Top half: deep navy with a few small stars, falling through violet to layered purple and pink clouds lit from below by the city. A thin band of warm peach light sits exactly on the middle line. Bottom half: plain dark violet, fading darker, with nothing in it. One consistent chunky pixel size, hard edges, no soft blur. No buildings, no moon, no words.
 ```

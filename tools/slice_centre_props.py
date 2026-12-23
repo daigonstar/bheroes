@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Slice Robb's four City Centre sheets of cards: screens, shopfronts, props, gardens.
 
-The sheets are in art_source/tilesets/centre/ (docs/centre_art_prompts.md, sheets
+The sheets are in art_source/tilesets/centre/ (docs/centre_art_done.md, sheets
 1 to 4). Each piece is cut out, cleaned of the loose specks round it, scaled down
 to game size and saved over the stand-in of the same name in assets/textures/centre/.
 

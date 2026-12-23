@@ -2,7 +2,7 @@
 """Slice Robb's City Centre surfaces sheet into the ward's tiling textures.
 
 The sheet, art_source/tilesets/centre/surfaces_sheet.png, holds twelve tiles
-(docs/centre_art_prompts.md, sheet 5), drawn at about 4.6 sheet pixels to one
+(docs/centre_art_done.md, sheet 5), drawn at about 4.6 sheet pixels to one
 art pixel. Each one is trimmed of its rough edge, scaled down to 96 art pixels
 and saved over the stand-in of the same name in assets/textures/centre/.
 

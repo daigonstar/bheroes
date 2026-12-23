@@ -175,10 +175,9 @@ build scripts, floor tops use the darker `FOOTING` colour for that reason.
 
 ## Still to make
 
-- Art: every person is a simple stand-in from `tools/make_centre_people.py`, and
-  the signs, back doors, train and clinic cradle come from
-  `tools/make_centre_textures.py`. The walls, floors and towers are Robb's,
-  sliced by `tools/slice_centre_surfaces.py`, and so are the screens, shopfronts,
-  machines and garden pieces, sliced by `tools/slice_centre_props.py`.
-  Prompts: [centre_art_prompts.md](../centre_art_prompts.md).
+- Art: 31 people, the rail-lancer and 5 pictures for the set. The full list, with
+  prompts, is [centre_art_prompts.md](../centre_art_prompts.md). Until then the
+  people come from `tools/make_centre_people.py` and the set pieces from
+  `tools/make_centre_textures.py`. What Robb has painted, and how to change it,
+  is in [centre_art_done.md](../centre_art_done.md).
 - Music: all thirteen tracks. Prompts: [centre_music_prompts.md](../centre_music_prompts.md).
