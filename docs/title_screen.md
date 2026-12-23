@@ -12,7 +12,7 @@ The title and logo appear first. Selecting **New Game** starts a four-panel comi
 - **The Beacon:** a tower behind the skyline with a searchlight that sweeps the clouds. It's a 3D cone with an additive shader (`shaders/beacon_beam.gdshader`), so it stays in place as the camera moves.
 - **Foreground (2D):** Robb's rooftop art with Renji (`assets/ui/title_foreground.png`), drawn 80 px left of centre so he stands clear of the menu. Without that file, a placeholder roof and Renji silhouette are drawn instead.
 - **Logo:** Robb's neon logo (`assets/ui/title_logo.png`, 300 x 98) fades in, with the dead "O" tube. Without that file, a text logo is drawn: "BEACON" lights up letter by letter like a neon sign, then "HEROES" and "SEASON ONE" fade in. One letter flickers now and then afterwards. Any button skips the intro.
-- **Press start**, then the menu: New Game, Continue (greyed out until there is a save system), Options, Quit.
+- **Press start**, then the menu: New Game, Continue (greyed out until there is a save; see [saving](dev/saving.md)), Options, Quit.
 - **Options:** fullscreen, music volume, sound volume. Saved to `user://settings.cfg` by the new `Settings` autoload, which also creates the `Music` and `SFX` audio buses.
 - **Button prompts** in the corner switch between keyboard keys and controller buttons depending on what you last pressed.
 

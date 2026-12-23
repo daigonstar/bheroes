@@ -13,6 +13,8 @@ config_version=5
 config/name="Beacon Heroes"
 config/description="Story-driven action Metroidvania. Prototype: Cinder Ward blockout and Renji test room."
 config/version="0.1.0-prototype"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="BeaconHeroes"
 run/main_scene="res://scenes/ui/title_screen.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -20,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Party="*res://scripts/heroes/party.gd"
+Saves="*res://scripts/core/saves.gd"
 GameFeel="*res://scripts/core/game_feel.gd"
 Settings="*res://scripts/core/settings.gd"
 Sfx="*res://scripts/core/sfx.gd"

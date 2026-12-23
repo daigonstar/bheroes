@@ -73,6 +73,14 @@ func reset_fight() -> void:
 	fight_reset.emit()
 
 
+## Skip the fight: the arena open and the boss gone. For a save where it's
+## already done, and for tests. A fight that leaves something behind (Cinder
+## Ward's van) adds it in its own version.
+func mark_beaten() -> void:
+	reset_fight()
+	phase = 3
+
+
 # --- For each fight to fill in --------------------------------------------
 
 ## The hero crossed the line: bring in the boss.

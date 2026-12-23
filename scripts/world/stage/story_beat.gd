@@ -26,9 +26,14 @@ func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or done:
 		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as Node2D
-	if hero and hero.global_position.x >= global_position.x and absf(hero.global_position.y - global_position.y) < y_range \
-			and (x_range <= 0.0 or hero.global_position.x < global_position.x + x_range):
+	if hero and reached_from(hero.global_position):
 		play()
+
+
+## Would a hero standing here set it off?
+func reached_from(at: Vector2) -> bool:
+	return at.x >= global_position.x and absf(at.y - global_position.y) < y_range \
+			and (x_range <= 0.0 or at.x < global_position.x + x_range)
 
 
 func play() -> void:
