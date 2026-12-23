@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_plate_joss"
+title = "Nameplate: JOSS"
+ward = &"dock19"
+kind = 2
+set_name = "Lost memories"
+body = "Under the name, much smaller: and WICK, who held the bolts."
+color = Color(0.6, 0.9, 1.0, 1)

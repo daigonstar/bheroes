@@ -1,0 +1,296 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/moving_platform.gd" id="mover"]
+[ext_resource type="PackedScene" path="res://assets/3d/dock19/light_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="HarbourLight" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/dock19_light/layout.json"
+blender_script = "res://tools/blender/build_dock19_light.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -1200)
+script = ExtResource("solid")
+size = Vector2(64, 1310)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1800, -1200)
+script = ExtResource("solid")
+size = Vector2(64, 1310)
+kind = "wall"
+
+[node name="Breakwater" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(1800, 200)
+kind = "breakwater"
+
+[node name="Tier1" type="StaticBody2D" parent="Level"]
+position = Vector2(960, -54)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier2" type="StaticBody2D" parent="Level"]
+position = Vector2(1175, -108)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier3" type="StaticBody2D" parent="Level"]
+position = Vector2(1390, -162)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier4" type="StaticBody2D" parent="Level"]
+position = Vector2(1175, -216)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier5" type="StaticBody2D" parent="Level"]
+position = Vector2(960, -270)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="SpareLedge" type="StaticBody2D" parent="Level"]
+position = Vector2(600, -430)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "ledge_stone"
+
+[node name="Tier6" type="StaticBody2D" parent="Level"]
+position = Vector2(960, -540)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier7" type="StaticBody2D" parent="Level"]
+position = Vector2(1175, -594)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier8" type="StaticBody2D" parent="Level"]
+position = Vector2(1390, -648)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier9" type="StaticBody2D" parent="Level"]
+position = Vector2(1175, -702)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Tier10" type="StaticBody2D" parent="Level"]
+position = Vector2(960, -756)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "light_tier"
+
+[node name="Gallery" type="StaticBody2D" parent="Level"]
+position = Vector2(1175, -810)
+script = ExtResource("solid")
+size = Vector2(420, 8)
+one_way = true
+kind = "light_gallery"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="BreakSamurai" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(560, 0)
+aegis_max = 24
+
+[node name="LightDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1260, -330)
+
+[node name="LightLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(1470, -162)
+range_max = 300.0
+
+[node name="LightDrone2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1300, -740)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1500, -648)
+item_id = &"ember_tonic"
+
+[node name="Draught" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1700, 0)
+item_id = &"phase_draught"
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Agda" type="Node2D" parent="People"]
+position = Vector2(800, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_agda"
+depth = 0.8
+tint = Color(0.9, 0.86, 0.8, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_c"
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -1080)
+script = ExtResource("area")
+title = "THE HARBOUR LIGHT"
+subtitle = "Ordered dark"
+size = Vector2(1800, 1190)
+ambient = Color(0.82, 0.84, 0.94, 1)
+rain = true
+music = &"dock19_light"
+
+[node name="LightStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(210, 0)
+script = ExtResource("cp")
+
+[node name="LightFoot" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(920, 0)
+script = ExtResource("cp")
+
+[node name="LightMid" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1040, -270)
+script = ExtResource("cp")
+
+[node name="LightHigh" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1040, -540)
+script = ExtResource("cp")
+
+[node name="LightTop" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1300, -810)
+script = ExtResource("cp")
+
+[node name="BreakDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(170, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../HarbourRow/Stage/Doors/BreakwaterDoor")
+label = "HARBOUR ROW"
+style = "door"
+
+[node name="CableDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1230, -810)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/CabCable")
+label = "DOWN THE CABLE TO CRANE FOUR"
+style = "hatch"
+
+[node name="LoreKeepersLog" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1100, -756)
+script = ExtResource("lore")
+lore_id = &"dock19_keepers_log"
+
+[node name="LoreLensCard" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1560, -810)
+script = ExtResource("lore")
+lore_id = &"dock19_lens_card"
+
+[node name="TallyLight" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1750, 0)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_tally_light"
+
+[node name="CoreLedge" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(650, -430)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_core_ledge"
+
+[node name="AgdaFlask" type="Area2D" parent="Stage/Quests"]
+position = Vector2(770, 0)
+script = ExtResource("switch")
+mark_id = &"dock19_flask_light"
+needs = Array[StringName]([&"dock19_kettle_asked"])
+prompt = "AGDA"
+style = "none"
+not_yet = PackedStringArray("AGDA: I'm told to keep it dark, so I'm keeping it dark. I'm also told to go home. One thing at a time.")
+lines = PackedStringArray("AGDA: Is that soup? From him? ...Tell him please. I mean thank you. Tell him thank you.", "AGDA: I can't light that lamp. I was ordered not to. I can't stop you tripping over the switch, though.")
+
+[node name="GreatLight" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1420, -810)
+script = ExtResource("switch")
+mark_id = &"dock19_great_light"
+prompt = "LIGHT THE GREAT LAMP"
+style = "valve"
+sound = &"ember_full"
+lines = PackedStringArray("SAKURA: Whoa. You can see the whole harbour.", "RENJI: And it can see us. Good.")
+
+[node name="Light" type="Node2D" parent="Stage/Story"]
+position = Vector2(260, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: A lighthouse with the light off.", "RENJI: So nobody comes in close enough to look.")
+x_range = 500.0
+y_range = 100.0
+
+[node name="ClockworkLift" type="AnimatableBody2D" parent="Stage/Platforms"]
+position = Vector2(800, -280)
+script = ExtResource("mover")
+size = Vector2(110, 12)
+travel = Vector2(0, -264)
+travel_time = 3.0
+style = "hoist"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7")

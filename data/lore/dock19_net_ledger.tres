@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_net_ledger"
+title = "The Net Loft Ledger"
+location = "Harbour Row"
+category = "Ledger"
+body = "We lend nets, coats and money. We write down the nets and the coats. The last page is a list of flats with nobody in them, and who is watering whose plants."
+accent = Color(1.0, 0.82, 0.54, 1)

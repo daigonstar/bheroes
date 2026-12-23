@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find the four brass nameplates in the Drydock"
+needs = Array[StringName]([&"dock19_plate_bram", &"dock19_plate_inga", &"dock19_plate_joss", &"dock19_plate_sefa"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Clear the loaders off the dock floor"
+needs = Array[StringName]([&"dock19_drydock_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_hull_names"
+title = "Names On The Hull"
+ward = &"dock19"
+giver = "Sefa, a shipwright"
+place = "The Drydock"
+summary = "The Glad Tiding's builders bolted their names to the hull. Archon's loaders pulled the plates off for scrap."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"tide_cutter"
+reward_credits = 140
+reward_xp = 180
+ending = "Four names are back on the Glad Tiding, on the inside this time. Sefa says she'll sail with a galley and portholes or not at all."

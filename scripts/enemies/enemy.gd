@@ -161,7 +161,7 @@ func _run_state(delta: float) -> void:
 			if current_move.hitbox.has_area():
 				_do_hits(current_move)
 			_active_tick(current_move, delta)
-			if _state_time >= current_move.active:
+			if state == State.ATTACK and _state_time >= current_move.active:  # the move may have ended itself
 				_debug_rect = Rect2()
 				_enter(State.RECOVER)
 				_move_ended(current_move)

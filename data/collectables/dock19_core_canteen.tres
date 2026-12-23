@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_core_canteen"
+title = "Kettle core"
+ward = &"dock19"
+kind = 1
+set_name = "Ember Cores"
+body = "It kept the canteen's kettle hot for eleven years. Marek says take it, he has a spare."
+color = Color(1.0, 0.5, 0.24, 1)

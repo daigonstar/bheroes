@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stevedore_coat"
+display_name = "Stevedore's Coat"
+description = "Waxed canvas with a steel hook still in the pocket. Keeps out rain, wind and most knives."
+slot = 1
+icon_color = Color(0.78, 0.6, 0.35, 1)
+defense = 6
+max_hp = 20

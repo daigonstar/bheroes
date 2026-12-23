@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_gate_order"
+title = "Harbour Closure 19-C"
+location = "Harbour Gate"
+category = "Posted Notice"
+body = "DOCK 19 IS CLOSED FOR PUBLIC HEALTH REASONS. Workers with fever, confusion or missing time must report to the Quarantine Sheds. Transport to a Cure Clinic is free. Family may not travel with patients. Somebody has written under it: they came back for the fit ones too."
+accent = Color(1.0, 0.69, 0.44, 1)

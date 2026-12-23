@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Light the three lamps along Harbour Row"
+needs = Array[StringName]([&"dock19_lamp_1", &"dock19_lamp_2", &"dock19_lamp_3"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Light the great lamp at the top of the Harbour Light"
+needs = Array[StringName]([&"dock19_great_light"])
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_evening_boat"
+title = "The Evening Boat"
+ward = &"dock19"
+giver = "Tove, the lamplighter"
+place = "Harbour Row"
+summary = "Nell has waited at the boat shelter for forty-one evenings. Tove thinks she's waiting for the lights as much as for the boat."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"breakwater_hood"
+reward_credits = 120
+reward_xp = 160
+ending = "The harbour light is on again and Nell has gone indoors. Tove has rubbed out the pencil lines on the timetable."

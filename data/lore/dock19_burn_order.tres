@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_burn_order"
+title = "Instruction To Burners"
+location = "Burning Quay"
+category = "Syndicate Order"
+body = "When the barge has cast off, burn the paper, the sheds and the tally books. Do not burn the barge. The barge is paid for. If a man in a red jacket turns up again, burn him first."
+accent = Color(1.0, 0.48, 0.29, 1)

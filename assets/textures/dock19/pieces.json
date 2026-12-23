@@ -1,0 +1,200 @@
+{
+ "berth": {
+  "size": [
+   112,
+   112
+  ]
+ },
+ "boat": {
+  "size": [
+   240,
+   96
+  ]
+ },
+ "bollard": {
+  "size": [
+   40,
+   40
+  ]
+ },
+ "cargo": {
+  "size": [
+   112,
+   72
+  ]
+ },
+ "container_blue": {
+  "size": [
+   128,
+   104
+  ]
+ },
+ "container_green": {
+  "size": [
+   128,
+   104
+  ]
+ },
+ "container_orange": {
+  "size": [
+   128,
+   104
+  ]
+ },
+ "core_rack": {
+  "size": [
+   104,
+   88
+  ]
+ },
+ "deck_plate": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "fish_rack": {
+  "size": [
+   120,
+   80
+  ]
+ },
+ "flood_head": {
+  "size": [
+   80,
+   48
+  ]
+ },
+ "hull_black": {
+  "size": [
+   192,
+   128
+  ]
+ },
+ "hull_inside": {
+  "size": [
+   192,
+   128
+  ]
+ },
+ "hull_red": {
+  "size": [
+   192,
+   128
+  ]
+ },
+ "lifebelt": {
+  "size": [
+   40,
+   40
+  ]
+ },
+ "light_red": {
+  "size": [
+   192,
+   96
+  ]
+ },
+ "light_white": {
+  "size": [
+   192,
+   96
+  ]
+ },
+ "loft_front": {
+  "size": [
+   192,
+   160
+  ]
+ },
+ "nets": {
+  "size": [
+   192,
+   104
+  ]
+ },
+ "porthole": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "quay_face": {
+  "size": [
+   192,
+   128
+  ]
+ },
+ "quay_slab": {
+  "size": [
+   256,
+   256
+  ]
+ },
+ "shed_floor": {
+  "size": [
+   128,
+   128
+  ]
+ },
+ "shed_wall": {
+  "size": [
+   128,
+   160
+  ]
+ },
+ "sign_canteen": {
+  "size": [
+   88,
+   88
+  ]
+ },
+ "sign_cure": {
+  "size": [
+   112,
+   144
+  ]
+ },
+ "sign_dock19": {
+  "size": [
+   240,
+   64
+  ]
+ },
+ "sign_hold1": {
+  "size": [
+   158,
+   50
+  ]
+ },
+ "sign_hold2": {
+  "size": [
+   158,
+   50
+  ]
+ },
+ "sign_meridian": {
+  "size": [
+   210,
+   54
+  ]
+ },
+ "timber": {
+  "size": [
+   192,
+   96
+  ]
+ },
+ "tyre": {
+  "size": [
+   44,
+   52
+  ]
+ },
+ "water": {
+  "size": [
+   256,
+   192
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "loader_mech",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/stage1_boss_enforcer.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 172,
+  "cell_h": 108,
+  "anchor_x": 78,
+  "anchor_y": 106,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "swing": {
+      "row": 2,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "stomp": {
+      "row": 3,
+      "frames": 3,
+      "fps": 8,
+      "loop": false
+    },
+    "haul_windup": {
+      "row": 4,
+      "frames": 1,
+      "fps": 8,
+      "loop": true
+    },
+    "haul": {
+      "row": 5,
+      "frames": 2,
+      "fps": 12,
+      "loop": true
+    },
+    "hurt": {
+      "row": 6,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 7,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 8,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

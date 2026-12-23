@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_tally_hold"
+title = "Tally left in a bunk"
+ward = &"dock19"
+kind = 0
+set_name = "Dockers' tallies"
+body = "Pushed deep into the seam of a mattress where only the next person would find it."
+color = Color(1.0, 0.81, 0.48, 1)

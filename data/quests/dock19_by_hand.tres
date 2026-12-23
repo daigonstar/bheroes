@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Look in Joss's locker in the Drydock"
+needs = Array[StringName]([&"dock19_joss_locker"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Check the cab of Crane Four"
+needs = Array[StringName]([&"dock19_joss_cab"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Find Joss in the Quarantine Sheds' register"
+needs = Array[StringName]([&"wick_father_shipped"])
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_by_hand"
+title = "By Hand"
+ward = &"dock19"
+giver = "Bram, a docker"
+place = "Harbour Row"
+summary = "Wick's letters need somebody to put them in. Bram worked beside Wick's dad, Joss Arlen, and hasn't seen the crane fitter since the sheds opened."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_item = &"ferrymans_lantern"
+reward_credits = 160
+reward_xp = 180
+ending = "Joss Arlen, crane fitter. Bed 57, hold two, shipped to the city centre alive. The letters stay in the satchel, unbent and unread, until we can put them in the right hands."
