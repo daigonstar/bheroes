@@ -5,7 +5,7 @@ extends Area2D
 ## does with Action, then fill in the matching fields. Drag it anywhere in the
 ## 2D view; Size is the area the hero has to stand in.
 
-enum Action { TALK, SHOP, MISSIONS, REST, TRAVEL }
+enum Action { TALK, SHOP, MAP, REST, TRAVEL }
 
 @export var action := Action.TALK
 ## The word shown next to the Up prompt, e.g. "Talk".
@@ -19,7 +19,7 @@ enum Action { TALK, SHOP, MISSIONS, REST, TRAVEL }
 		_rebuild()
 ## How far above the floor the prompt floats.
 @export var prompt_height := 88.0
-## What's said (Talk), or said first (Shop, Missions). One line per page.
+## What's said (Talk), or said first (Shop, Map). One line per page.
 ## "Sakura: Hello" puts Sakura's name on the box.
 @export var lines: PackedStringArray = []
 ## The HubNpc who does the talking, if any.

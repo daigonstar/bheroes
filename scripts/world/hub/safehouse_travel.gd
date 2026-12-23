@@ -1,7 +1,8 @@
 class_name SafehouseTravel
 extends Node
 ## Add one to a stage and, once its mission is cleared, it shows "UP: back to
-## the bunker" and takes the party there. The stage's root needs a
+## the bunker" and takes the party there. It also marks the mission as done on
+## the city map. The stage's root needs a
 ## mission_cleared variable (Cinder Ward has one).
 
 const HUB_SCENE := "res://scenes/hub/safehouse.tscn"
@@ -15,6 +16,8 @@ var _layer: CanvasLayer
 func _process(delta: float) -> void:
 	if not get_parent().get("mission_cleared"):
 		return
+	if _time == 0.0:
+		Party.clear_mission(get_parent().scene_file_path)
 	_time += delta
 	if _time < DELAY:
 		return

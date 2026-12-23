@@ -154,9 +154,14 @@ func _refresh() -> void:
 	name_label.add_theme_color_override(&"font_color", lead.accent)
 	var bench: PackedStringArray = []
 	for h in Party.available():
-		if h != lead:
+		if h != lead and _can_switch():
 			bench.append(h.display_name)
 	bench_label.text = ("TAB  switch to " + ", ".join(bench)) if not bench.is_empty() else ""
+
+
+## False where the hero can't swap out (the hub), so the bench isn't shown.
+func _can_switch() -> bool:
+	return _hero == null or _hero.can_switch
 
 
 func _on_hit_landed(_target: Node, _hit: HitInfo) -> void:
@@ -235,7 +240,8 @@ func _draw() -> void:
 			tint = Color.WHITE.lerp(Color(1, 0.95, 0.7), 0.5 + 0.5 * sin(Time.get_ticks_msec() / 90.0))
 		_draw_fill(strip, EMBER_TROUGH, ember_frac, tint)
 	_draw_quick_item()
-	_draw_bench()
+	if _can_switch():
+		_draw_bench()
 	if _combo >= 2:
 		var combo_plate := _piece(UI_DIR + "combo_plate.png")
 		if combo_plate:

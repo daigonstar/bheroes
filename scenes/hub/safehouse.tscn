@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/safehouse_hub.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2"]
@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="18"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/kit/fan_blades.glb" id="19"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_spinner.gd" id="20"]
+[ext_resource type="Script" path="res://scripts/ui/world_map.gd" id="21"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -266,14 +267,24 @@ prompt_height = 88.0
 lines = PackedStringArray("Subaru: You're dripping on my floor again. Sit. Eat something hot.", "Subaru: And stock up before you go back out there.")
 speaker = NodePath("../../People/Subaru")
 
-[node name="MissionBoard" type="Area2D" parent="Stations"]
+[node name="MapTable" type="Area2D" parent="Stations"]
 position = Vector2(1050, 0)
 script = ExtResource("13")
 action = 2
-prompt = "Missions"
-size = Vector2(130, 60)
+prompt = "City map"
+size = Vector2(110, 60)
 prompt_height = 88.0
-lines = PackedStringArray("Lantern: Line's clean. Pick one and I'll talk you in.")
+lines = PackedStringArray()
+
+[node name="Lantern" type="Area2D" parent="Stations"]
+position = Vector2(1144, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Lantern"
+size = Vector2(60, 60)
+prompt_height = 92.0
+lines = PackedStringArray("Lantern: You made it down in one piece. Good. Sit a minute, then come look at this.", "Lantern: Every relay we take is a street they can't hear. The table shows which ones are still talking.", "Lantern: Pick one and go. I'll be in your ear the whole way.")
+speaker = NodePath("../../People/Lantern")
 
 [node name="Sakura" type="Area2D" parent="Stations"]
 position = Vector2(1290, 0)
@@ -350,6 +361,13 @@ sheet_id = &"subaru"
 depth = 2.2
 tint = Color(1.0, 0.88, 0.76, 1)
 
+[node name="Lantern" type="Node2D" parent="People"]
+position = Vector2(1144, 0)
+script = ExtResource("14")
+sheet_id = &"lantern"
+depth = 0.9
+flip = true
+
 [node name="RenjiAtHome" type="Node2D" parent="People"]
 position = Vector2(1290, 0)
 script = ExtResource("14")
@@ -377,6 +395,7 @@ item_id = &"lucky_coin"
 
 [node name="Hero" parent="." instance=ExtResource("5")]
 position = Vector2(110, 0)
+can_switch = false
 
 [node name="Decor" type="Node2D" parent="."]
 
@@ -430,6 +449,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("8")
+
+[node name="WorldMap" type="Control" parent="UI"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("21")
 
 [node name="HubPanel" type="Control" parent="UI"]
 process_mode = 3

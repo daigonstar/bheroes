@@ -6,6 +6,10 @@ extends Control
 signal opened
 signal closed
 
+## On: Tab / RB also changes who is leading. Off (the hub): it only changes
+## whose gear you are looking at.
+@export var changes_lead := true
+
 const SLOTS: Array[StringName] = [&"weapon", &"body", &"head", &"acc1", &"acc2"]
 const SLOT_NAMES := {&"weapon": "Weapon", &"body": "Body", &"head": "Head", &"acc1": "Accessory", &"acc2": "Accessory"}
 const PANEL := Rect2(80, 40, 480, 270)
@@ -20,6 +24,8 @@ var slot_index := 0
 var item_index := 0
 var lore_mode := false
 var lore_index := 0
+## Whose gear is shown.
+var _shown: HeroData
 var _options: Array = []  # EquipmentData, or null for "remove"
 var _labels: Array[Label] = []
 var _label_count := 0
@@ -33,7 +39,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	Party.equipment_changed.connect(queue_redraw)
-	Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh_options())
+	Party.lead_changed.connect(func(_h: HeroData) -> void:
+		_shown = Party.lead
+		_refresh_options())
 
 
 func _process(delta: float) -> void:
@@ -69,8 +77,7 @@ func _process(delta: float) -> void:
 		close()
 		return
 	elif Input.is_action_just_pressed(&"switch_hero"):
-		if Party.cycle_lead():
-			Sfx.play(&"hero_switch")
+		_next_hero()
 		column = 0
 	elif _pressed_up():
 		_move(-1)
@@ -88,6 +95,7 @@ func open() -> void:
 	is_open = true
 	visible = true
 	column = 0
+	_shown = Party.lead
 	lore_mode = false
 	lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
 	get_tree().paused = true
@@ -149,8 +157,20 @@ func _pressed_down() -> bool:
 	return Input.is_action_just_pressed(&"ui_down") or Input.is_action_just_pressed(&"move_down")
 
 
+func _next_hero() -> void:
+	if changes_lead:
+		if Party.cycle_lead():
+			Sfx.play(&"hero_switch")
+		return
+	var heroes := Party.available()
+	if heroes.size() > 1:
+		_shown = heroes[(heroes.find(_shown) + 1) % heroes.size()]
+		Sfx.play(&"ui_move")
+		_refresh_options()
+
+
 func _hero_id() -> StringName:
-	return Party.lead.id if Party.lead else &""
+	return _shown.id if _shown else &""
 
 
 func _refresh_options() -> void:
@@ -232,7 +252,7 @@ func _draw() -> void:
 
 
 func _draw_menu() -> void:
-	var lead := Party.lead
+	var lead := _shown
 	if lead == null:
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.01, 0.05, 0.6))
