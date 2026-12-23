@@ -114,6 +114,13 @@
     {"id":"roof_ambush","left":2230,"right":2870,"trigger_x":2360,"floor":0},
     {"id":"kill_floor_ambush","left":7960,"right":8520,"trigger_x":8090,"floor":200}
   ],
+  "doors": [
+    {"id":"street_door_1","x":230,"y":0,"style":"hatch","label":"DOWN TO THE STREET","inside":false},
+    {"id":"street_door_2","x":2110,"y":0,"style":"hatch","label":"DOWN TO THE STREET","inside":false},
+    {"id":"yard_ladder","x":5040,"y":-80,"style":"door","label":"DOWN TO THE FREIGHT YARD","inside":false},
+    {"id":"cold_stairs","x":8320,"y":200,"style":"door","label":"DOWN TO THE COLD STORE","inside":false},
+    {"id":"street_door_3","x":2880,"y":0,"style":"hatch","label":"DOWN TO THE OATH HALL","inside":false}
+  ],
   "lore": [
     {"id":"lore_crew_tag","lore_id":"red_circuit_oath","x":800,"y":-140},
     {"id":"lore_crane_log","lore_id":"crane_log","x":4090,"y":-170},

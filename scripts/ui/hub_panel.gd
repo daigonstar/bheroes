@@ -9,6 +9,8 @@ signal closed
 const BOX := Rect2(60, 262, 520, 74)
 const LIST := Rect2(130, 70, 380, 200)
 const ROW_H := 26.0
+## What three lines of the talk box can hold.
+const PAGE_CHARS := 190
 const AMBER := Color(1, 0.78, 0.45)
 const PAPER := Color(0.93, 0.9, 0.98)
 const DIM := Color(0.6, 0.56, 0.7)
@@ -23,6 +25,7 @@ var _pages: PackedStringArray = []
 var _page := 0
 var _shown := 0.0
 var _title := ""
+var _heading := ""
 var _notice := ""
 var _make_rows: Callable
 var _then: Callable
@@ -38,8 +41,25 @@ func _ready() -> void:
 	visible = false
 
 
-## Shows pages of talk, then runs `then` (if given) or closes.
-func talk(pages: PackedStringArray, then := Callable()) -> void:
+## Cuts a long text into pages that fit the talk box, between sentences.
+static func split_pages(text: String) -> PackedStringArray:
+	var pages: PackedStringArray = []
+	var page := ""
+	for part in text.replace("\n", " ").replace(". ", ".\n").replace("? ", "?\n").split("\n", false):
+		if page != "" and page.length() + part.length() + 1 > PAGE_CHARS:
+			pages.append(page)
+			page = part
+		else:
+			page = part if page == "" else page + " " + part
+	if page != "":
+		pages.append(page)
+	return pages
+
+
+## Shows pages of talk, then runs `then` (if given) or closes. With a heading
+## (something you're reading), every page gets it instead of a speaker's name.
+func talk(pages: PackedStringArray, then := Callable(), heading := "") -> void:
+	_heading = heading
 	_open()
 	rows = []
 	_pages = pages
@@ -139,13 +159,15 @@ func accept() -> void:
 
 ## "Sakura: Hello" is split into who and what.
 func _speaker() -> String:
+	if _heading != "":
+		return _heading
 	var at := _pages[_page].find(": ")
 	return _pages[_page].left(at) if at > 0 and at < 24 else ""
 
 
 func _text() -> String:
 	var who := _speaker()
-	return _pages[_page].substr(who.length() + 2) if who != "" else _pages[_page]
+	return _pages[_page].substr(who.length() + 2) if who != "" and _heading == "" else _pages[_page]
 
 
 func _draw() -> void:

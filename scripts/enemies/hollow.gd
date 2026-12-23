@@ -2,7 +2,8 @@ class_name Hollow
 extends Node2D
 ## A Hollow: a living shell whose mind was taken in the Hollowing. Not an
 ## enemy and can't be hurt. It stands in the rain repeating the last thing it
-## was saying; the line shows when the hero comes close.
+## was saying; the line shows when the hero comes close. A side quest can wake one
+## (see QuestGiver).
 
 @export_file("*.json") var sprite_sheet := "res://assets/enemies/hollow/anims.json"
 @export_multiline var line := "—don't forget your umbrella, it's going to—"
@@ -11,6 +12,9 @@ extends Node2D
 @export var face_left := false
 ## Which of the three Hollow looks to wear (idle, idle_b, idle_c on the sheet).
 @export var anim: StringName = &"idle"
+
+## True once a side quest has given them their memory back (QuestGiver).
+var awake := false
 
 var _t := 0.0
 
@@ -31,6 +35,15 @@ func _ready() -> void:
 	_t = randf() * repeat_every
 
 
+## Give them back to themselves: no more flicker, no line cut off mid-word.
+func wake(new_line: String) -> void:
+	awake = true
+	line = new_line
+	label.text = new_line
+	_t = 0.0
+	sprite.self_modulate = Color(1.0, 0.96, 0.9)
+
+
 func _process(delta: float) -> void:
 	_t = fmod(_t + delta, repeat_every)
 	var near := false
@@ -41,6 +54,9 @@ func _process(delta: float) -> void:
 	var a := 0.0
 	if near:
 		a = clampf(_t * 4.0, 0.0, 1.0) * (1.0 if _t < repeat_every * 0.8 else 0.0)
+	if awake:
+		label.modulate.a = move_toward(label.modulate.a, 1.0 if near and line != "" else 0.0, delta * 4.0)
+		return
 	label.modulate.a = move_toward(label.modulate.a, a, delta * 6.0)
 	# A flicker in the neural jack.
 	sprite.self_modulate = Color(0.8, 0.8, 0.9) if int(_t * 7.0) % 9 != 0 else Color(0.85, 0.7, 1.0)

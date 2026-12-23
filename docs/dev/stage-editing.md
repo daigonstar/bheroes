@@ -195,6 +195,19 @@ Saving the scene exports the gates, hazards, chasms, ambushes, platforms,
 lasers and searchlights into `layout.json` so the Blender
 build adds door frames, emitters and lighting around them.
 
+## Ward-7's districts
+
+The places around Ward-7's rooftops are scenes of their own in `scenes/areas/`
+(`ward7_tenement_row.tscn` is the street and its night market). Open one and
+edit it like a stage: blocks under `Level`, enemies under `Enemies`, people
+under `People`, and doors, notes, side quests and pickups under `Stage`. Floor
+level is y = 0.
+
+`ward7.tscn` holds each one under `Areas`, far below the roofs, and a pair of
+**BuildingDoor** nodes joins them. Keep `Enemies` above `Stage` in the tree, or
+a **QuestFight** can't find its enemies. After moving blocks, save, rebuild the
+3D set, and run `tests/ward7_areas_test.tscn`, which tries every jump.
+
 ## Camera bounds
 
 `Stage/Bounds` (light blue box) is how far the camera may scroll. Drag its

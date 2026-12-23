@@ -142,6 +142,33 @@ def abattoir_floor():
     save("abattoir_floor", img)
 
 
+def shoji():
+    """Paper screens in a dark frame, lit from behind; a few panes torn."""
+    img = Image.new("RGBA", (48, 48), rgb("3a2422") + (255,))
+    d = ImageDraw.Draw(img)
+    r = random.Random(17)
+    for y in range(3, 45, 11):
+        for x in range(3, 45, 11):
+            c = r.choice(((226, 178, 120), (214, 160, 104), (232, 190, 136)))
+            d.rectangle((x, y, x + 8, y + 8), fill=c + (255,))
+            d.line((x, y + 8, x + 8, y + 8), fill=tuple(int(v * 0.8) for v in c) + (255,))
+            if r.random() < 0.12:
+                d.polygon(((x + 2, y + 1), (x + 7, y + 3), (x + 4, y + 7)), fill=(40, 22, 26, 255))
+    save("shoji", img)
+
+
+def dark_boards():
+    """Old polished floorboards, running left to right."""
+    img = surface(96, 48, "5a3630", 53, 0.22)
+    r = random.Random(53)
+    for y in range(0, 48, 8):
+        shade(img, (0, y, 95, y), 0.45)
+        shade(img, (0, y + 1, 95, y + 1), 1.25)
+        x = r.randrange(10, 86)
+        shade(img, (x, y, x, y + 7), 0.45)
+    save("dark_boards", img)
+
+
 def container(name, base, seed):
     img = surface(64, 52, base, seed, 0.24)
     for x in range(0, 64, 6):
@@ -179,6 +206,33 @@ def facade(name, base, seed, lit):
             shade(img, (wx - 2, fy + 35, wx + 14, fy + 35), 0.5)
     rust(img, seed, 50, "3a2a32")
     save(name, img, 40)
+
+
+def window_open():
+    """One facade window (13 x 20) with both sashes swung out, seen from the balcony."""
+    img = Image.new("RGBA", (29, 25), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    frame, edge, glass = (58, 48, 62, 255), (122, 104, 116, 255), (52, 50, 78, 255)
+    d.rectangle((7, 1, 21, 22), fill=frame)
+    d.rectangle((8, 2, 20, 21), fill=(150, 82, 52, 255))  # a lit room
+    d.rectangle((8, 2, 20, 4), fill=(92, 48, 42, 255))
+    d.rectangle((13, 5, 15, 6), fill=(255, 226, 160, 255))  # its lamp
+    d.rectangle((8, 16, 20, 21), fill=(74, 40, 42, 255))
+    d.rectangle((8, 2, 9, 19), fill=(196, 150, 112, 255))  # curtains, pushed aside
+    d.rectangle((19, 2, 20, 17), fill=(196, 150, 112, 255))
+    d.line((10, 3, 10, 14), fill=(150, 104, 84, 255))
+    for x0, x1, drop in ((6, 1, 1), (22, 27, 1)):  # the sashes, turned towards us
+        step = 1 if x1 > x0 else -1
+        for i, x in enumerate(range(x0, x1 + step, step)):
+            o = i // 2
+            d.line((x, 1 + o - 1, x, 22 + o - 1), fill=glass)
+            d.point((x, o), fill=edge)
+            d.point((x, 21 + o), fill=edge)
+            d.point((x, 11 + o), fill=frame)
+        d.line((x1, 2, x1, 23), fill=edge)
+        d.line((x0, 0, x0, 21), fill=frame)
+    d.rectangle((6, 23, 22, 24), fill=edge)
+    save("window_open", img)
 
 
 def sawtooth_glass():
@@ -412,6 +466,7 @@ def main():
     container("container_red", "8c3a34", 61)
     container("container_teal", "3a6a70", 62)
     facade("facade_brick", "6a4248", 71, 0.4)
+    window_open(); shoji(); dark_boards()
     facade("facade_slate", "4e4a66", 72, 0.3)
     lattice("lattice_tower", 80, 80, 1, 1, 5)
     lattice("lattice_girder", 96, 20, 6, 1, 3)

@@ -75,19 +75,29 @@ def sign(b, piece, cx, zb, y, light_hex):
 
 # ---------------------------------------------------------------- blocks
 
+def door_x(d, y, width):
+    """Where to draw a door at depth y so it stands behind the hero using it.
+    Near the ends of an area (width game pixels) the camera stops, and things
+    further back drift towards the middle of the screen."""
+    cam = min(max(d["x"], 320.0), width - 320.0)
+    return X(cam + (d["x"] - cam) * depth_scale(y))
+
+
 def legs(b, x0, x1, z, base):
     for x in (x0 + 0.2, x1 - 0.35):
         b.box(x, x + 0.15, 0.2, 0.36, base, z - 0.2, C["steel_dk"], "tex_metal")
 
 
-def catwalk(b, x0, x1, z, base=None):
+def catwalk(b, x0, x1, z, base=None, gap=None):
     """Steel deck with a bright walkable edge, hazard caps and a rail behind the hero."""
     b.box(x0, x1, -0.48, 1.0, z - 0.20, z - 0.06, (0.46, 0.48, 0.54), "tex_plat_beam")
     b.box(x0 - 0.03, x1 + 0.03, -0.52, 1.0, z - 0.06, z, GRATE, "tex_plat_grate")
     for cx in (x0 - 0.03, x1 - 0.27):
         edge(b, "hazard_edge", cx, cx + 0.3, z - 0.20, z, -0.53)
     edge(b, "plat_truss", x0, x1, z - 0.88, z - 0.20, -0.49, col=(0.7, 0.7, 0.75))
-    row(b, ("catwalk_1", "catwalk_2"), x0, x1, z - 0.95, 0.46, col=(0.6, 0.6, 0.66))
+    # gap = (left, right) leaves the rail open there, in front of a window you can use.
+    for r0, r1 in ([(x0, gap[0]), (gap[1], x1)] if gap else [(x0, x1)]):
+        row(b, ("catwalk_1", "catwalk_2"), r0, r1, z - 0.95, 0.46, col=(0.6, 0.6, 0.66))
     if base is not None:
         legs(b, x0, x1, z, base)
 
@@ -206,20 +216,40 @@ def work_lamp(b, x, z, col):
     b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
 
 
-def dress_tenements(b):
+def stairhead(b, x, z):
+    """The little house on a roof where the stairs from the street come up."""
+    y = 2.2
+    b.box(x - 1.5, x + 1.5, y, y + 2.4, z, z + 3.1, BRIGHT, "tex_wall_rust")
+    b.box(x - 1.7, x + 1.7, y - 0.25, y + 2.6, z + 3.1, z + 3.3, BRIGHT, "tex_slab")
+    w, h = (v * TEXEL_M * depth_scale(y - 0.1) for v in cw.piece_size("door3d_ticket"))
+    b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y - 0.08, y, z, z + h + 0.16, BRIGHT, "tex_concrete")
+    place(b, "door3d_ticket", x, z, y - 0.1, col=(0.6, 0.55, 0.55))
+    b.box(x - 0.5, x + 0.5, y - 0.3, y - 0.1, z + h + 0.25, z + h + 0.33, hexcol(AMBER), "neon")
+    b.lamp(x, y - 1.2, z + 2.2, AMBER, 5.0, 0.9)
+
+
+def dress_tenements(b, layout):
+    # Doors down to the street (Tenement Row), one stairhead each.
+    stairs = [X(d["x"]) for d in layout.get("doors", []) if d["style"] == "hatch"]
+    for x in stairs:
+        stairhead(b, x, Z(0))
     for x, y, sc in ((4.5, 4.4, 1), (20.0, 4.6, 1), (57.0, 4.4, 1)):
         z = Z(0)
         cw.water_tank(b, x, z, y)
         b.lamp(x, 1.0, z + 3.0, AMBER, 6.0, 1.0)
     # Parapets behind the play line, with a gap so the skyline reads.
     for x0, x1, z in ((0.3, 9.0, 0.0), (12.0, 22.8, 0.0), (25.6, 36.0, 0.7), (42.0, 47.0, 0.7), (51.4, 63.0, 0.0), (66.0, 74.6, 0.0)):
+        for door in [d for d in stairs if x0 < d < x1]:  # leave the doorway open
+            if door - 1.3 - x0 > 0.5:
+                edge(b, "parapet_b", x0, door - 1.3, z - 0.05, z + 0.9, 1.4)
+            x0 = door + 1.3
         edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4)
     for piece, x, z, y in (("antenna_b", 2.0, 0.0, 3.5), ("dish_a", 11.2, 0.0, 2.6), ("antenna_c", 16.6, 0.0, 3.6),
                                ("tarp", 27.5, 0.7, 2.4), ("dish_b", 31.0, 0.7, 2.8), ("smoke_vent", 44.8, 0.7, 2.0),
                                ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 53.0, 0.0, 1.8), ("smoke_vent", 63.6, 0.0, 2.0),
                                ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
         place(b, piece, x, z, y, col=STEEL)
-    for x, z in ((7.0, 1.7), (37.0, 2.4), (65.0, 1.7)):
+    for x, z in ((18.6, 1.7), (37.0, 2.4), (65.0, 1.7)):
         place(b, "laundry", x, z, 1.9, col=(0.42, 0.38, 0.44))
     # Work lamps on poles: these light the hero, not just the walls.
     for x, z in ((3.0, 0.0), (10.2, 0.0), (21.0, 0.0), (28.6, 0.7), (45.0, 0.7), (54.6, 0.0), (62.2, 0.0), (71.0, 0.0)):
@@ -241,8 +271,18 @@ def cw_front():
     return WALL_Y - 0.1
 
 
-def dress_cranes(b):
+def ladder_down(b, x, z, drop=9.0):
+    """A ladder over the edge, for a door that leads down to another district."""
+    y = -0.72
+    strip(b, "ladder_long", x - 0.5, x + 0.5, z - drop, z + 0.9, y, scale=depth_scale(y))
+    b.lamp(x, -1.8, z + 1.2, AMBER, 4.5, 0.9)
+
+
+def dress_cranes(b, layout):
     """A freight canyon: two crane masts, a jib over the route, the street far below."""
+    for d in layout.get("doors", []):  # down to the yard (Freight Canyon)
+        if d["style"] == "door" and X(d["x"]) < 130.0:
+            ladder_down(b, X(d["x"]), Z(d["y"]))
     for x in (78.0, 104.0, 126.0):
         for y, dx, col in ((5.0, 0.0, STEEL), (7.0, 0.8, (0.36, 0.33, 0.38))):
             z = -12.0
@@ -292,7 +332,7 @@ def dress_slaughter_roof(b, layout):
     place(b, "cabinets", 154.6, z, 1.8)
 
 
-def dress_killing_floor(b):
+def dress_killing_floor(b, layout):
     zf, zc, back = Z(200), Z(-60), 4.0
     b.box(166.0, 216.7, back, back + 0.4, zf - 1.0, zc, COOL, "tex_abattoir_tile")
     b.box(166.0, 216.7, back - 0.08, back, zf, zf + 0.5, DIM, "tex_slab")
@@ -314,7 +354,8 @@ def dress_killing_floor(b):
             place(b, "cold_slab" if int(x * 3) % 4 else "hook", x, zc - (3.9 if int(x * 3) % 4 else 2.5), 2.1,
                     col=(0.42, 0.38, 0.42), flip=int(x) % 2 == 0)
         x += 1.55
-    for x in (175.0, 187.0, 201.0):
+    ways_down = [X(d["x"]) for d in layout.get("doors", []) if X(d["x"]) > 166.0]  # to the Cold Store
+    for x in [175.0, 187.0, 201.0] + ways_down:
         place(b, "freezer_door", x, zf, back - 0.12, col=(0.45, 0.48, 0.52))
         b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
     # Pens where the Hollows stand.
@@ -386,10 +427,10 @@ def build_set(layout):
         solid(b, s)
     cw.build_gates3d(b, layout.get("gates", []))
     lasers3d(b, layout)
-    dress_tenements(b)
-    dress_cranes(b)
+    dress_tenements(b, layout)
+    dress_cranes(b, layout)
     dress_slaughter_roof(b, layout)
-    dress_killing_floor(b)
+    dress_killing_floor(b, layout)
     dress_tower(b)
     dress_crown(b, layout)
     far = cw.Builder("skyline", chunked=False)

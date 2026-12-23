@@ -5,7 +5,8 @@
 `scenes/hub/safehouse.tscn` is the first hub: the crew's underground bunker
 below Cinder-Ward, with Subaru's noodle shop inside it. From left to right:
 the lift landing, the noodle shop, the bookshelf door, the main room (Lantern,
-the map table, air shaft fan, sofa, loft, workbench) and the bunk room. Open the scene and press **F6** to play just this.
+the map table, air shaft fan, sofa, loft, workbench), the barracks and the
+washroom. Open the scene and press **F6** to play just this.
 
 In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 
@@ -40,7 +41,44 @@ Click a node under `Stations` and look at the inspector.
 - **Speaker**: the person whose "talk" animation plays.
 - **Hero Id**: only works while that hero is at home, not leading.
 
+- **Lore Id**: something to read, see below.
+- **Gift Item**, **Needs Item**, **Gift Lines**, **Done Lines**: hands over an
+  item once, if the crew owns another one. The drinks machine works this way.
+
 To add one, duplicate a station (Ctrl+D), drag it somewhere and change these.
+
+![The barracks](../images/hub/barracks.png)
+![The washroom](../images/hub/washroom.png)
+
+## Things to read
+
+Eight pieces of lore are in the bunker. A small light blinks on each one until
+it has been read, and it stays in the pause menu under Ward Lore.
+
+| Station | Entry in `data/lore/` |
+|---|---|
+| Plans | `bunker_plans` |
+| Ledger | `subaru_ledger` |
+| CommsDesk | `first_broadcast` |
+| Rota | `barracks_rota` |
+| BedRail | `bed_rail` |
+| WashroomRules | `washroom_rules` |
+| Hatch | `hatch_tag` |
+| RunnerWall | `runner_letter` (hidden) |
+
+**Add one.** Duplicate a file in `data/lore/`, change its id and text, then put
+that id in a station's **Lore Id**. The station says its **Lines** first, if it
+has any. Long text is cut into pages by itself. Season 1 lore must not give
+away later seasons, so check it against the design doc.
+
+## Secrets (spoilers)
+
+1. **The air duct** over the noodle shop hides the Lucky Coin. Climb from the
+   loft and over the bookshelf wall.
+2. **The runners' room** is behind the washroom's end wall. Wet footprints walk
+   into it. Inside: Oda's letter and the Runner's Pin.
+3. **The drinks machine** in the noodle shop takes the Lucky Coin, gives it
+   back, and drops a Hot Can. Oda's letter hints at it.
 
 ## The city map
 
@@ -121,12 +159,12 @@ Every piece is also its own model in `assets/3d/hub/kit/`, so you can drag a
 sofa or a jukebox into another stage.
 
 If you move blocks under `Level`, saving the scene updates
-`levels/hub_safehouse/layout.json`. The room edges (`S0`, `M0`, `B0`, `B1` near
+`levels/hub_safehouse/layout.json`. The room edges (`S0`, `M0`, `B0`, `W0`, `W1`, `B1` near
 the top of the drawing code) have to follow if you move a wall between rooms.
 
 ## Not built yet
 
 - **Saving.** The save terminal is a prop until the game has a save system.
 - The workbench, lockers, training post and hatch are only for show.
-- The inner levels behind the locked hatch in the bunk room (Lantern's lab and
+- The inner levels behind the locked hatch in the barracks (Lantern's lab and
   the rest), which open in Episode 7.

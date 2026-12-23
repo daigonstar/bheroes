@@ -11,6 +11,9 @@ extends Node2D
 		queue_redraw()
 ## Only plays when the hero is within this many pixels above or below.
 @export var y_range := 200.0
+## Only plays this many pixels past the node, for places you can walk into from
+## either end. 0 means any distance.
+@export var x_range := 0.0
 
 var done := false
 
@@ -23,7 +26,8 @@ func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or done:
 		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as Node2D
-	if hero and hero.global_position.x >= global_position.x and absf(hero.global_position.y - global_position.y) < y_range:
+	if hero and hero.global_position.x >= global_position.x and absf(hero.global_position.y - global_position.y) < y_range \
+			and (x_range <= 0.0 or hero.global_position.x < global_position.x + x_range):
 		play()
 
 

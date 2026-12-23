@@ -1,0 +1,268 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://assets/3d/ward7/oath_hall_set.glb" id="glb"]
+
+[node name="OathHall" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward7_oath_hall/layout.json"
+blender_script = "res://tools/blender/build_ward7_oath_hall.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -620)
+script = ExtResource("solid")
+size = Vector2(64, 730)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3300, -620)
+script = ExtResource("solid")
+size = Vector2(64, 730)
+kind = "wall"
+
+[node name="Boards" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3300, 200)
+kind = "boards"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -470)
+script = ExtResource("solid")
+size = Vector2(3300, 100)
+kind = "ceiling"
+
+[node name="Beam1" type="StaticBody2D" parent="Level"]
+position = Vector2(820, -54)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "beam"
+
+[node name="Beam2" type="StaticBody2D" parent="Level"]
+position = Vector2(1030, -108)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "beam"
+
+[node name="Beam3" type="StaticBody2D" parent="Level"]
+position = Vector2(820, -162)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "beam"
+
+[node name="Beam4" type="StaticBody2D" parent="Level"]
+position = Vector2(1030, -216)
+script = ExtResource("solid")
+size = Vector2(190, 8)
+one_way = true
+kind = "beam"
+
+[node name="Beam5" type="StaticBody2D" parent="Level"]
+position = Vector2(1270, -216)
+script = ExtResource("solid")
+size = Vector2(200, 8)
+one_way = true
+kind = "beam"
+
+[node name="Rack" type="StaticBody2D" parent="Level"]
+position = Vector2(2790, -54)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "beam"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Guard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(900, 0)
+
+[node name="Guard2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(1260, 0)
+
+[node name="RafterRifle" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1380, -216)
+rifle = true
+sight_range = 280.0
+
+[node name="Oathkeeper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(2220, 0)
+display_name = "Oathkeeper"
+max_hp = 260
+tint = Color(1, 0.72, 0.66, 1)
+stance_time = 0.7
+stance_break_stagger = 1.8
+credit_reward = 40
+xp_reward = 120
+
+[node name="OathLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(2360, 0)
+
+[node name="OathSamurai" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(2020, 0)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="OathMask" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2660, 0)
+item_id = &"oath_mask"
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1500, 0)
+item_id = &"ember_tonic"
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Jiro" type="Node2D" parent="People"]
+position = Vector2(538, 0)
+script = ExtResource("npc")
+sheet_id = &"ward7_jiro"
+depth = 0.8
+tint = Color(0.95, 0.84, 0.74, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+flip = true
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="OathArena" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(1640, 0)
+script = ExtResource("ambush")
+width = 800.0
+trigger_offset = 260.0
+mark_id = &"ward7_oath_broken"
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -420)
+script = ExtResource("area")
+title = "THE OATH HALL"
+subtitle = "Red Circuit den, below Block 9"
+size = Vector2(3300, 530)
+ambient = Color(0.95, 0.8, 0.76, 1)
+rain = false
+music = &"ward7_oath_hall"
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Start" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(170, 0)
+script = ExtResource("cp")
+
+[node name="Hall" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1560, 0)
+script = ExtResource("cp")
+
+[node name="Back" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2600, 0)
+script = ExtResource("cp")
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="CellarStairs" type="Area2D" parent="Stage/Doors"]
+position = Vector2(150, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../TenementRow/Stage/Doors/CellarDoor")
+label = "UP TO BLOCK 9"
+style = "door"
+
+[node name="RoofStairs" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3150, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/StreetDoor3")
+label = "UP TO THE ROOFS"
+style = "door"
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="TagJiro" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1130, -216)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_mem_oath_tag"
+
+[node name="CharmBeam" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(850, -162)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_beam"
+
+[node name="CharmRack" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2900, -54)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_charm_rack"
+
+[node name="CoreRafters" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1430, -216)
+script = ExtResource("keepsake")
+collectable_id = &"ward7_core_rafters"
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="LoreOathWall" type="Area2D" parent="Stage/Lore"]
+position = Vector2(700, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_oath_wall"
+
+[node name="LoreLedger" type="Area2D" parent="Stage/Lore"]
+position = Vector2(2560, 0)
+script = ExtResource("lore")
+lore_id = &"ward7_street_ledger"
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="JiroQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(500, 0)
+script = ExtResource("giver")
+quest_id = &"ward7_unsworn"
+offer = PackedStringArray("JIRO: Don't. I put the sword down already. See? Down.", "JIRO: They hang your name in the rafters when you swear in. You leave when it comes down, and it only comes down when you're dead.", "SAKURA: Or when somebody climbs up there.", "JIRO: The Oathkeeper would hear. He hears everything. He had his ears done.")
+remind = PackedStringArray("JIRO: My tag is up in the rafters. And he'll come looking, unless there's no him.")
+finish = PackedStringArray("JIRO: That's it. That's my handwriting. I was so proud of the J.", "RENJI: What will you do?", "JIRO: Ines needs someone to carry pots. I'm good at carrying.")
+after = PackedStringArray("JIRO: I keep waiting to feel brave. Sakura says that's just hunger.")
+
+[node name="Monorail" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2990, 0)
+script = ExtResource("talk")
+prompt = "LOOK"
+lines = PackedStringArray("RENJI: Monorail platform. Line 7, up to the terraces. No power on the rail.", "SAKURA: So that's how they get up there. Not tonight, though.")
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Enter" type="Node2D" parent="Stage/Story"]
+position = Vector2(240, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: They built a dojo under somebody's house.", "RENJI: They built a room that looks like one.")
+x_range = 400
+
+[node name="Hall" type="Node2D" parent="Stage/Story"]
+position = Vector2(1660, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("OATHKEEPER: You came in with your shoes on.", "RENJI: I'm not staying.")
+x_range = 240
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/ward7"

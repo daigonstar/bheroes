@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cedar_tag"
+display_name = "Cedar Tag"
+description = "A spare tag from the dojo's board. Takeda cut them all from one tree."
+slot = 3
+icon_color = Color(0.86, 0.62, 0.38, 1)
+attack = 5
+defense = 2

@@ -1,0 +1,35 @@
+{
+  "id": "takeda",
+  "source": "references/lodestone-beacon/games/sprites/takeda.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 85,
+  "cell_h": 83,
+  "anchor_x": 35,
+  "anchor_y": 81,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "stand": {
+      "row": 1,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "block": {
+      "row": 2,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "kneel": {
+      "row": 3,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

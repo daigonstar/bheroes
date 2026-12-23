@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://assets/3d/hub/kit/fan_blades.glb" id="19"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_spinner.gd" id="20"]
 [ext_resource type="Script" path="res://scripts/ui/world_map.gd" id="21"]
+[ext_resource type="Texture2D" path="res://assets/fx/steam_puff.png" id="22"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -101,12 +102,30 @@ initial_velocity_min = 560.0
 initial_velocity_max = 620.0
 particle_flag_align_y = true
 
+[node name="Steam" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(2648, -46)
+amount = 9
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("22")
+emission_shape = 3
+emission_rect_extents = Vector2(24, 2)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 14.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.85, 0.95, 1, 0.16)
+
 [node name="Level" type="Node2D" parent="."]
 
 [node name="Floor" type="StaticBody2D" parent="Level"]
 position = Vector2(0, 0)
 script = ExtResource("10")
-size = Vector2(2240, 200)
+size = Vector2(3056, 200)
 kind = "floor"
 
 [node name="WallLeft" type="StaticBody2D" parent="Level"]
@@ -185,10 +204,16 @@ script = ExtResource("10")
 size = Vector2(16, 80)
 kind = "divider"
 
+[node name="WashWall" type="StaticBody2D" parent="Level"]
+position = Vector2(2520, -180)
+script = ExtResource("10")
+size = Vector2(16, 76)
+kind = "divider"
+
 [node name="BlockAbove" type="StaticBody2D" parent="Level"]
 position = Vector2(1840, -600)
 script = ExtResource("10")
-size = Vector2(400, 420)
+size = Vector2(1216, 420)
 kind = "mass"
 
 [node name="Roof" type="StaticBody2D" parent="Level"]
@@ -198,7 +223,7 @@ size = Vector2(1464, 316)
 kind = "roof"
 
 [node name="WallRight" type="StaticBody2D" parent="Level"]
-position = Vector2(2240, -600)
+position = Vector2(3056, -600)
 script = ExtResource("10")
 size = Vector2(40, 800)
 kind = "outer_wall"
@@ -208,7 +233,7 @@ kind = "outer_wall"
 [node name="Bounds" type="Node2D" parent="Stage"]
 position = Vector2(0, -300)
 script = ExtResource("11")
-size = Vector2(2240, 360)
+size = Vector2(3056, 360)
 
 [node name="Zones" type="Node2D" parent="Stage"]
 
@@ -244,6 +269,14 @@ title = ""
 subtitle = ""
 rain = false
 ambient = Color(0.62, 0.55, 0.58, 1)
+
+[node name="Washroom" type="Node2D" parent="Stage/Zones"]
+position = Vector2(2530, -120)
+script = ExtResource("12")
+title = ""
+subtitle = ""
+rain = false
+ambient = Color(0.58, 0.62, 0.66, 1)
 
 [node name="Stations" type="Node2D" parent="."]
 
@@ -335,7 +368,7 @@ prompt_height = 88.0
 lines = PackedStringArray()
 
 [node name="Keepsake" type="Area2D" parent="Stations"]
-position = Vector2(2092, 0)
+position = Vector2(2376, 0)
 script = ExtResource("13")
 action = 0
 prompt = "Look"
@@ -344,13 +377,114 @@ prompt_height = 88.0
 lines = PackedStringArray("A scroll from the old dojo, and a practice sword cracked clean through.", "The incense is fresh.")
 
 [node name="Hatch" type="Area2D" parent="Stations"]
-position = Vector2(2190, 0)
+position = Vector2(2452, 0)
 script = ExtResource("13")
 action = 0
 prompt = "Look"
 size = Vector2(60, 60)
 prompt_height = 88.0
 lines = PackedStringArray("Locked from the inside. Air moves behind it.", "Whoever built this place built it deeper than it looks.")
+lore_id = &"hatch_tag"
+glint = Vector2(0, -74)
+
+[node name="Plans" type="Area2D" parent="Stations"]
+position = Vector2(210, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Read"
+size = Vector2(50, 60)
+prompt_height = 88.0
+lines = PackedStringArray()
+lore_id = &"bunker_plans"
+glint = Vector2(0, -60)
+
+[node name="Ledger" type="Area2D" parent="Stations"]
+position = Vector2(702, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Read"
+size = Vector2(44, 60)
+prompt_height = 88.0
+lines = PackedStringArray()
+lore_id = &"subaru_ledger"
+glint = Vector2(0, -46)
+
+[node name="DrinksMachine" type="Area2D" parent="Stations"]
+position = Vector2(808, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Use"
+size = Vector2(48, 60)
+prompt_height = 88.0
+lines = PackedStringArray("The drinks machine hums. No card slot, no credit reader.", "Somebody has scratched OLD COINS ONLY into the paint.")
+needs_item = &"lucky_coin"
+gift_item = &"hot_can"
+gift_lines = PackedStringArray("The Lucky Coin rattles all the way down, and lands back in the tray.", "So does a can. Still hot.")
+done_lines = PackedStringArray("It hums, pleased with itself.")
+
+[node name="CommsDesk" type="Area2D" parent="Stations"]
+position = Vector2(944, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Listen"
+size = Vector2(60, 60)
+prompt_height = 88.0
+lines = PackedStringArray()
+lore_id = &"first_broadcast"
+glint = Vector2(0, -50)
+
+[node name="Rota" type="Area2D" parent="Stations"]
+position = Vector2(2120, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Read"
+size = Vector2(60, 60)
+prompt_height = 88.0
+lines = PackedStringArray()
+lore_id = &"barracks_rota"
+glint = Vector2(0, -70)
+
+[node name="BedRail" type="Area2D" parent="Stations"]
+position = Vector2(2210, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Look"
+size = Vector2(40, 60)
+prompt_height = 88.0
+lines = PackedStringArray()
+lore_id = &"bed_rail"
+glint = Vector2(0, -44)
+
+[node name="Tub" type="Area2D" parent="Stations"]
+position = Vector2(2640, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Look"
+size = Vector2(70, 60)
+prompt_height = 88.0
+lines = PackedStringArray("Cedar, steam, and a rubber duck nobody will claim.", "The sign-up sheet for tonight says Sakura, Sakura, Sakura, Subaru, Sakura.")
+
+[node name="WashroomRules" type="Area2D" parent="Stations"]
+position = Vector2(2722, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Read"
+size = Vector2(44, 60)
+prompt_height = 88.0
+lines = PackedStringArray()
+lore_id = &"washroom_rules"
+glint = Vector2(0, -62)
+
+[node name="RunnerWall" type="Area2D" parent="Stations"]
+position = Vector2(2972, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Read"
+size = Vector2(64, 60)
+prompt_height = 88.0
+lines = PackedStringArray("Twelve hooks. Eleven brass pins, polished lately.")
+lore_id = &"runner_letter"
+glint = Vector2(0, -52)
 
 [node name="People" type="Node2D" parent="."]
 
@@ -393,6 +527,10 @@ stand_in = "res://assets/heroes/sakura/anims.json"
 position = Vector2(440, -190)
 item_id = &"lucky_coin"
 
+[node name="RunnerPin" parent="Items" instance=ExtResource("18")]
+position = Vector2(3020, 0)
+item_id = &"lantern_badge"
+
 [node name="Hero" parent="." instance=ExtResource("5")]
 position = Vector2(110, 0)
 can_switch = false
@@ -405,6 +543,13 @@ can_switch = false
 position = Vector2(376, -300)
 script = ExtResource("16")
 size = Vector2(504, 110)
+shade = Color(0.36, 0.3, 0.34, 1)
+texture = ExtResource("17")
+
+[node name="RunnersRoom" type="Node2D" parent="Secrets"]
+position = Vector2(2880, -184)
+script = ExtResource("16")
+size = Vector2(200, 200)
 shade = Color(0.36, 0.3, 0.34, 1)
 texture = ExtResource("17")
 

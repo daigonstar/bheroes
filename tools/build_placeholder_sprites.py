@@ -169,6 +169,20 @@ JOBS = [
     ("heroes", "volt", "games/sprites/volt.png", "streets_heroes.json", "volt", HERO_ANIMS, 0.54),
 ]
 
+# The people in Renji's memory of the dojo (scripts/world/side/dojo_memory.gd).
+IGNIS_ANIMS = {**HERO_ANIMS, "crossed": (10, [1], 6, True)}
+TAKEDA_ANIMS = {
+    "idle": (0, [0, 1, 2, 3], 5, True),
+    "stand": (10, [0], 6, True),
+    "block": (5, [0], 10, True),
+}
+JOBS += [
+    ("heroes", "ignis", "games/sprites/ignis.png", "streets_heroes.json", "ignis", IGNIS_ANIMS, 0.57),
+    ("npcs", "takeda", "games/sprites/takeda.png", "streets_heroes.json", "takeda", TAKEDA_ANIMS, 0.43),
+]
+# Rows that live in another sheet: (character, animation) -> sheet, data file, key, row, frames, fps, loop, scale.
+EXTRA = {("takeda", "kneel"): ("games/sprites/takeda_defeat.png", "streets_boss_sheets.json", "takeda_defeat", 0, [4], 6, True, 0.43)}
+
 PAD = 2  # empty pixels around each frame inside its cell
 
 
@@ -193,6 +207,20 @@ def build(kind, char_id, sheet_path, data_file, key, anims, scale):
             img.putalpha(a)
             frames.append((img, round(fx * scale)))
         cut[name] = frames
+
+    for (who, name), (sheet2, data2, key2, row, idx, fps, loop, k) in EXTRA.items():
+        if who != char_id:
+            continue
+        src2 = Image.open(os.path.join(REF, sheet2)).convert("RGBA")
+        rows2 = json.load(open(os.path.join(REF, "frame-data", data2)))[key2]
+        rows2 = rows2.get("rows") or rows2["frames"] if isinstance(rows2, dict) else rows2
+        cut[name] = []
+        for i in idx:
+            x, y, w, h, fx = rows2[row][i]
+            img = src2.crop((x, y, x + w, y + h)).resize((round(w * k), round(h * k)), Image.LANCZOS)
+            img.putalpha(img.getchannel("A").point(lambda v: 255 if v >= 110 else 0))
+            cut[name].append((img, round(fx * k)))
+        anims = {**anims, name: (row, idx, fps, loop)}
 
     # One cell size for the whole character, with the feet at the same spot.
     left = max(fx for fr in cut.values() for _img, fx in fr)

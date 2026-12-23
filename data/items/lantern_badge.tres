@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lantern_badge"
+display_name = "Runner's Pin"
+description = "A brass lantern the size of a thumbnail. Twelve were made for the first runners. This one was left on its hook on purpose."
+slot = 3
+icon_color = Color(0.95, 0.7, 0.3, 1)
+defense = 3
+max_hp = 5

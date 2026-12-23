@@ -8,6 +8,8 @@ extends Node2D
 ##   Level/            SolidBlock nodes, the ground and platforms
 ##   Stage/            camera bounds, art zones, zone names and music, checkpoints
 ##   Decor/            any 2D sprites you drop in
+## Places off the main route are SideDistrict scenes put inside the stage and
+## reached through doors (docs/dev/side-quests.md).
 ## Saving the scene writes the stage's layout.json (Stage Tools
 ## plugin), which the Blender script builds the 3D set from, so collision and
 ## the 3D set line up once the set is rebuilt. 40 game pixels = 1 metre.
@@ -52,6 +54,10 @@ var items_found := 0
 var lore_total := 0
 var _lore_ids: Array[StringName] = []
 var _inside_building := false
+## The side area the hero is in, or null on the main route.
+var side_area: SideArea
+## Where a fallen hero comes back while in a side area.
+var _side_spawn := Vector2.ZERO
 var _default_bounds: Dictionary = {}
 
 var _checkpoints: Array = []
@@ -89,6 +95,9 @@ func _ready() -> void:
 		return
 	# Attack effects put their 3D lights here (see scripts/fx/attack_fx.gd).
 	$Set3D.add_to_group(&"set_3d")
+	add_child(QuestNotices.new())
+	if get_tree().get_first_node_in_group(StoryCaption.GROUP) == null:
+		$UI.add_child(StoryCaption.new())
 	add_child(SafehouseTravel.new())  # once cleared, offers the way back to the hub
 	layout = StageLayout.collect(self, px_per_metre)
 	_find_solids()
@@ -106,6 +115,8 @@ func _ready() -> void:
 	_set_rim(hero)
 	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
 		_set_rim(enemy)
+		if area_at(enemy.global_position):
+			continue  # a side area's fights are optional: they don't count here
 		enemies_total += 1
 		enemy.defeated.connect(func(_e: Node) -> void: enemies_beaten += 1)
 	for pickup in get_tree().get_nodes_in_group(&"cinder_item"):
@@ -135,7 +146,7 @@ func _process(delta: float) -> void:
 		elapsed += delta
 	else:
 		_clear_age += delta
-	if hero.is_on_floor() and hero.state == HeroController.State.MOVE and not _inside_building and not _riding_platform():
+	if hero.is_on_floor() and hero.state == HeroController.State.MOVE and (not _inside_building or side_area) and not _riding_platform():
 		last_safe_floor = hero.global_position
 	_sync_3d_camera()
 	_update_progress()
@@ -190,6 +201,11 @@ func _find_solids() -> void:
 		if block is SolidBlock:
 			block.visible = show_collision
 			_blocks.append(block)
+	for district: SideDistrict in get_tree().get_nodes_in_group(&"side_district"):
+		for block in district.parts(^"Level"):
+			if block is SolidBlock:
+				block.visible = show_collision
+				_blocks.append(block)
 
 
 ## Zones listed under art_zones in the layout are detailed 3D (from the
@@ -264,10 +280,13 @@ func _setup_boss() -> void:
 
 
 func _setup_ambushes() -> void:
+	var found: Array[Node] = []
 	var ambushes := get_node_or_null(^"Stage/Ambushes")
-	if ambushes == null:
-		return
-	for node in ambushes.get_children():
+	if ambushes:
+		found.append_array(ambushes.get_children())
+	for district: SideDistrict in get_tree().get_nodes_in_group(&"side_district"):
+		found.append_array(district.parts(^"Stage/Ambushes"))
+	for node in found:
 		if node is AmbushArena:
 			(node as AmbushArena).setup(hero, camera)
 
@@ -289,8 +308,11 @@ func _setup_lore() -> void:
 
 
 func _on_door_entered(_from_door: BuildingDoor, dest: BuildingDoor) -> void:
-	_inside_building = dest.inside_building
-	if _inside_building:
+	_enter_area(area_at(dest.global_position), dest.global_position)
+	_inside_building = dest.inside_building or side_area != null
+	if side_area:
+		pass  # _enter_area has set the camera, light and rain
+	elif _inside_building:
 		rain.emitting = false
 		_ambient_target = Color.html("7a7692")
 		_toast_time = 0.0
@@ -310,6 +332,67 @@ func _on_door_entered(_from_door: BuildingDoor, dest: BuildingDoor) -> void:
 	last_safe_floor = dest.global_position
 	camera.snap_to_target()
 	_sync_3d_camera()
+
+
+## The side area a point is in, or null.
+func area_at(point: Vector2) -> SideArea:
+	for area: SideArea in get_tree().get_nodes_in_group(&"side_area"):
+		if area.rect().has_point(point):
+			return area
+	return null
+
+
+## Walk into a side area (or out of one, with null): camera box, name, light,
+## rain, music, and which 3D set is showing.
+func _enter_area(area: SideArea, at := Vector2.ZERO) -> void:
+	if area:
+		_side_spawn = at
+	if area == side_area:
+		return
+	var left := side_area
+	side_area = area
+	StoryCaption.hush(get_tree())  # nobody finishes a sentence about the place they left
+	var here := area.district() if area else null
+	for district: SideDistrict in get_tree().get_nodes_in_group(&"side_district"):
+		district.set_shown(district == here)
+	($Set3D/Ward as Node3D).visible = here == null
+	if area == null:
+		if left.music != &"" and zone_music != &"":
+			Music.play(zone_music, 1.0)
+		return
+	var r := area.rect()
+	camera.limit_left = int(r.position.x)
+	camera.limit_right = int(r.end.x)
+	camera.limit_top = int(r.position.y)
+	camera.limit_bottom = int(r.end.y)
+	rain.emitting = area.rain
+	_ambient_target = area.ambient
+	if area.music != &"":
+		Music.play(area.music, 1.0)
+	if area.title != "":
+		zone_title.text = area.title
+		zone_sub.text = area.subtitle
+		_toast_time = 3.2
+
+
+## Go straight to a light level, without the usual slow change (MemoryScene).
+func hold_light(color: Color) -> void:
+	_ambient_target = color
+	ambient.color = color
+
+
+## Checkpoints inside a side area work like the main route's: the last one
+## walked past is where a fallen hero comes back.
+func _update_side_spawn() -> void:
+	var district := side_area.district()
+	if district == null or not hero.is_on_floor():
+		return
+	for node in district.parts(^"Stage/Checkpoints"):
+		var cp := node as StageCheckpoint
+		if cp and side_area.rect().has_point(cp.global_position) \
+				and absf(hero.global_position.x - cp.global_position.x) < 60.0 \
+				and absf(hero.global_position.y - cp.global_position.y) < 80.0:
+			_side_spawn = cp.global_position
 
 
 func _on_lore_examined(entry: LoreData) -> void:
@@ -347,6 +430,8 @@ func _sync_3d_camera() -> void:
 
 
 func _update_progress() -> void:
+	if side_area:
+		_update_side_spawn()
 	if _inside_building:
 		return
 	var x := hero.global_position.x
@@ -384,6 +469,10 @@ func _setup_rain() -> void:
 
 func _on_hero_died() -> void:
 	await get_tree().create_timer(1.5).timeout
+	if side_area:
+		hero.respawn(_side_spawn)
+		camera.snap_to_target()
+		return
 	if _inside_building:  # the checkpoint is outside
 		_inside_building = false
 		_restore_camera_bounds()
@@ -409,9 +498,27 @@ func _on_relay_entered(body: Node) -> void:
 	lines.append("Enemies beaten  %d / %d" % [enemies_beaten, enemies_total])
 	lines.append("Gear found  %d / %d" % [mini(items_found, items_total), items_total])
 	lines.append("Lore found  %d / %d" % [lore_found, lore_total])
+	var ward := _mission_id()
+	var quests := Party.quest_count(ward)
+	if quests.y > 0:
+		lines.append("Side quests  %d / %d" % [quests.x, quests.y])
+	var things := Party.collectable_count(ward)
+	if things.y > 0:
+		lines.append("Collectables  %d / %d" % [things.x, things.y])
+	if quests.y + things.y > 0:  # two more lines need a taller panel
+		clear_panel.offset_top -= 14.0
+		clear_panel.offset_bottom += 10.0
 	lines.append("")
 	if next_stage != "":
 		lines.append("Enter / A  on to %s" % next_stage_name)
 	lines.append("R / Select  run it again")
 	clear_label.text = "\n".join(lines)
 	clear_panel.visible = true
+
+
+## Which mission this stage is, by its scene. Quests and collectables name it as their ward.
+func _mission_id() -> StringName:
+	for m in MissionData.all():
+		if m.scene == scene_file_path:
+			return m.id
+	return &""
