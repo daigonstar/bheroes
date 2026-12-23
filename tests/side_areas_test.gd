@@ -88,6 +88,12 @@ func _run() -> void:
 	hero = level.hero
 	hero.input = input
 	side = level.get_node("SideDistrict")
+	var arena: AmbushArena = side.get_node("Stage/Ambushes/MarketAmbush")
+	var market: SideArea = side.get_node("Stage/Areas/MarketRow")
+	var strangers := arena._enemies.filter(func(e: Enemy) -> bool: return level.area_at(e.global_position) != market)
+	check(arena._enemies.size() > 0 and strangers.is_empty(), "Market Row's fight only waits for its own enemies (%d, %d from elsewhere)" % [arena._enemies.size(), strangers.size()])
+	for street: AmbushArena in level.get_node("Stage/Ambushes").get_children():
+		check(street._enemies.size() > 0 and street._enemies.all(func(e: Enemy) -> bool: return level.area_at(e.global_position) == null), "%s only waits for street enemies" % street.name)
 	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
 		enemy.process_mode = Node.PROCESS_MODE_DISABLED
 		(enemy as Node2D).position.y -= 5000.0  # out of the way of the climbs

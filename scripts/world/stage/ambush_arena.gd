@@ -26,6 +26,9 @@ var size: Vector2:
 	get: return Vector2(width, 16)
 	set(v): width = maxf(v.x, 64.0)
 
+## How far above or below the arena an enemy can stand and still belong to it.
+const REACH_Y := 600.0
+
 var hero: HeroController
 var camera: Camera2D
 var _enemies: Array[Enemy] = []
@@ -43,7 +46,8 @@ func _ready() -> void:
 
 ## Wires the hero, camera and the wave of enemies that must be beaten to open
 ## the arena. If `wave` is empty, automatically captures any `cinder_enemy`
-## positioned within `[global_position.x, global_position.x + width]`.
+## positioned within `[global_position.x, global_position.x + width]` and near
+## the arena's height, so districts stacked above or below keep their own.
 func setup(p_hero: HeroController, p_camera: Camera2D, wave: Array = []) -> void:
 	hero = p_hero
 	camera = p_camera
@@ -56,7 +60,8 @@ func setup(p_hero: HeroController, p_camera: Camera2D, wave: Array = []) -> void
 		var left := global_position.x
 		var right := left + width
 		for node in get_tree().get_nodes_in_group(&"cinder_enemy"):
-			if node is Enemy and node.global_position.x >= left and node.global_position.x <= right:
+			if node is Enemy and node.global_position.x >= left and node.global_position.x <= right \
+					and absf(node.global_position.y - global_position.y) < REACH_Y:
 				_enemies.append(node as Enemy)
 	if hero and not hero.died.is_connected(_on_hero_died):
 		hero.died.connect(_on_hero_died)
