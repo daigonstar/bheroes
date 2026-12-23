@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ignis_rival.gd" id="1_s"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(20, 64)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(28, 70)
+
+[node name="IgnisRival" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 33
+script = ExtResource("1_s")
+sprite_sheet = "res://assets/enemies/ignis_rival/anims.json"
+display_name = "Ignis"
+max_hp = 640
+walk_speed = 120.0
+sight_range = 1400.0
+xp_reward = 0
+credit_reward = 0
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+centered = false
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurt")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -35)
+shape = SubResource("hurt")

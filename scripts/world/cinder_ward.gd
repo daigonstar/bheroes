@@ -31,6 +31,8 @@ const PLATFORM_2D := preload("res://scripts/world/platform_2d.gd")
 @export var clear_title := "RELAY HACKED"
 ## What the panel calls this stage's boss.
 @export var boss_label := "Archon Escort"
+## How the panel says the boss was dealt with.
+@export var boss_result := "down"
 ## Gear the boss drops, counted in "Gear found". 0 if it drops nothing.
 @export var boss_drops := 1
 ## The stage that follows. The panel then offers to carry on with the party as
@@ -242,7 +244,7 @@ func _riding_platform() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
-	if mission_cleared and next_stage != "" and _clear_age > 0.8 and event.is_action_pressed(&"ui_accept"):
+	if mission_cleared and _can_go_on() and _clear_age > 0.8 and event.is_action_pressed(&"ui_accept"):
 		get_viewport().set_input_as_handled()
 		get_tree().change_scene_to_file(next_stage)
 	elif event.is_action_pressed(&"reset_room") and (mission_cleared or OS.is_debug_build()):
@@ -586,7 +588,7 @@ func _on_relay_entered(body: Node) -> void:
 	var lore_found := _lore_ids.filter(func(id: StringName) -> bool: return Party.lore_found.has(id)).size()
 	var lines := PackedStringArray([clear_title, "Mission clear", "", "Time  %d:%02d" % [secs / 60, secs % 60]])
 	if boss:
-		lines.append("%s  %s" % [boss_label, "down" if boss.phase == 3 else "evaded"])
+		lines.append("%s  %s" % [boss_label, boss_result if boss.phase == 3 else "evaded"])
 	lines.append("Enemies beaten  %d / %d" % [enemies_beaten, enemies_total])
 	lines.append("Gear found  %d / %d" % [mini(items_found, items_total), items_total])
 	lines.append("Lore found  %d / %d" % [lore_found, lore_total])
@@ -601,11 +603,16 @@ func _on_relay_entered(body: Node) -> void:
 		clear_panel.offset_top -= 14.0
 		clear_panel.offset_bottom += 10.0
 	lines.append("")
-	if next_stage != "":
+	if _can_go_on():
 		lines.append("Enter / A  on to %s" % next_stage_name)
 	lines.append("R / Select  run it again")
 	clear_label.text = "\n".join(lines)
 	clear_panel.visible = true
+
+
+## Whether the stage that follows is there yet: chapters are added one by one.
+func _can_go_on() -> bool:
+	return next_stage != "" and ResourceLoader.exists(next_stage)
 
 
 ## Which mission this stage is, by its scene. Quests and collectables name it as their ward.

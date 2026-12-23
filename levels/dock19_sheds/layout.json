@@ -1,0 +1,51 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-620,"w":64,"h":730},
+    {"id":"wall_right","kind":"wall","x":3700,"y":-620,"w":64,"h":730},
+    {"id":"shed_floor","kind":"shed_floor","x":0,"y":0,"w":3700,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-520,"w":3700,"h":150},
+    {"id":"frame_1","kind":"shed_walk","x":460,"y":-54,"w":150,"h":8,"one_way":true},
+    {"id":"frame_2","kind":"shed_walk","x":655,"y":-108,"w":150,"h":8,"one_way":true},
+    {"id":"pen_walk_1","kind":"shed_walk","x":850,"y":-162,"w":360,"h":8,"one_way":true},
+    {"id":"pen_walk_2","kind":"shed_walk","x":1275,"y":-162,"w":360,"h":8,"one_way":true},
+    {"id":"frame_3","kind":"shed_walk","x":2300,"y":-54,"w":130,"h":8,"one_way":true},
+    {"id":"frame_4","kind":"shed_walk","x":2475,"y":-108,"w":150,"h":8,"one_way":true},
+    {"id":"register_crate","kind":"crate","x":1840,"y":-54,"w":90,"h":54},
+    {"id":"register_roof","kind":"backroom_roof","x":1980,"y":-110,"w":250,"h":20},
+    {"id":"register_end","kind":"backroom_wall","x":2214,"y":-90,"w":16,"h":90}
+  ],
+  "checkpoints": [
+    {"x":170,"spawn":[210,0]},
+    {"x":960,"spawn":[1000,0]},
+    {"x":1740,"spawn":[1780,0]},
+    {"x":2560,"spawn":[2600,0]},
+    {"x":3440,"spawn":[3480,0]}
+  ],
+  "zones": [],
+  "gates": [
+    {"id":"register_gate","x":1980,"y":-90,"w":16,"h":90}
+  ],
+  "hazards": [
+    {"id":"floor_arc","x":1560,"y":0,"w":110,"h":26}
+  ],
+  "lasers": [
+    {"id":"pen_lasers","x":1224,"y":-162,"w":20,"h":208,"sealed":false}
+  ],
+  "ambushes": [
+    {"id":"bay_fight","left":2680,"right":3280,"trigger_x":2810,"floor":0}
+  ],
+  "doors": [
+    {"id":"quay_door","x":170,"y":0,"style":"door","label":"THE BURNING QUAY","inside":false},
+    {"id":"cellar_door","x":3540,"y":0,"style":"door","label":"DOWN THE OUTFALL","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-420,"w":3700,"h":530}
+  ],
+  "lore": [
+    {"id":"lore_poster","lore_id":"dock19_intake_poster","x":340,"y":0},
+    {"id":"lore_rota","lore_id":"dock19_nurse_rota","x":2280,"y":0}
+  ]
+}

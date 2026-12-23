@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tide_cutter"
+display_name = "Tide-Cutter"
+description = "Made from a ship's keel by a shipwright who was angry at the time. Heavy at the tip, and it wants to keep going."
+slot = 0
+icon_color = Color(0.37, 0.82, 0.78, 1)
+hero_id = &"renji"
+attack = 11
+blade_tint = Color(0.37, 0.82, 0.78, 0.6)

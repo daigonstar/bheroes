@@ -29,6 +29,7 @@ var _low_hp_warned := false
 @onready var combo_label: Label = $ComboLabel
 @onready var help_label: Label = $HelpLabel
 @onready var toast_label: Label = $ToastLabel
+var _bench_shown := true
 
 
 func _ready() -> void:
@@ -67,6 +68,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if _bench_shown != _can_switch():  # a duel starts or ends
+		_refresh()
 	_banner_timer = maxf(_banner_timer - delta, 0.0)
 	if _banner_timer <= 0.0:
 		_banner_name = ""
@@ -142,6 +145,7 @@ func _on_item_received(item: EquipmentData) -> void:
 
 
 func _refresh() -> void:
+	_bench_shown = _can_switch()
 	var lead := Party.lead
 	if lead == null:
 		return

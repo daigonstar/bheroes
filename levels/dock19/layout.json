@@ -1,0 +1,111 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "bounds": {"left":0,"right":10760,"top":-640,"bottom":330},
+  "spawn": [80,0],
+  "art_zones": [
+    {"x0":-64,"x1":1960,"style":"bare","ground":0},
+    {"x0":1960,"x1":4040,"style":"bare","ground":0},
+    {"x0":4040,"x1":6180,"style":"bare","ground":0},
+    {"x0":6180,"x1":9200,"style":"bare","ground":200},
+    {"x0":9200,"x1":10824,"style":"bare","ground":0}
+  ],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-700,"w":64,"h":1140},
+    {"id":"quay_a","kind":"quay","x":0,"y":0,"w":1960,"h":440},
+    {"id":"gate_crate","kind":"crate","x":420,"y":-44,"w":90,"h":44},
+    {"id":"stack_crate","kind":"crate","x":860,"y":-50,"w":80,"h":50},
+    {"id":"stack_a","kind":"container_blue","x":960,"y":-100,"w":240,"h":100},
+    {"id":"pontoon_high","kind":"container_orange","x":2440,"y":-20,"w":260,"h":100},
+    {"id":"pontoon_low","kind":"container_green","x":2990,"y":60,"w":210,"h":100},
+    {"id":"quay_b","kind":"quay_burnt","x":4040,"y":0,"w":2060,"h":440},
+    {"id":"stack_b","kind":"container_orange","x":4070,"y":-100,"w":210,"h":100},
+    {"id":"fire_crate","kind":"crate","x":5480,"y":-50,"w":90,"h":50},
+    {"id":"stack_c","kind":"container_blue","x":5600,"y":-100,"w":240,"h":100},
+    {"id":"gang_crate","kind":"crate","x":5930,"y":-50,"w":90,"h":50},
+    {"id":"hull_stern","kind":"hull","x":6180,"y":-56,"w":300,"h":496},
+    {"id":"hold_floor","kind":"hull_floor","x":6480,"y":200,"w":1420,"h":240},
+    {"id":"deck_house","kind":"deckhouse","x":6600,"y":-320,"w":1140,"h":280},
+    {"id":"bulkhead","kind":"bulkhead","x":7180,"y":-40,"w":20,"h":130},
+    {"id":"core_stack_1","kind":"core_crate","x":6760,"y":150,"w":110,"h":50},
+    {"id":"core_stack_2","kind":"core_crate","x":6900,"y":100,"w":110,"h":100},
+    {"id":"hull_bow","kind":"hull","x":7900,"y":-56,"w":1300,"h":496},
+    {"id":"pier","kind":"quay","x":9280,"y":0,"w":1480,"h":440},
+    {"id":"wall_right","kind":"wall","x":10760,"y":-700,"w":64,"h":1140},
+    {"id":"customs_roof","kind":"booth_roof","x":560,"y":-94,"w":250,"h":8,"one_way":true},
+    {"id":"gantry_1","kind":"catwalk","x":1245,"y":-150,"w":180,"h":8,"one_way":true},
+    {"id":"gantry_2","kind":"catwalk","x":1490,"y":-150,"w":220,"h":8,"one_way":true},
+    {"id":"boom_1","kind":"girder","x":2880,"y":-190,"w":220,"h":12,"one_way":true},
+    {"id":"boom_2","kind":"girder","x":3160,"y":-190,"w":220,"h":12,"one_way":true},
+    {"id":"crane_cab","kind":"crane_cab","x":3425,"y":-240,"w":170,"h":12,"one_way":true},
+    {"id":"gangway","kind":"gangway","x":6062,"y":-56,"w":118,"h":8,"one_way":true},
+    {"id":"hatch_step_1","kind":"ladder_step","x":6484,"y":146,"w":90,"h":8,"one_way":true},
+    {"id":"hatch_step_2","kind":"ladder_step","x":6540,"y":92,"w":60,"h":8,"one_way":true},
+    {"id":"hatch_step_3","kind":"ladder_step","x":6484,"y":38,"w":80,"h":8,"one_way":true},
+    {"id":"hatch_step_4","kind":"ladder_step","x":6530,"y":-10,"w":70,"h":8,"one_way":true},
+    {"id":"berths_1","kind":"berth_top","x":7330,"y":146,"w":130,"h":8,"one_way":true},
+    {"id":"berths_2","kind":"berth_top","x":7500,"y":92,"w":130,"h":8,"one_way":true},
+    {"id":"bow_step_1","kind":"ladder_step","x":7690,"y":146,"w":110,"h":8,"one_way":true},
+    {"id":"bow_step_2","kind":"ladder_step","x":7786,"y":92,"w":110,"h":8,"one_way":true},
+    {"id":"bow_step_3","kind":"ladder_step","x":7690,"y":38,"w":110,"h":8,"one_way":true},
+    {"id":"bow_step_4","kind":"ladder_step","x":7786,"y":-12,"w":110,"h":8,"one_way":true},
+    {"id":"gangway_2","kind":"gangway","x":9200,"y":-28,"w":82,"h":8,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":870,"spawn":[900,0]},
+    {"x":1870,"spawn":[1900,0]},
+    {"x":2470,"spawn":[2480,-20]},
+    {"x":4280,"spawn":[4310,0]},
+    {"x":5840,"spawn":[5860,0]},
+    {"x":6640,"spawn":[6660,200]},
+    {"x":7230,"spawn":[7260,200]},
+    {"x":7920,"spawn":[7940,-56]},
+    {"x":9310,"spawn":[9340,0]}
+  ],
+  "zones": [
+    {"x":0,"name":"HARBOUR GATE","sub":"Dock 19, closed until further notice","rain":true,"ambient":"d6d6eb","music":"dock19_quay"},
+    {"x":1960,"name":"THE CRANE LINE","sub":"Black water, long drop","rain":true,"ambient":"ccd6f0","music":""},
+    {"x":4040,"name":"THE BURNING QUAY","sub":"Somebody got here first","rain":false,"ambient":"f0ccbd","music":"dock19_fire"},
+    {"x":6180,"name":"THE BARGE","sub":"Do not burn the barge","rain":false,"ambient":"e6ccc2","music":""},
+    {"x":6500,"name":"HOLD ONE","sub":"Keep level. Keep cold.","rain":false,"ambient":"c7e0f5","music":"dock19_hold"},
+    {"x":7200,"name":"HOLD TWO","sub":"212 beds","rain":false,"ambient":"ccdbdb","music":""},
+    {"x":7900,"name":"THE LONG DECK","sub":"","rain":false,"ambient":"f2ccb8","music":"dock19_fire"},
+    {"x":9200,"name":"THE PIER","sub":"MERIDIAN sails at first light","rain":false,"ambient":"d6d6f0","music":"dock19_quay"}
+  ],
+  "boss_arena": {"left":8010,"right":9150,"trigger_x":8180,"floor":-56,"music":"boss_ignis"},
+  "relay": {"x":10420,"y":0},
+  "hazards": [
+    {"id":"core_leak","x":7030,"y":200,"w":110,"h":28}
+  ],
+  "platforms": [
+    {"id":"hoist_1","style":"hoist","x":2010,"y":-4,"w":120,"dx":270,"dy":0},
+    {"id":"hoist_2","style":"hoist","x":2750,"y":-24,"w":90,"dx":0,"dy":-160},
+    {"id":"hoist_return","style":"hoist","x":3250,"y":50,"w":100,"dx":0,"dy":-190},
+    {"id":"hoist_3","style":"hoist","x":3650,"y":-230,"w":110,"dx":250,"dy":100}
+  ],
+  "search_lights": [
+    {"x":1560,"y":-420}
+  ],
+  "pits": [
+    {"id":"harbour_water","x":1960,"y":250,"w":2080,"h":160},
+    {"id":"berth_gap","x":6100,"y":250,"w":80,"h":160},
+    {"id":"pier_gap","x":9200,"y":250,"w":80,"h":160}
+  ],
+  "ambushes": [
+    {"id":"quay_ambush","left":4760,"right":5400,"trigger_x":4890,"floor":0}
+  ],
+  "doors": [
+    {"id":"row_door","x":300,"y":0,"style":"door","label":"HARBOUR ROW","inside":false},
+    {"id":"dry_door","x":1800,"y":0,"style":"hatch","label":"DOWN TO THE DRYDOCK","inside":false},
+    {"id":"shed_door","x":4380,"y":0,"style":"door","label":"THE QUARANTINE SHEDS","inside":false},
+    {"id":"cab_cable","x":3550,"y":-240,"style":"hatch","label":"CABLE TO THE HARBOUR LIGHT","inside":false}
+  ],
+  "lore": [
+    {"id":"lore_gate_order","lore_id":"dock19_gate_order","x":720,"y":0},
+    {"id":"lore_crane_book","lore_id":"dock19_crane_book","x":3450,"y":-240},
+    {"id":"lore_burn_order","lore_id":"dock19_burn_order","x":5880,"y":0},
+    {"id":"lore_hold_one","lore_id":"dock19_hold_one","x":6720,"y":200},
+    {"id":"lore_hold_two","lore_id":"dock19_hold_two","x":7630,"y":200},
+    {"id":"lore_loading_board","lore_id":"dock19_loading_board","x":9860,"y":0}
+  ]
+}

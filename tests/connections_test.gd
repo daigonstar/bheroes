@@ -176,9 +176,14 @@ func check_road() -> void:
 	check(Party.credits == 77, "money and gear come along")
 	level._on_relay_entered(level.hero)
 	await get_tree().create_timer(1.2).timeout
+	await press(&"ui_accept")
+	check(await wait_for_scene(missions[2].scene), "clearing Ward-7 leads on to Dock 19")
+	level = get_tree().current_scene as CinderWardLevel
+	level._on_relay_entered(level.hero)
+	await get_tree().create_timer(1.2).timeout
 	await press(&"move_up")
-	check(await wait_for_scene(HUB), "clearing Ward-7 leads to the bunker")
-	for m in missions:
+	check(await wait_for_scene(HUB), "clearing Dock 19 leads to the bunker")
+	for m: MissionData in missions.slice(0, 3):
 		check(Party.cleared_missions.has(m.id), "the bunker knows %s is cleared" % m.title)
 	for m in missions:
 		await frames(5)

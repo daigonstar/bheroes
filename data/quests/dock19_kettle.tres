@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Take a flask to Ruy in the Drydock"
+needs = Array[StringName]([&"dock19_flask_dry"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Take a flask to Sister Ilse in the sheds"
+needs = Array[StringName]([&"dock19_flask_sheds"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Take a flask to Agda at the Harbour Light"
+needs = Array[StringName]([&"dock19_flask_light"])
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_kettle"
+title = "Keep The Kettle On"
+ward = &"dock19"
+giver = "Marek, at the canteen"
+place = "Harbour Row"
+summary = "Marek cooks for whoever is left on the docks. Three of them can't leave their posts, so their supper has to go to them."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_credits = 180
+reward_xp = 120
+ending = "Three flasks delivered. Marek still sets out two bowls for a customer who eats one and says he isn't waiting for anybody."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"breakwater_hood"
+display_name = "Breakwater Hood"
+description = "Tove's spare oilskin. You can hear the sea in it, and not much else."
+slot = 2
+icon_color = Color(0.62, 0.72, 0.78, 1)
+defense = 4
+max_hp = 10

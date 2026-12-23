@@ -1,0 +1,367 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_lamp.gd" id="qlamp"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://scripts/world/stage/flame_gate.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://assets/3d/dock19/harbour_row_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="HarbourRow" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/dock19_harbour_row/layout.json"
+blender_script = "res://tools/blender/build_dock19_harbour_row.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -620)
+script = ExtResource("solid")
+size = Vector2(64, 730)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(4400, -620)
+script = ExtResource("solid")
+size = Vector2(64, 730)
+kind = "wall"
+
+[node name="Street" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(4400, 200)
+kind = "quay"
+
+[node name="NetCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(640, -44)
+script = ExtResource("solid")
+size = Vector2(90, 44)
+kind = "crate"
+
+[node name="Balcony1" type="StaticBody2D" parent="Level"]
+position = Vector2(770, -92)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Balcony2" type="StaticBody2D" parent="Level"]
+position = Vector2(985, -146)
+script = ExtResource("solid")
+size = Vector2(170, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Balcony3" type="StaticBody2D" parent="Level"]
+position = Vector2(790, -200)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Balcony4" type="StaticBody2D" parent="Level"]
+position = Vector2(985, -254)
+script = ExtResource("solid")
+size = Vector2(180, 8)
+one_way = true
+kind = "gallery"
+
+[node name="LoftRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -300)
+script = ExtResource("solid")
+size = Vector2(260, 8)
+one_way = true
+kind = "gallery"
+
+[node name="NetLine1" type="StaticBody2D" parent="Level"]
+position = Vector2(1510, -300)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "plank"
+
+[node name="NetLine2" type="StaticBody2D" parent="Level"]
+position = Vector2(1715, -300)
+script = ExtResource("solid")
+size = Vector2(150, 8)
+one_way = true
+kind = "plank"
+
+[node name="KitchenCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(2420, -54)
+script = ExtResource("solid")
+size = Vector2(90, 54)
+kind = "crate"
+
+[node name="StoreRoof" type="StaticBody2D" parent="Level"]
+position = Vector2(2560, -110)
+script = ExtResource("solid")
+size = Vector2(240, 20)
+kind = "backroom_roof"
+
+[node name="StoreEnd" type="StaticBody2D" parent="Level"]
+position = Vector2(2784, -90)
+script = ExtResource("solid")
+size = Vector2(16, 90)
+kind = "backroom_wall"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="RowTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(3180, 0)
+aegis_max = 24
+
+[node name="RowDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(3260, -190)
+
+[node name="RowRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(3340, 0)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1310, -300)
+item_id = &"ember_tonic"
+
+[node name="DraughtStore" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2720, 0)
+item_id = &"phase_draught"
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Bram" type="Node2D" parent="People"]
+position = Vector2(520, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_bram"
+depth = 0.8
+tint = Color(0.92, 0.8, 0.68, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_b"
+
+[node name="Marek" type="Node2D" parent="People"]
+position = Vector2(2150, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_marek"
+depth = 1.5
+tint = Color(1.0, 0.86, 0.66, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle"
+flip = true
+
+[node name="Tove" type="Node2D" parent="People"]
+position = Vector2(3560, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_tove"
+depth = 0.8
+tint = Color(0.78, 0.86, 0.96, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_c"
+
+[node name="Inga" type="Node2D" parent="People"]
+position = Vector2(1000, 0)
+script = ExtResource("npc")
+sheet_id = &"dock19_inga"
+depth = 0.8
+tint = Color(0.84, 0.88, 0.8, 1)
+stand_in = "res://assets/enemies/hollow/anims.json"
+stand_in_anim = &"idle_c"
+flip = true
+
+[node name="Nell" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3660, 0)
+line = "—it's only late, he said wait by the lamp and I'll—"
+anim = &"idle_b"
+face_left = true
+
+[node name="RowHollow1" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1760, 0)
+line = "—nine crates, ten crates, nine crates—"
+anim = &"idle_c"
+
+[node name="RowHollow2" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2960, 0)
+line = "—smells like rain. does it smell like—"
+anim = &"idle"
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Platforms" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="Gates" type="Node2D" parent="Stage"]
+
+[node name="Hazards" type="Node2D" parent="Stage"]
+
+[node name="Pits" type="Node2D" parent="Stage"]
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -460)
+script = ExtResource("area")
+title = "HARBOUR ROW"
+subtitle = "Nets, boats and one warm kitchen"
+size = Vector2(4400, 570)
+ambient = Color(0.84, 0.8, 0.86, 1)
+rain = true
+music = &"dock19_row"
+
+[node name="RowStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(210, 0)
+script = ExtResource("cp")
+
+[node name="RowKitchen" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2020, 0)
+script = ExtResource("cp")
+
+[node name="RowShelter" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3480, 0)
+script = ExtResource("cp")
+
+[node name="RowLoft" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1240, -300)
+script = ExtResource("cp")
+
+[node name="GateDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(170, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/RowDoor")
+label = "THE HARBOUR GATE"
+style = "door"
+
+[node name="SlipDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3050, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../Drydock/Stage/Doors/SlipDoor")
+label = "THE DRYDOCK"
+style = "door"
+
+[node name="BreakwaterDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4230, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../HarbourLight/Stage/Doors/BreakDoor")
+label = "THE BREAKWATER"
+style = "door"
+
+[node name="LoreNetLedger" type="Area2D" parent="Stage/Lore"]
+position = Vector2(1400, -300)
+script = ExtResource("lore")
+lore_id = &"dock19_net_ledger"
+
+[node name="LoreBoatTimes" type="Area2D" parent="Stage/Lore"]
+position = Vector2(3820, 0)
+script = ExtResource("lore")
+lore_id = &"dock19_boat_times"
+
+[node name="TallyNet" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1800, -300)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_tally_net"
+
+[node name="CoreCanteen" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2660, 0)
+script = ExtResource("keepsake")
+collectable_id = &"dock19_core_canteen"
+
+[node name="BramQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(480, 0)
+script = ExtResource("giver")
+quest_id = &"dock19_by_hand"
+offer = PackedStringArray("BRAM: Gate's shut. I'm what's left of the day gang.", "SAKURA: We've got letters. For Wick's dad.", "BRAM: Joss Arlen? That kid still writes? ...Sorry. Smoke.", "BRAM: Best crane fitter on the water. He walked into those sheds with a cough and I went home for my tea.", "BRAM: Try his locker in the Drydock, and the cab of Crane Four. Then the register, if you can stand to.")
+follows_quest = &"bottle_post"
+offer_without = PackedStringArray("BRAM: Gate's shut. I'm what's left of the day gang.", "BRAM: You're not Archon. Good. See this box? Letters, in bottles. They come down the storm drain from Cinder Ward.", "BRAM: They're from Wick, to Joss Arlen. Best crane fitter on the water. He walked into those sheds with a cough and I went home for my tea.", "SAKURA: And nobody's given them to him?", "BRAM: You take them. Try his locker in the Drydock, and the cab of Crane Four. Then the register, if you can stand to.")
+remind = PackedStringArray("BRAM: Locker's in the Drydock. Crane Four's out over the water. The register's in the sheds.")
+finish = PackedStringArray("RENJI: He's in the register. Bed fifty-seven. They shipped him to the city centre.", "BRAM: Shipped. Not... Just shipped?", "SAKURA: Walking and talking, it said. We'll find him.", "BRAM: Then keep that lamp of his lit. He'd want it going the same way he is.")
+after = PackedStringArray("BRAM: You've still got the letters? Good. Don't read them. He'd want to be first.")
+
+[node name="MarekQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2110, 0)
+script = ExtResource("giver")
+quest_id = &"dock19_kettle"
+talk_mark = &"dock19_kettle_asked"
+offer = PackedStringArray("MAREK: Sit, eat. You make the place look open.", "MAREK: Had a big lad in. Red jacket, shouts his order. Pays for two bowls, eats one, says he isn't waiting for anybody.", "RENJI: ...Did he say anything else?", "MAREK: That somebody's loud new kid would get the lot of you killed. Then he asked if she was eating properly.", "SAKURA: Who's loud?", "MAREK: I've three flasks going cold. Ruy in the Drydock, Sister Ilse in the sheds, Agda up the light. Would you?")
+remind = PackedStringArray("MAREK: Ruy, Ilse, Agda. It's only soup, but it's hot.")
+finish = PackedStringArray("MAREK: All three? And Agda said please? She must be ill.", "MAREK: Here. And that second bowl's still warm. He said leave it out.")
+after = PackedStringArray("MAREK: Second bowl's still out. I'm not asking questions.")
+
+[node name="ToveQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3600, 0)
+script = ExtResource("giver")
+quest_id = &"dock19_evening_boat"
+hollow = NodePath("../../../People/Nell")
+awake_line = "I'll wait indoors tonight, thank you."
+offer = PackedStringArray("TOVE: Leave her be. That's Nell. She's waiting for the evening boat.", "SAKURA: There isn't one, though. Is there?", "TOVE: Not for forty-one evenings. They had me put the lamps out, too. I think it's the dark that keeps her standing there.", "TOVE: Three on the row, and the great one up the Harbour Light. My knees won't do the stairs.")
+remind = PackedStringArray("TOVE: Three lamps on the row. Then the great light, at the very top.")
+finish = PackedStringArray("NELL: Oh. It's lit. Is that the boat?", "TOVE: No, love. That's just the light.", "NELL: Then what am I doing out here in the rain?", "TOVE: ...Take my spare hood. I seem to have something in my eye.")
+after = PackedStringArray("TOVE: She's had two cups of tea and told me off about the curtains.")
+
+[node name="IngaTalk" type="Area2D" parent="Stage/Quests"]
+position = Vector2(960, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("INGA: Mind the nets. I'm mending those.", "INGA: There's a man on the news says they've nearly cured it. I hope so. He has such a tired face.")
+
+[node name="Lamp1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1640, 0)
+script = ExtResource("qlamp")
+mark_id = &"dock19_lamp_1"
+prompt = "LIGHT"
+hang = 92.0
+
+[node name="Lamp2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2900, 0)
+script = ExtResource("qlamp")
+mark_id = &"dock19_lamp_2"
+prompt = "LIGHT"
+hang = 92.0
+
+[node name="Lamp3" type="Area2D" parent="Stage/Quests"]
+position = Vector2(4040, 0)
+script = ExtResource("qlamp")
+mark_id = &"dock19_lamp_3"
+prompt = "LIGHT"
+hang = 92.0
+
+[node name="Row" type="Node2D" parent="Stage/Story"]
+position = Vector2(260, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: There are people here. Just living here.", "RENJI: Where would they go?")
+x_range = 600.0
+
+[node name="StoreGate" type="StaticBody2D" parent="Stage/Gates"]
+position = Vector2(2560, -90)
+script = ExtResource("gate")
+size = Vector2(16, 90)
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7")

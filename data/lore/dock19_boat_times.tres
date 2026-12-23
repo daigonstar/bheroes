@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_boat_times"
+title = "Evening Boat Timetable"
+location = "Harbour Row"
+category = "Timetable"
+body = "Last boat 19:40, every evening, all weathers. Under it, in the same careful hand, forty-one pencil lines, one for each evening it has not come."
+accent = Color(1.0, 0.69, 0.44, 1)

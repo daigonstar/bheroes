@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_intake_poster"
+title = "Your Cure Starts Here"
+location = "Quarantine Sheds"
+category = "Public Notice"
+body = "THE HOLLOWING IS A DISEASE. DISEASES HAVE CURES. Dr. Voss's clinics have never lost hope, and neither should you. Please label your belongings. Please remove your shoes."
+accent = Color(0.5, 0.94, 1.0, 1)

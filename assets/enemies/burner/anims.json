@@ -1,0 +1,59 @@
+{
+  "id": "burner",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/stage2_magma_trooper.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 71,
+  "cell_h": 78,
+  "anchor_x": 33,
+  "anchor_y": 76,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "spray_windup": {
+      "row": 2,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "spray": {
+      "row": 3,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "splash": {
+      "row": 4,
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "hurt": {
+      "row": 5,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "launched": {
+      "row": 6,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 7,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

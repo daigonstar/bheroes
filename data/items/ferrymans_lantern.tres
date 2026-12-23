@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ferrymans_lantern"
+display_name = "Ferryman's Lantern"
+description = "Joss Arlen's cab lamp. It has a twin in a storm drain in Cinder Ward, and that one is dry."
+slot = 3
+icon_color = Color(1.0, 0.77, 0.42, 1)
+defense = 3
+max_hp = 25

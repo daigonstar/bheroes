@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_lens_card"
+title = "Card Under The Camera"
+location = "Harbour Light"
+category = "Archon Order"
+body = "Unit 19-L. Trained on the row and the gate. Keep all footage. Send faces only. Flag at once anyone with a drawn sword, and do not approach them. The Doctor asks for those personally."
+accent = Color(0.78, 0.6, 1.0, 1)

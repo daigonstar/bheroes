@@ -138,12 +138,37 @@ put people on the stage with `actor()`, then `await say(lines)`,
 **Keep these for later chapters:** what lies under the dojo, what happened to
 Takeda, and why Ignis left. The memory stops at the fire on purpose.
 
+## Dock 19
+
+The main stage is `scenes/levels/dock19.tscn` (Chapter 4). Its four side places
+are scenes of their own, built like Ward-7's districts:
+
+| Place | Scene | Ways in | Quests |
+|---|---|---|---|
+| Harbour Row | `scenes/areas/dock19_harbour_row.tscn` | the harbour gate, the Drydock, the breakwater | By Hand (Wick's letters), Keep The Kettle On, The Evening Boat |
+| The Drydock | `scenes/areas/dock19_drydock.tscn` | the harbour gate, Harbour Row, the sheds' cellar | Names On The Hull |
+| Quarantine Sheds | `scenes/areas/dock19_sheds.tscn` | the burning quay, the Drydock's outfall | Nobody Signed For |
+| Harbour Light | `scenes/areas/dock19_light.tscn` | Harbour Row, and a cable down to Crane Four | (the great lamp, for The Evening Boat) |
+
+The docks also added two pieces any stage can use. A `StoryScene`
+(`scripts/world/side/story_scene.gd`) is a conversation the hero stands still
+for: put it under `Stage/Story` and type its lines in the Inspector. A
+`FireJet` (`scripts/world/stage/fire_jet.gd`) is a burst of fire from the floor:
+put it under `Stage/Hazards`.
+
+**Keep these for later chapters:** the letters stay unread, and what the clinics
+do with the patients stays unsaid. The mark `wick_father_shipped` remembers that
+the crew knows where Wick's father, Joss Arlen, was sent.
+
 ## Test it
 
 `godot --headless --path . res://tests/side_areas_test.tscn` goes through every
 door, makes every climb, plays the memory, and finishes every quest. If you
 move a platform, run this one. `res://tests/heights_test.tscn` does the same for
-the tall areas, lifts and the sump fight included.
+the tall areas, lifts and the sump fight included, and
+`res://tests/dock19_areas_test.tscn` for Dock 19.
 
 Art and music still to make: [cinder_side_art_prompts.md](../cinder_side_art_prompts.md)
-and, for the tall areas, [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md).
+and, for the tall areas, [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md),
+and for Dock 19, [dock19_art_prompts.md](../dock19_art_prompts.md) and
+[dock19_music_prompts.md](../dock19_music_prompts.md).
