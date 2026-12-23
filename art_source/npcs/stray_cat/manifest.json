@@ -9,8 +9,8 @@
     32,
     44
   ],
-  "height": 16,
-  "colours": 32,
+  "height": 21,
+  "colours": 40,
   "sheets": [
     {
       "file": "stray_cat.png",
@@ -61,5 +61,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "effect_palette_weight": 30
 }

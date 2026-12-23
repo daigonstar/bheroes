@@ -1,0 +1,35 @@
+{
+  "id": "old_regular",
+  "source": "art_source/npcs/old_regular/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "sit": {
+      "row": 1,
+      "frames": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "drink": {
+      "row": 2,
+      "frames": 8,
+      "fps": 8,
+      "loop": false
+    },
+    "talk": {
+      "row": 3,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

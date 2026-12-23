@@ -1,0 +1,41 @@
+{
+  "id": "stray_cat",
+  "source": "art_source/npcs/stray_cat/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 64,
+  "cell_h": 48,
+  "anchor_x": 32,
+  "anchor_y": 44,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "sit": {
+      "row": 1,
+      "frames": 6,
+      "fps": 5,
+      "loop": true
+    },
+    "sleep": {
+      "row": 2,
+      "frames": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "walk": {
+      "row": 3,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "groom": {
+      "row": 4,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

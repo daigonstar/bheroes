@@ -1,0 +1,41 @@
+{
+  "id": "sakura_hub",
+  "source": "art_source/npcs/sakura_hub/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "sit": {
+      "row": 1,
+      "frames": 8,
+      "fps": 6,
+      "loop": true
+    },
+    "talk": {
+      "row": 2,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "polish": {
+      "row": 3,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "laugh": {
+      "row": 4,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    }
+  }
+}

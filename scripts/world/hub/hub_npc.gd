@@ -22,6 +22,10 @@ extends Node2D
 @export var routine_loops := 3
 ## Something they do once when you stop talking to them.
 @export var after_talk: StringName = &""
+## How far they stroll either way from where you put them, in pixels, whenever
+## "walk" comes up in their Routine. 0: they stay put.
+@export var walks := 0.0
+@export var walk_speed := 22.0
 ## Metres behind the play plane. 0 is level with the hero.
 @export var depth := 0.6
 ## Lifts the feet off the floor (metres), for someone sitting on a stool.
@@ -45,6 +49,10 @@ var sprite: AnimatedSprite3D
 var _step := 0
 var _loops := 0
 var _talking := false
+var _home_x := 0.0
+var _heading := 1.0
+var _anchor := Vector2.ZERO
+var _cell := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -53,13 +61,38 @@ func _ready() -> void:
 		return
 	if hero_id != &"":
 		Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh())
-	set_process(appears_after != &"")
+	_home_x = position.x
+	_heading = -1.0 if flip else 1.0
+	set_process(appears_after != &"" or walks > 0.0)
 
 
-func _process(_delta: float) -> void:
-	if not Engine.is_editor_hint() and sprite:
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint() or sprite == null:
+		return
+	if appears_after != &"":
 		sprite.visible = Party.has_mark(appears_after)
+	if walks > 0.0 and sprite.animation == &"walk":
+		_stroll(delta)
+	elif walks <= 0.0:
 		set_process(not sprite.visible)
+
+
+## Walks to one end of the beat, then turns round and does the next thing.
+func _stroll(delta: float) -> void:
+	position.x += _heading * walk_speed * delta
+	if (position.x - _home_x) * _heading >= walks:
+		position.x = _home_x + walks * _heading
+		_heading = -_heading
+		_next()
+	else:
+		_face(_heading < 0.0)
+	sprite.global_position.x = global_position.x / PPM
+
+
+func _face(left: bool) -> void:
+	sprite.flip_h = left
+	var x := _cell.x - _anchor.x if left else _anchor.x
+	sprite.offset = Vector2(-x, _anchor.y - _cell.y)
 
 
 ## Called by the hub with its Set3D node.
@@ -88,10 +121,9 @@ func build(set_3d: Node3D) -> void:
 		sprite.sprite_frames = _silhouette()
 		cell = Vector2(40, 76)
 		anchor = Vector2(20, 76)
-	if flip:
-		sprite.flip_h = true
-		anchor.x = cell.x - anchor.x
-	sprite.offset = Vector2(-anchor.x, anchor.y - cell.y)
+	_anchor = anchor
+	_cell = cell
+	_face(flip)
 	sprite.process_mode = Node.PROCESS_MODE_ALWAYS  # keeps moving while a talk box pauses the game
 	set_3d.add_child(sprite)
 	sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
@@ -108,8 +140,13 @@ func build(set_3d: Node3D) -> void:
 
 func _on_looped() -> void:
 	_loops += 1
-	if routine.is_empty() or _talking or _loops < routine_loops:
+	var strolling := walks > 0.0 and sprite.animation == &"walk"
+	if routine.is_empty() or _talking or strolling or _loops < routine_loops:
 		return
+	_next()
+
+
+func _next() -> void:
 	_step = (_step + 1) % routine.size()
 	_carry_on()
 
@@ -127,11 +164,13 @@ func _carry_on() -> void:
 ## Does one thing once (a row that doesn't loop), then carries on.
 func act(what: StringName) -> void:
 	if sprite and sprite.sprite_frames.has_animation(what):
+		_loops = 0
 		sprite.stop()
 		sprite.play(what)
 
 
-## Plays the "talk" row while they're speaking, if their sheet has one.
+## Plays the "talk" row while they're speaking, if their sheet has one. Someone
+## who strolls and can't talk (the cat) sits down to listen.
 func talk(on: bool) -> void:
 	if sprite and sprite.is_playing() and sprite.sprite_frames.has_animation(&"talk"):
 		_talking = on
@@ -139,6 +178,9 @@ func talk(on: bool) -> void:
 			act(after_talk)
 		else:
 			_carry_on()
+	elif sprite and walks > 0.0 and sprite.sprite_frames.has_animation(&"sit"):
+		_talking = on
+		act(&"sit" if on or after_talk == &"" else after_talk)
 
 
 func _refresh() -> void:
