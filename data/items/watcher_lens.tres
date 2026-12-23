@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"watcher_lens"
+display_name = "Watcher's Lens"
+description = "Pulled from a searchlight. The wearer sees the swing before it starts."
+slot = 2
+icon_color = Color(1, 0.82, 0.5, 1)
+attack = 3
+defense = 2

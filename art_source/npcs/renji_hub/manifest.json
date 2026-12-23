@@ -1,0 +1,65 @@
+{
+  "id": "renji_hub",
+  "output": "assets/npcs/renji_hub",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "renji_hub.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "lean",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "sit",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "eat",
+            "frames": 8,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"ward7_yard_manifest"
+title = "Unsigned Manifest"
+location = "The Freight Canyon"
+category = "Work Log"
+body = "40 units, chilled. Origin: Ward-7 tenements. Destination: Cold Store, lower level. Contents: left blank. Signature: left blank. Handling: keep upright, keep quiet."
+accent = Color(1, 0.78, 0.4, 1)

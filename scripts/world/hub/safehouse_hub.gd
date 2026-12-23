@@ -1,0 +1,306 @@
+class_name SafehouseHub
+extends Node2D
+## The crew's bunker under Cinder-Ward, with Subaru's noodle shop in it: the
+## first hub. Rest, buy supplies, pick a ward on the city
+## map, talk to people. Laid out by
+## hand in the scene like Cinder Ward (docs/dev/hub.md):
+##   Level/     SolidBlock nodes: floors, loft, stairs
+##   Stage/     camera bounds, zone names and music
+##   Stations/  HubStation nodes: things to use
+##   People/    HubNpc nodes
+##   Secrets/   SecretCover nodes
+##   Decor/     your own 2D sprites
+## Saving the scene writes levels/hub_safehouse/layout.json, which
+## tools/blender/build_hub.py builds the 3D rooms from. 40 pixels = 1 metre.
+
+const CAMERA_DISTANCE := 12.0
+const RIM := Color(1.0, 0.8, 0.58, 0.55)
+
+@export_file("*.json") var layout_path := "res://levels/hub_safehouse/layout.json"
+@export_file("*.py") var blender_script := "res://tools/blender/build_hub.py"
+@export var px_per_metre := 40.0
+
+var layout: Dictionary
+## The station the hero can use right now, or null.
+var station: HubStation
+
+var _zones: Array = []
+var _zone_index := -1
+var _toast := 0.0
+var _ambient_target := Color.WHITE
+var _busy := false
+var _speaker: HubNpc
+var _blocks: Array[SolidBlock] = []
+
+@onready var hero: HeroController = $Hero
+@onready var camera: GameCamera = $Camera
+@onready var camera_3d: Camera3D = $Set3D/Camera3D
+@onready var panel: HubPanel = $UI/HubPanel
+@onready var world_map: WorldMap = $UI/WorldMap
+@onready var equip_menu: Control = $UI/EquipMenu
+@onready var zone_title: Label = $UI/ZoneTitle
+@onready var zone_sub: Label = $UI/ZoneSub
+@onready var ambient: CanvasModulate = $Ambient
+@onready var fade: ColorRect = $Fade/Black
+
+
+func _ready() -> void:
+	$Set3D.add_to_group(&"set_3d")
+	layout = StageLayout.collect(self, px_per_metre)
+	_zones = layout.get("zones", [])
+	for block in $Level.get_children():
+		if block is SolidBlock:
+			block.visible = false
+			_blocks.append(block)
+	_setup_camera()
+	_setup_lights()
+	_setup_rain()
+	for npc: HubNpc in $People.get_children():
+		npc.build($Set3D)
+	if hero.sprite.material is ShaderMaterial:
+		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
+	panel.closed.connect(_on_panel_closed)
+	world_map.closed.connect(_on_panel_closed)
+	world_map.ward_chosen.connect(_on_ward_chosen)
+	equip_menu.changes_lead = hero.can_switch
+	zone_title.modulate.a = 0.0
+	zone_sub.modulate.a = 0.0
+	_update_zone()
+	ambient.color = _ambient_target
+	fade.modulate.a = 1.0
+	create_tween().tween_property(fade, ^"modulate:a", 0.0, 0.5)
+
+
+func _process(delta: float) -> void:
+	_sync_3d_camera()
+	_update_zone()
+	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 3.0))
+	_toast = maxf(_toast - delta, 0.0)
+	var a := clampf(minf(_toast, 3.2 - _toast) * 2.0, 0.0, 1.0)
+	zone_title.modulate.a = a
+	zone_sub.modulate.a = a
+	var at := hero.global_position / px_per_metre
+	for door: HubDoor in $Set3D/Doors.get_children():
+		door.update(Vector2(at.x, -at.y), delta)
+	for cover: SecretCover in $Secrets.get_children():
+		cover.update(hero.global_position + Vector2(0, -20), delta)
+		for s: HubStation in $Stations.get_children():
+			if cover.hides(s.global_position + Vector2(0, -20)):
+				s.modulate.a = 1.0 - cover.modulate.a  # no lights giving the secret away
+	_find_station()
+	if station and not _busy and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
+		use(station)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"debug_hitboxes"):
+		Combat.debug_draw = not Combat.debug_draw
+		for block in _blocks:
+			block.visible = Combat.debug_draw
+			block.modulate.a = 0.45
+
+
+## The nearest station the hero is standing in, if they're free to use it.
+func _find_station() -> void:
+	var best: HubStation = null
+	if hero.state == HeroController.State.MOVE and hero.is_on_floor() and not _busy and not panel.is_open:
+		for s: HubStation in $Stations.get_children():
+			if s.usable() and s.overlaps_body(hero) and (best == null or \
+					absf(s.global_position.x - hero.global_position.x) < absf(best.global_position.x - hero.global_position.x)):
+				best = s
+	station = best
+	for s: HubStation in $Stations.get_children():
+		s.active = s == best
+
+
+# ------------------------------------------------------------------ stations
+
+func use(s: HubStation) -> void:
+	hero.velocity.x = 0.0
+	_speaker = s.get_node_or_null(s.speaker) as HubNpc
+	if _speaker:
+		_speaker.talk(true)
+	match s.action:
+		HubStation.Action.TALK:
+			_talk_at(s)
+		HubStation.Action.SHOP:
+			_say_then(s.lines, open_shop)
+		HubStation.Action.MAP:
+			_say_then(s.lines, open_map)
+		HubStation.Action.REST:
+			rest()
+		HubStation.Action.TRAVEL:
+			travel(s.scene)
+
+
+## Talk, then whatever comes with it: a gift, or something to read.
+func _talk_at(s: HubStation) -> void:
+	_open_panel()
+	var lines := s.lines
+	if s.gift_ready():
+		lines = s.gift_lines
+		Party.give(s.gift_item)
+		Sfx.play(&"pickup")
+	elif s.gift_item != &"" and Party.owned.has(s.gift_item):
+		lines = s.done_lines
+	var entry := Party.get_lore(s.lore_id)
+	if entry == null:
+		panel.talk(lines)
+	elif lines.is_empty():
+		_read(entry)
+	else:
+		panel.talk(lines, _read.bind(entry))
+
+
+func _read(entry: LoreData) -> void:
+	Party.discover_lore(entry.id)
+	panel.talk(HubPanel.split_pages(entry.body), Callable(), entry.title)
+
+
+## The pause menu would open on the same Esc / Start press that closes the
+## panel, so it sleeps until the panel is gone.
+func _open_panel() -> void:
+	equip_menu.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func _on_panel_closed() -> void:
+	equip_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+	if _speaker:
+		_speaker.talk(false)
+		_speaker = null
+
+
+func _say_then(lines: PackedStringArray, then: Callable) -> void:
+	_open_panel()
+	if lines.is_empty():
+		then.call()
+	else:
+		panel.talk(lines, then)
+
+
+func open_shop() -> void:
+	_open_panel()
+	panel.pick("Noodles and sundries", _shop_rows)
+
+
+func _shop_rows() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var ids := Party.consumables.keys()
+	ids.sort_custom(func(a: StringName, b: StringName) -> bool:
+		return Party.get_consumable(a).price < Party.get_consumable(b).price)
+	for id: StringName in ids:
+		var item := Party.get_consumable(id)
+		var full := Party.count_of(id) >= item.max_stack
+		var poor := Party.credits < item.price
+		out.append({"text": "%s  x%d" % [item.display_name, Party.count_of(id)], "note": item.effect_line(),
+			"right": "FULL" if full else "%d cr" % item.price, "icon": id, "enabled": not full and not poor,
+			"why": "You can't carry any more." if full else "Not enough credits. You have %d." % Party.credits,
+			"action": buy.bind(id)})
+	return out
+
+
+func buy(id: StringName) -> void:
+	if Party.buy(id):
+		panel.notice("Sold. %d credits left." % Party.credits)
+
+
+func open_map() -> void:
+	panel.visible = false  # if someone was talking first, the map takes over
+	panel.is_open = false
+	equip_menu.process_mode = Node.PROCESS_MODE_DISABLED
+	world_map.open()
+
+
+func _on_ward_chosen(ward: WardData) -> void:
+	travel(world_map.mission_of(ward).scene)
+
+
+## Lights down, everyone healed, lights up.
+func rest() -> void:
+	if _busy:
+		return
+	_busy = true
+	hero.process_mode = Node.PROCESS_MODE_DISABLED
+	var t := create_tween()
+	t.tween_property(fade, ^"modulate:a", 1.0, 0.5)
+	t.tween_callback(func() -> void:
+		Party.restore_hp()
+		Sfx.play(&"heal"))
+	t.tween_interval(0.5)
+	t.tween_property(fade, ^"modulate:a", 0.0, 0.6)
+	t.tween_callback(func() -> void:
+		hero.process_mode = Node.PROCESS_MODE_INHERIT
+		_busy = false)
+
+
+func travel(scene: String) -> void:
+	if _busy or scene == "":
+		return
+	_busy = true
+	get_tree().paused = false
+	panel.visible = false
+	panel.is_open = false
+	world_map.hide_now()
+	hero.process_mode = Node.PROCESS_MODE_DISABLED
+	var t := create_tween()
+	t.tween_property(fade, ^"modulate:a", 1.0, 0.45)
+	t.tween_callback(get_tree().change_scene_to_file.bind(scene))
+
+
+# ------------------------------------------------------------------ the room
+
+func _setup_camera() -> void:
+	var b: Dictionary = layout["bounds"]
+	camera.limit_left = int(b["left"])
+	camera.limit_right = int(b["right"])
+	camera.limit_top = int(b["top"])
+	camera.limit_bottom = int(b["bottom"])
+	camera.target = hero
+	camera.snap_to_target()
+	var half_height := get_viewport_rect().size.y * 0.5 / px_per_metre
+	camera_3d.fov = rad_to_deg(2.0 * atan(half_height / CAMERA_DISTANCE))
+	_sync_3d_camera()
+
+
+## Same trick as Cinder Ward: the z = 0 plane lands exactly on the 2D screen.
+func _sync_3d_camera() -> void:
+	var c := camera.get_screen_center_position()
+	camera_3d.position = Vector3(c.x / px_per_metre, -c.y / px_per_metre, CAMERA_DISTANCE)
+
+
+## A 2D light for every lamp near the hero's plane, so sprites pick up the
+## same colours as the walls.
+func _setup_lights() -> void:
+	var lights := HubLights.new()
+	lights.x_end = float(layout["bounds"]["right"])
+	lights.lamps = ($Set3D/Rooms as Ps1Set).lamps
+	add_child(lights)
+	move_child(lights, $Level.get_index())
+
+
+## Rain falls down the shaft over the lift landing, nowhere else.
+func _setup_rain() -> void:
+	var img := Image.create(1, 7, false, Image.FORMAT_RGBA8)
+	for y in 7:
+		img.set_pixel(0, y, Color(0.75, 0.82, 1.0, 0.12 + 0.06 * y))
+	($Rain as CPUParticles2D).texture = ImageTexture.create_from_image(img)
+
+
+func _update_zone() -> void:
+	var index := -1
+	for i in _zones.size():
+		if hero.global_position.x >= float(_zones[i]["x"]):
+			index = i
+	if index < 0 or index == _zone_index:
+		return
+	_zone_index = index
+	var z: Dictionary = _zones[index]
+	_ambient_target = Color.html(z["ambient"])
+	for i in index + 1:
+		if _zones[i]["music"] != "":
+			Music.play(StringName(_zones[i]["music"]))
+			break
+	if z["name"] != "":
+		zone_title.text = z["name"]
+		zone_sub.text = z["sub"]
+		_toast = 3.2

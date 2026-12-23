@@ -26,11 +26,20 @@ func check(ok: bool, what: String) -> void:
 		failures.append(what)
 
 
+## Wait out a tag-in or a door's "interact" pose.
+func can_move() -> void:
+	for i in 120:
+		if hero.state == HeroController.State.MOVE:
+			return
+		await get_tree().physics_frame
+
+
 ## Stand on start, jump holding dir, and check the hero lands at height land_y.
 func jump_to(start: Vector2, dir: float, land_y: float, what: String) -> void:
 	hero.global_position = start
 	hero.velocity = Vector2.ZERO
 	await frames(6)
+	await can_move()
 	input.axis = dir
 	input.press(&"jump")
 	var landed := false
@@ -54,6 +63,7 @@ func petal_jump_to(start: Vector2, dir: float, land_y: float, what: String) -> v
 	hero.global_position = start
 	hero.velocity = Vector2.ZERO
 	await frames(6)
+	await can_move()
 	input.axis = dir
 	input.press(&"jump")
 	await frames(18)
@@ -115,14 +125,14 @@ func _run() -> void:
 	check(hero.is_on_floor() and absf(hero.global_position.y) < 1.0, "hero starts on Noodle Street")
 	check(level.enemies_total == 43, "43 enemies placed across 8 stretches (%d)" % level.enemies_total)
 	check(level.items_total == 7, "7 pieces of gear counted for mission clear (%d)" % level.items_total)
-	check(get_tree().get_nodes_in_group(&"hollow").size() == 10, "10 Hollows stand in the ward")
+	check(get_tree().get_nodes_in_group(&"hollow").size() == 12, "12 Hollows stand in the ward, side areas included")
 	check((level.layout.get("gates", []) as Array).size() == 2, "2 Flame Dash gates placed")
 	check((level.layout.get("hazards", []) as Array).size() == 6, "6 electrical arc hazards placed")
 	check((level.layout.get("pits", []) as Array).size() == 2, "2 rooftop chasm pit zones placed")
 	check((level.layout.get("ambushes", []) as Array).size() == 2, "2 combat ambush lock-ins placed")
-	check((level.layout.get("doors", []) as Array).size() == 12, "12 linked building doors/windows placed")
-	check((level.layout.get("lore", []) as Array).size() == 8 and level.lore_total == 8,
-		"8 Cinder Ward lore entries placed (%d)" % level.lore_total)
+	check((level.layout.get("doors", []) as Array).size() == 18, "18 linked building doors/windows placed")
+	check((level.layout.get("lore", []) as Array).size() == 8 and level.lore_total == 15,
+		"8 lore entries placed on the main route, 15 with the side areas (%d)" % level.lore_total)
 
 	# Remove enemies, hazards and boss so the route checks purely verify traversal geometry.
 	level.get_node("Enemies").queue_free()
@@ -229,6 +239,19 @@ func _run() -> void:
 	check(Party.lore_found.size() == 8,
 		"Lore: all 8 Cinder Ward lore entries collected (%d/8)" % Party.lore_found.size())
 
+	# Falling while indoors: back outside at the checkpoint, with the street camera.
+	await can_move()
+	noodle_door.travel(hero)
+	await frames(2)
+	for h in Party.roster:
+		Party.set_hp(h.id, 0)
+	hero._enter(HeroController.State.DEAD)
+	hero.died.emit()
+	await frames(120)
+	check(not level._inside_building and hero.global_position.y > -1000.0
+		and level.camera.limit_right == int(level.layout["bounds"]["right"]),
+		"falling indoors returns to the checkpoint outside with the normal camera")
+
 	# 8. Rooftop Crossing: Chasm 1 bridge, Penthouse Petal Jump, Chasm 2 bridge, Beacon Relay.
 	await jump_to(Vector2(18230, -560), 1.0, -575, "Rooftop Chasm 1: West Roof onto bridge catwalk 1")
 	await jump_to(Vector2(18385, -575), 1.0, -575, "Rooftop Chasm 1: bridge catwalk 1 to bridge catwalk 2")
@@ -247,6 +270,8 @@ func _run() -> void:
 	input.axis = 0.0
 	await frames(5)
 	check(level.mission_cleared and level.clear_panel.visible, "reaching the Beacon relay clears the mission")
+
+	check(ResourceLoader.exists(level.next_stage) and level.next_stage_name in level.clear_label.text, "the clear panel offers the next ward")
 
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)

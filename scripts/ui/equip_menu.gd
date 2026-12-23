@@ -6,10 +6,15 @@ extends Control
 signal opened
 signal closed
 
+## On: Tab / RB also changes who is leading. Off (the hub): it only changes
+## whose gear you are looking at.
+@export var changes_lead := true
+
 const SLOTS: Array[StringName] = [&"weapon", &"body", &"head", &"acc1", &"acc2"]
 const SLOT_NAMES := {&"weapon": "Weapon", &"body": "Body", &"head": "Head", &"acc1": "Accessory", &"acc2": "Accessory"}
 const PANEL := Rect2(80, 40, 480, 270)
 const ROW_H := 14.0
+const LORE_ROWS := 14
 const ICON_DIR := "res://assets/ui/ui_icons/"
 const SHOP_UI_DIR := "res://assets/ui/ui_shop_save/"
 const DISPLAY_FONT := preload("res://assets/fonts/BarlowCondensed-BoldItalic.ttf")
@@ -20,6 +25,10 @@ var slot_index := 0
 var item_index := 0
 var lore_mode := false
 var lore_index := 0
+## The side quest page (scripts/ui/quest_log.gd), over this menu while it's open.
+var quest_log: QuestLog
+## Whose gear is shown.
+var _shown: HeroData
 var _options: Array = []  # EquipmentData, or null for "remove"
 var _labels: Array[Label] = []
 var _label_count := 0
@@ -32,8 +41,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
+	quest_log = QuestLog.new()
+	add_child(quest_log)
+	quest_log.closed.connect(queue_redraw)
 	Party.equipment_changed.connect(queue_redraw)
-	Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh_options())
+	Party.lead_changed.connect(func(_h: HeroData) -> void:
+		_shown = Party.lead
+		_refresh_options())
 
 
 func _process(delta: float) -> void:
@@ -43,6 +57,13 @@ func _process(delta: float) -> void:
 	if not is_open:
 		if Input.is_action_just_pressed(&"pause"):
 			open()
+		return
+	if quest_log.is_open:
+		if Input.is_action_just_pressed(&"pause"):
+			quest_log.close()
+			close()
+		else:
+			quest_log.handle_input()
 		return
 	if lore_mode:
 		if Input.is_action_just_pressed(&"pause"):
@@ -69,8 +90,7 @@ func _process(delta: float) -> void:
 		close()
 		return
 	elif Input.is_action_just_pressed(&"switch_hero"):
-		if Party.cycle_lead():
-			Sfx.play(&"hero_switch")
+		_next_hero()
 		column = 0
 	elif _pressed_up():
 		_move(-1)
@@ -88,6 +108,7 @@ func open() -> void:
 	is_open = true
 	visible = true
 	column = 0
+	_shown = Party.lead
 	lore_mode = false
 	lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
 	get_tree().paused = true
@@ -100,9 +121,14 @@ func open() -> void:
 func close() -> void:
 	is_open = false
 	visible = false
-	get_tree().paused = false
 	Sfx.play(&"menu_close")
 	closed.emit()
+	# B closes the menu and is also the dodge button. Stay paused until the
+	# next physics tick is over, so the hero never sees the press that closed it.
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	if not is_open:
+		get_tree().paused = false
 
 
 ## Choose a slot (column 0) or equip the highlighted item (column 1).
@@ -112,6 +138,11 @@ func _accept() -> void:
 			Sfx.play(&"ui_accept")
 			lore_mode = true
 			lore_index = clampi(lore_index, 0, maxi(Party.lore_found.size() - 1, 0))
+			return
+		if slot_index == SLOTS.size() + 1:
+			Sfx.play(&"ui_accept")
+			quest_log.open()
+			queue_redraw()
 			return
 		Sfx.play(&"ui_accept")
 		_refresh_options()
@@ -131,7 +162,7 @@ func _accept() -> void:
 func _move(step: int) -> void:
 	Sfx.play(&"ui_move")
 	if column == 0:
-		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 1)
+		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 2)
 	elif not _options.is_empty():
 		item_index = wrapi(item_index + step, 0, _options.size())
 
@@ -144,8 +175,20 @@ func _pressed_down() -> bool:
 	return Input.is_action_just_pressed(&"ui_down") or Input.is_action_just_pressed(&"move_down")
 
 
+func _next_hero() -> void:
+	if changes_lead:
+		if Party.cycle_lead():
+			Sfx.play(&"hero_switch")
+		return
+	var heroes := Party.available()
+	if heroes.size() > 1:
+		_shown = heroes[(heroes.find(_shown) + 1) % heroes.size()]
+		Sfx.play(&"ui_move")
+		_refresh_options()
+
+
 func _hero_id() -> StringName:
-	return Party.lead.id if Party.lead else &""
+	return _shown.id if _shown else &""
 
 
 func _refresh_options() -> void:
@@ -175,7 +218,7 @@ func _preview_stats() -> EquipStats:
 		return null
 	var hero_id := _hero_id()
 	var slot := SLOTS[slot_index]
-	var stats := EquipStats.new()
+	var stats := Party.growth_for(hero_id)
 	var candidate := _highlighted()
 	stats.add(candidate if slot == &"weapon" else Party.equipped(hero_id, &"weapon"))
 	for s in Party.SHARED_SLOTS:
@@ -220,14 +263,14 @@ func _text(pos: Vector2, text: String, color := Color(0.85, 0.83, 0.95), size :=
 
 func _draw() -> void:
 	_label_count = 0
-	if is_open:
+	if is_open and not quest_log.is_open:  # its page covers this one
 		_draw_menu()
 	for i in range(_label_count, _labels.size()):
 		_labels[i].visible = false
 
 
 func _draw_menu() -> void:
-	var lead := Party.lead
+	var lead := _shown
 	if lead == null:
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.01, 0.05, 0.6))
@@ -249,9 +292,9 @@ func _draw_menu() -> void:
 	draw_circle(coin_center, 9, Color(0.47, 0.29, 0.13))
 	draw_circle(coin_center, 6, Color(1, 0.72, 0.28))
 	draw_circle(coin_center, 3, Color(0.73, 0.43, 0.16))
-	_text(wallet_rect.position + Vector2(33, 19), "%d CREDITS" % Party.credits, Color(1, 0.82, 0.45))
+	_text(wallet_rect.position + Vector2(33, 4), "%d CREDITS" % Party.credits, Color(1, 0.82, 0.45))
 	if Party.available().size() > 1:
-		_text(wallet_rect.position + Vector2(33, 28), "TAB / RB  NEXT HERO", Color(0.62, 0.64, 0.74), 6)
+		_text(wallet_rect.position + Vector2(33, 16), "TAB / RB  NEXT HERO", Color(0.62, 0.64, 0.74))
 
 	# Slots.
 	var top := origin.y + 30
@@ -285,10 +328,21 @@ func _draw_menu() -> void:
 	_text(Vector2(origin.x + 4, lore_y - 1), "WARD LORE", Color(0.35, 0.92, 1.0))
 	_text(Vector2(origin.x + 13, lore_y + 7), "%d / %d found" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
 
+	# Side quests row below that.
+	var quest_y := lore_y + 20.0
+	if slot_index == SLOTS.size() + 1:
+		draw_rect(Rect2(origin.x - 4, quest_y - 2, 210, 20), Color(1, 1, 1, 0.16))
+		draw_rect(Rect2(origin.x - 4, quest_y - 2, 2, 20), QuestLog.GOLD)
+	_text(Vector2(origin.x + 4, quest_y - 1), "SIDE QUESTS", QuestLog.GOLD)
+	_text(Vector2(origin.x + 13, quest_y + 7), "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], Color.WHITE)
+
 	# Item list for the chosen slot.
 	var list_x := origin.x + 230
 	_text(Vector2(list_x, top - 12), "OWNED", Color(0.55, 0.53, 0.68))
-	if slot_index >= SLOTS.size():
+	if slot_index == SLOTS.size() + 1:
+		_text(Vector2(list_x, top), "Side quests and collectables", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H), "A / Enter  open", Color(0.45, 0.43, 0.55))
+	elif slot_index >= SLOTS.size():
 		_text(Vector2(list_x, top), "Read notes, logs and plaques", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "A / Enter  open archive", Color(0.45, 0.43, 0.55))
 	elif column == 1:
@@ -325,8 +379,19 @@ func _draw_menu() -> void:
 		if shown_icon:
 			draw_texture_rect(shown_icon, Rect2(origin.x, bottom - 4, 24, 24), false)
 		_text(Vector2(origin.x + (28 if shown_icon else 0), bottom), shown.display_name, shown.icon_color.lightened(0.3))
-		_text(Vector2(origin.x, bottom + 12), shown.description, Color(0.75, 0.73, 0.85))
-		_text(Vector2(origin.x, bottom + 24), shown.stat_line(), Color(1, 0.85, 0.5))
+		_text(Vector2(origin.x + 230, bottom), shown.stat_line(), Color(1, 0.85, 0.5))
+		# Long descriptions wrap onto a second line inside the panel.
+		var font := get_theme_default_font()
+		var line := ""
+		var line_y := bottom + 14
+		for word in shown.description.split(" "):
+			var longer := word if line == "" else line + " " + word
+			if font.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x > PANEL.size.x - 24:
+				_text(Vector2(origin.x, line_y), line, Color(0.75, 0.73, 0.85))
+				line_y += 11
+				longer = word
+			line = longer
+		_text(Vector2(origin.x, line_y), line, Color(0.75, 0.73, 0.85))
 	var now := Party.stats_for(lead.id)
 	var preview := _preview_stats()
 	var rows := [
@@ -353,6 +418,11 @@ func _draw_menu() -> void:
 		_text(Vector2(origin.x + 300, PANEL.end.y - 14), _notice, Color(0.5, 1, 0.6, clampf(_notice_time, 0.0, 1.0)))
 
 
+## The list shows LORE_ROWS entries and scrolls to keep the chosen one in view.
+func lore_first_row(count: int) -> int:
+	return clampi(lore_index - LORE_ROWS / 2, 0, maxi(count - LORE_ROWS, 0))
+
+
 func _draw_lore_menu(origin: Vector2, lead: HeroData) -> void:
 	_text(origin, "WARD LORE", Color(0.35, 0.92, 1.0), 16)
 	_text(origin + Vector2(150, 6), "%d / %d ARCHIVED" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
@@ -362,13 +432,18 @@ func _draw_lore_menu(origin: Vector2, lead: HeroData) -> void:
 		_text(Vector2(origin.x, top + 10), "No ward records found yet.", Color(0.6, 0.58, 0.7))
 		_text(Vector2(origin.x, top + 24), "Press Up at glowing terminals, plaques and doors.", Color(0.45, 0.43, 0.55))
 	else:
-		for i in entries.size():
+		var first := lore_first_row(entries.size())
+		for i in range(first, mini(first + LORE_ROWS, entries.size())):
 			var e := entries[i]
-			var y := top + i * ROW_H
+			var y := top + (i - first) * ROW_H
 			if i == lore_index:
 				draw_rect(Rect2(origin.x - 4, y - 1, 185, ROW_H), Color(1, 1, 1, 0.16))
 				draw_rect(Rect2(origin.x - 4, y - 1, 2, ROW_H), e.accent)
 			_text(Vector2(origin.x + 4, y + 1), e.title, Color.WHITE if i == lore_index else Color(0.7, 0.68, 0.8))
+		if entries.size() > LORE_ROWS:
+			var track := LORE_ROWS * ROW_H
+			draw_rect(Rect2(origin.x + 184, top - 1, 2, track), Color(1, 1, 1, 0.12))
+			draw_rect(Rect2(origin.x + 184, top - 1 + track * first / entries.size(), 2, track * LORE_ROWS / entries.size()), Color(0.35, 0.92, 1.0))
 		var cur := entries[clampi(lore_index, 0, entries.size() - 1)]
 		var rx := origin.x + 200
 		_text(Vector2(rx, top - 2), cur.title, cur.accent.lightened(0.25))

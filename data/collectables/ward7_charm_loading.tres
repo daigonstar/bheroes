@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_charm_loading"
+title = "Charm for the road"
+ward = &"ward7"
+kind = 0
+set_name = "Paper charms"
+body = "It was tied to the inside of a truck door, where only the passengers would see it."
+color = Color(1, 0.82, 0.6, 1)

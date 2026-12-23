@@ -12,9 +12,10 @@ extends Node2D
 const STYLE_COLORS := {
 	"street": Color(1.0, 0.55, 0.25), "yard": Color(0.95, 0.85, 0.3),
 	"tunnel": Color(0.55, 0.75, 1.0), "rooftop": Color(0.8, 0.5, 1.0),
+	"crane": Color(1.0, 0.75, 0.3), "slaughterhouse": Color(0.6, 0.95, 0.85),
 }
 
-@export_enum("street", "yard", "tunnel", "rooftop") var style := "street":
+@export_enum("street", "yard", "tunnel", "rooftop", "crane", "slaughterhouse", "bare") var style := "street":
 	set(v):
 		style = v
 		queue_redraw()

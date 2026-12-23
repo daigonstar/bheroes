@@ -4,7 +4,7 @@ extends Node2D
 ## 2D heroes need.
 ##  - Foreground: things overhead and dark clutter along the bottom edge, from
 ##    Robb's tile set, scrolling faster than the play plane. Each style
-##    (street, yard, tunnel, rooftop) picks its own pieces.
+##    (STYLES below) picks its own pieces.
 ##  - Lights: a PointLight2D for every 3D lamp near the play plane, so heroes
 ##    and enemies pick up the same colours as the walls; soft cones under the
 ##    street lamps.
@@ -16,7 +16,7 @@ const LAMP_DEPTH := 2.0
 
 @export var x_start := -64.0
 @export var x_end := 1500.0
-## Which set of foreground pieces to use: street, yard, tunnel or rooftop.
+## Which set of foreground pieces to use: one of the names in STYLES.
 @export var style := "street"
 ## Floor height of the zone (game pixels); foreground pieces sit around it.
 @export var ground := 0.0
@@ -27,6 +27,9 @@ const STYLES := {
 	"yard": {"top": ["cables_a", "cables_b"], "bottom": ["fence_barbed", "crates", "debris", "insulators_b"]},
 	"tunnel": {"top": ["pipe_run", "tunnel_cables", "cables_hang"], "bottom": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"]},
 	"rooftop": {"top": [], "bottom": ["cabinets", "smoke_vent"]},
+	"crane": {"top": ["cables_a", "cables_b"], "bottom": []},  # open drop below: nothing to hide it
+	"bare": {"top": [], "bottom": []},  # only the light on the heroes
+	"slaughterhouse": {"top": [], "bottom": ["trash_can", "crates"]},
 }
 
 var lamps: Array = []

@@ -11,6 +11,8 @@ signal started
 signal cleared
 signal reset
 
+## A mark to leave when the fight is won, for a side quest step (optional).
+@export var mark_id: StringName = &""
 @export var width := 560.0:
 	set(v):
 		width = maxf(v, 64.0)
@@ -23,6 +25,9 @@ signal reset
 var size: Vector2:
 	get: return Vector2(width, 16)
 	set(v): width = maxf(v.x, 64.0)
+
+## How far above or below the arena an enemy can stand and still belong to it.
+const REACH_Y := 600.0
 
 var hero: HeroController
 var camera: Camera2D
@@ -41,7 +46,8 @@ func _ready() -> void:
 
 ## Wires the hero, camera and the wave of enemies that must be beaten to open
 ## the arena. If `wave` is empty, automatically captures any `cinder_enemy`
-## positioned within `[global_position.x, global_position.x + width]`.
+## positioned within `[global_position.x, global_position.x + width]` and near
+## the arena's height, so districts stacked above or below keep their own.
 func setup(p_hero: HeroController, p_camera: Camera2D, wave: Array = []) -> void:
 	hero = p_hero
 	camera = p_camera
@@ -54,7 +60,8 @@ func setup(p_hero: HeroController, p_camera: Camera2D, wave: Array = []) -> void
 		var left := global_position.x
 		var right := left + width
 		for node in get_tree().get_nodes_in_group(&"cinder_enemy"):
-			if node is Enemy and node.global_position.x >= left and node.global_position.x <= right:
+			if node is Enemy and node.global_position.x >= left and node.global_position.x <= right \
+					and absf(node.global_position.y - global_position.y) < REACH_Y:
 				_enemies.append(node as Enemy)
 	if hero and not hero.died.is_connected(_on_hero_died):
 		hero.died.connect(_on_hero_died)
@@ -101,8 +108,22 @@ func _has_living_enemies() -> bool:
 	return false
 
 
+## Enemies chase, so one may have followed the hero out of the arena or into a
+## chasm. Bring it back in, or the walls would never open.
+func _gather_strays() -> void:
+	for e in _enemies:
+		if not is_instance_valid(e) or e.state == Enemy.State.DEAD:
+			continue
+		var x := e.global_position.x - global_position.x
+		if x < 0.0 or x > width or e.global_position.y > global_position.y + 40.0:
+			var lift := 0.0 if e.uses_gravity else -90.0
+			e.global_position = global_position + Vector2(clampf(x, 32.0, width - 32.0), lift)
+			e.velocity = Vector2.ZERO
+
+
 func _lock_arena() -> void:
 	_locked = true
+	_gather_strays()
 	for x_local in [-16.0, width]:
 		var wall := StaticBody2D.new()
 		wall.collision_layer = 1
@@ -146,6 +167,7 @@ func _clear_arena() -> void:
 	Sfx.play_at(&"aegis_break", global_position + Vector2(width, -40))
 	GameFeel.spark(get_parent(), global_position + Vector2(0, -48), Color(0.35, 0.95, 1.0), 18)
 	GameFeel.spark(get_parent(), global_position + Vector2(width, -48), Color(0.35, 0.95, 1.0), 18)
+	Party.mark(mark_id)
 	cleared.emit()
 
 

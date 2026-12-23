@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/mission_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cinder_ward"
+title = "Rain over Cinder-Ward"
+place = "Noodle Street to the rooftop relay"
+briefing = "Cross the ward, get past the Archon escort and reach the relay."
+scene = "res://scenes/levels/cinder_ward.tscn"
+order = 10

@@ -1,0 +1,83 @@
+{
+  "id": "red_samurai",
+  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_shinobi.png (placeholder art)",
+  "sheet": "sheet.png",
+  "cell_w": 109,
+  "cell_h": 82,
+  "anchor_x": 54,
+  "anchor_y": 80,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 12,
+      "loop": true
+    },
+    "guard": {
+      "row": 2,
+      "frames": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "cut_1": {
+      "row": 3,
+      "frames": 2,
+      "fps": 14,
+      "loop": false
+    },
+    "cut_2": {
+      "row": 4,
+      "frames": 2,
+      "fps": 14,
+      "loop": false
+    },
+    "cut_3": {
+      "row": 5,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "dash_cut": {
+      "row": 6,
+      "frames": 2,
+      "fps": 12,
+      "loop": false
+    },
+    "riposte": {
+      "row": 7,
+      "frames": 2,
+      "fps": 14,
+      "loop": false
+    },
+    "hurt": {
+      "row": 8,
+      "frames": 1,
+      "fps": 10,
+      "loop": false
+    },
+    "stagger": {
+      "row": 9,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "launched": {
+      "row": 10,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    },
+    "ko": {
+      "row": 11,
+      "frames": 1,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

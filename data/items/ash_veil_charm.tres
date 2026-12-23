@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"ash_veil_charm"
+display_name = "Ash-Veil Charm"
+description = "A shrine charm wrapped in grey silk. Left behind lasers nobody bothered to switch off."
+slot = 3
+icon_color = Color(0.7, 0.6, 1, 1)
+defense = 3
+speed_mult = 1.08

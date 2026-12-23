@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"height_marks"
+title = "Notched Doorpost"
+location = "The Old Dojo"
+category = "Keepsake"
+body = "Ten years of heights cut into the post, two columns, R and I. I is ahead most years. In the last one somebody has cut R a finger higher and written 'standing on toes' in neat brushwork."
+accent = Color(0.95, 0.75, 0.42, 1)

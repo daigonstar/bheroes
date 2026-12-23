@@ -186,7 +186,7 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 
 
 func take_hit(hit: HitInfo) -> bool:
-	var had_aegis := aegis_up() and (hit.facing == 0 or hit.facing == -facing) and not hit.breaks_aegis
+	var had_aegis := aegis_up() and hit_from_front(hit) and not hit.breaks_aegis
 	var result := super.take_hit(hit)
 	if had_aegis and aegis_up():
 		_blocked_streak += 1

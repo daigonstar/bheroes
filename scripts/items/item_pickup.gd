@@ -6,6 +6,11 @@ extends Area2D
 
 @export var item_id: StringName = &""
 
+## The world and one-way platform layers, how far down to look, and how fast drops fall.
+const FLOOR_MASK := 1 | (1 << 5)
+const FALL_CHECK := 600.0
+const FALL_GRAVITY := 900.0
+
 var _t := 0.0
 var _color := Color.WHITE
 
@@ -45,6 +50,19 @@ func _draw() -> void:
 	var pts := PackedVector2Array([Vector2(0, y - 6), Vector2(5, y), Vector2(0, y + 6), Vector2(-5, y)])
 	draw_colored_polygon(pts, _color)
 	draw_polyline(pts + PackedVector2Array([pts[0]]), _color.lightened(0.6), 1.0)
+
+
+## Fall to the ground below. Used for drops, since drones die in mid-air.
+func drop_to_floor() -> void:
+	var from := global_position + Vector2(0, -4)
+	var ray := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, FALL_CHECK), FLOOR_MASK)
+	var hit := get_world_2d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or hit["position"].y <= global_position.y + 1.0:
+		return
+	var floor_y: float = hit["position"].y
+	var time := sqrt(2.0 * (floor_y - global_position.y) / FALL_GRAVITY)
+	create_tween().tween_property(self, ^"global_position:y", floor_y, time) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 func _on_body_entered(body: Node) -> void:

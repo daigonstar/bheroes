@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"subaru_ledger"
+title = "Subaru's Tab Book"
+location = "Bunker, Noodle Shop"
+category = "Ledger"
+body = "R. One bowl. Leaves the egg every time, so I stopped charging for it. S. Four bowls. Says the fourth was a dare. V. Paid me in a rice cooker that talks. It is rude. L. Always pays ahead for two bowls. Never seen eating either. I leave them by the radio and the bowls come back washed."
+accent = Color(1, 0.7, 0.35, 1)

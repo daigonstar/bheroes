@@ -1,0 +1,23 @@
+{
+  "id": "lantern",
+  "source": "stand-in (tools/make_lantern_placeholder.py)",
+  "sheet": "sheet.png",
+  "cell_w": 48,
+  "cell_h": 80,
+  "anchor_x": 23,
+  "anchor_y": 78,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "talk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

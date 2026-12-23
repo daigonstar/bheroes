@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Bring the name tags home"
+needs = Array[StringName]([&"tag_emi", &"tag_goro", &"tag_hana", &"tag_sato", &"tag_tomo", &"tag_blank"])
+
+[resource]
+script = ExtResource("1")
+id = &"name_board"
+title = "The Name Board"
+ward = &"cinder_ward"
+giver = "the name board"
+place = "The old dojo"
+summary = "Takeda hung a cedar tag for everyone who trained here. The fire and the looters scattered them across the ward. Six pegs are empty."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &"cedar_tag"
+reward_credits = 100
+reward_xp = 120
+ending = "Every peg is full again. Renji hung the blank one last and didn't say who it was for."

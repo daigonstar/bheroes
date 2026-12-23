@@ -325,6 +325,23 @@ func _test_ambush_arena() -> void:
 	check(not ambush2.call("is_locked") and not ambush2.call("is_cleared") and cam.limit_right == 5000,
 		"party wipe mid-ambush unlocks barriers and restores camera without marking cleared")
 
+	# An enemy lured out of the arena is brought back in, so it can still open.
+	var stray: Trooper = load("res://scenes/enemies/trooper.tscn").instantiate()
+	stray.position = Vector2(1500, 0)
+	stray.respawn_time = -1.0
+	world.add_child(stray)
+	var ambush3: Node2D = ambush_script.new()
+	ambush3.position = Vector2(1450, 0)
+	ambush3.set("width", 320.0)
+	ambush3.set("trigger_offset", 80.0)
+	world.add_child(ambush3)
+	ambush3.call("setup", hero, cam, [stray])
+	stray.global_position = Vector2(1300, 0)
+	hero.respawn(Vector2(1600, 0))
+	await frames(4)
+	check(ambush3.call("is_locked") and stray.global_position.x > 1450.0 and stray.global_position.x < 1770.0,
+		"an enemy lured outside is locked in with the hero (x=%.0f)" % stray.global_position.x)
+
 
 func _test_stage_layout_export() -> void:
 	var root := Node2D.new()

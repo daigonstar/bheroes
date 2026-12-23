@@ -215,6 +215,21 @@ This is the area most likely to change soon; see the note in the
   `cinder_enemy` / `cinder_item` groups so the mission-clear screen can count them.
 - Dying waits 1.5 s, then `hero.respawn(spawn)`. R reloads the scene.
 
+### Side areas and side quests
+
+Alleys and halls off the route sit in their own scene (a `SideDistrict`) placed
+inside the stage. Quests, collectables and the marks that join them live in
+`Party`. See [side-quests.md](side-quests.md).
+
+### Bosses
+
+A stage's boss is a `StageBoss` (`scripts/enemies/stage_boss.gd`) placed under
+the stage's root; the level finds it by itself. `StageBoss` owns the trigger,
+the walls, the camera lock, the boss bar and starting over. Each fight extends
+it and fills in `_begin_fight()` and `_clear_fight()`: `archon_escort.gd` for
+Cinder Ward, `relay_captain_fight.gd` for Ward-7. The boss itself is a normal
+`Enemy`.
+
 ### 3D behind 2D
 
 - `Set3D` holds a `WorldEnvironment` (fog, glow), a moon light, a `Camera3D`

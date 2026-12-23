@@ -159,6 +159,24 @@ that hex colour.
 textures with nearest filtering (0.05 m per texel). The shaders add the vertex
 wobble.
 
+**Keep one scale**: heroes are 72 px (1.8 m) tall and one tile-set pixel is 2
+game pixels. In `build_cinder_ward.py`:
+
+- never stretch or squash a piece to fit. `scale=depth_scale(y)` keeps its
+  pixels the right size at depth `y`; `strip()` fills an area by repeating and
+  cutting the piece; `src=` shows only part of it;
+- doors people could use need to be taller than the heroes. The tile-set doors
+  aren't, so use the `door_*_tall` pieces from
+  `tools/make_cinder_size_variants.py` (run it after `slice_cinder_tiles.py`).
+  It also makes the half-size `insulators_*_small`;
+- the `city_*` pictures have windows painted on, so use them only for distant
+  buildings. Near walls use `brick` or `concrete`;
+- a railing or edge must end where its platform ends, or players will try to
+  stand on it.
+
+In `build_ward7.py` the helpers `place()`, `row()` and `edge()` work out the
+scale from the depth for you. Copy those for a new stage.
+
 Screenshots of the level without playing it:
 
 ```

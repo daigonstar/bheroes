@@ -181,6 +181,7 @@ func _run() -> void:
 	await press_ui(&"ui_accept")      # first owned ring
 	check(party.equipped(&"renji", &"acc1") != null and party.equipped(&"renji", &"acc1").id == &"kindred_ring", "menu equips the ring")
 	await press_ui(&"pause")
+	await frames(3)  # it stays paused until the closing press has passed
 	check(not menu.is_open and not get_tree().paused, "menu closes and unpauses")
 	check(hero.stats.attack == 4 and hero.stats.lifesteal > 0.0, "equipment changes the hero's stats")
 	var mat := hero.sprite.material as ShaderMaterial

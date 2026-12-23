@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_core_shed"
+title = "Burner core"
+ward = &"ward7"
+kind = 1
+set_name = "Ember Cores"
+body = "It ran the street's biggest stove, before the stove was sold to pay for a sixth day."
+color = Color(1, 0.5, 0.24, 1)

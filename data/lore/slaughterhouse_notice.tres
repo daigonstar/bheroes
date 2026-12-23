@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"slaughterhouse_notice"
+title = "Notice of Closure"
+location = "Slaughterhouse Roof"
+category = "Public Notice"
+body = "WARD-7 MUNICIPAL SLAUGHTERHOUSE is closed by order of the Archon Office of Public Health. Refrigeration will remain active for the duration of the closure. Residents reporting noise from the building will be visited."
+accent = Color(0.75, 0.85, 0.95, 1)

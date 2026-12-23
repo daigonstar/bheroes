@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"crane_log"
+title = "Crane Operator's Log"
+location = "Crane Crossing"
+category = "Work Log"
+body = "Day 212. Yard has been shut since spring but the hoists still get power every night, dusk to four. Nobody signs for the crates. I have stopped asking and started counting. Forty so far, all of them cold."
+accent = Color(1, 0.78, 0.4, 1)

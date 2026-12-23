@@ -154,9 +154,14 @@ func _refresh() -> void:
 	name_label.add_theme_color_override(&"font_color", lead.accent)
 	var bench: PackedStringArray = []
 	for h in Party.available():
-		if h != lead:
+		if h != lead and _can_switch():
 			bench.append(h.display_name)
 	bench_label.text = ("TAB  switch to " + ", ".join(bench)) if not bench.is_empty() else ""
+
+
+## False where the hero can't swap out (the hub), so the bench isn't shown.
+func _can_switch() -> bool:
+	return _hero == null or _hero.can_switch
 
 
 func _on_hit_landed(_target: Node, _hit: HitInfo) -> void:
@@ -235,7 +240,8 @@ func _draw() -> void:
 			tint = Color.WHITE.lerp(Color(1, 0.95, 0.7), 0.5 + 0.5 * sin(Time.get_ticks_msec() / 90.0))
 		_draw_fill(strip, EMBER_TROUGH, ember_frac, tint)
 	_draw_quick_item()
-	_draw_bench()
+	if _can_switch():
+		_draw_bench()
 	if _combo >= 2:
 		var combo_plate := _piece(UI_DIR + "combo_plate.png")
 		if combo_plate:
@@ -284,8 +290,8 @@ func _draw_control_legend() -> void:
 			{"glyph": "pad_b", "key": "", "text": "DODGE"},
 			{"glyph": "pad_lb", "key": "", "text": "GUARD"},
 			{"glyph": "pad_lt", "key": "", "text": "SUPER"},
-			{"glyph": "pad_l3", "key": "", "text": "ITEM"},
-			{"glyph": "pad_r3", "key": "", "text": "NEXT"},
+			{"glyph": "pad_r3", "key": "", "text": "ITEM"},
+			{"glyph": "pad_l3", "key": "", "text": "NEXT"},
 			{"glyph": "pad_start", "key": "", "text": "MENU"},
 		]
 	else:
@@ -335,6 +341,13 @@ func _draw_fill(strip: Texture2D, trough: Rect2, frac: float, tint: Color) -> vo
 	draw_texture_rect_region(strip, Rect2(dest.position, Vector2(width, dest.size.y)), Rect2(0, 0, src_w, strip.get_height()), tint)
 
 
+## Small HUD text in the game's pixel font, outlined so it reads over the level.
+func _draw_text(at: Vector2, text: String, color: Color) -> void:
+	var font := get_theme_default_font()
+	draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0.03, 0.02, 0.06))
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, color)
+
+
 ## The old rectangle HUD, used when the UI sheets are not in the project.
 func _draw_plain(lead: HeroData) -> void:
 	var hp := Party.get_hp(lead.id)
@@ -362,7 +375,6 @@ func _draw_plain(lead: HeroData) -> void:
 
 ## The quick-use slot under the plate: icon, name, how many, and credits.
 func _draw_quick_item() -> void:
-	var font := ThemeDB.fallback_font
 	var cons := Party.get_consumable(Party.quick_item)
 	var art := _piece(UI_DIR + "hud_plate.png") != null
 	var origin := SLOT_POS if art else Vector2(8, 46)
@@ -376,18 +388,18 @@ func _draw_quick_item() -> void:
 			if icon:
 				draw_texture(icon, origin + (slot.get_size() - icon.get_size()) / 2.0, Color.WHITE if n_have > 0 else Color(0.4, 0.4, 0.45, 0.8))
 			var c := cons.icon_color.lightened(0.3) if n_have > 0 else Color(0.5, 0.5, 0.55)
-			draw_string(font, origin + Vector2(31, 10), "%s x%d" % [cons.display_name, n_have], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c)
-			draw_string(font, origin + Vector2(31, 20), "E use  C next", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.6, 0.58, 0.7))
+			_draw_text(origin + Vector2(31, 10), "%s x%d" % [cons.display_name, n_have], c)
+			_draw_text(origin + Vector2(31, 20), "R3 use  L3 next" if _using_pad else "E use  C next", Color(0.6, 0.58, 0.7))
 		var coin := _piece(UI_DIR + "credit_icon.png")
 		var cy := origin.y + 30
 		if coin:
 			draw_texture(coin, Vector2(origin.x + 6, cy))
-		draw_string(font, Vector2(origin.x + 22, cy + 10), "%d" % Party.credits, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.85, 0.8, 0.6))
+		_draw_text(Vector2(origin.x + 22, cy + 10), "%d" % Party.credits, Color(0.85, 0.8, 0.6))
 		return
 	if cons:
 		var n := Party.count_of(cons.id)
 		var c2 := cons.icon_color if n > 0 else Color(0.35, 0.35, 0.4)
 		draw_rect(Rect2(origin, Vector2(8, 8)).grow(1), Color(0.02, 0.02, 0.05))
 		draw_rect(Rect2(origin, Vector2(8, 8)), c2)
-		draw_string(font, origin + Vector2(13, 8), "%s x%d   E use  C next" % [cons.display_name, n], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c2.lightened(0.3))
-	draw_string(font, origin + Vector2(0, 19), "%d cr" % Party.credits, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.8, 0.8, 0.6))
+		_draw_text(origin + Vector2(13, 8), "%s x%d   E use  C next" % [cons.display_name, n], c2.lightened(0.3))
+	_draw_text(origin + Vector2(0, 19), "%d cr" % Party.credits, Color(0.8, 0.8, 0.6))

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"first_broadcast"
+title = "The First Broadcast"
+location = "Bunker, Comms Desk"
+category = "Recording"
+body = "The oldest tape on the desk, worn thin from playing. Lantern's voice, badly tuned: 'To anyone still walking home in the dark. There's a light on under Cinder-Ward. Come hungry. Don't come followed.' Then eleven minutes of rain, because nobody remembered to switch it off."
+accent = Color(1, 0.6, 0.25, 1)

@@ -40,6 +40,8 @@ const EMBER_PER_PARRY := 20.0
 @export var hero: HeroData
 ## Follow Party.lead and switch when it changes.
 @export var follow_party := true
+## Off in the hub: Tab / RB does nothing and the HUD hides the bench.
+@export var can_switch := true
 
 var input: HeroInput = LocalInput.new()
 var state := State.MOVE
@@ -324,7 +326,7 @@ func _state_move(delta: float) -> void:
 		Party.cycle_quick_item()
 	if input.just_pressed(&"use_item") and follow_party and Party.use_consumable():
 		return
-	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party:
+	if input.just_pressed(&"switch_hero") and _switch_cooldown <= 0.0 and follow_party and can_switch:
 		_switch_cooldown = SWITCH_COOLDOWN
 		if Party.cycle_lead():
 			Sfx.play(&"hero_switch")
@@ -827,19 +829,27 @@ func _on_consumable_used(_item: ConsumableData, hero_id: StringName) -> void:
 func _on_lead_changed(data: HeroData) -> void:
 	if data == null or data == hero:
 		return
-	# Let the outgoing sprite play its authored tag-out before swapping sheets.
 	if state == State.MOVE and is_on_floor() and has_anim(&"tag_out"):
-		_action_anim = &"tag_out"
-		_enter(State.ACTION)
-		_play(&"tag_out", true)
-		sprite.animation_finished.connect(_finish_tag_out.bind(data), CONNECT_ONE_SHOT)
-	else:
-		apply_hero(data)
+		_leave_tag_out()
+	apply_hero(data)
 
 
-func _finish_tag_out(data: HeroData) -> void:
-	if data == Party.lead:
-		apply_hero(data)
+## The outgoing hero steps away in a copy of the sprite, so their tag-out plays
+## while the new lead takes over at once. (Waiting for it would leave the old
+## hero taking the hits, or miss the swap if a hit cut the animation short.)
+func _leave_tag_out() -> void:
+	var ghost := AnimatedSprite2D.new()
+	ghost.sprite_frames = sprite.sprite_frames
+	ghost.centered = sprite.centered
+	ghost.offset = sprite.offset
+	ghost.material = sprite.material.duplicate()
+	ghost.z_index = z_index
+	get_parent().add_child(ghost)
+	ghost.global_transform = sprite.global_transform
+	get_parent().move_child(ghost, get_index())
+	ghost.play(&"tag_out")
+	ghost.animation_finished.connect(ghost.queue_free)
+	ghost.create_tween().tween_property(ghost, ^"modulate:a", 0.0, 0.3)
 
 
 func _update_flash(delta: float) -> void:

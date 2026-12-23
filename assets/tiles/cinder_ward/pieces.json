@@ -549,6 +549,16 @@
    64
   ]
  },
+ "door_grey_tall": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   84,
+   96
+  ]
+ },
  "door_hazard": {
   "cell_offset": [
    0,
@@ -557,6 +567,16 @@
   "size": [
    78,
    64
+  ]
+ },
+ "door_hazard_tall": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   86,
+   96
   ]
  },
  "door_orange": {
@@ -569,6 +589,16 @@
    64
   ]
  },
+ "door_orange_tall": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   86,
+   96
+  ]
+ },
  "door_vault": {
   "cell_offset": [
    0,
@@ -577,6 +607,16 @@
   "size": [
    78,
    64
+  ]
+ },
+ "door_vault_tall": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   114,
+   112
   ]
  },
  "duct": {
@@ -729,6 +769,16 @@
    76
   ]
  },
+ "insulators_a_small": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   36,
+   38
+  ]
+ },
  "insulators_b": {
   "cell_offset": [
    14,
@@ -737,6 +787,16 @@
   "size": [
    66,
    76
+  ]
+ },
+ "insulators_b_small": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "size": [
+   32,
+   38
   ]
  },
  "junction_a": {
