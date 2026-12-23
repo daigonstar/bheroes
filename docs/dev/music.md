@@ -16,7 +16,7 @@ is paused.
 | `title_theme` | title screen; fades out on New Game | `scenes/ui/title_screen.tscn` → root node → **Music** |
 | `cinder_street` | Cinder Ward: Noodle Street (the start) | `Stage/Zones/NoodleStreet` → **Music** |
 | `cinder_yard` | Sector 4: Transformer Yard | `Stage/Zones/TransformerYard` |
-| `cinder_tunnel` | Transit Tunnel, on through the dark tunnel and Service Shaft | `Stage/Zones/CourierLine` |
+| `cinder_tunnel` | Transit Tunnel, on through the dark tunnel, Service Shaft and The Quiet Block | `Stage/Zones/CourierLine` |
 | `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
 | `cinder_lantern_row` | Cinder Ward: Lantern Row | `scenes/levels/cinder_side.tscn` → `Stage/Areas/LanternRow` → **Music** |
 | `cinder_dojo` | the old dojo | the same scene, `Stage/Areas/OldDojo` |

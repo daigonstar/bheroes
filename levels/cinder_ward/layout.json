@@ -138,6 +138,7 @@
     {"x":9400,"name":"Transit Tunnel","sub":"Courier line","rain":true,"ambient":"5e5880","music":"cinder_tunnel"},
     {"x":9800,"name":"Abandoned Platform","sub":"Line 3 concourse","rain":false,"ambient":"6e5c52","music":""},
     {"x":13750,"name":"Service Shaft","sub":"Ventilation riser","rain":false,"ambient":"5a6470","music":""},
+    {"x":14120,"name":"The Quiet Block","sub":"Where the street lamps turned violet","rain":true,"ambient":"5a6470","music":""},
     {"x":17600,"name":"Rooftop Crossing","sub":"Cinder skyline","rain":true,"ambient":"5e5880","music":"cinder_rooftop"},
     {"x":19580,"name":"Relay Plaza","sub":"Beacon relay","rain":true,"ambient":"5e5880","music":""}
   ],

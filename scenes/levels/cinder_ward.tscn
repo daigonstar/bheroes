@@ -855,6 +855,14 @@ subtitle = "Ventilation riser"
 rain = false
 ambient = Color(0.352941, 0.392157, 0.439216, 1)
 
+[node name="QuietBlock" type="Node2D" parent="Stage/Zones"]
+position = Vector2(14120, -120)
+script = ExtResource("13_zone")
+title = "The Quiet Block"
+subtitle = "Where the street lamps turned violet"
+rain = true
+ambient = Color(0.352941, 0.392157, 0.439216, 1)
+
 [node name="RooftopCrossing" type="Node2D" parent="Stage/Zones"]
 position = Vector2(17600, -120)
 script = ExtResource("13_zone")
