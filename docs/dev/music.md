@@ -18,13 +18,26 @@ is paused.
 | `cinder_yard` | Sector 4: Transformer Yard | `Stage/Zones/TransformerYard` |
 | `cinder_tunnel` | Transit Tunnel, on through the dark tunnel and Service Shaft | `Stage/Zones/CourierLine` |
 | `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
+| `cinder_lantern_row` | Cinder Ward: Lantern Row | `scenes/levels/cinder_side.tscn` → `Stage/Areas/LanternRow` → **Music** |
+| `cinder_dojo` | the old dojo | the same scene, `Stage/Areas/OldDojo` |
+| `cinder_dojo_memory` | Renji's memory in the dojo | the same scene, `Quests/Memory` → **Music** |
 | `boss_escort` | Archon Escort fight; the zone's track comes back when it ends or resets | `Stage/BossArena` → **Music** |
+| `ward7_rooftops` | Ward-7: the rooftops, cranes and slaughterhouse roof, and the crown | `scenes/levels/ward7.tscn` → `Stage/Zones/Rooftops` and `Crown` |
+| `ward7_killing_floor` | Ward-7: inside the slaughterhouse | `Stage/Zones/KillingFloor` |
+| `ward7_tower` | Ward-7: the climb | `Stage/Zones/RelayTower` |
+| `ward7_street` | Ward-7: Tenement Row, the street under the rooftops | `scenes/areas/ward7_tenement_row.tscn` → `Stage/Areas/Row` → **Music** |
+| `ward7_yard` | Ward-7: the Freight Canyon | `scenes/areas/ward7_freight_canyon.tscn` → `Stage/Areas/Area` → **Music** |
+| `ward7_cold_store` | Ward-7: the Cold Store | `scenes/areas/ward7_cold_store.tscn` → `Stage/Areas/Area` → **Music** |
+| `ward7_oath_hall` | Ward-7: the Oath Hall | `scenes/areas/ward7_oath_hall.tscn` → `Stage/Areas/Area` → **Music** |
+| `boss_relay_captain` | Relay captain fight | `Stage/BossArena` → **Music** |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room ([prompts](../hub_music_prompts.md)) | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
 The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and
 naming your file to match.
+
+Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
 
 ## Add a track
 

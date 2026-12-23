@@ -23,6 +23,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/smoke_test.tscn
       - name: Run Cinder Ward test
         run: timeout 300 ./godot --headless --path . res://tests/cinder_ward_test.tscn
+      - name: Run side areas test
+        run: timeout 300 ./godot --headless --path . res://tests/side_areas_test.tscn
       - name: Run title screen test
         run: timeout 300 ./godot --headless --path . res://tests/title_screen_test.tscn
       - name: Run moveset test
@@ -43,5 +45,11 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/party_test.tscn
       - name: Run stage mechanics test
         run: timeout 300 ./godot --headless --path . res://tests/stage_mechanics_test.tscn
+      - name: Run Ward-7 test
+        run: timeout 300 ./godot --headless --path . res://tests/ward7_test.tscn
+      - name: Ward-7 areas test (street routes)
+        run: timeout 300 ./godot --headless --path . res://tests/ward7_areas_test.tscn
+      - name: Run Ward-7 fights test
+        run: timeout 300 ./godot --headless --path . res://tests/ward7_fights_test.tscn
       - name: Run safehouse hub test
         run: timeout 300 ./godot --headless --path . res://tests/hub_test.tscn

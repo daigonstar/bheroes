@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1_sc"]
+
+[resource]
+script = ExtResource("1_sc")
+id = &"warm_scarf"
+display_name = "Cook's Scarf"
+description = "Mina's own. Knitted in a freezer, out of spite, and warmer for it."
+slot = 3
+icon_color = Color(0.95, 0.55, 1, 1)
+defense = 2
+max_hp = 20

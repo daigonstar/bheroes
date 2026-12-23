@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
@@ -30,6 +30,11 @@
 [ext_resource type="Script" path="res://scripts/ui/area_banner.gd" id="33_banner"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
 
+[ext_resource type="PackedScene" path="res://scenes/levels/cinder_side.tscn" id="35_side"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="36_giver"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="37_keep"]
+[ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="38_caption"]
+
 [sub_resource type="Environment" id="Environment_rain"]
 background_mode = 2
 sky = ExtResource("32_sky")
@@ -49,6 +54,8 @@ size = Vector2(90, 120)
 
 [node name="CinderWard" type="Node2D"]
 script = ExtResource("1_level")
+next_stage = "res://scenes/levels/ward7.tscn"
+next_stage_name = "Ward-7"
 
 [node name="Set3D" type="Node3D" parent="."]
 
@@ -1492,6 +1499,43 @@ target_path = NodePath("../Apt3BIntWindow")
 label = "APT 3B"
 style = "window"
 
+[node name="LanternRowAlley" type="Area2D" parent="Stage/Doors"]
+position = Vector2(936, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../SideDistrict/Stage/Doors/RowIn")
+label = "LANTERN ROW"
+
+[node name="DojoBackAlley" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2256, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../SideDistrict/Stage/Doors/DojoBackLane")
+label = "BACK LANE"
+opens_from_other_side = &"dojo_back_open"
+
+[node name="LaundryAlley" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2840, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../SideDistrict/Stage/Doors/CourtIn")
+label = "LAUNDRY COURT"
+
+[node name="SidingHatch" type="Area2D" parent="Stage/Doors"]
+position = Vector2(11320, 150)
+script = ExtResource("30_door")
+target_path = NodePath("../../../SideDistrict/Stage/Doors/SidingIn")
+label = "OLD SIDING"
+
+[node name="MarketRowAlley" type="Area2D" parent="Stage/Doors"]
+position = Vector2(15860, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../SideDistrict/Stage/Doors/MarketIn")
+label = "MARKET ROW"
+
+[node name="MarketEastAlley" type="Area2D" parent="Stage/Doors"]
+position = Vector2(16496, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../SideDistrict/Stage/Doors/MarketOut")
+label = "MARKET ROW, FAR END"
+
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreEvacNotice" type="Area2D" parent="Stage/Lore"]
@@ -1499,10 +1543,10 @@ position = Vector2(340, 0)
 script = ExtResource("31_lore")
 lore_id = &"evac_notice"
 
-[node name="LoreTakedaPlaque" type="Area2D" parent="Stage/Lore"]
+[node name="LoreNoodleWall" type="Area2D" parent="Stage/Lore"]
 position = Vector2(610, -1450)
 script = ExtResource("31_lore")
-lore_id = &"takeda_plaque"
+lore_id = &"noodle_wall"
 
 [node name="LoreSector4Siphon" type="Area2D" parent="Stage/Lore"]
 position = Vector2(3340, 0)
@@ -1533,3 +1577,39 @@ lore_id = &"hollow_night_log"
 position = Vector2(16900, -1450)
 script = ExtResource("31_lore")
 lore_id = &"high_terrace_note"
+
+[node name="SideDistrict" parent="." instance=ExtResource("35_side")]
+
+[node name="Quests" type="Node2D" parent="."]
+
+[node name="MrOkabe" type="Area2D" parent="Quests"]
+position = Vector2(510, 0)
+script = ExtResource("36_giver")
+quest_id = &"two_bowls"
+offer = PackedStringArray("MR. OKABE: —two bowls, extra egg, she always wants extra—", "SAKURA: He's ordering for two. Who's the other bowl for?", "RENJI: There's a laundry tag on his collar. The court's off the back alleys.")
+remind = PackedStringArray("MR. OKABE: —two bowls, extra egg—", "RENJI: Laundry Court first.")
+finish = PackedStringArray("SAKURA: Sir? This was in the lost property. It's you, I think. And her.", "MR. OKABE: ...Emi. That's Emi. She blinked last, she always wins.", "MR. OKABE: How long have I been standing here?", "RENJI: A while. She'll be glad you're late.", "MR. OKABE: Take this. One egg, any bowl. I have to go and find my girl.")
+after = PackedStringArray("MR. OKABE: Two bowls. I'll order when she's here.")
+hollow = NodePath("../../Hollows/NoodleHollow2")
+awake_line = "Emi. Her name's Emi."
+prompt = "LISTEN"
+
+[node name="Finds" type="Node2D" parent="."]
+
+[node name="TagBlank" type="Area2D" parent="Finds"]
+position = Vector2(690, -1534)
+script = ExtResource("37_keep")
+collectable_id = &"tag_blank"
+
+[node name="TagHana" type="Area2D" parent="Finds"]
+position = Vector2(16950, -1450)
+script = ExtResource("37_keep")
+collectable_id = &"tag_hana"
+
+[node name="StoryCaption" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("38_caption")

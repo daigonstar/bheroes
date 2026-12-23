@@ -1,0 +1,70 @@
+{
+  "id": "ignis",
+  "output": "assets/heroes/ignis",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    108
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "ignis_00_memory.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "light",
+            "frames": 6,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 8,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "block",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 4,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "crossed",
+            "frames": 4,
+            "fps": 5,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

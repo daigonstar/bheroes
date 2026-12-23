@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"ward7_stall_rota"
+title = "Night Market Rota"
+location = "Tenement Row"
+category = "Posted Notice"
+body = "Lanterns: Sato. Broth: Ines. Lookout on the washing planks: whoever slept. If the lanterns go out one at a time, pack up. If they go out all at once, leave the stall and run. Nobody eats alone on the sixth day."
+accent = Color(1, 0.78, 0.4, 1)

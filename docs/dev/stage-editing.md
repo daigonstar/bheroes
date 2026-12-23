@@ -41,6 +41,9 @@ The scene dock is laid out like this:
 | `Stage/Hazards` | `ArcHazard` timed electrical conduits and live rails. |
 | `Stage/Pits` | `PitZone` rooftop chasms that deal fall damage and return the hero to a safe ledge. |
 | `Stage/Ambushes` | `AmbushArena` temporary combat lock-ins that open once their wave is beaten. |
+| `Stage/Platforms` | (Ward-7) `MovingPlatform` hoists and trays the hero rides. |
+| `Stage/SearchLights` | (Ward-7) `SearchLight` beams that call in an enemy. |
+| `Stage/Story` | (Ward-7) `StoryBeat` lines of dialogue that play as you walk past. |
 | `Decor` | Your own 2D sprites. Empty to start with. |
 | `Enemies`, `Items` | Troopers and pickups. |
 | `Hero` | Where the hero starts. |
@@ -167,8 +170,43 @@ name as it is, since the boss script finds it by name.
   left and right edges until every `cinder_enemy` inside `[x, x + Width]` is
   defeated.
 
-Saving the scene exports all four lists into `layout.json` so the Blender build
-adds door frames, busbar insulators and lighting automatically.
+## Moving platforms, lasers, searchlights and dialogue
+
+These came with Ward-7 (`scenes/levels/ward7.tscn`). To use one in another
+stage, copy the node from there, paste it under the same parent in yours and
+change it in the Inspector.
+
+- **Moving platforms (`Stage/Platforms`, `MovingPlatform`)**: the platform
+  glides from where you put it to the **dashed box**. **Travel** sets how far:
+  `(300, 0)` is 300 px right, `(0, -150)` is 150 px up. **Travel Time** is
+  seconds for one way and **Wait Time** is the stop at each end. **Style** picks
+  the 3D model. Its cables are part of the model, so nothing needs rebuilding.
+- **Lasers (`Stage/Hazards`, `LaserGrid`)**: like `ArcHazard`, but a curtain
+  from the floor up. Tick **Sealed** for lasers that never switch off and can't
+  be passed.
+- **Searchlights (`Stage/SearchLights`, `SearchLight`)**: place the node at the
+  lamp. **Swing** is how far it sweeps and **Spot Time** is how long the hero can
+  stand in the beam before it calls in an enemy (at most **Max Calls** times).
+- **Dialogue (`Stage/Story`, `StoryBeat`)**: open **Lines** in the Inspector and
+  type each line as `NAME: what they say`. They play once, when the hero walks
+  past the node, without stopping the game.
+
+Saving the scene exports the gates, hazards, chasms, ambushes, platforms,
+lasers and searchlights into `layout.json` so the Blender
+build adds door frames, emitters and lighting around them.
+
+## Ward-7's districts
+
+The places around Ward-7's rooftops are scenes of their own in `scenes/areas/`
+(`ward7_tenement_row.tscn` is the street and its night market). Open one and
+edit it like a stage: blocks under `Level`, enemies under `Enemies`, people
+under `People`, and doors, notes, side quests and pickups under `Stage`. Floor
+level is y = 0.
+
+`ward7.tscn` holds each one under `Areas`, far below the roofs, and a pair of
+**BuildingDoor** nodes joins them. Keep `Enemies` above `Stage` in the tree, or
+a **QuestFight** can't find its enemies. After moving blocks, save, rebuild the
+3D set, and run `tests/ward7_areas_test.tscn`, which tries every jump.
 
 ## Camera bounds
 
@@ -273,8 +311,18 @@ If it says `layout.json` doesn't match, open the scene and save it (or run
    `LAYOUT` and output paths, set **Blender Script** on the root node to the
    copy, and point `Set3D/Ward`'s child at the new `.glb`.
 
-The root script is still Cinder Ward's (`scripts/world/cinder_ward.gd`); it
-reads everything from the nodes, so it works for any stage laid out this way.
+Ward-7 was made this way, so its files are the example to copy:
+`scenes/levels/ward7.tscn`, `scripts/world/ward7.gd` and
+`tools/blender/build_ward7.py`. The root script extends Cinder Ward's
+(`scripts/world/cinder_ward.gd`), which reads everything from the nodes.
+
+On the root node, **Mission clear** in the Inspector sets the end panel: its
+headline, the boss's name, and **Next Stage**, the scene it carries on to. The
+party keeps its levels and gear. To list the stage on the bunker's mission
+board too, see [hub.md](hub.md).
+
+`Set3D/Ward` has a **Own Textures**: the stage's own texture folder. A texture
+missing there comes from Cinder Ward's.
 
 ## Under the hood
 

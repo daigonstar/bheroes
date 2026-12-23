@@ -1,0 +1,152 @@
+{
+  "id": "relay_captain",
+  "output": "assets/enemies/relay_captain",
+  "cell": [
+    288,
+    160
+  ],
+  "anchor": [
+    128,
+    150
+  ],
+  "height": 112,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "relay_captain_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      ]
+    },
+    {
+      "file": "relay_captain_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "sweep_1",
+            "frames": 6,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "sweep_2",
+            "frames": 7,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "cleave",
+            "frames": 8,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "relay_captain_03.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "draw_cut",
+            "frames": 8,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "leap",
+            "frames": 7,
+            "fps": 12,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "overclock",
+            "frames": 6,
+            "fps": 9,
+            "loop": true
+          }
+        ]
+      ]
+    },
+    {
+      "file": "relay_captain_04_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 4,
+            "fps": 7,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

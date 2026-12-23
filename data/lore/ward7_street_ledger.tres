@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"ward7_street_ledger"
+title = "Collection Ledger"
+location = "The Oath Hall"
+category = "Field Note"
+body = "Collected from the Row: credits, copper, a stove, nine names. Paid upward: all of it. Received in return: three reflex rigs, used. The last line is underlined twice: 'ask again what the names are for'."
+accent = Color(1, 0.78, 0.4, 1)

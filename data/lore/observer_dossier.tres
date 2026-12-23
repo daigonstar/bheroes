@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"observer_dossier"
+title = "Observation Extract 7-114"
+location = "Relay Tower Crown"
+category = "Surveillance File"
+body = "Subject R. entered the ward 21:40 with one companion. Shortest route declined twice in favour of routes past civilians. Pattern consistent across nine observations. No action required. Continue to observe. (V.)"
+accent = Color(0.7, 0.45, 1, 1)

@@ -1044,7 +1044,7 @@ def wall_ac(b, x0, x1, ztop, y_wall=SF, piece="plat_ac"):
                 (bx + 0.08, -0.22, z0 - 0.08), (bx, -0.22, z0 - 0.08)], C["steel_dk"])
 
 
-def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
+def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF, gap=None):
     """32-bit textured iron balcony: thick front deck beam + bright top grate at y=-0.48,
     hazard corner caps, and wrought-iron railing placed BEHIND the hero at y=0.44."""
     b.box(x0, x1, -0.48, y_wall, z - 0.22, z - 0.06, (0.56, 0.48, 0.42), "tex_plat_beam", grime=0.04)
@@ -1052,7 +1052,9 @@ def fire_escape(b, x0, x1, z, rail, ladder=None, y_wall=SF):
     cap_w = min(0.28, (x1 - x0) * 0.18)
     strip(b, "hazard_edge", x0 - 0.03, x0 - 0.03 + cap_w, z - 0.22, z, -0.53)
     strip(b, "hazard_edge", x1 + 0.03 - cap_w, x1 + 0.03, z - 0.22, z, -0.53)
-    tiled_cards(b, "plat_balcony_rail", x0 - 0.05, x1 + 0.05, z - 0.18, 0.44, height=0.95, col=(0.88, 0.84, 0.80))
+    # gap = (left, right) leaves the railing open there, in front of a window you can use.
+    for r0, r1 in ([(x0 - 0.05, gap[0]), (gap[1], x1 + 0.05)] if gap else [(x0 - 0.05, x1 + 0.05)]):
+        tiled_cards(b, "plat_balcony_rail", r0, r1, z - 0.18, 0.44, height=0.95, col=(0.88, 0.84, 0.80))
     for bx in (x0 + 0.28, x1 - 0.36):
         b.hull([(bx, y_wall - 0.06, z - 0.9), (bx + 0.07, y_wall - 0.06, z - 0.9), (bx + 0.07, y_wall, z - 0.9),
                 (bx, y_wall, z - 0.9), (bx, -0.42, z - 0.22), (bx + 0.07, -0.42, z - 0.22),
@@ -1394,6 +1396,12 @@ def build_doors3d(b, doors):
         cx = X(d["x"])
         zf = Z(d["y"])
         did = str(d.get("id", "")).lower()
+        if did.endswith("_alley"):
+            alley_entrance(b, cx, did)
+            continue
+        if did.endswith("_hatch"):
+            service_hatch(b, cx, zf)
+            continue
         is_win = d.get("style") == "window"
         if "ticket" in did or "rail" in did:
             theme = "ticket"
@@ -1424,6 +1432,58 @@ def build_doors3d(b, doors):
             b.box(cx - W * 0.5 - 0.20, cx + W * 0.5 + 0.20, min(0.35, y_wall - 0.35), y_wall, zf - 0.06, zf + 0.02,
                   C["concrete"], "tex_slab")
         b.lamp(cx, y_wall - 0.45, zb + H * 0.55, lamp_hex, 4.8, 1.05)
+
+
+# What marks each side alley from the street: light colour, and what hangs over it.
+ALLEYS = {"lantern_row_alley": ("ff9a50", "lanterns"), "dojo_back_alley": ("8aa0ff", None),
+          "laundry_alley": ("7fd8ff", "laundry"), "market_row_alley": ("ffb04a", "lanterns"),
+          "market_east_alley": ("ffb04a", "lanterns")}
+
+
+def alley_entrance(b, cx, did):
+    """The way into a side area: light coming out of the gap between two buildings
+    and a beam across it with something hanging, so it can be read from the street."""
+    hexc, hang = ALLEYS.get(did, ("ffc46b", None))
+    col = hexcol(hexc)
+    w = 0.8  # half the gap
+    y = SF if cx < 200.0 else 2.4
+    if y > 2.0:  # the residential blocks stand almost shut: open a passage between them
+        b.box(cx - w - 0.22, cx + w + 0.22, y - 0.5, y + 0.4, 0.0, 3.5, C["concrete_dk"], "tex_concrete")
+        b.box(cx - w, cx + w, y - 0.54, y - 0.44, 0.0, 3.1, C["black"], "lit", grime=0)
+        for i in range(3):
+            s = 0.6 - i * 0.17
+            b.box(cx - s, cx + s, y - 0.57 - i * 0.01, y - 0.55 - i * 0.01, 0.0, 2.5 - i * 0.4,
+                  tuple(v * (0.06 + 0.05 * i) for v in col), "neon")
+        y -= 0.54
+        b.box(cx - 0.9, cx + 0.9, -0.44, 2.0, 0.0, 0.012, tuple(v * 0.45 for v in col), "tex_paving")
+    else:
+        b.lamp(cx, 3.6, 1.8, hexc, 5.5, 1.6)
+        b.box(cx - w + 0.12, cx + w - 0.12, 5.86, 5.9, 0.0, 2.2, tuple(v * 0.22 for v in col), "neon")
+    b.box(cx - w - 0.3, cx + w + 0.3, y - 0.2, y - 0.02, 3.1, 3.3, C["wood"], "tex_metal")
+    b.box(cx - w - 0.2, cx + w + 0.2, y - 0.22, y - 0.2, 3.13, 3.17, col, "neon")
+    if hang == "lanterns":
+        for i, dx in enumerate((-0.5, 0.0, 0.5)):
+            z = 2.72 - (0.1 if i == 1 else 0.0)
+            b.box(cx + dx - 0.01, cx + dx + 0.01, y - 0.14, y - 0.12, z, 3.1, C["black"])
+            for k, r in ((-0.13, 0.11), (0.0, 0.15), (0.13, 0.11)):
+                b.cyl((cx + dx, y - 0.13, z + k), r, 0.12, "z", tuple(v * (0.95 if k == 0 else 0.72) for v in col), 9, "neon")
+    elif hang == "laundry":
+        for dx, h, c in ((-0.5, 0.6, "c8c0b0"), (0.02, 0.8, "4a6a8a"), (0.52, 0.5, "7a4a5a")):
+            b.box(cx + dx - 0.2, cx + dx + 0.2, y - 0.14, y - 0.12, 3.1 - h, 3.1, hexcol(c))
+    b.lamp(cx, y - 0.9, 2.3, hexc, 5.0, 1.3)
+
+
+def service_hatch(b, cx, zf):
+    """The hazard-striped hatch from the Line 3 platform to the old siding."""
+    y = TW - 0.3
+    zb = zf + 0.6  # it opens off the raised platform at the back
+    b.box(cx - 1.0, cx + 1.0, y - 0.1, y + 0.3, zb, zb + 2.8, C["steel_dk"], "tex_metal")
+    b.box(cx - 0.8, cx + 0.8, y - 0.14, y - 0.08, zb, zb + 2.55, C["black"], "lit", grime=0)
+    b.box(cx - 0.8, cx - 0.1, y - 0.2, y - 0.12, zb, zb + 2.55, C["steel"], "tex_plate")  # one leaf, still shut
+    strip(b, "hazard_edge", cx - 1.0, cx + 1.0, zb + 2.52, zb + 2.84, y - 0.16, scale=depth_scale(y))
+    b.box(cx - 0.5, cx + 0.9, 2.0, 2.72, zf, zf + 0.3, C["concrete_dk"], "tex_slab")  # a step up
+    b.box(cx + 0.05, cx + 0.6, y - 0.16, y - 0.14, zb, zb + 1.9, tuple(v * 0.2 for v in hexcol("ff9a3c")), "neon")
+    b.lamp(cx + 0.3, y - 1.2, zb + 1.6, "ff9a3c", 5.0, 1.5)
 
 
 def transformer3d(b, x0, x1, z0, z1, y0=-0.52, y1=1.2):
@@ -1605,7 +1665,7 @@ def dress_tunnel3d(b):
 
     for x, piece in (
         (249.5, "door_orange_tall"), (255.0, "graffiti_a"), (261.0, "door_hazard_tall"), (269.5, "graffiti_b"),
-        (274.0, "warn_wall"), (283.0, "door_grey_tall"), (290.5, "graffiti_c"), (296.0, "leak_wall"),
+        (274.0, "warn_wall"), (290.5, "graffiti_c"), (296.0, "leak_wall"),
         (304.5, "door_orange_tall"), (309.0, "graffiti_a"), (319.5, "door_hazard_tall"), (324.0, "warn_wall"),
         (331.0, "door_grey_tall"), (338.5, "leak_wall"),
     ):
