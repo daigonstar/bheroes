@@ -2,10 +2,10 @@
   "id": "clinic_director",
   "source": "art_source/enemies/clinic_director/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 224,
-  "cell_h": 160,
-  "anchor_x": 112,
-  "anchor_y": 156,
+  "cell_w": 176,
+  "cell_h": 112,
+  "anchor_x": 88,
+  "anchor_y": 108,
   "animations": {
     "idle": {
       "row": 0,
