@@ -5,8 +5,7 @@ extends Enemy
 ## breaks it from the front or the back. Cut them all and she is wide open.
 ## Beaten, not killed.
 ##
-## Moveset (the names of the animations are the Escort Sergeant's, whose sheet
-## she borrows until hers is made)
+## Moveset (sheets in art_source/enemies/clinic_director)
 ##   rounds       two measured baton cuts
 ##   restrain     a rush to pin you against the wall
 ##   sedate       three violet bolts, one after another, when you keep away
@@ -19,7 +18,14 @@ const VIOLET := Color(0.72, 0.42, 1.0)
 const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
 	"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]
 
+## Where the painted cable leaves the top of each overcharge frame, from her feet.
+## The rest of it, up to the ceiling, is drawn here. The last frame has let go.
+const CABLE_TOP := -129.0
+const CABLE_X := {&"overcharge_windup": [17.5, 6.5, -16.5, -17.5], &"overcharge": [-19.0, -19.5, -17.0]}
+
 @export var close_range := 58.0
+## How high the ceiling is over the arena, for the cable she hooks herself to.
+@export var ceiling_height := 320.0
 
 ## True while at least one line feeds her Aegis. The fight sets it.
 var fed := false
@@ -32,7 +38,7 @@ var _shot_timer := 0.0
 
 var _round_1 := EnemyMove.make(&"round_1", {
 	"anim": &"baton_1", "windup": 0.46, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
-	"hitbox": Rect2(8, -100, 60, 62), "damage": 10, "knockback": Vector2(120, -40),
+	"hitbox": Rect2(8, -100, 72, 62), "damage": 10, "knockback": Vector2(120, -40),
 })
 var _round_2 := EnemyMove.make(&"round_2", {
 	"anim": &"baton_3", "windup": 0.4, "active": 0.18, "recovery": 0.75, "cooldown": 1.0,
@@ -133,7 +139,7 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 		if _shot_timer <= 0.0:
 			_shot_timer = 0.2
 			_shots_left -= 1
-			var muzzle := global_position + Vector2(facing * 34, -70)
+			var muzzle := global_position + Vector2(facing * 42, -82)
 			var target := find_target()
 			var aim := Vector2(facing, 0)
 			if target:
@@ -169,6 +175,14 @@ func take_hit(hit: HitInfo) -> bool:
 func stagger(time: float) -> void:
 	_queue.clear()
 	super(time)
+
+
+func _draw() -> void:
+	super()
+	var xs: Array = CABLE_X.get(sprite.animation, [])
+	if sprite.frame < xs.size():
+		var x: float = xs[sprite.frame] * facing
+		draw_line(Vector2(x, CABLE_TOP), Vector2(x, -ceiling_height), Color(0.46, 0.31, 0.6), 2.0)
 
 
 func move_color(_move: EnemyMove) -> Color:

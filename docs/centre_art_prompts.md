@@ -2,11 +2,10 @@
 
 What the City Centre still needs from you. The ward is playable now with stand-ins, so you can do these in any order and each one drops in on its own.
 
-**Start with these three**, because they are on screen the most or carry the story: **Chiyo**, **Director Shirane**, and the first few of the **crowd**.
+**Start with these**, because they carry the story or are on screen the most: **Chiyo**, then the first few of the **crowd**.
 
 | Who | Sheets | Stand-in today |
 |---|---|---|
-| Director Shirane (boss) | 4 | the Escort Sergeant, tinted white |
 | Chiyo, young Chiyo, Sakura as a child | 3 | simple drawn figures (`tools/make_centre_people.py`) |
 | Twelve passers-by | 12 small ones | the same |
 | Sixteen people with something to say | 16 small ones | the same |
@@ -45,9 +44,9 @@ BACKGROUND AND TECHNICAL RULES:
 
 ---
 
-## Director Shirane (`clinic_director`, 112 px, boss)
+## Director Shirane (`clinic_director`, 112 px, boss): done
 
-Save the four sheets in `art_source/enemies/clinic_director/`, then run `python3 tools/pack_hero_sheets.py art_source/enemies/clinic_director/manifest.json`. Then open `scenes/enemies/clinic_director.tscn`, set **Sprite Sheet** to `res://assets/enemies/clinic_director/anims.json` and **Tint** to white.
+Robb drew all four on 23 December 2026, and they are in the fight. To change one, save it over the sheet of the same name in `art_source/enemies/clinic_director/originals/`, then run `python3 tools/clean_director_sheets.py` and `python3 tools/pack_hero_sheets.py art_source/enemies/clinic_director/manifest.json`.
 
 ```text
 CHARACTER: Director Shirane, who runs a private clinic and sincerely believes in it. A tall woman in her fifties, upright and tidy, silver-black hair pinned in a flat, exact bun, tired kind eyes, no smile. A spotless floor-length white medical coat over a slim, pale grey powered brace that covers the legs, spine and right arm, with thin violet light lines running along it. In the right hand a long white stun baton with a violet tip; on the left forearm a folded, see-through hexagonal shield projector. Nothing about her is dirty or torn. Accent colour: violet (brace lines, baton tip, shield).

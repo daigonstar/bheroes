@@ -143,7 +143,9 @@ staggers, and after **Reconnect Time** seconds they're hooked up again. At half
 health she hooks herself to the line: two orderlies come in, and strikes fall
 wherever a violet thread shows first. All the timings are in the Inspector.
 
-She uses the Escort Sergeant's sheet, tinted, until hers is made.
+Her art is four sheets by Robb in `art_source/enemies/clinic_director/originals/`.
+`tools/clean_director_sheets.py` makes the frames match each other, then
+`tools/pack_hero_sheets.py` packs them. Run both after changing a sheet.
 
 ## Changing the ward
 
