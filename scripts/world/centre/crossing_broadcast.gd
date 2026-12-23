@@ -11,6 +11,9 @@ extends MemoryScene
 @export var crowd_turns := PackedStringArray()
 @export var one_of_them := PackedStringArray()
 
+## How high the camera ends up, once it has come down from the screens.
+@export var street_y := -90.0
+
 const STUDENT := "res://assets/npcs/centre_crowd_12/anims.json"
 
 
@@ -45,8 +48,12 @@ func _play_out() -> void:
 	await say(address)
 	level.show_aftermath()
 	await wait(0.8)
+	# The camera comes down off the screens to the street.
+	var down := create_tween()
+	down.tween_property(_stage, ^"position:y", street_y, 0.1 if _skip else 2.2).set_trans(Tween.TRANS_SINE)
 	await say(crowd_turns)
 	var student := actor(STUDENT, -34, &"look")
+	student.position.y = -street_y
 	student.modulate.a = 0.0
 	create_tween().tween_property(student, ^"modulate:a", 1.0, 0.1 if _skip else 0.8)
 	await wait(1.4)

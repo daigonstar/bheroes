@@ -6,7 +6,8 @@ the crowd on the crossing, and everyone with something to say. Needs Pillow.
 
 Writes one folder each in assets/npcs/. Packing a real sheet writes over it:
     python3 tools/pack_hero_sheets.py art_source/npcs/<id>/manifest.json
-Rows: idle (facing right), talk, walk, look (up at the screens), phone.
+Rows: idle (facing right), talk, walk, look (up at the screens), phone, sit (on a
+bench; only for people with sits=True).
 """
 import json
 import math
@@ -46,8 +47,10 @@ def person(look, pose, i):
     skin, coat, legs, hair, shoe = (rgb(look[k]) if k != "skin" else rgb(SKIN[look[k]]) for k in ("skin", "coat", "legs", "hair", "shoe"))
     walking = pose == "walk"
     bob = round(abs(math.sin(a)) * 1.4) if walking else round(0.5 + 0.5 * math.sin(a))
-    hip = 45 - tall // 2 + (0 if walking else 0)
-    neck = 22 - tall + stoop + bob
+    sitting = pose == "sit"
+    drop = 16 if sitting else 0  # a seat is 18 px off the ground
+    hip = 45 - tall // 2 + drop
+    neck = 22 - tall + stoop + bob + drop
     lean = stoop // 2 + (1 if walking else 0)
 
     # Legs: the far one first.
@@ -57,6 +60,9 @@ def person(look, pose, i):
             lift = max(0.0, math.cos(a + side * math.pi)) * 4
             foot = (CX + s * 9, FEET - 3 - lift)
             knee = (CX + s * 5 + 2, (hip + FEET) / 2 - lift * 0.4)
+        elif sitting:
+            foot = (CX + (13 if side == 0 else 9), FEET - 3)
+            knee = (CX + (13 if side == 0 else 10), hip + 2)
         else:
             foot = (CX + (4 if side == 0 else -4), FEET - 3)
             knee = (CX + (3 if side == 0 else -3), (hip + FEET) / 2)
@@ -65,6 +71,11 @@ def person(look, pose, i):
         d.rectangle((foot[0] - 3, FEET - 4 - (FEET - 3 - foot[1]), foot[0] + 4, foot[1] + 2), fill=shoe if side == 0 else tone(shoe, 0.7))
 
     hem = {"short": hip + 3, "long": hip + 17, "dress": hip + 21, "suit": hip + 5}[look["cut"]]
+    if sitting:  # a long coat or a dress lies over the knees
+        if look["cut"] in ("long", "dress"):
+            d.polygon([(CX - 4, hip - 4), (CX + 16, hip - 1), (CX + 17, hip + 13), (CX + 8, hip + 13), (CX - 4, hip + 5)], fill=coat)
+            d.line((CX + 2, hip - 3, CX + 16, hip - 1), fill=tone(coat, 1.3))
+        hem = hip + 5
     top_x = CX + lean
     sway = round(math.sin(a) * 1.5) if walking else 0
     half = 8 + look.get("wide", 0)
@@ -76,6 +87,9 @@ def person(look, pose, i):
             up = 0 if pose == "phone" else (0, 1, 2, 3, 3, 2, 1, 0)[i]
             hand = (sx + 9, neck + 14 - up)
             limb(d, [(sx, neck + 5), (sx + 1, neck + 15), hand], c, 5)
+        elif sitting:  # hands folded in the lap
+            hand = (CX + 9, hip - 4)
+            limb(d, [(sx, neck + 5), (sx - 1, neck + 14), hand], c, 5)
         elif walking:
             s = math.sin(a + (math.pi if near else 0.0))
             hand = (sx + s * 8, hip + 1 - abs(s) * 2)
@@ -194,10 +208,10 @@ PEOPLE = {
     "centre_crowd_11": P("38385a", "26263a", "4a4a5a", "short", "c", cut="suit", trim="5fd0ff", wide=1, tall=1),
     "centre_crowd_12": P("8ab0d8", "3a4468", "1c1a28", "bob", "a", trim="ffffff", tall=-6),
     # People with something to say.
-    "centre_chiyo": P("6a5a84", "4a4060", "c8c6d2", "bun", "a", cut="dress", trim="d8b87a", inner="f0e8dc", stoop=2, tall=-4),
+    "centre_chiyo": P("6a5a84", "4a4060", "c8c6d2", "bun", "a", cut="dress", trim="d8b87a", inner="f0e8dc", stoop=2, tall=-4, sits=True),
     # The memory of the Kurogane garden, twenty years ago.
     "centre_chiyo_young": P("6a5a84", "4a4060", "2a2232", "bun", "a", cut="dress", trim="d8b87a", inner="f0e8dc", tall=-3),
-    "centre_sakura_child": P("f0eef8", "5a3050", "f08ab8", "bob", "a", cut="short", trim="c84a78", tall=-22),
+    "centre_sakura_child": P("f0eef8", "5a3050", "3a2430", "bob", "a", cut="short", trim="c84a78", tall=-22),
     "centre_rei": P("e0b43c", "343450", "241e30", "bob", "b", trim="f0f0f8", prop="bundle", tall=-2),
     "centre_juno": P("28243c", "4a2a48", "ff5f8a", "spiky", "d", trim="4fc8e8", prop="guitar"),
     "centre_miki": P("4a6ae0", "2c2c48", "7af0ff", "bun", "a", trim="ffe08a", badge="ffffff"),
@@ -216,12 +230,13 @@ def main():
     for pid, look in PEOPLE.items():
         out = os.path.join(ROOT, pid)
         os.makedirs(out, exist_ok=True)
-        sheet = Image.new("RGBA", (W * FRAMES, H * len(ROWS)))
-        for r, (pose, _) in enumerate(ROWS):
+        rows = ROWS + ((("sit", 5),) if look.get("sits") else ())
+        sheet = Image.new("RGBA", (W * FRAMES, H * len(rows)))
+        for r, (pose, _) in enumerate(rows):
             for i in range(FRAMES):
                 sheet.paste(person(look, pose, i), (i * W, r * H))
         sheet.save(os.path.join(out, "sheet.png"))
-        anims = {name: {"row": r, "frames": FRAMES, "fps": fps, "loop": True} for r, (name, fps) in enumerate(ROWS)}
+        anims = {name: {"row": r, "frames": FRAMES, "fps": fps, "loop": True} for r, (name, fps) in enumerate(rows)}
         with open(os.path.join(out, "anims.json"), "w") as f:
             json.dump({"id": pid, "source": "stand-in (tools/make_centre_people.py)", "sheet": "sheet.png",
                        "cell_w": W, "cell_h": H, "anchor_x": CX, "anchor_y": FEET, "animations": anims}, f, indent=2)

@@ -62,6 +62,7 @@ def dress(b, layout):
         b.lamp(x, -0.5, 2.4, (WHITE, BLUE)[i % 2], 6.0, 0.9)
     # Bed twelve: one lamp, one window, one cradle with its line gone dark.
     b.box(ROOM - 8.5, ROOM + 8.5, 3.4, 3.8, 0.0, TOP, DUSK, "tex_clinic_tile")
+    b.box(ROOM + 7.9, ROOM + 9.0, -0.5, 3.8, 0.0, TOP, DUSK, "tex_clinic_tile")
     place(b, "cradle", ROOM + 2.9, 0.0, 1.4, col=(0.6, 0.62, 0.7))
     b.box(ROOM - 3.0, ROOM - 0.4, 3.34, 3.4, 1.3, 3.5, (0.10, 0.12, 0.26), "neon")
     for k in range(8):

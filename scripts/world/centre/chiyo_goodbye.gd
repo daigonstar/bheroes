@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 
 
 func _play_out() -> void:
-	var chiyo := actor(CHIYO, 54, &"idle")
+	var chiyo := actor(CHIYO, 84, &"idle")
 	if chiyo.sprite_frames.has_animation(&"sit"):
 		chiyo.play(&"sit")
 	chiyo.modulate = Color(0.74, 0.74, 0.86)
@@ -36,7 +36,7 @@ func _play_out() -> void:
 	renji.modulate = Color(0.8, 0.8, 0.88)
 	await fade(0.0, 1.4)
 	var walk := create_tween()
-	walk.tween_property(sakura, ^"position:x", 10.0, 0.1 if _skip else 1.5)
+	walk.tween_property(sakura, ^"position:x", 38.0, 0.1 if _skip else 1.5)
 	await walk.finished
 	sakura.play(&"idle")
 	await say(found)

@@ -824,7 +824,7 @@ lines = PackedStringArray("SAKURA: This is where the nine o'clock address goes o
 position = Vector2(1760, 0)
 script = ExtResource("chiyo")
 quest_id = &"centre_walk_me"
-offer = PackedStringArray("SAKURA: Wait. I know that walk.", "SAKURA: Chiyo?", "CHIYO: Oh. Look at you. You've grown into your hands, Miss Sakura.", "SAKURA: She looked after me. When I was small.", "CHIYO: I have an appointment at the clinic. It's only the crossing, but there are so many lights. Would you walk with me?")
+offer = PackedStringArray("SAKURA: Wait. I know that walk.", "SAKURA: Chiyo?", "CHIYO: Oh. Look at you. You've grown into your hands, Miss Sakura.", "SAKURA: She looked after me. When I was small.", "CHIYO: I have an appointment at the clinic.", "CHIYO: It's only the crossing, but there are so many lights. Would you walk with me?")
 remind = PackedStringArray()
 finish = PackedStringArray()
 after = PackedStringArray()
@@ -846,7 +846,7 @@ before = PackedStringArray("CHIYO: A moment, miss. These knees.", "CHIYO: You st
 garden = PackedStringArray("CHIYO: There you are. Under the plum again.", "LITTLE SAKURA: I finished all of it. I'm only sitting down.", "CHIYO: Show me your hands.")
 tying = PackedStringArray("CHIYO: Hold still. Under, then over.")
 promise = PackedStringArray("CHIYO: When the grip slips, hold the cord. When you're frightened, hold the cord.", "LITTLE SAKURA: What if I lose it?", "CHIYO: Then you come home, and I tie another one.")
-after = PackedStringArray("CHIYO: I kept the other half of that cord until the spring. The first payment was due.", "SAKURA: You pawned it. For this place.", "CHIYO: Some mornings I can't find the word for window. They say they can stop it there.", "SAKURA: Where's the pawnshop?", "CHIYO: In the lanes, by the alley where we met. I've a ticket number, I can wait. You'll walk me to the door, after?", "SAKURA: I'll be right back. Don't go in without me.")
+after = PackedStringArray("CHIYO: I kept the other half of that cord until the spring. The first payment was due.", "SAKURA: You pawned it. For this place.", "CHIYO: Some mornings I can't find the word for window. They say they can stop it there.", "SAKURA: Where's the pawnshop?", "CHIYO: In the lanes, by the alley where we met.", "CHIYO: I've a ticket number, I can wait. You'll walk me to the door, after?", "SAKURA: I'll be right back. Don't go in without me.")
 
 [node name="BenchTicket" type="Area2D" parent="Stage/Quests"]
 position = Vector2(4690, 0)
@@ -862,7 +862,7 @@ lines = PackedStringArray("SAKURA: She's gone.", "RENJI: Her ticket's on the ben
 position = Vector2(1610, 0)
 script = ExtResource("giver")
 quest_id = &"centre_unlicensed"
-offer = PackedStringArray("JUNO: Don't clap, there's no power. Goes off every night at nine, on the dot.", "JUNO: That's when he's on. Nobody's allowed to be louder than the address.", "JUNO: Three boxes feed this corner. Shop roofs, the Back Lanes, and the arcade, second floor. I'd go, but if I leave the pitch I lose it.")
+offer = PackedStringArray("JUNO: Don't clap, there's no power. Goes off every night at nine, on the dot.", "JUNO: That's when he's on. Nobody's allowed to be louder than the address.", "JUNO: Three boxes feed this corner.", "JUNO: Shop roofs, the Back Lanes, and the arcade, second floor. I'd go, but if I leave the pitch I lose it.")
 remind = PackedStringArray("JUNO: Three boxes. Shop roofs, Back Lanes, arcade. Little green lamp when they're on.")
 finish = PackedStringArray("JUNO: There's my hum. Hear that? Lovely.", "JUNO: This one's called Eight Wards. I wrote it for my cousins. They used to phone on Sundays.", "JUNO: Here. It's cut out of a clinic card. Best thing they ever gave me.")
 after = PackedStringArray("JUNO: I've been moved on twice tonight and I'm still here. That's an encore.")
@@ -932,7 +932,7 @@ place = NodePath("../../../CrossingPlace")
 light = Color(0.94, 0.92, 1, 1)
 before = PackedStringArray("SAKURA: Every row. Every face. It's all on here.", "RENJI: Volt's in the line. Send it.")
 footage = PackedStringArray("WOMAN: What is this? Is this the clinic?", "MAN: They're... their eyes are open.")
-address = PackedStringArray("VOSS: Good evening. I'm sorry to interrupt your night.", "VOSS: A few minutes ago, a gang calling itself the Beacon broke into a hospital. They hurt the people who work there. They filmed the patients while they slept.", "VOSS: Please don't be angry. Go home. Look after each other. The work goes on.", "VOSS: And if you see them, let us know.")
+address = PackedStringArray("VOSS: Good evening. I'm sorry to interrupt your night.", "VOSS: A few minutes ago, a gang calling itself the Beacon broke into a hospital.", "VOSS: They hurt the people who work there. They filmed the patients while they slept.", "VOSS: Please don't be angry. Go home. Look after each other. The work goes on.", "VOSS: And if you see them, let us know.")
 crowd_turns = PackedStringArray("MAN: A hospital. They hit a hospital.", "WOMAN: My mother gives to that hospital.", "VENDOR: That's them. That's their faces up there.")
 one_of_them = PackedStringArray("STUDENT: ...The man in the third row. He used to drive our bus.")
 after = PackedStringArray("SAKURA: We showed them. We showed them all of it.", "RENJI: And he had an answer ready before we'd finished.", "VOLT: He was on air in under a minute. That address was already recorded.", "SAKURA: One of them was still looking at the screen. After. Did you see?", "RENJI: One's a start.", "VOLT: Their dispatch board lists the next intake. Ward-3. Clinic vans, tomorrow.", "RENJI: Then that's where we'll be.")
@@ -970,7 +970,7 @@ collectable_id = &"centre_core_heights"
 position = Vector2(-1600, 0)
 
 [node name="CrossingPlace" type="Marker2D" parent="."]
-position = Vector2(2100, -70)
+position = Vector2(1960, -240)
 
 [node name="Screens" type="Node" parent="."]
 script = ExtResource("screens")

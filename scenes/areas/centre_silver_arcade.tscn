@@ -210,7 +210,7 @@ position = Vector2(1060, -324)
 position = Vector2(700, 0)
 script = ExtResource("giver")
 quest_id = &"centre_continue"
-offer = PackedStringArray("MIKI: See the table? Every score on it's mine, bar one.", "MIKI: Outer Ward Defence, third floor. The house drones used to shoot foam. Somebody turned that off and nobody will say who.", "MIKI: Clear it. Then open the service panel on the top floor and tell me what it's running.")
+offer = PackedStringArray("MIKI: See the table? Every score on it's mine, bar one.", "MIKI: Outer Ward Defence, third floor. The house drones used to shoot foam.", "MIKI: Somebody turned that off and nobody will say who.", "MIKI: Clear it. Then open the service panel on the top floor and tell me what it's running.")
 remind = PackedStringArray("MIKI: Third floor for the machine, top floor for the panel. Don't stand still in there.")
 finish = PackedStringArray("SAKURA: The targets are photographs. Real ones. One of them's wearing a dock jacket.", "MIKI: ...I've put four hundred hours into that machine.", "MIKI: I never once looked at who I was shooting.", "MIKI: Take the visor. I don't want to be player one of that.")
 after = PackedStringArray("MIKI: I'm on the claw machines now. The bears had it coming, but at least they're bears.")
@@ -243,7 +243,7 @@ prompt = "PUT UP A POSTER"
 [node name="Collector" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1460, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("COLLECTOR: I've got eleven of the set. The twelfth's gold, and it isn't in any machine. I've checked. I have checked so much.")
+lines = PackedStringArray("COLLECTOR: I've got eleven of the set.", "COLLECTOR: The twelfth's gold, and it isn't in any machine. I've checked. I have checked so much.")
 
 [node name="Lore" type="Node2D" parent="Stage"]
 
