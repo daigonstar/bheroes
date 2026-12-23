@@ -59,10 +59,10 @@ func usable() -> bool:
 
 
 func _use() -> void:
-	StoryCaption.hush(get_tree())
+	StoryCaption.hush(get_tree(), true)
 	if not open():
 		Sfx.play(&"ui_back")
-		StoryCaption.say(get_tree(), shut_lines)
+		StoryCaption.say(get_tree(), StoryCaption.for_crew(shut_lines))
 		return
 	_leaving = true
 	Sfx.play(&"ui_accept")
