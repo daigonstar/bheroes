@@ -300,6 +300,7 @@ func _run() -> void:
 	check(ResourceLoader.exists(SafehouseTravel.HUB_SCENE), "the way back to the hub is a real scene")
 
 	Sfx.stop_all()
+	Music.stop(0.0)
 	hub.queue_free()
 	await frames(5)
 	print("%d failure(s)" % failures.size())

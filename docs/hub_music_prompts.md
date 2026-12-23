@@ -1,7 +1,11 @@
 # Bunker hub: music prompts (Suno and Google)
 
-The bunker plays one track in every room, the slot called `hub`. It's silent
-until a file is there. Style for the whole game (Robb): **cyberpunk metalcore**.
+**In the game now:** "Safehouse Protocol", made by Robb with Suno on 23 December 2026.
+Its ending rings out over its own quiet opening, then it carries on from 5.17
+seconds (the **Loop Offset** in Godot's Import tab). To replace it, overwrite
+`assets/music/hub.ogg` and set Loop Offset back to 0.
+
+The bunker plays one track in every room, the slot called `hub`. Style for the whole game (Robb): **cyberpunk metalcore**.
 
 The bunker is where the crew rests between fights, so this is the same band
 after the show: the same down-tuned guitars, played clean and quiet, with one
