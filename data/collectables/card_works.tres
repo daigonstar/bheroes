@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"card_works"
+title = "The Works opens"
+ward = &"cinder_ward"
+kind = 0
+set_name = "Old postcards"
+body = "A mayor with giant scissors in front of a very large pipe. 'Your cellar will never flood again.' It did."
+color = Color(1, 0.86, 0.66, 1)

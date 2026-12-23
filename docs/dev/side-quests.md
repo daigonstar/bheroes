@@ -17,6 +17,7 @@ it needs. That's the whole system.
 |---|---|
 | `KeepsakePickup` | the hero touches it (the mark is the collectable's id) |
 | `QuestLamp` | the hero lights it with Up |
+| `QuestSwitch` | the hero uses it with Up: a valve, a letterbox, a whistle. **Needs** makes it wait for other marks first |
 | `QuestPlace` | the hero gets there |
 | `QuestFight` | every enemy that started inside its box is beaten |
 | `AmbushArena` | the locked-in fight is won (**Mark Id**) |
@@ -34,11 +35,26 @@ game has no saving. When it does, the lists to store are `keepsakes`,
 | Leave One Lit | Hana Mori, Lantern Row | light four lanterns | Paper Lantern |
 | Count to Nine | Miss Imai, Market Row | the drawings in Market Row and her register in the Line 3 siding | credits and XP |
 | The Name Board | the board in the old dojo | six cedar name tags | Cedar Tag |
+| Six O'Clock | Mags, the Cinder Stack | three valves, then the whistle at the top | Stoker's Gloves |
+| Bottle Post | Wick, the Downworks | four bottles on the way down, then the fight in the sump | Harbour Glass |
+| The Last Round | Mr. Lund, Kiln Heights | his bag, then letters to doors 12, 23 and 31 | Postman's Strap |
+| Mind the Tomatoes | Nadia, the roof of Kiln Heights | clear the patrol off the roof | credits and XP |
 
 Ways in, from the street: Lantern Row (x 936), Laundry Court (2840), the
 siding hatch (11320) and Market Row (15860 and 16496). The dojo is through the
 gate at the far end of Lantern Row. Its back lane comes out at 2256, and stays
 bolted from the street until you've left by it once.
+
+The three tall areas are in `scenes/areas/cinder_heights.tscn`:
+
+| Area | Way in | Way through | Shortcut back |
+|---|---|---|---|
+| The Cinder Stack | the works gate, x 8900 | **up** the furnace hall and the inside of the chimney, two lifts | an ash chute from the crown to the hall |
+| The Downworks | the storm drain, x 3720 | **down** five floors of drains; the sump fight is optional | the outfall to the street, x 4560, bolted until you've used it |
+| Kiln Heights | the alley, x 15520 | **up** nine floors of balconies, three lifts | the roof stair to the main rooftops, x 17800, bolted until you've used it |
+
+Cinder Ward has 15 collectables: six name tags, six old postcards (two in each
+tall area) and three Ember Cores.
 
 ## Add a side quest
 
@@ -91,6 +107,23 @@ Range**, so that it doesn't play for someone coming in from the far end.
 Hero jump: safe steps are about 54 px up over a 40 px gap. More in
 [stage-editing.md](stage-editing.md#how-high-can-the-hero-jump).
 
+### A tall area
+
+`cinder_heights.tscn` works the same way, with its own layout
+(`levels/cinder_heights/layout.json`) and 3D script
+(`tools/blender/build_cinder_heights.py`). Three things matter more when you
+build upwards:
+
+- Overlap platforms by at least 24 px and make them one way, so the hero can
+  jump straight up through them. Keep each step to 56 px.
+- For a long rise use a lift: a `MovingPlatform` under `Stage/Platforms`. Set
+  **Travel** to `(0, -300)` to go up 300 px.
+- Put a checkpoint every four or five steps. Falling costs a climb, so the
+  shortcut back should open from the top.
+
+Someone living there is a `HubNpc` under `People`, with a `QuestGiver` on the
+same spot.
+
 ## Renji's memory
 
 `Quests/Memory` in the dojo is a `DojoMemory` (`scripts/world/side/dojo_memory.gd`).
@@ -110,6 +143,8 @@ Takeda, and why Ignis left. The memory stops at the fire on purpose.
 
 `godot --headless --path . res://tests/side_areas_test.tscn` goes through every
 door, makes every climb, plays the memory, and finishes every quest. If you
-move a platform, run this one.
+move a platform, run this one. `res://tests/heights_test.tscn` does the same for
+the tall areas, lifts and the sump fight included.
 
-Art and music still to make: [cinder_side_art_prompts.md](../cinder_side_art_prompts.md).
+Art and music still to make: [cinder_side_art_prompts.md](../cinder_side_art_prompts.md)
+and, for the tall areas, [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md).

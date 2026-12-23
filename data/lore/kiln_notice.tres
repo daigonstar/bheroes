@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"kiln_notice"
+title = "Lift Notice"
+location = "Kiln Heights"
+category = "Notice"
+body = "'LIFT OUT OF ORDER. Engineer booked.' The date has been crossed out and changed eleven times. The last is the day of the Hollowing."
+accent = Color(1, 0.82, 0.6, 1)

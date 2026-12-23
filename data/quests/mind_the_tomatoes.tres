@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear the patrol off the roof"
+needs = Array[StringName]([&"roof_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"mind_the_tomatoes"
+title = "Mind the Tomatoes"
+ward = &"cinder_ward"
+giver = "Nadia, on the roof"
+place = "Kiln Heights"
+summary = "Nadia has grown tomatoes on the roof since the Hollowing. An Archon patrol has decided they are a rebel camp."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_item = &""
+reward_credits = 160
+reward_xp = 90
+ending = "The best tomato either of us has ever had. Renji smiled. There were witnesses."

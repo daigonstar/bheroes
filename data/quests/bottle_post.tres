@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find the four bottles stuck in the Downworks"
+needs = Array[StringName]([&"bottle_1", &"bottle_2", &"bottle_3", &"bottle_4"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Clear the sump"
+needs = Array[StringName]([&"sump_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"bottle_post"
+title = "Bottle Post"
+ward = &"cinder_ward"
+giver = "Wick, at the top of the drains"
+place = "The Downworks"
+summary = "Wick sends letters to their dad at Dock 19, in bottles, down the storm drain. There has been no answer."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"harbour_glass"
+reward_credits = 60
+reward_xp = 140
+ending = "The letters are going to Dock 19 by hand. Wick asked us not to bend them."

@@ -25,6 +25,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/cinder_ward_test.tscn
       - name: Run side areas test
         run: timeout 300 ./godot --headless --path . res://tests/side_areas_test.tscn
+      - name: Run tall areas test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/heights_test.tscn
       - name: Run connections test
         run: timeout 300 ./godot --headless --path . res://tests/connections_test.tscn
       - name: Run title screen test

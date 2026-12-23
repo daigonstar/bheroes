@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"card_regatta"
+title = "Drain Regatta"
+ward = &"cinder_ward"
+kind = 0
+set_name = "Old postcards"
+body = "Paper boats in a storm drain and forty children cheering. 'Ours sank. Best day of the year.'"
+color = Color(1, 0.86, 0.66, 1)

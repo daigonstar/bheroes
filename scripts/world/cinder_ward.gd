@@ -130,6 +130,7 @@ func _ready() -> void:
 	_setup_ambushes()
 	_setup_doors()
 	_setup_lore()
+	_setup_districts()
 	if boss:
 		items_total += boss_drops
 	clear_panel.visible = false
@@ -279,6 +280,17 @@ func _setup_boss() -> void:
 			Music.play(zone_music, 1.5))
 
 
+## Side areas are their own scenes, dropped far below the stage. Their 3D and
+## their people have to move down with them.
+func _setup_districts() -> void:
+	for district: SideDistrict in get_tree().get_nodes_in_group(&"side_district"):
+		var set_3d := district.get_node(^"Set3D") as Node3D
+		set_3d.position = Vector3(district.global_position.x, -district.global_position.y, 0.0) / px_per_metre
+		for person in district.parts(^"People"):
+			if person is HubNpc:
+				person.build(set_3d)
+
+
 func _setup_ambushes() -> void:
 	var found: Array[Node] = []
 	var ambushes := get_node_or_null(^"Stage/Ambushes")
@@ -367,7 +379,7 @@ func _enter_area(area: SideArea, at := Vector2.ZERO) -> void:
 	camera.limit_bottom = int(r.end.y)
 	rain.emitting = area.rain
 	_ambient_target = area.ambient
-	if area.music != &"":
+	if area.music != &"" and Music.has_track(area.music):  # no track yet: the street's plays on
 		Music.play(area.music, 1.0)
 	if area.title != "":
 		zone_title.text = area.title

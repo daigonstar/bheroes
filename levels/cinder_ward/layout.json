@@ -182,7 +182,12 @@
     {"id":"laundry_alley","x":2840,"y":0,"style":"door","label":"LAUNDRY COURT","inside":false},
     {"id":"siding_hatch","x":11320,"y":150,"style":"door","label":"OLD SIDING","inside":false},
     {"id":"market_row_alley","x":15860,"y":0,"style":"door","label":"MARKET ROW","inside":false},
-    {"id":"market_east_alley","x":16496,"y":0,"style":"door","label":"MARKET ROW, FAR END","inside":false}
+    {"id":"market_east_alley","x":16496,"y":0,"style":"door","label":"MARKET ROW, FAR END","inside":false},
+    {"id":"downworks_drain","x":3720,"y":0,"style":"door","label":"THE DOWNWORKS","inside":false},
+    {"id":"outfall_drain","x":4560,"y":0,"style":"door","label":"THE DOWNWORKS, OUTFALL","inside":false},
+    {"id":"stack_gate","x":8900,"y":0,"style":"door","label":"THE CINDER STACK","inside":false},
+    {"id":"kiln_heights_alley","x":15520,"y":0,"style":"door","label":"KILN HEIGHTS","inside":false},
+    {"id":"kiln_roof_stair","x":17800,"y":-560,"style":"door","label":"KILN HEIGHTS ROOF","inside":false}
   ],
   "lore": [
     {"id":"lore_evac_notice","lore_id":"evac_notice","x":340,"y":0},

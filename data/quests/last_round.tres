@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find the postman's bag"
+needs = Array[StringName]([&"mem_satchel"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Post the letters at 12, 23 and 31"
+needs = Array[StringName]([&"post_12", &"post_23", &"post_31"])
+
+[resource]
+script = ExtResource("1")
+id = &"last_round"
+title = "The Last Round"
+ward = &"cinder_ward"
+giver = "the postman in the street"
+place = "Kiln Heights"
+summary = "A Hollow is still trying to finish his round. His bag must be where he stopped, somewhere up the tower."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"post_strap"
+reward_credits = 100
+reward_xp = 100
+ending = "Every letter delivered, three years late. Number thirty-one had a gold stamp."

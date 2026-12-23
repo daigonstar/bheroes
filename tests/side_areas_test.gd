@@ -146,14 +146,14 @@ func _run() -> void:
 	check(Party.quests_active.has(&"name_board"), "the name board waits for its tags")
 	var base := Party.max_hp_of(&"renji")
 	var placed := {}
-	for node in level.find_children("*", "Area2D", true, false):
+	for node in side.find_children("*", "Area2D", true, false) + level.get_node("Finds").get_children():
 		if node is KeepsakePickup:
 			placed[node.collectable_id] = placed.get(node.collectable_id, 0) + 1
 	for id: StringName in Party.collectables:
-		if Party.collectables[id].ward == &"cinder_ward":
+		if placed.has(id):
 			await take(id)
 			check(placed.get(id, 0) == 1 and Party.has_mark(id), "%s can be found" % Party.collectables[id].title)
-	check(Party.collectable_count(&"cinder_ward") == Vector2i(9, 9), "9 collectables, all found")
+	check(placed.size() == 11 and Party.collectable_count(&"cinder_ward") == Vector2i(9, 15), "9 of the ward's 15 collectables are down these alleys")
 	check(Party.max_hp_of(&"renji") == base + 3 * Party.CORE_HP, "three Ember Cores raise max HP")
 
 	# The climbs. The memory is marked as seen, or the way across the hall would start it.
@@ -212,7 +212,7 @@ func _run() -> void:
 	await frames(6)
 	imai.use()
 	check(Party.quests_done.has(&"count_to_nine"), "Miss Imai stops counting")
-	check(Party.quest_count(&"cinder_ward") == Vector2i(4, 4), "4 side quests, all done")
+	check(Party.quest_count(&"cinder_ward") == Vector2i(4, 8), "4 of the ward's 8 side quests are down here, all done")
 
 	# The page in the pause menu, and starting over.
 	var menu := level.get_node("UI/EquipMenu")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"garden_book"
+title = "Garden Book"
+location = "Kiln Heights"
+category = "Diary"
+body = "'Day 1: four seeds from a sandwich. Day 90: one tomato. Cried on it. Day 400: heard singing from the street, low, all together. Did not look down.'"
+accent = Color(0.65, 1, 0.7, 1)

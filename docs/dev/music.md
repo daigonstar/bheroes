@@ -20,6 +20,9 @@ is paused.
 | `cinder_rooftop` | Tunnel Exit up to the Beacon relay | `Stage/Zones/BeaconRelay` |
 | `cinder_lantern_row` | Cinder Ward: Lantern Row | `scenes/levels/cinder_side.tscn` → `Stage/Areas/LanternRow` → **Music** |
 | `cinder_dojo` | the old dojo | the same scene, `Stage/Areas/OldDojo` |
+| `cinder_stack` | the Cinder Stack | `scenes/areas/cinder_heights.tscn` → `Stage/Areas/CinderStack` → **Music** |
+| `cinder_downworks` | the Downworks | the same scene, `Stage/Areas/Downworks` |
+| `cinder_kiln_heights` | Kiln Heights | the same scene, `Stage/Areas/KilnHeights` |
 | `cinder_dojo_memory` | Renji's memory in the dojo | the same scene, `Quests/Memory` → **Music** |
 | `boss_escort` | Archon Escort fight; the zone's track comes back when it ends or resets | `Stage/BossArena` → **Music** |
 | `ward7_rooftops` | Ward-7: the rooftops, cranes and slaughterhouse roof, and the crown | `scenes/levels/ward7.tscn` → `Stage/Zones/Rooftops` and `Crown` |
@@ -33,10 +36,13 @@ is paused.
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room ([prompts](../hub_music_prompts.md)) | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
+A side area whose track isn't made yet keeps the street's music going.
+
 The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and
 naming your file to match.
 
+Prompts for the tall Cinder Ward areas: [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md).
 Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
 
 ## Add a track

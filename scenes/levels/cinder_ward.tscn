@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
@@ -31,6 +31,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/cinder_side.tscn" id="35_side"]
+[ext_resource type="PackedScene" path="res://scenes/areas/cinder_heights.tscn" id="40_heights"]
 [ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="36_giver"]
 [ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="37_keep"]
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="38_caption"]
@@ -1544,6 +1545,38 @@ script = ExtResource("30_door")
 target_path = NodePath("../../../SideDistrict/Stage/Doors/MarketOut")
 label = "MARKET ROW, FAR END"
 
+[node name="DownworksDrain" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3720, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../Heights/Stage/Doors/DrainIn")
+label = "THE DOWNWORKS"
+
+[node name="OutfallDrain" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4560, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../Heights/Stage/Doors/DrainOut")
+label = "THE DOWNWORKS, OUTFALL"
+opens_from_other_side = &"downworks_open"
+
+[node name="StackGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(8900, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../Heights/Stage/Doors/StackIn")
+label = "THE CINDER STACK"
+
+[node name="KilnHeightsAlley" type="Area2D" parent="Stage/Doors"]
+position = Vector2(15520, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../Heights/Stage/Doors/KilnIn")
+label = "KILN HEIGHTS"
+
+[node name="KilnRoofStair" type="Area2D" parent="Stage/Doors"]
+position = Vector2(17800, -560)
+script = ExtResource("30_door")
+target_path = NodePath("../../../Heights/Stage/Doors/KilnRoofDoor")
+label = "KILN HEIGHTS ROOF"
+opens_from_other_side = &"kiln_roof_open"
+
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreEvacNotice" type="Area2D" parent="Stage/Lore"]
@@ -1587,6 +1620,8 @@ script = ExtResource("31_lore")
 lore_id = &"high_terrace_note"
 
 [node name="SideDistrict" parent="." instance=ExtResource("35_side")]
+
+[node name="Heights" parent="." instance=ExtResource("40_heights")]
 
 [node name="Quests" type="Node2D" parent="."]
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bottle_3"
+title = "Wick's third letter"
+ward = &"cinder_ward"
+kind = 2
+set_name = "Lost memories"
+body = "'Dear Dad. It is all right if you are busy.'"
+color = Color(0.62, 0.95, 0.9, 1)

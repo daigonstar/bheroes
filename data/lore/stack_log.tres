@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"stack_log"
+title = "Furnace Shift Book"
+location = "The Cinder Stack"
+category = "Work Log"
+body = "'Archon men came about the stack again. They say the Spire will heat the ward now, for free. I asked what free costs. They wrote my name down.' M."
+accent = Color(1, 0.7, 0.4, 1)

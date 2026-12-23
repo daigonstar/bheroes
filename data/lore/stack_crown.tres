@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"stack_crown"
+title = "Scratched Into the Rim"
+location = "The Cinder Stack"
+category = "Carving"
+body = "Two names cut in the brick, one very neat and one enormous. Under them: 'R. was sick on the way down. I. told everybody.'"
+accent = Color(1, 0.6, 0.35, 1)
