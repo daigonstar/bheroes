@@ -44,7 +44,7 @@ BACKGROUND AND TECHNICAL RULES:
 
 ---
 
-## Director Shirane (`clinic_director`, 112 px, boss): done
+## Director Shirane (`clinic_director`, 76 px, boss): done
 
 Robb drew all four on 23 December 2026, and they are in the fight. To change one, save it over the sheet of the same name in `art_source/enemies/clinic_director/originals/`, then run `python3 tools/clean_director_sheets.py` and `python3 tools/pack_hero_sheets.py art_source/enemies/clinic_director/manifest.json`.
 

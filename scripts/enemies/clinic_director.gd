@@ -20,10 +20,10 @@ const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage
 
 ## Where the painted cable leaves the top of each overcharge frame, from her feet.
 ## The rest of it, up to the ceiling, is drawn here. The last frame has let go.
-const CABLE_TOP := -129.0
-const CABLE_X := {&"overcharge_windup": [17.5, 6.5, -16.5, -17.5], &"overcharge": [-19.0, -19.5, -17.0]}
+const CABLE_TOP := -86.0
+const CABLE_X := {&"overcharge_windup": [12.0, 4.5, -11.0, -12.0], &"overcharge": [-13.0, -12.5, -11.5]}
 
-@export var close_range := 58.0
+@export var close_range := 44.0
 ## How high the ceiling is over the arena, for the cable she hooks herself to.
 @export var ceiling_height := 320.0
 
@@ -38,21 +38,21 @@ var _shot_timer := 0.0
 
 var _round_1 := EnemyMove.make(&"round_1", {
 	"anim": &"baton_1", "windup": 0.46, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
-	"hitbox": Rect2(8, -100, 72, 62), "damage": 10, "knockback": Vector2(120, -40),
+	"hitbox": Rect2(5, -72, 54, 46), "damage": 10, "knockback": Vector2(120, -40),
 })
 var _round_2 := EnemyMove.make(&"round_2", {
 	"anim": &"baton_3", "windup": 0.4, "active": 0.18, "recovery": 0.75, "cooldown": 1.0,
-	"hitbox": Rect2(6, -110, 68, 84), "damage": 14, "knockback": Vector2(210, -230),
+	"hitbox": Rect2(4, -80, 52, 64), "damage": 14, "knockback": Vector2(210, -230),
 	"launches": true, "hitstop": 0.1, "shake": 3.0,
 })
 var _restrain := EnemyMove.make(&"restrain", {
 	"anim": &"shield_bash", "windup": 0.62, "active": 0.42, "recovery": 0.7, "cooldown": 1.2, "armour": true,
-	"hitbox": Rect2(4, -104, 46, 100), "damage": 13, "knockback": Vector2(300, -110),
+	"hitbox": Rect2(3, -72, 34, 70), "damage": 13, "knockback": Vector2(300, -110),
 	"lunge": 340.0, "shake": 3.0,
 })
 var _flatline := EnemyMove.make(&"flatline", {
 	"anim": &"shock_slam", "windup": 0.85, "active": 0.15, "recovery": 0.95, "cooldown": 1.3, "armour": true,
-	"hitbox": Rect2(10, -60, 70, 60), "damage": 16, "knockback": Vector2(170, -240),
+	"hitbox": Rect2(6, -46, 54, 46), "damage": 16, "knockback": Vector2(170, -240),
 	"launches": true, "hitstop": 0.12, "shake": 5.0,
 })
 var _sedate := EnemyMove.make(&"sedate", {
@@ -118,7 +118,7 @@ func _move_started(move: EnemyMove) -> void:
 	match move.id:
 		&"flatline":
 			for dir in ([-1, 1] if on_the_line else [facing]):
-				Bolt.fire(get_parent(), global_position + Vector2(dir * 40, 0), Vector2(dir * 240, 0), {
+				Bolt.fire(get_parent(), global_position + Vector2(dir * 30, 0), Vector2(dir * 240, 0), {
 					"ground": true, "size": Vector2(24, 30), "damage": 11, "life": 1.7, "color": VIOLET,
 					"knockback": Vector2(160, -220), "launches": true, "source": self, "sfx": &"shock_slam",
 				})
@@ -129,7 +129,7 @@ func _move_started(move: EnemyMove) -> void:
 			on_the_line = true
 			Sfx.play(&"overcharge")
 			GameFeel.shake(4.0, 0.4)
-			AttackFx.impact(get_parent(), global_position + Vector2(0, -70), VIOLET, 40)
+			AttackFx.impact(get_parent(), global_position + Vector2(0, -48), VIOLET, 40)
 			hooked_up.emit()
 
 
@@ -139,7 +139,7 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 		if _shot_timer <= 0.0:
 			_shot_timer = 0.2
 			_shots_left -= 1
-			var muzzle := global_position + Vector2(facing * 42, -82)
+			var muzzle := global_position + Vector2(facing * 29, -56)
 			var target := find_target()
 			var aim := Vector2(facing, 0)
 			if target:
