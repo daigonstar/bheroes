@@ -2,6 +2,7 @@ extends SceneTree
 ## Saves screenshots of a level at a few hero positions, for reviewing the 3D
 ## set without playing. Needs a real renderer (not --headless):
 ##   godot --path . --script res://tools/godot/capture_level.gd -- out_dir x,y x,y ...
+## Add a scene path after out_dir for a stage other than Cinder Ward.
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -11,7 +12,11 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out_dir := args[0] if args.size() > 0 else "user://captures"
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var level: Node = load("res://scenes/levels/cinder_ward.tscn").instantiate()
+	var scene := "res://scenes/levels/cinder_ward.tscn"
+	if args.size() > 1 and args[1].ends_with(".tscn"):
+		scene = args[1]
+		args.remove_at(1)
+	var level: Node = load(scene).instantiate()
 	root.add_child(level)
 	var hero: Node2D = level.get_node("Hero")
 	var spots := args.slice(1) if args.size() > 1 else PackedStringArray(["120,0"])

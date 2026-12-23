@@ -71,6 +71,7 @@ func _ready() -> void:
 		return
 	# Attack effects put their 3D lights here (see scripts/fx/attack_fx.gd).
 	$Set3D.add_to_group(&"set_3d")
+	add_child(SafehouseTravel.new())  # once cleared, offers the way back to the hub
 	layout = StageLayout.collect(self, px_per_metre)
 	_find_solids()
 	_setup_camera()

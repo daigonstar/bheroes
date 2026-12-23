@@ -13,6 +13,8 @@ extends Node3D
 const LIT_SHADER := preload("res://shaders/ps1_lit.gdshader")
 const NEON_SHADER := preload("res://shaders/ps1_neon.gdshader")
 const TEXTURE_DIR := "res://assets/textures/cinder_ward/"
+## Looked in first, for sets with textures of their own (the safehouse hub).
+@export_dir var own_textures := ""
 ## Tiling textures sit on the set's dark vertex colours; cards are drawn white.
 const CARD_GAIN := 2.3
 
@@ -65,7 +67,10 @@ func _material_for(name: String) -> Material:
 		return _lit
 	if _textured.has(key):
 		return _textured[key]
-	var path := TEXTURE_DIR + key.trim_prefix(mode + "_") + ".png"
+	var file := key.trim_prefix(mode + "_") + ".png"
+	var path := TEXTURE_DIR + file
+	if own_textures != "" and ResourceLoader.exists(own_textures.path_join(file)):
+		path = own_textures.path_join(file)
 	var result: Material = _neon if mode == "glow" else _lit
 	if ResourceLoader.exists(path):
 		var mat := ShaderMaterial.new()
@@ -91,8 +96,9 @@ func _make_lamp(marker: Node3D) -> void:
 		return
 	var light := OmniLight3D.new()
 	light.light_color = Color.html(parts[1])
-	light.omni_range = parts[2].to_float()
-	light.light_energy = parts[3].to_float() * light_energy_scale
+	# "3p6" means 3.6: Godot doesn't allow a "." in a node name.
+	light.omni_range = parts[2].replace("p", ".").to_float()
+	light.light_energy = parts[3].replace("p", ".").to_float() * light_energy_scale
 	light.omni_attenuation = 1.2
 	light.shadow_enabled = false
 	marker.add_child(light)

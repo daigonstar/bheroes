@@ -15,6 +15,7 @@ godot --headless --path . res://tests/smoke_test.tscn
 godot --headless --path . res://tests/moves_test.tscn
 godot --headless --path . res://tests/cinder_ward_test.tscn
 godot --headless --path . res://tests/stage_mechanics_test.tscn
+godot --headless --path . res://tests/hub_test.tscn
 godot --headless --path . res://tests/title_screen_test.tscn
 ```
 
@@ -39,6 +40,7 @@ play out with a window; the results are printed in the Output panel.
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
+| `hub_test` | the safehouse hub | every room can be walked to, the climb to the hidden crawlspace, the shop, resting, who's at home, the mission board |
 | `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up |
 
