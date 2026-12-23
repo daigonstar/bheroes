@@ -46,6 +46,9 @@ var _blocks: Array[SolidBlock] = []
 
 func _ready() -> void:
 	$Set3D.add_to_group(&"set_3d")
+	add_to_group(Saves.PLACE_GROUP)
+	Saves.take_place(Saves.HUB)
+	Saves.request()
 	layout = StageLayout.collect(self, px_per_metre)
 	_zones = layout.get("zones", [])
 	for block in $Level.get_children():
@@ -131,6 +134,25 @@ func use(s: HubStation) -> void:
 			rest()
 		HubStation.Action.TRAVEL:
 			travel(s.scene)
+		HubStation.Action.SAVE:
+			save_game()
+
+
+## Where a save made in here puts the player back.
+func save_place() -> Dictionary:
+	return {"place": Saves.HUB}
+
+
+## The terminal. The game saves by itself; this is for peace of mind.
+func save_game() -> void:
+	_open_panel()
+	if Saves.slot == 0:
+		panel.talk(["No slot is open, so nothing was saved. Start from the title screen to play with saving."], Callable(), "Terminal")
+	elif Saves.save_now():
+		Sfx.play(&"pickup")
+		panel.talk(["Progress saved in slot %d." % Saves.slot], Callable(), "Terminal")
+	else:
+		panel.talk(["Couldn't write the save. Check that the disk isn't full, then try again."], Callable(), "Terminal")
 
 
 ## Talk, then whatever comes with it: a gift, or something to read.
@@ -202,6 +224,7 @@ func _shop_rows() -> Array[Dictionary]:
 func buy(id: StringName) -> void:
 	if Party.buy(id):
 		panel.notice("Sold. %d credits left." % Party.credits)
+		Saves.request()
 
 
 func open_map() -> void:
@@ -225,6 +248,7 @@ func rest() -> void:
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.5)
 	t.tween_callback(func() -> void:
 		Party.restore_hp()
+		Saves.request()
 		Sfx.play(&"heal"))
 	t.tween_interval(0.5)
 	t.tween_property(fade, ^"modulate:a", 0.0, 0.6)

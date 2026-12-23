@@ -32,6 +32,7 @@ that step needs.
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |
+| [saving.md](saving.md) | What the game saves, what to do when you add something, and keeping old saves working after an update |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [sound-effects.md](sound-effects.md) | Every sound effect, how to replace one with your own file, and how to add new ones |
 | [music.md](music.md) | Adding your music: the track list, loops and intros, giving a zone or boss its track |
@@ -162,7 +163,5 @@ and the open pull requests before building on these:
   2D, so expect little to change for you.
 - **Sakura** borrows Renji's timings and placeholder art until her sheets are
   made.
-- **Saving, the map, the safehouse, Flame Dash gates and secrets** don't
-  exist yet. The Cinder Ward slice plan covers them.
 - **Sprite sheets for the other heroes** will be rebuilt with the expanded
   moveset. The sheet format ([art-pipeline](art-pipeline.md)) is stable.

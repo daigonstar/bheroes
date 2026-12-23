@@ -90,7 +90,7 @@ Press Up at the glowing table. The map shows every ward in `data/wards/`:
 | Gold | finished: that relay is ours, and you can go back |
 | Blue, "???" | its stage isn't in the game yet |
 
-There's no save system yet, so the gold ones reset when you quit.
+Finished missions are part of the save ([saving.md](saving.md)).
 
 **Add a mission.** In the FileSystem dock, duplicate
 `data/missions/cinder_ward.tres`, then change its id, title, briefing, scene
@@ -164,7 +164,6 @@ the top of the drawing code) have to follow if you move a wall between rooms.
 
 ## Not built yet
 
-- **Saving.** The save terminal is a prop until the game has a save system.
 - The workbench, lockers, training post and hatch are only for show.
 - The inner levels behind the locked hatch in the barracks (Lantern's lab and
   the rest), which open in Episode 7.

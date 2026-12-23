@@ -24,6 +24,7 @@ title_screen.tscn ──New Game──▶ cinder_ward.tscn
 
 Autoloads (always present, see project.godot):
   Party     the crew, who's leading, HP, XP and levels, inventory and equipment
+  Saves     the save slots, saving by itself, Continue. See saving.md
   GameFeel  hit-stop, screen shake, sparks, damage numbers
   Settings  fullscreen and volume, saved to user://settings.cfg; makes the Music and SFX buses
   Sfx       sound effects by name: Sfx.play(&"jump"). See sound-effects.md
@@ -176,7 +177,9 @@ section headers; it's the game's state in one place.
 - Signals the UI and hero listen to: `lead_changed`, `hp_changed`,
   `equipment_changed`, `item_received`, `xp_changed`, `leveled_up`.
 
-There's no save system yet; `Party.reset()` is a fresh game.
+`Party.reset()` is a fresh game. `save_state()` and `load_state()` turn all of
+this into a save and back; the `Saves` autoload does the rest. See
+[saving.md](saving.md).
 
 ## Enemies
 

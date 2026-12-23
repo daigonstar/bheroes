@@ -23,9 +23,8 @@ it needs. That's the whole system.
 | `AmbushArena` | the locked-in fight is won (**Mark Id**) |
 | `QuestGiver` | they're spoken to the first time (**Talk Mark**) |
 
-Marks last until **New Game**. They aren't written to disk yet, because the
-game has no saving. When it does, the lists to store are `keepsakes`,
-`quests_active` and `quests_done` in `scripts/heroes/party.gd`.
+Marks are saved with the game and last until **New Game**. Once players have a
+mark, don't rename it ([saving.md](saving.md)).
 
 ## What's in Cinder Ward
 

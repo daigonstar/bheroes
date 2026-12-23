@@ -4,6 +4,9 @@ extends Area2D
 ## item_id can be a piece of equipment (data/items/) or a consumable
 ## (data/consumables/); a consumable is added to your supplies instead.
 
+## Gear that a beaten enemy dropped is in this group.
+const DROPPED := &"dropped_item"
+
 @export var item_id: StringName = &""
 
 ## The world and one-way platform layers, how far down to look, and how fast drops fall.

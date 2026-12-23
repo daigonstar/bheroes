@@ -19,6 +19,7 @@ signal marked(id: StringName)
 signal quest_started(quest: QuestData)
 signal quest_advanced(quest: QuestData)
 signal quest_finished(quest: QuestData)
+signal mission_finished(id: StringName)
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
@@ -34,7 +35,8 @@ const ROSTER_PATHS := [
 ]
 
 var roster: Array[HeroData] = []
-var unlocked: Array[StringName] = [&"renji", &"sakura"]
+const STARTING_HEROES: Array[StringName] = [&"renji", &"sakura"]
+var unlocked: Array[StringName] = STARTING_HEROES.duplicate()
 var main_hero: StringName = &"renji"
 var lead: HeroData
 var _hp := {}
@@ -82,6 +84,10 @@ var quests_done: Array[StringName] = []
 ## Ids of the missions finished so far, for the city map in the hub.
 var cleared_missions: Array[StringName] = []
 
+## Ids from a save that this version of the game doesn't know, by list. They
+## wait here and go back into the next save, so nothing a player had is lost.
+var _unknown := {}
+
 
 func _ready() -> void:
 	for path in ROSTER_PATHS:
@@ -111,6 +117,13 @@ func _ready() -> void:
 	reset()
 
 
+## A brand new game: starting heroes only, Renji in the lead.
+func start_over() -> void:
+	unlocked = STARTING_HEROES.duplicate()
+	main_hero = &"renji"
+	reset()
+
+
 ## Back to a fresh party with the chosen main in the lead and starting gear.
 func reset() -> void:
 	owned.clear()
@@ -128,6 +141,7 @@ func reset() -> void:
 	quests_active.clear()
 	quests_done.clear()
 	cleared_missions.clear()
+	_unknown.clear()
 	quick_item = &"ember_tonic"
 	restore_hp()
 	lead = get_hero(main_hero)
@@ -141,6 +155,108 @@ func clear_mission(scene_path: String) -> void:
 	for m in MissionData.all():
 		if m.scene == scene_path and not cleared_missions.has(m.id):
 			cleared_missions.append(m.id)
+			mission_finished.emit(m.id)
+
+
+# --- Saving (docs/dev/saving.md) ----------------------------------------
+
+## Everything about the party that a save keeps. A new variable that should
+## last goes here and in load_state(); tests/save_test fails until it's decided.
+## Health isn't kept: loading puts everyone back on their feet.
+func save_state() -> Dictionary:
+	return {
+		"main_hero": main_hero,
+		"lead": lead.id if lead else main_hero,
+		"unlocked": unlocked.duplicate(),
+		"levels": levels.duplicate(),
+		"xp": xp.duplicate(),
+		"owned": owned + _set_aside("owned"),
+		"weapons": weapons.duplicate(),
+		"gear": gear.duplicate(),
+		"supplies": supplies.duplicate(),
+		"quick_item": quick_item,
+		"credits": credits,
+		"lore_found": lore_found + _set_aside("lore_found"),
+		"keepsakes": keepsakes.duplicate(),
+		"quests_active": quests_active + _set_aside("quests_active"),
+		"quests_done": quests_done + _set_aside("quests_done"),
+		"cleared_missions": cleared_missions.duplicate(),
+	}
+
+
+## The other way round. Anything missing (an older save) keeps its starting
+## value, so call sites never have to ask which version made the save.
+func load_state(data: Dictionary) -> void:
+	start_over()
+	for id in _ids(data, "unlocked"):
+		if not unlocked.has(id):
+			unlocked.append(id)
+	_load_numbers(data, "levels", levels)
+	_load_numbers(data, "xp", xp)
+	for id in _known(data, "owned", items):
+		if not owned.has(id):  # the starting gear is there already
+			owned.append(id)
+	lore_found = _known(data, "lore_found", lore_items)
+	keepsakes = _ids(data, "keepsakes")
+	quests_active = _known(data, "quests_active", quests)
+	quests_done = _known(data, "quests_done", quests)
+	cleared_missions = _ids(data, "cleared_missions")
+	if data.get("supplies") is Dictionary:
+		supplies.clear()
+		_load_numbers(data, "supplies", supplies)
+	credits = _whole(data.get("credits"), credits)
+	quick_item = StringName(str(data.get("quick_item", quick_item)))
+	var worn: Variant = data.get("weapons")
+	if worn is Dictionary:
+		for hero_id: String in worn:
+			equip(StringName(hero_id), &"weapon", StringName(str(worn[hero_id])))
+	worn = data.get("gear")
+	if worn is Dictionary:
+		for slot_key: String in worn:
+			equip(&"", StringName(slot_key), StringName(str(worn[slot_key])))
+	set_main(StringName(str(data.get("main_hero", main_hero))))
+	restore_hp()
+	var leader := get_hero(StringName(str(data.get("lead", main_hero))))
+	lead = leader if leader and unlocked.has(leader.id) else get_hero(main_hero)
+	lead_changed.emit(lead)
+	equipment_changed.emit()
+	consumables_changed.emit()
+
+
+func _set_aside(list: String) -> Array[StringName]:
+	var out: Array[StringName] = []
+	out.assign(_unknown.get(list, []))
+	return out
+
+
+## A list of ids from a save, each once.
+func _ids(data: Dictionary, list: String) -> Array[StringName]:
+	var out: Array[StringName] = []
+	var from: Variant = data.get(list)
+	if from is Array:
+		for id: Variant in from:
+			if id is String and not out.has(StringName(id)):
+				out.append(StringName(id))
+	return out
+
+
+## The same, but ids that aren't in the game any more are set aside.
+func _known(data: Dictionary, list: String, things: Dictionary) -> Array[StringName]:
+	var out := _ids(data, list)
+	_unknown[list] = out.filter(func(id: StringName) -> bool: return not things.has(id))
+	return out.filter(func(id: StringName) -> bool: return things.has(id))
+
+
+## JSON has no whole numbers, so 3 comes back as 3.0.
+func _whole(value: Variant, otherwise: int) -> int:
+	return maxi(int(value), 0) if value is float or value is int else otherwise
+
+
+func _load_numbers(data: Dictionary, list: String, into: Dictionary) -> void:
+	var from: Variant = data.get(list)
+	if from is Dictionary:
+		for id: String in from:
+			into[StringName(id)] = _whole(from[id], into.get(StringName(id), 0))
 
 
 func get_hero(hero_id: StringName) -> HeroData:

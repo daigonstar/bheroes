@@ -15,6 +15,7 @@ const SLOT_NAMES := {&"weapon": "Weapon", &"body": "Body", &"head": "Head", &"ac
 const PANEL := Rect2(80, 40, 480, 270)
 const ROW_H := 14.0
 const LORE_ROWS := 14
+const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
 const ICON_DIR := "res://assets/ui/ui_icons/"
 const SHOP_UI_DIR := "res://assets/ui/ui_shop_save/"
 const DISPLAY_FONT := preload("res://assets/fonts/BarlowCondensed-BoldItalic.ttf")
@@ -144,6 +145,10 @@ func _accept() -> void:
 			quest_log.open()
 			queue_redraw()
 			return
+		if slot_index == SLOTS.size() + 2:
+			Sfx.play(&"ui_accept")
+			quit_to_title()
+			return
 		Sfx.play(&"ui_accept")
 		_refresh_options()
 		column = 1
@@ -159,10 +164,23 @@ func _accept() -> void:
 		column = 0
 
 
+## Save and go back to the title screen. Continue starts from the last checkpoint.
+func quit_to_title() -> void:
+	if Saves.slot > 0 and not Saves.save_now():
+		_notice = "Couldn't save"
+		_notice_time = 4.0
+		return
+	Saves.slot = 0  # saved already
+	is_open = false
+	Engine.time_scale = 1.0
+	get_tree().paused = false
+	get_tree().change_scene_to_file(TITLE_SCENE)
+
+
 func _move(step: int) -> void:
 	Sfx.play(&"ui_move")
 	if column == 0:
-		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 2)
+		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 3)
 	elif not _options.is_empty():
 		item_index = wrapi(item_index + step, 0, _options.size())
 
@@ -299,7 +317,7 @@ func _draw_menu() -> void:
 	# Slots.
 	var top := origin.y + 30
 	for i in SLOTS.size():
-		var y := top + i * ROW_H * 1.6
+		var y := top + i * ROW_H * 1.4
 		var item := Party.equipped(lead.id, SLOTS[i])
 		var selected := i == slot_index
 		if selected:
@@ -321,7 +339,7 @@ func _draw_menu() -> void:
 			_text(Vector2(origin.x + 24, y + 7), "-", Color(0.45, 0.43, 0.55))
 
 	# Ward Lore row below equipment slots.
-	var lore_y := top + SLOTS.size() * ROW_H * 1.6
+	var lore_y := top + SLOTS.size() * ROW_H * 1.4
 	if slot_index == SLOTS.size():
 		draw_rect(Rect2(origin.x - 4, lore_y - 2, 210, 20), Color(1, 1, 1, 0.16))
 		draw_rect(Rect2(origin.x - 4, lore_y - 2, 2, 20), Color(0.35, 0.92, 1.0))
@@ -336,12 +354,23 @@ func _draw_menu() -> void:
 	_text(Vector2(origin.x + 4, quest_y - 1), "SIDE QUESTS", QuestLog.GOLD)
 	_text(Vector2(origin.x + 13, quest_y + 7), "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], Color.WHITE)
 
+	# Save and quit row at the end.
+	var quit_y := quest_y + 20.0
+	if slot_index == SLOTS.size() + 2:
+		draw_rect(Rect2(origin.x - 4, quit_y - 2, 210, 13), Color(1, 1, 1, 0.16))
+		draw_rect(Rect2(origin.x - 4, quit_y - 2, 2, 13), Color(1.0, 0.52, 0.45))
+	_text(Vector2(origin.x + 4, quit_y - 1), "SAVE AND QUIT", Color(1.0, 0.52, 0.45))
+
 	# Item list for the chosen slot.
 	var list_x := origin.x + 230
 	_text(Vector2(list_x, top - 12), "OWNED", Color(0.55, 0.53, 0.68))
 	if slot_index == SLOTS.size() + 1:
 		_text(Vector2(list_x, top), "Side quests and collectables", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "A / Enter  open", Color(0.45, 0.43, 0.55))
+	elif slot_index == SLOTS.size() + 2:
+		_text(Vector2(list_x, top), "Back to the title screen", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H), "Continue starts at your last checkpoint", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H * 2.0), "A / Enter  save and quit", Color(0.45, 0.43, 0.55))
 	elif slot_index >= SLOTS.size():
 		_text(Vector2(list_x, top), "Read notes, logs and plaques", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "A / Enter  open archive", Color(0.45, 0.43, 0.55))
