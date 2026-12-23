@@ -1012,6 +1012,16 @@ target_path = NodePath("../../../Areas/HighPlatform/Stage/Doors/StairsDown")
 label = "THE HIGH PLATFORM"
 style = "door"
 
+[node name="WardThree" type="Area2D" parent="Stage/Exits"]
+position = Vector2(2080, 0)
+script = ExtResource("wdoor")
+ward = &"ward3"
+arrive_at = ""
+sign = "WARD-3"
+prompt = "WARD-3"
+shut_lines = PackedStringArray("GUARD: Ward-3 is closed for its own good. Mind the barrier.", "RENJI: That clock's an hour behind.", "SAKURA: It's been an hour behind since we got here.")
+size = Vector2(60, 56)
+
 [node name="Decor" type="Node2D" parent="."]
 
 [node name="GardenPlace" type="Marker2D" parent="."]

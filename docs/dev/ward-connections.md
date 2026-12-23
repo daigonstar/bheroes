@@ -33,6 +33,7 @@ until their ward is built:
 | Goods line to the Foundry | Interchange, the rolled shutter |
 | Express to the East Monorail | High Platform, the residents' gates |
 | The Archon Spire | High Platform, the white gate |
+| Ward-3 | Hikari Crossing, the barrier under the stopped clock |
 | The aqueduct | the Buried River, the grate at the far end |
 
 ## Adding a way

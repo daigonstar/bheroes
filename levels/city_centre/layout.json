@@ -114,7 +114,8 @@
     {"id":"high_door","x":8400,"y":-600,"style":"door","label":"THE HIGH PLATFORM","inside":false}
   ],
   "exits": [
-    {"id":"truck_road","x":300,"y":0,"ward":"dock19"}
+    {"id":"truck_road","x":300,"y":0,"ward":"dock19"},
+    {"id":"ward_three","x":2080,"y":0,"ward":"ward3"}
   ],
   "lore": [
     {"id":"lore_ledger","lore_id":"centre_intake_ledger","x":470,"y":0},
