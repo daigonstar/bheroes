@@ -5,7 +5,8 @@ Its ending rings out over its own quiet opening, then it carries on from 5.17
 seconds (the **Loop Offset** in Godot's Import tab). To replace it, overwrite
 `assets/music/hub.ogg` and set Loop Offset back to 0.
 
-The bunker plays one track in every room, the slot called `hub`. Style for the whole game (Robb): **cyberpunk metalcore**.
+The bunker plays one track in every room, the slot called `hub`. Style for the whole game (Robb): **cyberpunk metalcore**, led by guitars, with synths
+kept to a faint background.
 
 The bunker is where the crew rests between fights, so this is the same band
 after the show: the same down-tuned guitars, played clean and quiet, with one
@@ -20,13 +21,13 @@ to the other should feel natural.
 Custom mode, newest model, **Instrumental** on. Paste this into **Styles**:
 
 ```text
-Instrumental cyberpunk metalcore, calm and moody, safehouse theme for a dark video game. 136 BPM with a half-time feel, F minor. Clean down-tuned electric guitar arpeggios with chorus and long reverb, soft palm-muted chugs far back in the mix, warm round bass, slow half-time live drums with rim clicks and brushed hats. Dusty analog synth pads, a small music-box synth melody, faint radio static, rain on metal. Tired but hopeful, late night, a warm light underground. Builds gently to one restrained heavy section with wide distorted guitars holding long chords under the same melody, no breakdown, then settles back to the opening guitar figure. Simple memorable motif, steady energy, made to loop under gameplay, clean modern mix.
+Instrumental cyberpunk metalcore, guitar-driven, calm and moody, safehouse theme for a dark video game. 136 BPM with a half-time feel, F minor. Two real electric guitars carry everything: a clean down-tuned arpeggio with chorus and long reverb, and a second guitar playing the slow, memorable lead melody with bends and light vibrato. Soft palm-muted chugs underneath, warm picked bass, slow half-time live drums with rim clicks. Tired but hopeful, late night, a warm light underground. Builds gently to one restrained heavy section where wide distorted rhythm guitars hold long chords and the lead guitar sings the same melody in harmony, no breakdown, then settles back to the opening clean guitar figure. Only a faint low drone and radio static behind the band. Steady energy, made to loop under gameplay, organic live-band mix, guitars loud and up front.
 ```
 
 Paste this into **Exclude styles** (under More Options):
 
 ```text
-vocals, screaming, choir, EDM drop, dubstep, trap, guitar solo, fade out, orchestral
+vocals, screaming, choir, synth lead, synthwave, arpeggiated synth, synth pads, EDM drop, dubstep, trap, orchestral, fade out
 ```
 
 ### Google (Lyria, in Gemini)
@@ -34,13 +35,13 @@ vocals, screaming, choir, EDM drop, dubstep, trap, guitar solo, fade out, orches
 Ask for a full-length track, not a 30-second clip:
 
 ```text
-Cyberpunk metalcore, calm and moody. Create a full-length instrumental track for the safehouse in a dark cyberpunk video game, where the heroes rest between fights. 136 BPM with a half-time feel, in F minor.
+Guitar-driven cyberpunk metalcore, calm and moody. Create a full-length instrumental track for the safehouse in a dark cyberpunk video game, where the heroes rest between fights. 136 BPM with a half-time feel, in F minor.
 
-Instruments: clean down-tuned electric guitar arpeggios with chorus and long reverb, soft palm-muted guitar chugs in the background, warm bass, slow half-time live drums with rim clicks, dusty analog synth pads, a small music-box synth melody, faint radio static and rain.
+Instruments: electric guitars lead the whole track. A clean down-tuned guitar arpeggio with chorus and long reverb, a second electric guitar playing the main melody with bends and light vibrato, soft palm-muted chugs, warm picked bass, slow half-time live drums with rim clicks. The only electronic sounds are a faint low drone and radio static, very quiet.
 
-Structure: [Intro] clean guitar alone -> [Theme A] bass, slow drums and the synth melody join -> [Theme B] pads open up, melody answers the guitar -> [Lift] wide distorted guitars hold long chords under the same melody, heavy but restrained, no breakdown -> [Theme A] back to the clean guitar figure, ending at the same energy it began with.
+Structure: [Intro] clean guitar alone -> [Theme A] bass and slow drums join, lead guitar plays the melody -> [Theme B] the two guitars answer each other -> [Lift] wide distorted guitars hold long chords, lead guitars play the melody in harmony, heavy but restrained, no breakdown -> [Theme A] back to the clean guitar figure, ending at the same energy it began with.
 
-Mood: tired but hopeful, late night, a warm light underground. Keep the ending steady with no fade out. Instrumental only, no vocals.
+Mood: tired but hopeful, late night, a warm light underground. Live-band sound with the guitars loudest in the mix. Keep the ending steady with no fade out. Instrumental only, no vocals.
 ```
 
 ## 2. `hub`: a heavier version
@@ -51,25 +52,25 @@ Make both and keep the one you like.
 ### Suno
 
 ```text
-Instrumental cyberpunk metalcore, mid-tempo groove, underground hideout theme for a dark video game. 136 BPM, F minor. Tight down-tuned palm-muted guitar riff at medium intensity, gritty distorted bass, punchy live drums with a laid-back half-time groove, pulsing analog synth arpeggio, glitchy percussion, neon synth lead doubling the guitar hook. Clean reverb guitar verses, warm gritty choruses. Confident, close-knit crew, planning the next job. Catchy riff, steady energy, short sections, made to loop under gameplay and dialogue, no big breakdown, clean modern mix with room for sound effects.
+Instrumental cyberpunk metalcore, riff-driven, mid-tempo groove, underground hideout theme for a dark video game. 136 BPM, F minor. Tight down-tuned palm-muted guitar riff at medium intensity, dual rhythm guitars panned wide, a second guitar playing a catchy lead hook with harmonised layers and pinch harmonics, gritty picked bass, punchy live drums with a laid-back half-time groove. Clean reverb guitar verses, warm gritty guitar choruses. A little glitchy percussion for the cyberpunk edge, kept low in the mix. Confident, close-knit crew, planning the next job. Steady energy, short sections, made to loop under gameplay and dialogue, no big breakdown, organic live-band mix, guitars loud and up front with room for sound effects.
 ```
 
 Exclude styles:
 
 ```text
-vocals, screaming, choir, EDM drop, dubstep, trap, long guitar solo, fade out, orchestral
+vocals, screaming, choir, synth lead, synthwave, arpeggiated synth, synth pads, EDM drop, dubstep, trap, orchestral, fade out
 ```
 
 ### Google
 
 ```text
-Cyberpunk metalcore, mid-tempo groove. Create a full-length instrumental track for a crew's underground hideout in a dark cyberpunk video game. 136 BPM, in F minor.
+Riff-driven cyberpunk metalcore, mid-tempo groove. Create a full-length instrumental track for a crew's underground hideout in a dark cyberpunk video game. 136 BPM, in F minor.
 
-Instruments: tight down-tuned palm-muted guitar riff at medium intensity, gritty bass, punchy live drums with a laid-back half-time groove, pulsing analog synth arpeggio, glitchy percussion, a neon synth lead doubling the guitar hook.
+Instruments: electric guitars lead the whole track. Tight down-tuned palm-muted riff on dual rhythm guitars, a lead guitar with a catchy harmonised hook, gritty picked bass, punchy live drums with a laid-back half-time groove. A little glitchy percussion, low in the mix, is the only electronic sound.
 
-Structure: [Intro] synth arpeggio and muted guitar -> [Riff] full band, medium intensity -> [Verse] clean reverb guitar, drums thin out -> [Riff] with the synth lead on top -> [Verse] quieter -> [Riff] ending at the same energy as the first one.
+Structure: [Intro] muted guitar alone -> [Riff] full band, medium intensity -> [Verse] clean reverb guitar, drums thin out -> [Riff] with the lead guitar hook on top -> [Verse] quieter -> [Riff] ending at the same energy as the first one.
 
-Mood: confident, close-knit, planning the next job. No big breakdown, no fade out. Instrumental only, no vocals.
+Mood: confident, close-knit, planning the next job. Live-band sound with the guitars loudest in the mix. No big breakdown, no fade out. Instrumental only, no vocals.
 ```
 
 ## Picking a take
@@ -78,6 +79,8 @@ Mood: confident, close-knit, planning the next job. No big breakdown, no fade ou
   heard for a long time, so pass on any take with a hook that nags.
 - It has to sit under talking and menus. If the drums or lead jump out, add
   "background music, soft drums" and try again.
+- If a take still comes out synth-heavy, delete the word "cyberpunk" and make it
+  again. That word tends to pull in synths, and the guitars matter more.
 - If a take is too heavy, take out "distorted guitars" first. If it isn't metal
   enough, add "metalcore" once more near the end.
 - Don't put real band names in the prompt. Describe the sound instead.
