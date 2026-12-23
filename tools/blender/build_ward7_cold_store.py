@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z  # noqa: E402
-from build_ward7 import BRIGHT, COLD, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, door_x, edge, lasers3d, place, row  # noqa: E402
+from build_ward7 import BRIGHT, COLD, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, door_x, edge, lasers3d, place, row, tall  # noqa: E402
 from build_ward7_tenement_row import solid as row_solid  # noqa: E402
 
 LAYOUT = os.path.join(ROOT, "levels", "ward7_cold_store", "layout.json")
@@ -41,7 +41,7 @@ def solid(b, s, n):
     k = s["kind"]
     if k == "floor":
         b.box(x0, x1, -0.7, BACK + 0.2, z1 - 0.12, z1, BRIGHT, "tex_abattoir_floor")
-        b.box(x0, x1, -0.7, BACK + 0.2, z0, z1 - 0.12, DIM, "tex_abattoir_tile")
+        b.box(x0, x1, -0.7, BACK + 0.2, z0, z1 - 0.12, COOL, "tex_abattoir_tile")
         row(b, ("pipe_run",), x0, x1, z1 - 1.5, -0.76)
         x = x0 + 2.5
         while x < x1:
@@ -79,9 +79,9 @@ def dress(b, layout):
     x, i = 5.0, 0
     while x < right - 5.0:
         if not (CELLS[0] - 2 < x < CELLS[1] + 9 or 28.5 < x < 38.0):
-            slab = i % 4 != 3
-            place(b, "cold_slab" if slab else "hook", x, 7.65 - (3.95 if slab else 2.2), 2.5,
-                  col=(0.42, 0.42, 0.5), flip=i % 2 == 0)
+            piece = "cold_slab" if i % 4 != 3 else "hook"
+            place(b, piece, x, 7.65 - tall(piece, 2.5), 2.5,
+                  col=(0.74, 0.68, 0.74), flip=i % 2 == 0)
         x += 1.65
         i += 1
     for x in (15.4, 23.0, 71.6, 80.0) + tuple(door_x(d, BACK, 3800.0) for d in layout.get("doors", [])):

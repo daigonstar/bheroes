@@ -177,6 +177,25 @@ game pixels. In `build_cinder_ward.py`:
 In `build_ward7.py` the helpers `place()`, `row()` and `edge()` work out the
 scale from the depth for you. Copy those for a new stage.
 
+Ward-7's pictures come from the two sheets in `art_source/ward7/`. To change
+one, save the new sheet over the old one with the same layout, then:
+
+1. Run `python tools/slice_ward7.py`, which cuts the pieces into
+   `assets/textures/ward7/` and writes their sizes to `pieces.json`.
+2. Open Godot once so it imports them. Walls, floors and containers update by
+   themselves, here and in Dock 19, which borrows some of them.
+3. If a sign or prop changed size, rebuild the set with its
+   `tools/blender/build_*.py` script.
+
+- Signs and props have finer pixels than the walls. Their entry in
+  `pieces.json` says `"density": 2`, which means one picture pixel is 1 game
+  pixel instead of 2.
+- Masts and crane beams of any length come from `mast()` and `girder()`, which
+  repeat the lattice picture instead of stretching it.
+- An open window used as a way in replaces one of the painted windows. Its spot
+  is in `OPEN_WINDOWS` in `slice_ward7.py`, so change it there if you move that
+  way in.
+
 Screenshots of the level without playing it:
 
 ```

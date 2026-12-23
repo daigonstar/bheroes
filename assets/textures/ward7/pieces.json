@@ -1,26 +1,26 @@
 {
  "roof_tar": {
   "size": [
-   192,
-   192
+   296,
+   300
   ]
  },
  "wall_rust": {
   "size": [
-   128,
-   128
+   296,
+   300
   ]
  },
  "abattoir_tile": {
   "size": [
-   128,
-   128
+   148,
+   150
   ]
  },
  "abattoir_floor": {
   "size": [
-   192,
-   96
+   296,
+   300
   ]
  },
  "sawtooth_glass": {
@@ -31,26 +31,20 @@
  },
  "container_red": {
   "size": [
-   128,
+   256,
    104
   ]
  },
  "container_teal": {
   "size": [
-   128,
+   256,
    104
   ]
  },
  "facade_brick": {
   "size": [
-   192,
-   240
-  ]
- },
- "window_open": {
-  "size": [
-   58,
-   50
+   300,
+   300
   ]
  },
  "shoji": {
@@ -67,39 +61,43 @@
  },
  "facade_slate": {
   "size": [
-   192,
-   240
+   300,
+   300
   ]
  },
  "lattice_tower": {
   "size": [
-   160,
-   160
+   138,
+   266
   ]
  },
  "lattice_girder": {
   "size": [
-   192,
-   40
-  ]
+   160,
+   55
+  ],
+  "density": 2
  },
  "hook": {
   "size": [
-   24,
-   72
-  ]
+   29,
+   132
+  ],
+  "density": 2
  },
  "cold_slab": {
   "size": [
-   48,
-   128
-  ]
+   52,
+   153
+  ],
+  "density": 2
  },
  "freezer_door": {
   "size": [
-   112,
-   120
-  ]
+   79,
+   124
+  ],
+  "density": 2
  },
  "pen_bars": {
   "size": [
@@ -109,9 +107,10 @@
  },
  "laundry": {
   "size": [
-   168,
-   68
-  ]
+   118,
+   61
+  ],
+  "density": 2
  },
  "big_dish": {
   "size": [
@@ -121,32 +120,56 @@
  },
  "sign_red_circuit": {
   "size": [
-   60,
-   184
-  ]
+   99,
+   148
+  ],
+  "density": 2
  },
  "sign_ox": {
   "size": [
-   128,
-   96
-  ]
+   114,
+   137
+  ],
+  "density": 2
  },
  "billboard_eye": {
   "size": [
-   224,
-   120
-  ]
+   159,
+   133
+  ],
+  "density": 2
  },
  "sign_arrow": {
   "size": [
-   80,
-   44
-  ]
+   84,
+   67
+  ],
+  "density": 2
  },
  "relay_screen": {
   "size": [
-   96,
-   64
+   103,
+   118
+  ],
+  "density": 2
+ },
+ "window_open_slate": {
+  "size": [
+   64,
+   62
   ]
+ },
+ "window_open_brick": {
+  "size": [
+   64,
+   62
+  ]
+ },
+ "laundry_poles": {
+  "size": [
+   139,
+   112
+  ],
+  "density": 2
  }
 }
