@@ -233,6 +233,13 @@ scipy). It finds every piece on the sheet, names it in reading order, scales
 it to game size and writes `assets/ui/<sheet>/<piece>.png`. To rename or
 resize a piece, edit the `SHEETS` table at the top of the script.
 
+A sheet with a solid magenta or green background (Nano Banana 2.1 can't make
+transparency) is fine: the slicer cuts the background away itself. The sheets
+not made yet (`ui_menu`, `ui_dialogue`, `ui_boss`, `portraits_<hero>`) already
+have entries in the table; their sizes are first guesses, tune them once the
+art arrives. For `portraits_<hero>.png` the slicer also writes the square
+face the dialogue box uses (`assets/ui/portraits_talk/<hero>.png`).
+
 Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
 `ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`. In the game today:
 

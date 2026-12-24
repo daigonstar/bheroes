@@ -1,4 +1,4 @@
-# In-game UI art: sheet prompts (Nano Banana 3)
+# In-game UI art: sheet prompts (Nano Banana 2.1 / 3)
 
 Prompts for every piece of in-game UI in the Cinder Ward slice: the HUD,
 hero portraits, the pause and equip menu, dialogue, the boss bar, the shop and
@@ -6,31 +6,43 @@ save screens, item icons, controller and keyboard glyphs, damage numbers and
 banners. Same workflow as the hero and enemy sheets
 ([enemy_sprite_prompts.md](enemy_sprite_prompts.md)).
 
-Right now the game draws all of this with plain rectangles and the default
-font (`scripts/ui/hud.gd`, `equip_menu.gd`, `boss_bar.gd`,
-`damage_number.gd`). These sheets replace that look.
+Where a sheet is still missing, the game draws that part with plain rectangles
+and the default font (`scripts/ui/boss_bar.gd`, `story_caption.gd`, the pause
+menu in `scripts/ui/menu/`). These sheets replace that look.
+
+**Solid background (Nano Banana 2.1):** the sheets still to make ask for a flat
+magenta background instead of transparency, because 2.1 can't make alpha.
+Save the PNG exactly as it comes out: `tools/slice_ui.py` cuts the background
+away (including holes inside pieces) and trims the pink rim off the edges.
+Sheets already made with a transparent background (the HUD, icons, glyphs and
+so on) are used as they are, no need to redo them. If you use Banana 3 and get
+real transparency, the same prompts work: the slicer handles both.
 
 ## Sheets done so far
 
-`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make: `ui_icons_2` (icons for the newer items and the materials), `ui_menu`, `ui_dialogue`, `ui_boss` and the per-hero dialogue portraits.
+`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make, with the solid-background prompts below: `ui_icons_2` (icons for the newer items and the materials), `ui_menu` (fitted to the rebuilt pause menu), `ui_dialogue` (fitted to the story caption box), `ui_boss` and the per-hero dialogue portraits.
 
 ## How to run them
 
 1. Paste the **Style block** first, then the sheet's **Layout block**.
-   Set the aspect ratio named under the sheet's heading.
+   Set the aspect ratio named under the sheet's heading. The two portrait
+   sheets (HUD faces, dialogue busts) swap the background line as described
+   under the Style block.
 2. Generate **`ui_hud.png` first**. For every later sheet, attach your
    finished `ui_hud.png` so the metal, bevels, palette and pixel size stay
    locked. Portrait sheets also attach the character references listed.
 3. Save the full-size PNGs in `art_source/ui/` with the file names given.
+   Leave the background as it is: no need to cut it out yourself.
 4. Check each sheet against its layout: right number of pieces, each one in
    its own cell, nothing touching. If one piece comes out wrong, regenerate
    just that piece's line with the sheet attached and paste it in an image
    editor (keep it in the same cell).
 5. Hand them back (or push them). Slicing works like the Cinder Ward tile
    sheets: the canvas is cut into the grid below, every piece is cropped to
-   its pixels, shrunk so one art pixel is one game pixel, snapped to the
-   palette and saved as `assets/ui/<sheet>/<piece>.png`. Then the HUD and
-   menus get wired to use them.
+   its pixels, scaled to its game size and saved as
+   `assets/ui/<sheet>/<piece>.png`. Then the screens get wired to use them.
+   The sizes in `tools/slice_ui.py` for the new sheets are first guesses, so
+   expect a round of tuning once the art arrives.
 
 ### How the grid works
 
@@ -50,9 +62,9 @@ plain and even, with all ornament in the corners.
 | `ui_hud.png` | 16:9 | 16 x 9 | 20 px | 320 x 180 | health, ember, XP, quick item, bench, combo |
 | `portraits_hud.png` | 4:3 | 4 x 3 | 40 px | 160 x 120 | 32 px HUD faces, 4 moods per hero |
 | `portraits_<hero>.png` | 16:9 | 4 x 2 | 128 x 144 px | 512 x 288 | dialogue busts, 8 expressions |
-| `ui_menu.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | pause, equip, options, title cursor |
-| `ui_dialogue.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | text box, name plate, comms box |
-| `ui_boss.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | boss bar, emblem, intro card |
+| `ui_menu.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | pause menu frame, tabs, item grid, slots, rows, buttons |
+| `ui_dialogue.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | caption box with face socket, name plate, comms box |
+| `ui_boss.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | boss bar, poise bar, emblem, intro card |
 | `ui_shop_save.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | shop panel, tags, save terminal |
 | `ui_icons.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | 24 px item and slot icons |
 | `ui_icons_2.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | icons for the newer items and the materials |
@@ -68,6 +80,9 @@ art, and only where a layout spells them out.
 
 ## Style block (paste at the top of every prompt)
 
+For the two portrait sheets (HUD faces, dialogue busts) replace the magenta
+background line with: `Background: one flat solid pure green (#00FF00) filling everything that is not a portrait. Never use green inside a portrait.` (Sakura's pink would clash with the magenta key.)
+
 ```text
 Create a 32-bit era 2D pixel-art game UI sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era HUDs and menus), at the largest resolution available. If a finished UI sheet from this game is attached, match its EXACT pixel size, outline weight, bevel style, metal texture, wear and colour palette.
 
@@ -80,8 +95,8 @@ LOOK:
 - Glows are hard pixel glows (one or two lighter pixel rings), never soft blur, bloom or lens flare.
 
 TECHNICAL RULES:
-- Fully transparent alpha background (0% opacity everywhere that is not a piece, no colour fill, no checkerboard drawn in). No drop shadows or glow bleeding into the empty space.
-- The canvas is an invisible grid of equal cells as given in the layout. Every piece sits centred in its cell or block of cells with a clear transparent gap all round. Nothing touches a cell border, the canvas edge or another piece. Do NOT draw grid lines.
+- Background: one flat solid pure magenta (#FF00FF) filling everything that is not a piece. No gradient, texture, noise, vignette, shadow, floor or checkerboard. Never use magenta or hot pink inside a piece. Nothing glows or fades into the background: a glow stays inside the piece's own outline, every piece edge is hard pixels against the magenta, with no soft halo.
+- The canvas is an invisible grid of equal cells as given in the layout. Every piece sits centred in its cell or block of cells with a clear magenta gap all round. Nothing touches a cell border, the canvas edge or another piece. Do NOT draw grid lines.
 - Bars, troughs, frames and panels are perfectly straight and axis-aligned with even border thickness. Shown head-on, flat, no perspective.
 - Panels marked 9-SLICE have plain, uniform sides; ornaments only in the four corners.
 - No text, letters or numbers unless the layout spells them out. When it does, spell it exactly, in bold blocky pixel capitals.
@@ -110,7 +125,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Row 5, columns 12-13 - level_badge: a tiny plate reading exactly "LV" in blocky capitals.
 - Rows 7-8, columns 1-6 - combo_plate: a slanted, forward-leaning steel plate with an orange speed-stripe along its bottom edge and an empty dark window for a number; the game writes the hit count.
 - Rows 7-8, columns 8-16 - toast_ribbon (9-SLICE): a thin horizontal notice ribbon, dark interior, steel border, small orange diamond rivets only at both ends.
-All other cells stay empty (transparent).
+All other cells stay empty background.
 ```
 
 ## 2. HUD faces: `portraits_hud.png`
@@ -118,7 +133,7 @@ All other cells stay empty (transparent).
 4:3. Grid 4 x 3. Final 160 x 120 (cells of 40 px, faces 32 x 32).
 Attach: `renji-sheets/renji_portrait_reference.png` (project files),
 `references/lodestone-beacon/games/portraits/sakura.png` and `ignis.png`,
-plus `ui_hud.png`. 
+plus `ui_hud.png`. Uses the green background line.
 
 ```text
 EXACT LAYOUT: 3 HORIZONTAL ROWS of 4 square face portraits (12 portraits), head and shoulders, facing three-quarter right, filling the square. Pixel-art portraits in the same dark gritty style, strong rim light in the character's accent colour, dark background INSIDE each square is near-black navy (#120f1f), square hard-edged crop, no frame.
@@ -133,12 +148,12 @@ For a new hero later, run the same prompt with one row.
 
 ## 3. Dialogue portraits: `portraits_<hero>.png`
 
-**Where they go now:** the dialogue box shows one square face per person, cut from the sprite sheet until there is a drawn one. Crop the first (calm) portrait to a square around the face and save it as `assets/ui/portraits_talk/<name>.png`, for example `renji.png` or `lantern.png`. Most wanted: renji, sakura, lantern, kuro, volt, ignis. The other moods wait until the box can show them.
+**Where they go now:** the dialogue box shows one square face per person, cut from the sprite sheet until there is a drawn one. Crop the first (calm) portrait to a square around the face and save it as `assets/ui/portraits_talk/<name>.png`, for example `renji.png` or `lantern.png`. Most wanted: renji, sakura, lantern, kuro, volt, ignis. The other moods wait until the box can show them. `tools/slice_ui.py` does the crop for you: save the finished sheet as `art_source/ui/portraits_<hero>.png` (for example `portraits_renji.png`) and run `python3 tools/slice_ui.py portraits_renji`. It writes all 8 busts to `assets/ui/portraits_renji/` and the calm one, cropped square, to `assets/ui/portraits_talk/renji.png`.
 
 16:9. Grid 4 x 2. Final 512 x 288 (cells 128 x 144, busts about 112 x 128).
 One sheet per character: `portraits_renji.png`, `portraits_sakura.png`, and
 later `portraits_escort_sergeant.png` and the rest. Attach that character's
-references (as for the HUD faces) and `ui_hud.png`. 
+references (as for the HUD faces) and `ui_hud.png`. Uses the green background line.
 
 ```text
 EXACT LAYOUT: 2 HORIZONTAL ROWS of 4 dialogue bust portraits (8 portraits) of ONE character: head, shoulders and upper chest, three-quarter view facing RIGHT, same scale and crop in every cell, bottom edge cut straight across. Detailed 32-bit pixel art like a late-90s visual-novel or action-game talk portrait, dark navy-black backdrop INSIDE a tall rectangle behind each bust, rim light in the character's accent colour.
@@ -155,60 +170,90 @@ Character lines to paste in:
 
 ## 4. Menus: `ui_menu.png`
 
-16:9. Grid 16 x 9. Final 640 x 360 (cells of 40 px). Used by the pause
-and equip screen, the options screen and the title menu cursor.
+16:9. Grid 16 x 9. Final 640 x 360 (cells of 40 px). Matches the pause menu
+as rebuilt in `scripts/ui/equip_menu.gd` and `scripts/ui/menu/`: one big
+frame (612 x 340) with six page tabs along the top (Gear, Inventory, Quests,
+Lore, Comms, System), and inside it a hero tab, sub-tabs, a 9 x 6 item grid, a
+details panel, equipment slot rows, list rows and plain buttons. The game
+writes every word and draws the accent colour lines, scroll bars and button
+prompts itself, so the plates stay **empty** and neutral (steel, with orange only on the
+"lit" or "selected" versions).
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
-- Rows 1-5, columns 1-8 - menu_panel (9-SLICE): a large menu window, near-black navy interior, thick bevelled gunmetal border, riveted corner plates, a thin orange neon line just inside the top border.
-- Row 1, columns 10-14 - panel_header: a header tab plate that sits on top of the window, angled ends, orange underline, empty (the game writes the title).
-- Row 2, columns 10-15 - row_highlight (9-SLICE): a selection bar for the highlighted menu row: dark translucent-looking steel with a bright orange 2-pixel bar on its left end and a faint orange scanline sheen.
-- Row 3, columns 10-15 - row_idle (9-SLICE): the same bar unlit, nearly invisible, grey.
-- Row 4, column 10 - cursor_1, row 4, column 11 - cursor_2: a chunky right-pointing arrow cursor in orange neon, two frames (frame 2 nudged one pixel right and brighter) for a blink.
-- Row 4, column 13 - stat_up: a small green up-arrow. Row 4, column 14 - stat_down: a small red down-arrow. Row 4, column 15 - stat_same: a small grey dash.
-- Row 5, columns 10-15 - divider: a thin horizontal divider line with a small rivet at each end.
-- Rows 6-7, columns 1-3 - hero_tab_on: a small tab plate with a lit orange edge (active hero tab). Rows 6-7, columns 4-6 - hero_tab_off: the same tab unlit.
-- Row 6, column 8 - scroll_up and row 7, column 8 - scroll_down: small steel triangles pointing up and down.
-- Row 6, columns 10-14 - slider_track: a thin horizontal slider trough. Row 6, column 16 - slider_knob: a small chunky steel knob with an orange notch.
-- Row 7, column 10 - toggle_off: a small square switch, unlit. Row 7, column 11 - toggle_on: the same switch lit orange with a check mark.
-- Rows 8-9, columns 1-6 - desc_panel (9-SLICE): a lower description box, slightly lighter interior than menu_panel, thin border.
-- Rows 8-9, columns 8-12 - button_plate (9-SLICE): a rectangular menu button, unlit. Rows 8-9, columns 13-16 - button_plate_lit: the same button with orange edges and a pale glow inside the border.
-All other cells stay empty (transparent).
+EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells, in 7 horizontal bands. Pieces, left to right inside each band:
+BAND 1, rows 1-3:
+- Columns 1-8 - menu_frame (9-SLICE): the whole pause-menu window, near-black navy interior, thick bevelled gunmetal border, riveted corner plates, a thin pale-grey line just inside the top border. Empty.
+- Columns 10-16 - detail_panel (9-SLICE): a details box, slightly lighter navy interior than the frame, thin steel border, small corner rivets. Empty.
+BAND 2, row 4 (four plates, each 3 cells wide and 1 cell tall, aspect about 3 to 1):
+- Columns 1-3 - tab_on: a page tab plate, lit: orange bar along the bottom edge, pale top face. Empty.
+- Columns 4-6 - tab_off: the same tab unlit, dark steel.
+- Columns 8-10 - hero_tab_on: a hero-select tab plate with a lit orange edge. Empty. Columns 11-13 - hero_tab_off: the same unlit.
+BAND 3, row 5 (four plates, each 3 cells wide and 1 cell tall):
+- Columns 1-3 - subtab_on: a slimmer sub-tab, lit with an orange underline. Columns 4-6 - subtab_off: unlit.
+- Columns 8-10 - button_plate (9-SLICE): a rectangular menu button, unlit, bevelled steel. Columns 11-13 - button_plate_lit (9-SLICE): the same button with orange edges and a pale glow just inside the border.
+BAND 4, row 6 (two long thin bars, each 6 cells wide and half a cell tall):
+- Columns 1-6 - row_highlight (9-SLICE): the selection bar for the highlighted list row: dark steel with a bright orange 2-pixel bar on its left end and a faint orange sheen.
+- Columns 8-13 - row_idle (9-SLICE): the same bar unlit, nearly invisible, dark grey.
+BAND 5, row 7:
+- Columns 1-4 - slot_row (9-SLICE): an equipment slot row, 4 cells wide and 1 cell tall: dark interior, steel border, a small empty square socket recessed at its left end for an item icon.
+- Columns 5-8 - slot_row_selected (9-SLICE): the same row lit, orange border.
+- Columns 10-15 - slider_track: a thin horizontal slider trough with end caps, empty.
+BAND 6, row 8 (seven pieces, one cell each, columns 1, 3, 5, 7, 9, 11, 13):
+- 1 item_cell: a square inventory slot with a dark recessed centre and steel border. 2 item_cell_selected: the same, orange corner brackets lit. 3 item_cell_empty: the same, dimmer, a faint diagonal scratch. 4 item_cell_equipped: the same with a small bright flag or check tab in one corner.
+- 5 slider_knob: a small chunky steel knob with an orange notch. 6 toggle_off: a small square switch, unlit. 7 toggle_on: the same lit orange with a check mark.
+BAND 7, row 9 (nine small pieces spaced evenly along the row, each about one cell, at least half a cell apart):
+- 1 cursor_1: a chunky right-pointing arrow in orange. 2 cursor_2: the same arrow nudged one pixel right and brighter (blink frame).
+- 3 stat_up: a small green up-arrow. 4 stat_down: a small red down-arrow. 5 stat_same: a small grey dash.
+- 6 scroll_up and 7 scroll_down: small steel triangles pointing up and down.
+- 8 check_off: a small empty checkbox. 9 check_on: the same with an orange check mark.
+All other cells stay empty background.
 ```
+
+If the sheet comes out with a different number of pieces, the slicer says so;
+fix the count and run it again (or regenerate just the band that went wrong,
+with the sheet attached).
 
 ## 5. Dialogue: `ui_dialogue.png`
 
-16:9. Grid 16 x 9. Final 640 x 360 (cells of 40 px). The text box runs along
-the bottom of the screen with a bust portrait beside it.
+16:9. Grid 16 x 9. Final 640 x 360 (cells of 40 px). Matches the story caption
+box in `scripts/ui/story_caption.gd`: one wide box (448 x 62) along the bottom
+of the screen with a square face socket (50 x 50) inset at its left end and the
+text to the right of it. The game draws the face, the name and the text.
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
-- Rows 1-3, columns 1-12 - dialogue_box (9-SLICE): a wide dialogue text box, near-black navy interior, bevelled gunmetal border, riveted corners, a thin orange line along the inner top edge. Empty.
-- Rows 1-4, columns 14-16 - portrait_frame: a tall rectangular frame for a talking-head portrait (the inside about 112 x 128 at final size), thick steel border, orange corner brackets, empty dark centre.
-- Row 5, columns 1-4 - name_plate: a small angled name tab that sits on the box's top-left corner, orange fill with a dark inner line, empty (the game writes the name).
-- Row 5, columns 6-9 - name_plate_enemy: the same tab in Archon cyan.
-- Row 5, column 11 - advance_1, column 12 - advance_2, column 13 - advance_3: a small down-pointing "next" arrow in orange, three frames bobbing down one pixel each.
-- Rows 6-8, columns 1-12 - comms_box (9-SLICE): a radio / comms version of the dialogue box: the same shape but with a green-black CRT interior, faint horizontal scanlines and a small signal-strength icon in the top-right corner.
-- Row 6, columns 14-16 - choice_box (9-SLICE): a small option box for a dialogue choice, unlit. Row 7, columns 14-16 - choice_box_lit: the same with orange edges.
-- Row 9, columns 1-4 - shout_burst (9-SLICE): a jagged spiky speech-burst border for shouted lines, white-hot orange edge, dark interior.
-All other cells stay empty (transparent).
+EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells, in 4 horizontal bands. Pieces:
+BAND 1, rows 1-2:
+- Columns 1-15 - dialogue_box (9-SLICE): a very wide, short dialogue text box (about 7 to 1), near-black navy interior, bevelled gunmetal border, riveted corners, a thin orange line along the inner top edge. At its LEFT end an empty square recessed face socket (as tall as the box minus its border), with its own thin steel frame; the rest of the box is empty. Keep the middle of the box plain so it can be stretched.
+BAND 2, rows 3-4:
+- Columns 1-15 - comms_box (9-SLICE): the same box for radio / comms lines: the same shape and face socket, but with a green-black CRT interior, faint horizontal scanlines and a small signal-strength icon at the right end.
+BAND 3, row 5:
+- Columns 1-3 - name_plate: a small angled name tab, orange fill with a dark inner line, 3 cells wide and 1 tall, empty. Columns 4-6 - name_plate_enemy: the same tab in Archon cyan.
+- Column 8 - advance_1, column 9 - advance_2, column 10 - advance_3: a small down-pointing "next" arrow in orange, three frames, each bobbing one pixel lower.
+BAND 4, rows 6-7:
+- Columns 1-4 - choice_box (9-SLICE): a small option box for a dialogue choice, unlit, 4 cells wide and 1 tall. Columns 5-8 - choice_box_lit (9-SLICE): the same with orange edges.
+- Columns 10-15 - shout_burst (9-SLICE): a jagged spiky speech-burst border for shouted lines, white-hot orange edge, dark interior.
+All other cells stay empty background.
 ```
 
 ## 6. Boss bar: `ui_boss.png`
 
-16:9. Grid 16 x 9. Final 640 x 360 (cells of 40 px). The bar sits
-bottom-centre in boss fights and is 300 px wide.
+16:9. Grid 16 x 9. Final 640 x 360 (cells of 40 px). Matches
+`scripts/ui/boss_bar.gd` (bottom-centre, 300 px wide, a red bar with a pale
+"recent damage" trail, phase notches along it and a thin poise bar under it)
+and the name card in `scripts/ui/boss_card.gd`. The game writes the boss name.
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
-- Row 1, columns 1-9 - boss_frame: a long, thin, ornate boss health bar frame with a heavy riveted end-cap on each side and a small red warning light on the left cap, EMPTY dark trough inside (the trough is 50 times longer than it is tall).
-- Row 2, columns 1-9 - boss_fill: the fill strip that fits that trough exactly: deep health red (#e5404d) with a 1-pixel pink-white highlight on top and evenly spaced segment notches.
-- Row 3, columns 1-9 - boss_trail: the same strip in pale cream-white (the "recent damage" trail).
-- Rows 1-2, columns 11-12 - boss_emblem: a square Archon Syndicate emblem badge: a stylised cyan hexagon with a vertical slash through it, on a dark steel plate.
-- Row 1, columns 14-16 - phase_pip_on: a small diamond pip lit red. Row 2, columns 14-16 - phase_pip_off: the same pip dark.
-- Rows 5-7, columns 1-16 - boss_card: a wide boss intro name-card banner: a long dark steel plate with diagonal hazard stripes in red and black at both ends and an empty dark centre for the boss name.
-- Rows 8-9, columns 1-6 - warning_strip (9-SLICE): a horizontal red-and-black hazard stripe strip with steel edges.
-All other cells stay empty (transparent).
+EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells, in 7 horizontal bands. Pieces:
+- Row 1, columns 2-15 - boss_frame: a long, thin, ornate boss health bar frame, about 22 times longer than it is tall, a heavy riveted end-cap on each side and a small red warning light on the left cap, with an EMPTY dark trough inside.
+- Row 2, columns 2-15 - boss_fill: the fill strip that fits that trough exactly (same length as the trough, as thin as the trough): deep health red (#e5404d) with a 1-pixel pink-white highlight on top and evenly spaced segment notches.
+- Row 3, columns 2-15 - boss_trail: the same strip in pale cream-white (the "recent damage" trail).
+- Row 4, columns 2-15 - poise_fill: a very thin strip of the same length, warm gold (#ffd14d) with a 1-pixel highlight.
+- Row 5, columns 2-15 - poise_flash: the same thin strip in near-white, for the moment the boss is staggered.
+- Rows 6-7, column 3-4 - boss_emblem: a square Archon Syndicate emblem badge: a stylised cyan hexagon with a vertical slash through it, on a dark steel plate.
+- Rows 6-7, column 8 - phase_notch: a thin vertical tick mark, pale steel with a dark edge, tall and very narrow (about 1 to 4), drawn over the bar to show where a boss phase changes.
+- Rows 6-7, columns 11-16 - warning_strip (9-SLICE): a short horizontal red-and-black hazard stripe strip with steel edges.
+- Rows 8-9, columns 1-16 - boss_card: a wide boss intro name-card banner, about 11 to 1: a long dark steel plate with diagonal hazard stripes in red and black at both ends and an empty dark centre for the boss name.
+All other cells stay empty background.
 ```
 
 ## 7. Shop and save: `ui_shop_save.png`
@@ -228,7 +273,7 @@ EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
 - Rows 5-6, columns 10-16 - saved_banner: a small notice plate reading exactly "PROGRESS SAVED" with a check mark on the left.
 - Row 8, columns 1-4 - save_spin: a small save-in-progress icon, a beacon-lamp shape with a rotating orange light, 4 frames in a row (one per cell), the light sweeping a quarter turn each frame.
 - Rows 7-9, columns 10-16 - save_terminal: a street save point for the game world, drawn in the same pixel style at sprite scale: a battered roadside beacon terminal box on a short post, a cracked screen glowing orange, cables running into the ground, 4 frames left to right in this block (screen glow pulsing: dim, half, bright, half), each frame the same size and position.
-All other cells stay empty (transparent).
+All other cells stay empty background.
 ```
 
 ## 8. Item and slot icons: `ui_icons.png`
@@ -321,9 +366,9 @@ LEVEL UP, spelled L-E-V-E-L U-P`.
 | Sheet | Replaces | Code that will use it |
 |---|---|---|
 | `ui_hud.png` + `portraits_hud.png` | plain bars, coloured square for the quick item, "TAB switch" text | `scripts/ui/hud.gd` |
-| `ui_menu.png` + `ui_icons.png` | flat panels, tinted slot icons for items without art | `scripts/ui/equip_menu.gd`, `scripts/ui/menu/`, options and title menu in `title_screen.gd` |
-| `ui_dialogue.png` + `portraits_<hero>.png` | the one line under the boss bar (`bar.say`) | a new dialogue box scene |
-| `ui_boss.png` | plain red bar and default-font name | `scripts/ui/boss_bar.gd` |
+| `ui_menu.png` + `ui_icons.png` + `ui_icons_2.png` | flat panels, tinted slot icons for items without art | `scripts/ui/equip_menu.gd` and the pages in `scripts/ui/menu/`, options and title menu in `title_screen.gd` |
+| `ui_dialogue.png` + `portraits_<hero>.png` | the plain caption box and the faces cut from sprite sheets | `scripts/ui/story_caption.gd` |
+| `ui_boss.png` | plain red bar, poise bar and name card | `scripts/ui/boss_bar.gd`, `scripts/ui/boss_card.gd` |
 | `ui_shop_save.png` | nothing yet (shop and save points are planned) | new shop and save screens |
 | `ui_glyphs.png` | text like "E use  C next" | HUD hints, menus, tutorial prompts |
 | `ui_numbers.png` | default font numbers | `scripts/ui/damage_number.gd` |
