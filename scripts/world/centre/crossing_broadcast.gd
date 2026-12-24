@@ -17,8 +17,12 @@ extends MemoryScene
 const STUDENT := "res://assets/npcs/centre_crowd_12/anims.json"
 
 
+## Once. But if the game was closed halfway through, it can be sent again.
 func usable() -> bool:
-	return super() and not Engine.is_editor_hint() and not Party.has_mark(mark_id)
+	if Engine.is_editor_hint() or not super():
+		return false
+	var level := _level as CityCentreLevel
+	return not Party.has_mark(mark_id) or (level.demo_end != null and not level.finished())
 
 
 func _process(delta: float) -> void:
