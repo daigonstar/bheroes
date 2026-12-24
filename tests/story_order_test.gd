@@ -122,14 +122,13 @@ func check_map() -> void:
 	print("The way home")
 	var menu := level.get_node("UI/EquipMenu")
 	menu.open()
-	check(menu._pages().has(&"bunker"), "the pause menu of a finished ward has the bunker")
-	menu.slot_index = menu.SLOTS.size() + menu._pages().find(&"bunker")
-	menu._accept()
+	check(menu.system.rows().has(&"bunker"), "the pause menu of a finished ward has the bunker")
+	menu.system.chosen.emit(&"bunker")
 	check(await wait_for_scene(Saves.HUB_SCENE) != null and not get_tree().paused, "and it leads there")
 	get_tree().current_scene.travel(missions[1].scene)
 	level = await wait_for_scene(missions[1].scene) as CinderWardLevel
 	check(level.boss.phase == 0, "a ward that isn't finished has its boss waiting")
-	check(not level.get_node("UI/EquipMenu")._pages().has(&"bunker"), "and no way out in the pause menu")
+	check(not level.get_node("UI/EquipMenu").system.rows().has(&"bunker"), "and no way out in the pause menu")
 
 
 func _run() -> void:

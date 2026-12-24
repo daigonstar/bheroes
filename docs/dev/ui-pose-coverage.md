@@ -17,6 +17,6 @@ Additional authored poses are used in context:
 
 The HUD uses its authored plate, HP and Ember fills, XP strip, level badge, quick slot, credit icon, bench frames, combo plate, and toast ribbon. The matching event banners are shown for parries, Aegis breaks, a full super meter, low health, hero down, level up, mission clear, and a party wipe. The footer switches between keyboard and gamepad glyphs based on the last input device.
 
-The equipment screen uses the item icons and empty-slot markers by item ID. Its wallet panel and large credit icon show the party balance.
+The gear and inventory pages use the item icons by item ID; an item without one shows its slot marker in its own colour. The menu shows glyphs for the last device used.
 
 The shop tabs, price tags, sold-out stamp, save cards, save-terminal animation, and saved banner belong to shop/save flows that are not implemented yet. The HUD portrait set also has an Ignis variant, but Ignis is not in the current playable roster. These assets remain reserved until those features or characters are added.

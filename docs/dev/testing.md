@@ -56,6 +56,7 @@ play out with a window; the results are printed in the Output panel.
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
 | `hub_test` | the bunker hub | every room can be walked to, the climb to the hidden crawlspace, the hidden room, the drinks machine, everything that can be read, the shop, resting, who's at home, no hero switching, Lantern, the city map |
 | `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
+| `inventory_test` | test room | gear belongs to one hero at a time, enemies drop the right materials, a marked cache is found once, and the pause menu driven by its buttons |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up |
 
 When a test fails, the `FAIL` line says what. Run that one test again while

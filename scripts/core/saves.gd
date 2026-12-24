@@ -17,7 +17,7 @@ signal failed
 
 ## The shape of the file. Only raise it when old files need rewriting to be
 ## understood, and add the step to _upgrade(). New things in data/ don't need it.
-const VERSION := 1
+const VERSION := 2
 const SLOTS := 3
 ## Ids that changed after players had them: {&"old_name": &"new_name"}.
 ## Loading an old save swaps them. Never take a line out.
@@ -290,6 +290,10 @@ func _upgrade(data: Dictionary) -> Dictionary:
 	if _number(data.get("version")) <= VERSION and not RENAMED.is_empty():
 		data["party"] = _rename(data["party"])
 		data["place"] = _rename(data.get("place"))
+	if _number(data.get("version")) < 2:
+		# The crew used to share one set of gear. The player's main hero keeps it on.
+		var party: Dictionary = data["party"]
+		party["gear"] = {str(party.get("main_hero", "renji")): _dict(party.get("gear"))}
 	return data
 
 

@@ -27,7 +27,7 @@ saved. Use **F5** (the title screen) to try saving.
 
 | You added | What to do |
 |---|---|
-| An item, lore entry, quest, collectable, healing item or mission in `data/` | Nothing. Pick an id you won't want to change |
+| An item, material, lore entry, quest, collectable, healing item or mission in `data/` | Nothing. Pick an id you won't want to change |
 | A lamp, switch, fight or place with a **Mark Id** | Nothing. Marks are saved |
 | A stage whose root uses `cinder_ward.gd` (or extends it) | Give it a mission in `data/missions/`. Checkpoints, side areas and the boss are then saved |
 | A checkpoint or a door to a side area | Give the node a name you'll keep. The save remembers the name, not the spot, so moving it is fine |
@@ -75,6 +75,8 @@ What happens in the odd cases:
 
 - **A save from before wards opened in order** keeps every ward it had been to,
   and all the ones before it.
+- **A save from before each hero had their own gear** (version 1) puts all of it
+  on the main hero. It also gets a Boss Core for each chapter already finished.
 - **An update that adds a chapter between two others** doesn't shut any ward
   that was open.
 - **An id the game doesn't know** is set aside and written back into the next

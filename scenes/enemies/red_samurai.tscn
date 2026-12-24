@@ -13,6 +13,7 @@ size = Vector2(28, 62)
 collision_layer = 4
 collision_mask = 33
 script = ExtResource("1_s")
+salvage = &"ash_veil_steel"
 sprite_sheet = "res://assets/enemies/red_samurai/anims.json"
 display_name = "Red Circuit samurai"
 max_hp = 75
