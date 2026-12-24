@@ -167,7 +167,11 @@ func _draw() -> void:
 		var ink := MenuPage.DIM
 		if on:
 			ink = MenuPage.ON_TAB_TEXT if plated else Color.WHITE
-		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 29), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, 16, ink)
+		# Shrink the label until it fits inside its tab (long names like INVENTORY used to spill out).
+		var size := 16
+		while size > 8 and MenuPage.DISPLAY_FONT.get_string_size(pages[i].title, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > TAB_W - 12:
+			size -= 1
+		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 28 + (16 - size) / 4), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, size, ink)
 		x += TAB_W
 	_draw_glyph("pad_rt", "X", Vector2(x + 2, 16))
 	draw_rect(Rect2(PANEL.position.x + 1, 36, PANEL.size.x - 2, 1), MenuPage.LINE)
