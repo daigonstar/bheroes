@@ -38,21 +38,11 @@ var ignis: IgnisRival
 var sakura: CrewCameo
 var volt: CrewCameo
 var fires: Array[FireJet] = []
-var scene := StoryScene.new()
 
-var _met := false
 var _props: Array[Node] = []
-## Goes up when the fight restarts, so a scene still waiting on a timer stops.
-var _take := 0
-
-
-func _ready() -> void:
-	super()
-	add_child(scene)
 
 
 func _begin_fight() -> void:
-	_take += 1
 	_renji_alone()
 	ignis = IGNIS_SCENE.instantiate() as IgnisRival
 	ignis.position = Vector2(minf(hero.global_position.x + 330.0, arena_right - 200.0), floor_y)
@@ -62,7 +52,6 @@ func _begin_fight() -> void:
 	ignis.locked_blades.connect(_on_locked)
 	ignis.had_enough.connect(_on_had_enough)
 	ignis.read_you.connect(_on_read)
-	_opening()
 
 
 ## Renji leads and fights alone until it's over.
@@ -82,23 +71,31 @@ func _with_the_crew() -> void:
 		hero.can_switch = true
 
 
-func _opening() -> void:
+func _entrance() -> void:
 	var take := _take
-	scene.hold(hero)
-	if not _met:
-		_met = true
-		_throw_loader()
-		await scene.wait(1.1)
-		if take != _take:
-			return
-		ignis.strike_pose(&"idle")
-		await scene.say(meeting)
-	else:
-		await scene.say(again)
+	await scene.perform(["@camera %d 0 0.5" % int(ignis.position.x - 90.0 - arena_left)])
 	if take != _take:
 		return
-	scene.release()
-	bar.show_boss("IGNIS", "Old fire, same scars", ignis.hp, ignis.max_hp)
+	_throw_loader()
+	await scene.wait(1.1)
+	if take != _take:
+		return
+	ignis.strike_pose(&"idle")
+	await scene.perform(["@camera %d 0 0.8" % int((ignis.position.x + hero.position.x) / 2.0 - arena_left)])
+	await scene.say(meeting)
+
+
+func _entrance_seconds() -> float:
+	return 2.4 + seconds_to_play(meeting)
+
+
+func _quick_entrance() -> void:
+	StoryCaption.say(get_tree(), again)
+
+
+func _open_fight() -> void:
+	bar.show_boss(boss_title, boss_subtitle, ignis.hp, ignis.max_hp)
+	bar.notch(PackedFloat32Array([ignis.locks_at, ignis.stops_at]))
 	bar.track(ignis)
 	ignis.frozen = false
 
@@ -331,8 +328,6 @@ func _walk_off(who: CrewCameo) -> void:
 
 
 func _clear_fight() -> void:
-	_take += 1
-	scene.release()
 	_with_the_crew()
 	if is_inside_tree():
 		_clear_shots()

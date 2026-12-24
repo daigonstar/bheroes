@@ -10,6 +10,7 @@ const CAPTAIN_SCENE := preload("res://scenes/enemies/relay_captain.tscn")
 const SAMURAI_SCENE := preload("res://scenes/enemies/red_samurai.tscn")
 const LANCE_MODEL := "res://assets/3d/ward7/kit/rail_lance.glb"
 const KURO := "res://assets/heroes/kuro/anims.json"
+const JOINS := "res://scenes/story/volt_joins.tscn"
 const VOLT := "res://assets/heroes/volt/anims.json"
 const CYAN := Color(0.35, 0.95, 1.0)
 const RED := Color(1.0, 0.35, 0.3)
@@ -21,6 +22,12 @@ const LOCK_TIME := 0.35
 ## Shots the rail-lance gets before Volt ends it.
 @export var lance_shots := 3
 @export var lance_interval := 2.6
+## Said over the captain's entrance, with stage directions (see StoryScene).
+@export var meeting := PackedStringArray([
+	"@camera 780 -30 1.5", "@wait 1.6",
+	"CAPTAIN: Scavengers. Off my roof.",
+	"@camera 420 0 0.8", "RENJI: That's an Ash-Veil stance.",
+	"@camera 700 0 0.8", "CAPTAIN: Bought and paid for. The clan wasn't using it."])
 @export_dir var texture_dir := "res://assets/textures/ward7"
 
 var captain: RelayCaptain
@@ -33,8 +40,6 @@ var _blades: Array[RedSamurai] = []
 var _lance_clock := 0.0
 var _aim := Vector2.LEFT
 var _lance_model: Node3D
-## Goes up when the fight restarts, so a scene still waiting on a timer stops.
-var _take := 0
 
 
 func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, p_wreck: CollisionObject2D = null) -> void:
@@ -55,16 +60,28 @@ func lance_point() -> Vector2:
 
 
 func _begin_fight() -> void:
-	_take += 1
 	captain = CAPTAIN_SCENE.instantiate() as RelayCaptain
 	captain.position = Vector2(arena_right - 200.0, floor_y)
 	captain.facing = -1
+	captain.frozen = true
 	get_parent().add_child(captain)
 	captain.overclocked.connect(_on_overclocked)
 	captain.defeated.connect(_on_captain_defeated)
-	bar.show_boss("RELAY CAPTAIN", "Red Circuit", captain.max_hp, captain.max_hp)
+
+
+func _entrance() -> void:
+	await scene.perform(meeting)
+
+
+func _entrance_seconds() -> float:
+	return seconds_to_play(meeting)
+
+
+func _open_fight() -> void:
+	captain.frozen = false
+	bar.show_boss(boss_title, boss_subtitle, captain.max_hp, captain.max_hp)
+	bar.notch(PackedFloat32Array([0.55, 0.25]))
 	bar.track(captain)
-	StoryCaption.say(get_tree(), ["CAPTAIN: Scavengers. Off my roof."])
 
 
 func _on_overclocked() -> void:
@@ -97,7 +114,7 @@ func _kuro_arrives() -> void:
 	var x := mark.global_position.x if mark else (arena_left + arena_right) / 2.0
 	x = clampf(x - 34.0, arena_left + 40.0, arena_right - 40.0)
 	kuro = CrewCameo.drop_in(get_parent(), KURO, Vector2(x, floor_y), 1, KURO_RIM)
-	StoryCaption.say(get_tree(), ["KURO: You're loud. Move, or get cut."])
+	StoryCaption.say(get_tree(), ["KURO: Still loud. This one's mine."])
 	while is_instance_valid(kuro) and not kuro.has_landed():
 		await get_tree().physics_frame
 	if take != _take or not is_instance_valid(kuro):
@@ -132,29 +149,58 @@ func _run_lance(delta: float) -> void:
 		return
 	if t < AIM_TIME - LOCK_TIME and hero:
 		_aim = (hero.global_position + Vector2(0, -28) - lance_point()).normalized()
-	if t >= AIM_TIME:
+	if t >= AIM_TIME - LOCK_TIME and shots_fired >= lance_shots - 1:
+		_volt_arrives()
+	elif t >= AIM_TIME:
 		_lance_clock = 0.0
 		shots_fired += 1
-		RailBeam.fire(get_parent(), lance_point(), _aim, 1200.0, null, 16)
-		if shots_fired >= lance_shots:
-			_volt_arrives()
+		RailBeam.fire(get_parent(), lance_point(), _aim, 1200.0, null, 18, RED, 0.6)
 
 
-## Volt's Plasma Beam takes the rail-lance off the mast.
+## Volt takes the rail-lance off the mast. The first time that's a scene of its
+## own (scenes/story/volt_joins.tscn), started as the last shot locks on.
 func _volt_arrives() -> void:
 	lance_alive = false
+	shots_fired = lance_shots
 	var take := _take
-	volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 70.0, floor_y), 1, CYAN)
-	StoryCaption.say(get_tree(), ["VOLT: Survival probability without intervention: 27.4 percent."])
-	while is_instance_valid(volt) and not volt.has_landed():
-		await get_tree().physics_frame
-	if take != _take or not is_instance_valid(volt):
-		return
-	volt.play(&"special")
-	await get_tree().create_timer(0.35, false).timeout
-	if take != _take or not is_instance_valid(volt):
-		return
-	var from := volt.global_position + Vector2(26, -40)
+	if Party.has_mark(&"volt_joined") or not ResourceLoader.exists(JOINS):
+		var again := Party.has_mark(&"volt_joined")
+		Party.mark(&"volt_joined")
+		volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 70.0, floor_y), 1, CYAN)
+		StoryCaption.say(get_tree(), ["VOLT: Repeating shot. Hold still." if again else "VOLT: Remain still. You are in my line of fire."])
+		while is_instance_valid(volt) and not volt.has_landed():
+			await get_tree().physics_frame
+		if take != _take or not is_instance_valid(volt):
+			return
+		volt.play(&"special")
+		await get_tree().create_timer(0.35, false).timeout
+		if take != _take or not is_instance_valid(volt):
+			return
+		_burn_lance(volt.global_position + Vector2(26, -40))
+		await get_tree().create_timer(0.8, false).timeout
+	else:
+		clear_shots()
+		var joins := (load(JOINS) as PackedScene).instantiate() as StoryScene
+		joins.position = Vector2(arena_left, floor_y)
+		get_parent().add_child(joins)
+		joins.cue.connect(func(what: StringName) -> void:
+			if what == &"beam":
+				_burn_lance(Vector2(arena_left + 96.0, floor_y - 40.0)))
+		await joins.play(hero)
+		joins.queue_free()
+		Party.mark(&"volt_joined")
+		if take != _take:
+			return
+		if _lance_model and _lance_model.visible:
+			_burn_lance(Vector2(arena_left + 96.0, floor_y - 40.0))
+		volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 70.0, floor_y), 1, CYAN)
+		volt.position.y = floor_y
+	if take == _take and is_instance_valid(volt):
+		volt.play(&"idle")
+
+
+## The Plasma Beam: the lance is gone, and the captain has to look.
+func _burn_lance(from: Vector2) -> void:
 	RailBeam.fire(get_parent(), from, (lance_point() - from).normalized(), from.distance_to(lance_point()), null, 0, CYAN)
 	AttackFx.impact(get_parent(), lance_point(), CYAN, 60)
 	Sfx.play(&"van_destroyed")
@@ -163,10 +209,6 @@ func _volt_arrives() -> void:
 		_lance_model.visible = false
 	if is_instance_valid(captain) and captain.state != Enemy.State.DEAD:
 		captain.stagger(3.0)
-	StoryCaption.say(get_tree(), ["VOLT: I am allocating myself as a tactical asset."])
-	await get_tree().create_timer(0.8, false).timeout
-	if take == _take and is_instance_valid(volt):
-		volt.play(&"idle")
 
 
 func _on_captain_defeated(_e: Node) -> void:
@@ -186,9 +228,9 @@ func _on_captain_defeated(_e: Node) -> void:
 		if _lance_model:
 			_lance_model.visible = false
 	StoryCaption.say(get_tree(), [
-		"KURO: Those enforcers were running stolen Ash-Veil reflex ware. I'm taking it back. In pieces.",
-		"RENJI: Ash-Veil. Thought Voss wiped your clan out.",
-		"KURO: He missed one.",
+		"KURO: Six of them were running stolen Ash-Veil reflex ware. Now none are.",
+		"SAKURA: You could have waited for us, you know.",
+		"KURO: I did. You're slow.",
 		"VOLT: Subject Kuro: 98.4 percent combat efficiency, 0.0 percent social cooperation. Acceptable.",
 		"KURO: Stay out of my line of fire.",
 		"VOLT: Already calculated.",
@@ -200,7 +242,6 @@ func _on_captain_defeated(_e: Node) -> void:
 
 
 func _clear_fight() -> void:
-	_take += 1
 	lance_alive = false
 	for node in [captain, kuro, volt] + _blades:
 		if is_instance_valid(node):
@@ -211,7 +252,7 @@ func _clear_fight() -> void:
 	volt = null
 	if _lance_model:
 		_lance_model.visible = true
-	StoryCaption.hush(get_tree())
+	StoryCaption.hush(get_tree(), true)
 
 
 ## Skip the fight (tests, or a save where it's done).

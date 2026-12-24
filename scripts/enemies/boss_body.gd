@@ -24,22 +24,25 @@ signal last_stand
 const POISE_HIT := 8.0
 const POISE_LAUNCHER := 16.0
 const POISE_BREAKER := 22.0
-const POISE_PARRY := 40.0
+const POISE_PARRY := 32.0
 ## A parry from further away than this (px) was a shot, not the blade.
 const PARRY_REACH := 170.0
 const LATE_SWING := 1.45
 
 @export_group("Boss")
+## Every hit this boss lands (shots and strike lines too) does this many times its
+## written damage: the one number to turn for a harder or kinder boss.
+@export var power := 2.0
 ## Share of a hit's damage armour can't take away.
 @export_range(0.0, 1.0, 0.05) var bite := 0.6
-@export var poise_max := 140.0
+@export var poise_max := 220.0
 ## How long the boss reels once its poise is gone.
 @export var poise_stagger := 2.4
 ## Seconds without being hit before the gauge fills again, and how fast.
 @export var poise_wait := 2.5
 @export var poise_refill := 45.0
 ## The opening after the last swing of a string is parried.
-@export var parry_opening := 0.6
+@export var parry_opening := 0.5
 ## Wind-ups last this much of their written time. Lower is faster.
 @export var pace := 1.0
 ## How often a wind-up is held longer.
@@ -49,7 +52,7 @@ const LATE_SWING := 1.45
 ## Share of health where the last stand starts. 0: never.
 @export_range(0.0, 1.0, 0.05) var last_stand_at := 0.25
 
-var poise := 140.0
+var poise := 220.0
 var desperate := false
 ## Added to every hit (a boss that powers up raises it).
 var extra_damage := 0
@@ -108,7 +111,7 @@ func start_move(move: EnemyMove) -> void:
 	m.windup *= speed
 	m.cooldown *= speed
 	if m.hitbox.has_area():
-		m.damage += extra_damage
+		m.damage = roundi((m.damage + extra_damage) * power)
 		if not m.unblockable and randf() < late_swings:
 			m.windup *= LATE_SWING
 	m.bite = bite

@@ -57,7 +57,6 @@ var card := BossCard.new()
 ## Goes up when the fight restarts, so a scene still waiting on a timer stops.
 var _take := 0
 var _song_time := 0.0
-var _focus := Node2D.new()
 var _walls: Array[StaticBody2D] = []
 var _old_limits := Vector2i.ZERO
 
@@ -72,8 +71,7 @@ func _ready() -> void:
 	bar.visible = false
 	layer.add_child(card)
 	add_child(scene)
-	add_child(_focus)
-	_focus.top_level = true
+	scene.by_hand = true
 
 
 ## Hook up the level's pieces. Call before the hero can reach the trigger.
@@ -96,6 +94,7 @@ func _physics_process(delta: float) -> void:
 func start_fight() -> void:
 	phase = 1
 	_take += 1
+	scene.global_position = Vector2(arena_left, floor_y)
 	_close_arena()
 	_begin_fight()
 	started.emit()
@@ -110,8 +109,6 @@ func _run_entrance() -> void:
 		_quick_entrance()
 	else:
 		introduced = true
-		hero.velocity.x = 0.0
-		hero._invulnerable = 60.0
 		scene.hold(hero)
 		_song_later(maxf(_entrance_seconds() - song_kicks_in, 0.0))
 		await _entrance()
@@ -120,7 +117,6 @@ func _run_entrance() -> void:
 		await _wait_for_kick()
 		if take != _take:
 			return
-		look_back()
 		scene.release()
 		hero._invulnerable = 0.8
 	_open_fight()
@@ -161,7 +157,6 @@ func reset_fight() -> void:
 	_take += 1
 	scene.release()
 	card.hide_name()
-	look_back()
 	if is_inside_tree():
 		StrikeLine.clear(get_tree())
 	_clear_fight()
@@ -186,7 +181,8 @@ func _begin_fight() -> void:
 
 
 ## The boss arrives and says its piece. The hero is held by `scene` for all of
-## it: await scene.say() and scene.wait(), and move the camera with look_at_x().
+## it: await scene.perform([...]). Positions in it count from the arena's left edge,
+## at floor height.
 func _entrance() -> void:
 	pass
 
@@ -213,24 +209,16 @@ func _clear_fight() -> void:
 
 # --- For scenes -------------------------------------------------------------
 
-## How long a list of lines stays up (see StoryCaption).
-static func seconds_to_say(lines: PackedStringArray) -> float:
+## About how long scene.perform() takes over a list: lines are up for as long as
+## StoryCaption shows them, "@wait" and "@camera" for the seconds they name.
+static func seconds_to_play(entries: PackedStringArray) -> float:
 	var out := 0.0
-	for line in lines:
-		out += 1.7 + line.substr(line.find(":") + 1).strip_edges().length() * 0.045
+	for entry in entries:
+		if not entry.begins_with("@"):
+			out += 2.05 + entry.substr(entry.find(":") + 1).strip_edges().length() * 0.05
+		elif entry.begins_with("@wait ") or entry.begins_with("@camera "):
+			out += entry.get_slice(" ", entry.get_slice_count(" ") - 1).to_float()
 	return out
-
-
-## Point the camera at a place in the arena until look_back().
-func look_at_point(at: Vector2) -> void:
-	if camera is GameCamera:
-		_focus.global_position = at
-		(camera as GameCamera).target = _focus
-
-
-func look_back() -> void:
-	if camera is GameCamera and (camera as GameCamera).target == _focus and is_instance_valid(hero):
-		(camera as GameCamera).target = hero
 
 
 ## Stop everyone and everything in the arena, or let them go again.

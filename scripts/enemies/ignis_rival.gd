@@ -137,7 +137,10 @@ func _think(delta: float) -> void:
 			_go(_jab)
 			_queue = [_haymaker]
 			if angry:
-				_queue = [_jab, _haymaker] if randf() < 0.5 else [_haymaker, _sweep]
+				if randf() < 0.5:
+					_queue.push_front(_jab)
+				else:
+					_queue.append(_sweep)
 	elif dx <= 260.0 and _last != &"rush" and randf() < 0.05:
 		_go(_rush)
 	elif dx > 260.0 and randf() < 0.04:

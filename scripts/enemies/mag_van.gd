@@ -22,15 +22,19 @@ extends Node2D
 ##                 the roof, or Flame Dash through it
 ##   stunned       after a ram it sits against the buffer: the dome is down
 ##   deploy        rear door drops a trooper (up to 2 at a time)
+##   grav slam     once the turret is gone: it lifts off its pods and drops, and a
+##                 shockwave runs each way. Jump it (or be on the roof)
+##   double ram    from then on it turns round and rams again, every other time
 ##   turret cut    at half health Sakura's Wave cuts the turret's rifle (story)
-##   crash         projector gone: it lurches into its final wreck position
+##   crash         projector gone: it slides back off the track against the far
+##                 wall and stays there, out of the way (wreck_depth)
 
 signal projector_destroyed
 signal turret_cut
 signal deploy_trooper(at: Vector2)
 signal hp_changed(value: int, max_value: int)
 
-enum Mode { OFF, ARRIVE, CRUISE, REV, RAM, STUNNED, CRASH, WRECK }
+enum Mode { OFF, ARRIVE, CRUISE, REV, RAM, STUNNED, CRASH, WRECK, SLAM }
 
 const VAN_SCENE := preload("res://assets/3d/cinder_ward/kit/mag_van.glb")
 ## The same truck with its grav pods dead and grounded, for the wreck.
@@ -59,10 +63,14 @@ const POD_BOTTOM := 13.0
 const BOB_HEIGHT := 0.05
 const BOB_SPEED := 3.2
 
-@export var projector_max := 90
+@export var projector_max := 380
 @export var cruise_speed := 70.0
-@export var ram_speed := 380.0
-@export var field_down_time := 4.0
+@export var ram_speed := 400.0
+@export var field_down_time := 3.4
+## Metres the wreck slides back from the track, so nothing stands in the way.
+@export var wreck_depth := 2.6
+## Share of the van's hits that armour can't take away (see HitInfo).
+@export_range(0.0, 1.0, 0.05) var bite := 0.6
 
 ## Where the van may go (its centre), set by the arena.
 var min_x := 3900.0
@@ -70,7 +78,7 @@ var max_x := 4900.0
 var mode := Mode.OFF
 ## Front faces this way (-1: left, like the wreck in the layout).
 var dir := -1
-var projector_hp := 90
+var projector_hp := 380
 var field_up := true:
 	set(value):
 		field_up = value
@@ -81,6 +89,12 @@ var model: Node3D
 var body_model: Node3D
 var set_root: Node3D
 
+## Nothing moves or shoots while a scene plays.
+var held := false
+
+var _depth := 0.0
+var _floor := 0.0
+var _slammed := false
 var _t := 0.0
 var _field_timer := 0.0
 var _rams := 0
@@ -412,6 +426,7 @@ func _place_projector() -> void:
 
 func start(from_x: float, stop_x: float, floor_y: float) -> void:
 	global_position = Vector2(from_x, floor_y)
+	_floor = floor_y
 	_arrive_x = stop_x
 	dir = -1 if stop_x < from_x else 1
 	_place_projector()
@@ -422,6 +437,7 @@ func start(from_x: float, stop_x: float, floor_y: float) -> void:
 func park_wreck(center_x: float, floor_y: float) -> void:
 	global_position = Vector2(center_x, floor_y)
 	dir = -1
+	_depth = wreck_depth
 	turret_alive = false
 	_drop_barrel(false)
 	field_up = false
@@ -447,10 +463,15 @@ func _physics_process(delta: float) -> void:
 	_aim_turret(delta)
 	if not turret_alive and mode not in [Mode.OFF, Mode.WRECK] and randf() < 0.08:
 		GameFeel.spark(get_parent(), turret_point(), Color(1, 0.7, 0.4), 2)
+	if held and mode == Mode.CRUISE:
+		_t = 0.0
+		_sync_model()
+		queue_redraw()
+		return
 	match mode:
 		Mode.ARRIVE:
 			_drive_to(_arrive_x, cruise_speed * 2.2, delta)
-			_contact_hits(16, Vector2(220, -200))
+			_contact_hits(18, Vector2(220, -200))
 			if is_equal_approx(global_position.x, _arrive_x):
 				GameFeel.shake(2.0)
 				deploy_trooper.emit(_back_point())
@@ -459,17 +480,17 @@ func _physics_process(delta: float) -> void:
 		Mode.CRUISE:
 			_drive_to(_cruise_target, cruise_speed, delta)
 			_turret_fire_tick(delta)
-			if _t > 3.2:
-				_enter(Mode.REV)
+			if _t > (3.0 if turret_alive else 1.7):
+				_enter(Mode.REV if turret_alive or _slammed else Mode.SLAM)
 		Mode.REV:
 			_headlight_flash()
-			if _t > 0.95:
+			if _t > (0.95 if turret_alive else 0.75):
 				_hit_this_ram.clear()
 				_enter(Mode.RAM)
 		Mode.RAM:
 			var end_x := min_x if dir < 0 else max_x
 			_drive_to(end_x, ram_speed, delta)
-			_contact_hits(18, Vector2(300, -260))
+			_contact_hits(24, Vector2(300, -260))
 			if is_equal_approx(global_position.x, end_x):
 				Sfx.play(&"van_impact")
 				GameFeel.shake(5.0, 0.35)
@@ -482,15 +503,24 @@ func _physics_process(delta: float) -> void:
 		Mode.STUNNED:
 			if int(_t * 10.0) % 3 == 0:
 				GameFeel.spark(get_parent(), global_position + Vector2(randf_range(-80, 80), -HEIGHT), Color(0.6, 0.9, 1), 2)
-			if _t > 2.2:
+			if not turret_alive and _rams % 2 == 1:
+				# Straight back the other way, the dome only down for a moment.
+				if _t > 0.9:
+					dir = -dir
+					_enter(Mode.REV)
+			elif _t > 2.2:
+				_slammed = false
 				dir = -dir  # turn around on the rail for the next pass
 				_place_projector()
 				if _rams % 2 == 0:
 					deploy_trooper.emit(_back_point())
 				_enter(Mode.CRUISE)
+		Mode.SLAM:
+			_grav_slam(delta)
 		Mode.CRASH:
 			var k := clampf(_t / 1.4, 0.0, 1.0)
 			global_position = _crash_from.lerp(_crash_to, 1.0 - pow(1.0 - k, 2.0))
+			_depth = wreck_depth * smoothstep(0.15, 1.0, k)
 			if int(_t * 20.0) % 2 == 0:
 				GameFeel.spark(get_parent(), global_position + Vector2(randf_range(-80, 80), -randf_range(0, HEIGHT)), Color(1, 0.6, 0.2), 3)
 			if k >= 1.0:
@@ -521,6 +551,31 @@ func _enter(m: Mode) -> void:
 			_place_projector()
 
 
+## Up off the pods, a beat in the air, and down.
+func _grav_slam(delta: float) -> void:
+	if _t < 0.8:
+		global_position.y = _floor - 46.0 * ease(_t / 0.8, 0.4)
+		if int(_t * 12.0) % 3 == 0:
+			GameFeel.shake(1.0, 0.05)
+	elif _t < 1.05:
+		pass
+	elif global_position.y < _floor:
+		_hit_this_ram.clear()
+		global_position.y = minf(global_position.y + 620.0 * delta, _floor)
+		if global_position.y >= _floor:
+			_slammed = true
+			_contact_hits(22, Vector2(200, -240))
+			Sfx.play(&"van_impact")
+			GameFeel.shake(6.0, 0.35)
+			for side in [-1, 1]:
+				Bolt.fire(get_parent(), Vector2(global_position.x + side * (LENGTH / 2.0 + 10.0), _floor), Vector2(side * 260.0, 0), {
+					"ground": true, "size": Vector2(26, 32), "damage": 15, "life": 3.0, "color": Color(0.45, 0.97, 1.0),
+					"knockback": Vector2(160, -220), "launches": true, "bite": bite, "sfx": &"shock_slam" if side == 1 else &"",
+				})
+	elif _t > 1.7:
+		_enter(Mode.CRUISE)
+
+
 func _drive_to(x: float, speed: float, delta: float) -> void:
 	global_position.x = move_toward(global_position.x, x, speed * delta)
 
@@ -542,6 +597,7 @@ func _contact_hits(damage: int, knock: Vector2) -> void:
 		_hit_this_ram.append(box)
 		var hit := HitInfo.new()
 		hit.damage = damage
+		hit.bite = bite
 		hit.knockback = Vector2(knock.x * dir, knock.y)
 		hit.launches = true
 		hit.hitstun = 0.5
@@ -560,7 +616,7 @@ func _turret_fire_tick(delta: float) -> void:
 	_shot_timer -= delta
 	var t := _target()
 	if _shot_timer <= 0.0 and t:
-		_shot_timer = 2.4
+		_shot_timer = 1.9
 		for i in 3:
 			_fire_turret_shot.call_deferred(t, i * 0.18)
 
@@ -572,7 +628,7 @@ func _fire_turret_shot(t: Node2D, delay: float) -> void:
 		return
 	var muzzle := muzzle_point()
 	var aim := (t.global_position + Vector2(0, -26) - muzzle).normalized()
-	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 6, "color": Color(1, 0.4, 0.35), "sfx": &"turret_fire"})
+	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 9, "bite": bite, "color": Color(1, 0.4, 0.35), "sfx": &"turret_fire"})
 	_muzzle_time = 0.12
 
 
@@ -596,6 +652,12 @@ func cut_turret() -> void:
 	AttackFx.impact(get_parent(), at, Color(1, 0.55, 0.8), 40)
 	GameFeel.shake(2.5)
 	turret_cut.emit()
+
+
+## Already without its turret (the fight starts again after Sakura's arrival).
+func start_without_turret() -> void:
+	turret_alive = false
+	_drop_barrel(false)
 
 
 func take_hit(hit: HitInfo) -> bool:
@@ -639,7 +701,7 @@ func _destroyed() -> void:
 ## Lurch into the wreck position (centre x, facing left) and stop for good.
 func crash_to(center_x: float) -> void:
 	_crash_from = global_position
-	_crash_to = Vector2(center_x, global_position.y)
+	_crash_to = Vector2(center_x, _floor)
 	dir = -1
 	_place_projector()
 	Sfx.play(&"van_crash")
@@ -674,7 +736,7 @@ func _sync_model() -> void:
 		return
 	# The kit van's front is at its local x = 0 and it runs +x for 4.5 m.
 	var front_x := global_position.x + dir * LENGTH / 2.0
-	model.position = Vector3(front_x / PX_PER_M, -global_position.y / PX_PER_M, 0.0)
+	model.position = Vector3(front_x / PX_PER_M, -global_position.y / PX_PER_M, -_depth)
 	model.rotation = Vector3(0.0, 0.0 if dir < 0 else PI, 0.0)
 	if mode == Mode.WRECK or mode == Mode.CRASH:
 		model.rotation.z = deg_to_rad(-2.0)

@@ -941,6 +941,9 @@ position = Vector2(7220, 200)
 
 [node name="ChoirTrap" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 15.3
+boss_title = "THE ARCH-CANTOR"
+boss_subtitle = "Glass Choir"
 mark_id = &"metro_choir_broken"
 meeting = PackedStringArray("VOLT: Wait. Thermal spike behind the altar. It's a trap.", "SAKURA: The doors. Renji, the doors!", "CANTOR: You carry so much, all of you. It must be heavy. Put it down here.", "RENJI: We came for the drive.", "CANTOR: Give the memory. Keep the shell.", "RENJI: No.")
 again = PackedStringArray("CANTOR: You came back. They always come back. They never know why.")

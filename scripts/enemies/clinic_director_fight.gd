@@ -20,6 +20,12 @@ const AIM_TIME := 0.95
 @export var reconnect_time := 13.0
 @export var reconnect_time_2 := 10.0
 @export var strike_interval := 2.8
+## Said over her entrance, with stage directions (see StoryScene).
+@export var meeting := PackedStringArray([
+	"@camera 650 0 1.8", "@wait 1.2",
+	"SHIRANE: You are in a recovery ward. Lower your voices.",
+	"@camera 450 -60 1.4", "RENJI: Leave the cradles alone. It's the lines over them that feed her.",
+	"@camera 300 0 1.0", "SAKURA: Three of them. Cut them all."])
 
 var director: ClinicDirector
 var couplings: Array[LineCoupling] = []
@@ -27,17 +33,17 @@ var couplings: Array[LineCoupling] = []
 var _orderlies: Array[Enemy] = []
 var _reconnect := 0.0
 var _strike_clock := 0.0
-var _strikes: Array[float] = []  # where this round's strikes land
+var _pattern := -1
 var _hinted := false
-var _take := 0
 
 
 func _begin_fight() -> void:
-	_take += 1
 	_hinted = false
+	_pattern = -1
 	director = DIRECTOR_SCENE.instantiate() as ClinicDirector
 	director.position = Vector2(arena_right - 190.0, floor_y)
 	director.facing = -1
+	director.frozen = true
 	director.ceiling_height = ceiling_height
 	get_parent().add_child(director)
 	director.hooked_up.connect(_on_hooked_up)
@@ -50,13 +56,21 @@ func _begin_fight() -> void:
 		get_parent().add_child(c)
 		couplings.append(c)
 	director.set_fed(true)
-	bar.show_boss("DIRECTOR SHIRANE", "Cure Clinic", director.max_hp, director.max_hp)
+
+
+func _entrance() -> void:
+	await scene.perform(meeting)
+
+
+func _entrance_seconds() -> float:
+	return seconds_to_play(meeting)
+
+
+func _open_fight() -> void:
+	director.frozen = false
+	bar.show_boss(boss_title, boss_subtitle, director.max_hp, director.max_hp)
+	bar.notch(PackedFloat32Array([0.5, 0.25]))
 	bar.track(director)
-	StoryCaption.say(get_tree(), [
-		"SHIRANE: You are in a recovery ward. Lower your voices.",
-		"RENJI: Leave the cradles alone. It's the lines over them that feed her.",
-		"SAKURA: Three of them. Cut them all.",
-	])
 
 
 func whole_lines() -> int:
@@ -114,30 +128,44 @@ func _physics_process(delta: float) -> void:
 			_hook_up_lines()
 	if phase == 2:
 		_run_strikes(delta)
-	queue_redraw()
 
 
-## Three threads come down: one where the hero is, one to each side. Stand between them.
+## Violet threads show where the ceiling is about to strike. Three patterns take
+## turns: one on the hero and one each side (stand between them), a comb across
+## the ward (find a gap), and a sweep from wall to wall (roll through it). In her
+## last stand they come sooner.
 func _run_strikes(delta: float) -> void:
 	_strike_clock += delta
-	if _strikes.is_empty():
-		if _strike_clock >= strike_interval and hero:
-			_strike_clock = 0.0
+	if _strike_clock < strike_interval * (0.75 if director.desperate else 1.0) or hero == null:
+		return
+	_strike_clock = 0.0
+	_pattern = (_pattern + 1) % (3 if director.desperate else 2)
+	match _pattern:
+		0:
 			for dx: float in [-130.0, 0.0, 130.0]:
-				var x := hero.global_position.x + dx
-				if x > arena_left + 20.0 and x < arena_right - 20.0:
-					_strikes.append(x)
-	elif _strike_clock >= AIM_TIME:
-		_strike_clock = 0.0
-		for x in _strikes:
-			RailBeam.fire(get_parent(), Vector2(x, floor_y - ceiling_height + 4.0), Vector2.DOWN, ceiling_height, null, 12, VIOLET)
-		_strikes.clear()
+				_strike(hero.global_position.x + dx, AIM_TIME)
+		1:
+			var x := arena_left + 40.0 + randf() * 60.0
+			while x < arena_right - 20.0:
+				_strike(x, AIM_TIME + 0.15)
+				x += 118.0
+		2:
+			var from_left := hero.global_position.x > (arena_left + arena_right) / 2.0
+			for i in 9:
+				var at := (i + 0.5) / 9.0
+				_strike(lerpf(arena_left, arena_right, at if from_left else 1.0 - at), 0.8 + i * 0.16)
+			_strike_clock = -1.4
+
+
+func _strike(x: float, after: float) -> void:
+	if x > arena_left + 20.0 and x < arena_right - 20.0:
+		StrikeLine.warn(get_parent(), Vector2(x, floor_y - ceiling_height + 4.0), Vector2.DOWN, ceiling_height,
+			{"wait": after, "damage": 15, "bite": 0.6, "color": VIOLET, "source": director})
 
 
 func _on_director_defeated(_e: Node) -> void:
 	phase = 3
-	_strikes.clear()
-	queue_redraw()
+	StrikeLine.clear(get_tree())
 	bar.say("WARD ZERO UNGUARDED")
 	for c in couplings:
 		c.whole = false
@@ -160,28 +188,16 @@ func _on_director_defeated(_e: Node) -> void:
 
 
 func _clear_fight() -> void:
-	_take += 1
 	for node in [director] + _orderlies + couplings:
 		if is_instance_valid(node):
 			node.queue_free()
 	_orderlies.clear()
 	couplings.clear()
-	_strikes.clear()
 	director = null
-	StoryCaption.hush(get_tree())
-	queue_redraw()
+	StoryCaption.hush(get_tree(), true)
 
 
 ## Skip the fight (tests, or a save where it's done).
 func mark_beaten() -> void:
 	reset_fight()
 	phase = 3
-
-
-func _draw() -> void:
-	var t := _strike_clock / AIM_TIME
-	for x in _strikes:
-		var top := Vector2(x, floor_y - ceiling_height) - global_position
-		var end := Vector2(x, floor_y) - global_position
-		draw_line(top, end, Color(VIOLET, 0.35 + 0.6 * t), 1.0 if t < 0.7 else 3.0)
-		draw_rect(Rect2(end + Vector2(-14, -2), Vector2(28, 2)), Color(VIOLET, 0.9))

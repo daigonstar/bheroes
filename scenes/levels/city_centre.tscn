@@ -1204,6 +1204,9 @@ rifle = true
 
 [node name="DirectorFight" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 19.2
+boss_title = "DIRECTOR SHIRANE"
+boss_subtitle = "Cure Clinic"
 
 [node name="Items" type="Node2D" parent="."]
 

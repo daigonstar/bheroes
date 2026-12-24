@@ -1277,6 +1277,9 @@ anim = &"idle_b"
 
 [node name="ArchonEscort" type="Node2D" parent="."]
 script = ExtResource("24_boss")
+song_kicks_in = 10.0
+boss_title = "ARCHON ESCORT"
+boss_subtitle = "Mag-van, Aegis projector"
 
 [node name="Items" type="Node2D" parent="."]
 

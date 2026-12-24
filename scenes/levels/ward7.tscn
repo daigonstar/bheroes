@@ -961,6 +961,9 @@ anim = &"idle"
 [node name="RelayCaptainFight" type="Node2D" parent="."]
 position = Vector2(0, 0)
 script = ExtResource("fight")
+song_kicks_in = 16.6
+boss_title = "RELAY CAPTAIN"
+boss_subtitle = "Red Circuit"
 
 [node name="Items" type="Node2D" parent="."]
 

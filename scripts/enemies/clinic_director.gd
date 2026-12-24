@@ -93,7 +93,9 @@ func _think(delta: float) -> void:
 		pick = _flatline
 	_last_pick = pick.id
 	if pick == _round_1:
-		_queue = [_round_3, _round_2] if on_the_line else [_round_2]
+		_queue = [_round_2]
+		if on_the_line:
+			_queue.push_front(_round_3)
 	elif pick == _flatline and on_the_line and randf() < 0.5:
 		_queue = [_restrain]
 	start_move(pick)

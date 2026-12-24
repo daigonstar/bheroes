@@ -57,7 +57,10 @@ func _physics_process(delta: float) -> void:
 		hit.hitstun = hitstun
 		hit.launches = launches
 		hit.ember_drain = ember_drain
-		hit.bite = maxf(bite, (source as BossBody).bite if is_instance_valid(source) and source is BossBody else 0.0)
+		hit.bite = bite
+		if is_instance_valid(source) and source is BossBody:
+			hit.bite = maxf(bite, (source as BossBody).bite)
+			hit.damage = roundi(damage * (source as BossBody).power)
 		hit.hitstop = 0.05
 		hit.shake = 1.5
 		hit.facing = dir

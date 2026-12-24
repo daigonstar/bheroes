@@ -104,7 +104,9 @@ func _think(delta: float) -> void:
 			_queue.append(_cleave if randf() < 0.5 else _draw_cut)
 	elif pick == _draw_cut and is_overclocked:
 		pick = _draw_again
-		_queue = [_draw_again, _draw_cut] if randf() < 0.5 else [_draw_cut]
+		_queue = [_draw_cut]
+		if randf() < 0.5:
+			_queue.push_front(_draw_again)
 	start_move(pick)
 
 

@@ -979,6 +979,9 @@ aegis_max = 24
 
 [node name="IgnisDuel" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 13.2
+boss_title = "IGNIS"
+boss_subtitle = "Old fire, same scars"
 mark_id = &"dock19_manifest"
 lore_id = &"dock19_manifest"
 drop_item = &"slag_wraps"

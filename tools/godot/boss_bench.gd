@@ -40,6 +40,10 @@ var _will_defend := false
 var _guard_left := 0.0
 var _tap_clock := 0.0
 var _bolts := {}
+var _dealt := {}
+var _blows := {}
+var _spent := {}
+var _boss_hp := -1
 
 
 func _ready() -> void:
@@ -62,6 +66,8 @@ func _run() -> void:
 
 func _one(who: String, round_no: int) -> void:
 	Party.start_over()
+	if who != "escort":
+		Party.join(&"sakura")
 	var kit: Array = KIT[who]
 	for h in Party.roster:
 		Party.levels[h.id] = kit[0]
@@ -109,6 +115,7 @@ func _one(who: String, round_no: int) -> void:
 		Engine.time_scale = 1.0
 		_clock += 1.0 / 60.0
 		_drive(1.0 / 60.0)
+		_tally()
 	var used := 0
 	for id: StringName in start:
 		used += int(start[id]) - int(Party.supplies.get(id, 0))
@@ -116,15 +123,34 @@ func _one(who: String, round_no: int) -> void:
 	var left := ""
 	if _fight.phase != 3:
 		left = "  boss at %d%% in phase %d" % [100 * _fight.bar.value / maxi(_fight.bar.max_value, 1), _fight.phase]
-	print("%s %s #%d: %s after %ds, hit %d times for %d, %d heroes standing, %d items used%s" % [
+	print("%s %s #%d: %s after %ds, hit %d times for %d, %d heroes standing (%d HP each), %d items used%s" % [
 		who, "masher" if masher else "player %.2f" % skill, round_no + 1,
-		"WON" if _fight.phase == 3 else ("LOST" if _lost else "TIMED OUT"), int(_clock), hurt[0], taken[0], standing, used, left])
+		"WON" if _fight.phase == 3 else ("LOST" if _lost else "TIMED OUT"), int(_clock), hurt[0], taken[0], standing, Party.max_hp_of(&"renji"), used, left])
+	print("    seconds / hits / damage by boss state: ", ", ".join(_spent.keys().map(func(k: String) -> String:
+		return "%s %.0f/%d/%d" % [k, _spent[k] / 60.0, _blows.get(k, 0), _dealt.get(k, 0)])))
+	_dealt.clear()
+	_blows.clear()
+	_spent.clear()
+	_boss_hp = -1
 	Party.hp_changed.disconnect(count)
 	input.axis = 0.0
 	input.held.clear()
 	level.queue_free()
 	for i in 5:
 		await get_tree().physics_frame
+
+
+## What the boss was doing when it lost health.
+func _tally() -> void:
+	var boss := _fight.bar._tracked
+	if not is_instance_valid(boss):
+		return
+	var doing: String = Enemy.State.keys()[boss.state]
+	_spent[doing] = _spent.get(doing, 0) + 1
+	if _boss_hp > boss.hp:
+		_dealt[doing] = _dealt.get(doing, 0) + _boss_hp - boss.hp
+		_blows[doing] = _blows.get(doing, 0) + 1
+	_boss_hp = boss.hp
 
 
 # ------------------------------------------------------------------ the bots
