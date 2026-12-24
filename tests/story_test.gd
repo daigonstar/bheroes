@@ -1,0 +1,122 @@
+extends Node
+## Everything anybody says: it fits the caption box, the stage directions make
+## sense, and nobody talks before they have joined. Then a few scenes are played
+## for real. (Voices: docs/story/voices.md. Scenes: docs/dev/cutscenes.md.)
+
+const DIRS := ["res://scenes/levels", "res://scenes/areas", "res://scenes/hub", "res://scenes/story"]
+const VERBS := {"cast": 3, "walk": 3, "act": 3, "face": 3, "drop": 3, "leap": 5, "fly": 5, "gone": 2, "clear": 1,
+	"camera": 2, "fade": 2, "hero": 2, "hide": 2, "wait": 2, "cue": 2, "sound": 2, "music": 2, "shake": 2, "mark": 2, "join": 2}
+## Everyone here is Renji alone: Cinder Ward can be walked before Sakura joins.
+const ALONE := ["res://scenes/levels/cinder_ward.tscn", "res://scenes/levels/cinder_side.tscn", "res://scenes/areas/cinder_heights.tscn"]
+
+var failures := 0
+var lines_read := 0
+
+
+func check(ok: bool, what: String) -> void:
+	if not ok:
+		failures += 1
+		print("  FAIL  ", what)
+
+
+func _ready() -> void:
+	for dir: String in DIRS:
+		for file in ResourceLoader.list_directory(dir):
+			if file.ends_with(".tscn"):
+				_read(dir.path_join(file))
+	check(lines_read > 1000, "there is talk to read (%d lines)" % lines_read)
+	check(not StoryCaption.fits("RENJI: " + "wide words ".repeat(18)), "a line that is too long is noticed")
+	_crew()
+	await _stage()
+	print("story_test: %s" % ("all good" if failures == 0 else "%d failed" % failures))
+	get_tree().quit(1 if failures else 0)
+
+
+## Reads every list of lines in a scene without starting the scene.
+func _read(path: String) -> void:
+	var state := (load(path) as PackedScene).get_state()
+	for i in state.get_node_count():
+		for p in state.get_node_property_count(i):
+			var value: Variant = state.get_node_property_value(i, p)
+			if value is PackedStringArray:
+				var where := "%s %s.%s" % [path.get_file(), state.get_node_name(i), state.get_node_property_name(i, p)]
+				_check_lines(where, value, path in ALONE and state.get_node_property_name(i, p) == &"offer")
+
+
+func _check_lines(where: String, lines: PackedStringArray, alone: bool) -> void:
+	var talk := false
+	for line in lines:
+		if line.begins_with("@"):
+			_check_direction(where, line, lines)
+			continue
+		var who := StoryCaption.speaker_of(line)
+		if who == "" or who != who.to_upper():
+			continue  # not talk: texture folders and the like
+		talk = true
+		lines_read += 1
+		for version in line.split(" | "):
+			check(StoryCaption.speaker_of(version) != "", "%s: every version of a line has a name: %s" % [where, line])
+			check(StoryCaption.fits(version), "%s fits the box: %s" % [where, version])
+	if talk and alone:
+		Party.start_over()
+		check(StoryCaption.for_crew(lines).size() > 1, "%s still makes sense with Renji alone" % where)
+
+
+func _check_direction(where: String, line: String, lines: PackedStringArray) -> void:
+	var w := line.substr(1).split(" ", false)
+	var verb := w[0].trim_suffix("+")
+	check(VERBS.has(verb), "%s: there is a direction called @%s" % [where, verb])
+	check(w.size() >= VERBS.get(verb, 1), "%s: %s says enough" % [where, line])
+	if verb == "cast":
+		check(w.size() < 3 or StoryScene.sheet_path(w[2]) != "", "%s: there is a sheet for %s" % [where, line])
+	elif verb in ["walk", "act", "face", "drop", "leap", "fly", "gone"]:
+		var there := false
+		for other in lines:
+			if other == line:
+				break
+			there = there or other.begins_with("@cast %s " % w[1])
+		check(there, "%s: %s is on stage before %s" % [where, w[1], line])
+	elif verb == "sound":
+		check(Sfx.EVENTS.has(StringName(w[1])), "%s: there is a sound called %s" % [where, w[1]])
+
+
+func _crew() -> void:
+	Party.start_over()
+	var lines := PackedStringArray(["SAKURA: Who's that? | RENJI: Somebody's there.", "SAKURA: Hello!", "KURO (COMM): No.", "RENJI: Right."])
+	check(StoryCaption.for_crew(lines) == PackedStringArray(["RENJI: Somebody's there.", "RENJI: Right."]), "only Renji talks at the start")
+	Party.join(&"sakura")
+	Party.mark(&"kuro_joined")
+	check(StoryCaption.for_crew(lines).size() == 4, "everyone who joined talks")
+	Party.start_over()
+
+
+## Both arrivals, watched and skipped.
+func _stage() -> void:
+	StoryScene.openings = false
+	var level: Node = load("res://scenes/levels/cinder_ward.tscn").instantiate()
+	add_child(level)
+	for i in 10:
+		await get_tree().process_frame
+	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
+	for skip: bool in [false, true]:
+		for id: String in ["sakura_joins", "volt_joins"]:
+			var scene: StoryScene = load("res://scenes/story/%s.tscn" % id).instantiate()
+			scene.position = hero.global_position
+			level.add_child(scene)
+			var cues: Array[StringName] = []
+			scene.cue.connect(func(what: StringName) -> void: cues.append(what))
+			Engine.time_scale = 12.0
+			if skip:
+				scene.set_deferred(&"skipped", true)
+			await scene.play(hero)
+			Engine.time_scale = 1.0
+			check(cues.size() == 1, "%s gives its cue (skipped: %s)" % [id, skip])
+			check(hero.visible and hero.input != null and not scene.playing, "%s hands the hero back (skipped: %s)" % [id, skip])
+			scene.queue_free()
+			await get_tree().process_frame
+	check(Party.unlocked.has(&"sakura") and Party.has_mark(&"volt_joined"), "both are in the crew")
+	level.queue_free()
+	Sfx.stop_all()
+	Music.stop()
+	for i in 20:
+		await get_tree().process_frame

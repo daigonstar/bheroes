@@ -103,6 +103,9 @@ func _same_layout(a: Dictionary, b: Dictionary) -> bool:
 
 func _run() -> void:
 	Party.reset()
+	# These would hold the hero still in the middle of the test.
+	Party.mark(&"cinder_tunnel_talk")
+	Party.mark(&"cinder_relay_talk")
 	level = load("res://scenes/levels/cinder_ward.tscn").instantiate()
 	add_child(level)
 	hero = level.hero

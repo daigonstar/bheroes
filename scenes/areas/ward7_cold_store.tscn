@@ -337,10 +337,10 @@ style = "meat_rail"
 position = Vector2(1590, 0)
 script = ExtResource("giver")
 quest_id = &"ward7_four_names"
-offer = PackedStringArray("MINA: Quiet, please. They startle if you run.", "MINA: I cooked for this place. When the trucks changed, I stayed to keep the heaters on.", "MINA: Four of them had names. Somebody chalked them upstairs. The wristbands got thrown around down here. Bring me those and I can call them properly.")
-remind = PackedStringArray("MINA: Four bands. White plastic, somebody's handwriting.")
-finish = PackedStringArray("MINA: Aiko. Benno. Tariq. Little Suze.", "WOMAN: ...Aiko. That is me. Who has my shoes?", "MINA: I do, love. I kept everybody's shoes.")
-after = PackedStringArray("MINA: One woke. So three more can. I have time.")
+offer = PackedStringArray("MINA: Shh. Please. They startle if you run.", "MINA: I was the cook here. Then the trucks changed, and somebody had to stay and mind the heaters. Didn't they, my loves?", "MINA: Four of them have names. The bands got thrown about when the soldiers came. If I had the bands, I could call them properly.")
+remind = PackedStringArray("MINA: Four bands. White plastic. Somebody wrote on them by hand, very neat. Tiptoe, please.")
+finish = PackedStringArray("MINA: Aiko. Benno. Tariq. Little Suze. Good evening, all of you. There we are.", "WOMAN: ...Aiko. That's me. Who's got my shoes?", "MINA: I have, love. I've got everybody's shoes.")
+after = PackedStringArray("MINA: One's woken up. So I'm warming the milk for three more. Shh.")
 hollow = NodePath("../../../People/Aiko")
 awake_line = "Is it still raining up there?"
 
@@ -349,7 +349,7 @@ awake_line = "Is it still raining up there?"
 [node name="Cold" type="Node2D" parent="Stage/Story"]
 position = Vector2(260, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: Same freezers. Different use.", "SAKURA: Renji. They're all still standing up.")
+lines = PackedStringArray("RENJI: Freezers. Still running.", "SAKURA: They're standing up. Renji, they're all still standing up.", "VOLT (COMM): I have been stored like this. It is not cold for long. After that, it is nothing at all.", "SAKURA: ...Come and stand with us tonight, okay, Volt?")
 x_range = 600
 
 [node name="Set3D" type="Node3D" parent="."]

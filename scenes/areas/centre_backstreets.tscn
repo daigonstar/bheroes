@@ -191,13 +191,13 @@ position = Vector2(2080, 0)
 [node name="Lane" type="Node2D" parent="Stage/Story"]
 position = Vector2(240, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: This is more like it.", "SAKURA: Fifty steps from the flower boxes.")
+lines = PackedStringArray("RENJI: This is more like it. Bins.", "SAKURA: It's fifty steps from the flower boxes! I counted! Did nobody ever look round the corner?")
 x_range = 400.0
 
 [node name="Patrol" type="Node2D" parent="Stage/Story"]
 position = Vector2(1620, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: Clinic patrol, round the back of the lodging house. They're collecting.")
+lines = PackedStringArray("RENJI: Clinic patrol, round the back of the lodging house. They're collecting people.")
 x_range = 300.0
 
 [node name="Quests" type="Node2D" parent="Stage"]
@@ -206,21 +206,21 @@ x_range = 300.0
 position = Vector2(430, 0)
 script = ExtResource("giver")
 quest_id = &"centre_seen_them"
-offer = PackedStringArray("REI: Mind the paste. Have you seen him? My brother. He drives a bread van past the wall.", "REI: He was due back four months ago. They told me to be patient.", "REI: They told everyone on this wall to be patient.", "REI: The city takes these down by morning. You look like you get to places.", "REI: Take four. Put them where people can't help looking.")
-remind = PackedStringArray("REI: The footbridge, the arcade, the gardens, the station. Straight, if you can. He'd hate it crooked.")
-finish = PackedStringArray("REI: All four? Up in the gardens as well?", "REI: Then somebody rich has to walk past him. Good.", "SAKURA: What's his name?", "REI: Tomo. Nobody ever asks that. Thank you.")
-after = PackedStringArray("REI: I put a new one up every time they take one down. I've got a lot of paper.")
+offer = PackedStringArray("REI: Mind the paste. It's flour and water. It's rubbish paste. Have you seen him? He drives a bread van, past the wall.", "REI: Four months ago he was due back. They said to be patient. You have to do the corners first or it peels.", "REI: The city takes them all down by morning. So I make more paste. You look like you get about.", "REI: Take four. Put them up where people can't help seeing them.")
+remind = PackedStringArray("REI: The footbridge, the arcade, the gardens, the station. Corners first. He hated things being crooked.")
+finish = PackedStringArray("REI: All four? Even in the gardens?", "REI: So somebody rich has to walk past him. Good. That's good paste, then.", "SAKURA: What's his name?", "REI: ...Tomo. He's my brother. Nobody asks that. They ask about the paste.")
+after = PackedStringArray("REI: They took it down, so I put another one up. I've got a lot of flour.")
 
 [node name="Broker" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1330, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("BROKER: Plum cord? Top shelf. I never put it in the window. It didn't seem right.", "BROKER: She counted the money twice and said thank you. Take it, it isn't for sale.")
+lines = PackedStringArray("BROKER: A plum cord? It's on the top shelf. I never put it in the window. It didn't seem right.", "BROKER: She counted the money twice, and she said thank you. You take it. It isn't for sale.")
 
 [node name="PowerLanes" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1420, -300)
 script = ExtResource("switch")
 mark_id = &"centre_power_2"
-lines = PackedStringArray("RENJI: One timer, wired straight to the clinic's clock.")
+lines = PackedStringArray("RENJI: Timer again. Wired to the clinic's clock.")
 prompt = "POWER BOX"
 style = "valve"
 sound = &"turret_cut"

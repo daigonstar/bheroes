@@ -61,6 +61,7 @@ func say(text: String) -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	modulate.a = 0.0 if StoryScene.showing else 1.0  # what's said goes in the same place
 	if is_instance_valid(_tracked):
 		value = _tracked.hp
 		max_value = _tracked.max_hp

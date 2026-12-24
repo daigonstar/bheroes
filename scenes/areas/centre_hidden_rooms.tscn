@@ -220,10 +220,10 @@ style = "door"
 position = Vector2(300, 0)
 script = ExtResource("giver")
 quest_id = &"centre_dead_air"
-offer = PackedStringArray("KIT: You're the ones off the—don't touch that. You're the ones off the telly!", "KIT: Dead Air, ninety-one point nothing. We play what people hum past the wall. Six listeners. Or none, it's hard to tell.", "KIT: I've got three aerials and they've all been knocked. The high platform, the night market, and one down the drain. Turn them back for me?")
-remind = PackedStringArray("KIT: The high platform, the night market, and down the buried river. Point them at me.")
-finish = PackedStringArray("KIT: Listen. Listen! Somebody's answering. From Cinder-Ward!", "SAKURA: What are they saying?", "KIT: They want a request. They want the noodle shop jingle.", "KIT: Have my spare set. You can hear the city think in those.")
-after = PackedStringArray("KIT: Two hundred and eleven listeners. I've started combing my hair.")
+offer = PackedStringArray("KIT: And that was, don't touch that! You're the ones off the telly! Listeners, it's the ones off the telly!", "KIT: You're on Dead Air, ninety-one point nothing. We've got six listeners. Or none. It's quite hard to tell.", "KIT: All three of my aerials have been knocked: high platform, night market, and one down a drain. Is this on? It's on.", "KIT: So, special request, from me to you: turn them back round for us?")
+remind = PackedStringArray("KIT: High platform, night market, buried river. Point them all at me. Oh no, I said that on air.")
+finish = PackedStringArray("KIT: Shh, shh, listen! Somebody's answering! That's Cinder-Ward! That's a caller! We've got a CALLER!", "SAKURA: What do they want?", "KIT: They want a request! They want the jingle from the noodle shop! I don't know it! Does anybody know it?!", "RENJI: ...I know it.", "KIT: Take my spare set. I'm not crying, listeners, that's interference.")
+after = PackedStringArray("KIT: Two hundred and eleven listeners! I've started combing my hair! For radio!")
 talk_mark = &"centre_met_kit"
 
 [node name="Keepsakes" type="Node2D" parent="Stage"]
@@ -254,13 +254,13 @@ flip = true
 [node name="Flat" type="Node2D" parent="Stage/Story"]
 position = Vector2(1400, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: You have a key.", "SAKURA: I've always had a key.", "SAKURA: The House kept it for when we came to town. I had the small room. You could see the crossing.")
+lines = PackedStringArray("RENJI: You've got a key.", "SAKURA: It's ours. The House kept it for coming into town. I had the little room at the back. You could see the crossing.", "SAKURA: It smells the same. I thought it'd be bigger. Was I really that small?")
 x_range = 240.0
 
 [node name="Window" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1640, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("SAKURA: I used to count the people crossing until I fell asleep. I never got past a thousand.", "RENJI: What did you do when you woke up?", "SAKURA: Started again.")
+lines = PackedStringArray("SAKURA: I used to count the people crossing until I fell asleep. I never got to a thousand.", "RENJI: What did you do when you woke up?", "SAKURA: Started again. You can't just carry on from where you were, they'd all moved.")
 prompt = "THE WINDOW"
 
 [node name="Ticket8" type="Area2D" parent="Stage/Keepsakes"]
@@ -281,13 +281,13 @@ lore_id = &"centre_small_room"
 [node name="Watch" type="Node2D" parent="Stage/Story"]
 position = Vector2(2600, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: Screens.", "SAKURA: That's our street. That's the noodle shop. That's...", "RENJI: That's me.")
+lines = PackedStringArray("RENJI: Screens.", "SAKURA: That's our street! That's the noodle shop, that's Hana's step, that's...", "RENJI: That's me.")
 x_range = 240.0
 
 [node name="Screens" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2660, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("SAKURA: Two of these have never been switched to anything else. The labels are worn off.", "RENJI: One's me. The other's just snow.", "SAKURA: Why you?", "RENJI: Ask whoever kept the chair warm.")
+lines = PackedStringArray("SAKURA: These two have never been switched to anything else. The labels have worn right off.", "RENJI: One's me. Other one's just snow.", "SAKURA: Why would anybody want to watch you? Sorry. I mean, why you?", "RENJI: Don't know. Chair's still warm.")
 prompt = "THE SCREENS"
 
 [node name="Watcher1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]

@@ -194,13 +194,13 @@ style = "door"
 [node name="Gala" type="Node2D" parent="Stage/Story"]
 position = Vector2(640, -670)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Stand up straight. Don't touch the glasses.", "RENJI: I've been to a party.", "SAKURA: Name one.")
+lines = PackedStringArray("SAKURA: Stand up straight. Don't touch the glasses. If anyone asks, you're in shipping.", "RENJI: I've been to a party.", "SAKURA: When?", "RENJI: ...I was nine.")
 y_range = 60.0
 
 [node name="Roof" type="Node2D" parent="Stage/Story"]
 position = Vector2(560, -940)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: You could fit the whole of our street up here.", "SAKURA: They planted the hedge so you can't see it.")
+lines = PackedStringArray("RENJI: Our whole street would fit up here.", "SAKURA: They planted that hedge so you can't see it. I think we had the same gardener.")
 y_range = 60.0
 
 [node name="Quests" type="Node2D" parent="Stage"]
@@ -209,16 +209,16 @@ y_range = 60.0
 position = Vector2(960, -670)
 script = ExtResource("giver")
 quest_id = &"centre_receipts"
-offer = PackedStringArray("MR. ARISUGAWA: You're not on the list. Good. I'm tired of the list.", "MR. ARISUGAWA: Nine years I've paid for beds. I asked for a receipt last month. One receipt. They sent me a bear.", "MR. ARISUGAWA: There are three pages of accounts I'm told don't exist.", "MR. ARISUGAWA: One's in the office on the gallery. One blew off the clinic roof. One, they won't say.")
-remind = PackedStringArray("MR. ARISUGAWA: The gallery office, the clinic roof, and wherever it is they won't say.")
-finish = PackedStringArray("MR. ARISUGAWA: Sixty beds. I alone have paid for ninety.", "RENJI: None of it bought a bed.", "MR. ARISUGAWA: No. ...No, I see that.", "MR. ARISUGAWA: Take this off my coat, would you? I can't seem to undo it.")
-after = PackedStringArray("MR. ARISUGAWA: I'm going to ask them again. Loudly, this time, and at dinner.")
+offer = PackedStringArray("MR. ARISUGAWA: You're not on the guest list, are you? Oh, thank heavens. Do sit. I'm so tired of the list.", "MR. ARISUGAWA: I have paid for hospital beds for nine years. Last month I asked for a receipt. Just the one. They sent me a bear.", "MR. ARISUGAWA: I'm told there are three pages of accounts, and I'm told that they don't exist. Which is it, would you say?", "MR. ARISUGAWA: One's in the gallery office. One blew off the clinic's roof. The third, they went rather quiet about.")
+remind = PackedStringArray("MR. ARISUGAWA: The gallery office, the clinic's roof, and wherever it is that they go quiet about. I do beg your pardon for asking.")
+finish = PackedStringArray("MR. ARISUGAWA: Sixty beds. But I've paid for ninety. By myself. That can't be right, can it?", "RENJI: None of it bought a bed.", "MR. ARISUGAWA: No. No, I see. I do see. I gave a speech, you know. People stood up.", "MR. ARISUGAWA: Would you take this pin off my coat? I'm so sorry. I can't seem to make my hands do it.")
+after = PackedStringArray("MR. ARISUGAWA: I shall ask them again. Rather loudly. I've never been loud. I thought that I might start at dinner.")
 
 [node name="PageGarden" type="Area2D" parent="Stage/Quests"]
 position = Vector2(180, -400)
 script = ExtResource("switch")
 mark_id = &"centre_page_garden"
-lines = PackedStringArray("SAKURA: 'Garden Circle, families: one thousand nine hundred and four. Send bears.'")
+lines = PackedStringArray("SAKURA: 'Garden Circle: one thousand nine hundred and four families. Send bears.' There are bears! They send everyone a bear!")
 style = "none"
 prompt = "LOOSE PAGE"
 
@@ -226,19 +226,19 @@ prompt = "LOOSE PAGE"
 position = Vector2(760, -940)
 script = ExtResource("switch")
 mark_id = &"centre_poster_gardens"
-lines = PackedStringArray("SAKURA: Right on the hedge. Let them walk round it.")
+lines = PackedStringArray("SAKURA: Right on the hedge. They can walk round him.")
 style = "none"
 prompt = "PUT UP A POSTER"
 
 [node name="Guest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1180, -670)
 script = ExtResource("talk")
-lines = PackedStringArray("GUEST: The outer wards? Oh, I couldn't. I give, though. I find it's kinder not to look.")
+lines = PackedStringArray("GUEST: The outer wards? Oh, darling, I couldn't. I do give. I just find that it's kinder not to look.")
 
 [node name="Waiter" type="Area2D" parent="Stage/Quests"]
 position = Vector2(760, -670)
 script = ExtResource("talk")
-lines = PackedStringArray("WAITER: I'm from the Foundry side. Don't tell them, they'll want me tested.", "WAITER: Eat something. The little round ones. Nobody counts them.")
+lines = PackedStringArray("WAITER: Don't look at me, look at the tray. I'm from the Foundry side. They'd have me tested.", "WAITER: Take the little round ones. No, take five. They only count the square ones.")
 
 [node name="Lore" type="Node2D" parent="Stage"]
 
@@ -270,11 +270,11 @@ style = "door"
 position = Vector2(900, -940)
 script = ExtResource("switch")
 mark_id = &"centre_gift_flower"
-lines = PackedStringArray("SAKURA: One. They've got four hundred.", "RENJI: You counted?", "SAKURA: I was brought up to.")
+lines = PackedStringArray("SAKURA: Just the one. They've got four hundred, they won't miss it.", "RENJI: You counted?", "SAKURA: I was brought up to!")
 style = "none"
 prompt = "PICK A FLOWER"
 needs = Array[StringName]([&"centre_met_nozomi"])
-not_yet = PackedStringArray("SAKURA: Real ones. They have someone who comes in and warms the soil.")
+not_yet = PackedStringArray("SAKURA: They're real! Somebody comes in to warm the soil for them. I know because we had somebody who came in to warm the soil.")
 
 [node name="Tonic" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(600, -400)

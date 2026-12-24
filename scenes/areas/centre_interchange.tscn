@@ -190,7 +190,7 @@ size = Vector2(70, 56)
 position = Vector2(560, 0)
 script = ExtResource("bench")
 prompt = "SIT DOWN"
-lines = PackedStringArray("SAKURA: Five minutes. Nobody's looking for us down here.")
+lines = PackedStringArray("SAKURA: Five minutes. Please? Nobody's looking for us down here, and my feet have gone.")
 
 [node name="Exits" type="Node2D" parent="Stage"]
 
@@ -201,7 +201,7 @@ ward = &"cinder_ward"
 arrive_at = "SideDistrict/Stage/Exits/LineThree"
 sign = "LINE 3"
 prompt = "LINE 3 TO CINDER-WARD"
-shut_lines = PackedStringArray("RENJI: Line 3. Rail's dead. Somebody has to switch it on from the far end.", "SAKURA: That's the siding, back home. Under the noodle street.")
+shut_lines = PackedStringArray("RENJI: Line 3. No power. Has to be switched on from the far end.", "SAKURA: That's the siding! At home! Under the noodle street!")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"line3_power"])
 
@@ -212,7 +212,7 @@ ward = &"foundry"
 arrive_at = ""
 sign = "GOODS LINE"
 prompt = "GOODS LINE TO THE FOUNDRY"
-shut_lines = PackedStringArray("RENJI: Shutter's down. It's warm.", "SAKURA: Goods for the Foundry side. Somebody's still working over there.")
+shut_lines = PackedStringArray("RENJI: Shutter's down. It's warm.", "SAKURA: 'Goods for the Foundry side.' So somebody's still working over there. At this time of night?")
 size = Vector2(60, 56)
 
 [node name="LineFour" type="Area2D" parent="Stage/Exits"]
@@ -222,7 +222,7 @@ ward = &"flooded_metro"
 arrive_at = "Areas/MeridianHalt/Stage/Exits/LineFour"
 sign = "LINE 4"
 prompt = "LINE 4 TO THE OLD METRO"
-shut_lines = PackedStringArray("SAKURA: The stairs keep going. The water doesn't want us to.", "RENJI: Not this way. Not yet.")
+shut_lines = PackedStringArray("SAKURA: The stairs keep going down, and then they're just water.", "RENJI: Not this way. Not yet.")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"metro_line_4_powered"])
 
@@ -231,13 +231,13 @@ needs = Array[StringName]([&"metro_line_4_powered"])
 [node name="Hall" type="Node2D" parent="Stage/Story"]
 position = Vector2(330, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: All wards.", "SAKURA: It never closed. They just stopped telling people.")
+lines = PackedStringArray("RENJI: 'All wards.'", "SAKURA: It was never even closed! They just stopped telling people it was here!")
 x_range = 260.0
 
 [node name="Low" type="Node2D" parent="Stage/Story"]
 position = Vector2(2330, 162)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Fresh scuffs on the edge. Somebody's been loading trains here. At night, I'd say.")
+lines = PackedStringArray("SAKURA: These scuffs are fresh. Somebody's loading trains, down here, at night. Somebody with a limp.", "KURO (COMM): He has a stone in his boot. It is not a limp.")
 x_range = 200.0
 y_range = 60.0
 
@@ -245,10 +245,10 @@ y_range = 60.0
 position = Vector2(800, 0)
 script = ExtResource("giver")
 quest_id = &"centre_all_wards"
-offer = PackedStringArray("SAKURA: A stamp book. You got one at the end of every line. I had one of these. I never filled it.", "RENJI: The stamps are still out there.", "SAKURA: Four we can get to, then. This station, the siding at home, the platform under Ward-7 and the Dock 19 gate.")
-remind = PackedStringArray("SAKURA: One stamp at the end of each line. Here, the siding, the Ward-7 platform and the Dock 19 gate.")
-finish = PackedStringArray("SAKURA: Four. It's the most travelling anyone's done in a year.", "RENJI: There are more pages.", "SAKURA: There are. Take the conductor's cap. We've earned it.")
-after = PackedStringArray("SAKURA: The other pages are for the other wards. We'll get there.")
+offer = PackedStringArray("SAKURA: It's a stamp book! You got one at the end of every line! I had one, I never filled it, my brother sat on it.", "RENJI: Stamps are still out there.", "SAKURA: We can get to four. This one, the siding at home, the platform under Ward-7, and the Dock 19 gate. Can we? Please?")
+remind = PackedStringArray("SAKURA: Here, the siding, the Ward-7 platform, and the Dock 19 gate. I'm not obsessed. I made a list.")
+finish = PackedStringArray("SAKURA: Four! That's more travelling than anybody's done in a year!", "RENJI: Book's got more pages.", "SAKURA: It has! We're doing all of them. And I'm having the conductor's cap. We've earned the cap.")
+after = PackedStringArray("SAKURA: The other pages are for the other wards. We'll get there. I'll keep the book, you'd get soup on it.")
 prompt = "STAMP BOOK"
 size = Vector2(60, 56)
 
@@ -256,23 +256,23 @@ size = Vector2(60, 56)
 position = Vector2(1290, 0)
 script = ExtResource("giver")
 quest_id = &"centre_who_knocks"
-offer = PackedStringArray("NOZOMI: Three knocks! That was you! You do the last one too hard.", "NOZOMI: I'm Nozomi. That's Gran. We came on the first train. I've never been past the wall.", "NOZOMI: Gran says don't go up, they'll look at us. So can you bring me some of it? A hot bun, a real flower and something that lights up.")
-remind = PackedStringArray("NOZOMI: A bun from the night market, a flower from the roof garden, and something that lights up. The arcade, maybe!")
-finish = PackedStringArray("NOZOMI: It's still hot. Gran, it's still hot!", "NOZOMI: Is the flower allowed? Did you ask?", "RENJI: No.", "NOZOMI: Good. Here. It's what I knocked with. You can have it now, we don't need it.")
-after = PackedStringArray("NOZOMI: I'm teaching Haruto the rude knocks.")
+offer = PackedStringArray("NOZOMI: Three knocks! Was that you? You do the last one too hard. Why do you?", "NOZOMI: I'm Nozomi and I'm seven and that's Gran. We came on the first train. I've never been past the wall. Have you?", "NOZOMI: Gran says we can't go up, they'll look at us. So can you bring me some? A hot bun, a real flower and a thing that lights up?")
+remind = PackedStringArray("NOZOMI: A bun from the night market, a flower off the roof, and a thing that lights up! It has to be all three. That's the rule.")
+finish = PackedStringArray("NOZOMI: It's still hot! Gran, feel it, it's still hot!", "NOZOMI: Are you allowed the flower? Did you ask?", "RENJI: No.", "NOZOMI: Good! You can have this. It's what I did the knocking with. Is it a good one? It's the best one.")
+after = PackedStringArray("NOZOMI: I'm teaching Haruto the rude knocks. Do you know any rude knocks?")
 appears_after = &"line3_power"
 talk_mark = &"centre_met_nozomi"
 
 [node name="Gran" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1370, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("GRAN: A whole year we knocked. I told Nozomi it was a game.", "GRAN: There are forty of us on the siding now. Nobody pushes. We've got used to waiting.")
+lines = PackedStringArray("GRAN: A whole year we knocked on that wall. I told Nozomi that it was a game. I think it was me who needed telling.", "GRAN: There are forty of us on the siding now, dear. Nobody pushes. We've all got rather good at waiting.")
 appears_after = &"line3_power"
 
 [node name="StuckClock" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1720, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("RENJI: Clock's stuck. The second hand's moving, though. It keeps doing the same second.", "SAKURA: Don't stand under it.")
+lines = PackedStringArray("RENJI: Clock's stuck. Second hand's still going, though. Same second, over and over.", "SAKURA: I don't like that. Don't stand under it. Come and stand here.")
 prompt = "LOOK"
 
 [node name="Keepsakes" type="Node2D" parent="Stage"]

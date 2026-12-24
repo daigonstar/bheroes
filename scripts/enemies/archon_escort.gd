@@ -132,8 +132,10 @@ func _sakura_joins() -> void:
 	joins.position = Vector2(arena_left, floor_y)
 	get_parent().add_child(joins)
 	joins.cue.connect(func(what: StringName) -> void:
-		if what == &"cut_turret" and is_instance_valid(van):
-			van.cut_turret())
+		if what == &"cut_turret" and not joins.skipped:
+			_sakura_wave("", Vector2(70, -150)))
+	# Out from between the two of them, wherever its last charge left it.
+	van.stand_at(arena_left + 650.0)
 	await joins.play(hero)
 	joins.queue_free()
 	Party.join(&"sakura")
@@ -142,13 +144,14 @@ func _sakura_joins() -> void:
 
 
 ## A pink crescent from the catwalk above.
-func _sakura_wave(line: String) -> void:
+func _sakura_wave(line: String, from := Vector2(40, -140)) -> void:
 	var wave := SakuraWave.new()
-	wave.position = Vector2(arena_left + 40.0, floor_y - 140.0)
+	wave.position = Vector2(arena_left, floor_y) + from
 	wave.target = van
 	get_parent().add_child(wave)
 	Sfx.play(&"sakura_wave")
-	StoryCaption.say(get_tree(), [line])
+	if line != "":
+		StoryCaption.say(get_tree(), [line])
 
 
 func _on_van_destroyed() -> void:

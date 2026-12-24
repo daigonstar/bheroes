@@ -143,7 +143,7 @@ ward = &"ward7"
 arrive_at = "Areas/OathHall/Stage/Exits/LineSeven"
 sign = "LINE 7"
 prompt = "LINE 7 TO WARD-7"
-shut_lines = PackedStringArray("RENJI: Line 7. The rail's dead all the way down.", "SAKURA: It starts under the Oath Hall. We've stood on the other end of this.")
+shut_lines = PackedStringArray("RENJI: Line 7. Rail's dead all the way down.", "SAKURA: That comes out under the Oath Hall! We've stood on the other end of this!")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"line7_power"])
 
@@ -154,7 +154,7 @@ ward = &"monorail"
 arrive_at = ""
 sign = "EXPRESS"
 prompt = "EXPRESS TO THE EAST MONORAIL"
-shut_lines = PackedStringArray("SAKURA: Residents' passes only. It doesn't even slow down.", "RENJI: It'll slow down.")
+shut_lines = PackedStringArray("SAKURA: 'Residents' passes only.' It didn't even slow down!", "RENJI: It will.")
 size = Vector2(60, 56)
 
 [node name="WhiteGate" type="Area2D" parent="Stage/Exits"]
@@ -164,7 +164,7 @@ ward = &"archon_spire"
 arrive_at = ""
 sign = "SPIRE"
 prompt = "THE ARCHON SPIRE"
-shut_lines = PackedStringArray("RENJI: No handle on this side.", "SAKURA: You can see right up it from here. The lights go on for ever.")
+shut_lines = PackedStringArray("RENJI: No handle this side.", "SAKURA: You can see right up it from here. The lights just keep going.")
 size = Vector2(60, 56)
 
 [node name="Story" type="Node2D" parent="Stage"]
@@ -172,7 +172,7 @@ size = Vector2(60, 56)
 [node name="Deck" type="Node2D" parent="Stage/Story"]
 position = Vector2(260, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: They ride over the whole city and the windows are frosted from the outside.")
+lines = PackedStringArray("SAKURA: They go over the whole city in that, and somebody's frosted the windows. From the outside. So they can't see out.")
 x_range = 240.0
 
 [node name="Quests" type="Node2D" parent="Stage"]
@@ -181,16 +181,16 @@ x_range = 240.0
 position = Vector2(1330, -378)
 script = ExtResource("switch")
 mark_id = &"centre_mast_1"
-lines = PackedStringArray("KIT: There you are! One bar. Say something rude about the board, somebody.")
+lines = PackedStringArray("KIT: There you are! That's one bar! Say something rude about the board, somebody! We're live!", "RENJI: No.")
 style = "valve"
 prompt = "TURN THE AERIAL"
 needs = Array[StringName]([&"centre_met_kit"])
-not_yet = PackedStringArray("RENJI: An aerial, wired up by hand. It points at one of the big screens.")
+not_yet = PackedStringArray("RENJI: An aerial. Somebody's wired it up by hand.")
 
 [node name="StarPath" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1960, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("SAKURA: There's a ledge out there past the gate. Nothing between here and it.", "RENJI: Then we need to see what we're missing.")
+lines = PackedStringArray("SAKURA: There's a ledge out there, past the gate. But there's nothing between here and it. Nothing I can see, anyway.", "RENJI: Then we need to see better.")
 prompt = "LOOK"
 
 [node name="PlatformGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]

@@ -433,6 +433,23 @@ func start(from_x: float, stop_x: float, floor_y: float) -> void:
 	_enter(Mode.ARRIVE)
 
 
+## Down on the track at x, facing the hero, for a scene. It glides there even
+## while the scene holds everything else still.
+func stand_at(x: float, seconds := 0.5) -> void:
+	_enter(Mode.CRUISE)
+	_cruise_target = x
+	dir = -1
+	_place_projector()
+	var from := global_position
+	var glide := func(k: float) -> void:
+		global_position = from.lerp(Vector2(x, _floor), k)
+		_sync_model()
+		queue_redraw()
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)  # carries on while this node is switched off
+	t.tween_method(glide, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE)
+
+
 ## Already beaten: park the wreck where the layout says.
 func park_wreck(center_x: float, floor_y: float) -> void:
 	global_position = Vector2(center_x, floor_y)

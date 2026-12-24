@@ -12,6 +12,8 @@ const LANCE_MODEL := "res://assets/3d/ward7/kit/rail_lance.glb"
 const KURO := "res://assets/heroes/kuro/anims.json"
 const JOINS := "res://scenes/story/volt_joins.tscn"
 const VOLT := "res://assets/heroes/volt/anims.json"
+## Where Volt's beam starts in their arrival scene, from the arena's left end.
+const VOLT_BEAM := Vector2(406, -160)
 const CYAN := Color(0.35, 0.95, 1.0)
 const RED := Color(1.0, 0.35, 0.3)
 const KURO_RIM := Color(0.78, 0.66, 1.0)
@@ -137,6 +139,12 @@ func _kuro_arrives() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	# A scene puts everybody on stage itself, and the last one sends them home.
+	for who: Variant in [kuro, volt]:
+		if is_instance_valid(who):
+			who.visible = not StoryScene.showing
+			if phase == 3 and Party.has_mark(&"ward7_relay_talk"):
+				who.queue_free()
 	if phase == 2 and lance_alive:
 		_run_lance(delta)
 	queue_redraw()
@@ -183,18 +191,24 @@ func _volt_arrives() -> void:
 		var joins := (load(JOINS) as PackedScene).instantiate() as StoryScene
 		joins.position = Vector2(arena_left, floor_y)
 		get_parent().add_child(joins)
+		# He has to be where the scene leaves him when the two swap back.
+		captain.global_position = Vector2(arena_left + 850.0, floor_y)
+		captain.velocity = Vector2.ZERO
+		captain.facing = -1
 		joins.cue.connect(func(what: StringName) -> void:
 			if what == &"beam":
-				_burn_lance(Vector2(arena_left + 96.0, floor_y - 40.0)))
+				_burn_lance(Vector2(arena_left, floor_y) + VOLT_BEAM))
 		await joins.play(hero)
 		joins.queue_free()
 		Party.mark(&"volt_joined")
 		if take != _take:
 			return
 		if _lance_model and _lance_model.visible:
-			_burn_lance(Vector2(arena_left + 96.0, floor_y - 40.0))
-		volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 70.0, floor_y), 1, CYAN)
+			_burn_lance(Vector2(arena_left, floor_y) + VOLT_BEAM)
+		volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 660.0, floor_y), 1, CYAN)
 		volt.position.y = floor_y
+		if is_instance_valid(kuro):
+			kuro.position = Vector2(arena_left + 590.0, floor_y)
 	if take == _take and is_instance_valid(volt):
 		volt.play(&"idle")
 

@@ -67,6 +67,8 @@ func _run() -> void:
 	print("Boss entrances test")
 	for stage: String in STAGES:
 		await _stage(stage)
+	await _sakura_arrives()
+	await _volt_arrives()
 	print("%d failure(s)" % failures.size())
 	Sfx.stop_all()
 	await frames(5)
@@ -112,6 +114,76 @@ func _stage(stage: String) -> void:
 	await enter()
 	check(fight.phase == 1 and not fight.scene.playing and fight.bar.visible and hero.input == input, "%s: a second try starts at once" % stage)
 	check(cues.size() == 1 and cues[0] > 5.0, "%s: with the song past its intro" % stage)
+	fight.reset_fight()
+	level.queue_free()
+	await frames(5)
+
+
+## A stage with only its boss fight left in it, past the entrance.
+func _open_fight(stage: String) -> void:
+	level = load("res://scenes/levels/%s.tscn" % stage).instantiate()
+	for path in ["Enemies", "Stage/Ambushes", "Stage/Story", "Stage/Hazards"]:
+		if level.has_node(path):
+			level.get_node(path).free()
+	add_child(level)
+	hero = level.hero
+	hero.input = input
+	fight = level.boss
+	fight.introduced = true
+	await frames(10)
+	await enter()
+
+
+func _arrival() -> StoryScene:
+	for node in level.find_children("*", "Node2D", true, false):
+		if node is StoryScene and node.by_hand and node.playing and node != fight.scene:
+			return node
+	return null
+
+
+## A new game: the fight stops for Sakura, once.
+func _sakura_arrives() -> void:
+	Party.reset()
+	Party.unlocked = [&"renji"]
+	await _open_fight("cinder_ward")
+	var van: MagVan = fight.van
+	check(await until(func() -> bool: return van.mode == MagVan.Mode.CRUISE, 600) and not Party.unlocked.has(&"sakura"), "new game: Renji faces the van alone")
+	van.global_position.x = van.min_x
+	van.projector_hp = van.projector_max / 2
+	await frames(3)
+	var scene := _arrival()
+	check(scene != null and hero.input != input, "at half its health the fight stops for a scene")
+	if scene == null:
+		return
+	check(await until(func() -> bool: return not van.turret_alive, 3600) and scene.playing, "Sakura cuts the turret in it")
+	check(van.global_position.x > fight.arena_left + 450.0, "with the van out from between them (at +%d)" % (van.global_position.x - fight.arena_left))
+	check(await until(func() -> bool: return hero.input == input, 7200) and Party.unlocked.has(&"sakura"), "then the fight goes on with Sakura in the crew")
+	await frames(30)
+	check(van.can_process() and fight.phase == 1 and hero.visible, "and the van too")
+	fight.reset_fight()
+	level.queue_free()
+	await frames(5)
+
+
+## The same for Volt in Ward-7, skipped halfway: everything still happens.
+func _volt_arrives() -> void:
+	Party.reset()
+	Party.join(&"sakura")
+	await _open_fight("ward7")
+	var ward7: RelayCaptainFight = fight
+	fight.phase = 2
+	ward7.lance_alive = true
+	ward7.shots_fired = ward7.lance_shots - 1
+	hero._invulnerable = 999.0
+	check(await until(func() -> bool: return _arrival() != null, 600), "the captain's fight stops for Volt")
+	var scene := _arrival()
+	if scene == null:
+		return
+	await frames(60)
+	scene.skipped = true
+	check(await until(func() -> bool: return hero.input == input and is_instance_valid(ward7.volt), 600), "skipped, the fight goes on with Volt there")
+	check(Party.has_mark(&"volt_joined") and not ward7.lance_alive and not ward7._lance_model.visible, "and the rail-lance gone")
+	check(ward7.captain.visible and ward7.captain.can_process() and ward7.captain.state == Enemy.State.STAGGER, "and the captain on his knees for a moment")
 	fight.reset_fight()
 	level.queue_free()
 	await frames(5)
@@ -184,5 +256,6 @@ func _boss_rules() -> void:
 	var ember := hero.ember
 	hero.take_hit(hit(30))
 	check(hero.hp == before and hero.ember > ember and hero._counter_time > 0.0, "a roll through a hit costs nothing and readies the counter")
-	await until(func() -> bool: return hero.state == HeroController.State.MOVE, 100)
+	# The slow motion runs on real time, which is a lot of frames in a fast test.
+	await until(func() -> bool: return hero.state == HeroController.State.MOVE, 20000)
 	check(hero.global_position.x - x > 110.0, "a roll goes %.0f px" % (hero.global_position.x - x))

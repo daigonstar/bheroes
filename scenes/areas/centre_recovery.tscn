@@ -129,7 +129,7 @@ style = "door"
 [node name="Beds" type="Node2D" parent="Stage/Story"]
 position = Vector2(230, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Sixty beds. Everyone facing the same way.", "RENJI: This is the part they show people.")
+lines = PackedStringArray("SAKURA: Sixty beds. They're all facing the same way.", "RENJI: This is the bit they show people.")
 
 [node name="Quests" type="Node2D" parent="Stage"]
 
@@ -137,12 +137,12 @@ lines = PackedStringArray("SAKURA: Sixty beds. Everyone facing the same way.", "
 position = Vector2(660, 0)
 script = ExtResource("giver")
 quest_id = &"centre_returns_none"
-offer = PackedStringArray("PATIENT: —mind the step, there's a light out on the—", "RENJI: That's a dock crew patch. He came off the MERIDIAN.", "SAKURA: He's only been in a night or two. There are three feeds on this row. Shut them off, gently.", "RENJI: And find out who he is. Somebody wrote it down once.")
+offer = PackedStringArray("PATIENT: —mind the step, there's a light out on the—", "RENJI: That's a dock crew patch. He came in off the ship.", "SAKURA: He's only been here a night or two. There are three feeds on this row. We can shut them off, if we go gently.", "RENJI: Find out who he is, too. Somebody'll have written it down.")
 remind = PackedStringArray("PATIENT: —mind the step, there's a light out on the—", "SAKURA: Three valves, and a card with his name on it. The records are up on the gallery.")
-finish = PackedStringArray("PATIENT: —a light out on the... on the stair.", "SAKURA: Joss Arlen. Crane fitter, Dock 19.", "JOSS: That's right. That's me. Is it still tonight?", "JOSS: My Wick's on their own. Nine years old. There's a lamp, I said I'd be back before the oil...", "RENJI: Wick's safe. Cinder Ward. The whole street's keeping an eye on them.", "JOSS: On Wick? They'll need more than the one street.")
-after = PackedStringArray("JOSS: Legs first. Then the wall. Then home. I've fitted cranes in worse weather.")
+finish = PackedStringArray("PATIENT: —a light out on the... on the stair.", "SAKURA: Joss Arlen. Crane fitter, Dock 19.", "JOSS: That's... yes. That's me. Is it still tonight?", "JOSS: I've got a Wick. Nine years old. There's a lamp, I said I'd be back before the oil went. I said...", "RENJI: Wick's safe. Cinder Ward. The whole street's watching out for them.", "JOSS: One street? For Wick? You'll... you'll want more than one street.")
+after = PackedStringArray("JOSS: Legs first. Then the wall. Then home. One job at a time. Legs.")
 also_done = &"bottle_post"
-finish_extra = PackedStringArray("SAKURA: We were asked to give you these. Four letters. Nobody's read them.", "SAKURA: And to tell you: I've still got the lamp. Tell him it's dry.", "JOSS: ...Dry. Good. That's the... yes. That's good.", "JOSS: Would you give me a minute.")
+finish_extra = PackedStringArray("SAKURA: We were asked to give you these. There are four. Nobody's read them.", "SAKURA: And I've got to tell you, 'I've still got the lamp.' And, 'Tell him it's dry, because he'll ask.'", "JOSS: ...Is it dry? It's dry. Good. That's the... yes. That's good.", "JOSS: Would you give me a minute.")
 size = Vector2(60, 56)
 prompt = "SIT WITH HIM"
 
@@ -158,7 +158,7 @@ style = "valve"
 position = Vector2(940, 0)
 script = ExtResource("switch")
 mark_id = &"centre_valve_2"
-lines = PackedStringArray("RENJI: Two. The light over his bed just changed.")
+lines = PackedStringArray("RENJI: Two. Light over his bed just changed.")
 prompt = "FEED VALVE"
 style = "valve"
 
@@ -186,12 +186,12 @@ prompt = "BED TWELVE"
 place = NodePath("../../../Bed12Place")
 music = &"centre_chiyo"
 light = Color(0.74, 0.78, 0.95, 1)
-before = PackedStringArray("SAKURA: Bed twelve. That's her coat.", "RENJI: I'll be right here.")
+before = PackedStringArray("SAKURA: Bed twelve. That's her coat.", "RENJI: I'll be here.")
 found = PackedStringArray("SAKURA: Chiyo. It's me. I got your cord.", "CHIYO: —it's only the crossing, but there are so many—", "CHIYO: —it's only the crossing, but there are so—")
 tying = PackedStringArray("SAKURA: Give me your hand. Under...", "CHIYO: —only the crossing, but—")
 knows = PackedStringArray("CHIYO: ...then over.", "CHIYO: Miss Sakura. Have you eaten?", "SAKURA: I'm late. I said I'd walk you to the door. I'm so sorry.", "CHIYO: You're here. Aren't you here?")
 last = PackedStringArray("CHIYO: So many lights. Hold the cord, now.", "CHIYO: Hold the...")
-after = PackedStringArray("RENJI: We're not leaving her in this place.", "SAKURA: No.")
+after = PackedStringArray("RENJI: We're not leaving her here.", "SAKURA: No.")
 
 [node name="NameCard" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1800, 0)
@@ -199,7 +199,7 @@ script = ExtResource("giver")
 quest_id = &"centre_walk_me"
 offer = PackedStringArray()
 remind = PackedStringArray()
-finish = PackedStringArray("SAKURA: 'Bed twelve. Hanamori, C. Outcome: calm.'", "SAKURA: She wound it round my hand while she was talking. I never even felt her do it.")
+finish = PackedStringArray("SAKURA: 'Bed twelve. Hanamori, C. Outcome: calm.'", "SAKURA: She wound it round my hand while she was talking. I didn't feel her do it.")
 after = PackedStringArray("SAKURA: Under, then over.")
 prompt = "HER NAME CARD"
 finish_only = true

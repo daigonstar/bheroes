@@ -50,6 +50,7 @@ func _run() -> void:
 
 func _capture() -> void:
 	Party.reset()
+	Party.unlocked = [&"renji"]
 	if stage != "cinder_ward":
 		Party.join(&"sakura")
 	level = load("res://scenes/levels/%s.tscn" % stage).instantiate()
@@ -87,6 +88,13 @@ func _capture() -> void:
 		await snap("fight_%d" % i)
 	if fight is ArchonEscort:
 		await _van(fight)
+	elif fight is RelayCaptainFight:
+		fight.captain.hp = int(fight.captain.max_hp * 0.56)
+		fight.captain.take_hit(_hit(200))
+		await wait(330)
+		await snap("kuro")
+		fight.shots_fired = fight.lance_shots - 1
+		await _arrival("volt")
 	level.queue_free()
 	await get_tree().physics_frame
 
@@ -94,13 +102,7 @@ func _capture() -> void:
 func _van(fight: ArchonEscort) -> void:
 	fight.van.field_up = false
 	fight.van.take_hit(_hit(fight.van.projector_max / 2))
-	for i in 6:
-		await wait(100)
-		await snap("sakura_%d" % i)
-	for i in 3000:
-		await wait(1)
-		if hero.input is ScriptedInput:
-			break
+	await _arrival("sakura")
 	fight.van.field_up = false
 	fight.van.take_hit(_hit(999))
 	await wait(50)
@@ -110,6 +112,21 @@ func _van(fight: ArchonEscort) -> void:
 	hero.global_position.x = fight.wreck_center_x - 60.0
 	await wait(120)
 	await snap("sergeant")
+
+
+## Every couple of seconds of a mid-fight arrival, until the hero can move again.
+func _arrival(who: String) -> void:
+	for i in 1200:
+		await wait(1)
+		if StoryScene.showing:
+			break
+	var i := 0
+	while StoryScene.showing and i < 30:
+		await wait(100)
+		await snap("%s_%02d" % [who, i])
+		i += 1
+	await wait(60)
+	await snap("%s_after" % who)
 
 
 func _hit(d: int) -> HitInfo:

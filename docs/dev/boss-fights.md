@@ -83,6 +83,14 @@ If you replace a boss's track, listen for the second where the drums come in and
 | `boss_ignis` | 13.2 |
 | `boss_clinic_director` | 19.2 |
 
+## Someone arrives in the middle
+
+Sakura (at half the van's health) and Volt (as the rail-lance locks on for the last time) each get
+a scene of their own: `scenes/story/sakura_joins.tscn` and `volt_joins.tscn`. The fight stops,
+the scene plays, and it goes on from where everybody ended up. Change the lines in the scene.
+An `@cue` in it tells the fight to do its part, such as cutting the turret. Each plays once
+per save; on a second try they do it quickly, with one line.
+
 ## Signs along the way
 
 Open `scenes/bosses/omens_<ward>.tscn`. Each node is one sign: drag it to where it should
