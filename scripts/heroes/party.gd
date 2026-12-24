@@ -100,6 +100,8 @@ var cleared_missions: Array[StringName] = []
 ## Ids of the missions the story has reached, cleared or not. Kept so that a ward
 ## never shuts again, even if an update adds a chapter before it (see ward_open).
 var opened_missions: Array[StringName] = []
+## What's been seen of each ward's map, by mission id. WardAtlas fills it in.
+var explored: Dictionary = {}
 
 ## Ids from a save that this version of the game doesn't know, by list. They
 ## wait here and go back into the next save, so nothing a player had is lost.
@@ -164,6 +166,7 @@ func reset() -> void:
 	quests_done.clear()
 	cleared_missions.clear()
 	opened_missions.clear()
+	explored.clear()
 	_unknown.clear()
 	quick_item = &"ember_tonic"
 	restore_hp()
@@ -251,6 +254,7 @@ func save_state() -> Dictionary:
 		"quests_done": quests_done + _set_aside("quests_done"),
 		"cleared_missions": cleared_missions.duplicate(),
 		"opened_missions": opened_missions.duplicate(),
+		"explored": explored.duplicate(true),
 	}
 
 
@@ -274,6 +278,8 @@ func load_state(data: Dictionary) -> void:
 	opened_missions = _ids(data, "opened_missions")
 	if not data.has("opened_missions"):
 		_reach_from_old_save()
+	if data.get("explored") is Dictionary:
+		explored = data["explored"].duplicate(true)
 	if data.get("supplies") is Dictionary:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)
