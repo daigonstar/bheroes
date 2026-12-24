@@ -294,22 +294,22 @@ collectable_id = &"dock19_core_canteen"
 position = Vector2(480, 0)
 script = ExtResource("giver")
 quest_id = &"dock19_by_hand"
-offer = PackedStringArray("BRAM: Gate's shut. I'm what's left of the day gang.", "SAKURA: We've got letters. For Wick's dad.", "BRAM: Joss Arlen? That kid still writes? ...Sorry. Smoke.", "BRAM: Best crane fitter on the water. He walked into those sheds with a cough and I went home for my tea.", "BRAM: Try his locker in the Drydock, and the cab of Crane Four. Then the register, if you can stand to.")
+offer = PackedStringArray("BRAM: Gate's shut. Day gang's gone home. I'm the day gang.", "SAKURA: We've got letters. They're for Wick's dad.", "BRAM: For Joss? The kid still writes? ...It's this smoke. Gets right in your eyes, this smoke.", "BRAM: Best crane fitter on the water. He walked into those sheds with a cough, and I... I went home and had my tea.", "BRAM: Try his locker in the Drydock, and the cab of Crane Four. Then there's the register, in the sheds. I couldn't look.")
 follows_quest = &"bottle_post"
-offer_without = PackedStringArray("BRAM: Gate's shut. I'm what's left of the day gang.", "BRAM: You're not Archon. Good. See this box? Letters, in bottles. They come down the storm drain from Cinder Ward.", "BRAM: They're from Wick, to Joss Arlen. Best crane fitter on the water. He walked into those sheds with a cough and I went home for my tea.", "SAKURA: And nobody's given them to him?", "BRAM: You take them. Try his locker in the Drydock, and the cab of Crane Four. Then the register, if you can stand to.")
-remind = PackedStringArray("BRAM: Locker's in the Drydock. Crane Four's out over the water. The register's in the sheds.")
-finish = PackedStringArray("RENJI: He's in the register. Bed fifty-seven. They shipped him to the city centre.", "BRAM: Shipped. Not... Just shipped?", "SAKURA: Walking and talking, it said. We'll find him.", "BRAM: Then keep that lamp of his lit. He'd want it going the same way he is.")
-after = PackedStringArray("BRAM: You've still got the letters? Good. Don't read them. He'd want to be first.")
+offer_without = PackedStringArray("BRAM: Gate's shut. Day gang's gone home. I'm the day gang.", "BRAM: You're not Archon, are you? See this box? It's letters. In bottles. They come down the storm drain from Cinder Ward.", "BRAM: They're from a kid called Wick, to Joss Arlen. Joss walked into those sheds with a cough, and I... It's this smoke.", "SAKURA: And nobody's told him that they came?", "BRAM: You take them. Try his locker in the Drydock, and the cab of Crane Four. Then there's the register. I couldn't look.")
+remind = PackedStringArray("BRAM: Locker's in the Drydock. Crane Four's out over the water. The register's in the sheds. I'd come with you, but, you know. Smoke.")
+finish = PackedStringArray("RENJI: He's in the register. Bed fifty-seven. They shipped him to the city centre.", "BRAM: Shipped. When you say shipped. You mean, only shipped?", "SAKURA: It said that he was walking and talking. He was asking about Wick. We'll find him.", "BRAM: He would be. He never shut up about that kid. Here. It's a good lamp. Mind the smoke.")
+after = PackedStringArray("BRAM: You've still got the letters? Don't read them. He'd want to go first. Is it smoky, or is it me?")
 
 [node name="MarekQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2110, 0)
 script = ExtResource("giver")
 quest_id = &"dock19_kettle"
 talk_mark = &"dock19_kettle_asked"
-offer = PackedStringArray("MAREK: Sit, eat. You make the place look open.", "MAREK: Had a big lad in. Red jacket, shouts his order. Pays for two bowls, eats one, says he isn't waiting for anybody.", "RENJI: ...Did he say anything else?", "MAREK: That somebody's loud new kid would get the lot of you killed. Then he asked if she was eating properly.", "SAKURA: Who's loud?", "MAREK: I've three flasks going cold. Ruy in the Drydock, Sister Ilse in the sheds, Agda up the light. Would you?")
-remind = PackedStringArray("MAREK: Ruy, Ilse, Agda. It's only soup, but it's hot.")
-finish = PackedStringArray("MAREK: All three? And Agda said please? She must be ill.", "MAREK: Here. And that second bowl's still warm. He said leave it out.")
-after = PackedStringArray("MAREK: Second bowl's still out. I'm not asking questions.")
+offer = PackedStringArray("MAREK: Sit, sit! Are you hungry? Of course you are. Is it the fish? It's always the fish.", "MAREK: I had a big lad in. Red jacket. Shouts his order! Buys two bowls, eats one, says he's not waiting for anybody.", "RENJI: ...Say anything else?", "MAREK: Did he! Says some loud new kid's going to get you all killed. Then he wants to know if she's eating properly. Who asks that?", "SAKURA: Who's loud?", "MAREK: Now, who's going to take three flasks round for me? You are! Ruy in the Drydock, Sister Ilse in the sheds, Agda up the light.")
+remind = PackedStringArray("MAREK: Ruy, Ilse and Agda. Is it only soup? It is. Is it hot? For another ten minutes!")
+finish = PackedStringArray("MAREK: All three? And what did Agda say? 'Please'? Is she ill? She must be ill.", "MAREK: Here, for your trouble. And that second bowl's still out, look. Does he want it kept warm? He says he doesn't. So, yes.")
+after = PackedStringArray("MAREK: Second bowl was empty this morning. Washed up, too! Am I asking questions? I am not.")
 
 [node name="ToveQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(3600, 0)
@@ -317,15 +317,15 @@ script = ExtResource("giver")
 quest_id = &"dock19_evening_boat"
 hollow = NodePath("../../../People/Nell")
 awake_line = "I'll wait indoors tonight, thank you."
-offer = PackedStringArray("TOVE: Leave her be. That's Nell. She's waiting for the evening boat.", "SAKURA: There isn't one, though. Is there?", "TOVE: Not for forty-one evenings. They had me put the lamps out, too. I think it's the dark that keeps her standing there.", "TOVE: Three on the row, and the great one up the Harbour Light. My knees won't do the stairs.")
-remind = PackedStringArray("TOVE: Three lamps on the row. Then the great light, at the very top.")
-finish = PackedStringArray("NELL: Oh. It's lit. Is that the boat?", "TOVE: No, love. That's just the light.", "NELL: Then what am I doing out here in the rain?", "TOVE: ...Take my spare hood. I seem to have something in my eye.")
-after = PackedStringArray("TOVE: She's had two cups of tea and told me off about the curtains.")
+offer = PackedStringArray("TOVE: Leave her be, that's Nell. Forty-one evenings she's stood there for the evening boat. She never could be told.", "SAKURA: But there isn't a boat. Is there?", "TOVE: There is not. And they made me put the lamps out, so now she's standing in the dark as well, the stubborn old thing.", "TOVE: Three lamps on the row, and the great one up the Harbour Light. I'd do it, but my knees have opinions.")
+remind = PackedStringArray("TOVE: Three on the row, and then the great light, at the very top. She'll say that they're crooked. Ignore her.")
+finish = PackedStringArray("NELL: Oh. It's lit. Is that the boat?", "TOVE: No, love. It's just the light.", "NELL: Then what am I doing out here in the rain? You might have said, Tove!", "TOVE: I did say! ...Here, you take my spare hood. Go on. I've got something in my eye, and it's her.")
+after = PackedStringArray("TOVE: She's had two cups of tea and told me off about my curtains. They're perfectly good curtains.")
 
 [node name="IngaTalk" type="Area2D" parent="Stage/Quests"]
 position = Vector2(960, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("INGA: Mind the nets. I'm mending those.", "INGA: There's a man on the news says they've nearly cured it. I hope so. He has such a tired face.")
+lines = PackedStringArray("INGA: Mind the nets, I've only just done those.", "INGA: That man on the news says they've nearly cured it. I do hope so. He's got such a tired face. Somebody should feed him.")
 
 [node name="Lamp1" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1640, 0)
@@ -351,7 +351,7 @@ hang = 92.0
 [node name="Row" type="Node2D" parent="Stage/Story"]
 position = Vector2(260, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: There are people here. Just living here.", "RENJI: Where would they go?")
+lines = PackedStringArray("SAKURA: People live here! Just normally! There's somebody's pants on that line!", "RENJI: Where else would they go.", "KURO (COMM): They have moved the pants. You were loud.")
 x_range = 600.0
 
 [node name="StoreGate" type="StaticBody2D" parent="Stage/Gates"]

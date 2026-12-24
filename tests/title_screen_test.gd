@@ -1,6 +1,6 @@
 extends Node
 ## Headless test for the title screen: intro skip, press start, menu
-## navigation, New Game-only comic intro, and Cinder Ward loading.
+## navigation, the opening cutscene, and Cinder Ward loading.
 ## Run:  godot --headless --path . res://tests/title_screen_test.tscn
 
 var failures: Array[String] = []
@@ -92,15 +92,12 @@ func _run() -> void:
 	title.choose(&"continue")
 	check(title.state == TitleScreen.State.MENU, "Continue does nothing without a save")
 	title.choose(&"new_game")
-	check(title.state == TitleScreen.State.COMIC and title.comic_index == 0, "New Game starts the Renji mission comic")
-	await pad_button(JOY_BUTTON_A)
-	check(title.state == TitleScreen.State.COMIC and title.comic_index == 1, "A advances the mission panel")
-	await wait(0.15)
-	await pad_button(JOY_BUTTON_B)
-	check(title.state == TitleScreen.State.LEAVING, "B skips the mission comic and starts the game")
+	check(title.state == TitleScreen.State.LEAVING, "New Game starts the game")
 	await wait(1.6)
 	var scene := get_tree().current_scene
 	check(scene != null and scene.scene_file_path == TitleScreen.NEW_GAME_SCENE, "New Game loads Cinder Ward")
+	var opening := scene.find_child("Opening", true, false) as StoryScene if scene else null
+	check(opening != null and opening.playing, "the story opens with a cutscene in the street")
 
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)

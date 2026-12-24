@@ -256,10 +256,10 @@ script = ExtResource("giver")
 quest_id = &"dock19_left_behind"
 hollow = NodePath("../../../People/Ama")
 awake_line = "Ama. A, M, A. Write it on your hand if you like."
-offer = PackedStringArray("ILSE: Not a step closer. She's had enough people in boots.", "SAKURA: We're not with them.", "ILSE: No. You looked at her face first.", "ILSE: They took everyone on the list, and she wasn't on the list. So I stayed. It's two degrees in here and there are men in my loading bay with torches.")
-remind = PackedStringArray("ILSE: The men in the bay. Then the heaters, one at each end.")
-finish = PackedStringArray("ILSE: That's better. There. Warm hands.", "AMA: ...Ama. My name's Ama. Is there anything to eat?", "ILSE: I have half a bread roll and I am going to cry on it.")
-after = PackedStringArray("ILSE: The poster says cure. I nursed four hundred of them. I'd like to meet one who came back.")
+offer = PackedStringArray("ILSE: Stop there. Boots off or stay back. She's had quite enough people in boots.", "SAKURA: We're not with them! We're not. Hi. What's her name?", "ILSE: Nobody's asked that. She wasn't on the list, you see. They took everyone who was on the list.", "ILSE: So I stayed. It's two degrees. There are men with torches in my loading bay. I'd like them gone, and then I'd like the heating.")
+remind = PackedStringArray("ILSE: Men first, heaters second. There's one at each end. Quick as you can, please, her hands are cold.")
+finish = PackedStringArray("ILSE: Right. Better. Let's have those hands. There, now. There.", "AMA: ...Ama. I'm Ama. Is there anything to eat?", "ILSE: There's half a bread roll. You'll eat it slowly, and I'm just going to... I'll be back in one minute.")
+after = PackedStringArray("ILSE: Four hundred of them, I nursed. The poster says 'cure'. I'd like to meet one. Just one. Drink some water, you two.")
 
 [node name="IlseFlask" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2330, 0)
@@ -268,8 +268,8 @@ mark_id = &"dock19_flask_sheds"
 needs = Array[StringName]([&"dock19_kettle_asked"])
 prompt = "ILSE"
 style = "none"
-not_yet = PackedStringArray("ILSE: I'm listening for the boiler. It used to tick.")
-lines = PackedStringArray("ILSE: Marek sent this? Tell him he's a dreadful cook and I love him.")
+not_yet = PackedStringArray("ILSE: Quiet, please, I'm listening for that boiler. It ought to tick.")
+lines = PackedStringArray("ILSE: From Marek? He's a dreadful cook. Too much salt. You tell him that I said... Tell him that I finished it.")
 
 [node name="Register" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2110, 0)
@@ -277,7 +277,7 @@ script = ExtResource("switch")
 mark_id = &"wick_father_shipped"
 prompt = "READ THE REGISTER"
 style = "none"
-lines = PackedStringArray("SAKURA: Arlen... Arlen, J. Crane fitter. Bed fifty-seven, hold two.", "RENJI: 'Condition: walking, talking, asks about his child.' Shipped nine days ago. City centre.", "SAKURA: He's alive, then. Wick's dad is alive.")
+lines = PackedStringArray("SAKURA: Arlen... Arlen... Here! Arlen, J. Crane fitter. Bed fifty-seven, hold two.", "RENJI: 'Walking. Talking. Asks about his child.' Shipped nine days ago. City centre.", "SAKURA: So he's alive! Nine days ago he was alive, and he was asking for Wick!")
 
 [node name="Heater1" type="Area2D" parent="Stage/Quests"]
 position = Vector2(560, 0)
@@ -285,7 +285,7 @@ script = ExtResource("switch")
 mark_id = &"dock19_heater_1"
 prompt = "TURN ON"
 style = "valve"
-lines = PackedStringArray("SAKURA: One heater, ticking.")
+lines = PackedStringArray("SAKURA: That's one! It ticks. I think it's meant to tick.")
 
 [node name="Heater2" type="Area2D" parent="Stage/Quests"]
 position = Vector2(3400, 0)
@@ -298,7 +298,7 @@ lines = PackedStringArray("RENJI: That's this end warm.")
 [node name="Sheds" type="Node2D" parent="Stage/Story"]
 position = Vector2(300, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: It's so clean. That's worse, somehow.", "RENJI: Four hundred beds. Look at the shoes.")
+lines = PackedStringArray("SAKURA: It's so clean. I thought it'd be horrible, and it's just really, really clean.", "RENJI: Four hundred beds. All the shoes are still here.")
 x_range = 600.0
 
 [node name="BayFight" type="Node2D" parent="Stage/Ambushes"]

@@ -204,15 +204,12 @@ func jump(start: Vector2, dir: float, land_y: float, what: String) -> void:
 
 ## A caption holds two lines. Anything longer would lose its end.
 func _captions(area: Node) -> void:
-	var font := ThemeDB.get_project_theme().default_font if ThemeDB.get_project_theme() else ThemeDB.fallback_font
-	var line_h := font.get_multiline_string_size("A", HORIZONTAL_ALIGNMENT_LEFT, -1, 8).y
-	var width := StoryCaption.BOX.size.x - 18
 	var long: Array[String] = []
 	for node in [area] + area.find_children("*", "", true, false):
 		for p in node.get_property_list():
 			if p["type"] == TYPE_PACKED_STRING_ARRAY and p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
 				for line: String in node.get(p["name"]):
-					if font.get_multiline_string_size(line.substr(line.find(":") + 1).strip_edges(), HORIZONTAL_ALIGNMENT_LEFT, width, 8).y > line_h * 2.5:
+					if not StoryCaption.fits(line):
 						long.append(line)
 	check(long.is_empty(), "every line of talk fits its caption %s" % [long if long else ""])
 

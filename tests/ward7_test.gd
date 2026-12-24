@@ -77,6 +77,8 @@ func _same_layout(a: Dictionary, b: Dictionary) -> bool:
 
 func _run() -> void:
 	Party.reset()
+	# These would hold the hero still in the middle of the test.
+	Party.mark(&"ward7_relay_talk")
 	level = load("res://scenes/levels/ward7.tscn").instantiate()
 	add_child(level)
 	hero = level.hero

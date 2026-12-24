@@ -168,7 +168,7 @@ style = "door"
 [node name="Board" type="Node2D" parent="Stage/Story"]
 position = Vector2(300, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Departures. Every line says the same thing.", "RENJI: All wards. All cancelled.")
+lines = PackedStringArray("SAKURA: They're all cancelled. Every single line. It says 'sorry for any inconvenience'!", "RENJI: Year-old sorry.")
 x_range = 300.0
 
 [node name="Quests" type="Node2D" parent="Stage"]
@@ -177,16 +177,16 @@ x_range = 300.0
 position = Vector2(2300, 216)
 script = ExtResource("giver")
 quest_id = &"centre_other_side"
-offer = PackedStringArray("HARUTO: Shh. Listen.", "HARUTO: Three knocks. Then a wait. Then three knocks. It's been every evening since the spring.", "HARUTO: The notice says there's nobody there. I sweep this platform. I know what nobody sounds like.", "HARUTO: Try the wall. Low down, up on the sign gantry, and by the last carriage. If they answer, I'm not mad.")
-remind = PackedStringArray("HARUTO: Low on the wall, up on the gantry, by the last carriage. Knock, then wait.")
-finish = PackedStringArray("RENJI: They answered. All three.", "HARUTO: Then how many of them are there?", "SAKURA: A whole ward. Tell them the noodle shop on Lantern Row is open. They'll know what it means.", "HARUTO: Then take this. Staff key, the stairs by the last carriage. There's a whole station under this one.", "HARUTO: Every line used to meet down there. Somebody only has to switch them on from the far end.")
-after = PackedStringArray("HARUTO: We've got as far as the alphabet. She's quicker than me.")
+offer = PackedStringArray("HARUTO: Excuse me. I'm so sorry. Could you listen to something for me?", "HARUTO: Three knocks. Then a gap. Then three knocks. Every evening since the spring. You'll think I'm being silly.", "HARUTO: The notice says that there's nobody there. But I sweep this platform, and I do know what nobody sounds like.", "HARUTO: Would you try the wall? Low down, up on the sign gantry, and by the last carriage. Please don't laugh if it's the pipes.")
+remind = PackedStringArray("HARUTO: Low on the wall, up on the gantry, by the last carriage. Knock, and then wait. It's the waiting that's difficult.")
+finish = PackedStringArray("RENJI: They answered. All three.", "HARUTO: They did? Oh. Oh, my goodness. How many of them are there?", "SAKURA: A whole ward! Tell them the noodle shop on Lantern Row's open! They'll know what it means!", "HARUTO: Then you ought to have the staff key. The stairs by the last carriage. There's an entire station under this one.", "HARUTO: All of the lines met there once. They sounded lovely. Somebody only has to switch them on from the far end.")
+after = PackedStringArray("HARUTO: We've got as far as the alphabet. She's much quicker than I am. She laughs at my 'Q'. I don't mind it.")
 
 [node name="KnockLow" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2540, 216)
 script = ExtResource("switch")
 mark_id = &"centre_knock_1"
-lines = PackedStringArray("RENJI: One. Two. Three.", "SAKURA: ...One. Two. Three.")
+lines = PackedStringArray("RENJI: One. Two. Three.", "SAKURA: ...One. Two. Three! Renji! They did it back!")
 style = "none"
 prompt = "KNOCK"
 
@@ -194,7 +194,7 @@ prompt = "KNOCK"
 position = Vector2(2530, -50)
 script = ExtResource("switch")
 mark_id = &"centre_knock_2"
-lines = PackedStringArray("SAKURA: That one was fast. That was somebody small.")
+lines = PackedStringArray("SAKURA: That was really fast. That's somebody little!")
 style = "none"
 prompt = "KNOCK"
 
@@ -202,7 +202,7 @@ prompt = "KNOCK"
 position = Vector2(1960, 216)
 script = ExtResource("switch")
 mark_id = &"centre_knock_3"
-lines = PackedStringArray("RENJI: It's in the rail. They're hitting the rail on the other side.")
+lines = PackedStringArray("RENJI: It's in the rail. They're hitting it on the other side.")
 style = "none"
 prompt = "KNOCK ON THE RAIL"
 
@@ -210,7 +210,7 @@ prompt = "KNOCK ON THE RAIL"
 position = Vector2(480, 0)
 script = ExtResource("switch")
 mark_id = &"centre_poster_station"
-lines = PackedStringArray("SAKURA: Right over the timetable.")
+lines = PackedStringArray("SAKURA: Right over the timetable. Nobody needs the timetable, it's all cancelled.")
 style = "none"
 prompt = "PUT UP A POSTER"
 
