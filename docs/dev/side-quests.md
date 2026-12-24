@@ -52,10 +52,13 @@ The three tall areas are in `scenes/areas/cinder_heights.tscn`:
 | The Downworks | the storm drain, x 3720 | **down** five floors of drains; the sump fight is optional | the outfall to the street, x 4560, bolted until you've used it |
 | Kiln Heights | the alley, x 15520 | **up** nine floors of balconies, three lifts | the roof stair to the main rooftops, x 17800, bolted until you've used it |
 
-Cinder Ward has 15 collectables: six name tags, six old postcards (two in each
+Cinder Ward has these collectables: six name tags, six old postcards (two in each
 tall area) and three Ember Cores.
 
 The Flooded Metro's five are in [metro.md](metro.md#side-quests). The City Centre's seven are in [city-centre.md](city-centre.md#side-quests).
+
+Cinder Ward also has four **Echo Shards**, three of them in rooms that only one
+hero can open. Every ward has some: see [hero-secrets.md](hero-secrets.md).
 
 ## Add a side quest
 

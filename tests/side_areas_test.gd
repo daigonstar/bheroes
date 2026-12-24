@@ -155,19 +155,19 @@ func _run() -> void:
 		if placed.has(id):
 			await take(id)
 			check(placed.get(id, 0) == 1 and Party.has_mark(id), "%s can be found" % Party.collectables[id].title)
-	check(placed.size() == 12 and Party.collectable_count(&"cinder_ward") == Vector2i(10, 16), "10 of the ward's 16 collectables are down these alleys")
+	check(placed.size() == 12 and Party.collectable_count(&"cinder_ward") == Vector2i(10, 18), "10 of the ward's 18 collectables are down these alleys")
 	check(Party.max_hp_of(&"renji") == base + 3 * Party.CORE_HP, "three Ember Cores raise max HP")
 
 	# The climbs. The memory is marked as seen, or the way across the hall would start it.
 	Party.mark(&"memory_dojo")
 	await can_move()
-	for h: Array in [["RowGround", "RowAwning1", 450.0, 0.0], ["RowAwning1", "RowAc", 548.0, 1.0], ["RowAc", "RowBalcony1", 655.0, 1.0],
-			["RowBalcony1", "RowBalcony2", 948.0, 1.0], ["RowGround", "RowAwning2", 1300.0, 0.0],
+	for h: Array in [["RowGround", "RowCrate1", 346.0, 1.0], ["RowCrate1", "RowAwning1", 408.0, 1.0], ["RowAwning1", "RowAc", 548.0, 1.0], ["RowAc", "RowBalcony1", 655.0, 1.0],
+			["RowBalcony1", "RowBalcony2", 948.0, 1.0], ["RowGround", "RowCrate2", 1162.0, 1.0], ["RowCrate2", "RowAwning2", 1224.0, 1.0],
 			["DojoFloor", "DojoRubble", 3025.0, 1.0], ["DojoRubble", "DojoBeam3", 3075.0, -1.0], ["DojoBeam3", "DojoBeam2", 2955.0, -1.0], ["DojoBeam2", "DojoBeam1", 2755.0, -1.0],
 			["CourtGround", "CourtDumpster", 220.0, 1.0], ["CourtDumpster", "CourtLanding1", 305.0, 1.0], ["CourtLanding1", "CourtLanding2", 535.0, 1.0],
 			["CourtLanding2", "CourtLanding3", 755.0, 1.0], ["CourtLanding3", "CourtLanding4", 815.0, -1.0], ["CourtLanding4", "CourtLanding5", 522.0, -1.0],
 			["CourtLanding5", "CourtLanding6", 215.0, -1.0], ["CourtLanding6", "CourtLanding7", 148.0, 1.0], ["CourtLanding7", "CourtLanding8", 405.0, 1.0], ["CourtLanding8", "CourtLanding9", 688.0, 1.0],
-			["MarketGround", "MarketCrate", 440.0, 1.0], ["MarketCrate", "MarketAwning1", 510.0, 1.0], ["MarketAwning1", "MarketRoof1", 695.0, 1.0],
+			["MarketGround", "MarketCrate", 470.0, 1.0], ["MarketCrate", "MarketAwning1", 538.0, 1.0], ["MarketAwning1", "MarketRoof1", 695.0, 1.0],
 			["MarketRoof1", "MarketRoof2", 965.0, 1.0], ["MarketRoof2", "MarketRoof3", 1196.0, 1.0],
 			["SidingGround", "SidingCrate1", 316.0, 1.0], ["SidingCrate1", "SidingCrate3", 372.0, 1.0], ["SidingCrate3", "SidingTrainRoof", 430.0, 1.0]]:
 		await hop(h[0], h[1], h[2], h[3])
@@ -219,13 +219,11 @@ func _run() -> void:
 	# The page in the pause menu, and starting over.
 	var menu := level.get_node("UI/EquipMenu")
 	menu.open()
-	menu.slot_index = 6
-	menu._accept()
-	check(menu.quest_log.is_open and menu.quest_log.rows().size() == 7, "the side quest page lists 4 quests and 3 sets")
+	menu.show_page(menu.quest_log)
+	check(menu.quest_log.visible and menu.quest_log.rows().size() == 7, "the side quest page lists 4 quests and 3 sets")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	check(menu._labels.all(func(l: Label) -> bool: return not l.visible), "and hides the equipment page behind it")
-	menu.quest_log.close()
+	check(not menu.gear.visible, "and hides the gear page")
 	menu.close()
 	await get_tree().process_frame
 	await frames(3)

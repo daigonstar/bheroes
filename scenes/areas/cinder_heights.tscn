@@ -26,6 +26,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/dredger.tscn" id="dredger"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_boss.gd" id="ambush_boss"]
 
 [node name="CinderHeights" type="Node2D"]
 script = ExtResource("district")
@@ -139,9 +141,9 @@ one_way = true
 kind = "gantry"
 
 [node name="ChimneyFloor" type="StaticBody2D" parent="Level"]
-position = Vector2(560, 10108)
+position = Vector2(740, 10108)
 script = ExtResource("solid")
-size = Vector2(800, 10)
+size = Vector2(620, 10)
 one_way = true
 kind = "gantry"
 
@@ -158,11 +160,10 @@ size = Vector2(40, 824)
 kind = "chimney"
 
 [node name="FlueRung1" type="StaticBody2D" parent="Level"]
-position = Vector2(700, 10052)
+position = Vector2(790, 10054)
 script = ExtResource("solid")
-size = Vector2(150, 8)
-one_way = true
-kind = "rung"
+size = Vector2(60, 54)
+kind = "crate"
 
 [node name="FlueRung2" type="StaticBody2D" parent="Level"]
 position = Vector2(870, 9996)
@@ -230,7 +231,14 @@ kind = "rung"
 [node name="StackCrown" type="StaticBody2D" parent="Level"]
 position = Vector2(640, 9284)
 script = ExtResource("solid")
-size = Vector2(720, 10)
+size = Vector2(410, 10)
+one_way = true
+kind = "crown"
+
+[node name="StackCrownEast" type="StaticBody2D" parent="Level"]
+position = Vector2(1230, 9284)
+script = ExtResource("solid")
+size = Vector2(130, 10)
 one_way = true
 kind = "crown"
 
@@ -363,6 +371,12 @@ script = ExtResource("solid")
 size = Vector2(1900, 160)
 kind = "street"
 
+[node name="KilnCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(370, 16950)
+script = ExtResource("solid")
+size = Vector2(52, 50)
+kind = "crate"
+
 [node name="KilnWallLeft" type="StaticBody2D" parent="Level"]
 position = Vector2(-20, 15340)
 script = ExtResource("solid")
@@ -376,7 +390,7 @@ size = Vector2(20, 1660)
 kind = "side_wall"
 
 [node name="KilnStep1" type="StaticBody2D" parent="Level"]
-position = Vector2(430, 16942)
+position = Vector2(430, 16898)
 script = ExtResource("solid")
 size = Vector2(150, 8)
 one_way = true
@@ -576,7 +590,7 @@ position = Vector2(1000, 9800)
 position = Vector2(1000, 9420)
 
 [node name="CrownRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot")]
-position = Vector2(1180, 9284)
+position = Vector2(1290, 9284)
 respawn_time = -1.0
 
 [node name="CrownTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
@@ -619,14 +633,8 @@ sight_range = 300.0
 position = Vector2(1180, 13500)
 respawn_time = -1.0
 
-[node name="Dredger" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
-position = Vector2(760, 14100)
-respawn_time = -1.0
-display_name = "The Dredger"
-max_hp = 420
-tint = Color(0.7, 0.95, 0.9, 1)
-xp_reward = 120
-credit_reward = 60
+[node name="Dredger" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("dredger")]
+position = Vector2(960, 14100)
 
 [node name="SumpDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
 position = Vector2(980, 13950)
@@ -799,6 +807,14 @@ script = ExtResource("ambush")
 width = 960.0
 trigger_offset = 120.0
 mark_id = &"sump_clear"
+
+[node name="Boss" type="Node" parent="Stage/Ambushes/SumpAmbush"]
+script = ExtResource("ambush_boss")
+boss = NodePath("../../../../Enemies/Dredger")
+title = "THE DREDGER"
+subtitle = "Archon drainage unit"
+music = &"boss_escort"
+song_kicks_in = 10.0
 
 [node name="Hazards" type="Node2D" parent="Stage"]
 

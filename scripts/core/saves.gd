@@ -17,7 +17,7 @@ signal failed
 
 ## The shape of the file. Only raise it when old files need rewriting to be
 ## understood, and add the step to _upgrade(). New things in data/ don't need it.
-const VERSION := 1
+const VERSION := 2
 const SLOTS := 3
 ## Ids that changed after players had them: {&"old_name": &"new_name"}.
 ## Loading an old save swaps them. Never take a line out.
@@ -102,6 +102,8 @@ func load_game(from_slot: int) -> String:
 	slot = from_slot
 	play_time = _number(data.get("play_time"))
 	_place = _dict(data.get("place"))
+	if not _dict(data.get("party")).has("opened_missions"):  # from before wards opened in order
+		Party.reach(StringName(str(_place.get("place", ""))))
 	_arrival = {}
 	_wait = -1.0
 	var scene := scene_of(StringName(str(_place.get("place", HUB))))
@@ -151,6 +153,16 @@ func save_now() -> bool:
 ## doors (see WardDoor). The boss of a ward that's been cleared stays beaten.
 func arrive(ward: StringName, door: String) -> void:
 	_arrival = {"place": str(ward), "arrive": door, "boss_beaten": Party.cleared_missions.has(ward)}
+
+
+## Going to a stage from the bunker or from the stage before it. A ward that's
+## been cleared opens to walk around in, with its boss still beaten; one that
+## hasn't starts from the beginning.
+func visit(scene: String) -> void:
+	_arrival = {}
+	for m in MissionData.all():
+		if m.scene == scene and Party.cleared_missions.has(m.id):
+			arrive(m.id, "")
 
 
 ## A stage asks this once when it starts: where in here to put the hero. Empty
@@ -278,6 +290,10 @@ func _upgrade(data: Dictionary) -> Dictionary:
 	if _number(data.get("version")) <= VERSION and not RENAMED.is_empty():
 		data["party"] = _rename(data["party"])
 		data["place"] = _rename(data.get("place"))
+	if _number(data.get("version")) < 2:
+		# The crew used to share one set of gear. The player's main hero keeps it on.
+		var party: Dictionary = data["party"]
+		party["gear"] = {str(party.get("main_hero", "renji")): _dict(party.get("gear"))}
 	return data
 
 

@@ -55,8 +55,13 @@ extends Resource
 @export var air_jumps := 0
 @export var air_jump_velocity := 365.0
 @export var air_jump_anim: StringName = &"petal_jump"
+## The moves that open ways through the world, for HeroDoor and HeroSwitch.
+## Known names: flame_dash, sakura_wave, petal_jump, smoke_vanish (slips through
+## lasers and grates), plasma_beam (burns welds). See docs/dev/hero-secrets.md.
+@export var field_moves: Array[StringName] = []
 @export var can_dodge := true
-@export var dodge_speed := 240.0
+## Speed of the roll. 440 covers about 135 px, nearly two hero heights.
+@export var dodge_speed := 440.0
 @export var can_guard := true
 @export var can_grab_ledges := true
 ## How far above the feet (px) the hands are in the last ledge_grab frame.

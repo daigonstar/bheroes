@@ -38,19 +38,38 @@ traversal; equipment never gates the map.
 | Slot | Who it belongs to | What it changes | Art cost |
 |---|---|---|---|
 | Weapon | Each hero, within their own weapon type (Renji: katanas) | Damage, speed, reach, element, sometimes a special on one move | Blade and trail tint on existing animations, plus an icon |
-| Body armour | Shared by the crew | Defence, element resistance | Icon |
-| Head | Shared by the crew | Defence, a secondary stat | Icon |
-| Accessory x2 | Shared by the crew | Effects: lifesteal, faster Ignis call-in, drop rate | Icon |
+| Body armour | One hero at a time | Defence, element resistance | Icon |
+| Head | One hero at a time | Defence, a secondary stat | Icon |
+| Accessory x2 | One hero at a time | Effects: lifesteal, faster Ignis call-in, drop rate | Icon |
 | Consumables | Shared, on a quick-use button | Healing, cures, throwables | Icon, small throw sprite |
 
+- **Each hero wears their own gear; the inventory is shared** (Robb, 2026-12-23,
+  replacing armour shared by the crew). There is one of each item, so giving it
+  to another hero takes it off the first.
 - Weapons stay inside each hero's type so every attack animation is drawn once.
 - Sources: enemy drops (rare drops per family, recorded in a bestiary), the hub
   shop, secrets (breakable walls, hidden rooms, side challenges), boss rewards.
 - The campaign has a few dozen handcrafted pieces. Randomised loot belongs to
   the Time Fractures only.
 
-In the prototype: `EquipmentData` in `data/items/`, inventory and loadouts in
-`Party`, the equip screen in `scripts/ui/equip_menu.gd`.
+In the game: `EquipmentData` in `data/items/`, inventory and loadouts in
+`Party`, the pause menu in `scripts/ui/equip_menu.gd` with its pages in
+`scripts/ui/menu/`.
+
+## Crafting materials
+
+One pile for the crew, collected from chapter 1. Nothing uses them yet: weapon
+upgrades are planned for later (see the design doc).
+
+| Material | Where it comes from |
+|---|---|
+| Aegis Glass | Enemies with an Aegis, 35% of the time |
+| Loom Filament | Zealots and chanters of the Glass Choir, 35% |
+| Ash-Veil Steel | Red Circuit samurai, 35% |
+| Boss Core | One for each chapter, the first time it's finished |
+
+All of them except Boss Cores can also be hidden in wards as caches. Files:
+`MaterialData` in `data/materials/`.
 
 ## Endgame: Time Fractures
 

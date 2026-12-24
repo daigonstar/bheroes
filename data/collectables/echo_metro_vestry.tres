@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_metro_vestry"
+title = "The First Verse"
+ward = &"flooded_metro"
+kind = 0
+set_name = "Echo Shards"
+body = "A choir practice, before the masks. Everyone laughs at a wrong note. \"Again,\" says the one who laughed loudest. \"From where it hurts.\""
+behind = &"smoke_vanish"
+color = Color(0.56, 0.9, 1, 1)

@@ -7,6 +7,6 @@ script = ExtResource("1")
 id = &"dock19"
 title = "Dock 19"
 layer = 1
-at = Vector2(2.0, -0.6)
+at = Vector2(6.6, -5.1)
 links = Array[StringName]([&"foundry"])
 mission = &"dock19"

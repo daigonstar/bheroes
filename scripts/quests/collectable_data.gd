@@ -18,4 +18,8 @@ enum Kind {
 ## The set it belongs to, for the pause menu, e.g. "Dojo name tags".
 @export var set_name := ""
 @export_multiline var body := ""
+## The field move it takes to get here, if it's behind a HeroDoor (one of
+## HeroData.field_moves). Nobody in the game has it yet? Then it isn't counted
+## in the ward's totals until somebody does, or until it's found.
+@export var behind: StringName = &""
 @export var color := Color(1.0, 0.72, 0.38)

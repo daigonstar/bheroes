@@ -171,12 +171,8 @@ func _run() -> void:
 	check(not machine.gift_ready(), "...only once")
 
 	# --- The lore list scrolls --------------------------------------------------
-	var menu := hub.equip_menu
-	menu.lore_index = 0
-	check(menu.lore_first_row(20) == 0, "the lore list starts at the top")
-	menu.lore_index = 19
-	check(menu.lore_first_row(20) + menu.LORE_ROWS == 20, "...and scrolls to the last entry")
-	menu.lore_index = 0
+	check(MenuPage.first_row(0, LorePage.ROWS, 30) == 0, "the lore list starts at the top")
+	check(MenuPage.first_row(29, LorePage.ROWS, 30) + LorePage.ROWS == 30, "...and scrolls to the last entry")
 	await stand_at(Vector2(560, 0))
 	await frames(10)
 
@@ -291,7 +287,7 @@ func _run() -> void:
 	hub.equip_menu.open()
 	await frames(3)
 	await press(&"switch_hero")
-	check(Party.lead == lead and hub.equip_menu._hero_id() != lead.id, "the equip menu shows the other hero's gear without switching")
+	check(Party.lead == lead and hub.equip_menu.gear.hero != lead, "the equip menu shows the other hero's gear without switching")
 	hub.equip_menu.close()
 	await frames(5)
 	# --- Lantern --------------------------------------------------------------
@@ -314,6 +310,7 @@ func _run() -> void:
 	for i in range(1, missions.size()):
 		check(missions[i - 1].order < missions[i].order, "%s comes before %s" % [missions[i - 1].title, missions[i].title])
 	check(missions.all(func(m: MissionData) -> bool: return ResourceLoader.exists(m.scene)), "every mission's scene exists")
+	Settings.all_wards_open = false
 	var map := hub.world_map
 	for m in missions:
 		check(map.wards.any(func(w: WardData) -> bool: return w.mission == m.id), "%s has a ward on the map" % m.id)

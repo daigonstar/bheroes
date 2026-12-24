@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/boss_omen.gd" id="omen"]
+
+[node name="Omens" type="Node2D"]
+
+[node name="Fire1" type="Node2D" parent="."]
+position = Vector2(3400, 0)
+script = ExtResource("omen")
+kind = 5
+strength = 0.6
+
+[node name="Fire2" type="Node2D" parent="."]
+position = Vector2(4900, 0)
+script = ExtResource("omen")
+kind = 5
+strength = 1.0
+
+[node name="Watcher" type="Node2D" parent="."]
+position = Vector2(5720, 0)
+script = ExtResource("omen")
+kind = 2
+strength = 1.0
+watcher_sheet = "res://assets/enemies/ignis_rival/anims.json"
+
+[node name="Fire3" type="Node2D" parent="."]
+position = Vector2(7480, 200)
+script = ExtResource("omen")
+kind = 5
+strength = 1.6
+
+[node name="Hush" type="Node2D" parent="."]
+position = Vector2(7930, -56)
+script = ExtResource("omen")
+kind = 7
+strength = 1.0

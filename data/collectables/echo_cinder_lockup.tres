@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_cinder_lockup"
+title = "Exhibit Nine"
+ward = &"cinder_ward"
+kind = 0
+set_name = "Echo Shards"
+body = "A clerk reading a list: one kettle, one school bag, one sword, wooden, child's. \"Owners won't be needing them.\" Then, quieter: \"Sorry.\""
+behind = &"smoke_vanish"
+color = Color(0.56, 0.9, 1, 1)

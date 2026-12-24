@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_centre_vault"
+title = "Lot Forty"
+ward = &"city_centre"
+kind = 0
+set_name = "Echo Shards"
+body = "A quiet auction. The lot is a memory: somebody's wedding, \"barely worn\". The bidding is polite, and quick."
+behind = &"smoke_vanish"
+color = Color(0.56, 0.9, 1, 1)

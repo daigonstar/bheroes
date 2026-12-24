@@ -35,7 +35,7 @@ make sense without her.
 3. Edit **Lines**.
 
 It waits until a fight is over, and is heard once per game. Everything said is in the pause
-menu under **Comms Log**. Useful settings:
+menu under **Comms** tab. Useful settings:
 
 - **Return Visit**: only after the mission is finished.
 - **Needs Mark**: only once something has happened, like `volt_joined` or

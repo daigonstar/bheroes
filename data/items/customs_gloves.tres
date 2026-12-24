@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"customs_gloves"
+display_name = "Customs Gloves"
+description = "Thick grey leather, for hands that open other people's boxes."
+slot = 3
+icon_color = Color(0.66, 0.6, 0.5, 1)
+attack = 3
+defense = 3

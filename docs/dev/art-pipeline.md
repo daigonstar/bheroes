@@ -184,6 +184,13 @@ game pixels. In `build_cinder_ward.py`:
   It also makes the half-size `insulators_*_small`;
 - the `city_*` pictures have windows painted on, so use them only for distant
   buildings. Near walls use `brick` or `concrete`;
+- leave room for the hero. An awning's skirt hangs 21 px below the line you walk
+  on, a catwalk's girder 27 px, so put them **100 px or more** above the floor.
+  That is too high for one jump, so add a crate about 50 px tall beside it;
+- a low ledge heroes walk past (boss arenas) gets the kind `bench`: machinery
+  drawn behind the hero. A raised floor gets `plinth`, which is solid;
+- crates and dumpsters taller than their picture stand on a pallet or stack up;
+  the build does that for you;
 - a railing or edge must end where its platform ends, or players will try to
   stand on it.
 
@@ -236,7 +243,8 @@ Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
 
 If a piece is missing, both fall back to the old plain drawing.
 Still to do: menus, dialogue, boss bar (sheets not made yet), and wiring the
-icons into the equip menu and the glyphs and banners into prompts and toasts.
+banners into toasts. The sheet `ui_icons_2` (newer items and materials) isn't made
+yet; until then those items show a tinted slot icon.
 
 ## Title screen art, music and sounds
 

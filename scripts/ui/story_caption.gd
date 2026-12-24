@@ -7,7 +7,7 @@ extends Control
 ##   StoryCaption.chat(get_tree(), ["RENJI: ..."])   banter: waits until the
 ##                                                   fight nearby is over
 ## Lines queue up. "NAME (COMM): ..." is somebody on the radio: a crackle, and a
-## cyan picture. Everything said is kept in heard, for the pause menu's Comms Log.
+## cyan picture. Everything said is kept in heard, for the pause menu's Comms page.
 ##
 ## Someone who hasn't joined yet can't talk. Quests and banter give another line
 ## for that after a bar: "SAKURA: Who lived here? | RENJI: Everybody lived here."
@@ -158,6 +158,7 @@ static func fighting(tree: SceneTree) -> bool:
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	add_to_group(PauseMenu.COVERED)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 

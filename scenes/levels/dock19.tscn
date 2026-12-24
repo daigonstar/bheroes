@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene load_steps=54 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/dock19.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/dock19/dock19_set.glb" id="glb"]
@@ -43,6 +43,14 @@
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/areas/dock19_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_hazard_tall.png" id="pic_door_hazard_tall"]
+[ext_resource type="Texture2D" path="res://assets/textures/dock19/container_blue.png" id="pic_container_blue"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_vault_tall.png" id="pic_door_vault_tall"]
+[ext_resource type="Texture2D" path="res://assets/textures/dock19/container_orange.png" id="pic_container_orange"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_dock19.tscn" id="omens"]
 
 [sub_resource type="Environment" id="Environment_dock19"]
 background_mode = 2
@@ -684,6 +692,28 @@ label = "CABLE TO THE HARBOUR LIGHT"
 style = "hatch"
 opens_from_other_side = &"dock19_cable"
 
+[node name="BondedGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1370, 0)
+script = ExtResource("hero_door")
+gate_id = &"dock19_bonded"
+seal = "lasers"
+look = PackedStringArray("SAKURA: Customs lasers. On a dock nobody checks any more.", "RENJI: Too tight for me. Leave it.")
+door_picture = ExtResource("pic_door_hazard_tall")
+housing = ExtResource("pic_container_blue")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/BondedDoor")
+label = "THE BONDED STORE"
+
+[node name="ContainerGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(4700, 0)
+script = ExtResource("hero_door")
+gate_id = &"dock19_container"
+seal = "welded"
+look = PackedStringArray("SAKURA: There are holes along the top. Drilled. From inside.", "RENJI: Knock.", "SAKURA: ...Nothing. It needs a cutter, Renji. A real one.")
+door_picture = ExtResource("pic_door_vault_tall")
+housing = ExtResource("pic_container_orange")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/ContainerDoor")
+label = "THE LAST CONTAINER"
+
 [node name="LoreGateOrder" type="Area2D" parent="Stage/Lore"]
 position = Vector2(720, 0)
 script = ExtResource("lore")
@@ -861,6 +891,31 @@ position = Vector2(360, 0)
 script = ExtResource("keepsake")
 collectable_id = &"dock19_stamp"
 
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="SecretStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1730, -204)
+script = ExtResource("star")
+
+[node name="SecretStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1860, -258)
+script = ExtResource("star")
+
+[node name="SecretStar3" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1720, -312)
+script = ExtResource("star")
+
+[node name="SecretStar4" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1580, -366)
+script = ExtResource("star")
+
+[node name="Secrets" type="Node2D" parent="Stage"]
+
+[node name="EchoStars" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(1635, -366)
+script = ExtResource("keepsake")
+collectable_id = &"echo_dock19_stars"
+
 [node name="Decor" type="Node2D" parent="."]
 
 [node name="F1" type="Node2D" parent="Decor"]
@@ -943,6 +998,9 @@ position = Vector2(0, 7000)
 [node name="HarbourLight" parent="Areas" instance=ExtResource("area_light")]
 position = Vector2(0, 9000)
 
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 11000)
+
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="GateTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
@@ -1012,6 +1070,9 @@ aegis_max = 24
 
 [node name="IgnisDuel" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 13.2
+boss_title = "IGNIS"
+boss_subtitle = "Old fire, same scars"
 mark_id = &"dock19_manifest"
 lore_id = &"dock19_manifest"
 drop_item = &"slag_wraps"
@@ -1159,3 +1220,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

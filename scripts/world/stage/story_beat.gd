@@ -7,7 +7,7 @@ extends Node2D
 ## "NAME (COMM): ..." for somebody on the radio.
 ##
 ## The talk waits for a fight to end, and everything said can be read again in
-## the pause menu's Comms Log. Each exchange is heard once per game.
+## the pause menu's Comms page. Each exchange is heard once per game.
 
 @export var lines := PackedStringArray():
 	set(v):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/high_platform_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
 
 [node name="HighPlatform" type="Node2D"]
 script = ExtResource("district")
@@ -190,7 +191,7 @@ not_yet = PackedStringArray("RENJI: An aerial. Somebody's wired it up by hand.")
 [node name="StarPath" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1960, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("SAKURA: There's a ledge out there, past the gate. But there's nothing between here and it. Nothing I can see, anyway.", "RENJI: Then we need to see better.")
+lines = PackedStringArray("SAKURA: Look up. There's a way over the gate, if you squint. No, properly squint.", "RENJI: I'm not squinting.")
 prompt = "LOOK"
 
 [node name="PlatformGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
@@ -226,6 +227,39 @@ lore_id = &"centre_platform_rules"
 position = Vector2(1500, -216)
 script = ExtResource("lore")
 lore_id = &"centre_frosted_glass"
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="SecretStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1980, -54)
+script = ExtResource("star")
+
+[node name="SecretStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2085, -108)
+script = ExtResource("star")
+
+[node name="SecretStar3" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1960, -162)
+script = ExtResource("star")
+
+[node name="SecretStar4" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2080, -216)
+script = ExtResource("star")
+
+[node name="SecretStar5" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(1960, -270)
+script = ExtResource("star")
+
+[node name="SecretStar6" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2080, -324)
+script = ExtResource("star")
+
+[node name="Secrets" type="Node2D" parent="Stage"]
+
+[node name="EchoStars" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(2135, -324)
+script = ExtResource("keepsake")
+collectable_id = &"echo_centre_stars"
 
 [node name="Draught" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(1560, 0)

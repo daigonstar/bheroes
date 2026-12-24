@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wing_pin"
+display_name = "Courier's Wing Pin"
+description = "Tin wings from the night mail. The pin has been bent straight more than once."
+slot = 3
+icon_color = Color(1, 0.72, 0.82, 1)
+max_hp = 10
+speed_mult = 1.06

@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/boss_omen.gd" id="omen"]
+
+[node name="Omens" type="Node2D"]
+
+[node name="Pulse1" type="Node2D" parent="."]
+position = Vector2(8600, 0)
+script = ExtResource("omen")
+kind = 6
+strength = 0.7
+
+[node name="Pulse2" type="Node2D" parent="."]
+position = Vector2(9400, 0)
+script = ExtResource("omen")
+kind = 6
+strength = 1.0
+
+[node name="Pulse3" type="Node2D" parent="."]
+position = Vector2(9950, 0)
+script = ExtResource("omen")
+kind = 6
+strength = 1.5
+
+[node name="Hush" type="Node2D" parent="."]
+position = Vector2(10180, 0)
+script = ExtResource("omen")
+kind = 7
+strength = 1.0

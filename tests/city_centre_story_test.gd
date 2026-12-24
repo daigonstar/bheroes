@@ -299,6 +299,7 @@ func _fights() -> void:
 	for e in level.get_node("Enemies").get_children():
 		e.free()
 	var fight: ClinicDirectorFight = level.boss
+	fight.introduced = true  # the entrance has its own test (boss_entrances_test)
 	await stand_at(Vector2(10300, 0))
 	check(fight.phase == 0, "Director Shirane waits")
 	hero.global_position = Vector2(fight.trigger_x + 20.0, 0)
@@ -342,7 +343,7 @@ func _fights() -> void:
 	boss.hp = int(boss.max_hp * 0.5)
 	check(await until(func() -> bool: return fight.phase == 2, 900), "at half health she hooks herself to the line")
 	check(fight._orderlies.size() == 2 and fight.whole_lines() == 3, "two orderlies come in and the lines go back up")
-	check(await until(func() -> bool: return not fight._strikes.is_empty(), 400), "violet threads show where the ceiling will strike")
+	check(await until(func() -> bool: return not get_tree().get_nodes_in_group(&"strike_line").is_empty(), 400), "violet threads show where the ceiling will strike")
 	for c in fight.couplings:
 		c.take_hit(hit(1))
 	boss.take_hit(hit(9999, true))

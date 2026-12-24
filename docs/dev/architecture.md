@@ -170,8 +170,11 @@ section headers; it's the game's state in one place.
   `lead`: who's on screen. `main_hero`: the player's chosen main.
 - HP per hero (`get_hp` / `set_hp`), kept while benched.
 - Items: every `.tres` in `data/items/` is loaded at start. `give(id)` adds to
-  `owned`; `equip(hero, slot, id)`; `stats_for(hero)` adds up level growth and
+  `owned`, the shared inventory. `equip(hero, slot, id)` puts it on one hero and
+  takes it off anyone else; `wearer_of(id)` says who has it; `stats_for(hero)` adds up level growth and
   all gear into one `EquipStats`.
+- Crafting materials: every `.tres` in `data/materials/`. `add_material(id, n)`,
+  `material_count(id)`.
 - XP: `gain_xp(amount)` gives the lead all of it and the bench 75%. Level cap
   `LEVEL_CAP` (40 in Season 1). `xp_to_next(level)` is the curve.
 - Signals the UI and hero listen to: `lead_changed`, `hp_changed`,
@@ -229,9 +232,10 @@ inside the stage. Quests, collectables and the marks that join them live in
 A stage's boss is a `StageBoss` (`scripts/enemies/stage_boss.gd`) placed under
 the stage's root; the level finds it by itself. `StageBoss` owns the trigger,
 the walls, the camera lock, the boss bar and starting over. Each fight extends
-it and fills in `_begin_fight()` and `_clear_fight()`: `archon_escort.gd` for
-Cinder Ward, `relay_captain_fight.gd` for Ward-7. The boss itself is a normal
-`Enemy`.
+it and fills in `_begin_fight()`, `_entrance()`, `_open_fight()` and
+`_clear_fight()`: `archon_escort.gd` for Cinder Ward, `relay_captain_fight.gd`
+for Ward-7. The boss itself is a `BossBody`, an `Enemy` with poise. See
+[boss-fights.md](boss-fights.md).
 
 ### 3D behind 2D
 
@@ -255,8 +259,11 @@ Cinder Ward, `relay_captain_fight.gd` for Ward-7. The boss itself is a normal
 
 - `scenes/ui/hud.tscn` / `hud.gd`: HP, ember meter, level and XP, item toasts.
   It listens to `Party` and the hero's signals.
-- `scripts/ui/equip_menu.gd`: the pause menu (pauses the tree; the menu runs
-  with `PROCESS_MODE_ALWAYS`).
+- `scripts/ui/equip_menu.gd`: the pause menu's frame and tabs (pauses the tree;
+  the menu runs with `PROCESS_MODE_ALWAYS`). Each page is a script in
+  `scripts/ui/menu/`: gear, inventory, quests, lore and system. They all extend
+  `MenuPage`, which has the drawing helpers. To add a page, extend it and put it
+  in the menu's `pages` list.
 - `scripts/ui/title_screen.gd`: intro, press start, menu, options, keyboard
   vs. controller prompts. Drop-in hooks for logo, foreground, music and sounds
   are listed in [title_screen.md](../title_screen.md).

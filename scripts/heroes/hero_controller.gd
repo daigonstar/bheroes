@@ -15,6 +15,8 @@ signal hero_applied(hero: HeroData)
 signal hit_landed(target: Node, hit: HitInfo)
 signal ember_changed(value: float)
 signal parried
+## A perfect dodge: who had swung at the hero.
+signal dodged_past(who: Node)
 signal aegis_broken
 
 enum State { MOVE, ATTACK, HURT, KNOCKDOWN, DEAD, DASH, DODGE, GUARD, LEDGE, CLIMB, ACTION }
@@ -28,10 +30,19 @@ const FALL_SWITCH_DELAY := 0.9
 const LAYER_WORLD := 1
 const LAYER_PLATFORM := 1 << 5
 const DASH_COOLDOWN := 0.45
-const DODGE_TIME := 0.3
-const DODGE_SPEED := 240.0
+## The roll: how long it lasts, how much of the end is spent slowing down, and
+## how soon another may follow. Nothing can hit the hero for the whole of it.
+const DODGE_TIME := 0.34
+const DODGE_SLOW := 0.1
+const DODGE_AGAIN := 0.16
+## A hit that would have landed this soon after the roll began is a perfect
+## dodge: time slows for a moment and the counter is ready.
+const PERFECT_DODGE := 0.2
+const EMBER_PER_PERFECT := 15.0
 const PARRY_WINDOW := 0.16
 const COUNTER_WINDOW := 0.6
+## Share of a boss hit that gets through a guard that isn't a parry.
+const CHIP := 0.2
 const HARD_LANDING_SPEED := 500.0
 const EMBER_MAX := 100.0
 const EMBER_PER_HIT := 5.0
@@ -73,6 +84,8 @@ var _turn_time := 0.0
 var _stop_time := 0.0
 var _start_time := 0.0
 var _dash_cooldown := 0.0
+var _dodge_cooldown := 0.0
+var _dodge_was_perfect := false
 var _air_dash_used := false
 var _air_jumps_used := 0
 var _air_jump_time := 0.0
@@ -164,6 +177,7 @@ func _physics_process(delta: float) -> void:
 	_stop_time = maxf(_stop_time - delta, 0.0)
 	_start_time = maxf(_start_time - delta, 0.0)
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
+	_dodge_cooldown = maxf(_dodge_cooldown - delta, 0.0)
 	_air_jump_time = maxf(_air_jump_time - delta, 0.0)
 	_counter_time = maxf(_counter_time - delta, 0.0)
 	_regrab_block = maxf(_regrab_block - delta, 0.0)
@@ -316,7 +330,7 @@ func _state_move(delta: float) -> void:
 	if input.just_pressed(&"dash") and _can_dash(on_floor):
 		_start_dash()
 		return
-	if input.just_pressed(&"dodge") and on_floor and hero.can_dodge and has_anim(&"dodge"):
+	if input.just_pressed(&"dodge") and _can_dodge():
 		_start_dodge(axis)
 		return
 	if input.is_held(&"guard") and on_floor and hero.can_guard and has_anim(&"block"):
@@ -433,10 +447,15 @@ func _state_dash(delta: float) -> void:
 			_enter(State.MOVE)
 
 
+func _can_dodge() -> bool:
+	return is_on_floor() and hero.can_dodge and _dodge_cooldown <= 0.0 and has_anim(&"dodge")
+
+
 func _start_dodge(axis: float) -> void:
 	if absf(axis) > 0.2:
 		facing = 1 if axis > 0.0 else -1
 	_enter(State.DODGE)
+	_dodge_was_perfect = false
 	_invulnerable = maxf(_invulnerable, DODGE_TIME)
 	velocity.x = hero.dodge_speed * facing
 	_play(&"dodge", true)
@@ -445,9 +464,31 @@ func _start_dodge(axis: float) -> void:
 
 func _state_dodge(delta: float) -> void:
 	_apply_gravity(delta)
-	velocity.x = move_toward(velocity.x, 0.0, hero.dodge_speed * 2.0 * delta)
-	if _state_time >= DODGE_TIME + 0.06:
+	# Full speed for most of the roll, then down to a run.
+	if _state_time < DODGE_TIME - DODGE_SLOW:
+		velocity.x = hero.dodge_speed * facing
+		if int(_state_time * 60.0) % 4 == 0 and is_on_floor():
+			GameFeel.spark(get_parent(), global_position + Vector2(-facing * 6, -4), Color(0.8, 0.8, 0.9, 0.5), 2)
+	else:
+		velocity.x = move_toward(velocity.x, hero.run_speed * 0.6 * facing, hero.dodge_speed * 6.0 * delta)
+	if _state_time >= DODGE_TIME:
+		_dodge_cooldown = DODGE_AGAIN
 		_enter(State.MOVE)
+
+
+## Something would have hit, had the hero not just rolled: slow motion for a
+## blink, some super meter, and the counter as if it had been parried.
+func _perfect_dodge(hit: HitInfo) -> void:
+	_dodge_was_perfect = true
+	_counter_time = COUNTER_WINDOW + DODGE_TIME
+	_invulnerable = maxf(_invulnerable, DODGE_TIME)
+	_set_ember(ember + EMBER_PER_PERFECT)
+	Sfx.play(&"parry", -3.0, 1.35)
+	GameFeel.hitstop(0.14)
+	AttackFx.flash_light(self, Vector2(0, -28), hero.accent, 1.8, 90.0, 0.3)
+	GameFeel.spark(get_parent(), global_position + Vector2(0, -30), hero.accent, 18)
+	if is_instance_valid(hit.source):
+		dodged_past.emit(hit.source)
 
 
 func _state_guard(delta: float) -> void:
@@ -458,7 +499,7 @@ func _state_guard(delta: float) -> void:
 		return
 	if sprite.animation != &"block_hit" and sprite.animation != &"parry":
 		_play(&"block")
-	if input.just_pressed(&"dodge") and hero.can_dodge:
+	if input.just_pressed(&"dodge") and _can_dodge():
 		_start_dodge(input.move_axis())
 
 
@@ -582,6 +623,11 @@ func _state_attack(delta: float) -> void:
 		_apply_gravity(delta)
 		velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * 0.6 * delta)
 
+	# A roll gets out of any ground attack except the super.
+	if input.just_pressed(&"dodge") and not move.airborne and move.id != hero.super_move and _can_dodge():
+		_start_dodge(input.move_axis())
+		return
+
 	if input.just_pressed(&"attack_light") and move.next_light != &"":
 		_buffered_attack = move.next_light
 	elif input.just_pressed(&"attack_heavy") and move.next_heavy != &"":
@@ -671,11 +717,13 @@ func _set_ember(value: float) -> void:
 var _hurt_time := 0.3
 
 func take_hit(hit: HitInfo) -> bool:
+	if state == State.DODGE and _state_time <= PERFECT_DODGE and not _dodge_was_perfect:
+		_perfect_dodge(hit)
 	if state in [State.DEAD, State.CLIMB] or _invulnerable > 0.0:
 		return false
 	if state == State.GUARD and not hit.unblockable and (hit.facing == 0 or hit.facing == -facing):
 		return _guard_hit(hit)
-	var damage := maxi(1, hit.damage - stats.defense)
+	var damage := maxi(maxi(1, ceili(hit.damage * hit.bite)), hit.damage - stats.defense)
 	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
 	if hit.ember_drain > 0.0:
@@ -716,7 +764,9 @@ func _guard_hit(hit: HitInfo) -> bool:
 		GameFeel.hitstop(0.12)
 		GameFeel.shake(1.5)
 		AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -36), Color(1, 0.95, 0.7), 30.0)
-		if hit.source and hit.source.has_method(&"stagger"):
+		if hit.source and hit.source.has_method(&"was_parried"):
+			hit.source.was_parried(self)  # bosses decide for themselves what a parry does
+		elif hit.source and hit.source.has_method(&"stagger"):
 			hit.source.stagger(0.9)
 		_action_anim = &"parry"
 		_enter(State.ACTION)
@@ -725,6 +775,9 @@ func _guard_hit(hit: HitInfo) -> bool:
 	_play(&"block_hit", true)
 	Sfx.play(&"guard_block")
 	velocity.x = hit.knockback.x * 0.35
+	if hit.bite > 0.0:  # a boss's blow comes through the guard a little, but never kills
+		hp = maxi(hp - maxi(1, ceili(hit.damage * CHIP)), 1)
+		Party.set_hp(hero.id, hp)
 	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
 	return true

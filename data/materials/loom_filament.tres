@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/material_data.gd" id="1_mat"]
+
+[resource]
+script = ExtResource("1_mat")
+id = &"loom_filament"
+display_name = "Loom Filament"
+description = "Thread finer than hair, pulled out of something that used to sing. It hums near other thread."
+source = "The Glass Choir"
+icon_color = Color(0.78, 0.6, 1, 1)
+order = 2

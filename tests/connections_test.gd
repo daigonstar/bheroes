@@ -235,7 +235,7 @@ func _run() -> void:
 		if not items_placed.has(id) and not Party.STARTING_ITEMS.has(id) and not Party.JOINING_ITEMS.values().has(id) and not NOT_PLACED_YET.has(id):
 			check(false, "%s can be found somewhere" % id)
 	for id: StringName in items_placed:
-		if Party.get_item(id) == null and Party.get_consumable(id) == null:
+		if Party.get_item(id) == null and Party.get_consumable(id) == null and Party.get_material(id) == null:
 			check(false, "item %s exists" % id)
 	check(true, "%d lore entries and %d items checked" % [Party.lore_items.size(), Party.items.size()])
 	var silent := tracks.keys().filter(func(t: StringName) -> bool:

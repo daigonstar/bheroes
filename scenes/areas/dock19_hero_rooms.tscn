@@ -1,0 +1,196 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/hero_rooms/dock19_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+
+[node name="Dock19HeroRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/dock19_hero_rooms/layout.json"
+blender_script = "res://tools/blender/build_hero_rooms.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="BondedLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "bonded_wall"
+
+[node name="BondedRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "bonded_wall"
+
+[node name="BondedFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "bonded_floor"
+
+[node name="BondedCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "bonded_ceiling"
+
+[node name="BondedCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(300, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "bonded_crate"
+
+[node name="BondedShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(450, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "bonded_shelf"
+
+[node name="Bonded" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -280)
+script = ExtResource("area")
+title = "THE BONDED STORE"
+subtitle = "Held pending duty"
+size = Vector2(800, 380)
+ambient = Color(0.7, 0.6, 0.52, 1)
+rain = false
+
+[node name="BondedDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/BondedGate")
+label = "BACK TO THE GATE"
+inside_building = true
+
+[node name="BondedLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(230, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("KURO: Every page signed. Then one page isn't.", "RENJI: What happened after that page?", "KURO: Different handwriting.")
+prompt = "THE LEDGER"
+
+[node name="BondedShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(540, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_dock19_bonded"
+
+[node name="BondedGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(730, 0)
+item_id = &"customs_gloves"
+
+[node name="BondedCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(520, 0)
+item_id = &"ash_veil_steel"
+amount = 3
+mark_id = &"cache_dock19_bonded"
+
+[node name="BondedGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(560, 0)
+
+[node name="BondedGuard2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(670, 0)
+
+[node name="ContainerLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1136, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "container_wall"
+
+[node name="ContainerRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "container_wall"
+
+[node name="ContainerFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "container_floor"
+
+[node name="ContainerCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "container_ceiling"
+
+[node name="ContainerCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "container_crate"
+
+[node name="ContainerShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1650, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "container_shelf"
+
+[node name="Container" type="Node2D" parent="Stage/Areas"]
+position = Vector2(1200, -280)
+script = ExtResource("area")
+title = "THE LAST CONTAINER"
+subtitle = "Never loaded"
+size = Vector2(800, 380)
+ambient = Color(0.5, 0.54, 0.66, 1)
+rain = false
+
+[node name="ContainerDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1310, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/ContainerGate")
+label = "BACK TO THE QUAY"
+inside_building = true
+
+[node name="ContainerLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1430, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("VOLT: Eleven holes, drilled from within. The lock was forced from within as well, later.", "SAKURA: So they got out.", "VOLT: The weld is newer than the escape. Somebody sealed an empty box.", "SAKURA: Good. Let them wonder.")
+prompt = "THE HOLES"
+
+[node name="ContainerShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1740, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_dock19_container"
+
+[node name="ContainerGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1930, 0)
+item_id = &"hand_drill"
+
+[node name="ContainerCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"ash_veil_steel"
+amount = 4
+mark_id = &"cache_dock19_container"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.85
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7")

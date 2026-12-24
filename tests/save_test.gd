@@ -14,7 +14,7 @@ const OLD_SAVES := "res://tests/saves"
 ## you here: should your new variable still be there after quitting? If yes, add
 ## it to save_state() and load_state() in party.gd. If no, add its name here.
 const NOT_SAVED: Array[String] = [
-	"roster", "items", "consumables", "lore_items", "quests", "collectables",  # loaded from data/
+	"roster", "items", "consumables", "lore_items", "quests", "collectables", "materials",  # loaded from data/
 	"_hp",  # everyone is healed on loading
 	"_unknown",  # goes back into the lists it came from
 ]
@@ -87,8 +87,9 @@ func fill_party() -> void:
 	Party.gain_xp(500)
 	Party.credits = 1234
 	Party.equip(&"renji", &"weapon", &"stormfang")
-	Party.equip(&"", &"body", &"ward_coat")
-	Party.equip(&"", &"acc2", &"lucky_egg")
+	Party.equip(&"renji", &"body", &"ward_coat")
+	Party.equip(&"sakura", &"acc2", &"lucky_egg")
+	Party.add_material(&"aegis_glass", 7)
 	Party.quick_item = &"phoenix_ampoule"
 	Party.set_main(&"sakura")
 	Party.lead = Party.get_hero(&"sakura")
@@ -116,7 +117,7 @@ func check_party() -> void:
 	check(Saves.load_game(1) != "", "the save loads")
 	check(party_text() == before, "everything comes back the same")
 	check(Party.max_hp_of(&"renji") == hp and Party.get_hp(&"renji") == hp, "with the same max HP, healed")
-	check(Party.equipped(&"renji", &"weapon").id == &"stormfang" and Party.equipped(&"", &"acc2").id == &"lucky_egg", "wearing the same gear")
+	check(Party.equipped(&"renji", &"weapon").id == &"stormfang" and Party.equipped(&"sakura", &"acc2").id == &"lucky_egg", "wearing the same gear")
 	check(Party.levels[&"renji"] is int and Party.credits is int, "numbers are whole again")
 	Party.main_hero = &"renji"
 
@@ -159,6 +160,17 @@ func check_files() -> void:
 	var names: Dictionary[StringName, StringName] = {&"old_sword": &"stormfang", &"old_hero": &"renji"}
 	Party.load_state(Saves._rename({"owned": ["old_sword"], "levels": {"old_hero": 7.0}, "weapons": {"old_hero": "old_sword"}}, names))
 	check(Party.get_level(&"renji") == 7 and Party.equipped(&"renji", &"weapon").id == &"stormfang", "renamed ids are followed wherever they are")
+
+	print("Gear from before each hero had their own")
+	write(2, JSON.stringify({"version": 1, "party": {"main_hero": "sakura", "owned": ["ward_coat", "lucky_egg", "stormfang"],
+		"weapons": {"renji": "stormfang"}, "gear": {"body": "ward_coat", "acc2": "lucky_egg"}, "cleared_missions": ["cinder_ward", "ward7"]}}))
+	Saves.load_game(2)
+	check(Party.equipped(&"sakura", &"body").id == &"ward_coat" and Party.equipped(&"sakura", &"acc2").id == &"lucky_egg", "the main hero keeps the shared gear on")
+	check(Party.equipped(&"renji", &"body") == null and Party.equipped(&"renji", &"weapon").id == &"stormfang", "the others keep their weapon")
+	check(Party.material_count(&"boss_core") == 2, "chapters finished before there were materials still give their Boss Core")
+	Saves.save_now()
+	Saves.load_game(2)
+	check(Party.equipped(&"sakura", &"body").id == &"ward_coat" and Party.material_count(&"boss_core") == 2, "and it stays that way after saving again")
 
 	print("Old saves")
 	for file in DirAccess.get_files_at(OLD_SAVES):

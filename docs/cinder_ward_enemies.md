@@ -24,7 +24,7 @@ A **red flash** during a wind-up means the move can't be guarded or parried.
 
 ## Boss: the Archon Escort
 
-Passing the trigger in the rail tunnel closes the arena and locks the camera. If you fall, the fight resets and you start just before the arena.
+Passing the trigger in the rail tunnel closes the arena and locks the camera. The first time there is an entrance scene; the name lands as the song kicks in. If you fall you start just before the arena, at the last part you reached (the van, the van after Sakura arrives, or the sergeant). The rules every boss shares are in [dev/boss-fights.md](dev/boss-fights.md).
 
 ![The mag-van arrives](images/cinder_ward/boss_van.png)
 
@@ -35,9 +35,10 @@ Passing the trigger in the rail tunnel closes the arena and locks the camera. If
 - **Rev and ram:** headlights strobe and the horn blares, then it charges the length of the arena. Contact launches you. Get on the maintenance ledge or the van's roof, or Flame Dash through it.
 - **Stunned:** after a ram it sits against the buffer with its dome down. That's the opening.
 - **Deploy:** drops another trooper every second ram (never more than two at once).
-- **The dome:** Flame Dash (or any Aegis-breaking hit) knocks it down for 4 seconds. Its hitbox is exactly the half-dome drawn on the roof (`MagVan.dome_polygon()`, radius `DOME_RADIUS`); with the dome down only the projector itself (`PROJECTOR_SIZE`) can be hit. Turn on `Combat.debug_draw` to see it outlined in red. The roof is a platform you can stand on; a launcher reaches the projector from the ground too.
-- **Turret cut:** at half health, Sakura's Wave flies in from the catwalk and cuts the turret's rifle in half, as in episode 1. The barrel snaps off and falls as a Jolt rigid body, leaving a sparking stump.
-- **Crash:** with the projector gone, the van lurches into its wreck position, shedding armour plates (3D rigid bodies on Jolt).
+- **The dome:** Flame Dash (or any Aegis-breaking hit) knocks it down for 3.4 seconds. Its hitbox is exactly the half-dome drawn on the roof (`MagVan.dome_polygon()`, radius `DOME_RADIUS`); with the dome down only the projector itself (`PROJECTOR_SIZE`) can be hit. Turn on `Combat.debug_draw` to see it outlined in red. The roof is a platform you can stand on; a launcher reaches the projector from the ground too.
+- **Turret cut:** at half health the fight stops for a scene: Sakura arrives, joins the party, and cuts the turret's rifle in half, as in episode 1. The barrel snaps off and falls as a Jolt rigid body, leaving a sparking stump.
+- **After the turret:** it rams twice in a row, and it lifts off its pods and drops, sending a shockwave each way. Jump those, or be on the roof.
+- **Crash:** with the projector gone, the van slides back off the track against the wall, shedding armour plates (3D rigid bodies on Jolt). It stays there as background: nothing to climb over.
 
 ![The van crashes and sheds debris](images/cinder_ward/boss_van_crash.png)
 
@@ -49,10 +50,12 @@ Passing the trigger in the rail tunnel closes the arena and locks the camera. If
 | Shield bash | Armoured lunge behind the Aegis. |
 | Shock slam | Overhead slam; a shockwave runs along the floor (jump it). |
 | Sidearm | Three pulse-pistol shots when you keep your distance. |
+| Grab | Red flash: goes straight through a guard. Roll it. |
 | Riposte | Mash light hits into his Aegis three times and he counters instantly. |
 | Overcharge | Once, below 45% HP: roars, his Aegis refills, a trooper drops from the van, and everything gets faster. Adds the **arc sweep**, a long electrified dash slash. |
+| Last stand | Below 25%: three shock slams in a row. |
 
-Breaking his Aegis staggers him for 2.2 seconds. When he's beaten he goes down on one knee (no one dies in Chapter 1), the last trooper runs for the dark, the data drive is recovered, and he drops the **Aegis Shard** accessory (+3 defence, +10 HP).
+Two heavies (or Flame Dashes) break his Aegis and stagger him for 2 seconds. When he's beaten he goes down on one knee (no one dies in Chapter 1), the last trooper runs for the dark, the data drive is recovered, and he drops the **Aegis Shard** accessory (+3 defence, +10 HP).
 
 ![The Escort Sergeant](images/cinder_ward/boss_sergeant.png)
 

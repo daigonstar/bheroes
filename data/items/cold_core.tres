@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cold_core"
+display_name = "Cold Core"
+description = "A cooling cell from sub-level five. Hold it long enough and you stop shaking."
+slot = 3
+icon_color = Color(0.5, 0.85, 1, 1)
+defense = 2
+max_hp = 40

@@ -1,0 +1,285 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/hero_rooms/cinder_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+
+[node name="CinderHeroRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/cinder_hero_rooms/layout.json"
+blender_script = "res://tools/blender/build_hero_rooms.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="LoftLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -760)
+script = ExtResource("solid")
+size = Vector2(64, 960)
+kind = "loft_wall"
+
+[node name="LoftRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -760)
+script = ExtResource("solid")
+size = Vector2(64, 960)
+kind = "loft_wall"
+
+[node name="LoftFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "loft_floor"
+
+[node name="LoftCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -760)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "loft_ceiling"
+
+[node name="LoftStep1" type="StaticBody2D" parent="Level"]
+position = Vector2(250, -110)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "loft_shelf"
+
+[node name="LoftStep2" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -220)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "loft_shelf"
+
+[node name="LoftStep3" type="StaticBody2D" parent="Level"]
+position = Vector2(250, -330)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "loft_shelf"
+
+[node name="LoftStep4" type="StaticBody2D" parent="Level"]
+position = Vector2(420, -440)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "loft_shelf"
+
+[node name="Loft" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -620)
+script = ExtResource("area")
+title = "DEAD LETTER LOFT"
+subtitle = "Night mail, undelivered"
+size = Vector2(800, 720)
+ambient = Color(0.74, 0.66, 0.6, 1)
+rain = false
+
+[node name="LoftDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/LoftGate")
+label = "BACK TO THE STREET"
+inside_building = true
+
+[node name="LoftLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(620, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("SAKURA: All of these have stamps on. They were paid for.", "RENJI: Leave them.", "SAKURA: I'm only putting the ones on the floor back.")
+prompt = "THE PIGEONHOLES"
+
+[node name="LoftShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(490, -440)
+script = ExtResource("keepsake")
+collectable_id = &"echo_cinder_loft"
+
+[node name="LoftGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(300, -330)
+item_id = &"wing_pin"
+
+[node name="LoftCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(700, 0)
+item_id = &"loom_filament"
+amount = 2
+mark_id = &"cache_cinder_loft"
+
+[node name="LockupLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1136, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "lockup_wall"
+
+[node name="LockupRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "lockup_wall"
+
+[node name="LockupFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "lockup_floor"
+
+[node name="LockupCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "lockup_ceiling"
+
+[node name="LockupCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "lockup_crate"
+
+[node name="LockupShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1650, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "lockup_shelf"
+
+[node name="Lockup" type="Node2D" parent="Stage/Areas"]
+position = Vector2(1200, -280)
+script = ExtResource("area")
+title = "EVIDENCE OFFICE"
+subtitle = "Seized property, Cinder-Ward"
+size = Vector2(800, 380)
+ambient = Color(0.58, 0.62, 0.74, 1)
+rain = false
+
+[node name="LockupDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1310, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/LockupGate")
+label = "BACK TO THE YARD"
+inside_building = true
+
+[node name="LockupLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1430, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("KURO: Every shelf has a street name on it.", "RENJI: One shelf per street?", "KURO: They ran out of shelves.")
+prompt = "THE SHELVES"
+
+[node name="LockupShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1740, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_cinder_lockup"
+
+[node name="LockupGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1930, 0)
+item_id = &"evidence_coat"
+
+[node name="LockupCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"aegis_glass"
+amount = 3
+mark_id = &"cache_cinder_lockup"
+
+[node name="LockupGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1760, 0)
+
+[node name="LockupGuard2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(1860, 0)
+
+[node name="SignalLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(2336, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "signal_wall"
+
+[node name="SignalRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3200, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "signal_wall"
+
+[node name="SignalFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "signal_floor"
+
+[node name="SignalCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "signal_ceiling"
+
+[node name="SignalCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(2700, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "signal_crate"
+
+[node name="SignalShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(2850, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "signal_shelf"
+
+[node name="Signal" type="Node2D" parent="Stage/Areas"]
+position = Vector2(2400, -280)
+script = ExtResource("area")
+title = "SIGNAL BOX 3"
+subtitle = "Line 3, up side"
+size = Vector2(800, 380)
+ambient = Color(0.52, 0.62, 0.6, 1)
+rain = false
+
+[node name="SignalDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2510, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/SignalGate")
+label = "BACK TO THE TUNNEL"
+inside_building = true
+
+[node name="SignalLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(2630, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("VOLT: One lever is still pulled. It has held a signal at green since the night of the Hollowing.", "RENJI: Leave it.", "VOLT: I had not proposed otherwise.")
+prompt = "THE LEVERS"
+
+[node name="SignalShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2940, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_cinder_signal"
+
+[node name="SignalGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(3130, 0)
+item_id = &"green_lamp"
+
+[node name="SignalCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2920, 0)
+item_id = &"ash_veil_steel"
+amount = 2
+mark_id = &"cache_cinder_signal"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.85
+own_textures = "res://assets/textures/cinder_ward"
+more_textures = PackedStringArray("res://assets/textures/dock19")

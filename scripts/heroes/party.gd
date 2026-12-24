@@ -9,6 +9,8 @@ signal equipment_changed
 signal item_received(item: EquipmentData)
 signal consumables_changed
 signal supply_found(item: ConsumableData)
+## Crafting materials were picked up (see add_material).
+signal material_found(material: MaterialData, amount: int)
 signal consumable_used(item: ConsumableData, hero_id: StringName)
 signal hero_fell(hero: HeroData, replacement: HeroData)
 signal xp_changed(hero_id: StringName)
@@ -48,12 +50,16 @@ var _hp := {}
 
 ## Equipment. Every item in data/items/ is known; owned is what's been found.
 const ITEMS_DIR := "res://data/items"
-## Slots shared by the whole crew. Weapons are per hero.
-const SHARED_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
+## The slots every hero has besides their weapon. Each hero wears their own gear,
+## but everything found goes into one inventory. There is one of each item, so
+## putting it on somebody takes it off whoever had it.
+const GEAR_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
 const STARTING_ITEMS: Array[StringName] = [&"ember_katana"]
 var items := {}
 var owned: Array[StringName] = []
+## Weapon id by hero: {&"renji": &"stormfang"}.
 var weapons := {}
+## The rest by hero, then slot: {&"renji": {&"head": &"runner_visor"}}.
 var gear := {}
 
 ## Consumables (healing items) are shared by the crew. Every file in
@@ -66,6 +72,14 @@ var supplies := {}
 var quick_item: StringName = &""
 ## Money for the hub shop, earned from enemies.
 var credits := 0
+
+## Crafting materials, shared by the crew. Every file in data/materials/ is
+## known; salvage is how many of each you have.
+const MATERIALS_DIR := "res://data/materials"
+## Given once for each mission finished.
+const BOSS_CORE := &"boss_core"
+var materials := {}
+var salvage := {}
 
 ## Ward lore entries loaded from data/lore/. lore_found stores ids discovered.
 const LORE_DIR := "res://data/lore"
@@ -88,6 +102,11 @@ var quests_done: Array[StringName] = []
 
 ## Ids of the missions finished so far, for the city map in the hub.
 var cleared_missions: Array[StringName] = []
+## Ids of the missions the story has reached, cleared or not. Kept so that a ward
+## never shuts again, even if an update adds a chapter before it (see ward_open).
+var opened_missions: Array[StringName] = []
+## What's been seen of each ward's map, by mission id. WardAtlas fills it in.
+var explored: Dictionary = {}
 
 ## Ids from a save that this version of the game doesn't know, by list. They
 ## wait here and go back into the next save, so nothing a player had is lost.
@@ -107,6 +126,10 @@ func _ready() -> void:
 		var cons := load(CONSUMABLES_DIR.path_join(file)) as ConsumableData
 		if cons:
 			consumables[cons.id] = cons
+	for file in ResourceLoader.list_directory(MATERIALS_DIR):
+		var stuff := load(MATERIALS_DIR.path_join(file)) as MaterialData
+		if stuff:
+			materials[stuff.id] = stuff
 	for file in ResourceLoader.list_directory(LORE_DIR):
 		var entry := load(LORE_DIR.path_join(file)) as LoreData
 		if entry:
@@ -141,11 +164,14 @@ func reset() -> void:
 		give(item_id, false)
 	supplies = STARTING_SUPPLIES.duplicate()
 	credits = 0
+	salvage.clear()
 	lore_found.clear()
 	keepsakes.clear()
 	quests_active.clear()
 	quests_done.clear()
 	cleared_missions.clear()
+	opened_missions.clear()
+	explored.clear()
 	_unknown.clear()
 	for hero_id in unlocked:
 		_bring_along(hero_id)
@@ -187,7 +213,52 @@ func clear_mission(scene_path: String) -> void:
 	for m in MissionData.all():
 		if m.scene == scene_path and not cleared_missions.has(m.id):
 			cleared_missions.append(m.id)
+			reach(m.id)
+			add_material(BOSS_CORE)
 			mission_finished.emit(m.id)
+
+
+## Whether the crew can go to this mission's ward yet, by the city map or by a
+## door from another ward. Wards open in story order: one opens when the mission
+## before it (the next lower Order) is cleared, and then stays open for good. If
+## several share that Order, all of them have to be cleared.
+func ward_open(mission_id: StringName) -> bool:
+	return Settings.all_wards_open or _story_reached(mission_id)
+
+
+func _story_reached(mission_id: StringName) -> bool:
+	if cleared_missions.has(mission_id) or opened_missions.has(mission_id):
+		return true
+	var missions := MissionData.all()
+	for m in missions:
+		if m.id == mission_id:
+			var earlier := missions.filter(func(other: MissionData) -> bool: return other.order < m.order)
+			return earlier.all(func(other: MissionData) -> bool: return other.order < earlier[-1].order or cleared_missions.has(other.id))
+	return false
+
+
+## The story has got this far: this mission and every one before it are open, and
+## so is whatever that leads to.
+func reach(mission_id: StringName) -> void:
+	var missions := MissionData.all()
+	for m in missions:
+		if m.id == mission_id:
+			for other in missions:
+				if not opened_missions.has(other.id) and (other.order <= m.order or _story_reached(other.id)):
+					opened_missions.append(other.id)
+
+
+## For a save from before wards opened in order, when the map led everywhere:
+## whatever ward they've been to stays open.
+func _reach_from_old_save() -> void:
+	for id: StringName in cleared_missions.duplicate():
+		reach(id)
+	for thing: CollectableData in collectables.values():
+		if keepsakes.has(thing.id):
+			reach(thing.ward)
+	for quest: QuestData in quests.values():
+		if quests_active.has(quest.id) or quests_done.has(quest.id):
+			reach(quest.ward)
 
 
 # --- Saving (docs/dev/saving.md) ----------------------------------------
@@ -204,15 +275,18 @@ func save_state() -> Dictionary:
 		"xp": xp.duplicate(),
 		"owned": owned + _set_aside("owned"),
 		"weapons": weapons.duplicate(),
-		"gear": gear.duplicate(),
+		"gear": gear.duplicate(true),
 		"supplies": supplies.duplicate(),
 		"quick_item": quick_item,
 		"credits": credits,
+		"salvage": salvage.duplicate(),
 		"lore_found": lore_found + _set_aside("lore_found"),
 		"keepsakes": keepsakes.duplicate(),
 		"quests_active": quests_active + _set_aside("quests_active"),
 		"quests_done": quests_done + _set_aside("quests_done"),
 		"cleared_missions": cleared_missions.duplicate(),
+		"opened_missions": opened_missions.duplicate(),
+		"explored": explored.duplicate(true),
 	}
 
 
@@ -233,6 +307,11 @@ func load_state(data: Dictionary) -> void:
 	quests_active = _known(data, "quests_active", quests)
 	quests_done = _known(data, "quests_done", quests)
 	cleared_missions = _ids(data, "cleared_missions")
+	opened_missions = _ids(data, "opened_missions")
+	if not data.has("opened_missions"):
+		_reach_from_old_save()
+	if data.get("explored") is Dictionary:
+		explored = data["explored"].duplicate(true)
 	# Saves from before people joined during the story.
 	if cleared_missions.has(&"cinder_ward") and not unlocked.has(&"sakura"):
 		unlocked.append(&"sakura")
@@ -247,6 +326,9 @@ func load_state(data: Dictionary) -> void:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)
 	credits = _whole(data.get("credits"), credits)
+	_load_numbers(data, "salvage", salvage)
+	if not data.has("salvage") and not cleared_missions.is_empty():  # from before there were materials
+		salvage[BOSS_CORE] = cleared_missions.size()
 	quick_item = StringName(str(data.get("quick_item", quick_item)))
 	var worn: Variant = data.get("weapons")
 	if worn is Dictionary:
@@ -254,8 +336,10 @@ func load_state(data: Dictionary) -> void:
 			equip(StringName(hero_id), &"weapon", StringName(str(worn[hero_id])))
 	worn = data.get("gear")
 	if worn is Dictionary:
-		for slot_key: String in worn:
-			equip(&"", StringName(slot_key), StringName(str(worn[slot_key])))
+		for hero_id: String in worn:
+			if worn[hero_id] is Dictionary:
+				for slot_key: String in worn[hero_id]:
+					equip(StringName(hero_id), StringName(slot_key), StringName(str(worn[hero_id][slot_key])))
 	set_main(StringName(str(data.get("main_hero", main_hero))))
 	restore_hp()
 	var leader := get_hero(StringName(str(data.get("lead", main_hero))))
@@ -479,6 +563,26 @@ func use_consumable(item_id: StringName = &"") -> bool:
 	return true
 
 
+# --- Materials ----------------------------------------------------------
+
+func get_material(material_id: StringName) -> MaterialData:
+	return materials.get(material_id)
+
+
+func material_count(material_id: StringName) -> int:
+	return salvage.get(material_id, 0)
+
+
+## Add some of a material. False if there's no such material.
+func add_material(material_id: StringName, amount := 1) -> bool:
+	var stuff := get_material(material_id)
+	if stuff == null or amount <= 0:
+		return false
+	salvage[material_id] = material_count(material_id) + amount
+	material_found.emit(stuff, amount)
+	return true
+
+
 # --- Equipment ----------------------------------------------------------
 
 func get_item(item_id: StringName) -> EquipmentData:
@@ -499,11 +603,23 @@ func give(item_id: StringName, announce := true) -> bool:
 	return true
 
 
-## Slot keys: &"weapon" (for hero_id), or one of SHARED_SLOTS.
+## What a hero has in a slot: &"weapon" or one of GEAR_SLOTS. Null if it's empty.
 func equipped(hero_id: StringName, slot_key: StringName) -> EquipmentData:
 	if slot_key == &"weapon":
 		return get_item(weapons.get(hero_id, &""))
-	return get_item(gear.get(slot_key, &""))
+	return get_item(_worn_by(hero_id).get(slot_key, &""))
+
+
+## The hero who has this item on, or null if it's in the bag.
+func wearer_of(item_id: StringName) -> HeroData:
+	for hero in roster:
+		if weapons.get(hero.id) == item_id or _worn_by(hero.id).values().has(item_id):
+			return hero
+	return null
+
+
+func _worn_by(hero_id: StringName) -> Dictionary:
+	return gear.get(hero_id, {})
 
 
 ## Items that could go in this slot for this hero.
@@ -516,24 +632,28 @@ func options_for(hero_id: StringName, slot_key: StringName) -> Array[EquipmentDa
 	return result
 
 
-## Equip an owned item, or pass &"" to empty a shared slot.
+## Equip an owned item, or pass &"" to empty a slot (a weapon can only be
+## swapped). If someone else has the item on, they hand it over.
 func equip(hero_id: StringName, slot_key: StringName, item_id: StringName) -> bool:
+	if get_hero(hero_id) == null:
+		return false
 	if item_id == &"":
 		if slot_key == &"weapon":
 			return false
-		gear.erase(slot_key)
+		_worn_by(hero_id).erase(slot_key)
 	else:
-		var item := get_item(item_id)
-		if not owned.has(item_id) or not _fits(item, hero_id, slot_key):
+		if not owned.has(item_id) or not _fits(get_item(item_id), hero_id, slot_key):
 			return false
 		if slot_key == &"weapon":
 			weapons[hero_id] = item_id
 		else:
-			# An accessory can only be worn once.
-			for other in SHARED_SLOTS:
-				if gear.get(other) == item_id:
-					gear.erase(other)
-			gear[slot_key] = item_id
+			for worn: Dictionary in gear.values():
+				for other: StringName in worn.keys():
+					if worn[other] == item_id:
+						worn.erase(other)
+			if not gear.has(hero_id):
+				gear[hero_id] = {}
+			gear[hero_id][slot_key] = item_id
 	for hero in roster:
 		_hp[hero.id] = mini(_hp.get(hero.id, 0), max_hp_of(hero.id))
 	equipment_changed.emit()
@@ -554,9 +674,21 @@ func growth_for(hero_id: StringName) -> EquipStats:
 
 func stats_for(hero_id: StringName) -> EquipStats:
 	var stats := growth_for(hero_id)
-	stats.add(get_item(weapons.get(hero_id, &"")))
-	for slot_key in SHARED_SLOTS:
-		stats.add(get_item(gear.get(slot_key, &"")))
+	stats.add(equipped(hero_id, &"weapon"))
+	for slot_key in GEAR_SLOTS:
+		stats.add(equipped(hero_id, slot_key))
+	return stats
+
+
+## What the hero's stats would be with this item (or nothing) in a slot.
+func stats_with(hero_id: StringName, slot_key: StringName, item: EquipmentData) -> EquipStats:
+	var stats := growth_for(hero_id)
+	for key: StringName in [&"weapon"] + GEAR_SLOTS:
+		var worn := equipped(hero_id, key)
+		if key == slot_key:
+			stats.add(item)
+		elif worn != item:  # it can't be in two slots at once
+			stats.add(worn)
 	return stats
 
 
@@ -738,15 +870,21 @@ func quest_count(ward: StringName) -> Vector2i:
 ## mission clear panel. Quest memories aren't counted: the quests are.
 func collectable_count(ward: StringName) -> Vector2i:
 	var all := collectables.values().filter(func(c: CollectableData) -> bool:
-		return c.ward == ward and c.kind != CollectableData.Kind.MEMORY)
+		return c.ward == ward and c.kind != CollectableData.Kind.MEMORY and _counts(c))
 	return Vector2i(all.filter(func(c: CollectableData) -> bool: return keepsakes.has(c.id)).size(), all.size())
 
 
 ## One set of keepsakes in a ward, such as the dojo's name tags: (found, all).
 func set_count(set_name: String, ward: StringName) -> Vector2i:
 	var all := collectables.values().filter(func(c: CollectableData) -> bool:
-		return c.set_name == set_name and c.ward == ward and c.kind != CollectableData.Kind.MEMORY)
+		return c.set_name == set_name and c.ward == ward and c.kind != CollectableData.Kind.MEMORY and _counts(c))
 	return Vector2i(all.filter(func(c: CollectableData) -> bool: return keepsakes.has(c.id)).size(), all.size())
+
+
+## Whether a collectable is in the totals: not while only a hero who isn't in
+## the game yet could reach it.
+func _counts(c: CollectableData) -> bool:
+	return keepsakes.has(c.id) or HeroGateData.possible(c.behind)
 
 
 func ember_cores() -> int:

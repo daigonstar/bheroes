@@ -139,6 +139,7 @@ func _run() -> void:
 		await frames(3)
 		check(Music.current == step[1], "%s: %s" % [step[2], step[1]])
 	var boss := level.boss
+	boss.introduced = true
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
 	await frames(3)
 	check(boss.phase == 1 and Music.current == &"boss_escort", "the boss fight plays boss_escort")
