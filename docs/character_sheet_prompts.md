@@ -2,7 +2,7 @@
 
 One reference sheet per character, in the style of your Renji, Sakura and Volt sheets. A sheet pins down the face, the outfit, the back view and the colours, so attach it whenever you make new art of that person. The portraits come next, in [portrait_prompts.md](portrait_prompts.md).
 
-**Done already:** Renji, Sakura, Volt, Kuro, Ignis, Lantern, Subaru, Takeda, Astrella, Voss, Chiyo, the Escort Sergeant, the Arch-Cantor, Chrono, Vex and Seraphine (`references/characters/`). Their prompts stay here in case you want a new version.
+**Done already:** Renji, Sakura, Volt, Kuro, Ignis, Lantern, Subaru, Takeda, Astrella, Voss, Chiyo, the Escort Sergeant, the Relay Captain, the Arch-Cantor, Chrono, Vex and Seraphine (`references/characters/`). Their prompts stay here in case you want a new version.
 
 ## How to run them
 
@@ -29,16 +29,14 @@ These prompts ask for a plain background, not the squared paper on the Sakura an
 | 7 | Voss (done) | `voss.png` | `voss_refs.png` |
 | 8 | Chiyo (done) | `chiyo.png` | `chiyo_refs.png` |
 | 9 | Escort Sergeant (done) | `sergeant.png` | `sergeant_refs.png` |
-| 10 | Relay Captain | `captain.png` | none |
+| 10 | Relay Captain (done) | `captain.png` | none |
 | 11 | Arch-Cantor (done) | `cantor.png` | `cantor_refs.png` |
 | 12 | Dr. Shirane | `shirane.png` | `shirane_refs.png` |
 | 13 | Chrono (done) | `chrono.png` | `chrono_refs.png` |
 | 14 | Vex (done) | `vex.png` | `vex_refs.png` |
 | 15 | Seraphine (done) | `seraphine.png` | `seraphine_refs.png` |
 
-**Two left:** the Relay Captain and Dr. Shirane. This list is the main characters and main enemies. The people in the wards are parked in [ward_people_prompts.md](ward_people_prompts.md).
-
-**A look I made up.** Nobody had described the Relay Captain's face, so the shaved head and scarred jaw are mine. Change the CHARACTER text if you see him differently.
+**One left:** Dr. Shirane. This list is the main characters and main enemies. The people in the wards are parked in [ward_people_prompts.md](ward_people_prompts.md).
 
 **Keep to these.** Lantern is always hooded, helmeted and gloved. Chrono's hair is white, as on the finished sheet. Voss's hair is charcoal with a few silver streaks.
 
@@ -388,7 +386,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: The Relay Captain of the Red Circuit gang. Big, broad and unhurried, a man in his forties. Shaved head, a steel brow guard, a scarred jaw with short black stubble, contemptuous dark eyes. A long charcoal coat torn at the hem over bare-armed armour, bandaged forearms, a long red scarf, wooden sandals, crude red reflex implants bolted along the temples and spine. Carries an odachi (great sword) longer than he is tall, its edge glowing dull red.
+CHARACTER: The Relay Captain of the Red Circuit gang. Big, broad and unhurried, a man in his forties. Rough black hair tied back in a loose ponytail with strands falling round the face, a steel brow guard across the forehead, short black stubble, a thin scar by one eye, contemptuous dark eyes. A long sleeveless charcoal coat torn at the hem over black armour, bare muscled arms with one black shoulder guard on the left arm, bandaged forearms, a long red scarf, wooden sandals, crude red reflex implants bolted along the temples and spine. Carries an odachi (great sword) longer than he is tall, its edge glowing dull red, with a plain dark scabbard at the left hip.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
 LAYOUT:

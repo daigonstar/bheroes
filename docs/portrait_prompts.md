@@ -40,7 +40,7 @@ If your version can't make a transparent background, swap that rule for `Everyth
 | 17 | Vex | `portraits_vex.png` | `references/characters/vex.png` |
 | 18 | Seraphine | `portraits_seraphine.png` | `references/characters/seraphine.png` |
 
-Everyone except the Relay Captain and Dr. Shirane can be made now, because their reference sheets exist.
+Everyone except Dr. Shirane can be made now, because their reference sheets exist.
 
 ---
 
@@ -355,7 +355,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: The Relay Captain of the Red Circuit gang. Big, broad and unhurried, a man in his forties. Shaved head, a steel brow guard, a scarred jaw with short black stubble, contemptuous dark eyes. A long charcoal coat torn at the hem over bare-armed armour, bandaged forearms, a long red scarf, wooden sandals, crude red reflex implants bolted along the temples and spine. Carries an odachi (great sword) longer than he is tall, its edge glowing dull red.
+CHARACTER: The Relay Captain of the Red Circuit gang. Big, broad and unhurried, a man in his forties. Rough black hair tied back in a loose ponytail with strands falling round the face, a steel brow guard across the forehead, short black stubble, a thin scar by one eye, contemptuous dark eyes. A long sleeveless charcoal coat torn at the hem over black armour, bare muscled arms with one black shoulder guard on the left arm, bandaged forearms, a long red scarf, wooden sandals, crude red reflex implants bolted along the temples and spine. Carries an odachi (great sword) longer than he is tall, its edge glowing dull red, with a plain dark scabbard at the left hip.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art.
 LIGHT: soft light from the front, a crisp rim light in dull red (#e03a2f) along the back edge.
 
