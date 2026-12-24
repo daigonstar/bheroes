@@ -120,8 +120,10 @@ SHEETS = {
     # --- sheets still to be made (see docs/ui_art_prompts.md). Reading order,
     # band by band; the sizes are first guesses, tune them when the art arrives.
     "ui_menu": {
-        "dilate": 9,
-        "rows": [2, 4, 4, 2, 3, 7, 9],
+        "dilate": 1,
+        "cut_rows": [598, 599, 600],
+        "cut_cols": [(343, 513, 598), (344, 513, 598), (345, 513, 598)],  # slot rows touch each other  # the item cells sit right under the slot rows
+        "rows": [2, 4, 4, 2, 3, 7, 10],
         "names": [
             ("menu_frame", ("w", 144)), ("detail_panel", ("w", 120)),
             ("tab_on", ("w", 68)), ("tab_off", ("w", 68)), ("hero_tab_on", ("w", 68)), ("hero_tab_off", ("w", 68)),
@@ -130,7 +132,7 @@ SHEETS = {
             ("slot_row", ("w", 178)), ("slot_row_selected", ("w", 178)), ("slider_track", ("w", 100)),
             ("item_cell", ("h", 33)), ("item_cell_selected", ("h", 33)), ("item_cell_empty", ("h", 33)), ("item_cell_equipped", ("h", 33)),
             ("slider_knob", ("h", 10)), ("toggle_off", ("h", 12)), ("toggle_on", ("h", 12)),
-            ("cursor_1", ("h", 10)), ("cursor_2", ("h", 10)), ("stat_up", ("h", 8)), ("stat_down", ("h", 8)), ("stat_same", ("h", 8)),
+            ("cursor_1", ("h", 10)), ("cursor_2", ("h", 10)), ("stat_up", ("h", 8)), ("stat_down", ("h", 8)), ("stat_same", ("h", 8)), ("stat_same_lit", ("h", 8)),
             ("scroll_up", ("h", 8)), ("scroll_down", ("h", 8)), ("check_off", ("h", 9)), ("check_on", ("h", 9)),
         ],
     },
@@ -220,6 +222,15 @@ def scale_piece(img, scale):
 
 def slice_sheet(name, spec):
     img = load_sheet(os.path.join(SRC, name + ".png"))
+    for y in spec.get("cut_rows", []):
+        # pieces that touch: clear one pixel row between them
+        arr = np.array(img)
+        arr[y, :, 3] = 0
+        img = Image.fromarray(arr, "RGBA")
+    for x, y0, y1 in spec.get("cut_cols", []):
+        arr = np.array(img)
+        arr[y0:y1, x, 3] = 0
+        img = Image.fromarray(arr, "RGBA")
     alpha = np.array(img)[..., 3]
     objs = components(alpha, spec["dilate"])
     boxes = [tight_box(alpha, o) for o in objs]  # x0, y0, x1, y1

@@ -1,0 +1,130 @@
+{
+ "menu_frame": {
+  "w": 144,
+  "h": 54
+ },
+ "detail_panel": {
+  "w": 120,
+  "h": 46
+ },
+ "tab_on": {
+  "w": 68,
+  "h": 11
+ },
+ "tab_off": {
+  "w": 68,
+  "h": 12
+ },
+ "hero_tab_on": {
+  "w": 68,
+  "h": 12
+ },
+ "hero_tab_off": {
+  "w": 68,
+  "h": 12
+ },
+ "subtab_on": {
+  "w": 92,
+  "h": 14
+ },
+ "subtab_off": {
+  "w": 92,
+  "h": 14
+ },
+ "button_plate": {
+  "w": 150,
+  "h": 31
+ },
+ "button_plate_lit": {
+  "w": 150,
+  "h": 31
+ },
+ "row_highlight": {
+  "w": 248,
+  "h": 20
+ },
+ "row_idle": {
+  "w": 248,
+  "h": 22
+ },
+ "slot_row": {
+  "w": 178,
+  "h": 44
+ },
+ "slot_row_selected": {
+  "w": 178,
+  "h": 44
+ },
+ "slider_track": {
+  "w": 100,
+  "h": 6
+ },
+ "item_cell": {
+  "w": 34,
+  "h": 33
+ },
+ "item_cell_selected": {
+  "w": 33,
+  "h": 33
+ },
+ "item_cell_empty": {
+  "w": 33,
+  "h": 33
+ },
+ "item_cell_equipped": {
+  "w": 34,
+  "h": 33
+ },
+ "slider_knob": {
+  "w": 10,
+  "h": 10
+ },
+ "toggle_off": {
+  "w": 11,
+  "h": 12
+ },
+ "toggle_on": {
+  "w": 11,
+  "h": 12
+ },
+ "cursor_1": {
+  "w": 11,
+  "h": 10
+ },
+ "cursor_2": {
+  "w": 11,
+  "h": 10
+ },
+ "stat_up": {
+  "w": 8,
+  "h": 8
+ },
+ "stat_down": {
+  "w": 8,
+  "h": 8
+ },
+ "stat_same": {
+  "w": 15,
+  "h": 8
+ },
+ "stat_same_lit": {
+  "w": 13,
+  "h": 8
+ },
+ "scroll_up": {
+  "w": 11,
+  "h": 8
+ },
+ "scroll_down": {
+  "w": 12,
+  "h": 8
+ },
+ "check_off": {
+  "w": 9,
+  "h": 9
+ },
+ "check_on": {
+  "w": 10,
+  "h": 9
+ }
+}

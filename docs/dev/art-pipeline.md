@@ -241,7 +241,7 @@ art arrives. For `portraits_<hero>.png` the slicer also writes the square
 face the dialogue box uses (`assets/ui/portraits_talk/<hero>.png`).
 
 Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
-`ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`. In the game today:
+`ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`, `ui_menu` (sliced, not wired into the pause menu yet). In the game today:
 
 - the HUD (`scripts/ui/hud.gd`) draws the plate, face, bars, quick slot and
   credits from `ui_hud`, `portraits_hud` and `ui_icons` (a consumable's icon

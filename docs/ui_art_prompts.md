@@ -20,7 +20,7 @@ real transparency, the same prompts work: the slicer handles both.
 
 ## Sheets done so far
 
-`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make, with the solid-background prompts below: `ui_icons_2` (icons for the newer items and the materials), `ui_menu` (fitted to the rebuilt pause menu), `ui_dialogue` (fitted to the story caption box), `ui_boss` and the per-hero dialogue portraits.
+`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save` and `ui_menu` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make, with the solid-background prompts below: `ui_icons_2` (icons for the newer items and the materials), `ui_dialogue` (fitted to the story caption box), `ui_boss` and the per-hero dialogue portraits.
 
 ## How to run them
 
@@ -34,24 +34,26 @@ real transparency, the same prompts work: the slicer handles both.
 3. Save the full-size PNGs in `art_source/ui/` with the file names given.
    Leave the background as it is: no need to cut it out yourself.
 4. Check each sheet against its layout: right number of pieces, each one in
-   its own cell, nothing touching. If one piece comes out wrong, regenerate
+   its own space, nothing touching. If one piece comes out wrong, regenerate
    just that piece's line with the sheet attached and paste it in an image
-   editor (keep it in the same cell).
+   editor (keep it in the same place).
 5. Hand them back (or push them). Slicing works like the Cinder Ward tile
-   sheets: the canvas is cut into the grid below, every piece is cropped to
+   sheets: every piece on the canvas is found and cropped to
    its pixels, scaled to its game size and saved as
    `assets/ui/<sheet>/<piece>.png`. Then the screens get wired to use them.
    The sizes in `tools/slice_ui.py` for the new sheets are first guesses, so
    expect a round of tuning once the art arrives.
 
-### How the grid works
+### How the layout works
 
-Each sheet is an **invisible grid of equal cells** (no lines drawn). A piece
-sits centred in its cell, or in a block of cells such as "rows 1-3,
-columns 1-9". Rows count from the top, columns from the left, both from 1.
-**Final size** is the size of the whole sheet after shrinking, at the game's
-640 x 360 resolution, so you can work out any piece's size in game pixels:
-cell size x cells it covers, minus a little gap.
+The prompts describe where each piece goes in plain words (bands from top to
+bottom, left to right inside a band) and never use the words "grid" or
+"cell": image models draw whatever the prompt names, and an earlier version
+that talked about an invisible grid got a visible one. The table below is for
+us: the **final size** is the whole sheet at the game's 640 x 360 resolution,
+and the **cell** column is only a rough size guide for how big a piece should
+look compared with the others. `tools/slice_ui.py` finds pieces by their
+shapes, so it never needs a grid.
 
 Panels marked **9-slice** are stretched by Godot's `NinePatchRect`: the
 corners stay as drawn and the sides and middle stretch. Keep their sides
@@ -96,7 +98,7 @@ LOOK:
 
 TECHNICAL RULES:
 - Background: one flat solid pure magenta (#FF00FF) filling everything that is not a piece. No gradient, texture, noise, vignette, shadow, floor or checkerboard. Never use magenta or hot pink inside a piece. Nothing glows or fades into the background: a glow stays inside the piece's own outline, every piece edge is hard pixels against the magenta, with no soft halo.
-- The canvas is an invisible grid of equal cells as given in the layout. Every piece sits centred in its cell or block of cells with a clear magenta gap all round. Nothing touches a cell border, the canvas edge or another piece. Do NOT draw grid lines.
+- Layout: the pieces are placed in the areas the layout describes, each with a wide clear gap of plain magenta all round, nothing touching another piece or the canvas edge. Between and around the pieces there is ONLY flat magenta: no grid, no lines, no dividers, no boxes or frames around pieces, no table, no cell borders, no guides, no labels, no numbering.
 - Bars, troughs, frames and panels are perfectly straight and axis-aligned with even border thickness. Shown head-on, flat, no perspective.
 - Panels marked 9-SLICE have plain, uniform sides; ornaments only in the four corners.
 - No text, letters or numbers unless the layout spells them out. When it does, spell it exactly, in bold blocky pixel capitals.
@@ -111,21 +113,21 @@ TECHNICAL RULES:
 Sits in the top-left corner of the screen during play.
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
-- Rows 1-3, columns 1-9 - hud_plate: the main HUD backing plate, a wide angular gunmetal plate with a cut-off bottom-right corner. On its left, a square recessed socket for a face portrait, as tall as the plate minus its border. To the right of the socket, three EMPTY dark troughs stacked top to bottom: a long health trough (about two thirds of the plate's width, 4 pixels tall), a very thin XP trough of the same length directly under it, and a shorter ember trough (two thirds of the health trough's length) with a small flame emblem at its left end. A narrow blank strip above the health trough for the hero's name. Troughs are empty: no fill, no numbers.
-- Row 1, columns 11-16 - hp_fill: the health bar fill strip that fits the health trough exactly: flat light grey with a 1-pixel white highlight along the top and small evenly spaced segment notches. Grey so the game can tint it in each hero's colour.
-- Row 2, columns 11-16 - ember_fill: the ember meter fill, the length of the ember trough: hot orange with flickering flame-tongue texture along the top edge.
-- Row 3, columns 11-16 - ember_full: the same ember strip when the super is ready: white-hot yellow core, orange edges, small hard pixel sparks.
-- Row 4, columns 11-16 - xp_fill: the thin XP fill strip, warm gold, 1 pixel highlight.
-- Rows 5-6, columns 1-2 - quick_slot: a small square item slot frame with a dark recessed centre (centre about 24x24 at final size), orange-lit corner brackets.
-- Rows 5-6, columns 3-4 - quick_slot_empty: the same slot, unlit, corner brackets grey, a faint diagonal scratch across the centre.
-- Rows 5-6, columns 5-6 - bench_frame: a smaller square frame for a benched hero's tiny face, plain steel, one small orange light.
-- Rows 5-6, columns 7-8 - bench_frame_down: the same frame, red-tinted, the light dark, a cracked corner.
-- Row 5, column 10 - credit_icon: a small credit chip: a hexagonal brass-and-steel coin with a glowing orange slot in the middle.
-- Row 5, columns 12-13 - level_badge: a tiny plate reading exactly "LV" in blocky capitals.
-- Rows 7-8, columns 1-6 - combo_plate: a slanted, forward-leaning steel plate with an orange speed-stripe along its bottom edge and an empty dark window for a number; the game writes the hit count.
-- Rows 7-8, columns 8-16 - toast_ribbon (9-SLICE): a thin horizontal notice ribbon, dark interior, steel border, small orange diamond rivets only at both ends.
-All other cells stay empty background.
+EXACT LAYOUT: a plain flat magenta canvas with the pieces below. Each piece is described with the area of the canvas it sits in (percent across from the left, percent down from the top). Pieces fill roughly their area but leave a wide magenta gap on every side. Pieces:
+- [area 0-56% across, 0-33% down] hud_plate: the main HUD backing plate, a wide angular gunmetal plate with a cut-off bottom-right corner. On its left, a square recessed socket for a face portrait, as tall as the plate minus its border. To the right of the socket, three EMPTY dark troughs stacked top to bottom: a long health trough (about two thirds of the plate's width, 4 pixels tall), a very thin XP trough of the same length directly under it, and a shorter ember trough (two thirds of the health trough's length) with a small flame emblem at its left end. A narrow blank strip above the health trough for the hero's name. Troughs are empty: no fill, no numbers.
+- [area 62-100% across, 0-11% down] hp_fill: the health bar fill strip that fits the health trough exactly: flat light grey with a 1-pixel white highlight along the top and small evenly spaced segment notches. Grey so the game can tint it in each hero's colour.
+- [area 62-100% across, 11-22% down] ember_fill: the ember meter fill, the length of the ember trough: hot orange with flickering flame-tongue texture along the top edge.
+- [area 62-100% across, 22-33% down] ember_full: the same ember strip when the super is ready: white-hot yellow core, orange edges, small hard pixel sparks.
+- [area 62-100% across, 33-44% down] xp_fill: the thin XP fill strip, warm gold, 1 pixel highlight.
+- [area 0-12% across, 44-67% down] quick_slot: a small square item slot frame with a dark recessed centre (centre about 24x24 at final size), orange-lit corner brackets.
+- [area 12-25% across, 44-67% down] quick_slot_empty: the same slot, unlit, corner brackets grey, a faint diagonal scratch across the centre.
+- [area 25-38% across, 44-67% down] bench_frame: a smaller square frame for a benched hero's tiny face, plain steel, one small orange light.
+- [area 38-50% across, 44-67% down] bench_frame_down: the same frame, red-tinted, the light dark, a cracked corner.
+- [area 56-62% across, 44-56% down] credit_icon: a small credit chip: a hexagonal brass-and-steel coin with a glowing orange slot in the middle.
+- [area 69-81% across, 44-56% down] level_badge: a tiny plate reading exactly "LV" in blocky capitals.
+- [area 0-38% across, 67-89% down] combo_plate: a slanted, forward-leaning steel plate with an orange speed-stripe along its bottom edge and an empty dark window for a number; the game writes the hit count.
+- [area 44-100% across, 67-89% down] toast_ribbon (9-SLICE): a thin horizontal notice ribbon, dark interior, steel border, small orange diamond rivets only at both ends.
+Everything else stays plain flat magenta: no lines, no boxes, no grid.
 ```
 
 ## 2. HUD faces: `portraits_hud.png`
@@ -156,7 +158,7 @@ later `portraits_escort_sergeant.png` and the rest. Attach that character's
 references (as for the HUD faces) and `ui_hud.png`. Uses the green background line.
 
 ```text
-EXACT LAYOUT: 2 HORIZONTAL ROWS of 4 dialogue bust portraits (8 portraits) of ONE character: head, shoulders and upper chest, three-quarter view facing RIGHT, same scale and crop in every cell, bottom edge cut straight across. Detailed 32-bit pixel art like a late-90s visual-novel or action-game talk portrait, dark navy-black backdrop INSIDE a tall rectangle behind each bust, rim light in the character's accent colour.
+EXACT LAYOUT: 2 HORIZONTAL ROWS of 4 dialogue bust portraits (8 portraits) of ONE character: head, shoulders and upper chest, three-quarter view facing RIGHT, same scale and crop in every portrait, bottom edge cut straight across. Detailed 32-bit pixel art like a late-90s visual-novel or action-game talk portrait, dark navy-black backdrop INSIDE a tall rectangle behind each bust, rim light in the character's accent colour.
 CHARACTER: <paste a short description of the character and their accent colour>.
 Row 1: 1 neutral, 2 determined (jaw set, eyes narrowed), 3 angry (shouting, teeth showing), 4 amused (small smirk, one eyebrow up).
 Row 2: 5 surprised (eyes wide), 6 pained (hurt, gritted teeth), 7 soft (gentle, a small sad smile), 8 flustered (looking away, faint blush).
@@ -180,33 +182,40 @@ prompts itself, so the plates stay **empty** and neutral (steel, with orange onl
 "lit" or "selected" versions).
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells, in 7 horizontal bands. Pieces, left to right inside each band:
-BAND 1, rows 1-3:
-- Columns 1-8 - menu_frame (9-SLICE): the whole pause-menu window, near-black navy interior, thick bevelled gunmetal border, riveted corner plates, a thin pale-grey line just inside the top border. Empty.
-- Columns 10-16 - detail_panel (9-SLICE): a details box, slightly lighter navy interior than the frame, thin steel border, small corner rivets. Empty.
-BAND 2, row 4 (four plates, each 3 cells wide and 1 cell tall, aspect about 3 to 1):
-- Columns 1-3 - tab_on: a page tab plate, lit: orange bar along the bottom edge, pale top face. Empty.
-- Columns 4-6 - tab_off: the same tab unlit, dark steel.
-- Columns 8-10 - hero_tab_on: a hero-select tab plate with a lit orange edge. Empty. Columns 11-13 - hero_tab_off: the same unlit.
-BAND 3, row 5 (four plates, each 3 cells wide and 1 cell tall):
-- Columns 1-3 - subtab_on: a slimmer sub-tab, lit with an orange underline. Columns 4-6 - subtab_off: unlit.
-- Columns 8-10 - button_plate (9-SLICE): a rectangular menu button, unlit, bevelled steel. Columns 11-13 - button_plate_lit (9-SLICE): the same button with orange edges and a pale glow just inside the border.
-BAND 4, row 6 (two long thin bars, each 6 cells wide and half a cell tall):
-- Columns 1-6 - row_highlight (9-SLICE): the selection bar for the highlighted list row: dark steel with a bright orange 2-pixel bar on its left end and a faint orange sheen.
-- Columns 8-13 - row_idle (9-SLICE): the same bar unlit, nearly invisible, dark grey.
-BAND 5, row 7:
-- Columns 1-4 - slot_row (9-SLICE): an equipment slot row, 4 cells wide and 1 cell tall: dark interior, steel border, a small empty square socket recessed at its left end for an item icon.
-- Columns 5-8 - slot_row_selected (9-SLICE): the same row lit, orange border.
-- Columns 10-15 - slider_track: a thin horizontal slider trough with end caps, empty.
-BAND 6, row 8 (seven pieces, one cell each, columns 1, 3, 5, 7, 9, 11, 13):
-- 1 item_cell: a square inventory slot with a dark recessed centre and steel border. 2 item_cell_selected: the same, orange corner brackets lit. 3 item_cell_empty: the same, dimmer, a faint diagonal scratch. 4 item_cell_equipped: the same with a small bright flag or check tab in one corner.
-- 5 slider_knob: a small chunky steel knob with an orange notch. 6 toggle_off: a small square switch, unlit. 7 toggle_on: the same lit orange with a check mark.
-BAND 7, row 9 (nine small pieces spaced evenly along the row, each about one cell, at least half a cell apart):
-- 1 cursor_1: a chunky right-pointing arrow in orange. 2 cursor_2: the same arrow nudged one pixel right and brighter (blink frame).
-- 3 stat_up: a small green up-arrow. 4 stat_down: a small red down-arrow. 5 stat_same: a small grey dash.
-- 6 scroll_up and 7 scroll_down: small steel triangles pointing up and down.
-- 8 check_off: a small empty checkbox. 9 check_on: the same with an orange check mark.
-All other cells stay empty background.
+EXACT LAYOUT: a plain flat magenta canvas with the pieces below. Each piece is described with the area of the canvas it sits in (percent across from the left, percent down from the top). Pieces fill roughly their area but leave a wide magenta gap on every side. Pieces:
+- [area 0-50% across, 0-33% down] menu_frame (9-SLICE): the whole pause-menu window, near-black navy interior, thick bevelled gunmetal border, riveted corner plates, a thin pale-grey line just inside the top border. Empty.
+- [area 56-100% across, 0-33% down] detail_panel (9-SLICE): a details box, slightly lighter navy interior than the frame, thin steel border, small corner rivets. Empty.
+- [area 0-19% across, 33-44% down] tab_on: a page tab plate, about 3 times wider than tall: lit, orange bar along the bottom edge, pale top face. Empty.
+- [area 19-38% across, 33-44% down] tab_off: the same tab unlit, dark steel.
+- [area 44-62% across, 33-44% down] hero_tab_on: a hero-select tab plate of the same size with a lit orange edge. Empty.
+- [area 62-81% across, 33-44% down] hero_tab_off: the same unlit.
+- [area 0-19% across, 44-56% down] subtab_on: a slimmer sub-tab plate, lit with an orange underline.
+- [area 19-38% across, 44-56% down] subtab_off: the same unlit.
+- [area 44-62% across, 44-56% down] button_plate (9-SLICE): a rectangular menu button, unlit, bevelled steel.
+- [area 62-81% across, 44-56% down] button_plate_lit (9-SLICE): the same button with orange edges and a pale glow just inside the border.
+- [area 0-38% across, 56-67% down] row_highlight (9-SLICE): a long thin selection bar for the highlighted list row, about 12 times wider than tall: dark steel with a bright orange 2-pixel bar on its left end and a faint orange sheen.
+- [area 44-81% across, 56-67% down] row_idle (9-SLICE): the same bar unlit, nearly invisible, dark grey.
+- [area 0-25% across, 67-78% down] slot_row (9-SLICE): an equipment slot row, about 4 times wider than tall: dark interior, steel border, a small empty square socket recessed at its left end for an item icon.
+- [area 27-52% across, 67-78% down] slot_row_selected (9-SLICE): the same row lit, orange border.
+- [area 56-94% across, 67-78% down] slider_track: a thin horizontal slider trough with end caps, empty.
+- [area 2-8% across, 78-89% down] item_cell: a square inventory slot with a dark recessed centre and steel border.
+- [area 14-21% across, 78-89% down] item_cell_selected: the same slot with orange corner brackets lit.
+- [area 27-33% across, 78-89% down] item_cell_empty: the same slot, dimmer, a faint diagonal scratch.
+- [area 39-46% across, 78-89% down] item_cell_equipped: the same slot with a small bright flag or check tab in one corner.
+- [area 56-62% across, 78-89% down] slider_knob: a small chunky steel knob with an orange notch.
+- [area 69-75% across, 78-89% down] toggle_off: a small square switch, unlit.
+- [area 81-88% across, 78-89% down] toggle_on: the same switch lit orange with a check mark.
+- [area 2-8% across, 89-100% down] cursor_1: a chunky right-pointing arrow in orange.
+- [area 12-17% across, 89-100% down] cursor_2: the same arrow drawn as a double chevron, brighter (blink frame).
+- [area 21-27% across, 89-100% down] stat_up: a small green up-arrow.
+- [area 31-37% across, 89-100% down] stat_down: a small red down-arrow.
+- [area 41-46% across, 89-100% down] stat_same: a small grey dash.
+- [area 50-56% across, 89-100% down] stat_same_lit: a small lighter grey dash.
+- [area 60-66% across, 89-100% down] scroll_up: a small steel triangle pointing up.
+- [area 70-75% across, 89-100% down] scroll_down: a small steel triangle pointing down.
+- [area 79-85% across, 89-100% down] check_off: a small empty checkbox.
+- [area 89-95% across, 89-100% down] check_on: the same checkbox with an orange check mark.
+Everything else stays plain flat magenta: no lines, no boxes, no grid.
 ```
 
 If the sheet comes out with a different number of pieces, the slicer says so;
@@ -221,18 +230,18 @@ of the screen with a square face socket (50 x 50) inset at its left end and the
 text to the right of it. The game draws the face, the name and the text.
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells, in 4 horizontal bands. Pieces:
-BAND 1, rows 1-2:
-- Columns 1-15 - dialogue_box (9-SLICE): a very wide, short dialogue text box (about 7 to 1), near-black navy interior, bevelled gunmetal border, riveted corners, a thin orange line along the inner top edge. At its LEFT end an empty square recessed face socket (as tall as the box minus its border), with its own thin steel frame; the rest of the box is empty. Keep the middle of the box plain so it can be stretched.
-BAND 2, rows 3-4:
-- Columns 1-15 - comms_box (9-SLICE): the same box for radio / comms lines: the same shape and face socket, but with a green-black CRT interior, faint horizontal scanlines and a small signal-strength icon at the right end.
-BAND 3, row 5:
-- Columns 1-3 - name_plate: a small angled name tab, orange fill with a dark inner line, 3 cells wide and 1 tall, empty. Columns 4-6 - name_plate_enemy: the same tab in Archon cyan.
-- Column 8 - advance_1, column 9 - advance_2, column 10 - advance_3: a small down-pointing "next" arrow in orange, three frames, each bobbing one pixel lower.
-BAND 4, rows 6-7:
-- Columns 1-4 - choice_box (9-SLICE): a small option box for a dialogue choice, unlit, 4 cells wide and 1 tall. Columns 5-8 - choice_box_lit (9-SLICE): the same with orange edges.
-- Columns 10-15 - shout_burst (9-SLICE): a jagged spiky speech-burst border for shouted lines, white-hot orange edge, dark interior.
-All other cells stay empty background.
+EXACT LAYOUT: a plain flat magenta canvas with the pieces below. Each piece is described with the area of the canvas it sits in (percent across from the left, percent down from the top). Pieces fill roughly their area but leave a wide magenta gap on every side. Pieces:
+- [area 0-94% across, 0-22% down] dialogue_box (9-SLICE): a very wide, short dialogue text box (about 7 times wider than tall), near-black navy interior, bevelled gunmetal border, riveted corners, a thin orange line along the inner top edge. At its LEFT end an empty square recessed face socket (as tall as the box minus its border) with its own thin steel frame; the rest of the box is empty. Keep the middle of the box plain so it can be stretched.
+- [area 0-94% across, 22-44% down] comms_box (9-SLICE): the same box for radio / comms lines: the same shape and face socket, but with a green-black CRT interior, faint horizontal scanlines and a small signal-strength icon at the right end.
+- [area 0-19% across, 44-56% down] name_plate: a small angled name tab about 4 times wider than tall, orange fill with a dark inner line, empty.
+- [area 21-39% across, 44-56% down] name_plate_enemy: the same tab in Archon cyan.
+- [area 50-56% across, 44-56% down] advance_1: a small down-pointing next arrow in orange.
+- [area 58-64% across, 44-56% down] advance_2: the same arrow one pixel lower.
+- [area 66-72% across, 44-56% down] advance_3: the same arrow two pixels lower.
+- [area 0-25% across, 56-78% down] choice_box (9-SLICE): a small option box for a dialogue choice, unlit, about 4 times wider than tall.
+- [area 28-52% across, 56-78% down] choice_box_lit (9-SLICE): the same with orange edges.
+- [area 56-94% across, 56-78% down] shout_burst (9-SLICE): a jagged spiky speech-burst border for shouted lines, white-hot orange edge, dark interior.
+Everything else stays plain flat magenta: no lines, no boxes, no grid.
 ```
 
 ## 6. Boss bar: `ui_boss.png`
@@ -243,17 +252,17 @@ All other cells stay empty background.
 and the name card in `scripts/ui/boss_card.gd`. The game writes the boss name.
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells, in 7 horizontal bands. Pieces:
-- Row 1, columns 2-15 - boss_frame: a long, thin, ornate boss health bar frame, about 22 times longer than it is tall, a heavy riveted end-cap on each side and a small red warning light on the left cap, with an EMPTY dark trough inside.
-- Row 2, columns 2-15 - boss_fill: the fill strip that fits that trough exactly (same length as the trough, as thin as the trough): deep health red (#e5404d) with a 1-pixel pink-white highlight on top and evenly spaced segment notches.
-- Row 3, columns 2-15 - boss_trail: the same strip in pale cream-white (the "recent damage" trail).
-- Row 4, columns 2-15 - poise_fill: a very thin strip of the same length, warm gold (#ffd14d) with a 1-pixel highlight.
-- Row 5, columns 2-15 - poise_flash: the same thin strip in near-white, for the moment the boss is staggered.
-- Rows 6-7, column 3-4 - boss_emblem: a square Archon Syndicate emblem badge: a stylised cyan hexagon with a vertical slash through it, on a dark steel plate.
-- Rows 6-7, column 8 - phase_notch: a thin vertical tick mark, pale steel with a dark edge, tall and very narrow (about 1 to 4), drawn over the bar to show where a boss phase changes.
-- Rows 6-7, columns 11-16 - warning_strip (9-SLICE): a short horizontal red-and-black hazard stripe strip with steel edges.
-- Rows 8-9, columns 1-16 - boss_card: a wide boss intro name-card banner, about 11 to 1: a long dark steel plate with diagonal hazard stripes in red and black at both ends and an empty dark centre for the boss name.
-All other cells stay empty background.
+EXACT LAYOUT: a plain flat magenta canvas with the pieces below. Each piece is described with the area of the canvas it sits in (percent across from the left, percent down from the top). Pieces fill roughly their area but leave a wide magenta gap on every side. Pieces:
+- [area 6-94% across, 0-11% down] boss_frame: a long, thin, ornate boss health bar frame, about 22 times longer than it is tall, a heavy riveted end-cap on each side and a small red warning light on the left cap, with an EMPTY dark trough inside.
+- [area 6-94% across, 11-22% down] boss_fill: the fill strip that fits that trough exactly (same length as the trough, as thin as the trough): deep health red (#e5404d) with a 1-pixel pink-white highlight on top and evenly spaced segment notches.
+- [area 6-94% across, 22-33% down] boss_trail: the same strip in pale cream-white (the recent-damage trail).
+- [area 6-94% across, 33-44% down] poise_fill: a very thin strip of the same length, warm gold (#ffd14d) with a 1-pixel highlight.
+- [area 6-94% across, 44-56% down] poise_flash: the same thin strip in near-white, for the moment the boss is staggered.
+- [area 12-25% across, 56-78% down] boss_emblem: a square Archon Syndicate emblem badge: a stylised cyan hexagon with a vertical slash through it, on a dark steel plate.
+- [area 44-50% across, 56-78% down] phase_notch: a thin vertical tick mark, pale steel with a dark edge, tall and very narrow (about 1 to 4), drawn over the bar to show where a boss phase changes.
+- [area 62-100% across, 56-78% down] warning_strip (9-SLICE): a short horizontal red-and-black hazard stripe strip with steel edges.
+- [area 0-100% across, 78-100% down] boss_card: a wide boss intro name-card banner, about 11 times wider than tall: a long dark steel plate with diagonal hazard stripes in red and black at both ends and an empty dark centre for the boss name.
+Everything else stays plain flat magenta: no lines, no boxes, no grid.
 ```
 
 ## 7. Shop and save: `ui_shop_save.png`
@@ -262,18 +271,18 @@ All other cells stay empty background.
 menu panel; this sheet adds what is special to buying and saving.
 
 ```text
-EXACT LAYOUT: an invisible grid of 16 columns by 9 rows of square cells. Pieces:
-- Row 1, columns 1-3 - tab_buy_on: a tab plate reading exactly "BUY", lit orange. Row 1, columns 4-6 - tab_buy_off: the same, unlit grey.
-- Row 1, columns 8-10 - tab_sell_on: a tab plate reading exactly "SELL", lit orange. Row 1, columns 11-13 - tab_sell_off: the same, unlit grey.
-- Row 2, columns 1-3 - price_tag: a small angled price tag plate with a hole punched at the left end, empty for a number.
-- Row 2, columns 5-8 - sold_out: a tilted red rubber-stamp mark reading exactly "SOLD OUT".
-- Rows 2-3, columns 10-11 - credit_big: a larger version of a hexagonal brass-and-steel credit chip with a glowing orange slot.
-- Rows 3-4, columns 1-8 - wallet_plate: a small plate for the player's credits total, a credit chip icon on the left and an empty dark window for the number.
-- Rows 5-7, columns 1-8 - save_card (9-SLICE): a save-slot card, dark interior, steel border, a small orange slot number badge in the top-left corner (empty), thin divider line across the middle.
-- Rows 5-6, columns 10-16 - saved_banner: a small notice plate reading exactly "PROGRESS SAVED" with a check mark on the left.
-- Row 8, columns 1-4 - save_spin: a small save-in-progress icon, a beacon-lamp shape with a rotating orange light, 4 frames in a row (one per cell), the light sweeping a quarter turn each frame.
-- Rows 7-9, columns 10-16 - save_terminal: a street save point for the game world, drawn in the same pixel style at sprite scale: a battered roadside beacon terminal box on a short post, a cracked screen glowing orange, cables running into the ground, 4 frames left to right in this block (screen glow pulsing: dim, half, bright, half), each frame the same size and position.
-All other cells stay empty background.
+EXACT LAYOUT: a plain flat magenta canvas with the pieces below. Each piece is described with the area of the canvas it sits in (percent across from the left, percent down from the top). Pieces fill roughly their area but leave a wide magenta gap on every side. Pieces:
+- [area 0-19% across, 0-11% down] tab_buy_on: a tab plate reading exactly "BUY", lit orange. [area 19-38% across, 0-11% down] tab_buy_off: the same, unlit grey.
+- [area 44-62% across, 0-11% down] tab_sell_on: a tab plate reading exactly "SELL", lit orange. [area 62-81% across, 0-11% down] tab_sell_off: the same, unlit grey.
+- [area 0-19% across, 11-22% down] price_tag: a small angled price tag plate with a hole punched at the left end, empty for a number.
+- [area 25-50% across, 11-22% down] sold_out: a tilted red rubber-stamp mark reading exactly "SOLD OUT".
+- [area 56-69% across, 11-33% down] credit_big: a larger version of a hexagonal brass-and-steel credit chip with a glowing orange slot.
+- [area 0-50% across, 22-44% down] wallet_plate: a small plate for the player's credits total, a credit chip icon on the left and an empty dark window for the number.
+- [area 0-50% across, 44-78% down] save_card (9-SLICE): a save-slot card, dark interior, steel border, a small orange slot number badge in the top-left corner (empty), thin divider line across the middle.
+- [area 56-100% across, 44-67% down] saved_banner: a small notice plate reading exactly "PROGRESS SAVED" with a check mark on the left.
+- [area 0-25% across, 78-89% down] save_spin: a small save-in-progress icon, a beacon-lamp shape with a rotating orange light, 4 frames in a row (one after another), the light sweeping a quarter turn each frame.
+- [area 56-100% across, 67-100% down] save_terminal: a street save point for the game world, drawn in the same pixel style at sprite scale: a battered roadside beacon terminal box on a short post, a cracked screen glowing orange, cables running into the ground, 4 frames left to right in this block (screen glow pulsing: dim, half, bright, half), each frame the same size and position.
+Everything else stays plain flat magenta: no lines, no boxes, no grid.
 ```
 
 ## 8. Item and slot icons: `ui_icons.png`
@@ -282,7 +291,7 @@ All other cells stay empty background.
 the quick-use slot, the equip list, the shop and pickup toasts.
 
 ```text
-EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 square item icons (48 icons), each a single object, centred, filling about three quarters of its cell, drawn at a slight top-down three-quarter angle with a 1-pixel dark outline and the light from the top-left. Small, bold and readable.
+EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 square item icons (48 icons), each a single object, centred, filling about three quarters of its own space, drawn at a slight top-down three-quarter angle with a 1-pixel dark outline and the light from the top-left. Small, bold and readable.
 Row 1 (consumables): 1 Ember Tonic (small corked glass vial of warm coral-red liquid with a clinic label), 2 Phase Draught (slim cyan stim injector), 3 Phoenix Ampoule (glass ampoule of glowing golden liquid in a steel cage), 4 Smoke Pellet (black ball with a fuse), 5 Shock Grenade (cyan-banded canister), 6 Ration Bar (wrapped bar), 7 Noodle Cup (steaming takeaway noodle cup), 8 Cleanse Patch (white med patch with a green cross).
 Row 2 (weapons): 1 Ember Katana (katana, amber-orange glowing edge), 2 Stormfang (katana, crackling blue lightning edge), 3 Kurogane Blade (light katana with a pink tassel), 4 Rusted Blade (plain chipped katana), 5 Archon Baton (stun baton with a cyan tip), 6 Ember Cleaver (heavy curved blade, orange), 7 Frost Edge (katana with a pale ice-blue edge), 8 Void Edge (katana with a deep violet edge).
 Row 3 (body armour): 1 Ward Coat (dark patrol coat with blue-violet weave lining), 2 Street Jacket (worn leather jacket), 3 Archon Vest (navy armoured vest), 4 Ember Haori (dark coat with an orange flame hem), 5 Riot Plate (heavy navy chest plate), 6 Rain Cloak (hooded black cloak), 7 Weave Mesh (cyan hexagon-pattern undershirt), 8 Scrap Rig (patched armour of scrap plates).
@@ -303,7 +312,7 @@ materials. Attach the finished `ui_icons.png` so the style matches. Save it as
 the menu finds the icons by itself.
 
 ```text
-EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 square item icons (48 icons), each a single object, centred, filling about three quarters of its cell, drawn at a slight top-down three-quarter angle with a 1-pixel dark outline and the light from the top-left. Small, bold and readable, in the exact style of the attached icon sheet. No text on any icon.
+EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 square item icons (48 icons), each a single object, centred, filling about three quarters of its own space, drawn at a slight top-down three-quarter angle with a 1-pixel dark outline and the light from the top-left. Small, bold and readable, in the exact style of the attached icon sheet. No text on any icon.
 Row 1 (weapons): 1 slim katana with pressure vents along the blade and a jade-green edge, 2 katana with a hot red glowing edge and a filed-off mark, 3 short sword made from a railway points lever with a green edge, 4 polished display katana with a pale ice-white blade, 5 plain matte grey-blue katana with no shine, 6 broad heavy blade cut from a ship's keel with a teal edge, 7 long rusty railway spike ground into a sword with an orange edge, 8 copper coil loop with violet sparks.
 Row 2 (coats and gloves): 1 grey patched hooded cloak, 2 heavy black velvet cloak, 3 navy wool railway coat with brass buttons, 4 spotless white doctor's coat with a cyan lining, 5 brown waxed canvas coat with a steel hook, 6 cream robe with wool patches, 7 scorched hand wraps glowing orange at the knuckles, 8 thick brown leather furnace gloves.
 Row 3 (head): 1 retro arcade visor with a pink lens, 2 dark blue oilskin hood, 3 navy conductor's cap with a brass badge, 4 round courier goggles with a leather strap, 5 big headphones taped at the hinge, 6 half of a mirrored glass face mask, 7 red lacquer warrior mask with a crack, 8 cracked amber visor.
@@ -318,12 +327,12 @@ Row 6 (whistle, scarf, materials, key items): 1 brass whistle on a chain, 2 knit
 Generic gamepad buttons drawn by letter and position, plus keyboard keys.
 
 ```text
-EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 small button-prompt icons (48 cells), each centred in its cell, flat front view, chunky pixel style, dark steel bodies with a 1-pixel light top edge, bold readable labels in white. Generic controller buttons, no brand logos.
+EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 small button-prompt icons (48 icons), each centred in its own space, flat front view, chunky pixel style, dark steel bodies with a 1-pixel light top edge, bold readable labels in white. Generic controller buttons, no brand logos.
 Row 1 (face buttons, round): 1 A (green letter), 2 B (red letter), 3 X (blue letter), 4 Y (yellow letter), 5 bottom face button with no letter (the bottom dot of a 4-dot diamond lit white), 6 right face button the same way, 7 left face button the same way, 8 top face button the same way.
 Row 2 (shoulders and triggers, rounded rectangles, wider): 1 LB, 2 RB, 3 LT, 4 RT, 5 Start (a small pill with three horizontal lines), 6 Back (a small pill with two overlapping squares), 7 L3 (left stick pressed: a circle with an L and a small down-arrow), 8 R3 (the same with an R).
 Row 3 (sticks and d-pad): 1 left stick (a circle with L), 2 right stick (a circle with R), 3 left stick left-right (circle with L and arrows left and right), 4 left stick up-down, 5 d-pad (plus shape, no direction lit), 6 d-pad up lit, 7 d-pad down lit, 8 d-pad left-right lit.
 Row 4 (keyboard keys, square keycaps with a dark front and a lighter top face): 1 blank keycap (no letter, the game prints the letter), 2 blank keycap pressed (one pixel lower, darker), 3 arrow up key, 4 arrow down key, 5 arrow left key, 6 arrow right key, 7 key reading "ESC", 8 key reading "TAB".
-Row 5 (wide keys, each spanning 2 cells): columns 1-2 a wide blank keycap, columns 3-4 a key reading "SHIFT", columns 5-6 a key reading "ENTER", columns 7-8 a long key reading "SPACE".
+Row 5 (wide keys, each twice as wide as a normal key, four in a row): a wide blank keycap, a key reading "SHIFT", a key reading "ENTER", a long key reading "SPACE".
 Row 6 (mouse and misc): 1 mouse with left button lit, 2 mouse with right button lit, 3 mouse wheel, 4 a "hold" ring (a circular progress ring around nothing), 5-8 empty.
 ```
 
@@ -335,9 +344,9 @@ straight into Godot as an **image font** (Import dock > Font Data (Image
 Font), columns 12, rows 1, characters `0123456789+-`).
 
 ```text
-EXACT LAYOUT: 5 HORIZONTAL ROWS of 12 characters each, in this exact order left to right: 0 1 2 3 4 5 6 7 8 9 + -. Every character exactly centred in its cell, all the same height on a shared baseline, bold chunky arcade-style pixel digits with a thick 1-pixel near-black outline, slightly italic forward lean, no background plate.
+EXACT LAYOUT: 5 HORIZONTAL ROWS of 12 characters each, in this exact order left to right: 0 1 2 3 4 5 6 7 8 9 + -. Every character exactly centred in its own space, all the same height on a shared baseline, bold chunky arcade-style pixel digits with a thick 1-pixel near-black outline, slightly italic forward lean, no background plate.
 Row 1 - normal hit: white digits with a pale grey bottom half.
-Row 2 - critical hit: bigger, bolder digits (filling the cell) in hot orange with a yellow top half.
+Row 2 - critical hit: bigger, bolder digits (filling its space) in hot orange with a yellow top half.
 Row 3 - damage to the hero: red digits with a dark red bottom half.
 Row 4 - healing: green digits with a pale green top half.
 Row 5 - guarded / chip damage: small grey-blue digits with a cyan outline.
@@ -349,7 +358,7 @@ Row 5 - guarded / chip damage: small grey-blue digits with a cyan outline.
 over play.
 
 ```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS of 2 word banners (8 banners). Each banner is bold blocky pixel capital lettering with a thick dark outline and a hard pixel glow, centred in its cell, slight forward slant, no background plate unless stated. Spell every word EXACTLY as written.
+EXACT LAYOUT: 4 HORIZONTAL ROWS of 2 word banners (8 banners). Each banner is bold blocky pixel capital lettering with a thick dark outline and a hard pixel glow, centred in its own space, slight forward slant, no background plate unless stated. Spell every word EXACTLY as written.
 Row 1: 1 "LEVEL UP" in gold with white-hot cores, 2 "WARNING" in red on a short black-and-red hazard-stripe plate.
 Row 2: 1 "PARRY!" in white with an orange edge, 2 "GUARD BREAK" in cyan cracking apart.
 Row 3: 1 "SUPER READY" in amber-orange neon with tiny ember sparks, 2 "HERO DOWN" in desaturated red.
