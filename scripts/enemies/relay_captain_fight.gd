@@ -108,6 +108,8 @@ func _on_overclocked() -> void:
 
 ## Kuro takes one of the samurai from behind.
 func _kuro_arrives() -> void:
+	if Party.in_pair(&"kuro"):
+		return  # back here with Kuro along: he's busy already
 	var take := _take
 	var mark: RedSamurai = null
 	for s in _blades:
@@ -171,16 +173,20 @@ func _volt_arrives() -> void:
 	lance_alive = false
 	shots_fired = lance_shots
 	var take := _take
+	if Party.in_pair(&"volt"):  # back here with Volt along
+		StoryCaption.say(get_tree(), ["VOLT: I remember this lance."])
+		_burn_lance(hero.global_position + Vector2(0, -40))
+		return
 	if Party.has_mark(&"volt_joined") or not ResourceLoader.exists(JOINS):
 		var again := Party.has_mark(&"volt_joined")
-		Party.mark(&"volt_joined")
+		Party.join(&"volt")
 		volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 70.0, floor_y), 1, CYAN)
 		StoryCaption.say(get_tree(), ["VOLT: Repeating shot. Hold still." if again else "VOLT: Remain still. You are in my line of fire."])
 		while is_instance_valid(volt) and not volt.has_landed():
 			await get_tree().physics_frame
 		if take != _take or not is_instance_valid(volt):
 			return
-		volt.play(&"special")
+		volt.play(&"plasma_beam")
 		await get_tree().create_timer(0.35, false).timeout
 		if take != _take or not is_instance_valid(volt):
 			return
@@ -200,7 +206,7 @@ func _volt_arrives() -> void:
 				_burn_lance(Vector2(arena_left, floor_y) + VOLT_BEAM))
 		await joins.play(hero)
 		joins.queue_free()
-		Party.mark(&"volt_joined")
+		Party.join(&"volt")
 		if take != _take:
 			return
 		if _lance_model and _lance_model.visible:
@@ -235,9 +241,9 @@ func _on_captain_defeated(_e: Node) -> void:
 			s.stagger(2.0)
 	StoryCaption.hush(get_tree())
 	# Whoever hadn't turned up yet does now: the scene needs all four.
-	if not is_instance_valid(kuro):
+	if not is_instance_valid(kuro) and not Party.in_pair(&"kuro"):
 		kuro = CrewCameo.drop_in(get_parent(), KURO, Vector2(arena_right - 140.0, floor_y), -1, KURO_RIM)
-	if not is_instance_valid(volt):
+	if not is_instance_valid(volt) and not Party.in_pair(&"volt"):
 		volt = CrewCameo.drop_in(get_parent(), VOLT, Vector2(arena_left + 70.0, floor_y), 1, CYAN)
 		if _lance_model:
 			_lance_model.visible = false

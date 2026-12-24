@@ -20,6 +20,10 @@ extends Resource
 ## The field move this attack is, if it opens something in the world, e.g.
 ## &"sakura_wave" (docs/dev/hero-secrets.md). Empty for ordinary attacks.
 @export var field_move: StringName = &""
+## Extra damage from behind, as a share of the damage: 0.8 is 80% more (Kuro).
+@export var from_behind := 0.0
+## Goes off all around the hero: draws rings of light as it lands (EMP Pulse).
+@export var pulse := false
 @export var hitstop := 0.06
 @export var shake := 1.5
 @export_group("Movement")
@@ -36,6 +40,9 @@ extends Resource
 ## Above zero, the attack fires a travelling wave (HeroWave) on its first
 ## active frame instead of hitting with its own hitbox (Sakura Wave).
 @export var projectile_speed := 0.0
+## What flies: a crescent of air, three throwing stars, or a beam that crosses
+## its whole range the moment it's fired and stops only at a wall.
+@export_enum("wave", "stars", "beam") var projectile_look := "wave"
 ## How far the wave flies before it fades, in pixels.
 @export var projectile_range := 320.0
 ## Where the wave starts, relative to the feet, facing right.

@@ -7,8 +7,8 @@ What Ward-7 still needs from you. The stage is playable now with stand-ins from 
 | Red Circuit samurai | `red_samurai` | 72 px | 3 | 56 | `s1_shinobi.png` |
 | Rail-lancer | `rail_lancer` | 72 px | 2 | 37 | `s1_trooper.png` |
 | Relay captain (boss) | `relay_captain` | 112 px | 4 | 73 | `s1_boss_shinobi.png` |
-| Kuro (arrival only) | `kuro` | 72 px | 1 | 20 | `kuro.png` |
-| Volt (arrival only) | `volt` | 72 px | 1 | 20 | `volt.png` |
+
+Kuro and Volt used to have a single "arrival" sheet each here. **Those aren't needed any more**: their full sets do that job ([Kuro](kuro_sprite_prompts.md), painted; [Volt](volt_sprite_prompts.md)).
 
 The two environment sheets at the end are done: they are in `art_source/ward7/` and `tools/slice_ward7.py` cuts them up. Moving platforms, the rail-lance on the mast and the whole set are 3D and need nothing.
 
@@ -148,46 +148,6 @@ Row 1 - hurt (2): struck in the chest, then a hunched flinch.
 Row 2 - stagger, looping (5): reeling off balance, weapon dragging low, one hand out for balance.
 Row 3 - launched, looping (2): knocked into the air, back arched, limbs loose.
 Row 4 - ko (4): drops the odachi, falls to one knee, slumps, stays down breathing. He is beaten, not dead.
-```
-
----
-
-## Kuro (`kuro`, 72 px, arrival only)
-
-Kuro only appears in the boss scene for now, so this one short sheet replaces the stand-in. The full playable set (about 40 animations, like Renji's) is its own job for when Kuro becomes playable: use this sheet as the reference for it.
-
-Attach: `references/lodestone-beacon/games/sprites/kuro.png`.
-
-```text
-CHARACTER: Kuro, last blade of the Ash-Veil clan. A lean, silent swordsman in layered matte-black shinobi cloth, a cowl and mask that leave only the eyes, a torn red scarf and red sash, and a straight dark blade with a faint red edge. Economical, always half turned away. Accent colour: red (scarf, sash, blade edge), with a thin violet-grey rim light so he reads against dark roofs.
-```
-
-**Sheet** (`kuro_00_arrival.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (20 sprites), left to right:
-Row 1 - idle, looping (6): half turned away, blade low behind him, scarf moving in the wind.
-Row 2 - fall, looping (4): dropping straight down, cloth and scarf streaming upward, blade ready.
-Row 3 - heavy (10): 1-2 blade drawn back (anticipation), 3-6 one clean finishing cut with a thin dark-red arc, 7-10 flicks the blade and lowers it.
-```
-
----
-
-## Volt (`volt`, 72 px, arrival only)
-
-Volt only appears in the boss scene for now, so this one short sheet replaces the stand-in. The full playable set (about 40 animations, like Renji's) is its own job for when Volt becomes playable: use this sheet as the reference for it.
-
-Attach: `references/lodestone-beacon/games/sprites/volt.png`.
-
-```text
-CHARACTER: Volt, a combat android who speaks in percentages. Slim silver-white and pale blue plating over a dark flexible frame, a smooth face with two calm cyan eyes, fin-like antennae, small cyan thrusters at the heels, and a forearm that opens into a plasma emitter. Upright, precise, no wasted motion. Accent colour: cyan (eyes, seams, thrusters, plasma).
-```
-
-**Sheet** (`volt_00_arrival.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (20 sprites), left to right:
-Row 1 - idle, looping (6): standing perfectly upright, hovering a finger above the ground, seams pulsing softly.
-Row 2 - fall, looping (4): descending upright, heel thrusters lit.
-Row 3 - special (10): 1-3 forearm opens and charges (anticipation), 4-7 braced, arm out, emitter blazing (the game draws the beam), 8-10 emitter closes, arm lowers.
 ```
 
 ---

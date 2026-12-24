@@ -23,6 +23,20 @@ What it does, per source sheet:
   5. Applies the manifest's "fixes", if any: {"anim", "frame", "from", "box"}
      copies one box (x, y, w, h in cell pixels) from another frame of the same
      animation, to undo something drawn in one frame only. Frames count from 0.
+  6. "lift" on an animation holds it that many game pixels off the ground (Volt
+     floats instead of running).
+
+A drawn sheet can need a little help. A sheet in the manifest may also say, with
+positions in the pixels of the drawn picture (the picture itself stays as it was
+painted):
+  "scale_fix": 0.9             the whole sheet came out too big or too small
+  "recolour": "crimson"        its orange glow should have been this colour
+  "erase": [[[x, y], ...]]     shapes to rub out
+  "gather": [[x0, y0, x1, y1]] everything in this box is one frame, such as a
+                               ring of smoke puffs with nobody in it
+  "belongs": [{"to": [row, frame], "shape": [[x, y], ...], "fill": "#23252b"}]
+                               this shape is part of that frame, though it's drawn
+                               over its neighbour; "fill" closes the hole it leaves
 The manifest is written in game pixels. The sheet holds DENSITY picture pixels
 for each of those, so the drawn detail survives; anims.json says how many
 ("density"), and the game shows the character at the same size either way.
@@ -43,6 +57,7 @@ Needs Pillow (works with or without numpy/scipy).
 """
 
 import argparse
+import colorsys
 import json
 import os
 import statistics
@@ -161,7 +176,63 @@ def _comp_body_size(c, raw_rgba: bytes, effect_mode: str) -> float:
     return float(non_fx)
 
 
-def find_sprites(im: Image.Image, row_counts, effect_mode="orange"):
+def recolour(im: Image.Image, mode: str) -> Image.Image:
+    """Turn a sheet's orange glow into the hero's own. Skin is paler, so it stays."""
+    hue = {"crimson": 0.972, "cyan": 0.51, "magenta": 0.83}[mode]
+    data = bytearray(im.tobytes())
+    seen = {}
+    for i in range(0, len(data), 4):
+        if data[i + 3] == 0:
+            continue
+        rgb = bytes(data[i: i + 3])
+        new = seen.get(rgb)
+        if new is None:
+            h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
+            glow = v > 0.4 and 0.005 < h < 0.14 and s > 0.64
+            new = bytes(round(c * 255) for c in colorsys.hsv_to_rgb(hue, s, v)) if glow else rgb
+            seen[rgb] = new
+        data[i: i + 3] = new
+    return Image.frombytes("RGBA", im.size, bytes(data))
+
+
+def _shape_mask(size, shape) -> Image.Image:
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).polygon([tuple(p) for p in shape], fill=255)
+    return mask
+
+
+def touch_up(im: Image.Image, sheet):
+    """Apply the sheet's corrections. Returns the picture, and what to give back
+    to each frame: {(row, frame): [picture as big as the sheet, ...]}."""
+    if "recolour" in sheet:
+        im = recolour(im, sheet["recolour"])
+    clear = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    for shape in sheet.get("erase", []):
+        im = Image.composite(clear, im, _shape_mask(im.size, shape))
+    given = {}
+    for part in sheet.get("belongs", []):
+        mask = _shape_mask(im.size, part["shape"])
+        given.setdefault(tuple(part["to"]), []).append(Image.composite(im, clear, mask))
+        under = Image.new("RGBA", im.size, part["fill"]) if "fill" in part else clear
+        im = Image.composite(under, im, mask)
+    return im, given
+
+
+def give_back(im: Image.Image, runs_by_y, s, parts):
+    """The sprite with its own parts back on, and the box updated to match."""
+    x0, y0, x1, y1 = s["x0"], s["y0"], s["x1"], s["y1"]
+    for part in parts:
+        b = part.getbbox()
+        x0, y0, x1, y1 = min(x0, b[0]), min(y0, b[1]), max(x1, b[2]), max(y1, b[3])
+    out = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+    out.paste(cut_sprite(im, runs_by_y, s), (s["x0"] - x0, s["y0"] - y0))
+    for part in parts:
+        out.alpha_composite(part.crop((x0, y0, x1, y1)))
+    s.update(x0=x0, y0=y0, x1=x1, y1=y1)
+    return out
+
+
+def find_sprites(im: Image.Image, row_counts, effect_mode="orange", gather=()):
     """Return (runs_by_y, rows) where each row is a list of sprite dicts."""
     runs_by_y, comps, raw_rgba = label_alpha_runs(im)
     if not comps:
@@ -170,6 +241,12 @@ def find_sprites(im: Image.Image, row_counts, effect_mode="orange"):
         c["body_size"] = _comp_body_size(c, raw_rgba, effect_mode)
         del c["raw_runs"]
     biggest = max(c["body_size"] for c in comps)
+    for x0, y0, x1, y1 in gather:
+        inside = [c for c in comps if x0 <= (c["x0"] + c["x1"]) / 2 <= x1 and y0 <= (c["y0"] + c["y1"]) / 2 <= y1]
+        for c in inside[1:]:
+            _merge(inside[0], c)
+            comps.remove(c)
+        inside[0]["body_size"] = biggest
     bodies = [c for c in comps if c["body_size"] >= biggest * 0.14]
     bits = [c for c in comps if c["body_size"] < biggest * 0.14]
 
@@ -266,6 +343,12 @@ def _is_effect_px(r: int, g: int, b: int, effect_mode: str) -> bool:
     if effect_mode == "magenta":
         # Bright electric violet-magenta blade/slash glow; ignores muted crimson/rose outfit.
         return mx > 150 and (mx - mn) > 80 and (b - g) > 55 and (r - g) > 55
+    if effect_mode == "crimson":
+        # Kuro's blade edge and slashes; the scarf is the same hue but much darker.
+        return mx > 205 and (mx - mn) > 110 and r > b + 60 and r > g + 110
+    if effect_mode == "cyan":
+        # Volt's plasma and thrusters; the blue panels and hair have far less green.
+        return mx > 190 and (mx - mn) > 80 and g > 165 and b >= g and b > r + 80
     # Default ("orange"): bright, saturated orange/yellow blade glow, smears and embers.
     return mx > 150 and (mx - mn) > 90 and r >= b
 
@@ -446,8 +529,9 @@ def pack(manifest, args):
     for sheet in man["sheets"]:
         path = os.path.join(src_dir, sheet["file"])
         im = Image.open(path).convert("RGBA")
+        im, given = touch_up(im, sheet)
         counts = [sum(a["frames"] for a in row) for row in sheet["rows"]]
-        runs_by_y, rows = find_sprites(im, counts, effect_mode)
+        runs_by_y, rows = find_sprites(im, counts, effect_mode, sheet.get("gather", ()))
         found = [len(r) for r in rows]
         if found != counts:
             problems.append(f"{sheet['file']}: expected {counts} frames per row, found {found}")
@@ -482,14 +566,15 @@ def pack(manifest, args):
                     i += spec["frames"]
                     continue
                 cells = []
-                for s in row[i: i + spec["frames"]]:
-                    spr = cut_sprite(im, runs_by_y, s)
+                for f, s in enumerate(row[i: i + spec["frames"]], i):
+                    spr = give_back(im, runs_by_y, s, given.get((r_idx, f), []))
                     cx = torso_x(spr, effect_mode)
                     small = downscale(spr, scale)
                     sw, sh = small.size
                     cell = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
                     ox = round(ax - cx * scale)
                     lift = (row_bottom - s["y1"]) * scale if spec.get("align", "feet") == "row" else 0
+                    lift += spec.get("lift", 0) * density
                     oy = round(ay - sh - lift)
                     x0, y0 = max(ox, 0), max(oy, 0)
                     x1, y1 = min(ox + sw, cell_w), min(oy + sh, cell_h)

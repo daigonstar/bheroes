@@ -155,7 +155,7 @@ func _run() -> void:
 		if placed.has(id):
 			await take(id)
 			check(placed.get(id, 0) == 1 and Party.has_mark(id), "%s can be found" % Party.collectables[id].title)
-	check(placed.size() == 12 and Party.collectable_count(&"cinder_ward") == Vector2i(10, 18), "10 of the ward's 18 collectables are down these alleys")
+	check(placed.size() == 12 and Party.collectable_count(&"cinder_ward") == Vector2i(10, 20), "10 of the ward's 20 collectables are down these alleys")
 	check(Party.max_hp_of(&"renji") == base + 3 * Party.CORE_HP, "three Ember Cores raise max HP")
 
 	# The climbs. The memory is marked as seen, or the way across the hall would start it.

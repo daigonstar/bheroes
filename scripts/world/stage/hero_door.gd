@@ -180,7 +180,7 @@ func _draw_glow() -> void:
 	# in the crew could open it now, green once it's open.
 	var lamp := _seal_color()
 	if Engine.is_editor_hint() or locked():
-		var able := not Engine.is_editor_hint() and HeroGateData.opener(needs()) != null
+		var able := not Engine.is_editor_hint() and HeroGateData.opener_here(needs()) != null
 		lamp = lamp.lightened(0.25 + 0.25 * sin(_t * 5.0)) if able else lamp.darkened(0.25)
 	else:
 		lamp = Color(0.45, 1.0, 0.6)

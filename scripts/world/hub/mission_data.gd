@@ -11,6 +11,16 @@ const DIR := "res://data/missions"
 @export_multiline var briefing := ""
 @export_file("*.tscn") var scene := ""
 @export var order := 0
+## Heroes who turn up in the middle of this mission's story. The first time
+## through they can't also be picked for it at the city map.
+@export var arrivals: Array[StringName] = []
+
+
+static func find(mission_id: StringName) -> MissionData:
+	for m in all():
+		if m.id == mission_id:
+			return m
+	return null
 
 
 ## Every mission in the game, lowest order first.

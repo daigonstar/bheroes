@@ -14,6 +14,8 @@ var color := Color(1.0, 0.35, 0.3)
 ## See HitInfo.
 var bite := 0.0
 var unblockable := false
+## How many times wider than usual to draw it.
+var width := 1.0
 var _age := 0.0
 
 
@@ -72,6 +74,6 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var a := 1.0 - _age / FADE
-	draw_line(Vector2.ZERO, to, Color(color, 0.3 * a), THICKNESS * (0.6 + a * 0.6))
-	draw_line(Vector2.ZERO, to, Color(color, a), 5.0 * a + 1.0)
-	draw_line(Vector2.ZERO, to, Color(1, 0.96, 0.9, a), 2.0)
+	draw_line(Vector2.ZERO, to, Color(color, 0.3 * a), THICKNESS * width * (0.6 + a * 0.6))
+	draw_line(Vector2.ZERO, to, Color(color, a), (5.0 * a + 1.0) * width)
+	draw_line(Vector2.ZERO, to, Color(1, 0.96, 0.9, a), 2.0 * width)

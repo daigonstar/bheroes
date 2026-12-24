@@ -8,6 +8,9 @@ extends Resource
 @export var title := ""
 ## The id of the mission it belongs to (data/missions/), e.g. &"cinder_ward".
 @export var ward: StringName = &""
+## One hero's own side mission: only offered when they come back to a ward whose
+## story is done (Party.quest_offered). Empty: for anybody.
+@export var hero: StringName = &""
 @export var giver := ""
 @export var place := ""
 @export_multiline var summary := ""

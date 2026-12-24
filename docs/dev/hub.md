@@ -124,7 +124,8 @@ away later seasons, so check it against the design doc.
 
 ## The city map
 
-Press Up at the glowing table. The map shows every ward in `data/wards/`:
+Press Up at the glowing table. After choosing a ward the player picks who goes
+([party.md](party.md)). The map shows every ward in `data/wards/`:
 
 | Looks like | Means |
 |---|---|

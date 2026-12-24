@@ -45,6 +45,12 @@ static func open_mark(gate_id: StringName) -> StringName:
 	return StringName("gate_%s_open" % gate_id)
 
 
+## The same, but only if they're out on this mission.
+static func opener_here(move: StringName) -> HeroData:
+	var hero := opener(move)
+	return hero if hero and Party.in_pair(hero.id) else null
+
+
 ## The hero in the crew right now who has this move, or null.
 static func opener(move: StringName) -> HeroData:
 	for hero in Party.roster:

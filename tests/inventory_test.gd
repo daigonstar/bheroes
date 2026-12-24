@@ -129,7 +129,8 @@ func check_menu() -> void:
 		if menu.inventory.tab == InventoryPage.Tab.MATERIALS:
 			check(menu.inventory.entries.size() == 1 and menu.inventory.entries[0].count == 5, "materials are listed with how many")
 		await press(&"switch_hero")
-	check(seen == Party.owned.size(), "every piece of gear is in one of the tabs (%d of %d)" % [seen, Party.owned.size()])
+	var shown := Party.owned.filter(func(id: StringName) -> bool: return not menu.inventory._is_secret(Party.get_item(id))).size()
+	check(seen == shown, "every piece of gear is in one of the tabs (%d of %d)" % [seen, shown])
 	check(menu.inventory.tab == InventoryPage.Tab.WEAPONS, "the tabs go round")
 	await press(&"switch_hero")
 	for i in TRY:

@@ -30,6 +30,7 @@ that step needs.
 | **This page** | Setting up, running the game, the daily loop, where everything lives |
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
+| [party.md](party.md) | Who goes on a mission: the two-hero rule, the "Who goes?" cards, what each hero can do, side missions for one hero |
 | [hero-secrets.md](hero-secrets.md) | Places only some heroes can reach: what's where, how they open for a new hero, and how to add one |
 | [cutscenes.md](cutscenes.md) | Dialogue, banter and cutscenes: how to write and stage them. How each character talks: [voices.md](../story/voices.md) |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
@@ -168,7 +169,7 @@ and the open pull requests before building on these:
 - **Physics engine.** Jolt was approved but isn't switched on in
   `project.godot` yet. Godot's Jolt only covers 3D physics; the gameplay is all
   2D, so expect little to change for you.
-- **Sakura** borrows Renji's timings and placeholder art until her sheets are
-  made.
+- **Volt** is playable on stand-in art until her sheets are painted
+  ([party.md](party.md#their-art)).
 - **Sprite sheets for the other heroes** will be rebuilt with the expanded
   moveset. The sheet format ([art-pipeline](art-pipeline.md)) is stable.

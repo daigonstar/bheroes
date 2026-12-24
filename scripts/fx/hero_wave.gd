@@ -3,7 +3,8 @@ extends Node2D
 ## A hero's travelling wave special (Sakura Wave): a crescent of compressed
 ## air and petals that flies straight ahead, hits each enemy it passes once
 ## through the hero's own hit code, and breaks on walls or at the end of its
-## range. Built from particles so it reads at any weapon tint.
+## range. Built from particles so it reads at any weapon tint. With the "stars"
+## look it's Kuro's three throwing stars, fanning out as they go.
 
 const LAYER_WORLD := 1
 
@@ -23,8 +24,9 @@ func _ready() -> void:
 	add_to_group(&"hero_projectile")
 	z_index = 20
 	scale.x = direction
-	_crescent = _make_crescent()
-	_petals = _make_petals()
+	if move.projectile_look == "wave":
+		_crescent = _make_crescent()
+		_petals = _make_petals()
 	var flight := move.projectile_range / maxf(move.projectile_speed, 1.0)
 	AttackFx.flash_light(self, Vector2.ZERO, color, 1.4, 72.0, flight + 0.15)
 
@@ -68,9 +70,25 @@ func _break(at: Vector2) -> void:
 
 func _draw() -> void:
 	# The blade of air itself, under the particles (facing right; scale.x flips it).
+	if move.projectile_look == "stars":
+		_draw_stars()
+		return
 	var fade := 1.0 - clampf(_travelled / maxf(move.projectile_range, 1.0), 0.0, 1.0) * 0.5
 	draw_arc(Vector2(-6, 0), 20.0, -1.25, 1.25, 14, Color(color, 0.85 * fade), 5.0)
 	draw_arc(Vector2(-9, 0), 17.0, -1.05, 1.05, 12, Color(1, 0.95, 1.0, 0.9 * fade), 1.5)
+
+
+func _draw_stars() -> void:
+	var out := clampf(_travelled / maxf(move.projectile_range, 1.0), 0.0, 1.0)
+	for i: int in [-1, 0, 1]:
+		var at := Vector2(-absf(i) * 7.0, i * lerpf(3.0, move.projectile_size.y * 0.42, out))
+		var spin: float = _travelled * 0.09 + i
+		draw_line(at - Vector2(20, i * 1.5), at, Color(color, 0.45), 1.5)
+		var pts := PackedVector2Array()
+		for k in 8:
+			pts.append(at + Vector2.from_angle(spin + k * PI / 4.0) * (6.5 if k % 2 == 0 else 2.2))
+		draw_colored_polygon(pts, Color(0.16, 0.15, 0.2))
+		draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.75, 0.76, 0.86), 1.0)
 
 
 func _make_crescent() -> CPUParticles2D:

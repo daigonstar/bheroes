@@ -9,11 +9,14 @@
     80,
     108
   ],
-  "height": 72,
-  "colours": 32,
+  "height": 66,
+  "density": 3,
+  "colours": 64,
+  "effect_mode": "crimson",
+  "effect_palette_weight": 3,
   "sheets": [
     {
-      "file": "kuro_00_arrival.png",
+      "file": "kuro_01_locomotion.png",
       "ref": [
         0,
         0
@@ -22,27 +25,628 @@
         [
           {
             "name": "idle",
-            "frames": 6,
-            "fps": 6,
-            "loop": true
-          }
-        ],
-        [
-          {
-            "name": "fall",
-            "frames": 4,
+            "frames": 10,
             "fps": 10,
             "loop": true
           }
         ],
         [
           {
-            "name": "heavy",
+            "name": "idle_to_run",
+            "frames": 3,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "run",
             "frames": 10,
-            "fps": 14
+            "fps": 18,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "run_stop",
+            "frames": 4,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "turn",
+            "frames": 3,
+            "fps": 22
           }
         ]
+      ],
+      "recolour": "crimson"
+    },
+    {
+      "file": "kuro_02_air_ledges.png",
+      "ref": [
+        1,
+        7
+      ],
+      "rows": [
+        [
+          {
+            "name": "jump_squat",
+            "frames": 2,
+            "fps": 30
+          },
+          {
+            "name": "rise",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          },
+          {
+            "name": "apex",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "land",
+            "frames": 3,
+            "fps": 22
+          },
+          {
+            "name": "hard_land",
+            "frames": 5,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "ledge_grab",
+            "frames": 3,
+            "fps": 12,
+            "align": "row"
+          },
+          {
+            "name": "drop_through",
+            "frames": 3,
+            "fps": 16,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "climb_up",
+            "frames": 6,
+            "fps": 16,
+            "align": "row"
+          }
+        ]
+      ],
+      "recolour": "crimson"
+    },
+    {
+      "file": "kuro_03_ground_attacks.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "light1",
+            "frames": 5,
+            "fps": 28
+          },
+          {
+            "name": "light2",
+            "frames": 5,
+            "fps": 28
+          }
+        ],
+        [
+          {
+            "name": "light3",
+            "frames": 8,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 10,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "rising",
+            "frames": 8,
+            "fps": 24
+          }
+        ]
+      ],
+      "belongs": [
+        {
+          "to": [
+            2,
+            4
+          ],
+          "shape": [
+            [
+              1354,
+              892
+            ],
+            [
+              1422,
+              906
+            ],
+            [
+              1422,
+              931
+            ],
+            [
+              1354,
+              910
+            ]
+          ]
+        },
+        {
+          "to": [
+            2,
+            4
+          ],
+          "shape": [
+            [
+              1422,
+              911
+            ],
+            [
+              1437,
+              912
+            ],
+            [
+              1431,
+              927
+            ],
+            [
+              1422,
+              926
+            ]
+          ],
+          "fill": "#23252b"
+        },
+        {
+          "to": [
+            2,
+            4
+          ],
+          "shape": [
+            [
+              1437,
+              912
+            ],
+            [
+              1457,
+              915
+            ],
+            [
+              1487,
+              920
+            ],
+            [
+              1486,
+              926
+            ],
+            [
+              1473,
+              931
+            ],
+            [
+              1447,
+              931
+            ],
+            [
+              1431,
+              927
+            ]
+          ],
+          "fill": "#f0283f"
+        }
       ]
+    },
+    {
+      "file": "kuro_04_specials.png",
+      "ref": [
+        4,
+        6
+      ],
+      "rows": [
+        [
+          {
+            "name": "air1",
+            "frames": 4,
+            "fps": 28
+          },
+          {
+            "name": "air2",
+            "frames": 5,
+            "fps": 28
+          }
+        ],
+        [
+          {
+            "name": "shadow_drop",
+            "frames": 7,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "smoke_vanish",
+            "frames": 8,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "ambush",
+            "frames": 6,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "star_throw",
+            "frames": 7,
+            "fps": 24
+          }
+        ]
+      ],
+      "erase": [
+        [
+          [
+            0,
+            940
+          ],
+          [
+            90,
+            940
+          ],
+          [
+            58,
+            948
+          ],
+          [
+            52,
+            952
+          ],
+          [
+            46,
+            961
+          ],
+          [
+            42,
+            972
+          ],
+          [
+            41,
+            985
+          ],
+          [
+            42,
+            998
+          ],
+          [
+            46,
+            1009
+          ],
+          [
+            52,
+            1018
+          ],
+          [
+            58,
+            1022
+          ],
+          [
+            26,
+            1011
+          ],
+          [
+            19,
+            1015
+          ],
+          [
+            13,
+            1024
+          ],
+          [
+            9,
+            1036
+          ],
+          [
+            8,
+            1050
+          ],
+          [
+            9,
+            1064
+          ],
+          [
+            13,
+            1076
+          ],
+          [
+            19,
+            1085
+          ],
+          [
+            26,
+            1089
+          ],
+          [
+            40,
+            1078
+          ],
+          [
+            34,
+            1082
+          ],
+          [
+            28,
+            1091
+          ],
+          [
+            24,
+            1102
+          ],
+          [
+            23,
+            1115
+          ],
+          [
+            24,
+            1128
+          ],
+          [
+            28,
+            1139
+          ],
+          [
+            34,
+            1148
+          ],
+          [
+            40,
+            1152
+          ],
+          [
+            23,
+            1142
+          ],
+          [
+            17,
+            1146
+          ],
+          [
+            12,
+            1153
+          ],
+          [
+            8,
+            1163
+          ],
+          [
+            7,
+            1175
+          ],
+          [
+            8,
+            1187
+          ],
+          [
+            12,
+            1197
+          ],
+          [
+            17,
+            1204
+          ],
+          [
+            23,
+            1208
+          ],
+          [
+            60,
+            1230
+          ],
+          [
+            0,
+            1230
+          ]
+        ]
+      ],
+      "scale_fix": 0.87
+    },
+    {
+      "file": "kuro_05_defence.png",
+      "ref": [
+        3,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "block",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "name": "block_hit",
+            "frames": 3,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "parry",
+            "frames": 5,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "ash_counter",
+            "frames": 7,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "dodge",
+            "frames": 6,
+            "fps": 26
+          }
+        ]
+      ],
+      "scale_fix": 0.97
+    },
+    {
+      "file": "kuro_06_damage.png",
+      "ref": [
+        2,
+        4
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 3,
+            "fps": 16
+          },
+          {
+            "name": "air_hurt",
+            "frames": 3,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "knockdown",
+            "frames": 6,
+            "fps": 15,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "get_up",
+            "frames": 5,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "death",
+            "frames": 8,
+            "fps": 10
+          }
+        ]
+      ],
+      "scale_fix": 0.96,
+      "recolour": "crimson"
+    },
+    {
+      "file": "kuro_07_super.png",
+      "ref": [
+        1,
+        8
+      ],
+      "rows": [
+        [
+          {
+            "name": "super",
+            "frames": 9,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "super",
+            "frames": 9,
+            "fps": 18
+          }
+        ]
+      ],
+      "scale_fix": 1.04
+    },
+    {
+      "file": "kuro_08_field_crew.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "interact",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "use_item",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "pick_up",
+            "frames": 4,
+            "fps": 16
+          },
+          {
+            "name": "tag_out",
+            "frames": 4,
+            "fps": 16,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "tag_in",
+            "frames": 8,
+            "fps": 20,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "victory",
+            "frames": 10,
+            "fps": 12
+          }
+        ]
+      ],
+      "gather": [
+        [
+          1920,
+          640,
+          2160,
+          900
+        ]
+      ],
+      "scale_fix": 0.95
     }
   ]
 }

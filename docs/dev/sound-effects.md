@@ -54,6 +54,9 @@ pitch a little, which helps too.
 | `swing_super` | the super move starts |
 | `flame_dash` | Flame Dash |
 | `sakura_wave` | Sakura Wave is fired (also the story wave in the boss fight) |
+| `smoke_vanish` / `star_throw` | Kuro turns to smoke; throws the stars |
+| `plasma_beam` / `emp_pulse` | Volt's beam (and super); the pulse around her |
+| `hover` | Volt's thrusters light for a glide |
 | `slam` | a plunging attack hits the ground |
 | `jump` / `double_jump` | jumping; Sakura's air jump |
 | `land` / `land_hard` | landing; landing from a long fall |
