@@ -141,9 +141,10 @@ func _draw() -> void:
 	if not is_open:
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.015, 0.04, 0.72))
-	draw_rect(PANEL, Color(0.045, 0.035, 0.075, 0.97))
-	draw_rect(PANEL, Color(0.36, 0.27, 0.3), false, 1.0)
-	draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), GOLD)
+	if not UiKit.nine(self, "ui_menu", "menu_frame", PANEL.grow(6), 16):
+		draw_rect(PANEL, Color(0.045, 0.035, 0.075, 0.97))
+		draw_rect(PANEL, Color(0.36, 0.27, 0.3), false, 1.0)
+		draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), GOLD)
 	heading(PANEL.position + Vector2(12, 21), "Who goes to %s?" % place, GOLD)
 	text(PANEL.position + Vector2(12, 36), "First time through: %s leads, you pick who comes along." % Party.get_hero(Party.STORY_LEAD).display_name \
 		if locked(0) else "You've been here before. Take any two.", BODY)
@@ -159,8 +160,12 @@ func _draw_card(i: int) -> void:
 	var hero := Party.get_hero(heroes[i])
 	var rect := card(i)
 	var on := i == slot
-	draw_rect(rect, Color(hero.accent, 0.1 if on else 0.04))
-	draw_rect(rect, Color(hero.accent, 0.95) if on else LINE, false, 1.0)
+	if UiKit.nine(self, "ui_menu", "detail_panel", rect, 6, hero.accent.lightened(0.35) if on else Color(0.6, 0.6, 0.68)):
+		if on:
+			draw_rect(rect.grow(-3), Color(hero.accent, 0.1))
+	else:
+		draw_rect(rect, Color(hero.accent, 0.1 if on else 0.04))
+		draw_rect(rect, Color(hero.accent, 0.95) if on else LINE, false, 1.0)
 	text(rect.position + Vector2(8, 14), ROLES[i], hero.accent if on else DIM)
 	if locked(i):
 		text(rect.position + Vector2(0, 14), "LOCKED", FAINT, CARD.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -169,7 +174,11 @@ func _draw_card(i: int) -> void:
 		var x := rect.position.x + CARD.x - 14.0
 		for way: float in [-1.0, 1.0]:  # up and down arrows: there's more to see
 			var y := rect.position.y + 74.0 + way * 9.0
-			draw_colored_polygon(PackedVector2Array([Vector2(x - 5, y), Vector2(x + 5, y), Vector2(x, y + way * 6.0)]), hero.accent)
+			var arrow := UiKit.piece("ui_menu", "scroll_up" if way < 0.0 else "scroll_down")
+			if arrow:
+				draw_texture(arrow, Vector2(x - arrow.get_width() / 2.0, y - arrow.get_height() / 2.0 + way * 3.0), hero.accent.lightened(0.3))
+			else:
+				draw_colored_polygon(PackedVector2Array([Vector2(x - 5, y), Vector2(x + 5, y), Vector2(x, y + way * 6.0)]), hero.accent)
 	heading(rect.position + Vector2(8, 148), hero.display_name, hero.accent)
 	text(rect.position + Vector2(0, 147), "LV %d    HP %d" % [Party.get_level(hero.id), Party.max_hp_of(hero.id)], BODY, CARD.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
 	paragraph(hero.field_note, rect.position + Vector2(8, 164), CARD.x - 16, DIM)
