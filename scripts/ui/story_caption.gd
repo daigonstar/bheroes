@@ -18,6 +18,10 @@ const BOX := Rect2(96, 240, 448, 62)
 ## In a cutscene the box sits lower, so it doesn't cover anyone's feet.
 const SCENE_Y := 264.0
 const FACE := Rect2(5, 6, 50, 50)
+## With the drawn box (assets/ui/ui_dialogue) the face sits in its socket.
+const ART_DIR := "res://assets/ui/ui_dialogue/"
+const ART_FACE := Rect2(11, 11, 36, 36)
+const ART_TEXT_X := 66.0
 const TEXT_X := 64.0
 const TEXT_W := BOX.size.x - TEXT_X - 10.0
 const TEXT_SIZE := 15
@@ -52,6 +56,7 @@ const PORTRAIT_DIR := "res://assets/ui/portraits_talk/"
 ## Everything said since the game was started, oldest first: {who, comm, text}.
 static var heard: Array[Dictionary] = []
 static var _faces := {}
+static var _art_cache := {}
 
 ## Waiting lines: {line, polite}. Polite ones (banter) wait for quiet.
 var _queue: Array[Dictionary] = []
@@ -239,19 +244,35 @@ func _draw() -> void:
 	var col := color_of(_speaker)
 	var edge := COMM if _comm else col
 	var box := Rect2(Vector2(BOX.position.x, (SCENE_Y if _held else BOX.position.y) + (1.0 - a) * 6.0), BOX.size)
-	draw_rect(box.grow(2.0), Color(0.0, 0.0, 0.0, 0.5 * a))
-	draw_rect(box, Color(0.035, 0.025, 0.075, 0.94 * a))
-	draw_rect(Rect2(box.position, Vector2(box.size.x, 2)), Color(edge, a))
-	draw_rect(Rect2(box.position, Vector2(3, box.size.y)), Color(edge, a))
+	var art := _box_art(_comm)
+	var face_at := Rect2(box.position + FACE.position, FACE.size)
 	var x := box.position.x + 14.0
-	if draw_face(self, _speaker, Rect2(box.position + FACE.position, FACE.size), a, _comm):
-		x = box.position.x + TEXT_X
+	var text_x := TEXT_X
+	if art:
+		draw_texture_rect(art, Rect2(box.position, art.get_size()), false, Color(1, 1, 1, a))
+		face_at = Rect2(box.position + ART_FACE.position, ART_FACE.size)
+		text_x = ART_TEXT_X
+	else:
+		draw_rect(box.grow(2.0), Color(0.0, 0.0, 0.0, 0.5 * a))
+		draw_rect(box, Color(0.035, 0.025, 0.075, 0.94 * a))
+		draw_rect(Rect2(box.position, Vector2(box.size.x, 2)), Color(edge, a))
+		draw_rect(Rect2(box.position, Vector2(3, box.size.y)), Color(edge, a))
+	if draw_face(self, _speaker, face_at, a, _comm):
+		x = box.position.x + text_x
 	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
 	if _comm:
 		var w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		draw_string(get_theme_default_font(), Vector2(x + w + 8, box.position.y + 15), "ON COMM", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(COMM, 0.8 * a))
 	draw_multiline_string(FONT, Vector2(x, box.position.y + 34), _text, HORIZONTAL_ALIGNMENT_LEFT,
 		TEXT_W, TEXT_SIZE, 2, Color(0.97, 0.95, 1.0, a))
+
+
+static func _box_art(comm: bool) -> Texture2D:
+	var path := ART_DIR + ("comms_box.png" if comm else "dialogue_box.png")
+	# Kept in a variable: a texture nobody holds is freed after the draw and drawn blank next time.
+	if not _art_cache.has(path):
+		_art_cache[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _art_cache[path]
 
 
 ## A speaker's picture in a frame. False if there is none.
