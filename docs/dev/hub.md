@@ -119,7 +119,8 @@ story gets there. All
 eleven Season 1 wards are there already: look in `data/wards/` for the id.
 
 **Move or add a ward.** Edit or duplicate a file in `data/wards/`. **At** is its
-place on the map (x to the right, y to the back) and **Layer** is the step it
+place on the map (x to the right, y to the back, which is north; the sea is along
+the front) and **Layer** is the step it
 stands on. Then run `python tools/blender/build_city_map.py` to move its
 buildings. A new ward gets one plain block until you add a function with its
 name to that script.

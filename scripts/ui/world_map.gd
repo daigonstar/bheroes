@@ -196,12 +196,13 @@ func _build() -> void:
 		mesh.material_override = mat
 		_materials[StringName(mesh.name)] = mat
 	_look(&"ground", Color(0.3, 0.25, 0.52), 0.7, 0.26, 0.0)
+	_look(&"sea", Color(0.2, 0.55, 0.7), 0.6, 0.24, 0.0)
 	_look(&"filler", Color(0.32, 0.28, 0.55), 0.34, 0.3, 0.12)
 	_camera = Camera3D.new()
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	_camera.size = 14.6
+	_camera.size = 16.0
 	_view.add_child(_camera)
-	_camera.look_at_from_position(Vector3(-4.0, 13.0, 22.0), Vector3(0.3, -0.75, 0.3))
+	_camera.look_at_from_position(Vector3(-4.0, 12.3, 22.0), Vector3(0.3, -1.45, 0.3))
 
 
 func _paint(w: WardData) -> void:
