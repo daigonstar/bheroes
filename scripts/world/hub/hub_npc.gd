@@ -33,19 +33,29 @@ extends Node2D
 @export var flip := false
 ## Colour of the room's light on them.
 @export var tint := Color(0.85, 0.78, 0.74)
-## Set to a hero's id and they only show while someone else is leading.
-@export var hero_id: StringName = &""
-## They only show once this mark has been left. Empty: always there.
+## They only show from this point in the story on: a mission's id, a mark or a
+## quest. Empty: always there.
 @export var appears_after: StringName = &""
 ## An anims.json to borrow until this character has a sheet.
 @export_file("*.json") var stand_in := ""
-## Which of its animations to borrow; it holds the last frame.
+## Which of its animations to borrow. One that loops keeps moving; any other
+## holds its last frame.
 @export var stand_in_anim: StringName = &"victory"
+## The row they use while they're speaking.
+@export var talk_anim: StringName = &"talk"
 
 const PPM := 40.0
 const CAMERA_DISTANCE := 12.0
 
+## Not in the bunker today (HubVisit sets this).
+var away := false:
+	set(v):
+		away = v
+		_refresh()
+## No After Talk for now (HubTalk sets this).
+var quiet := false
 var sprite: AnimatedSprite3D
+var _borrowed := false
 var _step := 0
 var _loops := 0
 var _talking := false
@@ -59,8 +69,6 @@ func _ready() -> void:
 	queue_redraw()
 	if Engine.is_editor_hint():
 		return
-	if hero_id != &"":
-		Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh())
 	_home_x = position.x
 	_heading = -1.0 if flip else 1.0
 	set_process(appears_after != &"" or walks > 0.0)
@@ -70,7 +78,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or sprite == null:
 		return
 	if appears_after != &"":
-		sprite.visible = Party.has_mark(appears_after)
+		_refresh()
 	if walks > 0.0 and sprite.animation == &"walk":
 		_stroll(delta)
 	elif walks <= 0.0:
@@ -107,11 +115,10 @@ func build(set_3d: Node3D) -> void:
 	sprite.modulate = tint
 	var anchor := Vector2.ZERO
 	var cell := Vector2.ZERO
-	var borrowed := false
 	var path := "res://assets/npcs/%s/anims.json" % sheet_id
 	if not FileAccess.file_exists(path):
 		path = stand_in
-		borrowed = true
+		_borrowed = true
 	if path != "" and FileAccess.file_exists(path):
 		var sheet := SpriteSheet.load_sheet(path)
 		sprite.sprite_frames = sheet.frames
@@ -128,14 +135,11 @@ func build(set_3d: Node3D) -> void:
 	sprite.process_mode = Node.PROCESS_MODE_ALWAYS  # keeps moving while a talk box pauses the game
 	set_3d.add_child(sprite)
 	sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
-	if borrowed and sprite.sprite_frames.has_animation(stand_in_anim):
-		sprite.animation = stand_in_anim
-		sprite.frame = sprite.sprite_frames.get_frame_count(stand_in_anim) - 1
-	else:
-		var names := sprite.sprite_frames.get_animation_names()
-		sprite.play(anim if names.has(anim) else names[0])
+	if not _borrowed or not sprite.sprite_frames.has_animation(stand_in_anim):
+		_borrowed = false
 		sprite.animation_looped.connect(_on_looped)
-		sprite.animation_finished.connect(_carry_on)
+	sprite.animation_finished.connect(_carry_on)
+	_carry_on()
 	_refresh()
 
 
@@ -156,9 +160,17 @@ func _next() -> void:
 func _carry_on() -> void:
 	_loops = 0
 	var next := StringName(routine[_step]) if not routine.is_empty() else anim
-	if _talking and sprite.sprite_frames.has_animation(&"talk"):
-		next = &"talk"
-	if sprite.sprite_frames.has_animation(next):
+	if _borrowed:
+		next = stand_in_anim
+	if _talking and sprite.sprite_frames.has_animation(talk_anim):
+		next = talk_anim
+	if not sprite.sprite_frames.has_animation(next):
+		next = StringName(sprite.sprite_frames.get_animation_names()[0])
+	if _borrowed and next == stand_in_anim and not sprite.sprite_frames.get_animation_loop(next):
+		sprite.stop()
+		sprite.animation = next
+		sprite.frame = sprite.sprite_frames.get_frame_count(next) - 1
+	else:
 		sprite.play(next)
 
 
@@ -173,9 +185,9 @@ func act(what: StringName) -> void:
 ## Plays the "talk" row while they're speaking, if their sheet has one. Someone
 ## who strolls and can't talk (the cat) sits down to listen.
 func talk(on: bool) -> void:
-	if sprite and sprite.is_playing() and sprite.sprite_frames.has_animation(&"talk"):
+	if sprite and sprite.sprite_frames.has_animation(talk_anim):
 		_talking = on
-		if not on and sprite.sprite_frames.has_animation(after_talk):
+		if not on and not quiet and sprite.sprite_frames.has_animation(after_talk):
 			act(after_talk)
 		else:
 			_carry_on()
@@ -184,9 +196,51 @@ func talk(on: bool) -> void:
 		act(&"sit" if on or after_talk == &"" else after_talk)
 
 
+## In a cutscene: moves their mouth while the line is theirs.
+func speak(on: bool) -> void:
+	if sprite and on != _talking:
+		_talking = on
+		_carry_on()
+
+
+## In a cutscene: turns to look left or right.
+func look(left: bool) -> void:
+	if sprite:
+		_face(left)
+
+
+## In a cutscene: crosses the room to x, in pixels from the left, and stops
+## there. Stop is asked on the way whether to give up. People whose sheet has no steps in it stay where they are.
+func walk_to(x: float, speed: float, stop: Callable) -> void:
+	var step := &"walk" if sprite.sprite_frames.has_animation(&"walk") else &"run"
+	if not sprite.sprite_frames.has_animation(step):
+		return
+	_face(x < position.x)
+	sprite.play(step)
+	while is_inside_tree() and not stop.call() and not is_equal_approx(position.x, x):
+		position.x = move_toward(position.x, x, speed * get_process_delta_time())
+		sprite.global_position.x = global_position.x / PPM
+		await get_tree().process_frame
+	_carry_on()
+
+
+## Puts them somewhere at once, facing the way they usually do there.
+func place(x: float) -> void:
+	position.x = x
+	if sprite:
+		sprite.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM
+		sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
+		_face(flip)
+
+
 func _refresh() -> void:
-	if sprite and hero_id != &"":
-		sprite.visible = Party.unlocked.has(hero_id) and (Party.lead == null or Party.lead.id != hero_id)
+	if sprite:
+		sprite.visible = here()
+
+
+## Whether they're in the bunker at all just now.
+func here() -> bool:
+	return not away and Party.happened(appears_after)
 
 
 ## A dark person-shaped cut-out: clearly unfinished, but the right height.

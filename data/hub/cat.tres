@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("There is black fluff all over Kuro's coat. Nobody has mentioned it.")
+lines = PackedStringArray("It allows this.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("It smells strongly of fish, and won't discuss it.")
+lines = PackedStringArray("It allows this.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("It has been asleep on the wanted sheet all day. Nobody has the heart.")
+lines = PackedStringArray("It allows this.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("ward7"), SubResource("dock19"), SubResource("city_centre")])

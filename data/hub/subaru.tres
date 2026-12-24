@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Subaru: There you are! Boots off, I've just mopped. And who's this? Skin and bone. Sit, sit, I've already put a big one on.", "Subaru: Six customers tonight and they all stayed for tea. Nobody stays for tea! They've been bolting it down and running home for three years.")
+lines = PackedStringArray("Subaru: Your friend had four bowls. Four! I'm not complaining, I'm just going to need a bigger pot. What are you having?")
+
+[sub_resource type="Resource" id="kuro_joined"]
+script = ExtResource("2")
+after = &"kuro_joined"
+first = PackedStringArray("Subaru: That one in the scarf. Do you know what he ordered? Plain broth. Nothing in it. I put an egg in when he wasn't looking.", "Subaru: He ate the egg.")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Subaru: Right, I've two more to feed, and one of them's made of metal! What do I give her? Oil? I asked, and she said 'no thank you', very nicely.", "Subaru: She fixed my rice cooker while she was waiting. It talks now. It told me my rice was 'adequate'. Forty years I've been making rice!")
+lines = PackedStringArray("Subaru: Don't you listen to that rice cooker. Pass me those bowls. No, the clean ones.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Subaru: Out of those wet things! You smell like a drain, all of you. There's ginger in the soup tonight, and you'll drink it to the bottom.", "Subaru: Lantern stood by that radio till you were on the stairs. I took a bowl over and it went stone cold. You didn't hear that from me.")
+lines = PackedStringArray("Subaru: Whoever's humming that tune, hum something else in my shop. It puts the noodles off.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Subaru: Is that a burn? Come here. Butter? No, never butter, who told you butter? Cold water, and hold still.", "Subaru: That friend of yours had three bowls and left far too much money under the last one. Silly boy. He's nothing but elbows.")
+lines = PackedStringArray("Subaru: I'm one spoon short. I know exactly who's got it, and I'm not asking for it back. He'll have to come and see us, won't he?")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Subaru: I threw a ladle at the telly. That man, talking about you like that! With his hair all nice!", "Subaru: Come on. Sit down. I've made the dumplings, the fiddly ones. I'm not saying why. I just felt like making dumplings.")
+lines = PackedStringArray("Subaru: Some fellow came asking who eats down here. I told him my kitchen was closed for rats. Rats! In my kitchen! That's how fond of you I am.")
+
+[sub_resource type="Resource" id="centre_chiyo_gone"]
+script = ExtResource("2")
+after = &"centre_chiyo_gone"
+first = PackedStringArray("Subaru: Is she eating? Sakura. She walked right past me. I've put some plum tea by, the way her Chiyo made it.", "Subaru: I asked around for how it was made. It took me all afternoon. Take it to her, would you? Don't say it's from me.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("centre_chiyo_gone")])

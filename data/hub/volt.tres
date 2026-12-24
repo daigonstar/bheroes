@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="volt_joined"]
+script = ExtResource("2")
+after = &"volt_joined"
+first = PackedStringArray("Volt: Hello. Lantern says I live here now. I have never lived anywhere. I was stored.", "Volt: Sakura has given me a blanket. I do not get cold. I have decided not to tell her.")
+lines = PackedStringArray("Volt: Subaru said to make myself at home, so I repaired the rice cooker. I believe that is what was meant.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Volt: You asked me not to tell Lantern what we heard. I have never kept a secret before. Where do people put them?", "Renji: You just carry it.", "Volt: I called for you eleven times when you stopped moving. Once would have been enough to confirm it. I do not know why I kept going.")
+lines = PackedStringArray("Volt: Sakura told me to 'sleep on it'. I lay down on the problem for six hours. It did not help.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Volt: I am matching the names on the list to the missing posters. I have found nineteen. One of them is holding a fish in his picture. He looks pleased with it.", "Volt: I used to read lists like this all day. It did not take me this long. I keep stopping to look at the photographs.")
+lines = PackedStringArray("Volt: Twenty-three now. I have started saying good morning to them. Is that strange?")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Volt: A woman on the news called me 'the machine'. That is correct. I did not like it. Can both be true?", "Renji: Yeah.", "Volt: One student has watched our pictures nine times. I am not supposed to have favourites. I have a favourite.")
+lines = PackedStringArray("Volt: Subaru threw a ladle at the television on our behalf. I have hung the ladle up where I can see it.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

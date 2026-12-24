@@ -19,6 +19,10 @@ func check(ok: bool, what: String) -> void:
 		print("  FAIL  ", what)
 
 
+## People already on stage without a @cast.
+var in_the_room: Array[String] = []
+
+
 func _ready() -> void:
 	for dir: String in DIRS:
 		for file in ResourceLoader.list_directory(dir):
@@ -35,6 +39,13 @@ func _ready() -> void:
 ## Reads every list of lines in a scene without starting the scene.
 func _read(path: String) -> void:
 	var state := (load(path) as PackedScene).get_state()
+	# In the bunker the people standing about are the actors (HubScene).
+	in_the_room.clear()
+	for i in state.get_node_count():
+		if String(state.get_node_path(i, true)).ends_with("People"):
+			var who := String(state.get_node_name(i))
+			var played: Variant = HubScene.NODES.find_key(NodePath(who))
+			in_the_room.append(played if played else who.to_upper())
 	for i in state.get_node_count():
 		for p in state.get_node_property_count(i):
 			var value: Variant = state.get_node_property_value(i, p)
@@ -70,7 +81,7 @@ func _check_direction(where: String, line: String, lines: PackedStringArray) -> 
 	if verb == "cast":
 		check(w.size() < 3 or StoryScene.sheet_path(w[2]) != "", "%s: there is a sheet for %s" % [where, line])
 	elif verb in ["walk", "act", "face", "drop", "leap", "fly", "gone"]:
-		var there := false
+		var there := w[1] in in_the_room
 		for other in lines:
 			if other == line:
 				break
