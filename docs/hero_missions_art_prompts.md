@@ -25,8 +25,8 @@ Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-
 | 7 | Edda (reference) | `edda.png` |
 | 8 ✓ | Suzu 1: standing, running, quick cuts | `suzu_01.png` |
 | 9 ✓ | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
-| 10 | The Tailor 1: standing, walking, cuts | `tailor_01.png` |
-| 11 | The Tailor 2: charge, stamp, needles, defeat | `tailor_02.png` |
+| 10 ✓ | The Tailor 1: standing, walking, cuts | `tailor_01.png` |
+| 11 ✓ | The Tailor 2: charge, stamp, needles, defeat | `tailor_02.png` |
 | 12 | Ten 1: standing and floating | `ten_01.png` |
 | 13 | Ten 2: strikes | `ten_02.png` |
 | 14 | Ten 3: beam and pulse | `ten_03.png` |
