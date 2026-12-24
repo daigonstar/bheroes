@@ -18,6 +18,13 @@ A way also stays shut until the story has reached the ward it leads to, the same
 as on the [city map](hub.md#the-city-map). So a door can never take the player
 ahead of the story, whatever is switched on.
 
+## Where things are
+
+South is the front of the city map. **Dock 19 is on the southern edge, on the
+sea**, in the south-east corner below the Foundry. The freight line runs down to
+it from Ward-7 and the truck road from the city centre, and Cinder-Ward's storm
+drains come out there. Keep signs and dialogue in line with that.
+
 ## What joins to what
 
 | Way | One end | The other end | Opens when |
