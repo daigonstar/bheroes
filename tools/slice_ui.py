@@ -178,6 +178,13 @@ def key_out(img):
     # one more pass so a halo two pixels deep is caught as well
     near = ndi.binary_dilation(bg, iterations=1) & ~bg
     bg = bg | (near & spill)
+    # tint of the key colour left on pixels near the edge: pull it back to grey
+    rim = ndi.binary_dilation(bg, iterations=3) & ~bg
+    if key[1] > key[0] and key[1] > key[2]:
+        rgb[..., 1] = np.where(rim, np.minimum(g, (r + b) // 2 + 20), g)
+    else:
+        rgb[..., 0] = np.where(rim, np.minimum(r, g + 20), r)
+        rgb[..., 2] = np.where(rim, np.minimum(b, g + 20), b)
     # drop stray specks of leftover colour noise
     labels, n = ndi.label(~bg)
     if n:

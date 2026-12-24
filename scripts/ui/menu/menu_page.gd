@@ -17,6 +17,11 @@ const DISPLAY_FONT := preload("res://assets/fonts/BarlowCondensed-BoldItalic.ttf
 const ICON_DIRS: Array[String] = ["res://assets/ui/ui_icons/", "res://assets/ui/ui_icons_2/"]
 const FACE_DIR := "res://assets/ui/portraits_hud/"
 const SLOT_ICONS: Array[String] = ["slot_weapon", "slot_body", "slot_head", "slot_accessory"]
+## Panels, tabs and rows drawn from assets/ui/ui_menu/ (tools/slice_ui.py). Each
+## drawing function falls back to plain rectangles when a piece is missing.
+const MENU_DIR := "res://assets/ui/ui_menu/"
+## The active tab plates are pale steel, so their words are dark.
+const ON_TAB_TEXT := Color(0.07, 0.06, 0.13)
 
 ## The name on its tab.
 var title := ""
@@ -96,14 +101,47 @@ func paragraph(body: String, at: Vector2, width: float, color := BODY) -> float:
 
 
 func box(rect: Rect2) -> void:
+	if rect.size.x >= 30.0 and rect.size.y >= 30.0 and nine("detail_panel", rect, 6):
+		return
 	draw_rect(rect, Color(0.035, 0.03, 0.075, 0.9))
 	draw_rect(rect, LINE, false, 1.0)
 
 
 ## The bar behind the chosen row, brighter while it has the cursor.
 func cursor(rect: Rect2, color: Color, active := true) -> void:
+	if nine("row_highlight" if active else "row_idle", rect, 3):
+		return
 	draw_rect(rect, Color(color, 0.22 if active else 0.08))
 	draw_rect(Rect2(rect.position, Vector2(2, rect.size.y)), Color(color, 1.0 if active else 0.4))
+
+
+## A piece from the menu sheet, or null if it isn't drawn yet.
+static func menu_piece(piece_name: String) -> Texture2D:
+	return picture(MENU_DIR + piece_name + ".png")
+
+
+## A stretchable panel from the menu sheet: the corners keep their size and the
+## sides and middle stretch. Returns false (drawing nothing) if the piece is missing.
+static func nine_on(item: CanvasItem, piece_name: String, rect: Rect2, margin: int, tint := Color.WHITE) -> bool:
+	var tex := menu_piece(piece_name)
+	if tex == null:
+		return false
+	RenderingServer.canvas_item_add_nine_patch(item.get_canvas_item(), rect, Rect2(Vector2.ZERO, tex.get_size()), tex.get_rid(),
+		Vector2(margin, margin), Vector2(margin, margin), RenderingServer.NINE_PATCH_STRETCH, RenderingServer.NINE_PATCH_STRETCH, true, tint)
+	return true
+
+
+func nine(piece_name: String, rect: Rect2, margin: int, tint := Color.WHITE) -> bool:
+	return nine_on(self, piece_name, rect, margin, tint)
+
+
+## A flat piece stretched to fill `rect` (tabs, cells). False if it's missing.
+func plate(piece_name: String, rect: Rect2, tint := Color.WHITE) -> bool:
+	var tex := menu_piece(piece_name)
+	if tex == null:
+		return false
+	draw_texture_rect(tex, rect, false, tint)
+	return true
 
 
 ## A scroll bar, when there are more rows than fit.

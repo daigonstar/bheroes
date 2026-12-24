@@ -139,20 +139,35 @@ func go_to_bunker() -> void:
 
 # --- Drawing ------------------------------------------------------------
 
+func _plate(piece_name: String, rect: Rect2) -> bool:
+	var tex := MenuPage.menu_piece(piece_name)
+	if tex == null:
+		return false
+	draw_texture_rect(tex, rect, false)
+	return true
+
+
 func _draw() -> void:
 	var page := pages[page_index]
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.01, 0.05, 0.7))
-	draw_rect(PANEL, Color(0.07, 0.06, 0.12, 0.97))
-	draw_rect(PANEL, page.accent.darkened(0.3), false, 1.0)
-	draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), page.accent)
+	var framed := MenuPage.nine_on(self, "menu_frame", PANEL, 16)
+	if not framed:
+		draw_rect(PANEL, Color(0.07, 0.06, 0.12, 0.97))
+		draw_rect(PANEL, page.accent.darkened(0.3), false, 1.0)
+		draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), page.accent)
 	var x := PANEL.position.x + 12
 	x = _draw_glyph("pad_lt", "Z", Vector2(x, 16)) + 6
 	for i in pages.size():
-		if i == page_index:
+		var on := i == page_index
+		var tab := Rect2(x, 15, TAB_W - 4, 20)
+		var plated := _plate("tab_on" if on else "tab_off", tab)
+		if on and not plated:
 			draw_rect(Rect2(x, 13, TAB_W - 4, 22), Color(page.accent, 0.2))
 			draw_rect(Rect2(x, 34, TAB_W - 4, 2), page.accent)
-		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 29), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, 16,
-			Color.WHITE if i == page_index else MenuPage.DIM)
+		var ink := MenuPage.DIM
+		if on:
+			ink = MenuPage.ON_TAB_TEXT if plated else Color.WHITE
+		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 29), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, 16, ink)
 		x += TAB_W
 	_draw_glyph("pad_rt", "X", Vector2(x + 2, 16))
 	draw_rect(Rect2(PANEL.position.x + 1, 36, PANEL.size.x - 2, 1), MenuPage.LINE)

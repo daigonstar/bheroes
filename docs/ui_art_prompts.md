@@ -10,6 +10,9 @@ Where a sheet is still missing, the game draws that part with plain rectangles
 and the default font (`scripts/ui/boss_bar.gd`, `story_caption.gd`, the pause
 menu in `scripts/ui/menu/`). These sheets replace that look.
 
+**Using Nano Banana 3 again?** It can make real transparency, so swap the
+Style block's `Background:` line for: `Background: fully transparent alpha (0% opacity everywhere that is not a piece, no colour fill, no checkerboard drawn in), no drop shadows, and no glow bleeding into the empty space.` and drop the word "magenta" wherever the layout says "flat magenta" (everything else stays the same, and still never mention a grid). The slicer takes either kind of sheet.
+
 **Solid background (Nano Banana 2.1):** the sheets still to make ask for a flat
 magenta background instead of transparency, because 2.1 can't make alpha.
 Save the PNG exactly as it comes out: `tools/slice_ui.py` cuts the background
