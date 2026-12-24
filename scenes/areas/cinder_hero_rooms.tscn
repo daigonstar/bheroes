@@ -116,6 +116,12 @@ collectable_id = &"echo_cinder_loft"
 position = Vector2(300, -330)
 item_id = &"wing_pin"
 
+[node name="LoftCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(700, 0)
+item_id = &"loom_filament"
+amount = 2
+mark_id = &"cache_cinder_loft"
+
 [node name="LockupLeft" type="StaticBody2D" parent="Level"]
 position = Vector2(1136, -420)
 script = ExtResource("solid")
@@ -141,13 +147,13 @@ size = Vector2(800, 140)
 kind = "lockup_ceiling"
 
 [node name="LockupCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(1500, -54)
+position = Vector2(1500, -48)
 script = ExtResource("solid")
-size = Vector2(100, 54)
+size = Vector2(100, 48)
 kind = "lockup_crate"
 
 [node name="LockupShelf2" type="StaticBody2D" parent="Level"]
-position = Vector2(1650, -108)
+position = Vector2(1650, -102)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
@@ -176,13 +182,19 @@ lines = PackedStringArray("KURO: Every shelf has a street name on it.", "RENJI: 
 prompt = "THE SHELVES"
 
 [node name="LockupShard" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(1740, -108)
+position = Vector2(1740, -102)
 script = ExtResource("keepsake")
 collectable_id = &"echo_cinder_lockup"
 
 [node name="LockupGear" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(1930, 0)
 item_id = &"evidence_coat"
+
+[node name="LockupCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"aegis_glass"
+amount = 3
+mark_id = &"cache_cinder_lockup"
 
 [node name="LockupGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
 position = Vector2(1760, 0)
@@ -215,13 +227,13 @@ size = Vector2(800, 140)
 kind = "signal_ceiling"
 
 [node name="SignalCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(2700, -54)
+position = Vector2(2700, -48)
 script = ExtResource("solid")
-size = Vector2(100, 54)
+size = Vector2(100, 48)
 kind = "signal_crate"
 
 [node name="SignalShelf2" type="StaticBody2D" parent="Level"]
-position = Vector2(2850, -108)
+position = Vector2(2850, -102)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
@@ -250,13 +262,19 @@ lines = PackedStringArray("VOLT: One lever is still pulled. It has held a signal
 prompt = "THE LEVERS"
 
 [node name="SignalShard" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(2940, -108)
+position = Vector2(2940, -102)
 script = ExtResource("keepsake")
 collectable_id = &"echo_cinder_signal"
 
 [node name="SignalGear" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(3130, 0)
 item_id = &"green_lamp"
+
+[node name="SignalCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(2920, 0)
+item_id = &"ash_veil_steel"
+amount = 2
+mark_id = &"cache_cinder_signal"
 
 [node name="Set3D" type="Node3D" parent="."]
 

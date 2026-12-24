@@ -7,14 +7,14 @@
     {"id":"vestry_right","kind":"vestry_wall","x":800,"y":-420,"w":64,"h":620},
     {"id":"vestry_floor","kind":"vestry_floor","x":0,"y":0,"w":800,"h":200},
     {"id":"vestry_ceiling","kind":"vestry_ceiling","x":0,"y":-420,"w":800,"h":140},
-    {"id":"vestry_crate","kind":"vestry_crate","x":300,"y":-54,"w":100,"h":54},
-    {"id":"vestry_shelf_2","kind":"vestry_shelf","x":450,"y":-108,"w":140,"h":8,"one_way":true},
+    {"id":"vestry_crate","kind":"vestry_crate","x":300,"y":-48,"w":100,"h":48},
+    {"id":"vestry_shelf_2","kind":"vestry_shelf","x":450,"y":-102,"w":140,"h":8,"one_way":true},
     {"id":"rack_left","kind":"rack_wall","x":1136,"y":-420,"w":64,"h":620},
     {"id":"rack_right","kind":"rack_wall","x":2000,"y":-420,"w":64,"h":620},
     {"id":"rack_floor","kind":"rack_floor","x":1200,"y":0,"w":800,"h":200},
     {"id":"rack_ceiling","kind":"rack_ceiling","x":1200,"y":-420,"w":800,"h":140},
-    {"id":"rack_crate","kind":"rack_crate","x":1500,"y":-54,"w":100,"h":54},
-    {"id":"rack_shelf_2","kind":"rack_shelf","x":1650,"y":-108,"w":140,"h":8,"one_way":true}
+    {"id":"rack_crate","kind":"rack_crate","x":1500,"y":-48,"w":100,"h":48},
+    {"id":"rack_shelf_2","kind":"rack_shelf","x":1650,"y":-102,"w":140,"h":8,"one_way":true}
   ],
   "checkpoints": [],
   "zones": [],

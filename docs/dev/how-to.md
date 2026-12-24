@@ -156,6 +156,19 @@ Every file in `data/items/` is loaded automatically, nothing to register.
 
 Test: pick it up, open the menu (Esc / Start), equip it.
 
+## Add a crafting material, or hide some
+
+1. Duplicate a file in `data/materials/` and fill in `id` (same as the file
+   name), the name, the description and where it comes from.
+2. **An enemy drops it:** open the enemy's scene and set **Salvage** to the id
+   and **Salvage Chance** to how often. An enemy with an Aegis drops Aegis Glass
+   if you leave it empty.
+3. **It's hidden in a ward:** place `scenes/items/item_pickup.tscn`, set
+   **Item Id** and **Amount**, and give it a **Mark Id** nothing else uses, such
+   as `cache_cinder_rooftop`. Without the mark it comes back every visit.
+
+Test: `inventory_test`.
+
 ## Add a healing item
 
 1. In the FileSystem dock, right-click `data/consumables/` > **Create New > Resource**, pick `ConsumableData`, save it (say `smoke_bomb.tres`).

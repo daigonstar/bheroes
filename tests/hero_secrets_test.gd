@@ -88,6 +88,10 @@ func jump(start: Vector2, dir: float, land_y: float, what: String, twice := fals
 	hero.global_position = start
 	hero.velocity = Vector2.ZERO
 	await frames(8)
+	for i in 120:  # still busy with the door
+		if hero.state == HeroController.State.MOVE:
+			break
+		await frames(1)
 	input.axis = 0.0 if twice else dir
 	input.press(&"jump")
 	if twice:
@@ -198,6 +202,7 @@ func _gates_open(ward: String) -> void:
 		check(door.travel(hero), "%s: the way in works" % door.name)
 		check(door.map_open(), "%s: stays open" % door.name)
 		await frames(20)
+		check(not level.rain.emitting, "no rain indoors")
 		check(level.side_area != null and level.side_area.title != "" and hero.is_on_floor(), "arrives in %s" % (level.side_area.title if level.side_area else "nowhere"))
 		var base := Vector2(level.side_area.rect().position.x, room.global_position.y)
 		if door.seal == "shutter":
@@ -215,8 +220,9 @@ func _gates_open(ward: String) -> void:
 			await jump(base + Vector2(375, -330), 1, base.y - 440.0, "shelf 3 to 4", true)
 			await be(&"renji")
 		else:
-			await jump(base + Vector2(275, 0), 1, base.y - 54.0, "floor to the crate")
-			await jump(base + Vector2(380, -54), 1, base.y - 108.0, "crate to the shelf")
+			check(level.find_children("*Cache", "ItemPickup", true, false).size() > 0, "there's something to build with")
+			await jump(base + Vector2(260, 0), 1, base.y - 48.0, "floor to the crate")
+			await jump(base + Vector2(380, -48), 1, base.y - 102.0, "crate to the shelf")
 		check(room.travel(hero), "the way back works")
 		await frames(12)
 		check(hero.global_position.distance_to(door.global_position) < 12.0, "comes out where it went in")
@@ -312,7 +318,7 @@ func _pause_menu() -> void:
 func _saved() -> void:
 	Party.reset()
 	Party.mark(HeroGateData.open_mark(&"metro_vestry"))
-	var data := Party.save_state()
+	var data: Dictionary = JSON.parse_string(JSON.stringify(Party.save_state()))  # as the save file has it
 	Party.reset()
 	Party.load_state(data)
 	check(Party.has_mark(HeroGateData.open_mark(&"metro_vestry")), "an open gate is still open after loading a save")

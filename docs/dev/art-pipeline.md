@@ -243,7 +243,8 @@ Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
 
 If a piece is missing, both fall back to the old plain drawing.
 Still to do: menus, dialogue, boss bar (sheets not made yet), and wiring the
-icons into the equip menu and the glyphs and banners into prompts and toasts.
+banners into toasts. The sheet `ui_icons_2` (newer items and materials) isn't made
+yet; until then those items show a tinted slot icon.
 
 ## Title screen art, music and sounds
 

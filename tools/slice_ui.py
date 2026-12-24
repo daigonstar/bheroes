@@ -68,6 +68,18 @@ SHEETS = {
             "aegis_shard", "kindred_ring", "ember_charm", "dog_tags", "prayer_beads", "data_chip", "lucky_coin", "lantern_badge",
             "data_drive", "ward_keycard", "credit_chip", "slot_weapon", "slot_body", "slot_head", "slot_accessory", "slot_locked")],
     },
+    "ui_icons_2": {
+        "dilate": 9,
+        "rows": [8] * 6,
+        "fit": 24,
+        "names": [(n, 0) for n in (
+            "gale_katana", "redline_katana", "signal_edge", "showpiece_katana", "stillwater_katana", "tide_cutter", "rail_spike", "surge_coil",
+            "ashweave_cloak", "blackout_cloak", "conductors_coat", "directors_coat", "stevedore_coat", "unpicked_habit", "slag_wraps", "stoker_gloves",
+            "arcade_visor", "breakwater_hood", "conductors_cap", "courier_goggles", "dead_air_cans", "mirror_mask", "oath_mask", "runner_visor",
+            "watcher_lens", "ash_veil_charm", "cedar_tag", "circuit_breaker", "docker_grip", "donors_pin", "ferrymans_lantern", "harbour_glass",
+            "junos_pick", "knocking_stone", "lucky_egg", "lucky_ladle", "paper_lantern", "plum_cord", "post_strap", "star_chart",
+            "stationmasters_whistle", "warm_scarf", "aegis_glass", "loom_filament", "ash_veil_steel", "boss_core", "ember_core", "keepsake")],
+    },
     "ui_glyphs": {
         "dilate": 9,
         "rows": [8, 8, 8, 8, 4, 4],

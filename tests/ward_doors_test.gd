@@ -49,6 +49,7 @@ func _run() -> void:
 	print("Ways between wards")
 	Party.reset()
 	Saves.slot = 0
+	Settings.all_wards_open = false
 	# Every way there is: ward -> path -> what it asks for.
 	var ways := {}
 	for mission in MissionData.all():
@@ -77,6 +78,12 @@ func _run() -> void:
 				Party.cleared_missions.append(id)
 			var level := await open_ward(from)
 			var door: WardDoor = level.get_node(path)
+			check(door.unlocked() and door.open() == Party.ward_open(way["ward"]) and not door.too_soon_lines.is_empty(), "%s: it doesn't lead ahead of the story" % door.name)
+			for m in MissionData.all():
+				if m.id != way["ward"]:
+					Party.cleared_missions.append(m.id)
+				else:
+					break
 			check(door.open(), "it opens once %s" % [way["needs"] + way["cleared"]])
 			door.use()
 			var there := await wait_for_scene(_scene(way["ward"]))

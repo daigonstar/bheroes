@@ -7,14 +7,14 @@
     {"id":"vault_right","kind":"vault_wall","x":800,"y":-420,"w":64,"h":620},
     {"id":"vault_floor","kind":"vault_floor","x":0,"y":0,"w":800,"h":200},
     {"id":"vault_ceiling","kind":"vault_ceiling","x":0,"y":-420,"w":800,"h":140},
-    {"id":"vault_crate","kind":"vault_crate","x":300,"y":-54,"w":100,"h":54},
-    {"id":"vault_shelf_2","kind":"vault_shelf","x":450,"y":-108,"w":140,"h":8,"one_way":true},
+    {"id":"vault_crate","kind":"vault_crate","x":300,"y":-48,"w":100,"h":48},
+    {"id":"vault_shelf_2","kind":"vault_shelf","x":450,"y":-102,"w":140,"h":8,"one_way":true},
     {"id":"pumphouse_left","kind":"pumphouse_wall","x":1136,"y":-420,"w":64,"h":620},
     {"id":"pumphouse_right","kind":"pumphouse_wall","x":2000,"y":-420,"w":64,"h":620},
     {"id":"pumphouse_floor","kind":"pumphouse_floor","x":1200,"y":0,"w":800,"h":200},
     {"id":"pumphouse_ceiling","kind":"pumphouse_ceiling","x":1200,"y":-420,"w":800,"h":140},
-    {"id":"pumphouse_crate","kind":"pumphouse_crate","x":1500,"y":-54,"w":100,"h":54},
-    {"id":"pumphouse_shelf_2","kind":"pumphouse_shelf","x":1650,"y":-108,"w":140,"h":8,"one_way":true}
+    {"id":"pumphouse_crate","kind":"pumphouse_crate","x":1500,"y":-48,"w":100,"h":48},
+    {"id":"pumphouse_shelf_2","kind":"pumphouse_shelf","x":1650,"y":-102,"w":140,"h":8,"one_way":true}
   ],
   "checkpoints": [],
   "zones": [],

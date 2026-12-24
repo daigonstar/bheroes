@@ -111,18 +111,14 @@ func _run() -> void:
 	Party.gain_xp(1000)
 	hero.respawn(pos)
 	await frames(20)
-	var menu: Control
-	for c in room.find_children("*", "Control", true, false):
-		if c.has_method(&"_preview_stats"):
-			menu = c
+	var menu: PauseMenu = room.find_children("*", "PauseMenu", true, false)[0]
 	menu.open()
-	menu._accept()  # into the item list, on the weapon already worn
+	menu.gear.choose()  # into the item list, on the weapon already worn
 	var now := Party.stats_for(&"renji")
-	var preview: EquipStats = menu._preview_stats()
+	var preview: EquipStats = Party.stats_with(&"renji", &"weapon", menu.gear.options[menu.gear.option_index])
 	check(Party.get_level(&"renji") > 1 and preview.attack == now.attack \
 		and preview.defense == now.defense and preview.max_hp == now.max_hp,
 		"previewing what's worn shows no change at level %d" % Party.get_level(&"renji"))
-	menu.column = 0
 	menu.close()
 	await frames(5)
 	hero.input = LocalInput.new()

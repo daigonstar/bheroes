@@ -1,13 +1,19 @@
 class_name ItemPickup
 extends Area2D
 ## An item lying in the world. Touch it to add it to the party's inventory.
-## item_id can be a piece of equipment (data/items/) or a consumable
-## (data/consumables/); a consumable is added to your supplies instead.
+## item_id can be a piece of equipment (data/items/), a consumable
+## (data/consumables/) or a crafting material (data/materials/).
 
 ## Gear that a beaten enemy dropped is in this group.
 const DROPPED := &"dropped_item"
 
 @export var item_id: StringName = &""
+## How many, for consumables and materials.
+@export_range(1, 99) var amount := 1
+## For consumables and materials you place in a stage: a name nothing else uses,
+## such as &"cache_cinder_rooftop". It can then be found once, and the save
+## remembers it. Without it, it's back each time the stage loads.
+@export var mark_id: StringName = &""
 
 ## The world and one-way platform layers, how far down to look, and how fast drops fall.
 const FLOOR_MASK := 1 | (1 << 5)
@@ -29,9 +35,16 @@ func _ready() -> void:
 	shape.position = Vector2(0, -10)
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
+	if Party.has_mark(mark_id):
+		queue_free()
+		return
 	var cons := Party.get_consumable(item_id)
 	if cons:
 		_color = cons.icon_color
+		return
+	var stuff := Party.get_material(item_id)
+	if stuff:
+		_color = stuff.icon_color
 		return
 	var item := Party.get_item(item_id)
 	if item == null or Party.owned.has(item_id):
@@ -73,10 +86,17 @@ func _on_body_entered(body: Node) -> void:
 		return
 	var cons := Party.get_consumable(item_id)
 	if cons:
-		if Party.add_supply(item_id) > 0:
+		if Party.add_supply(item_id, amount) > 0:
+			Party.mark(mark_id)
 			GameFeel.spark(get_parent(), global_position + Vector2(0, -14), _color, 14)
 			Party.supply_found.emit(cons)
 			queue_free()
+		return
+	if Party.add_material(item_id, amount):
+		Party.mark(mark_id)
+		Sfx.play(&"pickup")
+		GameFeel.spark(get_parent(), global_position + Vector2(0, -14), _color, 14)
+		queue_free()
 		return
 	if Party.give(item_id):
 		(body as HeroController).play_action(&"pick_up")

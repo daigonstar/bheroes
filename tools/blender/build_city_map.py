@@ -4,7 +4,7 @@
 
 Reads data/wards/*.tres for where each ward sits, so moving a ward there and
 running this again moves its buildings. Writes assets/3d/hub/city_map.glb with
-one object per ward (named after its id), plus "ground" and "filler". The game
+one object per ward (named after its id), plus "ground", "sea" and "filler". The game
 colours each ward by its state (scripts/ui/world_map.gd).
 
 Every face carries a 0 to 1 picture square, which the map's shader uses to draw
@@ -21,9 +21,13 @@ import bpy
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "assets", "3d", "hub", "city_map.glb")
 LAYER_Z = [-1.1, 0.0, 1.1]  # same as WardData.LAYER_HEIGHTS
-# each layer's ground: front edge, back edge
-TERRACE = [(-5.7, -2.3), (-2.3, 3.4), (3.4, 6.9)]
 LEFT, RIGHT = -8.6, 9.2
+# the ground, as (left, right, front, back, layer). South is the front. The
+# street layer runs down to the sea in the south-east: that's the harbour.
+QUAY = 4.4
+TERRACE = [(LEFT, QUAY, -5.7, -2.3, 0), (QUAY, RIGHT, -5.7, -2.3, 1),
+           (LEFT, RIGHT, -2.3, 3.4, 1), (LEFT, RIGHT, 3.4, 6.9, 2)]
+SEA_FRONT, SEA_Z = -7.6, -1.25
 
 
 class Mesh:
@@ -106,16 +110,22 @@ def flooded_metro(m, x, y, z, rng):
 
 
 def dock19(m, x, y, z, rng):
-    """Cranes over container stacks."""
-    for i in range(5):
-        for k in range(rng.randint(1, 3)):
-            m.box(x - 1.0 + i * 0.48, y - 0.8, z + k * 0.2, z + 0.18 + k * 0.2, 0.42, 0.24)
-    for dx in (-0.7, 0.65):
-        for leg in (-0.18, 0.18):
-            m.box(x + dx + leg, y + 0.1, z, z + 1.35, 0.09)
-        m.box(x + dx, y - 0.25, z + 1.35, z + 1.47, 0.14, 1.7)
-        m.box(x + dx, y + 0.3, z + 1.47, z + 1.7, 0.26)
-    m.box(x, y + 1.0, z, z + 0.5, 1.6, 0.4)
+    """The quay: container stacks, and cranes reaching over the water to a barge."""
+    for i in range(6):
+        for row in (0.75, 1.1):
+            for k in range(rng.randint(1, 3)):
+                m.box(x - 1.3 + i * 0.52, y + row, z + k * 0.2, z + 0.18 + k * 0.2, 0.44, 0.26)
+    for dx in (-0.9, 0.1, 1.1):
+        for lx in (-0.2, 0.2):
+            for ly in (-0.35, 0.2):
+                m.box(x + dx + lx, y + ly, z, z + 1.2, 0.08)
+        m.box(x + dx, y - 0.6, z + 1.2, z + 1.32, 0.16, 2.0)      # the arm, out over the sea
+        m.box(x + dx, y + 0.1, z + 1.32, z + 1.6, 0.28)
+    hull = SEA_Z + 0.02
+    m.box(x, y - 1.6, hull, hull + 0.4, 3.0, 0.62)                # the barge
+    for i in range(4):
+        m.box(x - 1.1 + i * 0.5, y - 1.6, hull + 0.4, hull + 0.62, 0.42, 0.4)
+    m.box(x + 1.15, y - 1.6, hull + 0.4, hull + 0.95, 0.4, 0.42)
 
 
 def city_centre(m, x, y, z, rng):
@@ -197,20 +207,32 @@ def archon_spire(m, x, y, z, rng):
 
 def ground(m):
     base = -1.6
-    for (y0, y1), z in zip(TERRACE, LAYER_Z):
-        m.quad((LEFT, y0, z), (RIGHT, y0, z), (RIGHT, y1, z), (LEFT, y1, z))
-        m.quad((LEFT, y0, base), (RIGHT, y0, base), (RIGHT, y0, z), (LEFT, y0, z))
-        m.quad((RIGHT, y0, base), (RIGHT, y1, base), (RIGHT, y1, z), (RIGHT, y0, z))
-        m.quad((LEFT, y1, base), (LEFT, y0, base), (LEFT, y0, z), (LEFT, y1, z))
+    for x0, x1, y0, y1, layer in TERRACE:
+        z = LAYER_Z[layer]
+        m.quad((x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z))
+        m.quad((x0, y0, base), (x1, y0, base), (x1, y0, z), (x0, y0, z))
+        m.quad((x1, y0, base), (x1, y1, base), (x1, y1, z), (x1, y0, z))
+        m.quad((x0, y1, base), (x0, y0, base), (x0, y0, z), (x0, y1, z))
+
+
+def sea(m):
+    """The water along the south edge, with short dashes for waves."""
+    y1 = TERRACE[0][2]
+    m.quad((LEFT, SEA_FRONT, SEA_Z), (RIGHT, SEA_FRONT, SEA_Z), (RIGHT, y1, SEA_Z), (LEFT, y1, SEA_Z))
+    rng = random.Random(19)
+    for i in range(70):
+        x, y, w = rng.uniform(LEFT + 0.3, RIGHT - 0.9), rng.uniform(SEA_FRONT + 0.2, y1 - 0.2), rng.uniform(0.25, 0.6)
+        m.quad((x, y, SEA_Z + 0.01), (x + w, y, SEA_Z + 0.01), (x + w, y + 0.05, SEA_Z + 0.01), (x, y + 0.05, SEA_Z + 0.01))
 
 
 def filler(m, wards, rng):
     """Ordinary streets in between, kept low and off the wards."""
-    for (y0, y1), z, tall in zip(TERRACE, LAYER_Z, (0.3, 0.5, 0.8)):
+    for x0, x1, y0, y1, layer in TERRACE:
+        z, tall = LAYER_Z[layer], (0.3, 0.5, 0.8)[layer]
         y = y0 + 0.4
         while y < y1 - 0.25:
-            x = LEFT + 0.4
-            while x < RIGHT - 0.3:
+            x = x0 + 0.4
+            while x < x1 - 0.3:
                 if rng.random() < 0.72 and all(math.hypot((x - w[1]) / 1.75, (y - w[2]) / 1.45) > 1 for w in wards):
                     m.box(x, y, z, z + rng.uniform(0.12, tall), rng.uniform(0.25, 0.42), rng.uniform(0.25, 0.42))
                 x += 0.52
@@ -239,7 +261,7 @@ def main():
         else:  # a new ward without its own shape yet
             m.box(x, y, LAYER_Z[layer], LAYER_Z[layer] + 1.0, 1.2)
         tris += m.link()
-    for name, fill in (("ground", ground), ("filler", lambda m: filler(m, wards, random.Random(3)))):
+    for name, fill in (("ground", ground), ("sea", sea), ("filler", lambda m: filler(m, wards, random.Random(3)))):
         m = Mesh(name)
         fill(m)
         tris += m.link()

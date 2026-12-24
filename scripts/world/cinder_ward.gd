@@ -250,6 +250,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if mission_cleared and _can_go_on() and _clear_age > 0.8 and event.is_action_pressed(&"ui_accept"):
 		get_viewport().set_input_as_handled()
+		Saves.visit(next_stage)
 		get_tree().change_scene_to_file(next_stage)
 	elif event.is_action_pressed(&"reset_room") and (mission_cleared or OS.is_debug_build()):
 		# Run the stage again. The party keeps everything; before the end it's only for testing.
@@ -617,6 +618,12 @@ func _on_relay_entered(body: Node) -> void:
 ## Whether the stage that follows is there yet: chapters are added one by one.
 func _can_go_on() -> bool:
 	return next_stage != "" and ResourceLoader.exists(next_stage)
+
+
+## Whether the pause menu offers the way back to the bunker: once this ward's
+## chapter is done, or while testing with every ward open.
+func can_leave() -> bool:
+	return Settings.all_wards_open or Party.cleared_missions.has(_mission_id())
 
 
 ## Which mission this stage is, by its scene. Quests and collectables name it as their ward.

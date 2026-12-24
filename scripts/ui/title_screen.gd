@@ -37,8 +37,11 @@ const DIM := Color(0.45, 0.42, 0.55)
 
 const MENU := [&"new_game", &"continue", &"options", &"quit"]
 const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
-const OPTIONS := [&"fullscreen", &"music", &"sfx", &"back"]
-const OPTIONS_TEXT := {&"fullscreen": "Fullscreen", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+
+## The rows on the Options screen. "All wards" is for testing, so a released
+## game doesn't have it.
+var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"back"]
 
 ## The save slot screen: one card per slot.
 const SLOT_CARD: Texture2D = preload("res://assets/ui/ui_shop_save/save_card.png")
@@ -93,6 +96,8 @@ var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicke
 
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		options.insert(3, &"all_wards")
 	foreground.draw.connect(_draw_foreground)
 	ui.draw.connect(_draw_ui)
 	if ResourceLoader.exists(LOGO_PATH):
@@ -336,12 +341,12 @@ func _start_new_game(slot: int) -> void:
 func _options_input() -> void:
 	if state_time < 0.1:
 		return
-	var item: StringName = OPTIONS[option_cursor]
+	var item: StringName = options[option_cursor]
 	if _pressed_up():
-		option_cursor = wrapi(option_cursor - 1, 0, OPTIONS.size())
+		option_cursor = wrapi(option_cursor - 1, 0, options.size())
 		_play(&"move")
 	elif _pressed_down():
-		option_cursor = wrapi(option_cursor + 1, 0, OPTIONS.size())
+		option_cursor = wrapi(option_cursor + 1, 0, options.size())
 		_play(&"move")
 	elif _pressed_left():
 		change_option(item, -1)
@@ -360,6 +365,8 @@ func change_option(item: StringName, step: int, wrap := false) -> void:
 	match item:
 		&"fullscreen":
 			Settings.fullscreen = not Settings.fullscreen
+		&"all_wards":
+			Settings.all_wards_open = not Settings.all_wards_open
 		&"music":
 			Settings.music_volume = _step_volume(Settings.music_volume, step, wrap)
 		&"sfx":
@@ -695,8 +702,8 @@ func _draw_options(top_center: Vector2) -> void:
 	var y := top_center.y
 	var label_x := top_center.x - 90
 	var value_x := top_center.x + 30
-	for i in OPTIONS.size():
-		var item: StringName = OPTIONS[i]
+	for i in options.size():
+		var item: StringName = options[i]
 		var col := AMBER if i == option_cursor else STEEL
 		if item == &"back":
 			_text_centered("BACK", Vector2(top_center.x, y + 6), 8, col)
@@ -705,6 +712,8 @@ func _draw_options(top_center: Vector2) -> void:
 			match item:
 				&"fullscreen":
 					ui.draw_string(FONT, Vector2(value_x, y), "ON" if Settings.fullscreen else "OFF", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+				&"all_wards":
+					ui.draw_string(FONT, Vector2(value_x, y), "ON" if Settings.all_wards_open else "OFF", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
 				&"music":
 					_volume_bar(Vector2(value_x, y - 6), Settings.music_volume, col)
 				&"sfx":

@@ -58,13 +58,13 @@ size = Vector2(800, 140)
 kind = "vestry_ceiling"
 
 [node name="VestryCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(300, -54)
+position = Vector2(300, -48)
 script = ExtResource("solid")
-size = Vector2(100, 54)
+size = Vector2(100, 48)
 kind = "vestry_crate"
 
 [node name="VestryShelf2" type="StaticBody2D" parent="Level"]
-position = Vector2(450, -108)
+position = Vector2(450, -102)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
@@ -93,13 +93,19 @@ lines = PackedStringArray("KURO: Drinking songs. Lullabies. Something about a go
 prompt = "THE SONG SHEETS"
 
 [node name="VestryShard" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(540, -108)
+position = Vector2(540, -102)
 script = ExtResource("keepsake")
 collectable_id = &"echo_metro_vestry"
 
 [node name="VestryGear" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(730, 0)
 item_id = &"practice_mask"
+
+[node name="VestryCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(520, 0)
+item_id = &"loom_filament"
+amount = 3
+mark_id = &"cache_metro_vestry"
 
 [node name="VestryGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
 position = Vector2(600, 0)
@@ -129,13 +135,13 @@ size = Vector2(800, 140)
 kind = "rack_ceiling"
 
 [node name="RackCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(1500, -54)
+position = Vector2(1500, -48)
 script = ExtResource("solid")
-size = Vector2(100, 54)
+size = Vector2(100, 48)
 kind = "rack_crate"
 
 [node name="RackShelf2" type="StaticBody2D" parent="Level"]
-position = Vector2(1650, -108)
+position = Vector2(1650, -102)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
@@ -164,13 +170,19 @@ lines = PackedStringArray("VOLT: These units have been running unattended. They 
 prompt = "THE RACKS"
 
 [node name="RackShard" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(1740, -108)
+position = Vector2(1740, -102)
 script = ExtResource("keepsake")
 collectable_id = &"echo_metro_rack"
 
 [node name="RackGear" parent="Items" instance=ExtResource("pickup")]
 position = Vector2(1930, 0)
 item_id = &"cold_core"
+
+[node name="RackCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"loom_filament"
+amount = 4
+mark_id = &"cache_metro_rack"
 
 [node name="RackGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
 position = Vector2(1820, -90)
