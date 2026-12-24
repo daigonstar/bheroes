@@ -133,6 +133,9 @@ Each one has a job, a want and a way of talking.
 | Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
 | Suzu | 9, argues every point. Only ever heard in Kuro's memory. |
+| Edda | Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
+| Ten | Volt's voice with nobody in it. Announcements, times, no contractions. Her questions come out as if by accident. |
+| The lift and the school (the works) | Bright, pleased with you, recorded years ago. |
 | The Shepherd | A polite recorded announcement. "Thank you" for everything. Never angry. |
 
 ## The Hollows

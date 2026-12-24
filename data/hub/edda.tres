@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="here"]
+script = ExtResource("2")
+after = &"good_morning_nine"
+first = PackedStringArray("Edda: Good morning! You're the one with the sword. I'm Edda. I've said good morning to your kettle, I hope that's all right.", "Edda: She's very polite to me. Volt. She asks if I've slept. She doesn't know that she used to ask me that.", "Renji: You could tell her.", "Edda: I've got all four hundred and twelve, love. I'm in no hurry. I'd sooner make some new ones.")
+lines = PackedStringArray("Edda: Good morning, kettle. Good morning, horrible lamp. Good morning, you.", "Edda: I painted my girl's face nine times because I couldn't stand to stop. I never thought about who'd be looking out of it.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("here")])

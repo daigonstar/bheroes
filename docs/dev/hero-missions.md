@@ -6,7 +6,7 @@ One mission each for Sakura, Kuro and Volt. Each is offered only when that hero 
 |---|---|---|---|
 | Sakura | The Lamp at the Gate | Cinder Ward | built |
 | Kuro | Thirty-Two | Ward-7 | built |
-| Volt | Good Morning, Nine | City Centre | not built yet |
+| Volt | Good Morning, Nine | City Centre | built |
 
 ## The Lamp at the Gate
 
@@ -81,6 +81,47 @@ Tuned with the bots, party at level 13, three fights each. The Tailor: a careful
 
 `tw_asked`, `tw_lio`, `tw_seen`, `tw_shop`, `tw_racks`, `tw_tailor`, `tw_bell`, `tw_done`.
 
+## Good Morning, Nine
+
+Finish the City Centre and bring Volt back. By the big screens at Hikari Crossing (x 1580) an advert for household androids stops her. It has her hands.
+
+1. **Polite Company**, a shop on the ground floor of the Silver Arcade. The goods lift says "Welcome back, Nine."
+2. **The works**, under it: trays of hands, a belt of faces, and eight units on hooks. Each one is stamped "Fault: asks questions". There's a ninth hook.
+3. **The school.** Volt was taught here to pick who wouldn't be missed. She was good at it. It's the room Lantern got her out of.
+4. **The Paint Room.** Edda Marsh painted the faces, all of them her daughter's. Edda is Hollow. She complained when Nine was fitted with a limiter, so her name went on the clinic's list, and Unit Nine approved it in 0.4 seconds.
+5. **Ten** has the job now. She starts to ask questions too. Nobody destroys her.
+6. **Drawer nine** holds Volt's first year: 412 good mornings. They can't be copied, only moved.
+7. **Volt gives them to Edda**, and Edda wakes. Volt has none of them left.
+
+Afterwards the works are dark, Ten sits by the bench, and Edda lives in the bunker. Talk to Edda first, and Volt has something new to say later.
+
+**What it says about Volt:** she was made, and was never a person before that. The daughter in the photograph is only where the face came from. Volt's memories of Edda stay gone until much later in the story, so nothing before then may give one back.
+
+**What it hides:** Lantern has been in one room of the works, and changes the subject. Leave it at that.
+
+### Where things are
+
+| To change | Open |
+|---|---|
+| Volt and the advert | `Stage/Quests/VoltAtTheScreens` in `scenes/levels/city_centre.tscn` |
+| The shop door | `ShopDoor` in `scenes/areas/centre_silver_arcade.tscn` |
+| The shop, the works, the memory, and their scenes and lines | `scenes/areas/centre_works.tscn` |
+| The drawer, the memories going across, the lights | `scripts/world/side/good_morning.gd` (on `Stage/Quests/Run`) |
+| Ten's health and damage | `scenes/enemies/ten.tscn`, moves in `scripts/enemies/ten.gd` |
+| What Ten asks | **Questions** on `Stage/Quests/TenFight` |
+| Edda and Volt in the bunker | `data/hub/edda.tres`, `data/hub/volt.tres` |
+| The 3D set | `tools/blender/build_centre_works.py` |
+
+### Ten
+
+She has Volt's moves. When she rises to read the list, each line falls where you'll be in 0.4 seconds, so turn round. The red flash can't be guarded. From half health she stops now and then to ask something, and that's the time to hit her.
+
+Tuned with the bots, party at level 15, three fights each. A careful player wins two in three, in about two minutes, a sloppy one wins one in three, and mashing loses. She hasn't been tuned by hand. If she's too hard, turn **Power** down first: at 2.6 all of those players won.
+
+### Marks it leaves
+
+`gn_asked`, `gn_shop`, `gn_mould`, `gn_eight`, `gn_school`, `gn_edda`, `gn_list`, `gn_ten`, `gn_morning`, `gn_done`.
+
 ## Pieces you can use again
 
 - **SideFight**: moves a boss fight that sits in a side area into place (`scripts/world/side/side_fight.gd`).
@@ -95,4 +136,4 @@ Tuned with the bots, party at level 13, three fights each. The Tailor: a careful
 
 ## Still to come
 
-Art and music: [hero_missions_art_prompts.md](../hero_missions_art_prompts.md). Tests: `gate_steps_test`, `thirty_two_test`.
+Art and music: [hero_missions_art_prompts.md](../hero_missions_art_prompts.md). Tests: `gate_steps_test`, `thirty_two_test`, `good_morning_test`.

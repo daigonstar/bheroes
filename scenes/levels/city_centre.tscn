@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3]
+[gd_scene load_steps=59 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/centre/city_centre.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/city_centre_set.glb" id="glb"]
@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_hidden_rooms.tscn" id="area_hidden_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_buried_river.tscn" id="area_buried_river"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_works.tscn" id="area_works"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/omens_city_centre.tscn" id="omens"]
 [ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
 
@@ -875,6 +876,15 @@ lines = PackedStringArray("VOLT (COMM): They have doubled the patrol up here. I 
 
 [node name="Quests" type="Node2D" parent="Stage"]
 
+[node name="VoltAtTheScreens" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1580, 0)
+script = ExtResource("giver")
+quest_id = &"good_morning_nine"
+offer = PackedStringArray("VOLT: Please wait. The advert on the big screen. 'Polite company for good homes.'", "RENJI: Rich people's robots. Don't look at it. || SAKURA: Oh, those. Everybody on the terraces has one. They're a bit creepy. || KURO: It is a servant that smiles.", "VOLT: It has my hands.", "RENJI: ...What? || SAKURA: It has what? || KURO: Show me.", "VOLT: The left thumb is set two millimetres low. So is mine. I thought that I was the only one it had happened to.", "VOLT: The shop is in the Silver Arcade. I would like to know where it gets its thumbs.")
+remind = PackedStringArray("VOLT: The shop is called Polite Company. It is in the Silver Arcade.")
+talk_mark = &"gn_asked"
+prompt = "ASK VOLT"
+
 [node name="Chiyo" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1760, 0)
 script = ExtResource("chiyo")
@@ -1222,6 +1232,9 @@ position = Vector2(0, 23500)
 
 [node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
 position = Vector2(0, 25500)
+
+[node name="Works" parent="Areas" instance=ExtResource("area_works")]
+position = Vector2(0, 27500)
 
 [node name="Enemies" type="Node2D" parent="."]
 

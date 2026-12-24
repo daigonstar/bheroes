@@ -6,7 +6,7 @@ extends Node
 ##   player   reads most wind-ups and parries, jumps or dodges them, hits back
 ##            in the openings, and misses some. Should win, but not every time.
 ##
-## Run (bosses: escort captain cantor ignis shirane shepherd tailor tam):
+## Run (bosses: escort captain cantor ignis shirane shepherd tailor tam ten):
 ##   godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- captain player 5
 ## The last number is how many fights. Add a second number to set the bot's
 ## skill from 0 to 1 (0.75 if left out).
@@ -14,10 +14,10 @@ extends Node
 const STAGES := {
 	"escort": "cinder_ward", "captain": "ward7", "cantor": "flooded_metro",
 	"ignis": "dock19", "shirane": "city_centre",
-	"shepherd": "cinder_ward", "tailor": "ward7", "tam": "ward7",
+	"shepherd": "cinder_ward", "tailor": "ward7", "tam": "ward7", "ten": "city_centre",
 }
 ## Fights that aren't their stage's own boss: the node, once the stage is up.
-const ELSEWHERE := {"shepherd": ^"Shepherd", "tailor": ^"TailorFight", "tam": ^"TamFight"}
+const ELSEWHERE := {"shepherd": ^"Shepherd", "tailor": ^"TailorFight", "tam": ^"TamFight", "ten": ^"TenFight"}
 ## The level and gear someone who looks around a bit has by then.
 const KIT := {
 	"escort": [7, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
@@ -27,6 +27,7 @@ const KIT := {
 	"shepherd": [12, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"tailor": [13, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"tam": [13, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"ten": [15, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 	"shirane": [15, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 }
 const REACTION := 0.24
@@ -76,6 +77,10 @@ func _one(who: String, round_no: int) -> void:
 	if who in ["tailor", "tam"]:  # Kuro's side mission
 		Party.join(&"kuro")
 		Party.set_pair([&"renji", &"kuro"] as Array[StringName])
+	if who == "ten":  # Volt's
+		Party.join(&"volt")
+		Party.cleared_missions.append(&"city_centre")
+		Party.set_pair([&"renji", &"volt"] as Array[StringName])
 	var kit: Array = KIT[who]
 	for h in Party.roster:
 		Party.levels[h.id] = kit[0]

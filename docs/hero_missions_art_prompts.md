@@ -1,6 +1,6 @@
 # Hero side missions: art and music prompts
 
-What Sakura's mission, "The Lamp at the Gate", and Kuro's, "Thirty-Two", still need. Both are playable now with stand-ins, so do these in any order. Volt's list is added when her mission is built.
+What the three hero missions still need. All of them are playable now with stand-ins, so do these in any order.
 
 Sakura's:
 
@@ -20,6 +20,15 @@ Kuro's ([jump to them](#kuro-thirty-two)):
 | Suzu | 1 sheet, 8 frames | the small Sakura from Chiyo's memory, recoloured |
 | Lio | 1 sheet, 6 frames | the bunker's courier, recoloured |
 | Four music tracks | Suno or Google | borrowed tracks |
+
+Volt's ([jump to them](#volt-good-morning-nine)):
+
+| What | Kind | Stand-in today |
+|---|---|---|
+| Ten | 1 sheet, 34 frames | Volt's sheet in red and white |
+| The blank unit | 1 sheet, 5 frames | Volt's sheet in grey |
+| Edda | 1 sheet, 14 frames | Nozomi's Gran, recoloured |
+| Three music tracks | Suno or Google | borrowed tracks |
 
 For each picture: paste the **Style block** from [cinder_side_art_prompts.md](cinder_side_art_prompts.md#style-block), then the character block. Save the full-size PNG under the name given. The Shepherd comes first: it's the one you look at longest.
 
@@ -170,4 +179,69 @@ Instrumental. Sad, driving post-metalcore. One clean guitar melody a child could
 
 ```text
 Instrumental. Quiet clean electric guitar with rain-like delay, one koto, no drums. The same melody a child could hum, slowly, with a small brass bell once every eight bars. City at night, somebody sitting still. 70 BPM, D major. No vocals. Loop-friendly.
+```
+
+# Volt: "Good Morning, Nine"
+
+## Ten (`art_source/enemies/ten/ten.png`)
+
+Attach Volt's sheets: the same body and the same face, kept by people who like things tidy.
+
+```text
+CHARACTER: Unit Ten, a combat android, the exact build and face of Volt. Spotless white and black armour panels with thin red light lines, white hair ribbon-straight and cut level, a red visor. Perfect posture. No scratches, no wear, nothing of her own. She floats a hand's width off the ground whenever she moves: she never walks or runs. Accent colour: red light.
+
+EXACT LAYOUT: 8 HORIZONTAL ROWS (34 sprites), left to right:
+Row 1 - idle, looping (4): arms at her sides, level, hardly moving.
+Row 2 - float, looping (4): leaning forward a little, feet together, thruster glow at the calves.
+Row 3 - strike string (6): two straight palm strikes and a high kick.
+Row 4 - burst and pulse (6): both hands low, charge, release; then arms crossed, charge, release all round.
+Row 5 - beam (4): one arm levelled, the light gathers, fires, lowers.
+Row 6 - the list (4): risen high, chin up, one hand open as if holding a page.
+Row 7 - a question (3): stops halfway, head tilted, visor flickering pale blue; then a red flash at the back of the neck and the head snaps level.
+Row 8 - stopping (3): on one knee; head coming up, visor pale; head down, visor dark.
+```
+
+## The blank unit (`art_source/npcs/unit/unit.png`)
+
+```text
+CHARACTER: An unfinished android with Volt's build and face, bare pale grey panels, no lights, no colour painted on yet, the eyes blank. Not frightening. Like a shop dummy somebody took a great deal of care over.
+
+EXACT LAYOUT: 1 HORIZONTAL ROW (5 sprites), left to right:
+standing straight; hanging limp from a hook at the back of the neck; kneeling, head down; seen from behind, standing; only the head and neck, facing the viewer.
+```
+
+## Edda (`art_source/npcs/edda/edda.png`)
+
+```text
+CHARACTER: Edda Marsh, 60s, a factory face-painter. Small and round-shouldered, brown hair going grey in a loose bun with a brush stuck through it, pale work smock covered in fine flecks of blue and skin-tone paint, a blue scarf, reading glasses pushed up. Warm tired face, a talker. Accent colour: paint blue.
+
+EXACT LAYOUT: 4 HORIZONTAL ROWS (14 sprites), left to right:
+Row 1 - idle, looping (2): hands in the smock pocket.
+Row 2 - talk, looping (4): one hand going, as if the brush were still in it.
+Row 3 - walk, looping (4): short steps, in no hurry.
+Row 4 - paint, looping (4): leaning in close, a tiny stroke, leaning back, wiping it off.
+```
+
+## Portraits (optional)
+
+`ten.png`, `edda.png`, `nine.png` (Volt, no scratches, looking surprised) in `assets/ui/portraits_talk/`.
+
+## Music
+
+**`centre_works`** (loops, about 2 minutes)
+
+```text
+Instrumental. Cyberpunk metalcore held right down. A bright, clean, cheerful clean-guitar jingle like a shop advert, slightly too slow, over a deep palm-muted pulse and a machine tick. Every few bars the jingle stops one note early. Pleasant and wrong. 84 BPM, F major leaning to D minor. No vocals. Loop-friendly.
+```
+
+**`boss_ten`** (loops, about 3 minutes)
+
+```text
+Instrumental. Precise, cold cyberpunk metalcore, guitar-led. Mechanical staccato riffs locked to the drums, no swing at all, then in the second half one warm clean guitar line keeps trying to start and is cut off by the riff. Near the end it gets to finish. 150 BPM, D minor. No vocals. Loop-friendly.
+```
+
+**`centre_works_shop`** (loops, about 1 minute)
+
+```text
+Instrumental. Expensive shop music: soft clean guitar and brushed drums, polite, spotless, with a faint low hum underneath. 84 BPM, F major. No vocals. Loop-friendly.
 ```

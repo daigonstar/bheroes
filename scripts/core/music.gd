@@ -55,6 +55,9 @@ const BORROWED := {
 	&"metro_halt": &"centre_crossing",
 	&"dock19_light": &"centre_gardens",
 	&"centre_arcade": &"centre_heights",
+	&"centre_works_shop": &"centre_clinic",
+	&"centre_works": &"centre_ward_zero",
+	&"boss_ten": &"boss_clinic_director",
 }
 
 ## The track asked for last (empty when stopped). Set even when its file is

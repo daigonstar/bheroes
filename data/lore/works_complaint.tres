@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"works_complaint"
+title = "To the Floor Manager"
+location = "The Works"
+category = "Letters"
+body = "Nine asked me yesterday if the kettle minds. I want it written down that this isn't a fault. I want it written down that I said so. You can send it to whoever you like. My name's on the bottom. E. Marsh, Paint Room."
+accent = Color(0.98, 0.84, 0.66, 1)

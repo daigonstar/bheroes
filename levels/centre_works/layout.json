@@ -1,0 +1,45 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"shop_left","kind":"wall","x":-64,"y":-420,"w":64,"h":620},
+    {"id":"shop_right","kind":"wall","x":800,"y":-420,"w":64,"h":620},
+    {"id":"shop_floor","kind":"shop_floor","x":0,"y":0,"w":800,"h":200},
+    {"id":"shop_ceiling","kind":"ceiling","x":0,"y":-380,"w":800,"h":100},
+    {"id":"works_left","kind":"wall","x":-64,"y":980,"w":64,"h":620},
+    {"id":"works_right","kind":"wall","x":5000,"y":980,"w":64,"h":620},
+    {"id":"works_floor","kind":"works_floor","x":0,"y":1400,"w":5000,"h":200},
+    {"id":"works_ceiling","kind":"ceiling","x":0,"y":1020,"w":5000,"h":100},
+    {"id":"year_left","kind":"wall","x":-64,"y":2380,"w":64,"h":620},
+    {"id":"year_right","kind":"wall","x":800,"y":2380,"w":64,"h":620},
+    {"id":"year_floor","kind":"paint_floor","x":0,"y":2800,"w":800,"h":200},
+    {"id":"year_ceiling","kind":"ceiling","x":0,"y":2420,"w":800,"h":100},
+    {"id":"press_a","kind":"press","x":560,"y":1354,"w":100,"h":46},
+    {"id":"press_b","kind":"press","x":840,"y":1354,"w":100,"h":46},
+    {"id":"press_c","kind":"press","x":1130,"y":1338,"w":110,"h":62},
+    {"id":"gantry","kind":"gantry","x":900,"y":1260,"w":260,"h":10,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":210,"spawn":[250,1400]},
+    {"x":290,"spawn":[330,0]},
+    {"x":2080,"spawn":[2120,1400]},
+    {"x":2920,"spawn":[2960,1400]},
+    {"x":3480,"spawn":[3520,1400]},
+    {"x":4500,"spawn":[4540,1400]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"arcade_side","x":110,"y":0,"style":"door","label":"BACK TO THE ARCADE","inside":false},
+    {"id":"goods_lift","x":690,"y":0,"style":"lift","label":"THE GOODS LIFT","inside":false},
+    {"id":"lift_below","x":130,"y":1400,"style":"lift","label":"UP TO THE SHOP","inside":false}
+  ],
+  "side_areas": [
+    {"id":"shop","x":0,"y":-290,"w":800,"h":390},
+    {"id":"works","x":0,"y":1110,"w":5000,"h":390},
+    {"id":"first_year","x":0,"y":2510,"w":800,"h":390}
+  ],
+  "lore": [
+    {"id":"complaint","lore_id":"works_complaint","x":3060,"y":1400}
+  ]
+}
