@@ -154,10 +154,15 @@ func _draw() -> void:
 	var w := AREA.size.x / TAB_NAMES.size()
 	for i in TAB_NAMES.size():
 		var at := Vector2(AREA.position.x + i * w, AREA.position.y)
+		var plated := plate("subtab_on" if i == tab else "subtab_off", Rect2(at, Vector2(w - 4, 18)))
+		if not plated:
+			if i == tab:
+				draw_rect(Rect2(at, Vector2(w - 4, 18)), Color(accent, 0.2))
+			draw_rect(Rect2(at + Vector2(0, 18), Vector2(w - 4, 1)), accent if i == tab else LINE)
+		var ink := DIM
 		if i == tab:
-			draw_rect(Rect2(at, Vector2(w - 4, 18)), Color(accent, 0.2))
-		draw_rect(Rect2(at + Vector2(0, 18), Vector2(w - 4, 1)), accent if i == tab else LINE)
-		text(at + Vector2(0, 12), TAB_NAMES[i], Color.WHITE if i == tab else DIM, w - 4, HORIZONTAL_ALIGNMENT_CENTER)
+			ink = ON_TAB_TEXT if plated else Color.WHITE
+		text(at + Vector2(0, 12), TAB_NAMES[i], ink, w - 4, HORIZONTAL_ALIGNMENT_CENTER)
 	var first := first_row(index / COLUMNS, ROWS, ceili(entries.size() / float(COLUMNS)))
 	for i in COLUMNS * ROWS:
 		_draw_cell(i + first * COLUMNS, GRID + Vector2(i % COLUMNS, i / COLUMNS) * CELL)
@@ -178,13 +183,18 @@ func _draw_entry_icon(entry: Dictionary, rect: Rect2) -> void:
 
 func _draw_cell(i: int, at: Vector2) -> void:
 	var rect := Rect2(at, Vector2(CELL - 3, CELL - 3))
-	box(rect)
+	var drawn := false
 	if i >= entries.size():
+		if not plate("item_cell_empty", rect):
+			box(rect)
 		return
 	var entry := entries[i]
-	if i == index:
-		draw_rect(rect, Color(accent, 0.22))
-		draw_rect(rect, accent, false, 1.0)
+	drawn = plate("item_cell_selected" if i == index else "item_cell", rect)
+	if not drawn:
+		box(rect)
+		if i == index:
+			draw_rect(rect, Color(accent, 0.22))
+			draw_rect(rect, accent, false, 1.0)
 	_draw_entry_icon(entry, Rect2(at + Vector2(4, 4), Vector2(24, 24)))
 	if entry.count > 1:
 		draw_string_outline(get_theme_default_font(), at + Vector2(0, 30), str(entry.count), HORIZONTAL_ALIGNMENT_RIGHT, 31, 8, 3, Color(0.03, 0.02, 0.06))

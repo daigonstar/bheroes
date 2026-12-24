@@ -1,0 +1,42 @@
+{
+ "dialogue_box": {
+  "w": 448,
+  "h": 59
+ },
+ "comms_box": {
+  "w": 448,
+  "h": 59
+ },
+ "name_plate": {
+  "w": 32,
+  "h": 14
+ },
+ "name_plate_enemy": {
+  "w": 34,
+  "h": 14
+ },
+ "advance_1": {
+  "w": 8,
+  "h": 8
+ },
+ "advance_2": {
+  "w": 8,
+  "h": 8
+ },
+ "advance_3": {
+  "w": 8,
+  "h": 8
+ },
+ "choice_box": {
+  "w": 37,
+  "h": 20
+ },
+ "choice_box_lit": {
+  "w": 38,
+  "h": 20
+ },
+ "shout_burst": {
+  "w": 110,
+  "h": 40
+ }
+}

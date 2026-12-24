@@ -59,9 +59,10 @@ func _draw() -> void:
 	var ids := rows()
 	for i in ids.size():
 		var rect := Rect2(at + Vector2(0, i * (ROW_H + 6)), Vector2(AREA.size.x, ROW_H))
-		box(rect)
-		if i == index:
-			cursor(rect, accent)
+		if not nine("button_plate_lit" if i == index else "button_plate", rect, 8, Color(0.62, 0.62, 0.7) if i != index else Color(0.78, 0.78, 0.86)):
+			box(rect)
+			if i == index:
+				cursor(rect, accent)
 		heading(rect.position + Vector2(14, 18), String(ROWS[ids[i]][0]).to_upper(), Color.WHITE if i == index else DIM)
 		text(rect.position + Vector2(14, 32), ROWS[ids[i]][1], DIM)
 	if notice != "":

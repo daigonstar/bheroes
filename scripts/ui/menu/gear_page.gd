@@ -208,9 +208,10 @@ func _draw_slots() -> void:
 	for i in SLOTS.size():
 		var at := Vector2(SLOT_X, TOP + i * (SLOT_H + 5))
 		var rect := Rect2(at, Vector2(SLOT_W, SLOT_H))
-		box(rect)
-		if i == slot_index:
-			cursor(rect, accent, not choosing)
+		if not nine("slot_row_selected" if i == slot_index else "slot_row", rect, 8, Color(1, 1, 1, 0.6 if choosing and i == slot_index else 1.0)):
+			box(rect)
+			if i == slot_index:
+				cursor(rect, accent, not choosing)
 		var worn := Party.equipped(hero.id, SLOTS[i])
 		var spot := Rect2(at + Vector2(9, 8), Vector2(24, 24))
 		text(at + Vector2(42, 15), SLOT_NAMES[i].to_upper(), DIM)

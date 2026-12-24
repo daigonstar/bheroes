@@ -267,7 +267,7 @@ for Ward-7. The boss itself is a `BossBody`, an `Enemy` with poise. See
 - `scripts/ui/title_screen.gd`: intro, press start, menu, options, keyboard
   vs. controller prompts. Drop-in hooks for logo, foreground, music and sounds
   are listed in [title_screen.md](../title_screen.md).
-- Font: Silkscreen, set in `assets/ui_theme.tres` (the project's default theme).
+- Font: Pixelify Sans (was Silkscreen), set in `assets/ui_theme.tres` (the project's default theme).
 
 ## Helpers worth knowing
 

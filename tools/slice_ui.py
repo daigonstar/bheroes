@@ -11,7 +11,20 @@ assets/ui/<sheet>/pieces.json with every piece's final size.
 
 To rename a piece or change its size, edit the SHEETS table below. The number
 is the scale: game pixels per art pixel (0.12 turns a 200 px piece into 24 px).
+Instead of a number you can write ("w", 448) or ("h", 22): scale the piece so
+it ends up that many game pixels wide or tall, whatever size the art came out.
 "fit" sheets (icons) instead fit every piece inside a square of that many pixels.
+
+Sheets with a transparent background are used as they are. A sheet with a
+solid background (Nano Banana 2.1 cannot make transparency) is cut out first:
+the colour in the corner (flat magenta #FF00FF, or green #00FF00 for portrait
+sheets) becomes transparent, including holes inside pieces, and a one pixel
+rim of key-coloured spill is trimmed off the edges.
+
+Portrait sheets (portraits_<hero>.png, 4 x 2 busts) need no table entry: the
+pieces are written to assets/ui/portraits_<hero>/<hero>_<mood>.png and the
+calm one is also cropped square into assets/ui/portraits_talk/<hero>.png,
+which the dialogue box picks up.
 """
 import json
 import os
@@ -104,7 +117,89 @@ SHEETS = {
         "names": [(n, 0.13) for n in (
             "level_up", "warning", "parry", "guard_break", "super_ready", "hero_down", "ward_clear", "mission_failed")],
     },
+    # --- sheets still to be made (see docs/ui_art_prompts.md). Reading order,
+    # band by band; the sizes are first guesses, tune them when the art arrives.
+    "ui_menu": {
+        "dilate": 1,
+        "cut_rows": [598, 599, 600],
+        "cut_cols": [(343, 513, 598), (344, 513, 598), (345, 513, 598)],  # slot rows touch each other  # the item cells sit right under the slot rows
+        "rows": [2, 4, 4, 2, 3, 7, 10],
+        "names": [
+            ("menu_frame", ("w", 144)), ("detail_panel", ("w", 120)),
+            ("tab_on", ("w", 68)), ("tab_off", ("w", 68)), ("hero_tab_on", ("w", 68)), ("hero_tab_off", ("w", 68)),
+            ("subtab_on", ("w", 92)), ("subtab_off", ("w", 92)), ("button_plate", ("w", 150)), ("button_plate_lit", ("w", 150)),
+            ("row_highlight", ("w", 248)), ("row_idle", ("w", 248)),
+            ("slot_row", ("w", 178)), ("slot_row_selected", ("w", 178)), ("slider_track", ("w", 100)),
+            ("item_cell", ("h", 33)), ("item_cell_selected", ("h", 33)), ("item_cell_empty", ("h", 33)), ("item_cell_equipped", ("h", 33)),
+            ("slider_knob", ("h", 10)), ("toggle_off", ("h", 12)), ("toggle_on", ("h", 12)),
+            ("cursor_1", ("h", 10)), ("cursor_2", ("h", 10)), ("stat_up", ("h", 8)), ("stat_down", ("h", 8)), ("stat_same", ("h", 8)), ("stat_same_lit", ("h", 8)),
+            ("scroll_up", ("h", 8)), ("scroll_down", ("h", 8)), ("check_off", ("h", 9)), ("check_on", ("h", 9)),
+        ],
+    },
+    "ui_dialogue": {
+        "dilate": 9,
+        "rows": [1, 1, 5, 3],
+        "names": [
+            ("dialogue_box", ("w", 448)), ("comms_box", ("w", 448)),
+            ("name_plate", ("h", 14)), ("name_plate_enemy", ("h", 14)),
+            ("advance_1", ("h", 8)), ("advance_2", ("h", 8)), ("advance_3", ("h", 8)),
+            ("choice_box", ("h", 20)), ("choice_box_lit", ("h", 20)), ("shout_burst", ("h", 40)),
+        ],
+    },
+    "ui_boss": {
+        "dilate": 9,
+        "rows": [1, 1, 1, 1, 1, 3, 1],
+        "names": [
+            ("boss_frame", ("w", 316)), ("boss_fill", ("w", 300)), ("boss_trail", ("w", 300)),
+            ("poise_fill", ("w", 300)), ("poise_flash", ("w", 300)),
+            ("boss_emblem", ("h", 24)), ("phase_notch", ("h", 12)), ("warning_strip", ("h", 14)),
+            ("boss_card", ("w", 640)),
+        ],
+    },
 }
+
+
+def key_out(img):
+    """Make a solid-background sheet transparent. The key colour is the colour
+    in the top-left corner; every pixel close to it goes, even inside a piece
+    (the hole in a ring). Edge pixels leaning towards the key colour (spill from
+    the anti-aliased rim) go too."""
+    a = np.array(img.convert("RGBA")).astype(np.int32)
+    rgb = a[..., :3]
+    key = rgb[:4, :4].reshape(-1, 3).mean(axis=0)
+    bg = np.sqrt(((rgb - key) ** 2).sum(axis=2)) < 90
+    near = ndi.binary_dilation(bg, iterations=2) & ~bg
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    if key[1] > key[0] and key[1] > key[2]:  # green key
+        spill = g - (r + b) / 2 > 35
+    else:  # magenta / pink key
+        spill = (r + b) / 2 - g > 45
+    bg = bg | (near & spill)
+    # one more pass so a halo two pixels deep is caught as well
+    near = ndi.binary_dilation(bg, iterations=1) & ~bg
+    bg = bg | (near & spill)
+    # tint of the key colour left on pixels near the edge: pull it back to grey
+    rim = ndi.binary_dilation(bg, iterations=3) & ~bg
+    if key[1] > key[0] and key[1] > key[2]:
+        rgb[..., 1] = np.where(rim, np.minimum(g, (r + b) // 2 + 20), g)
+    else:
+        rgb[..., 0] = np.where(rim, np.minimum(r, g + 20), r)
+        rgb[..., 2] = np.where(rim, np.minimum(b, g + 20), b)
+    # drop stray specks of leftover colour noise
+    labels, n = ndi.label(~bg)
+    if n:
+        sizes = ndi.sum(np.ones_like(labels), labels, index=np.arange(1, n + 1))
+        small = np.isin(labels, np.nonzero(sizes < 60)[0] + 1)
+        bg = bg | small
+    a[..., 3] = np.where(bg, 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def load_sheet(path):
+    img = Image.open(path).convert("RGBA")
+    if np.array(img)[..., 3].min() < 250:
+        return img  # already transparent
+    return key_out(img)
 
 
 def components(alpha, dilate):
@@ -133,7 +228,16 @@ def scale_piece(img, scale):
 
 
 def slice_sheet(name, spec):
-    img = Image.open(os.path.join(SRC, name + ".png")).convert("RGBA")
+    img = load_sheet(os.path.join(SRC, name + ".png"))
+    for y in spec.get("cut_rows", []):
+        # pieces that touch: clear one pixel row between them
+        arr = np.array(img)
+        arr[y, :, 3] = 0
+        img = Image.fromarray(arr, "RGBA")
+    for x, y0, y1 in spec.get("cut_cols", []):
+        arr = np.array(img)
+        arr[y0:y1, x, 3] = 0
+        img = Image.fromarray(arr, "RGBA")
     alpha = np.array(img)[..., 3]
     objs = components(alpha, spec["dilate"])
     boxes = [tight_box(alpha, o) for o in objs]  # x0, y0, x1, y1
@@ -155,6 +259,8 @@ def slice_sheet(name, spec):
     info = {}
     for (piece, scale), b in zip(names, boxes):
         crop = img.crop(b)
+        if isinstance(scale, tuple):
+            scale = scale[1] / (crop.width if scale[0] == "w" else crop.height)
         if "fit" in spec:
             scale = spec["fit"] / max(crop.size)
             small = scale_piece(crop, scale)
@@ -185,8 +291,34 @@ def build_number_strips():
         strip.save(os.path.join(d, f"strip_{style}.png"))
 
 
+def portrait_spec(hero):
+    moods = ("neutral", "determined", "angry", "amused", "surprised", "pained", "soft", "flustered")
+    return {"dilate": 9, "rows": [4, 4], "names": [(f"{hero}_{m}", ("h", 128)) for m in moods]}
+
+
+def slice_portrait_talk(hero):
+    """The calm bust, cropped square from the top, for the dialogue box."""
+    src = os.path.join(OUT, f"portraits_{hero}", f"{hero}_neutral.png")
+    img = Image.open(src)
+    side = min(img.width, img.height)
+    os.makedirs(os.path.join(OUT, "portraits_talk"), exist_ok=True)
+    img.crop((0, 0, side, side)).save(os.path.join(OUT, "portraits_talk", hero + ".png"))
+
+
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or list(SHEETS)
+    wanted = sys.argv[1:]
+    if not wanted:
+        wanted = [s for s in SHEETS if os.path.exists(os.path.join(SRC, s + ".png"))]
+        for f in sorted(os.listdir(SRC)):
+            if f.startswith("portraits_") and f.endswith(".png") and f[:-4] not in SHEETS:
+                wanted.append(f[:-4])
     for s in wanted:
-        slice_sheet(s, SHEETS[s])
+        if s in SHEETS:
+            slice_sheet(s, SHEETS[s])
+        elif s.startswith("portraits_"):
+            hero = s[len("portraits_"):]
+            slice_sheet(s, portrait_spec(hero))
+            slice_portrait_talk(hero)
+        else:
+            raise SystemExit(f"unknown sheet {s}")
     build_number_strips()

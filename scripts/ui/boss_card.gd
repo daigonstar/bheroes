@@ -9,6 +9,7 @@ const BAND := 58.0
 var _name := ""
 var _sub := ""
 var _age := TIME
+var _art: Texture2D = load("res://assets/ui/ui_boss/boss_card.png") if ResourceLoader.exists("res://assets/ui/ui_boss/boss_card.png") else null
 
 
 func _ready() -> void:
@@ -47,9 +48,13 @@ func _draw() -> void:
 	var a := clampf((TIME - _age) / 0.35, 0.0, 1.0)
 	var mid := vp.y * 0.4
 	var h := BAND * open
-	draw_rect(Rect2(0, mid - h / 2.0, vp.x, h), Color(0.03, 0.015, 0.05, 0.82 * a))
-	draw_rect(Rect2(0, mid - h / 2.0, vp.x, 1), Color(1.0, 0.35, 0.35, a))
-	draw_rect(Rect2(0, mid + h / 2.0 - 1, vp.x, 1), Color(1.0, 0.35, 0.35, a))
+	var art := _art
+	if art:
+		draw_texture_rect(art, Rect2(0, mid - h / 2.0, vp.x, h), false, Color(1, 1, 1, a))
+	else:
+		draw_rect(Rect2(0, mid - h / 2.0, vp.x, h), Color(0.03, 0.015, 0.05, 0.82 * a))
+		draw_rect(Rect2(0, mid - h / 2.0, vp.x, 1), Color(1.0, 0.35, 0.35, a))
+		draw_rect(Rect2(0, mid + h / 2.0 - 1, vp.x, 1), Color(1.0, 0.35, 0.35, a))
 	var slide := (1.0 - ease(clampf(_age / 0.22, 0.0, 1.0), 0.3)) * 160.0 - _age * 6.0
 	draw_string_outline(font, Vector2(slide, mid + 7), _name, HORIZONTAL_ALIGNMENT_CENTER, vp.x, 28, 6, Color(0.5, 0.05, 0.12, a))
 	draw_string(font, Vector2(slide, mid + 7), _name, HORIZONTAL_ALIGNMENT_CENTER, vp.x, 28, Color(1, 0.96, 0.92, a))

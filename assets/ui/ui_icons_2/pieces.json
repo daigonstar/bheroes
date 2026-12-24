@@ -1,0 +1,194 @@
+{
+ "gale_katana": {
+  "w": 24,
+  "h": 24
+ },
+ "redline_katana": {
+  "w": 24,
+  "h": 24
+ },
+ "signal_edge": {
+  "w": 24,
+  "h": 24
+ },
+ "showpiece_katana": {
+  "w": 24,
+  "h": 24
+ },
+ "stillwater_katana": {
+  "w": 24,
+  "h": 24
+ },
+ "tide_cutter": {
+  "w": 24,
+  "h": 24
+ },
+ "rail_spike": {
+  "w": 24,
+  "h": 24
+ },
+ "surge_coil": {
+  "w": 24,
+  "h": 24
+ },
+ "ashweave_cloak": {
+  "w": 24,
+  "h": 24
+ },
+ "blackout_cloak": {
+  "w": 24,
+  "h": 24
+ },
+ "conductors_coat": {
+  "w": 24,
+  "h": 24
+ },
+ "directors_coat": {
+  "w": 24,
+  "h": 24
+ },
+ "stevedore_coat": {
+  "w": 24,
+  "h": 24
+ },
+ "unpicked_habit": {
+  "w": 24,
+  "h": 24
+ },
+ "slag_wraps": {
+  "w": 24,
+  "h": 24
+ },
+ "stoker_gloves": {
+  "w": 24,
+  "h": 24
+ },
+ "arcade_visor": {
+  "w": 24,
+  "h": 24
+ },
+ "breakwater_hood": {
+  "w": 24,
+  "h": 24
+ },
+ "conductors_cap": {
+  "w": 24,
+  "h": 24
+ },
+ "courier_goggles": {
+  "w": 24,
+  "h": 24
+ },
+ "dead_air_cans": {
+  "w": 24,
+  "h": 24
+ },
+ "mirror_mask": {
+  "w": 24,
+  "h": 24
+ },
+ "oath_mask": {
+  "w": 24,
+  "h": 24
+ },
+ "runner_visor": {
+  "w": 24,
+  "h": 24
+ },
+ "watcher_lens": {
+  "w": 24,
+  "h": 24
+ },
+ "ash_veil_charm": {
+  "w": 24,
+  "h": 24
+ },
+ "cedar_tag": {
+  "w": 24,
+  "h": 24
+ },
+ "circuit_breaker": {
+  "w": 24,
+  "h": 24
+ },
+ "docker_grip": {
+  "w": 24,
+  "h": 24
+ },
+ "donors_pin": {
+  "w": 24,
+  "h": 24
+ },
+ "ferrymans_lantern": {
+  "w": 24,
+  "h": 24
+ },
+ "harbour_glass": {
+  "w": 24,
+  "h": 24
+ },
+ "junos_pick": {
+  "w": 24,
+  "h": 24
+ },
+ "knocking_stone": {
+  "w": 24,
+  "h": 24
+ },
+ "lucky_egg": {
+  "w": 24,
+  "h": 24
+ },
+ "lucky_ladle": {
+  "w": 24,
+  "h": 24
+ },
+ "paper_lantern": {
+  "w": 24,
+  "h": 24
+ },
+ "plum_cord": {
+  "w": 24,
+  "h": 24
+ },
+ "post_strap": {
+  "w": 24,
+  "h": 24
+ },
+ "star_chart": {
+  "w": 24,
+  "h": 24
+ },
+ "stationmasters_whistle": {
+  "w": 24,
+  "h": 24
+ },
+ "warm_scarf": {
+  "w": 24,
+  "h": 24
+ },
+ "aegis_glass": {
+  "w": 24,
+  "h": 24
+ },
+ "loom_filament": {
+  "w": 24,
+  "h": 24
+ },
+ "ash_veil_steel": {
+  "w": 24,
+  "h": 24
+ },
+ "boss_core": {
+  "w": 24,
+  "h": 24
+ },
+ "ember_core": {
+  "w": 24,
+  "h": 24
+ },
+ "keepsake": {
+  "w": 24,
+  "h": 24
+ }
+}
