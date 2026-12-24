@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
@@ -19,6 +19,8 @@
 [ext_resource type="Script" path="res://scripts/world/centre/crowd.gd" id="crowd"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/night_market_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_vault_tall.png" id="pic_door_vault_tall"]
 
 [node name="NightMarket" type="Node2D"]
 script = ExtResource("district")
@@ -136,6 +138,16 @@ label = "THE INTERCHANGE"
 style = "door"
 opens_from_other_side = &"centre_market_open"
 
+[node name="VaultDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2000, 0)
+script = ExtResource("hero_door")
+gate_id = &"centre_vault"
+seal = "lasers"
+look = PackedStringArray("RENJI: Laser grid across the vault. Too tight for a dash.", "SAKURA: Kuro would be through it before we'd finished talking.")
+door_picture = ExtResource("pic_door_vault_tall")
+target_path = NodePath("../../../../HeroRooms/Stage/Doors/VaultDoor")
+label = "THE VAULT"
+
 [node name="Story" type="Node2D" parent="Stage"]
 
 [node name="In" type="Node2D" parent="Stage/Story"]
@@ -234,12 +246,6 @@ style = "valve"
 prompt = "TURN THE AERIAL"
 needs = Array[StringName]([&"centre_met_kit"])
 not_yet = PackedStringArray("SAKURA: Another home-made aerial. Somebody's running a station.")
-
-[node name="LaserGrid" type="Area2D" parent="Stage/Quests"]
-position = Vector2(2000, 0)
-script = ExtResource("talk")
-lines = PackedStringArray("RENJI: Laser grid across the vault. Too tight for a dash.", "SAKURA: Kuro would be through it before we'd finished talking.")
-prompt = "LOOK"
 
 [node name="Keepsakes" type="Node2D" parent="Stage"]
 

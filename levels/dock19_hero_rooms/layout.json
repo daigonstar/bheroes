@@ -1,0 +1,29 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"bonded_left","kind":"bonded_wall","x":-64,"y":-420,"w":64,"h":620},
+    {"id":"bonded_right","kind":"bonded_wall","x":800,"y":-420,"w":64,"h":620},
+    {"id":"bonded_floor","kind":"bonded_floor","x":0,"y":0,"w":800,"h":200},
+    {"id":"bonded_ceiling","kind":"bonded_ceiling","x":0,"y":-420,"w":800,"h":140},
+    {"id":"bonded_shelf_1","kind":"bonded_shelf","x":300,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"bonded_shelf_2","kind":"bonded_shelf","x":450,"y":-108,"w":140,"h":8,"one_way":true},
+    {"id":"container_left","kind":"container_wall","x":1136,"y":-420,"w":64,"h":620},
+    {"id":"container_right","kind":"container_wall","x":2000,"y":-420,"w":64,"h":620},
+    {"id":"container_floor","kind":"container_floor","x":1200,"y":0,"w":800,"h":200},
+    {"id":"container_ceiling","kind":"container_ceiling","x":1200,"y":-420,"w":800,"h":140},
+    {"id":"container_shelf_1","kind":"container_shelf","x":1500,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"container_shelf_2","kind":"container_shelf","x":1650,"y":-108,"w":140,"h":8,"one_way":true}
+  ],
+  "checkpoints": [],
+  "zones": [],
+  "doors": [
+    {"id":"bonded_door","x":110,"y":0,"style":"door","label":"BACK TO THE GATE","inside":true},
+    {"id":"container_door","x":1310,"y":0,"style":"door","label":"BACK TO THE QUAY","inside":true}
+  ],
+  "side_areas": [
+    {"id":"bonded","x":0,"y":-280,"w":800,"h":380},
+    {"id":"container","x":1200,"y":-280,"w":800,"h":380}
+  ]
+}

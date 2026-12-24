@@ -1,0 +1,115 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/hero_rooms/ward7_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
+
+[node name="Ward7HeroRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward7_hero_rooms/layout.json"
+blender_script = "res://tools/blender/build_hero_rooms.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="RackLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "rack_wall"
+
+[node name="RackRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "rack_wall"
+
+[node name="RackFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "rack_floor"
+
+[node name="RackCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "rack_ceiling"
+
+[node name="RackShelf1" type="StaticBody2D" parent="Level"]
+position = Vector2(300, -54)
+script = ExtResource("solid")
+size = Vector2(120, 8)
+one_way = true
+kind = "rack_shelf"
+
+[node name="RackShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(450, -108)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "rack_shelf"
+
+[node name="Rack" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -280)
+script = ExtResource("area")
+title = "THE FITTING ROOM"
+subtitle = "Red Circuit, staff only"
+size = Vector2(800, 380)
+ambient = Color(0.7, 0.52, 0.56, 1)
+rain = false
+
+[node name="RackDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/RackGate")
+label = "BACK TO THE FLOOR"
+inside_building = true
+
+[node name="RackLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(230, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("VOLT: Reflex ware. Serial numbers removed, not very well.", "KURO: I can read them.", "VOLT: Do you want to?", "KURO: No.")
+prompt = "THE WORKBENCH"
+
+[node name="RackShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(540, -108)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward7_rack"
+
+[node name="RackGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(730, 0)
+item_id = &"borrowed_reflex"
+
+[node name="RackGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(560, 0)
+
+[node name="RackGuard2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
+position = Vector2(670, 0)
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.85
+own_textures = "res://assets/textures/ward7"

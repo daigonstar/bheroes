@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/buried_river_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/centre/door_service.png" id="pic_door_service"]
 
 [node name="BuriedRiver" type="Node2D"]
 script = ExtResource("district")
@@ -199,6 +201,16 @@ target_path = NodePath("../../../../../Stage/Doors/PlazaDrain")
 label = "LADDER TO THE PLAZA"
 style = "hatch"
 
+[node name="PumpHouseDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1960, 0)
+script = ExtResource("hero_door")
+gate_id = &"centre_pumphouse"
+seal = "welded"
+look = PackedStringArray("SAKURA: Welded, then painted, then welded again.", "RENJI: Somebody with a proper torch could open that. A big one.")
+door_picture = ExtResource("pic_door_service")
+target_path = NodePath("../../../../HeroRooms/Stage/Doors/PumphouseDoor")
+label = "THE PUMP HOUSE"
+
 [node name="Story" type="Node2D" parent="Stage"]
 
 [node name="River" type="Node2D" parent="Stage/Story"]
@@ -230,12 +242,6 @@ style = "valve"
 prompt = "TURN THE AERIAL"
 needs = Array[StringName]([&"centre_met_kit"])
 not_yet = PackedStringArray("RENJI: An aerial. In a drain.")
-
-[node name="SealedDoor" type="Area2D" parent="Stage/Quests"]
-position = Vector2(1960, 0)
-script = ExtResource("talk")
-lines = PackedStringArray("SAKURA: Welded, then painted, then welded again.", "RENJI: Somebody with a proper torch could open that. A big one.")
-prompt = "LOOK"
 
 [node name="Drain1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
 position = Vector2(700, -160)

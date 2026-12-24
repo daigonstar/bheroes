@@ -1,7 +1,8 @@
 class_name QuestLog
 extends Control
 ## The side quest page of the pause menu: every quest you've been given and how
-## far it is, then the collectables of each ward. The equip menu opens it.
+## far it is, then the collectables of each ward and the ways in it that nobody
+## could open yet. The equip menu opens it.
 ## Up / Down to move, B / Esc to go back.
 
 signal closed
@@ -40,7 +41,8 @@ func close() -> void:
 	closed.emit()
 
 
-## What the list shows: {"quest": QuestData} or {"set": name, "ward": id}.
+## What the list shows: {"quest": QuestData}, {"set": name, "ward": id}
+## or {"gates": [HeroGateData]}, the ones met so far in one ward.
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id in Party.quests_active:
@@ -58,6 +60,10 @@ func rows() -> Array[Dictionary]:
 		for s in sets:
 			if Party.set_count(s, m.id).x > 0:
 				out.append({"set": s, "ward": m.id, "place": m.title})
+		var met := HeroGateData.all().filter(func(g: HeroGateData) -> bool:
+			return g.ward == m.id and Party.has_mark(HeroGateData.seen_mark(g.id)))
+		if not met.is_empty():
+			out.append({"gates": met, "place": m.title})
 	return out
 
 
@@ -107,6 +113,12 @@ func _draw_row(row: Dictionary, at: Vector2, chosen: bool) -> void:
 		done = Party.quests_done.has(quest.id)
 		name = quest.title
 		note = "done" if done else ("ready" if Party.quest_ready(quest.id) else "")
+	elif row.has("gates"):
+		var shut: Array = row.gates.filter(func(g: HeroGateData) -> bool: return not Party.has_mark(HeroGateData.open_mark(g.id)))
+		var now := shut.filter(func(g: HeroGateData) -> bool: return HeroGateData.opener(g.needs) != null)
+		name = "Ways in, %s" % row.place
+		note = "open now" if not now.is_empty() else ("%d shut" % shut.size() if not shut.is_empty() else "all open")
+		done = shut.is_empty()
 	else:
 		var n := Party.set_count(row.set, row.ward)
 		name = row.set
@@ -134,6 +146,23 @@ func _draw_details(row: Dictionary, at: Vector2, width: float) -> void:
 			y += 13.0
 		if not done and Party.quest_ready(quest.id):
 			_text(Vector2(at.x, y + 4), "Go back to %s." % quest.giver, GOLD)
+	elif row.has("gates"):
+		_text(Vector2(at.x, y), "Ways in", GOLD)
+		_text(Vector2(at.x, y + 12), row.place, DIM)
+		draw_rect(Rect2(at.x, y + 18, width, 1), Color(1, 1, 1, 0.12))
+		y += 32.0
+		for g: HeroGateData in row.gates:
+			var open := Party.has_mark(HeroGateData.open_mark(g.id))
+			var hero := HeroGateData.opener(g.needs)
+			_text(Vector2(at.x, y), "%s  -  %s" % [g.title, g.place], DIM if open else Color.WHITE)
+			y += 11.0
+			if open:
+				_text(Vector2(at.x, y), "Open.", Color(0.6, 1.0, 0.7))
+				y += 15.0
+				continue
+			y = _paragraph(g.hint, Vector2(at.x, y), width)
+			_text(Vector2(at.x, y), "%s can open this now." % hero.display_name if hero else "Nobody in the crew can open this yet.", hero.accent if hero else DIM)
+			y += 16.0
 	else:
 		_text(Vector2(at.x, y), row.set, GOLD)
 		_text(Vector2(at.x, y + 12), row.place, DIM)

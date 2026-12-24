@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"welders_mask"
+display_name = "Welder's Mask"
+description = "The glass is black and the strap is new. Whoever wore it didn't want to see the job."
+slot = 2
+icon_color = Color(0.7, 0.5, 0.35, 1)
+defense = 6
+max_hp = 20

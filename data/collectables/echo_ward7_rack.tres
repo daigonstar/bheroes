@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_ward7_rack"
+title = "The Fitting"
+ward = &"ward7"
+kind = 0
+set_name = "Echo Shards"
+body = "A Red Circuit fitter, working fast. \"It'll move before you do. Don't ask it where it learned.\" A blade leaves its sheath by itself."
+behind = &"plasma_beam"
+color = Color(0.56, 0.9, 1, 1)

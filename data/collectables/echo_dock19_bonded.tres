@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_dock19_bonded"
+title = "Duty Unpaid"
+ward = &"dock19"
+kind = 0
+set_name = "Echo Shards"
+body = "A customs officer who won't sign for crates that breathe. \"Then who do I put down as the sender?\" The line goes dead."
+behind = &"smoke_vanish"
+color = Color(0.56, 0.9, 1, 1)

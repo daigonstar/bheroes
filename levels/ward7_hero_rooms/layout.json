@@ -1,0 +1,21 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"rack_left","kind":"rack_wall","x":-64,"y":-420,"w":64,"h":620},
+    {"id":"rack_right","kind":"rack_wall","x":800,"y":-420,"w":64,"h":620},
+    {"id":"rack_floor","kind":"rack_floor","x":0,"y":0,"w":800,"h":200},
+    {"id":"rack_ceiling","kind":"rack_ceiling","x":0,"y":-420,"w":800,"h":140},
+    {"id":"rack_shelf_1","kind":"rack_shelf","x":300,"y":-54,"w":120,"h":8,"one_way":true},
+    {"id":"rack_shelf_2","kind":"rack_shelf","x":450,"y":-108,"w":140,"h":8,"one_way":true}
+  ],
+  "checkpoints": [],
+  "zones": [],
+  "doors": [
+    {"id":"rack_door","x":110,"y":0,"style":"door","label":"BACK TO THE FLOOR","inside":true}
+  ],
+  "side_areas": [
+    {"id":"rack","x":0,"y":-280,"w":800,"h":380}
+  ]
+}

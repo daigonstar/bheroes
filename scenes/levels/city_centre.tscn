@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3]
+[gd_scene load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/centre/city_centre.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/city_centre_set.glb" id="glb"]
@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_night_market.tscn" id="area_night_market"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_hidden_rooms.tscn" id="area_hidden_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_buried_river.tscn" id="area_buried_river"]
+[ext_resource type="PackedScene" path="res://scenes/areas/centre_hero_rooms.tscn" id="area_hero_rooms"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 2
@@ -1170,6 +1171,9 @@ position = Vector2(0, 21000)
 
 [node name="BuriedRiver" parent="Areas" instance=ExtResource("area_buried_river")]
 position = Vector2(0, 23500)
+
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 25500)
 
 [node name="Enemies" type="Node2D" parent="."]
 

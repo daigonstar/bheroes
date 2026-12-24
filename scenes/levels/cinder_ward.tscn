@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=45 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
@@ -36,6 +36,13 @@
 [ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="36_giver"]
 [ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="37_keep"]
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="38_caption"]
+[ext_resource type="PackedScene" path="res://scenes/areas/cinder_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_grey_tall.png" id="pic_door_grey_tall"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/concrete_wall.png" id="pic_concrete_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_hazard_tall.png" id="pic_door_hazard_tall"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_switch.gd" id="hero_switch"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
 
 [sub_resource type="Environment" id="Environment_rain"]
 background_mode = 2
@@ -1578,6 +1585,36 @@ target_path = NodePath("../../../Heights/Stage/Doors/KilnRoofDoor")
 label = "KILN HEIGHTS ROOF"
 opens_from_other_side = &"kiln_roof_open"
 
+[node name="LoftGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(15210, 0)
+script = ExtResource("hero_door")
+gate_id = &"cinder_loft"
+seal = "shutter"
+look = PackedStringArray("RENJI: No handle. Something up on the wall works it. I can't reach that from here.")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/LoftDoor")
+label = "DEAD LETTER LOFT"
+
+[node name="LockupGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(6620, 0)
+script = ExtResource("hero_door")
+gate_id = &"cinder_lockup"
+seal = "lasers"
+look = PackedStringArray("RENJI: Lasers. Too close together, even for me.")
+door_picture = ExtResource("pic_door_grey_tall")
+housing = ExtResource("pic_concrete_wall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/LockupDoor")
+label = "EVIDENCE OFFICE"
+
+[node name="SignalGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(10500, 150)
+script = ExtResource("hero_door")
+gate_id = &"cinder_signal"
+seal = "welded"
+look = PackedStringArray("RENJI: Welded shut. And there's a green light under the door.")
+door_picture = ExtResource("pic_door_hazard_tall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/SignalDoor")
+label = "SIGNAL BOX 3"
+
 [node name="Exits" type="Node2D" parent="Stage"]
 
 [node name="MetroTunnel" type="Area2D" parent="Stage/Exits"]
@@ -1633,9 +1670,44 @@ position = Vector2(16900, -1450)
 script = ExtResource("31_lore")
 lore_id = &"high_terrace_note"
 
+[node name="Secrets" type="Node2D" parent="Stage"]
+
+[node name="LoftSwitch" type="Node2D" parent="Stage/Secrets"]
+position = Vector2(15264, -196)
+script = ExtResource("hero_switch")
+gate_id = &"cinder_loft"
+
+[node name="EchoStars" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(18965, -942)
+script = ExtResource("37_keep")
+collectable_id = &"echo_cinder_stars"
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="SecretStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(19050, -780)
+script = ExtResource("star")
+
+[node name="SecretStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(19180, -834)
+script = ExtResource("star")
+
+[node name="SecretStar3" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(19050, -888)
+script = ExtResource("star")
+
+[node name="SecretStar4" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(18910, -942)
+script = ExtResource("star")
+
 [node name="SideDistrict" parent="." instance=ExtResource("35_side")]
 
 [node name="Heights" parent="." instance=ExtResource("40_heights")]
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 21000)
 
 [node name="Quests" type="Node2D" parent="."]
 

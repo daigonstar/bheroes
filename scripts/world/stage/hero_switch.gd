@@ -1,0 +1,72 @@
+@tool
+class_name HeroSwitch
+extends Node2D
+## A strike plate high on a wall, out of a sword's reach. The right hero's
+## ranged move sets it off, and the HeroDoor with the same Gate Id opens. Place
+## it by its middle, where a hero can stand level with it and see it.
+
+signal struck
+
+@export var gate_id: StringName = &""
+
+const SIZE := Vector2(26, 30)
+
+var _t := 0.0
+var _flash := 0.0
+
+
+func _ready() -> void:
+	z_index = 2
+	if Engine.is_editor_hint():
+		return
+	var box := Hurtbox.new()
+	box.collision_layer = Combat.LAYER_ENEMY_HURTBOX
+	box.collision_mask = 0
+	box.monitoring = false
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = SIZE
+	shape.shape = rect
+	box.add_child(shape)
+	add_child(box)
+
+
+func used() -> bool:
+	return not Engine.is_editor_hint() and Party.has_mark(HeroGateData.open_mark(gate_id))
+
+
+func take_hit(hit: HitInfo) -> bool:
+	var gate := HeroGateData.find(gate_id)
+	if used() or hit == null or gate == null:
+		return false
+	_flash = 1.0
+	if hit.field_move != gate.needs:
+		Sfx.play_at(&"enemy_block", global_position)
+		return false
+	Sfx.play_at(&"ui_accept", global_position)
+	GameFeel.spark(get_parent(), global_position, Color(1.0, 0.49, 0.71), 20)
+	Party.mark(HeroGateData.open_mark(gate_id))
+	struck.emit()
+	return true
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	_flash = maxf(_flash - delta * 3.0, 0.0)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var dark := Color(0.07, 0.06, 0.1)
+	var c := Color(0.45, 1.0, 0.6) if used() else Color(1.0, 0.49, 0.71)
+	draw_rect(Rect2(-SIZE / 2.0, SIZE), dark)
+	draw_rect(Rect2(-SIZE / 2.0, SIZE).grow(-1), Color(0.34, 0.32, 0.4))
+	draw_rect(Rect2(-SIZE / 2.0 + Vector2(1, 1), Vector2(SIZE.x - 2, 1)), Color(0.58, 0.55, 0.66))
+	for p: Vector2 in [Vector2(-10, -12), Vector2(8, -12), Vector2(-10, 10), Vector2(8, 10)]:
+		draw_rect(Rect2(p, Vector2(2, 2)), dark)
+	# A crescent cut into the plate, lit from behind.
+	var glow := 0.65 + 0.25 * sin(_t * 3.0) + _flash * 0.4
+	draw_circle(Vector2.ZERO, 15.0 + _flash * 8.0, Color(c, 0.14 * glow))
+	draw_arc(Vector2(-4, 0), 8.0, -1.2, 1.2, 10, Color(c, minf(glow, 1.0)), 3.0)
+	if Engine.is_editor_hint():
+		StageDraw.label(self, Vector2(-SIZE.x / 2.0, -20), "%s opens %s" % [name, gate_id], c)

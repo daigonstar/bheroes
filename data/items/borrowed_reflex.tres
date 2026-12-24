@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"borrowed_reflex"
+display_name = "Borrowed Reflex"
+description = "A thumb-sized piece of somebody else's training. It twitches when a blade is drawn."
+slot = 3
+icon_color = Color(0.72, 0.6, 1, 1)
+attack = 4
+speed_mult = 1.05

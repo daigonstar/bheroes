@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_cinder_stars"
+title = "Two on a Roof"
+ward = &"cinder_ward"
+kind = 0
+set_name = "Echo Shards"
+body = "Two people watching for shooting stars over the works. One of them stops answering halfway through a wish."
+color = Color(0.56, 0.9, 1, 1)

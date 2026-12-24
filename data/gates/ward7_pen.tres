@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroGateData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/hero_gate_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward7_pen"
+ward = &"ward7"
+title = "The sixth pen"
+place = "The killing floor"
+hint = "Lasers that never blink, and something small and silver behind them."
+needs = &"smoke_vanish"

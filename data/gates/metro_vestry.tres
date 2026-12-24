@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroGateData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/hero_gate_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_vestry"
+ward = &"flooded_metro"
+title = "The grate"
+place = "The drowned platform"
+hint = "An iron grate in the wall. Candle smoke comes through it. Nothing else could."
+needs = &"smoke_vanish"
