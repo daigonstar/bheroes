@@ -350,6 +350,7 @@ func _run() -> void:
 	check(map.state_of(home) == WorldMap.State.OURS, "clearing a mission turns its ward's relay into ours")
 	map.close()
 	await frames(15)
+	await _who_goes()
 
 	# --- Ways out --------------------------------------------------------------
 	for s in hub.get_node("Stations").get_children():
@@ -366,6 +367,60 @@ func _run() -> void:
 	await frames(5)
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+
+# ------------------------------------------------------------------ who goes
+
+## Picking the pair at the city map (CrewPicker).
+func _who_goes() -> void:
+	var map := hub.world_map
+	var picker := map.picker
+	var chosen: Array = []
+	map.ward_chosen.disconnect(hub._on_ward_chosen)  # stay here for now
+	map.ward_chosen.connect(func(ward: WardData, heroes: Array[StringName]) -> void: chosen.assign([ward.id, heroes]))
+	var ward7 := MissionData.find(&"ward7")
+	Party.join(&"sakura")
+	check(not CrewPicker.needed(ward7), "with only Sakura to bring there's nothing to ask")
+	Party.join(&"kuro")
+	Party.join(&"volt")
+	check(not CrewPicker.needed(ward7), "nor for Ward-7, where Kuro and Volt turn up in the story")
+	Party.clear_mission(ward7.scene)
+	hub.open_map()
+	await frames(15)
+	map.selected = map.ward(&"flooded_metro")
+	await press(&"ui_accept")
+	check(picker.is_open and picker.locked(0) and picker.slot == 1 and chosen.is_empty(), "a new mission: who comes along with Renji?")
+	await frames(10)
+	await press(&"ui_left")
+	check(picker.slot == 1, "Renji's card is locked")
+	var seen := {}
+	for i in 3:
+		seen[picker.heroes[1]] = true
+		await press(&"ui_down")
+	check(seen.size() == 3 and not seen.has(&"renji") and picker.heroes[0] == &"renji", "up and down go through the other three")
+	await press(&"ui_cancel")
+	await frames(10)
+	check(not picker.is_open and map.is_open, "B goes back to the map, not out of it")
+	map.selected = map.ward(&"ward7")
+	await press(&"ui_accept")
+	await frames(10)
+	check(picker.is_open and not picker.locked(0) and picker.slot == 0, "a finished one: pick both")
+	while picker.heroes[0] != &"volt":
+		picker.change_hero(1)
+	picker.choose_slot(1)
+	while picker.heroes[1] != &"kuro":
+		picker.change_hero(1)
+	picker.change_hero(1)
+	check(picker.heroes == [&"kuro", &"volt"], "taking the hero on the other card swaps the two")
+	await press(&"ui_accept")
+	check(chosen == [&"ward7", [&"kuro", &"volt"]] and Party.lead.id == &"renji", "A sends them out, but at home it's still Renji")
+	map.hide_now()
+	get_tree().paused = false
+	map.ward_chosen.connect(hub._on_ward_chosen)
+	Party.start_over()
+	Party.mark(&"hub_scene_arrival")
+	Party.clear_mission(MissionData.all()[0].scene)
+	await frames(5)
 
 
 # ------------------------------------------------------------------ the story

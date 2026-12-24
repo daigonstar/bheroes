@@ -65,7 +65,8 @@ hero can open. Every ward has some: see [hero-secrets.md](hero-secrets.md).
 1. **The quest.** In the FileSystem dock, right-click `data/quests/` →
    **Create New → Resource** → `QuestData`. Save it as `<id>.tres` and set
    **Id** to the same name. Fill in the title, the giver, the place and a
-   summary. **Ward** is the mission's id, e.g. `cinder_ward`.
+   summary. **Ward** is the mission's id, e.g. `cinder_ward`. Set **Hero** only
+   for a side mission that belongs to one hero ([party.md](party.md)).
 2. **The steps.** Under **Steps** add a `QuestStep` for each line of the
    quest. Write what the player should do, and list the marks it **Needs**.
 3. **The things to do.** Add the nodes from the table above to the stage scene

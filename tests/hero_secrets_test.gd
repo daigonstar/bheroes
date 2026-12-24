@@ -119,6 +119,7 @@ func _run() -> void:
 		print(ward)
 		Party.reset()
 		Party.unlocked = [&"renji", &"sakura"]
+		Party.set_pair([&"renji", &"sakura"])
 		lend(false)
 		await open_ward(ward)
 		_count_placed()
@@ -152,7 +153,7 @@ func _files() -> void:
 		check(gate.ward in WARDS and gate.title != "" and gate.hint != "", "data/gates/%s is filled in" % gate.id)
 		needs[gate.needs] = true
 	check(needs.size() == 3 and HeroGateData.all().size() == 11, "eleven gates for three heroes")
-	check(HeroGateData.possible(&"sakura_wave") and not HeroGateData.possible(&"smoke_vanish"), "only a playable hero's gates count as possible")
+	check(HeroGateData.all().all(func(g: HeroGateData) -> bool: return HeroGateData.possible(g.needs)) and not HeroGateData.possible(&"nobodys_move"), "every gate can be opened by somebody in the game")
 
 
 func _count_placed() -> void:
@@ -251,6 +252,7 @@ func _wave_hits_the_plate() -> void:
 	print("the plate on the Quiet Block")
 	Party.reset()
 	Party.unlocked = [&"renji", &"sakura"]
+	Party.set_pair([&"renji", &"sakura"])
 	await open_ward("cinder_ward")
 	await be(&"sakura")
 	hero.global_position = Vector2(15060, -162)
@@ -295,12 +297,17 @@ func _pen_lasers() -> void:
 func _totals() -> void:
 	Party.reset()
 	lend(false)
-	var before := Party.collectable_count(&"dock19").y
-	lend(true)
-	check(Party.collectable_count(&"dock19").y == before + 2, "Kuro's and Volt's shards join the totals once somebody can reach them")
-	lend(false)
+	var all := Party.collectable_count(&"dock19").y
+	# As if Kuro and Volt couldn't be played yet.
+	var kept := {}
+	for id: StringName in [&"kuro", &"volt"]:
+		kept[id] = Party.get_hero(id).field_moves
+		Party.get_hero(id).field_moves = [] as Array[StringName]
+	check(Party.collectable_count(&"dock19").y == all - 2, "Kuro's and Volt's shards join the totals once somebody can reach them")
 	Party.mark(&"echo_dock19_bonded")
-	check(Party.collectable_count(&"dock19") == Vector2i(1, before + 1), "a found shard always counts")
+	check(Party.collectable_count(&"dock19") == Vector2i(1, all - 1), "a found shard always counts")
+	for id: StringName in kept:
+		Party.get_hero(id).field_moves = kept[id]
 
 
 func _pause_menu() -> void:

@@ -45,6 +45,8 @@ func _ready() -> void:
 
 
 func usable() -> bool:
+	if not Party.quest_offered(quest_id):
+		return false
 	if finish_only and not Party.quests_done.has(quest_id) and not (Party.quests_active.has(quest_id) and Party.quest_ready(quest_id)):
 		return false
 	return not Party.quests_done.has(quest_id) or not after.is_empty()

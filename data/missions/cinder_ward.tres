@@ -10,3 +10,4 @@ place = "Noodle Street to the rooftop relay"
 briefing = "Cross the ward, get past the Archon escort and reach the relay."
 scene = "res://scenes/levels/cinder_ward.tscn"
 order = 10
+arrivals = Array[StringName]([&"sakura"])

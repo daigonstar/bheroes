@@ -264,8 +264,8 @@ func open_map() -> void:
 	world_map.open()
 
 
-func _on_ward_chosen(ward: WardData) -> void:
-	travel(world_map.mission_of(ward).scene)
+func _on_ward_chosen(ward: WardData, heroes: Array[StringName]) -> void:
+	travel(world_map.mission_of(ward).scene, heroes)
 
 
 ## Lights down, everyone healed, lights up.
@@ -287,7 +287,9 @@ func rest() -> void:
 		_busy = false)
 
 
-func travel(scene: String) -> void:
+## Out to a stage. `heroes` is who was picked at the map, the main one first;
+## empty leaves the pair as it was.
+func travel(scene: String, heroes: Array[StringName] = []) -> void:
 	if _busy or scene == "":
 		return
 	_busy = true
@@ -299,6 +301,9 @@ func travel(scene: String) -> void:
 	var t := create_tween()
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.45)
 	t.tween_callback(func() -> void:
+		if not heroes.is_empty():  # in the dark: until now Renji is the one walking around
+			_led_before = null
+			Party.set_pair(heroes)
 		Saves.visit(scene)
 		get_tree().change_scene_to_file(scene))
 

@@ -225,6 +225,37 @@ static func muzzle(parent: Node, at: Vector2, color: Color, direction := Vector2
 	p.emitting = true
 
 
+## Dark smoke that hangs for a moment and drifts up (Kuro's Smoke Vanish).
+static func smoke(parent: Node, at: Vector2, amount := 12) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	var p := _particles(parent, at, amount, 0.45)
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(8, 22)
+	p.direction = Vector2(0, -1)
+	p.spread = 60.0
+	p.gravity = Vector2(0, -40)
+	p.initial_velocity_min = 6.0
+	p.initial_velocity_max = 26.0
+	p.scale_amount_min = 3.0
+	p.scale_amount_max = 7.0
+	var ramp := Gradient.new()  # _fade() starts bright, for sparks
+	ramp.set_color(0, Color(0.2, 0.17, 0.26, 0.85))
+	ramp.set_color(1, Color(0.2, 0.17, 0.26, 0.0))
+	p.color_ramp = ramp
+	p.material = null  # additive light would make smoke glow
+	p.emitting = true
+
+
+## A wide ring of light around somebody (Volt's EMP Pulse).
+static func pulse(parent: Node, at: Vector2, color: Color, radius: float) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	flash_light(parent, at, color, 2.2, radius * 1.4, 0.3)
+	for i in 3:
+		_ring(parent, at, color, radius * (0.55 + 0.22 * i), 0.28 + 0.06 * i)
+
+
 ## An expanding ring of light at the point of impact.
 static func _ring(parent: Node, at: Vector2, color: Color, radius: float, duration: float) -> void:
 	var ring := _Ring.new()

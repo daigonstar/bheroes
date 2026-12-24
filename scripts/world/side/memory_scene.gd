@@ -142,7 +142,7 @@ func _play_out() -> void:
 
 ## Shows lines ("NAME: words") one after another and waits for them.
 func say(lines: PackedStringArray) -> void:
-	for line in StoryCaption.for_crew(lines):
+	for line in StoryCaption.for_crew(lines, true):
 		if _skip:
 			return
 		StoryCaption.say(get_tree(), [line])

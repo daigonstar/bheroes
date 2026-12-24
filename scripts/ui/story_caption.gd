@@ -86,16 +86,27 @@ static func _add(tree: SceneTree, lines: PackedStringArray, polite: bool) -> voi
 			box._queue.append({"line": line, "polite": polite})
 
 
+## Who is here changes how a line is heard: somebody back at the bunker says it
+## on the comm, and somebody walking next to you doesn't need one.
+static func as_heard(line: String) -> String:
+	var who := speaker_of(line)
+	if Party.get_hero(StringName(who.to_lower())) == null:
+		return line
+	var words := line.substr(line.find(":"))
+	return (who if Party.in_pair(StringName(who.to_lower())) else who + " (COMM)") + words
+
+
 ## Lines as this crew would say them (see the top of this file).
-static func for_crew(lines: PackedStringArray) -> PackedStringArray:
+## in_person: everyone is there, whoever is out on the mission (a memory).
+static func for_crew(lines: PackedStringArray, in_person := false) -> PackedStringArray:
 	var out := PackedStringArray()
 	for line in lines:
 		var bar := line.find(" | ")
 		var first := line.substr(0, bar) if bar >= 0 else line
 		if in_crew(speaker_of(first)):
-			out.append(first)
+			out.append(first if in_person else as_heard(first))
 		elif bar >= 0:
-			out.append(line.substr(bar + 3))
+			out.append(line.substr(bar + 3) if in_person else as_heard(line.substr(bar + 3)))
 	return out
 
 

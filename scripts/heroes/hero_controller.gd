@@ -43,6 +43,8 @@ const PARRY_WINDOW := 0.16
 const COUNTER_WINDOW := 0.6
 ## Share of a boss hit that gets through a guard that isn't a parry.
 const CHIP := 0.2
+## How long after a dash light still does the hero's dash_follow move.
+const FOLLOW_WINDOW := 0.22
 const HARD_LANDING_SPEED := 500.0
 const EMBER_MAX := 100.0
 const EMBER_PER_HIT := 5.0
@@ -90,6 +92,11 @@ var _air_dash_used := false
 var _air_jumps_used := 0
 var _air_jump_time := 0.0
 var _counter_time := 0.0
+var _follow_time := 0.0
+var _hover_left := 0.0
+var _hovering := false
+## Jump was pressed in the air, and is still held.
+var _hover_asked := false
 var _regrab_block := 0.0
 var _ledge_point := Vector2.ZERO
 var _last_fall_speed := 0.0
@@ -138,6 +145,9 @@ func apply_hero(data: HeroData) -> void:
 	hurt_shape.shape = hurt
 	hurt_shape.position = Vector2(0, -hurt.size.y / 2.0)
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
+	_follow_time = 0.0
+	_hovering = false
+	_hover_left = hero.hover_time
 	_refresh_equipment()
 	current_attack = null
 	if state == State.DEAD:  # a fallen hero's replacement stands up
@@ -180,6 +190,7 @@ func _physics_process(delta: float) -> void:
 	_dodge_cooldown = maxf(_dodge_cooldown - delta, 0.0)
 	_air_jump_time = maxf(_air_jump_time - delta, 0.0)
 	_counter_time = maxf(_counter_time - delta, 0.0)
+	_follow_time = maxf(_follow_time - delta, 0.0)
 	_regrab_block = maxf(_regrab_block - delta, 0.0)
 	collision_mask = LAYER_WORLD | (0 if _drop_timer > 0.0 else LAYER_PLATFORM)
 
@@ -232,6 +243,7 @@ func _physics_process(delta: float) -> void:
 	if on_floor:
 		_air_dash_used = false
 		_air_jumps_used = 0
+		_hover_left = hero.hover_time
 		_air_jump_time = 0.0
 		if not _was_on_floor and state == State.MOVE:
 			var hard := _last_fall_speed >= HARD_LANDING_SPEED and has_anim(&"hard_land")
@@ -304,9 +316,12 @@ func _state_move(delta: float) -> void:
 		velocity.y *= 0.45
 		_jump_cut_done = true
 	_apply_gravity(delta)
+	_hover(delta, on_floor)
 
 	if input.just_pressed(&"attack_light"):
-		if _counter_time > 0.0 and hero.counter_move != &"":
+		if _follow_time > 0.0 and hero.get_move(hero.dash_follow):
+			_start_follow()
+		elif _counter_time > 0.0 and hero.counter_move != &"":
 			_counter_time = 0.0
 			_try_attack(hero.counter_move)
 		else:
@@ -369,6 +384,8 @@ func _state_move(delta: float) -> void:
 		pass
 	elif _air_jump_time > 0.0 and hero.air_jump_anim != &"" and sprite.animation == hero.air_jump_anim:
 		pass
+	elif _hovering and has_anim(&"hover"):
+		_play(&"hover")
 	elif velocity.y < -110.0:
 		_play(&"rise")
 	elif velocity.y < 110.0:
@@ -384,6 +401,29 @@ func _apply_gravity(delta: float) -> void:
 	if velocity.y > 0.0:
 		g *= hero.fall_gravity_scale
 	velocity.y = minf(velocity.y + g * delta, hero.max_fall_speed)
+
+
+## How fast the thrusters stop a rise or a fall.
+const HOVER_CATCH := 5000.0
+
+## Not a double jump: pressing jump again in the air and holding it lights the
+## thrusters, and the hero hangs there until they burn out or the button is let
+## go. Touching the ground or a ledge fills them again.
+func _hover(delta: float, on_floor: bool) -> void:
+	if on_floor or not input.is_held(&"jump"):
+		_hover_asked = false
+	elif input.just_pressed(&"jump") and _coyote <= 0.0 and _takeoff_time <= 0.0:
+		# About to land: that press is for the next jump (see JUMP_BUFFER).
+		_hover_asked = not test_move(global_transform, Vector2(0, maxf(velocity.y, 0.0) * JUMP_BUFFER))
+	var on := _hover_asked and _hover_left > 0.0 and _drop_timer <= 0.0
+	if on:
+		if not _hovering:
+			Sfx.play(&"hover")
+		_hover_left -= delta
+		velocity.y = move_toward(velocity.y, hero.hover_sink, HOVER_CATCH * delta)
+		if int(_hover_left * 60.0) % 5 == 0:
+			GameFeel.spark(get_parent(), global_position + Vector2(-facing * 5, -3), _attack_color(), 2)
+	_hovering = on
 
 
 func _on_platform() -> bool:
@@ -402,7 +442,11 @@ func _can_dash(on_floor: bool) -> bool:
 		and hero.get_move(hero.dash_move) != null
 
 
+## How far a dash_follow move looks for somebody to hit.
+const FOLLOW_REACH := 110.0
+
 func _start_dash() -> void:
+	_buffered_attack = &""
 	var move := hero.get_move(hero.dash_move)
 	if move.projectile_speed > 0.0:
 		# A ranged special on the dash button (Sakura Wave): an attack that
@@ -426,6 +470,10 @@ func _start_dash() -> void:
 	_invulnerable = maxf(_invulnerable, hero.dash_time)
 	velocity = Vector2(hero.dash_speed * facing, 0.0)
 	_play(move.animation, true)
+	if hero.dash_smoke:
+		Sfx.play(&"smoke_vanish")
+		AttackFx.smoke(get_parent(), global_position + Vector2(0, -26), 16)
+		return
 	Sfx.play(&"flame_dash")
 	AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), true)
 	# A light that travels with the hero for the length of the dash.
@@ -434,17 +482,46 @@ func _start_dash() -> void:
 
 func _state_dash(delta: float) -> void:
 	velocity.y = 0.0
+	if hero.dash_follow != &"" and input.just_pressed(&"attack_light"):
+		_buffered_attack = hero.dash_follow
 	if _state_time < hero.dash_time:
 		velocity.x = hero.dash_speed * facing
+		if hero.dash_smoke:
+			if int(_state_time * 60.0) % 2 == 0:
+				AttackFx.smoke(get_parent(), global_position + Vector2(-facing * 6, -26), 4)
+			return
 		_do_hits(current_attack)
 		if int(_state_time * 60.0) % 3 == 0:
 			GameFeel.spark(get_parent(), global_position + Vector2(-facing * 8, -24), _attack_color(), 3)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
 		_debug_rect = Rect2()
-		if _state_time > hero.dash_time + 0.08:
+		if _buffered_attack != &"" and _buffered_attack == hero.dash_follow:
 			_dash_cooldown = DASH_COOLDOWN
+			_start_follow()
+		elif _state_time > hero.dash_time + 0.08:
+			_dash_cooldown = DASH_COOLDOWN
+			_follow_time = FOLLOW_WINDOW if hero.dash_follow != &"" else 0.0
 			_enter(State.MOVE)
+
+
+## Out of the smoke and at whoever is closest, whichever side they're on.
+func _start_follow() -> void:
+	_follow_time = 0.0
+	var move := hero.get_move(hero.dash_follow)
+	if move == null:
+		_enter(State.MOVE)
+		return
+	var side := 0
+	var closest := FOLLOW_REACH
+	for box in Combat.query(get_world_2d(), Rect2(global_position - Vector2(FOLLOW_REACH, 70), Vector2(FOLLOW_REACH * 2.0, 80)), Combat.LAYER_ENEMY_HURTBOX):
+		var dx := box.global_position.x - global_position.x
+		if absf(dx) < closest:
+			closest = absf(dx)
+			side = 1 if dx >= 0.0 else -1
+	_start_attack(move, side)
+	if side != 0:  # just enough of a lunge to reach them
+		velocity.x = facing * maxf(move.lunge, sqrt(1.2 * hero.ground_decel * maxf(closest - 30.0, 0.0)))
 
 
 func _can_dodge() -> bool:
@@ -534,6 +611,7 @@ func _try_grab_ledge(axis: float) -> bool:
 			velocity = Vector2.ZERO
 			_air_dash_used = false
 			_air_jumps_used = 0
+			_hover_left = hero.hover_time
 			_enter(State.LEDGE)
 			_play(&"ledge_grab", true)
 			Sfx.play(&"ledge_grab")
@@ -579,7 +657,8 @@ func _try_attack(move_id: StringName) -> void:
 		_start_attack(move)
 
 
-func _start_attack(move: AttackData) -> void:
+## side: which way to face, if that isn't up to the stick.
+func _start_attack(move: AttackData, side := 0) -> void:
 	current_attack = move
 	_hit_this_attack.clear()
 	_swing_fx_done = false
@@ -587,7 +666,9 @@ func _start_attack(move: AttackData) -> void:
 	_enter(State.ATTACK)
 	current_attack = move
 	var axis := input.move_axis()
-	if absf(axis) > 0.2:
+	if side != 0:
+		facing = side
+	elif absf(axis) > 0.2:
 		facing = 1 if axis > 0.0 else -1
 	if move.lunge > 0.0:
 		velocity.x = move.lunge * facing
@@ -638,10 +719,13 @@ func _state_attack(delta: float) -> void:
 		if not _swing_fx_done:
 			_swing_fx_done = true
 			if move.projectile_speed > 0.0:
-				_fire_wave(move)
+				_fire(move)
 			else:
 				var heavy := move.breaks_aegis or move.launches or move.id == hero.super_move
-				if move.id != hero.super_move:  # the super has its own sound
+				if move.pulse:
+					Sfx.play(&"emp_pulse")
+					AttackFx.pulse(get_parent(), global_position + Vector2(0, -34), _attack_color(), move.hitbox.size.x * 0.5)
+				elif move.id != hero.super_move:  # the super has its own sound
 					Sfx.play(&"swing_heavy" if heavy else &"swing_light")
 				AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), heavy)
 		if move.projectile_speed <= 0.0:
@@ -661,7 +745,10 @@ func _do_hits(move: AttackData) -> void:
 	projectile_hits(move, rect, _hit_this_attack, facing)
 
 
-func _fire_wave(move: AttackData) -> void:
+func _fire(move: AttackData) -> void:
+	if move.projectile_look == "beam":
+		HeroBeam.fire(self, move, _attack_color())
+		return
 	var wave := HeroWave.new()
 	wave.source = self
 	wave.move = move
@@ -669,7 +756,7 @@ func _fire_wave(move: AttackData) -> void:
 	wave.color = _attack_color()
 	wave.position = global_position + Vector2(move.projectile_offset.x * facing, move.projectile_offset.y)
 	get_parent().add_child(wave)
-	Sfx.play(&"sakura_wave")
+	Sfx.play(&"star_throw" if move.projectile_look == "stars" else &"sakura_wave")
 	GameFeel.shake(move.shake * 0.5)
 
 
@@ -681,6 +768,8 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 		var hit := move.make_hit(direction, self)
 		hit.damage += stats.attack
 		var target := box.get_parent()
+		if move.from_behind > 0.0 and target and target.get("facing") == direction:
+			hit.damage = roundi(hit.damage * (1.0 + move.from_behind))
 		if target and target.has_signal("aegis_broken") and not target.is_connected("aegis_broken", _on_target_aegis_broken):
 			target.connect("aegis_broken", _on_target_aegis_broken, CONNECT_ONE_SHOT)
 		if box.receive(hit):
@@ -860,6 +949,7 @@ func _refresh_equipment() -> void:
 	mat.set_shader_parameter(&"blade_tint", stats.blade_tint)
 	mat.set_shader_parameter(&"key_hue", hero.blade_key_hue)
 	mat.set_shader_parameter(&"key_width", hero.blade_key_width)
+	mat.set_shader_parameter(&"key_min_val", hero.blade_key_bright)
 
 
 func _on_leveled_up(hero_id: StringName, _level: int) -> void:
@@ -915,7 +1005,8 @@ func _update_flash(delta: float) -> void:
 	var blink := _invulnerable > 0.0 and _invulnerable < 5.0 and state in [State.MOVE, State.HURT, State.KNOCKDOWN] \
 		and int(_invulnerable * 20.0) % 2 == 0
 	(sprite.material as ShaderMaterial).set_shader_parameter(&"flash", _flash)
-	sprite.modulate.a = 0.4 if blink else 1.0
+	var smoke := state == State.DASH and hero.dash_smoke and _state_time < hero.dash_time
+	sprite.modulate.a = 0.4 if blink else (0.55 if smoke else 1.0)
 
 
 func _draw() -> void:

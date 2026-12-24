@@ -24,6 +24,8 @@ signal quest_finished(quest: QuestData)
 signal mission_finished(id: StringName)
 ## Someone can be played from now on.
 signal hero_joined(hero: HeroData)
+## Different heroes are out on the mission (see pair).
+signal pair_changed
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
@@ -36,14 +38,25 @@ var xp := {}
 const ROSTER_PATHS := [
 	"res://data/heroes/renji.tres",
 	"res://data/heroes/sakura.tres",
+	"res://data/heroes/kuro.tres",
+	"res://data/heroes/volt.tres",
 ]
 
 var roster: Array[HeroData] = []
 ## Renji starts alone. The others come in through the story: see join().
 const STARTING_HEROES: Array[StringName] = [&"renji"]
 ## What a hero brings along when they join.
-const JOINING_ITEMS := {&"sakura": &"kurogane_blade"}
+const JOINING_ITEMS := {&"sakura": &"kurogane_blade", &"kuro": &"ash_veil_ninjato", &"volt": &"valkyrie_gauntlet"}
+## The whole crew: everyone who has joined. Only the pair is out in the ward.
 var unlocked: Array[StringName] = STARTING_HEROES.duplicate()
+
+## Who goes on a mission (docs/dev/party.md): two heroes, picked at the city map.
+## The first time through a story mission, STORY_LEAD has to be the first of them.
+const PAIR_SIZE := 2
+const STORY_LEAD: StringName = &"renji"
+## The heroes out right now, the main one first. Switching goes between these.
+var pair: Array[StringName] = [&"renji"]
+## The first of the pair: who leads when a stage starts.
 var main_hero: StringName = &"renji"
 var lead: HeroData
 var _hp := {}
@@ -148,7 +161,7 @@ func _ready() -> void:
 ## A brand new game: starting heroes only, Renji in the lead.
 func start_over() -> void:
 	unlocked = STARTING_HEROES.duplicate()
-	main_hero = &"renji"
+	main_hero = STORY_LEAD
 	reset()
 
 
@@ -177,26 +190,137 @@ func reset() -> void:
 		_bring_along(hero_id)
 	quick_item = &"ember_tonic"
 	restore_hp()
+	pair = _pair_with(main_hero)
 	lead = get_hero(main_hero)
 	if lead == null and not roster.is_empty():
 		lead = roster[0]
 	lead_changed.emit(lead)
 
 
-## A hero joins the party for good, as strong as Renji is by then. Leaves the
-## mark "<id>_joined". False if they were in it already.
+## A hero joins the crew for good, as strong as the strongest of them. If there's
+## a place free in the pair (Renji was alone) they can be switched to at once;
+## if not, they can be picked at the city map. Leaves the mark "<id>_joined".
+## False if they were in it already.
 func join(hero_id: StringName) -> bool:
 	var hero := get_hero(hero_id)
 	if hero == null or unlocked.has(hero_id):
 		return false
 	unlocked.append(hero_id)
-	levels[hero_id] = maxi(get_level(hero_id), get_level(main_hero))
+	_catch_up(hero_id)
+	if pair.size() < PAIR_SIZE:
+		pair.append(hero_id)
+		pair_changed.emit()
 	_bring_along(hero_id)
 	_hp[hero_id] = max_hp_of(hero_id)
 	hp_changed.emit(hero_id, _hp[hero_id], _hp[hero_id])
 	hero_joined.emit(hero)
 	mark(StringName(hero_id + "_joined"))
 	return true
+
+
+## Nobody joins weaker than the crew already is.
+func _catch_up(hero_id: StringName) -> void:
+	for other in unlocked:
+		levels[hero_id] = maxi(get_level(hero_id), get_level(other))
+
+
+# --- Who goes on a mission (docs/dev/party.md) ---------------------------
+
+func in_pair(hero_id: StringName) -> bool:
+	return pair.has(hero_id)
+
+
+## Whether this mission's story still has to happen, so its lead is fixed.
+func story_locked(mission_id: StringName) -> bool:
+	return MissionData.find(mission_id) != null and not cleared_missions.has(mission_id)
+
+
+## Everyone who can go on this mission. Somebody who turns up in the middle of
+## its story (MissionData.arrivals) can't also set out from the bunker, unless
+## they've joined and been out in it already.
+func can_bring(mission_id: StringName) -> Array[StringName]:
+	var mission := MissionData.find(mission_id)
+	var out: Array[StringName] = []
+	for hero in roster:
+		if unlocked.has(hero.id) and (in_pair(hero.id) or not story_locked(mission_id) or not mission.arrivals.has(hero.id)):
+			out.append(hero.id)
+	return out
+
+
+## Whether these heroes, main one first, may go on this mission.
+func can_go(mission_id: StringName, heroes: Array[StringName]) -> bool:
+	var allowed := can_bring(mission_id)
+	if heroes.is_empty() or heroes.size() > PAIR_SIZE or not heroes.all(allowed.has):
+		return false
+	if heroes.size() == 2 and heroes[0] == heroes[1]:
+		return false
+	return heroes[0] == STORY_LEAD or not story_locked(mission_id)
+
+
+## The pair as close to the present one as this mission allows.
+func pair_for(mission_id: StringName) -> Array[StringName]:
+	if pair.size() == mini(PAIR_SIZE, can_bring(mission_id).size()) and can_go(mission_id, pair):
+		return pair.duplicate()
+	var out: Array[StringName] = []
+	if story_locked(mission_id):
+		out.append(STORY_LEAD)
+	for hero_id: StringName in pair + can_bring(mission_id):
+		if out.size() < PAIR_SIZE and not out.has(hero_id) and can_bring(mission_id).has(hero_id):
+			out.append(hero_id)
+	return out
+
+
+## Send these heroes out, the first of them leading. Whoever wasn't out before
+## has been resting, so they come at full health.
+func set_pair(heroes: Array[StringName]) -> void:
+	if heroes.is_empty() or not heroes.all(unlocked.has):
+		return
+	for hero_id in heroes:
+		if not pair.has(hero_id) or get_hp(hero_id) <= 0:
+			set_hp(hero_id, max_hp_of(hero_id))
+	pair = heroes.duplicate()
+	main_hero = pair[0]
+	lead = get_hero(main_hero)
+	pair_changed.emit()
+	lead_changed.emit(lead)
+
+
+## Called by every stage as it opens. Coming in from another ward skips the city
+## map, so this is where the story gets its lead back. True if the pair changed.
+func enter_mission(mission_id: StringName) -> bool:
+	var heroes := pair_for(mission_id)
+	if heroes == pair:
+		return false
+	set_pair(heroes)
+	return true
+
+
+## This hero and one more, for a fresh party.
+func _pair_with(hero_id: StringName) -> Array[StringName]:
+	var out: Array[StringName] = [hero_id]
+	for hero in roster:
+		if out.size() < PAIR_SIZE and unlocked.has(hero.id) and not out.has(hero.id):
+			out.append(hero.id)
+	return out
+
+
+## A side mission of a hero's own (QuestData.hero) that is waiting in this ward:
+## they have to come back to it, once its story is done. Null if there's none.
+func hero_quest(hero_id: StringName, ward: StringName) -> QuestData:
+	for quest: QuestData in quests.values():
+		if quest.hero == hero_id and quest.ward == ward and not quests_done.has(quest.id) and cleared_missions.has(ward):
+			return quest
+	return null
+
+
+## Whether whoever gives this quest will talk about it: always, unless it
+## belongs to one hero. Then that hero has to be here, in a ward they've
+## finished. Once started, anybody can carry it on.
+func quest_offered(quest_id: StringName) -> bool:
+	var quest := get_quest(quest_id)
+	if quest == null or quest.hero == &"" or quests_active.has(quest_id) or quests_done.has(quest_id):
+		return true
+	return in_pair(quest.hero) and cleared_missions.has(quest.ward)
 
 
 ## Their own weapon, and the mark the story knows them by.
@@ -269,6 +393,7 @@ func _reach_from_old_save() -> void:
 func save_state() -> Dictionary:
 	return {
 		"main_hero": main_hero,
+		"pair": pair.duplicate(),
 		"lead": lead.id if lead else main_hero,
 		"unlocked": unlocked.duplicate(),
 		"levels": levels.duplicate(),
@@ -315,13 +440,14 @@ func load_state(data: Dictionary) -> void:
 	# Saves from before people joined during the story.
 	if cleared_missions.has(&"cinder_ward") and not unlocked.has(&"sakura"):
 		unlocked.append(&"sakura")
-		levels[&"sakura"] = maxi(get_level(&"sakura"), get_level(&"renji"))
+		_catch_up(&"sakura")
+	# Saves from before Kuro and Volt could be played.
+	for hero_id: StringName in [&"kuro", &"volt"]:
+		if not unlocked.has(hero_id) and (cleared_missions.has(&"ward7") or keepsakes.has(StringName(hero_id + "_joined"))):
+			unlocked.append(hero_id)
+			_catch_up(hero_id)
 	for hero_id in unlocked:
 		_bring_along(hero_id)
-	if cleared_missions.has(&"ward7"):
-		for joined: StringName in [&"kuro_joined", &"volt_joined"]:
-			if not keepsakes.has(joined):
-				keepsakes.append(joined)
 	if data.get("supplies") is Dictionary:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)
@@ -341,9 +467,14 @@ func load_state(data: Dictionary) -> void:
 				for slot_key: String in worn[hero_id]:
 					equip(StringName(hero_id), StringName(slot_key), StringName(str(worn[hero_id][slot_key])))
 	set_main(StringName(str(data.get("main_hero", main_hero))))
+	var out := _ids(data, "pair").filter(unlocked.has)
+	if not out.is_empty() and out.size() <= PAIR_SIZE:
+		pair = out
+		main_hero = pair[0]
 	restore_hp()
 	var leader := get_hero(StringName(str(data.get("lead", main_hero))))
-	lead = leader if leader and unlocked.has(leader.id) else get_hero(main_hero)
+	lead = leader if leader and in_pair(leader.id) else get_hero(main_hero)
+	pair_changed.emit()
 	lead_changed.emit(lead)
 	equipment_changed.emit()
 	consumables_changed.emit()
@@ -392,8 +523,9 @@ func get_hero(hero_id: StringName) -> HeroData:
 	return null
 
 
+## The heroes out on the mission who are still standing.
 func available() -> Array[HeroData]:
-	return roster.filter(func(h: HeroData) -> bool: return unlocked.has(h.id) and _hp.get(h.id, 0) > 0)
+	return roster.filter(func(h: HeroData) -> bool: return pair.has(h.id) and _hp.get(h.id, 0) > 0)
 
 
 ## Make the next available hero the lead. Returns false if nobody else can.
@@ -445,9 +577,16 @@ func has_other_living() -> bool:
 	return false
 
 
+## Makes a hero the main one, with whoever fits beside them.
 func set_main(hero_id: StringName) -> void:
 	if get_hero(hero_id) and unlocked.has(hero_id):
 		main_hero = hero_id
+		if in_pair(hero_id):
+			pair.erase(hero_id)
+			pair.push_front(hero_id)
+		else:
+			pair = _pair_with(hero_id)
+		pair_changed.emit()
 
 
 ## Everyone back to full health.
@@ -543,7 +682,7 @@ func use_consumable(item_id: StringName = &"") -> bool:
 	if cons.revives:
 		target = &""
 		for hero in roster:
-			if unlocked.has(hero.id) and get_hp(hero.id) <= 0:
+			if in_pair(hero.id) and get_hp(hero.id) <= 0:
 				target = hero.id
 				break
 		if target == &"":

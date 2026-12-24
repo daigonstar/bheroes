@@ -67,6 +67,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_test.tscn
       - name: City Centre story test (quests, boss, broadcast)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_story_test.tscn
+      - name: Kuro and Volt test (their moves, and who goes on a mission)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/kuro_volt_test.tscn
       - name: Ward doors test (every way between wards, both directions)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_doors_test.tscn
       - name: Story order test (wards open one by one and stay open)

@@ -45,6 +45,7 @@ func _ready() -> void:
 		_hero.hero_applied.connect(func(_h: HeroData) -> void: _refresh())
 		_super_was_ready = _hero.ember >= HeroController.EMBER_MAX
 	Party.lead_changed.connect(func(_h: HeroData) -> void: _refresh())
+	Party.pair_changed.connect(_refresh)
 	Party.hp_changed.connect(_on_hp_changed)
 	Party.item_received.connect(_on_item_received)
 	Party.leveled_up.connect(_on_leveled_up)
@@ -273,7 +274,7 @@ func _draw() -> void:
 func _draw_bench() -> void:
 	var x := 5.0
 	for h in Party.roster:
-		if h == Party.lead or not Party.unlocked.has(h.id):
+		if h == Party.lead or not Party.in_pair(h.id):
 			continue
 		var down := Party.get_hp(h.id) <= 0
 		var frame := _piece(UI_DIR + ("bench_frame_down.png" if down else "bench_frame.png"))

@@ -166,7 +166,9 @@ Action names (`jump`, `attack_light`, `dash`, ...) live in **Project Settings
 `scripts/heroes/party.gd`, autoloaded as `Party`. Read its top comment and the
 section headers; it's the game's state in one place.
 
-- `ROSTER_PATHS`: every hero, in switch order. `unlocked`: who can be used.
+- `ROSTER_PATHS`: every hero, in switch order. `unlocked`: everyone who has
+  joined. `pair`: the two who are out now, picked at the city map
+  ([party.md](party.md)).
   `lead`: who's on screen. `main_hero`: the player's chosen main.
 - HP per hero (`get_hp` / `set_hp`), kept while benched.
 - Items: every `.tres` in `data/items/` is loaded at start. `give(id)` adds to
