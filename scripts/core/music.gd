@@ -40,6 +40,8 @@ const BORROWED := {
 	&"cinder_stack": &"ward7_tower",
 	&"cinder_downworks": &"dock19_hold",
 	&"cinder_kiln_heights": &"ward7_rooftops",
+	&"cinder_gate_steps": &"ward7_oath_hall",
+	&"boss_shepherd": &"boss_clinic_director",
 	&"metro_hall": &"centre_underpass",
 	&"metro_tunnel": &"cinder_tunnel",
 	&"metro_nave": &"centre_ward_zero",

@@ -191,7 +191,8 @@
     {"id":"outfall_drain","x":4560,"y":0,"style":"door","label":"THE DOWNWORKS, OUTFALL","inside":false},
     {"id":"stack_gate","x":8900,"y":0,"style":"door","label":"THE CINDER STACK","inside":false},
     {"id":"kiln_heights_alley","x":15520,"y":0,"style":"door","label":"KILN HEIGHTS","inside":false},
-    {"id":"kiln_roof_stair","x":17800,"y":-560,"style":"door","label":"KILN HEIGHTS ROOF","inside":false}
+    {"id":"kiln_roof_stair","x":17800,"y":-560,"style":"door","label":"KILN HEIGHTS ROOF","inside":false},
+    {"id":"gate_stair","x":16340,"y":0,"style":"door","label":"THE GATE STEPS","inside":false}
   ],
   "exits": [
     {"id":"metro_tunnel","x":13630,"y":150,"ward":"flooded_metro"}

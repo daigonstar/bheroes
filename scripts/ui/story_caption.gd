@@ -41,13 +41,14 @@ const COLORS := {
 	"MR. ARISUGAWA": Color(0.9, 0.78, 0.5), "HARUTO": Color(0.95, 0.65, 0.45), "NOZOMI": Color(1.0, 0.8, 0.45), "KIT": Color(0.6, 1.0, 0.75), "JOSS": Color(1.0, 0.7, 0.42),
 	"CANTOR": Color(0.8, 0.62, 1.0), "CHOIR": Color(0.66, 0.6, 0.86), "ASTRELLA": Color(1.0, 0.88, 0.56), "OTTA": Color(0.56, 0.72, 1.0),
 	"REMY": Color(1.0, 0.72, 0.4), "IVES": Color(0.72, 0.8, 1.0), "PELL": Color(0.64, 0.9, 0.6), "MARN": Color(1.0, 0.7, 0.66), "DAVI": Color(0.7, 0.85, 0.9),
+	"NAO": Color(0.5, 0.9, 0.82), "ITSUKI": Color(0.86, 0.6, 0.66), "SHEPHERD": Color(0.62, 0.86, 1.0),
 }
 ## Faces are cut from these sheets when there is no drawn portrait. A finished
 ## one goes in assets/ui/portraits_talk/<name>.png and is used instead.
 const SHEETS := {
 	"RENJI": "heroes/renji", "SAKURA": "heroes/sakura", "KURO": "heroes/kuro", "VOLT": "heroes/volt", "IGNIS": "heroes/ignis",
 	"ASTRELLA": "heroes/astrella", "LANTERN": "npcs/lantern", "TAKEDA": "npcs/takeda", "SUBARU": "npcs/subaru",
-	"CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
+	"NAO": "npcs/gate_nao", "SHEPHERD": "enemies/loader_mech", "CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
 	"TROOPER": "enemies/trooper", "SERGEANT": "enemies/escort_sergeant", "CAPTAIN": "enemies/relay_captain", "SAMURAI": "enemies/red_samurai",
 	"SHIRANE": "enemies/clinic_director", "CANTOR": "enemies/arch_cantor", "CHOIR": "enemies/choir_chanter",
 }
@@ -270,6 +271,13 @@ func _draw() -> void:
 		draw_rect(Rect2(box.position, Vector2(3, box.size.y)), Color(edge, a))
 	if draw_face(self, _speaker, face_at, a, _comm):
 		x = box.position.x + text_x
+	elif art:  # the drawn box always has the socket: somebody we can't see
+		x = box.position.x + text_x
+		draw_rect(face_at, Color(col.darkened(0.85), a))
+		var shade := Color(col.darkened(0.6), a)
+		var mid := face_at.get_center()
+		draw_circle(mid + Vector2(0, -4), 7.0, shade)
+		draw_rect(Rect2(mid.x - 12, mid.y + 7, 24, face_at.end.y - mid.y - 7), shade)
 	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
 	if _comm:
 		var w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x

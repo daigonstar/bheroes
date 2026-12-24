@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"naos_clip"
+display_name = "Nao's Clip"
+description = "A plain hair clip, left on the bottom step. Somebody has cleaned it. There was no note."
+slot = 3
+icon_color = Color(0.5, 0.9, 0.82, 1)
+defense = 4
+max_hp = 25

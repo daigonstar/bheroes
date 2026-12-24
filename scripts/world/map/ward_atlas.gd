@@ -214,10 +214,13 @@ func _find_solids() -> void:
 			var block := node as SolidBlock
 			if block == null or block.live:
 				continue
-			var box := Rect2(block.global_position, block.size)
-			for p in places:
-				if p.rect.intersects(box):
-					(p.ledges if block.one_way else p.solids).append(box)
+			var boxes: Array[Rect2] = [Rect2(block.global_position, block.size)]
+			if block is StairBlock:
+				boxes = (block as StairBlock).slices()
+			for box in boxes:
+				for p in places:
+					if p.rect.intersects(box):
+						(p.ledges if block.one_way else p.solids).append(box)
 
 
 func _find_doors() -> void:

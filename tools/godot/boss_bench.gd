@@ -6,7 +6,7 @@ extends Node
 ##   player   reads most wind-ups and parries, jumps or dodges them, hits back
 ##            in the openings, and misses some. Should win, but not every time.
 ##
-## Run (bosses: escort captain cantor ignis shirane):
+## Run (bosses: escort captain cantor ignis shirane shepherd):
 ##   godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- captain player 5
 ## The last number is how many fights. Add a second number to set the bot's
 ## skill from 0 to 1 (0.75 if left out).
@@ -14,13 +14,17 @@ extends Node
 const STAGES := {
 	"escort": "cinder_ward", "captain": "ward7", "cantor": "flooded_metro",
 	"ignis": "dock19", "shirane": "city_centre",
+	"shepherd": "cinder_ward",
 }
+## Fights that aren't their stage's own boss: the node, once the stage is up.
+const ELSEWHERE := {"shepherd": ^"Shepherd"}
 ## The level and gear someone who looks around a bit has by then.
 const KIT := {
 	"escort": [7, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
 	"captain": [9, &"redline_katana", &"ward_coat", &"watcher_lens", &"aegis_shard", &"cedar_tag"],
 	"cantor": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"ignis": [13, &"stillwater_katana", &"stevedore_coat", &"mirror_mask", &"circuit_breaker", &"cedar_tag"],
+	"shepherd": [12, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"shirane": [15, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 }
 const REACTION := 0.24
@@ -86,8 +90,13 @@ func _one(who: String, round_no: int) -> void:
 	for e in get_tree().get_nodes_in_group(&"cinder_enemy"):
 		e.queue_free()
 	await get_tree().physics_frame
+	if ELSEWHERE.has(who):
+		_fight = level.get_node(ELSEWHERE[who])
 	_fight.introduced = true
 	hero.global_position = Vector2(_fight.trigger_x + 10.0, _fight.floor_y)
+	if ELSEWHERE.has(who):
+		level._inside_building = true
+		level._enter_area(level.area_at(hero.global_position), hero.global_position)
 	level.camera.snap_to_target()
 	_clock = 0.0
 	_lost = false
@@ -191,6 +200,10 @@ func _far(n: Node2D) -> float:
 
 ## Where to swing: whatever the fight wants hit first, then the nearest enemy.
 func _pick_target() -> Vector2:
+	if not masher and _fight is ShepherdFight:
+		for h: ShepherdHook in _fight.hooks:
+			if is_instance_valid(h):
+				return h.global_position + Vector2(0, -8)
 	if not masher:
 		for n in _fight.get_parent().get_children():
 			if n is ChoirBell and n.ringing:

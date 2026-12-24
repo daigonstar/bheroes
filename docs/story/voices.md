@@ -127,6 +127,9 @@ Each one has a job, a want and a way of talking.
 | Mr. Arisugawa | Rich, very polite, coming apart about receipts. |
 | Joss (Wick's dad) | Slow, holding on to jobs in order: legs, wall, home. |
 | Bun stall | Generous, never admits to it. |
+| Nao (gate steps) | Picks up mid-sentence from three years ago. Quick and trusting, then very quiet. |
+| Itsuki (behind the gate) | Sakura's brother. Kind to Sakura, and only to Sakura. Short, low, through wood. |
+| The Shepherd | A polite recorded announcement. "Thank you" for everything. Never angry. |
 
 ## The Hollows
 
