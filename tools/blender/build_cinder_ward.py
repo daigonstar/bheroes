@@ -696,7 +696,7 @@ def street_section(b, x0, x1, z0, z1, y=-1.5):
 
 
 # Inside an art zone these blocks are replaced by detailed set dressing (dress_street).
-DETAILED_KINDS = {"street", "awning", "ac", "balcony", "skybridge", "dumpster", "wall", "transformer", "crate",
+DETAILED_KINDS = {"street", "plinth", "bench", "awning", "ac", "balcony", "skybridge", "dumpster", "wall", "transformer", "crate",
                   "catwalk", "step", "tunnel_floor", "ceiling", "van", "rooftop", "interior"}
 
 
