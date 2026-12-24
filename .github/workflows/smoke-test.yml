@@ -67,8 +67,6 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_test.tscn
       - name: City Centre story test (quests, boss, broadcast)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_story_test.tscn
-      - name: Demo end test (the thank-you screen, saves, and carrying on)
-        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/demo_end_test.tscn
       - name: Ward doors test (every way between wards, both directions)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_doors_test.tscn
       - name: Story order test (wards open one by one and stay open)
@@ -77,6 +75,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_map_test.tscn
       - name: Playthrough test (a new game through the first ward and back, and an old save)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/playthrough_test.tscn
+      - name: Demo end test (the thank-you screen, saves, and carrying on)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/demo_end_test.tscn
       - name: Run boss entrances test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_entrances_test.tscn
       - name: Run flooded metro areas test
