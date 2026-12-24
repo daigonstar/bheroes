@@ -213,18 +213,15 @@ func take_hit(hit: HitInfo) -> bool:
 		AttackFx.guard_impact(get_parent(), global_position + Vector2(-hit.facing * 20, -50), SIPHON, float(hit.damage))
 		Sfx.play_at(&"enemy_block", global_position)
 		return true
-	var floor_hp := 0 if alone else ceili(max_hp * NEVER_BELOW)
-	if not alone and hp - hit.damage * 2 <= floor_hp:
-		# One more like that would end it too early: the shrine holds the Cantor up.
-		hit.damage = clampi(hp - floor_hp, 0, hit.damage)
-		if hp <= floor_hp or hit.damage == 0:
-			_enough()
-			return true
 	var landed := super(hit)
-	if not alone and hp <= floor_hp:
-		hp = maxi(hp, floor_hp)
+	if not alone and hp <= lowest_hp():
+		hp = maxi(hp, lowest_hp())  # the shrine holds the Cantor up
 		_enough()
 	return landed
+
+
+func lowest_hp() -> int:
+	return 0 if alone else ceili(max_hp * NEVER_BELOW)
 
 
 func _enough() -> void:

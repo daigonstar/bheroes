@@ -275,10 +275,8 @@ func take_hit(hit: HitInfo) -> bool:
 		_seen.append(id)
 		if _seen.size() > REMEMBERS:
 			_seen.pop_front()
-	var floor_hp := roundi(max_hp * stops_at)
-	var softened := hit.copy()
-	softened.damage = mini(hit.damage, maxi(hp - floor_hp, 0))
-	super(softened)
+	var floor_hp := lowest_hp()
+	super(hit)
 	hp = maxi(hp, floor_hp)
 	if hp <= floor_hp:
 		_done = true
@@ -289,6 +287,10 @@ func take_hit(hit: HitInfo) -> bool:
 		_stop()
 		locked_blades.emit()
 	return true
+
+
+func lowest_hp() -> int:
+	return roundi(max_hp * stops_at)
 
 
 func _on_damaged(_hit: HitInfo) -> void:

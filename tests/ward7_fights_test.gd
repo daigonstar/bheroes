@@ -62,6 +62,7 @@ func _run() -> void:
 	hero = level.hero
 	hero.input = ScriptedInput.new()
 	fight = level.boss
+	fight.introduced = true  # the entrance has its own test (boss_entrances_test)
 	level.get_node("Enemies").free()
 	level.get_node("Stage/Ambushes").free()
 	level.get_node("Stage/SearchLights").free()

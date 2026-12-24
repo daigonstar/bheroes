@@ -41,6 +41,7 @@
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="caption"]
 [ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="menu"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_flooded_metro.tscn" id="omens"]
 
 [sub_resource type="Environment" id="Environment_metro"]
 background_mode = 1
@@ -1090,3 +1091,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

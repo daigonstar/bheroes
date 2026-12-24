@@ -23,7 +23,7 @@ enum Part { VAN, WITH_SAKURA, SERGEANT }
 ## Said over the van's arrival, with stage directions (see StoryScene).
 @export var meeting := PackedStringArray([
 	"@sound horn", "@camera 780 0 1.0", "@wait 1.6",
-	"TROOPER: Contact on the track. One man.",
+	"TROOPER: Sir? Contact on the track, sir. One man.",
 	"SERGEANT: One man doesn't stop an escort. Drive.",
 	"@camera 330 0 0.6", "RENJI: Lantern. It's here."])
 

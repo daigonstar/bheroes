@@ -215,7 +215,7 @@ static func seconds_to_play(entries: PackedStringArray) -> float:
 	var out := 0.0
 	for entry in entries:
 		if not entry.begins_with("@"):
-			out += 2.05 + entry.substr(entry.find(":") + 1).strip_edges().length() * 0.05
+			out += 2.3 + entry.substr(entry.find(":") + 1).strip_edges().length() * 0.05
 		elif entry.begins_with("@wait ") or entry.begins_with("@camera "):
 			out += entry.get_slice(" ", entry.get_slice_count(" ") - 1).to_float()
 	return out

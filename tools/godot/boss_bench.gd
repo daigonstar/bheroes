@@ -6,19 +6,18 @@ extends Node
 ##   player   reads most wind-ups and parries, jumps or dodges them, hits back
 ##            in the openings, and misses some. Should win, but not every time.
 ##
-## Run (bosses: escort captain cantor ignis shirane dredger):
+## Run (bosses: escort captain cantor ignis shirane):
 ##   godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- captain player 5
 ## The last number is how many fights. Add a second number to set the bot's
 ## skill from 0 to 1 (0.75 if left out).
 
 const STAGES := {
 	"escort": "cinder_ward", "captain": "ward7", "cantor": "flooded_metro",
-	"ignis": "dock19", "shirane": "city_centre", "dredger": "cinder_ward",
+	"ignis": "dock19", "shirane": "city_centre",
 }
 ## The level and gear someone who looks around a bit has by then.
 const KIT := {
 	"escort": [7, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
-	"dredger": [7, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
 	"captain": [9, &"redline_katana", &"ward_coat", &"watcher_lens", &"aegis_shard", &"cedar_tag"],
 	"cantor": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"ignis": [13, &"stillwater_katana", &"stevedore_coat", &"mirror_mask", &"circuit_breaker", &"cedar_tag"],
@@ -84,13 +83,10 @@ func _one(who: String, round_no: int) -> void:
 	hero = level.hero
 	hero.input = input
 	_fight = level.boss
-	if who == "dredger":
-		_fight = level.find_child("DredgerFight", true, false) as StageBoss
 	for e in get_tree().get_nodes_in_group(&"cinder_enemy"):
 		e.queue_free()
 	await get_tree().physics_frame
-	if &"introduced" in _fight:
-		_fight.set(&"introduced", true)
+	_fight.introduced = true
 	hero.global_position = Vector2(_fight.trigger_x + 10.0, _fight.floor_y)
 	level.camera.snap_to_target()
 	_clock = 0.0

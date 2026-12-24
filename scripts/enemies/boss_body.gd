@@ -147,6 +147,8 @@ func take_hit(hit: HitInfo) -> bool:
 	soft.launches = false
 	if state not in [State.RECOVER, State.STAGGER]:
 		soft.damage = maxi(ceili(hit.damage * braced), 1)
+	if lowest_hp() > 0:
+		soft.damage = mini(soft.damage, maxi(hp - lowest_hp(), 0))
 	var landed := super(soft)
 	if state == State.DEAD or frozen or hp == before:
 		return landed
@@ -157,6 +159,11 @@ func take_hit(hit: HitInfo) -> bool:
 		last_stand.emit()
 		_on_last_stand()
 	return landed
+
+
+## Health this boss can't be taken below for now (a scene has to come first).
+func lowest_hp() -> int:
+	return 0
 
 
 ## Below last_stand_at for the first time.

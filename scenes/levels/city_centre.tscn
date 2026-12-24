@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_night_market.tscn" id="area_night_market"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_hidden_rooms.tscn" id="area_hidden_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_buried_river.tscn" id="area_buried_river"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_city_centre.tscn" id="omens"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 2
@@ -1338,3 +1339,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

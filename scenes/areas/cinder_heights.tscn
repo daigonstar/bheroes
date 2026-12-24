@@ -26,6 +26,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/bruiser.tscn" id="bruiser"]
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/dredger.tscn" id="dredger"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_boss.gd" id="ambush_boss"]
 
 [node name="CinderHeights" type="Node2D"]
 script = ExtResource("district")
@@ -619,14 +621,8 @@ sight_range = 300.0
 position = Vector2(1180, 13500)
 respawn_time = -1.0
 
-[node name="Dredger" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
-position = Vector2(760, 14100)
-respawn_time = -1.0
-display_name = "The Dredger"
-max_hp = 420
-tint = Color(0.7, 0.95, 0.9, 1)
-xp_reward = 120
-credit_reward = 60
+[node name="Dredger" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("dredger")]
+position = Vector2(960, 14100)
 
 [node name="SumpDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
 position = Vector2(980, 13950)
@@ -799,6 +795,14 @@ script = ExtResource("ambush")
 width = 960.0
 trigger_offset = 120.0
 mark_id = &"sump_clear"
+
+[node name="Boss" type="Node" parent="Stage/Ambushes/SumpAmbush"]
+script = ExtResource("ambush_boss")
+boss = NodePath("../../../../Enemies/Dredger")
+title = "THE DREDGER"
+subtitle = "Archon drainage unit"
+music = &"boss_escort"
+song_kicks_in = 10.0
 
 [node name="Hazards" type="Node2D" parent="Stage"]
 

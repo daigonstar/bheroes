@@ -114,7 +114,7 @@ func _kuro_arrives() -> void:
 	var x := mark.global_position.x if mark else (arena_left + arena_right) / 2.0
 	x = clampf(x - 34.0, arena_left + 40.0, arena_right - 40.0)
 	kuro = CrewCameo.drop_in(get_parent(), KURO, Vector2(x, floor_y), 1, KURO_RIM)
-	StoryCaption.say(get_tree(), ["KURO: Still loud. This one's mine."])
+	StoryCaption.say(get_tree(), ["KURO: Still loud. This one is mine."])
 	while is_instance_valid(kuro) and not kuro.has_landed():
 		await get_tree().physics_frame
 	if take != _take or not is_instance_valid(kuro):

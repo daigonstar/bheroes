@@ -40,6 +40,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_ward7.tscn" id="omens"]
 
 [sub_resource type="Environment" id="Environment_ward7"]
 background_mode = 2
@@ -1107,3 +1108,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]
