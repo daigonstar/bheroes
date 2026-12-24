@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Ask at the water tank who has been running on the roofs"
+needs = Array[StringName]([&"tw_lio"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Find the Tailor's, under the slaughterhouse roof"
+needs = Array[StringName]([&"tw_tailor"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Look in the boxes by the lift"
+needs = Array[StringName]([&"tw_bell"])
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+text = "Find Tam on the high roof"
+needs = Array[StringName]([&"tw_done"])
+
+[resource]
+script = ExtResource("1")
+id = &"thirty_two"
+title = "Thirty-Two"
+ward = &"ward7"
+hero = &"kuro"
+giver = "Kuro"
+place = "Ward-7 Rooftops"
+summary = "Somebody is running on the roofs of Ward-7 at night with an Ash-Veil step. There are no Ash-Veil left to run it. There is a small hop in it that Kuro won't talk about."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+reward_credits = 300
+reward_xp = 450
+reward_item = &"suzus_bell"
+ending = "Tam is home, and slow, and falls over on the stairs. Nobody moves like her any more. Kuro says thirty-two names in the morning now."

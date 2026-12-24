@@ -74,7 +74,7 @@ func _check_lines(where: String, lines: PackedStringArray, alone: bool) -> void:
 			continue  # not talk: texture folders and the like
 		talk = true
 		lines_read += 1
-		for version in line.split(" | "):
+		for version in line.replace(" || ", " | ").split(" | "):
 			check(StoryCaption.speaker_of(version) != "", "%s: every version of a line has a name: %s" % [where, line])
 			check(StoryCaption.fits(version), "%s fits the box: %s" % [where, version])
 	if talk and alone:

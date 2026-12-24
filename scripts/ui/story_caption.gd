@@ -11,7 +11,8 @@ extends Control
 ##
 ## Someone who hasn't joined yet can't talk. Quests and banter give another line
 ## for that after a bar: "SAKURA: Who lived here? | RENJI: Everybody lived here."
-## Without one the line is left out. See for_crew().
+## Without one the line is left out. With two bars, whoever is along says it:
+## "RENJI: How many. || SAKURA: How many are there?" See for_crew().
 
 const GROUP := &"story_caption"
 const BOX := Rect2(96, 240, 448, 62)
@@ -42,13 +43,14 @@ const COLORS := {
 	"CANTOR": Color(0.8, 0.62, 1.0), "CHOIR": Color(0.66, 0.6, 0.86), "ASTRELLA": Color(1.0, 0.88, 0.56), "OTTA": Color(0.56, 0.72, 1.0),
 	"REMY": Color(1.0, 0.72, 0.4), "IVES": Color(0.72, 0.8, 1.0), "PELL": Color(0.64, 0.9, 0.6), "MARN": Color(1.0, 0.7, 0.66), "DAVI": Color(0.7, 0.85, 0.9),
 	"NAO": Color(0.5, 0.9, 0.82), "ITSUKI": Color(0.86, 0.6, 0.66), "SHEPHERD": Color(0.62, 0.86, 1.0),
+	"TAM": Color(1.0, 0.76, 0.3), "LIO": Color(0.95, 0.5, 0.45), "TAILOR": Color(0.95, 0.84, 0.6), "SUZU": Color(0.66, 0.78, 1.0),
 }
 ## Faces are cut from these sheets when there is no drawn portrait. A finished
 ## one goes in assets/ui/portraits_talk/<name>.png and is used instead.
 const SHEETS := {
 	"RENJI": "heroes/renji", "SAKURA": "heroes/sakura", "KURO": "heroes/kuro", "VOLT": "heroes/volt", "IGNIS": "heroes/ignis",
 	"ASTRELLA": "heroes/astrella", "LANTERN": "npcs/lantern", "TAKEDA": "npcs/takeda", "SUBARU": "npcs/subaru",
-	"NAO": "npcs/gate_nao", "SHEPHERD": "enemies/loader_mech", "CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
+	"NAO": "npcs/gate_nao", "SHEPHERD": "enemies/loader_mech", "TAM": "npcs/tam", "LIO": "npcs/lio", "TAILOR": "enemies/tailor", "SUZU": "npcs/suzu", "CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
 	"TROOPER": "enemies/trooper", "SERGEANT": "enemies/escort_sergeant", "CAPTAIN": "enemies/relay_captain", "SAMURAI": "enemies/red_samurai",
 	"SHIRANE": "enemies/clinic_director", "CANTOR": "enemies/arch_cantor", "CHOIR": "enemies/choir_chanter",
 }
@@ -102,6 +104,8 @@ static func as_heard(line: String) -> String:
 static func for_crew(lines: PackedStringArray, in_person := false) -> PackedStringArray:
 	var out := PackedStringArray()
 	for line in lines:
+		if " || " in line:
+			line = _whoever_is_here(line.split(" || "))
 		var bar := line.find(" | ")
 		var first := line.substr(0, bar) if bar >= 0 else line
 		if in_crew(speaker_of(first)):
@@ -109,6 +113,14 @@ static func for_crew(lines: PackedStringArray, in_person := false) -> PackedStri
 		elif bar >= 0:
 			out.append(line.substr(bar + 3) if in_person else as_heard(line.substr(bar + 3)))
 	return out
+
+
+## The version whose speaker is out on this mission; failing that, the first.
+static func _whoever_is_here(versions: PackedStringArray) -> String:
+	for version in versions:
+		if Party.in_pair(StringName(speaker_of(version).to_lower())):
+			return version
+	return versions[0]
 
 
 static func in_crew(who: String) -> bool:

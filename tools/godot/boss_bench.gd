@@ -6,7 +6,7 @@ extends Node
 ##   player   reads most wind-ups and parries, jumps or dodges them, hits back
 ##            in the openings, and misses some. Should win, but not every time.
 ##
-## Run (bosses: escort captain cantor ignis shirane shepherd):
+## Run (bosses: escort captain cantor ignis shirane shepherd tailor tam):
 ##   godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- captain player 5
 ## The last number is how many fights. Add a second number to set the bot's
 ## skill from 0 to 1 (0.75 if left out).
@@ -14,10 +14,10 @@ extends Node
 const STAGES := {
 	"escort": "cinder_ward", "captain": "ward7", "cantor": "flooded_metro",
 	"ignis": "dock19", "shirane": "city_centre",
-	"shepherd": "cinder_ward",
+	"shepherd": "cinder_ward", "tailor": "ward7", "tam": "ward7",
 }
 ## Fights that aren't their stage's own boss: the node, once the stage is up.
-const ELSEWHERE := {"shepherd": ^"Shepherd"}
+const ELSEWHERE := {"shepherd": ^"Shepherd", "tailor": ^"TailorFight", "tam": ^"TamFight"}
 ## The level and gear someone who looks around a bit has by then.
 const KIT := {
 	"escort": [7, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
@@ -25,6 +25,8 @@ const KIT := {
 	"cantor": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"ignis": [13, &"stillwater_katana", &"stevedore_coat", &"mirror_mask", &"circuit_breaker", &"cedar_tag"],
 	"shepherd": [12, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"tailor": [13, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"tam": [13, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"shirane": [15, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 }
 const REACTION := 0.24
@@ -71,6 +73,9 @@ func _one(who: String, round_no: int) -> void:
 	Party.start_over()
 	if who != "escort":
 		Party.join(&"sakura")
+	if who in ["tailor", "tam"]:  # Kuro's side mission
+		Party.join(&"kuro")
+		Party.set_pair([&"renji", &"kuro"] as Array[StringName])
 	var kit: Array = KIT[who]
 	for h in Party.roster:
 		Party.levels[h.id] = kit[0]
@@ -180,6 +185,10 @@ func _drive(delta: float) -> void:
 		return
 	var target := _pick_target()
 	if target == Vector2.INF or _guard_left > 0.0:
+		return
+	if _fight is TamFight and not masher:  # hitting him is no use
+		if absf(target.x - hero.global_position.x) > 90.0:
+			input.axis = signf(target.x - hero.global_position.x)
 		return
 	_attack(target)
 

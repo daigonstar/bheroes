@@ -69,10 +69,7 @@ func _ready() -> void:
 
 
 func _set_up() -> void:
-	var node := get_parent()
-	while node and not node is CinderWardLevel:
-		node = node.get_parent()
-	_level = node as CinderWardLevel
+	_level = SideFight.stage_of(self)
 	if _level == null:
 		return
 	_area = _level.area_at(global_position + Vector2(0, -20))
@@ -91,30 +88,13 @@ func _set_up() -> void:
 	if Party.has_mark(FOUGHT):
 		_fight.queue_free()
 		return
-	# A fight works in the stage's own coordinates, so it has to stand in the stage.
-	var from := global_position - position
-	_fight.reparent(_level, false)
-	_fight.position = Vector2.ZERO
-	_fight.arena_left = from.x + arena_left
-	_fight.arena_right = from.x + arena_right
-	_fight.trigger_x = from.x + trigger_x
-	_fight.floor_y = global_position.y
+	SideFight.move_in(_fight, _level, _area, global_position - position, arena_left, arena_right, trigger_x, global_position.y, _fight.music)
 	_fight.teo = _teo
 	for who: Hollow in get_node(people).get_children():
 		var x := who.global_position.x
 		if who != _nao and who != _teo and x > _fight.arena_left and x < _fight.arena_right:
 			_fight.people.append(who)
-	_fight.setup(_level.hero, _level.camera, _level.get_node(^"Set3D"))
 	_fight.started.connect(func() -> void: _level.call(&"_set_rim", _fight.shepherd))
-	_fight.music_cue.connect(func(at: float) -> void:
-		if at < 0.0:
-			Music.stop(1.0)
-		else:
-			Music.play_from(_fight.music, at, 0.25))
-	_fight.beaten.connect(func() -> void:
-		Music.play(_area.music, 2.0)
-		Saves.request())
-	_fight.fight_reset.connect(func() -> void: Music.play(_area.music, 1.5))
 
 
 static func finished() -> bool:

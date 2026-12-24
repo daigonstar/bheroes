@@ -23,6 +23,14 @@ a line for that after a bar:
 SAKURA: Is that a garden? On a roof? | RENJI: Somebody's growing tomatoes.
 ```
 
+Somewhere the crew can come back to in any pair, turn on **Any Pair** on the
+StoryScene. Whoever is at home is then on the comm, and two bars give the line
+to whoever is along:
+
+```
+RENJI: How many. || SAKURA: Kuro... how many are there? || VOLT: I have counted them.
+```
+
 Cinder Ward can be played before Sakura joins, so check that her talks still
 make sense without her.
 

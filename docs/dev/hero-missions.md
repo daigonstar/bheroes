@@ -5,7 +5,7 @@ One mission each for Sakura, Kuro and Volt. Each is offered only when that hero 
 | Hero | Mission | Ward | State |
 |---|---|---|---|
 | Sakura | The Lamp at the Gate | Cinder Ward | built |
-| Kuro | Thirty-Two | Ward-7 | not built yet |
+| Kuro | Thirty-Two | Ward-7 | built |
 | Volt | Good Morning, Nine | City Centre | not built yet |
 
 ## The Lamp at the Gate
@@ -43,7 +43,50 @@ Tuned with the bots in `tools/godot/boss_bench.gd` (party at level 12, three fig
 
 `gate_asked`, `gate_foot`, `gate_order`, `gate_nao_found`, `gate_shepherd`, `gate_nao_awake`, `gate_soup`, `gate_bowl`. All are saved with everything else in `Party`.
 
+## Thirty-Two
+
+Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and listens (x 270).
+
+1. **The water tank.** Lio's cousin Tam, fifteen, bought a cheap set of reflexes to feed the family. Now his feet run without him, and there's a small hop in the step.
+2. **The hatch** with the thimble on it (x 6340, on the slaughterhouse roof) goes down to the Tailor's. Turning lamps, shelves to stand under, and thirty-one strands on hooks.
+3. **The Tailor** wears Kuro's uncle, aunt and grandmother, one after another. Each time one breaks, Kuro says who it was.
+4. **The box by the lift.** A child's practice bell with silk round the tongue: Suzu, Kuro's sister, nine. There are thirty-two.
+5. **The high roof.** Tam can't be beaten by hitting him. Kuro blocks until he's out of breath.
+6. **The form.** Kuro asks for it once more, corrects the left foot, says good night, and cuts it out.
+
+Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro says a new number in the bunker (`data/hub/kuro.tres`).
+
+**What it hides:** what Tam carries is movement, never memory. The mission says nothing about anybody from Kuro's clan being alive. Keep it that way.
+
+### Where things are
+
+| To change | Open |
+|---|---|
+| Kuro listening, Lio, Tam running past, the visit afterwards | `Quests` and `Stage/Story` in `scenes/levels/ward7.tscn` |
+| The workshop, the hall, the roof, and their scenes and lines | `scenes/areas/ward7_tailor.tscn` |
+| What the box and the last scene do | `scripts/world/side/thirty_two.gd` (on `Stage/Quests/Run`) |
+| The Tailor's health and damage | `scenes/enemies/tailor.tscn`, moves in `scripts/enemies/tailor.gd` |
+| Tam's breath, and what tires him | `scenes/enemies/tam.tscn` (Max Hp is breath), `scripts/enemies/tam.gd` |
+| The 3D set | `tools/blender/build_ward7_tailor.py` |
+
+### The two fights
+
+The Tailor: **Genzo** hardly feels hits from the front and turns round slowly. **Ise** keeps away and throws, and can't throw at somebody next to her. **Haru** disappears and always comes back on your left.
+
+Tam: a swing that is blocked costs him 8 breath, a parry 13, a miss 5. Hitting him gives him 3 back. He slows down as it goes. Only Kuro fights, and nobody can be switched in.
+
+Tuned with the bots, party at level 13, three fights each. The Tailor: a careful player wins in about 90 seconds, a sloppy one wins two in three. Tam: a careful player needs about 35 seconds, a sloppy one often loses the first time. Neither has been tuned by hand.
+
+### Marks it leaves
+
+`tw_asked`, `tw_lio`, `tw_seen`, `tw_shop`, `tw_racks`, `tw_tailor`, `tw_bell`, `tw_done`.
+
 ## Pieces you can use again
+
+- **SideFight**: moves a boss fight that sits in a side area into place (`scripts/world/side/side_fight.gd`).
+- **Passerby**: somebody drawn in 2D who is there after one mark and gone after another.
+- **Any Pair** on a `StoryScene`: for places the crew comes back to. Whoever is at home speaks on the comm, and `RENJI: ... || SAKURA: ... || VOLT: ...` gives the line to whoever is along. `||` works in a quest giver's lines too.
+- **scale** in a sheet's `anims.json`: draws that person smaller or larger.
 
 - **StairBlock**: a flight of stairs, next to `SolidBlock` ([stage-editing.md](stage-editing.md)).
 - **Drained** on a Hollow turns it grey. The colour comes back when it wakes.
@@ -52,4 +95,4 @@ Tuned with the bots in `tools/godot/boss_bench.gd` (party at level 12, three fig
 
 ## Still to come
 
-Art and music: [hero_missions_art_prompts.md](../hero_missions_art_prompts.md). Test: `gate_steps_test`.
+Art and music: [hero_missions_art_prompts.md](../hero_missions_art_prompts.md). Tests: `gate_steps_test`, `thirty_two_test`.

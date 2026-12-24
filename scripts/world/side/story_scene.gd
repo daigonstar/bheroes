@@ -64,6 +64,10 @@ static var showing := false
 @export var after_clear := false
 ## Only once all of these have happened (Party.mark).
 @export var needs_marks: Array[StringName] = []
+## Somebody back at the bunker says their lines on the comm, and " | " and " || "
+## pick who speaks (see StoryCaption). For places the crew can come back to in
+## any pair.
+@export var any_pair := false
 @export_group("If something was found first")
 ## With this mark, the lines below are said too, before the last line.
 @export var extra_mark: StringName = &""
@@ -148,7 +152,7 @@ func play(hero: HeroController) -> void:
 		all.remove_at(all.size() - 1)
 		all.append_array(extra_lines)
 		all.append(last)
-	await perform(all)
+	await perform(StoryCaption.for_crew(all) if any_pair else all)
 	if skipped and (_focus or not _cast.is_empty()):
 		# Things have moved: hide the jump back.
 		await _fade(1.0, 0.15)
@@ -362,7 +366,9 @@ func _put(who: String, sheet_name: String, at: Vector2, anim: StringName, left: 
 	var actor := Node2D.new()
 	var spr := AnimatedSprite2D.new()
 	spr.name = "Sprite"
-	SpriteSheet.load_sheet(path).apply_to(spr)
+	var sheet := SpriteSheet.load_sheet(path)
+	sheet.apply_to(spr)
+	actor.scale = Vector2.ONE * sheet.scale
 	var mat := ShaderMaterial.new()
 	mat.shader = FLASH_SHADER
 	mat.set_shader_parameter(&"rim_color", RIM)

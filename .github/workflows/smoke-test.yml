@@ -31,6 +31,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/hero_secrets_test.tscn
       - name: Sakura's side mission test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/gate_steps_test.tscn
+      - name: Kuro's side mission test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/thirty_two_test.tscn
       - name: Run connections test
         run: timeout 300 ./godot --headless --path . res://tests/connections_test.tscn
       - name: Run title screen test

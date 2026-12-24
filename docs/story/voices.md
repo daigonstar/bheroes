@@ -129,6 +129,10 @@ Each one has a job, a want and a way of talking.
 | Bun stall | Generous, never admits to it. |
 | Nao (gate steps) | Picks up mid-sentence from three years ago. Quick and trusting, then very quiet. |
 | Itsuki (behind the gate) | Sakura's brother. Kind to Sakura, and only to Sakura. Short, low, through wood. |
+| The Tailor | A good shop: polite, proud of the work, chatty about sizes. Talks about people as fabric. Never raises their voice. |
+| Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
+| Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
+| Suzu | 9, argues every point. Only ever heard in Kuro's memory. |
 | The Shepherd | A polite recorded announcement. "Thank you" for everything. Never angry. |
 
 ## The Hollows
