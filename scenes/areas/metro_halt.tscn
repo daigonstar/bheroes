@@ -247,7 +247,7 @@ script = ExtResource("switch")
 mark_id = &"metro_breaker_2"
 prompt = "THROW THE BREAKER"
 style = "valve"
-lines = PackedStringArray("SAKURA: Two! Something under the floor just woke up.")
+lines = PackedStringArray("SAKURA: Two! Ooh, something just woke up under the floor.")
 
 [node name="Exits" type="Node2D" parent="Stage"]
 
@@ -258,7 +258,7 @@ ward = &"city_centre"
 arrive_at = "Areas/Interchange/Stage/Exits/LineFour"
 sign = "LINE 4"
 prompt = "LINE 4 TO THE CITY CENTRE"
-shut_lines = PackedStringArray("RENJI: Line 4. The rail's cold, or nobody's opened the other end.", "SAKURA: All the way to the city centre. Imagine just... getting on.")
+shut_lines = PackedStringArray("RENJI: Line 4. No power, or nobody's opened the other end.", "SAKURA: It goes all the way to the city centre. Imagine just getting on. With a sandwich.")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"centre_interchange", &"metro_line_4_powered"])
 
@@ -268,9 +268,9 @@ script = ExtResource("switch")
 mark_id = &"metro_line_4_powered"
 prompt = "PULL THE LEVER"
 style = "whistle"
-lines = PackedStringArray("SAKURA: Look at the lamps. They go on and on.", "RENJI: All the way to the city centre.", "SAKURA: Somebody at the other end just got a fright.")
+lines = PackedStringArray("SAKURA: Look at the lamps! They just keep going!", "RENJI: All the way to the centre.", "KURO (COMM): You have told everyone in the city centre that we are here.", "SAKURA: ...With really nice lamps, though.")
 needs = Array[StringName]([&"metro_breaker_1", &"metro_breaker_2"])
-not_yet = PackedStringArray("RENJI: Dead. It wants both breakers first.")
+not_yet = PackedStringArray("RENJI: Dead. Wants both breakers first.")
 
 [node name="SpeakerHalt" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1480, 0)
@@ -278,19 +278,19 @@ script = ExtResource("switch")
 mark_id = &"metro_speaker_halt"
 prompt = "THUMP THE SPEAKER"
 style = "none"
-lines = PackedStringArray("SAKURA: It says 'please'. This one sounds hopeful.")
+lines = PackedStringArray("SAKURA: It says 'please'. I think this one means it the most.")
 
 [node name="StarHalt" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2430, -352)
 script = ExtResource("starmark")
 mark_id = &"metro_star_halt"
 prompt = "READ THE STARS"
-lines = PackedStringArray("RENJI: The last one. It points up. Everything down here points out, and this points up.")
+lines = PackedStringArray("RENJI: Last one. It points straight up. The others all point out.")
 
 [node name="Arrive" type="Node2D" parent="Stage/Story"]
 position = Vector2(450, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: It's beautiful. Why would you shut this?", "RENJI: Because you could go anywhere from it.")
+lines = PackedStringArray("SAKURA: It's beautiful! Why would you shut this?", "RENJI: You could get anywhere from here. So they shut it.")
 x_range = 400.0
 
 [node name="LineFight" type="Node2D" parent="Stage/Ambushes"]

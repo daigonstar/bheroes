@@ -323,7 +323,7 @@ lines = PackedStringArray("SAMURAI: Sixth day. You know what the lights cost.", 
 position = Vector2(1500, 0)
 script = ExtResource("beat")
 x_range = 1300.0
-lines = PackedStringArray("RENJI: People. Still selling soup.", "SAKURA: Somebody has to. Come on, act like you've met a crowd before.")
+lines = PackedStringArray("RENJI: People. Selling soup.", "SAKURA: Smile! No, not like that. Just stand there and look hungry.", "VOLT (COMM): I count three hundred and twelve residents, and eleven kinds of soup.")
 
 [node name="Areas" type="Node2D" parent="Stage"]
 
@@ -354,37 +354,37 @@ size = Vector2(1080, 480)
 position = Vector2(1700, 0)
 script = ExtResource("giver")
 quest_id = &"ward7_sixth_day"
-offer = PackedStringArray("INES: Eat first. Then we talk about why you are carrying that.", "INES: Red Circuit collects today. Two at the stairs, and more sitting in Block 9 like they pay rent.", "RENJI: And if nobody came back from collecting?", "INES: Then I would sell a lot of soup.")
-remind = PackedStringArray("INES: Block 9 still has boots on the stairs. I can hear them from here.")
-finish = PackedStringArray("INES: It is quiet. I had forgotten what the rain sounds like without them.", "INES: The street put this together. Don't argue, it is rude.")
-after = PackedStringArray("INES: There is always a bowl here with your name under it.")
+offer = PackedStringArray("INES: You will sit, and you will eat, and then you will tell me why you are carrying that.", "INES: The Red Circuit collects today. There are two at the stairs, and more in Block 9, sitting about as if they pay rent.", "RENJI: And if nobody came back from collecting?", "INES: Then you would need a bigger bowl. Eat.")
+remind = PackedStringArray("INES: There are still boots on the stairs in Block 9. Go and see to it. Your soup will wait. I will put a plate on it.")
+finish = PackedStringArray("INES: It is quiet. I had forgotten that the rain made a noise. Sit down.", "INES: The street has put something together for you. You will not argue, and you will take the big one.")
+after = PackedStringArray("INES: That is your bowl. It has your name on the bottom. You will finish it before you see your name.")
 
 [node name="MotherQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2790, 0)
 script = ExtResource("giver")
 quest_id = &"ward7_lanterns_on"
-offer = PackedStringArray("RENJI: Someone used to call a child in from here.", "RENJI: There are planks over the stalls. A kid would have loved those.")
-remind = PackedStringArray("RENJI: Up on the washing planks. If anything of theirs is left, it will be there.")
-finish = PackedStringArray("RENJI: This was on the planks. The string is still tied the way someone taught them.", "WOMAN: ...Ren ties it twice. He always ties it twice.", "WOMAN: What time is it? Is it dark already?")
-after = PackedStringArray("WOMAN: I will leave the lantern on. He knows the way.")
+offer = PackedStringArray("RENJI: She's calling a kid in. For dinner.", "SAKURA: There are planks up there, over the stalls. If I was little, that's where I'd be.")
+remind = PackedStringArray("RENJI: Up on the washing planks. Kid might've left something.")
+finish = PackedStringArray("RENJI: This was up on the planks. Still tied.", "WOMAN: ...Twice round. Ren ties it twice. I tell him once is plenty, and he ties it twice.", "WOMAN: What's the time? Is it dark already? Has he eaten?")
+after = PackedStringArray("WOMAN: I'll leave the lantern on. He knows the way. He's only slow because he stops to look at things.")
 hollow = NodePath("../../../People/Mother")
 awake_line = "Ren? The lanterns are on."
 
 [node name="SatoTalk" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1930, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("SATO: See the planks up there? Lookout post. Best view on the Row, worst chair.", "SATO: The block used to hang paper charms on every landing. Bring luck home, they said. I still count them.")
+lines = PackedStringArray("SATO: You see the lookout, up there? Best view on the Row, and the worst chair. Three legs. I'm the fourth.", "SATO: There used to be paper charms on every landing. I still count them. Well, there's nothing else to do in that chair.")
 
 [node name="KidTalk" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2290, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("KID: The shed at the end of the market has a shutter that only opens if you're on fire.", "KID: I'm not allowed to test it.")
+lines = PackedStringArray("KID: The shed at the end's got a shutter that only opens if you're on FIRE.", "KID: I'm not allowed to test it. I'm not allowed to ask anyone else to test it. So I'm just telling you about it.")
 
 [node name="CinderStairs" type="Area2D" parent="Stage/Quests"]
 position = Vector2(96, 0)
 script = ExtResource("talk")
 prompt = "LOOK"
-lines = PackedStringArray("RENJI: The stairs down to Cinder Ward. Chained from the other side.", "RENJI: Quicker to go back through the bunker.")
+lines = PackedStringArray("RENJI: Stairs down to Cinder Ward. Chained on the other side.", "RENJI: Go round by the bunker.")
 
 [node name="Keepsakes" type="Node2D" parent="Stage"]
 

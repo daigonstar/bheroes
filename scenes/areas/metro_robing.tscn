@@ -257,10 +257,10 @@ script = ExtResource("giver")
 quest_id = &"metro_what_he_gave"
 hollow = NodePath("../../../People/Davi")
 awake_line = "Marn. Your hair's gone grey at the front. I like it."
-offer = PackedStringArray("MARN: Leave him be. He doesn't bite. He's my brother. He doesn't know that, so I say it for both of us.", "MARN: There was a fire. He couldn't sleep. The Choir said give us the fire, and he did, and he slept.", "MARN: So he gave them something else. And then something else. It got easier. That's what frightens me.", "SAKURA: Where do they keep it? What they take?", "MARN: In glass. Reeds of it, on shelves, like preserves. Three are his. I'd know them if I heard them.")
-remind = PackedStringArray("MARN: Three reeds. They're in these cars somewhere. Hold them to your ear and you'll know.")
-finish = PackedStringArray("MARN: That's our kitchen. That's Dad's chair. Davi. Davi, listen. Listen to this one.", "DAVI: ...That's not how the words go.", "MARN: No. We never knew the words.", "DAVI: Marn? How long have I been kneeling here?", "MARN: A little while. Come on. Up. There's soup.", "SAKURA: ...Renji, give me a minute.")
-after = PackedStringArray("MARN: He doesn't remember the fire. I've decided I'll do that one for both of us, too.")
+offer = PackedStringArray("MARN: He doesn't bite. He's my brother. He doesn't know that at the moment, so I say it for both of us.", "MARN: We had a fire. He couldn't sleep after. The Choir said, 'Give us the fire,' so he gave it to them, and he slept.", "MARN: So he gave them something else. And then something else. He'd say it got easier. He would say that, if he said things.", "SAKURA: Where do they keep it all? The things they take?", "MARN: In glass. Rows of it, on shelves, like jam. Three are his. I'd know them if I heard them, and so would he. Wouldn't you?")
+remind = PackedStringArray("MARN: Three reeds, somewhere in these cars. You hold them up to your ear. We'll wait here. We're not going anywhere, are we?")
+finish = PackedStringArray("MARN: That's our kitchen. That's Dad's chair, that creak. Davi. Listen to this one, it's you, you're singing.", "DAVI: ...That's not... how the words go.", "MARN: No. We never knew the words, did we?", "DAVI: Marn? How long have I... been kneeling here?", "MARN: A little while. Come on. Up. There's soup.", "SAKURA: ...Give me a minute, Renji.")
+after = PackedStringArray("MARN: He doesn't remember the fire. So I'll remember that one for both of us. I don't mind. He's doing the soup.")
 
 [node name="SpeakerCar" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2050, 0)
@@ -268,19 +268,19 @@ script = ExtResource("switch")
 mark_id = &"metro_speaker_robing"
 prompt = "THUMP THE SPEAKER"
 style = "none"
-lines = PackedStringArray("RENJI: Working. Now they'll have to listen to somebody else for a change.")
+lines = PackedStringArray("RENJI: That one works. Gives them something else to listen to.")
 
 [node name="StarRobing" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2700, 0)
 script = ExtResource("starmark")
 mark_id = &"metro_star_robing"
 prompt = "READ THE STARS"
-lines = PackedStringArray("SAKURA: It's right over where they sleep. She must have stood here, in the middle of them.")
+lines = PackedStringArray("SAKURA: It's right over the place where they sleep. She must have stood here, in the middle of all of them, scratching away.")
 
 [node name="Vestry" type="Node2D" parent="Stage/Story"]
 position = Vector2(1380, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Weddings. Mothers. 'Dogs.' They've got a whole shelf of dogs.", "RENJI: Somebody was meant to break these. Nobody did.")
+lines = PackedStringArray("SAKURA: 'Weddings.' 'Mothers.' 'Dogs.' There's a whole shelf that's just dogs.", "RENJI: Somebody was told to break these. They're all still here.", "SAKURA: ...I'm glad. I'm so glad about the dogs.")
 x_range = 300.0
 
 [node name="Set3D" type="Node3D" parent="."]

@@ -238,23 +238,23 @@ lore_id = &"ward7_street_ledger"
 position = Vector2(500, 0)
 script = ExtResource("giver")
 quest_id = &"ward7_unsworn"
-offer = PackedStringArray("JIRO: Don't. I put the sword down already. See? Down.", "JIRO: They hang your name in the rafters when you swear in. You leave when it comes down, and it only comes down when you're dead.", "SAKURA: Or when somebody climbs up there.", "JIRO: The Oathkeeper would hear. He hears everything. He had his ears done.")
-remind = PackedStringArray("JIRO: My tag is up in the rafters. And he'll come looking, unless there's no him.")
-finish = PackedStringArray("JIRO: That's it. That's my handwriting. I was so proud of the J.", "RENJI: What will you do?", "JIRO: Ines needs someone to carry pots. I'm good at carrying.")
-after = PackedStringArray("JIRO: I keep waiting to feel brave. Sakura says that's just hunger.")
+offer = PackedStringArray("JIRO: Don't! I've put it down! See, it's down, it's all the way down, sorry, I'll push it over there. Sorry.", "JIRO: When you swear in, they hang your name up in the rafters. You can leave when it comes down. It only comes down if you're dead.", "SAKURA: Or if somebody climbs up and gets it?", "JIRO: He'd hear you! The Oathkeeper! He had his ears done! Sorry. I shouldn't shout. He'll have heard that.")
+remind = PackedStringArray("JIRO: Mine's up in the rafters. It's the one with the wobbly J. And he will come, unless he can't. Sorry.")
+finish = PackedStringArray("JIRO: That's it. That's my writing. I practised that J for a week, I was so proud, isn't that stupid? Sorry.", "RENJI: What'll you do now?", "JIRO: Ines needs someone to carry pots. I'm good at carrying! I dropped one, but it was empty.")
+after = PackedStringArray("JIRO: I keep waiting to feel brave. Ines says that's just hunger. She says most things are.")
 
 [node name="Story" type="Node2D" parent="Stage"]
 
 [node name="Enter" type="Node2D" parent="Stage/Story"]
 position = Vector2(240, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: They built a dojo under somebody's house.", "RENJI: They built a room that looks like one.")
+lines = PackedStringArray("SAKURA: They've built a dojo. Under somebody's house. Do they know there's a dojo under their house?", "RENJI: It's got the mats. That's all it's got.")
 x_range = 400
 
 [node name="Hall" type="Node2D" parent="Stage/Story"]
 position = Vector2(1660, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("OATHKEEPER: You came in with your shoes on.", "RENJI: I'm not staying.")
+lines = PackedStringArray("OATHKEEPER: You have come into this hall in your shoes.", "RENJI: Not staying.")
 x_range = 240
 
 [node name="Exits" type="Node2D" parent="Stage"]
@@ -266,7 +266,7 @@ ward = &"city_centre"
 arrive_at = "Areas/HighPlatform/Stage/Exits/LineSeven"
 sign = "LINE 7"
 prompt = "LINE 7 TO THE CITY CENTRE"
-shut_lines = PackedStringArray("RENJI: Monorail platform. Line 7, up to the terraces.", "SAKURA: So that's how they get up there. Not tonight, though.")
+shut_lines = PackedStringArray("RENJI: Monorail. Line 7, up to the terraces.", "SAKURA: So that's how rich people get home! We always had to walk. Well, we had a car. Sorry.")
 size = Vector2(40, 56)
 needs = Array[StringName]([&"centre_interchange", &"line7_power"])
 
@@ -274,7 +274,7 @@ needs = Array[StringName]([&"centre_interchange", &"line7_power"])
 position = Vector2(3060, 0)
 script = ExtResource("switch")
 mark_id = &"line7_power"
-lines = PackedStringArray("RENJI: Rail's humming.", "SAKURA: Up on the terraces, a very old bell just rang.")
+lines = PackedStringArray("RENJI: Rail's humming.", "SAKURA: Did you hear that? A bell, right up on the terraces. It sounded really old.", "KURO (COMM): It is four hundred years old. I know that bell. Do not ring it.")
 style = "valve"
 prompt = "LINE 7 POWER"
 

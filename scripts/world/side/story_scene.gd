@@ -36,12 +36,16 @@ const SHEET_DIRS := ["res://assets/heroes/", "res://assets/npcs/", "res://assets
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 const RIM := Color(0.78, 0.74, 1.0, 0.8)
 const WALK_SPEED := 120.0
+## A hero this far past the node came from somewhere else, and doesn't set it off.
+const REACH := 400.0
 ## What Freeze stops.
 const FIGHTERS: Array[StringName] = [&"enemy", &"boss", &"boss_part"]
 
 ## Off: scenes with Opening ticked don't start by themselves (tests that begin
 ## at the start of a stage turn this off).
 static var openings := true
+## A cutscene is on somewhere.
+static var showing := false
 
 ## Remembers that it has been seen.
 @export var mark_id: StringName = &""
@@ -58,6 +62,8 @@ static var openings := true
 @export var freeze := false
 ## Play it even if the mission has been finished already.
 @export var after_clear := false
+## Only once all of these have happened (Party.mark).
+@export var needs_marks: Array[StringName] = []
 @export_group("If something was found first")
 ## With this mark, the lines below are said too, before the last line.
 @export var extra_mark: StringName = &""
@@ -89,12 +95,18 @@ var _hidden: Array[Node2D] = []
 func _ready() -> void:
 	if Engine.is_editor_hint() or not opening or not openings or not _wanted():
 		return
-	# Only for someone starting here, not for a save further along.
+	_build_layer()
+	_black.color.a = 1.0
 	await get_tree().process_frame
+	# Only for someone starting here, not for a save further along.
 	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
-	if hero and not playing and absf(hero.global_position.x - global_position.x) < 80.0:
-		_build_layer()
-		_black.color.a = 1.0
+	if not playing and (hero == null or absf(hero.global_position.x - global_position.x) > 80.0):
+		_layer.queue_free()
+
+
+func _exit_tree() -> void:
+	if playing:
+		showing = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -112,12 +124,16 @@ func _process(_delta: float) -> void:
 
 ## Whether there is still something to show.
 func _wanted() -> bool:
+	for mark in needs_marks:
+		if not Party.has_mark(mark):
+			return false
 	return not lines.is_empty() and not Party.has_mark(mark_id) and (after_clear or not StoryBeat.mission_over(self))
 
 
 ## Should it start now? A scene with its own rules can override this.
 func _can_start(hero: HeroController) -> bool:
-	return hero.global_position.x >= global_position.x and absf(hero.global_position.y - global_position.y) < 120.0 \
+	var past := hero.global_position.x - global_position.x
+	return past >= 0.0 and past < REACH and absf(hero.global_position.y - global_position.y) < 120.0 \
 			and hero.is_on_floor() and hero.state == HeroController.State.MOVE
 
 
@@ -149,6 +165,7 @@ func hold(hero: HeroController) -> void:
 	if playing:
 		return
 	playing = true
+	showing = true
 	skipped = false
 	_hero = hero
 	_held = hero.input
@@ -176,6 +193,7 @@ func release() -> void:
 	if not playing:
 		return
 	playing = false
+	showing = false
 	_run += 1
 	_speak("")
 	StoryCaption.hold_chat(get_tree(), false)

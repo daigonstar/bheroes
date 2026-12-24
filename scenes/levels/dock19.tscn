@@ -717,55 +717,88 @@ lore_id = &"dock19_loading_board"
 [node name="Gate" type="Node2D" parent="Stage/Story"]
 position = Vector2(120, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Two nights following Red Circuit trucks. Every one of them comes here.", "RENJI: Lantern says a barge is loading. We want its manifest.", "SAKURA: In one piece?", "RENJI: That's the plan.")
+lines = PackedStringArray("SAKURA: Two nights lying on a roof watching trucks! I know all the drivers' names. I made them up, but I know them.", "RENJI: They all end here.", "LANTERN (COMM): There's a barge loading at the far berth. I want its manifest, the list of what's on it. In one piece, please.", "LANTERN (COMM): There's no relay mast on the docks. Everywhere Voss means to keep, he puts up a mast. That bothers me.", "SAKURA: So he doesn't want to keep the docks?", "LANTERN (COMM): Or he only wants people to pass through.")
 
 [node name="Smoke" type="Node2D" parent="Stage/Story"]
 position = Vector2(1420, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Renji. Is that smoke?", "RENJI: That's our barge.")
+lines = PackedStringArray("SAKURA: Is that smoke? That's smoke. Is that our barge?", "RENJI: ...That's our barge.", "KURO (COMM): I can see it from the crane. It is one man. He appears to be shouting at a door.")
 y_range = 260.0
 
 [node name="Volt" type="Node2D" parent="Stage/Story"]
 position = Vector2(2460, -20)
 script = ExtResource("beat")
-lines = PackedStringArray("VOLT: Thermal bloom at the far berth. Somebody is burning the evidence ahead of schedule.", "SAKURA: The Syndicate?", "VOLT: The Syndicate appears to be losing.")
+lines = PackedStringArray("VOLT (COMM): That fire is too hot for fuel. Somebody is doing it by hand.", "SAKURA: By hand? The Syndicate's burning its own boat, by hand?", "VOLT (COMM): The Syndicate is running away from it.")
 y_range = 300.0
 
 [node name="Loaders" type="Node2D" parent="Stage/Story"]
 position = Vector2(4300, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Who tears a loader in half?", "RENJI: ...Keep moving.", "SAKURA: That's a 'yes, I know them' face.")
+lines = PackedStringArray("SAKURA: Something's torn that loader in half. Who does that? Who's strong enough to do that?", "RENJI: ...Keep moving.", "SAKURA: You know who it is! You've got a face on! That's your 'I know who it is' face!")
 
 [node name="Order" type="Node2D" parent="Stage/Story"]
 position = Vector2(5940, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: 'Do not burn the barge.' So who's burning the barge?")
+lines = PackedStringArray("SAKURA: There's a notice. 'Do not burn the barge.' So who's burning the barge?", "RENJI: Somebody who read the notice.")
 
 [node name="HoldOne" type="Node2D" parent="Stage/Story"]
 position = Vector2(6640, 200)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Aegis cores. Twenty-four of them, all humming.", "VOLT: Enough to shield a ward. Or to seal one.")
+lines = PackedStringArray("SAKURA: Shield cores. Twenty-four of them. Can you feel them humming in your teeth?", "VOLT (COMM): That is enough to protect an entire ward. It is also enough to shut one in.")
 y_range = 100.0
 
 [node name="HoldTwo" type="Node2D" parent="Stage/Story"]
 position = Vector2(7225, 200)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Beds. Straps. Some of them are really small.", "RENJI: Empty. This barge was on its way back for more.", "SAKURA: The posters say cure.", "RENJI: The posters don't mention straps.")
+lines = PackedStringArray("SAKURA: It's beds. They've got straps on. Some of them are...", "SAKURA: Some of them are really small.", "RENJI: Empty. It was going back for more.", "SAKURA: The posters say 'cure'.", "RENJI: I know what they say.")
 y_range = 100.0
 
 [node name="Deck" type="Node2D" parent="Stage/Story"]
 position = Vector2(7905, -56)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Somebody's up here. Listen to him, he's shouting at a crane.", "RENJI: Stay back. This one's mine.")
+lines = PackedStringArray("SAKURA: There's somebody up here. He's shouting at a crane. I think he's winning.", "RENJI: Stay back. This one's mine.")
 y_range = 100.0
 
 [node name="PierTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(9700, 0)
 script = ExtResource("scene")
 mark_id = &"dock19_pier"
-lines = PackedStringArray("SAKURA: Hold one: Aegis cores, experimental, twenty-four.", "RENJI: Hold two.", "SAKURA: Patients. Two hundred and twelve, from the outer wards. Consignee: Archon Cure Clinic, city centre. Returns...", "SAKURA: Returns, none.", "VOLT: The MERIDIAN is already loaded. We cannot board it unseen. The next medical transport leaves tomorrow at twenty-three hundred.", "RENJI: Then tomorrow it carries two more patients.", "VOLT: Three. I will require a very large bed.", "SAKURA: He read it, you know. Ignis. The slate was open at hold two.", "RENJI: ...I know. He always reads it. Then he kicks the door in.")
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura 64 0 idle left", "@cast VOLT volt -76", "@cast KURO kuro -170", "@camera -30 -10 0.7", "SAKURA: Hold one, that's the shield cores. And hold two is...", "RENJI: Read it.", "SAKURA: Patients. Two hundred and twelve, from the outer wards. Going to the Archon Cure Clinic, in the city centre. Returns...", "@wait 0.5", "SAKURA: Returns, none.", "LANTERN (COMM): None. ...Give me a moment, please.", "@wait 0.9", "VOLT: This ship is full, and I cannot get us aboard unseen. The next clinic transport leaves tomorrow night at eleven.", "RENJI: Then it's got two more patients on it.", "VOLT: Three. I will need a very large bed.", "KURO: I will not be wearing a gown.", "SAKURA: He'd read it, you know. Ignis. He had it open at hold two when he threw it at you.", "RENJI: He always reads it. Then he kicks the door in.", "SAKURA: And he went all red! Is he ill? Should somebody check on him?", "VOLT: I have a graph.", "RENJI: Leave him the graph.", "LANTERN (COMM): Come home. Eat, and sleep if you can. Tomorrow you're patients.", "@hero 0", "@camera hero")
 extra_mark = &"wick_father_shipped"
-extra_lines = PackedStringArray("SAKURA: Bed fifty-seven's on here too. Joss Arlen.", "RENJI: Then Wick's letters are coming with us.")
+extra_lines = PackedStringArray("SAKURA: And bed fifty-seven. Joss Arlen. That's Wick's dad, Renji. He's on here.", "RENJI: Then the letters come with us.")
+
+[node name="BackTrucks" type="Node2D" parent="Stage/Story"]
+position = Vector2(120, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("SAKURA: It's so much quieter! They've stopped using this road. That's good, isn't it?", "LANTERN (COMM): It means that they're using another one. But the dockers slept last night, so yes. It's good.")
+
+[node name="BackBowl" type="Node2D" parent="Stage/Story"]
+position = Vector2(1420, 0)
+script = ExtResource("beat")
+return_visit = true
+y_range = 260
+lines = PackedStringArray("SAKURA: There's a soup bowl up on that crane. And a jacket. Who has their dinner up a crane?", "RENJI: Ignis never liked tables.", "SAKURA: It's freezing up there. I'm leaving him my scarf. The spare one! Don't look at me like that.")
+
+[node name="BackNickname" type="Node2D" parent="Stage/Story"]
+position = Vector2(4300, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("KURO (COMM): A docker asked for my name. I said that it was not important. They now call me 'Not Important'.", "SAKURA: They waved at you!", "KURO (COMM): They shouted 'Morning, Not Important.' I have been given a mug.")
+
+[node name="BackNotice" type="Node2D" parent="Stage/Story"]
+position = Vector2(5940, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("VOLT (COMM): There is a second notice under the first. It says 'Do not burn the notice'. It is burnt.", "RENJI: That's him.")
+
+[node name="PierIgnis" type="Node2D" parent="Stage/Story"]
+position = Vector2(9450, 0)
+script = ExtResource("scene")
+mark_id = &"dock19_pier_ignis"
+needs_marks = Array[StringName]([&"centre_broadcast"])
+after_clear = true
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -70", "@cast IGNIS ignis 220 0 crossed", "@camera 110 -10 0.8", "SAKURA: Is that my scarf? In your pocket?", "@act IGNIS idle", "@face IGNIS left", "IGNIS: IT WAS ON MY CRANE! IT'S... EVIDENCE!", "@walk+ RENJI 90 70", "@walk SAKURA 130 80", "SAKURA: It's for you. It's cold up there. I left it for you.", "IGNIS: It... You... I SAW YOUR STUPID BROADCAST!", "IGNIS: Whole city calling you a gang. I nearly put my fist through the screen. Okay, I did put my fist through the screen.", "RENJI: We're all right.", "IGNIS: I didn't ASK if you were all right!", "@wait 0.8", "IGNIS: ...You showed 'em, though. Three years nobody showed 'em. The old man would've, you know. He'd have made tea.", "RENJI: Come and eat.", "IGNIS: I'm not on your team.", "RENJI: It's just soup.", "@wait 0.7", "IGNIS: ...I'll think about it. You call me if it goes bad. You CALL me, Renji. Don't do the thing where you don't.", "@act IGNIS jump_squat", "@wait 0.25", "@leap IGNIS 480 -320 0.8", "@wait 0.4", "SAKURA: He's keeping the scarf.", "RENJI: He's keeping the scarf.", "@hero 90", "@camera hero")
 
 [node name="TallyGate" type="Area2D" parent="Stage/Keepsakes"]
 position = Vector2(1660, -150)
@@ -788,7 +821,7 @@ script = ExtResource("switch")
 mark_id = &"dock19_joss_cab"
 prompt = "SEARCH THE CAB"
 style = "none"
-lines = PackedStringArray("SAKURA: His lamp's here. Still trimmed. He meant to come back for it.", "RENJI: 'If found, return to J. Arlen, or to Wick, who will argue.'")
+lines = PackedStringArray("SAKURA: His lamp's bracket is here, all polished. No lamp, though. And there's a note.", "RENJI: 'If found, return to J. Arlen. Or to Wick, who will argue about it.'")
 
 [node name="Exits" type="Node2D" parent="Stage"]
 
@@ -799,7 +832,7 @@ ward = &"city_centre"
 arrive_at = "Stage/Exits/TruckRoad"
 sign = "CITY CENTRE"
 prompt = "TRUCK ROAD TO THE CITY CENTRE"
-shut_lines = PackedStringArray("SAKURA: The trucks go that way. We don't, yet. Not without the manifest.")
+shut_lines = PackedStringArray("SAKURA: That's the way the trucks go. Can we just follow... no. Manifest first. I know.")
 size = Vector2(40, 56)
 needs_cleared = Array[StringName]([&"dock19"])
 
@@ -810,7 +843,7 @@ ward = &"ward7"
 arrive_at = "Areas/FreightCanyon/Stage/Exits/FreightGate"
 sign = "WARD-7"
 prompt = "FREIGHT GATE TO WARD-7"
-shut_lines = PackedStringArray("RENJI: The other side of the Ward-7 freight gate. Welded on this side.")
+shut_lines = PackedStringArray("RENJI: Other side of the Ward-7 freight gate. The weld's on this side.")
 size = Vector2(40, 56)
 needs = Array[StringName]([&"dock19_freight_gate"])
 
@@ -818,7 +851,7 @@ needs = Array[StringName]([&"dock19_freight_gate"])
 position = Vector2(245, 0)
 script = ExtResource("switch")
 mark_id = &"dock19_freight_gate"
-lines = PackedStringArray("RENJI: Stand back.", "SAKURA: That's one way to open a door.", "RENJI: It's how it was closed.")
+lines = PackedStringArray("RENJI: Stand back.", "SAKURA: Can I do the next one? Is there a next one?", "RENJI: No.")
 style = "none"
 prompt = "CUT THE WELD"
 size = Vector2(36, 56)

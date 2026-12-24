@@ -15,6 +15,8 @@ extends Control
 
 const GROUP := &"story_caption"
 const BOX := Rect2(96, 240, 448, 62)
+## In a cutscene the box sits lower, so it doesn't cover anyone's feet.
+const SCENE_Y := 264.0
 const FACE := Rect2(5, 6, 50, 50)
 const TEXT_X := 64.0
 const TEXT_W := BOX.size.x - TEXT_X - 10.0
@@ -235,7 +237,7 @@ func _draw() -> void:
 	var a := clampf(minf(_age, _left) * 7.0, 0.0, 1.0)
 	var col := color_of(_speaker)
 	var edge := COMM if _comm else col
-	var box := Rect2(BOX.position + Vector2(0, (1.0 - a) * 6.0), BOX.size)
+	var box := Rect2(Vector2(BOX.position.x, (SCENE_Y if _held else BOX.position.y) + (1.0 - a) * 6.0), BOX.size)
 	draw_rect(box.grow(2.0), Color(0.0, 0.0, 0.0, 0.5 * a))
 	draw_rect(box, Color(0.035, 0.025, 0.075, 0.94 * a))
 	draw_rect(Rect2(box.position, Vector2(box.size.x, 2)), Color(edge, a))
