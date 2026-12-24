@@ -20,10 +20,13 @@ func _ready() -> void:
 
 
 func snap(what: String) -> void:
+	RenderingServer.render_loop_enabled = true  # off in between: only the shots are drawn
+	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	img.save_png("%s/%s_%02d_%s.png" % [out_dir, stage, shot, what])
 	shot += 1
+	RenderingServer.render_loop_enabled = false
 
 
 func wait(n: int) -> void:

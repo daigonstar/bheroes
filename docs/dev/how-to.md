@@ -35,7 +35,7 @@ Open `data/heroes/renji.tres` in the inspector.
 
 Constants shared by every hero are at the top of
 `scripts/heroes/hero_controller.gd`: `COYOTE_TIME`, `JUMP_BUFFER`,
-`DASH_COOLDOWN`, `DODGE_TIME`, `DODGE_SPEED`, `PARRY_WINDOW`,
+`DASH_COOLDOWN`, `DODGE_TIME`, `PERFECT_DODGE`, `PARRY_WINDOW`,
 `COUNTER_WINDOW`, `HARD_LANDING_SPEED`, and the `EMBER_*` meter values. The
 short-hop strength is the `0.45` in `_state_move`.
 

@@ -229,9 +229,10 @@ inside the stage. Quests, collectables and the marks that join them live in
 A stage's boss is a `StageBoss` (`scripts/enemies/stage_boss.gd`) placed under
 the stage's root; the level finds it by itself. `StageBoss` owns the trigger,
 the walls, the camera lock, the boss bar and starting over. Each fight extends
-it and fills in `_begin_fight()` and `_clear_fight()`: `archon_escort.gd` for
-Cinder Ward, `relay_captain_fight.gd` for Ward-7. The boss itself is a normal
-`Enemy`.
+it and fills in `_begin_fight()`, `_entrance()`, `_open_fight()` and
+`_clear_fight()`: `archon_escort.gd` for Cinder Ward, `relay_captain_fight.gd`
+for Ward-7. The boss itself is a `BossBody`, an `Enemy` with poise. See
+[boss-fights.md](boss-fights.md).
 
 ### 3D behind 2D
 

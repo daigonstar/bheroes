@@ -171,7 +171,7 @@ func _draw() -> void:
 				var lamp := at + Vector2(x + gap, -64)
 				for k in 4:
 					var spread := 26.0 + k * 20.0
-					draw_colored_polygon(PackedVector2Array([lamp, lamp + Vector2(-260, -spread), lamp + Vector2(-260, spread)]), Color(WARM, 0.045 * fade))
+					draw_colored_polygon(PackedVector2Array([lamp, lamp + Vector2(-260, -spread), lamp + Vector2(-260, spread)]), Color(WARM, 0.085 * fade))
 				draw_circle(lamp, 9.0, Color(WARM, 0.35 * fade))
 				draw_circle(lamp, 4.0, Color(1, 1, 1, 0.8 * minf(fade, 1.0)))
 		Kind.BELL:
