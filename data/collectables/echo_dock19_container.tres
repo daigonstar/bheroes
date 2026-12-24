@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_dock19_container"
+title = "Eleven Holes"
+ward = &"dock19"
+kind = 0
+set_name = "Echo Shards"
+body = "Someone drilling, slowly, from the inside. \"That's one each to breathe through. This one's to see the stars.\""
+behind = &"plasma_beam"
+color = Color(0.56, 0.9, 1, 1)

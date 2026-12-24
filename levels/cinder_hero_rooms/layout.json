@@ -1,0 +1,39 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"loft_left","kind":"loft_wall","x":-64,"y":-760,"w":64,"h":960},
+    {"id":"loft_right","kind":"loft_wall","x":800,"y":-760,"w":64,"h":960},
+    {"id":"loft_floor","kind":"loft_floor","x":0,"y":0,"w":800,"h":200},
+    {"id":"loft_ceiling","kind":"loft_ceiling","x":0,"y":-760,"w":800,"h":140},
+    {"id":"loft_step_1","kind":"loft_shelf","x":250,"y":-110,"w":140,"h":8,"one_way":true},
+    {"id":"loft_step_2","kind":"loft_shelf","x":420,"y":-220,"w":140,"h":8,"one_way":true},
+    {"id":"loft_step_3","kind":"loft_shelf","x":250,"y":-330,"w":140,"h":8,"one_way":true},
+    {"id":"loft_step_4","kind":"loft_shelf","x":420,"y":-440,"w":140,"h":8,"one_way":true},
+    {"id":"lockup_left","kind":"lockup_wall","x":1136,"y":-420,"w":64,"h":620},
+    {"id":"lockup_right","kind":"lockup_wall","x":2000,"y":-420,"w":64,"h":620},
+    {"id":"lockup_floor","kind":"lockup_floor","x":1200,"y":0,"w":800,"h":200},
+    {"id":"lockup_ceiling","kind":"lockup_ceiling","x":1200,"y":-420,"w":800,"h":140},
+    {"id":"lockup_crate","kind":"lockup_crate","x":1500,"y":-48,"w":100,"h":48},
+    {"id":"lockup_shelf_2","kind":"lockup_shelf","x":1650,"y":-102,"w":140,"h":8,"one_way":true},
+    {"id":"signal_left","kind":"signal_wall","x":2336,"y":-420,"w":64,"h":620},
+    {"id":"signal_right","kind":"signal_wall","x":3200,"y":-420,"w":64,"h":620},
+    {"id":"signal_floor","kind":"signal_floor","x":2400,"y":0,"w":800,"h":200},
+    {"id":"signal_ceiling","kind":"signal_ceiling","x":2400,"y":-420,"w":800,"h":140},
+    {"id":"signal_crate","kind":"signal_crate","x":2700,"y":-48,"w":100,"h":48},
+    {"id":"signal_shelf_2","kind":"signal_shelf","x":2850,"y":-102,"w":140,"h":8,"one_way":true}
+  ],
+  "checkpoints": [],
+  "zones": [],
+  "doors": [
+    {"id":"loft_door","x":110,"y":0,"style":"door","label":"BACK TO THE STREET","inside":true},
+    {"id":"lockup_door","x":1310,"y":0,"style":"door","label":"BACK TO THE YARD","inside":true},
+    {"id":"signal_door","x":2510,"y":0,"style":"door","label":"BACK TO THE TUNNEL","inside":true}
+  ],
+  "side_areas": [
+    {"id":"loft","x":0,"y":-620,"w":800,"h":720},
+    {"id":"lockup","x":1200,"y":-280,"w":800,"h":380},
+    {"id":"signal","x":2400,"y":-280,"w":800,"h":380}
+  ]
+}

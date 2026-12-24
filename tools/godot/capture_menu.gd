@@ -30,6 +30,8 @@ func _run() -> void:
 		Party.discover_lore(id)
 	for id: StringName in Party.collectables:
 		Party.mark(id)
+	for gate in HeroGateData.all():
+		Party.mark(HeroGateData.seen_mark(gate.id))
 	for id: StringName in Party.quests:
 		Party.start_quest(id)
 	for id: StringName in Party.consumables:
@@ -65,6 +67,13 @@ func _run() -> void:
 	await snap("7_key_items")
 	menu.show_page(menu.quest_log)
 	await snap("8_quests")
+	var rows: Array[Dictionary] = menu.quest_log.rows()
+	for i in rows.size():  # the first ward's ways in, for heroes to come back to
+		if rows[i].has("gates"):
+			menu.quest_log.index = i
+			break
+	menu.quest_log.queue_redraw()
+	await snap("8b_ways_in")
 	menu.show_page(menu.lore)
 	await snap("9_lore")
 	menu.show_page(menu.system)

@@ -202,7 +202,7 @@ def cinder_stack(b, w):
                tuple(v * k for v in SOOT_LT), "tex_brick")
         for z in (24.6, 29.6, 34.6, 39.6):
             b.hull([(xa, ya - 0.1, z), (xb, yb - 0.1, z), (xb, yb, z), (xa, ya, z), (xa, ya - 0.1, z + 0.35), (xb, yb - 0.1, z + 0.35), (xb, yb, z + 0.35), (xa, ya, z + 0.35)], C["steel_dk"], "tex_metal")
-    strip(b, "ladder_long", 24.5, 25.5, z0, z1, 3.8, scale=depth_scale(3.8))
+    strip(b, "ladder_long", 28.0, 29.0, z0, z1, 3.4, scale=depth_scale(3.4))
     for x, z, c in ((19.0, 24.6, EMBER), (28.6, 26.6, "ffb070"), (32.0, 29.6, EMBER), (20.0, 31.0, COOL), (26.0, 33.0, "ffb070"), (19.5, 37.0, "ffb070"), (29.5, 39.6, COOL), (23.0, 41.4, COOL)):
         wall_lamp(b, x, z, 3.6, c, 1.5)
     # outside it: the city, a long way down

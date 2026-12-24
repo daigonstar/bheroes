@@ -98,6 +98,13 @@ So you don't build a ledge nobody can reach:
 A grid helps: turn it on under **View → Grid**, and set its step (8 or 16 px
 works well) with **Configure Snap** in the **⋮** menu next to the snap buttons.
 
+## How low can a platform hang?
+
+Heroes are 72 px tall. Put awnings and catwalks at least **100 px** above the
+floor so nobody walks through them head first, and a crate about 50 px tall
+beside them as the first step up. `tests/cinder_ward_test.tscn` names anything in
+Cinder Ward that hangs too low or cuts into another platform.
+
 ## Checkpoints
 
 Each yellow flag under `Stage/Checkpoints` is a respawn point.
@@ -275,7 +282,8 @@ What follows your edits when you rebuild:
   zone they're built in that zone's style.
 - **Kind** picks the shape: `street`, `wall`, `awning`, `ac`, `balcony`,
   `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`,
-  `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain
+  `tunnel_floor`, `ceiling`, `van`, `rooftop`, `plinth` (a solid raised floor),
+  `bench` (a low ledge drawn as machinery behind the hero). Anything else becomes a plain
   concrete block.
 - **The relay** mast moves with the `Relay` node.
 

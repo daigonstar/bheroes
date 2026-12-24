@@ -9,10 +9,10 @@ const LAYOUT := "res://levels/cinder_heights/layout.json"
 const STACK := ["StackHall", "StackCrate", "StackWalk1", "StackWalk2", "StackWalk3", "*FurnaceHoist", "StackWalk4", "StackWalk5",
 	"StackWalk6", "StackWalk7", "StackWalk8", "StackWalk9", "StackWalk10", "ChimneyFloor", "FlueRung1", "FlueRung2", "FlueRung3",
 	"FlueRung4", "*FlueHoist", "FlueRung5", "FlueRung6", "FlueRung7", "FlueRung8", "FlueRung9", "FlueRung10", "StackCrown"]
-const KILN := ["KilnStreet", "KilnStep1", "KilnStep2", "KilnStep3", "KilnStep4", "KilnStep5", "KilnStep6", "*CradleEast", "KilnStep7",
+const KILN := ["KilnStreet", "KilnCrate", "KilnStep1", "KilnStep2", "KilnStep3", "KilnStep4", "KilnStep5", "KilnStep6", "*CradleEast", "KilnStep7",
 	"KilnStep8", "KilnStep9", "KilnStep10", "KilnStep11", "KilnStep12", "KilnStep13", "KilnStep14", "*CradleAcross", "KilnStep15",
 	"KilnStep16", "KilnStep17", "KilnStep18", "KilnStep19", "KilnStep20", "KilnStep21", "*CradleWest", "KilnRoofBridge", "KilnRoofRight"]
-const SHORT := [["StackCrown", "CrownLeft"], ["StackCrown", "CrownRight"], ["*CradleWest", "KilnRoofLeft"], ["SumpFloor", "SumpCrate"], ["SumpCrate", "SumpPipe"]]
+const SHORT := [["StackCrown", "CrownLeft"], ["FlueRung10", "StackCrownEast"], ["StackCrownEast", "CrownRight"], ["*CradleWest", "KilnRoofLeft"], ["SumpFloor", "SumpCrate"], ["SumpCrate", "SumpPipe"]]
 ## Drops: walk off at x, land on the next.
 const DOWN := [["Drain1", 805.0, "Drain2"], ["Drain2", 1600.0, "Drain2Step"], ["Drain2Step", 1740.0, "Drain3"], ["Drain3", 230.0, "Drain3Step"],
 	["Drain3Step", 380.0, "Drain4"], ["Drain4", 1540.0, "Drain4Step"], ["Drain4Step", 1700.0, "Drain5"], ["Drain5", 400.0, "Drain5Step1"],
@@ -219,7 +219,7 @@ func _run() -> void:
 			hero.global_position = find.global_position
 			hero.velocity = Vector2.ZERO
 			await frames(4)
-	check(Party.collectable_count(&"cinder_ward") == Vector2i(6, 16), "all six postcards found")
+	check(Party.collectable_count(&"cinder_ward") == Vector2i(6, 18), "all six postcards found")
 	giver("WickQuest").use()
 	check(Party.quests_done.has(&"bottle_post") and Party.owned.has(&"harbour_glass"), "Wick hands over the letters")
 	for id: StringName in [&"post_12", &"post_23", &"post_31"]:

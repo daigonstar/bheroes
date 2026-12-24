@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/3d/metro/metro_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/metro/flooded_metro.gd" id="level"]
@@ -41,6 +41,9 @@
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="caption"]
 [ext_resource type="Script" path="res://scripts/ui/equip_menu.gd" id="menu"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://scenes/areas/metro_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_grey_tall.png" id="pic_door_grey_tall"]
 
 [sub_resource type="Environment" id="Environment_metro"]
 background_mode = 1
@@ -567,6 +570,25 @@ label = "MERIDIAN HALT"
 style = "door"
 opens_from_other_side = &"metro_halt_stair"
 
+[node name="VestryGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2430, 120)
+script = ExtResource("hero_door")
+gate_id = &"metro_vestry"
+seal = "grate"
+look = PackedStringArray("SAKURA: Candles, behind a grate. Hello?", "RENJI: Only smoke's getting through that.")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/VestryDoor")
+label = "THE QUIET VESTRY"
+
+[node name="RackGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(10140, -16)
+script = ExtResource("hero_door")
+gate_id = &"metro_rack"
+seal = "welded"
+look = PackedStringArray("SAKURA: It's humming. The door is humming.", "RENJI: Welded. We'd need something that cuts.")
+door_picture = ExtResource("pic_door_grey_tall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/RackDoor")
+label = "SUB-LEVEL FIVE"
+
 [node name="Exits" type="Node2D" parent="Stage"]
 
 [node name="CinderTunnel" type="Area2D" parent="Stage/Exits"]
@@ -865,6 +887,9 @@ position = Vector2(0, 7500)
 
 [node name="MeridianHalt" parent="Areas" instance=ExtResource("area_halt")]
 position = Vector2(0, 9500)
+
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 11500)
 
 [node name="Enemies" type="Node2D" parent="."]
 

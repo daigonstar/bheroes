@@ -806,15 +806,21 @@ func quest_count(ward: StringName) -> Vector2i:
 ## mission clear panel. Quest memories aren't counted: the quests are.
 func collectable_count(ward: StringName) -> Vector2i:
 	var all := collectables.values().filter(func(c: CollectableData) -> bool:
-		return c.ward == ward and c.kind != CollectableData.Kind.MEMORY)
+		return c.ward == ward and c.kind != CollectableData.Kind.MEMORY and _counts(c))
 	return Vector2i(all.filter(func(c: CollectableData) -> bool: return keepsakes.has(c.id)).size(), all.size())
 
 
 ## One set of keepsakes in a ward, such as the dojo's name tags: (found, all).
 func set_count(set_name: String, ward: StringName) -> Vector2i:
 	var all := collectables.values().filter(func(c: CollectableData) -> bool:
-		return c.set_name == set_name and c.ward == ward and c.kind != CollectableData.Kind.MEMORY)
+		return c.set_name == set_name and c.ward == ward and c.kind != CollectableData.Kind.MEMORY and _counts(c))
 	return Vector2i(all.filter(func(c: CollectableData) -> bool: return keepsakes.has(c.id)).size(), all.size())
+
+
+## Whether a collectable is in the totals: not while only a hero who isn't in
+## the game yet could reach it.
+func _counts(c: CollectableData) -> bool:
+	return keepsakes.has(c.id) or HeroGateData.possible(c.behind)
 
 
 func ember_cores() -> int:

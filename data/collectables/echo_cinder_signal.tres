@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_cinder_signal"
+title = "Hold It Green"
+ward = &"cinder_ward"
+kind = 0
+set_name = "Echo Shards"
+body = "\"There are people still on the stairs.\" Somebody says the train has to leave. The signal stays green."
+behind = &"plasma_beam"
+color = Color(0.56, 0.9, 1, 1)

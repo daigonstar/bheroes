@@ -1,0 +1,196 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/hero_rooms/metro_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/choir_zealot.tscn" id="choir_zealot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+
+[node name="MetroHeroRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/metro_hero_rooms/layout.json"
+blender_script = "res://tools/blender/build_hero_rooms.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="VestryLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "vestry_wall"
+
+[node name="VestryRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "vestry_wall"
+
+[node name="VestryFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "vestry_floor"
+
+[node name="VestryCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "vestry_ceiling"
+
+[node name="VestryCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(300, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "vestry_crate"
+
+[node name="VestryShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(450, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "vestry_shelf"
+
+[node name="Vestry" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -280)
+script = ExtResource("area")
+title = "THE QUIET VESTRY"
+subtitle = "Before the masks"
+size = Vector2(800, 380)
+ambient = Color(0.64, 0.56, 0.72, 1)
+rain = false
+
+[node name="VestryDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/VestryGate")
+label = "BACK TO THE PLATFORM"
+inside_building = true
+
+[node name="VestryLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(230, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("KURO: Drinking songs. Lullabies. Something about a goat.", "SAKURA: So they used to just... sing?", "KURO: Most things start as just something.")
+prompt = "THE SONG SHEETS"
+
+[node name="VestryShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(540, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_metro_vestry"
+
+[node name="VestryGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(730, 0)
+item_id = &"practice_mask"
+
+[node name="VestryCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(520, 0)
+item_id = &"loom_filament"
+amount = 3
+mark_id = &"cache_metro_vestry"
+
+[node name="VestryGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("choir_zealot")]
+position = Vector2(600, 0)
+
+[node name="RackLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1136, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "rack_wall"
+
+[node name="RackRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "rack_wall"
+
+[node name="RackFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "rack_floor"
+
+[node name="RackCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "rack_ceiling"
+
+[node name="RackCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "rack_crate"
+
+[node name="RackShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1650, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "rack_shelf"
+
+[node name="Rack" type="Node2D" parent="Stage/Areas"]
+position = Vector2(1200, -280)
+script = ExtResource("area")
+title = "SUB-LEVEL FIVE"
+subtitle = "Not on the lift panel"
+size = Vector2(800, 380)
+ambient = Color(0.5, 0.58, 0.76, 1)
+rain = false
+
+[node name="RackDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1310, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/RackGate")
+label = "BACK TO THE LOBBY"
+inside_building = true
+
+[node name="RackLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1430, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("VOLT: These units have been running unattended. They are 0.3 degrees above the room.", "SAKURA: Is that bad?", "VOLT: It is body-shaped. I would like to leave now.")
+prompt = "THE RACKS"
+
+[node name="RackShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1740, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_metro_rack"
+
+[node name="RackGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1930, 0)
+item_id = &"cold_core"
+
+[node name="RackCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"loom_filament"
+amount = 4
+mark_id = &"cache_metro_rack"
+
+[node name="RackGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1820, -90)
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.85
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19")

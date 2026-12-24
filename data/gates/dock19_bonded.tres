@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroGateData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/hero_gate_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dock19_bonded"
+ward = &"dock19"
+title = "The bonded store"
+place = "The harbour gate"
+hint = "Customs lasers across a strongroom door. Whoever has the key left with the ship."
+needs = &"smoke_vanish"

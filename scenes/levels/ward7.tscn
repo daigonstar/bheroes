@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -40,6 +40,11 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/areas/ward7_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_vault_tall.png" id="pic_door_vault_tall"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
 
 [sub_resource type="Environment" id="Environment_ward7"]
 background_mode = 2
@@ -658,6 +663,7 @@ damage = 12
 [node name="PenLasers" type="Node2D" parent="Stage/Hazards"]
 position = Vector2(7724, 40)
 script = ExtResource("laser")
+gate_id = &"ward7_pen"
 width = 20.0
 height = 100.0
 idle_time = 1.5
@@ -768,6 +774,16 @@ target_path = NodePath("../../../Areas/OathHall/Stage/Doors/RoofStairs")
 label = "DOWN TO THE OATH HALL"
 style = "hatch"
 
+[node name="RackGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(8170, 200)
+script = ExtResource("hero_door")
+gate_id = &"ward7_rack"
+seal = "welded"
+look = PackedStringArray("SAKURA: Welded. From the outside.", "RENJI: Then they didn't mean to come back for it.")
+door_picture = ExtResource("pic_door_vault_tall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/RackDoor")
+label = "THE FITTING ROOM"
+
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreCrewTag" type="Area2D" parent="Stage/Lore"]
@@ -845,6 +861,36 @@ shut_lines = PackedStringArray("SAKURA: Home's that way. We can't go back yet.")
 size = Vector2(40, 56)
 needs_cleared = Array[StringName]([&"cinder_ward"])
 
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="SecretStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2760, -108)
+script = ExtResource("star")
+
+[node name="SecretStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2890, -162)
+script = ExtResource("star")
+
+[node name="SecretStar3" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2760, -216)
+script = ExtResource("star")
+
+[node name="SecretStar4" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2620, -270)
+script = ExtResource("star")
+
+[node name="Secrets" type="Node2D" parent="Stage"]
+
+[node name="EchoStars" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(2675, -270)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward7_stars"
+
+[node name="EchoPen" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(7845, 40)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward7_pen"
+
 [node name="Decor" type="Node2D" parent="."]
 
 [node name="Areas" type="Node2D" parent="."]
@@ -860,6 +906,9 @@ position = Vector2(0, 7000)
 
 [node name="OathHall" parent="Areas" instance=ExtResource("area_ward7_oath_hall")]
 position = Vector2(0, 9000)
+
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 11000)
 
 [node name="Enemies" type="Node2D" parent="."]
 

@@ -1,0 +1,196 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/hero_rooms/centre_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+
+[node name="CentreHeroRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_hero_rooms/layout.json"
+blender_script = "res://tools/blender/build_hero_rooms.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="VaultLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "vault_wall"
+
+[node name="VaultRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "vault_wall"
+
+[node name="VaultFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "vault_floor"
+
+[node name="VaultCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "vault_ceiling"
+
+[node name="VaultCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(300, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "vault_crate"
+
+[node name="VaultShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(450, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "vault_shelf"
+
+[node name="Vault" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -280)
+script = ExtResource("area")
+title = "THE VAULT"
+subtitle = "By invitation"
+size = Vector2(800, 380)
+ambient = Color(0.78, 0.68, 0.6, 1)
+rain = false
+
+[node name="VaultDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../NightMarket/Stage/Doors/VaultDoor")
+label = "BACK TO THE MARKET"
+inside_building = true
+
+[node name="VaultLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(230, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("KURO: First kisses. Summers. A whole page of grandmothers.", "SAKURA: People sold these?", "KURO: It says 'acquired'.")
+prompt = "THE CATALOGUE"
+
+[node name="VaultShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(540, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_centre_vault"
+
+[node name="VaultGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(730, 0)
+item_id = &"lot_forty"
+
+[node name="VaultCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(520, 0)
+item_id = &"aegis_glass"
+amount = 4
+mark_id = &"cache_centre_vault"
+
+[node name="VaultGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(690, 0)
+
+[node name="VaultGuard2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(560, 0)
+
+[node name="PumphouseLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1136, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "pumphouse_wall"
+
+[node name="PumphouseRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "pumphouse_wall"
+
+[node name="PumphouseFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "pumphouse_floor"
+
+[node name="PumphouseCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "pumphouse_ceiling"
+
+[node name="PumphouseCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "pumphouse_crate"
+
+[node name="PumphouseShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1650, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "pumphouse_shelf"
+
+[node name="Pumphouse" type="Node2D" parent="Stage/Areas"]
+position = Vector2(1200, -280)
+script = ExtResource("area")
+title = "THE PUMP HOUSE"
+subtitle = "Sealed by order"
+size = Vector2(800, 380)
+ambient = Color(0.54, 0.62, 0.72, 1)
+rain = false
+
+[node name="PumphouseDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1310, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../BuriedRiver/Stage/Doors/PumpHouseDoor")
+label = "BACK TO THE RIVER"
+inside_building = true
+
+[node name="PumphouseLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1430, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("SAKURA: Scratches. On this side of the door.", "VOLT: The room has a second exit, a pipe 0.6 metres wide. The dust in it has been disturbed, outward.", "SAKURA: Outward's good. Outward I like.")
+prompt = "THE SCRATCHES"
+
+[node name="PumphouseShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1740, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_centre_pumphouse"
+
+[node name="PumphouseGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1930, 0)
+item_id = &"welders_mask"
+
+[node name="PumphouseCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"loom_filament"
+amount = 4
+mark_id = &"cache_centre_pumphouse"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.85
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")
