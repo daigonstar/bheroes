@@ -172,6 +172,32 @@ func check_buttons() -> void:
 	await close_stage(level)
 
 
+func check_cutscene() -> void:
+	print("During a cutscene")
+	Party.start_over()
+	StoryScene.openings = true
+	var level := await open_stage("res://scenes/levels/cinder_ward.tscn")
+	StoryScene.openings = false
+	await frames(30)
+	var map := get_tree().get_first_node_in_group(WardMap.GROUP) as WardMap
+	check(StoryScene.showing, "a new game opens on a scene")
+	await press(&"map")
+	check(not map.is_open and not get_tree().paused, "Select doesn't open the map over it")
+	check(level.atlas.found() == 0, "and what its camera shows isn't put on the map")
+	await press(&"pause")
+	for i in 300:
+		if not StoryScene.showing:
+			break
+		await frames(1)
+	await frames(10)
+	check(not StoryScene.showing and level.atlas.found() == 1, "the map starts once it's over")
+	await press(&"map")
+	check(map.is_open, "and Select opens it again")
+	map.close()
+	await frames(4)
+	await close_stage(level)
+
+
 func check_bunker() -> void:
 	print("In the bunker")
 	var hub: SafehouseHub = load(Saves.HUB_SCENE).instantiate()
@@ -189,10 +215,12 @@ func _run() -> void:
 	Saves.dir = DIR
 	Saves.slot = 0
 	var shown := Settings.minimap
+	StoryScene.openings = false
 	check_cells()
 	for mission in MissionData.all():
 		await check_ward(mission)
 	await check_buttons()
+	await check_cutscene()
 	await check_bunker()
 	Settings.minimap = shown
 	Sfx.stop_all()

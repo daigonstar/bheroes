@@ -353,10 +353,10 @@ size = Vector2(80, 10)
 position = Vector2(330, -860)
 script = ExtResource("giver")
 quest_id = &"metro_low_water"
-offer = PackedStringArray("PELL: You're dry. How are you dry? Never mind. Can you turn a wheel?", "PELL: Three pumps. Two have stopped. If the last one goes, the Concourse floods, and nobody up there knows how close it is.", "RENJI: You didn't tell them.", "PELL: They'd stop sleeping. Get the Choir off my pump floor, then open the valves on the way back up. Lowest first or the pipes burst.")
-remind = PackedStringArray("PELL: Clear the floor. Then the valves, lowest first. Listen for the thump.")
-finish = PackedStringArray("PELL: Hear that? All three. I haven't heard all three since I had hair.", "PELL: Second rung and dropping. There'll be things showing on the Drowned Platform by now.", "PELL: Here. I made it out of the old sluice gate. It held for thirty years, so I trust it.", "RENJI: Tell them upstairs. They'd want to thank you.", "PELL: ...Maybe at supper.")
-after = PackedStringArray("PELL: I told them. There was a cake. I don't know what it was made of and I'm not asking.")
+offer = PackedStringArray("PELL: You're dry. How are you dry? I've not been dry since spring. Not that anybody asks. Can you turn a wheel?", "PELL: Three pumps, and two have packed up. Rubbish pumps. Rubbish wheels. If the third one stops, the Concourse floods.", "RENJI: You haven't told them.", "PELL: They'd stop sleeping. ...And they'd come down here and get in my way. Clear the floor, then the valves, lowest first.")
+remind = PackedStringArray("PELL: Clear the floor. Then the valves, lowest first, or the pipes burst, and guess who has to mop that up.")
+finish = PackedStringArray("PELL: Hear that? All three. I've not heard all three since I had hair.", "PELL: It's dropping. There'll be all sorts showing on the Drowned Platform by now. Mostly rubbish, I expect.", "PELL: Here. I made it out of the old sluice gate. Ugly thing. It held for thirty years.", "RENJI: Tell them upstairs. They'd want to thank you.", "PELL: ...What for? ...Maybe at supper.")
+after = PackedStringArray("PELL: I told them. They made a cake. Horrible cake. I had three bits.")
 
 [node name="Valve1" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1140, -216)
@@ -364,7 +364,7 @@ script = ExtResource("switch")
 mark_id = &"metro_valve_1"
 prompt = "TURN"
 style = "valve"
-lines = PackedStringArray("SAKURA: One. The whole wall just burped.")
+lines = PackedStringArray("SAKURA: One! The whole wall just burped!")
 needs = Array[StringName]([&"metro_pump_clear"])
 not_yet = PackedStringArray("RENJI: They'd only shut it again. Clear the floor first.")
 
@@ -376,7 +376,7 @@ prompt = "TURN"
 style = "valve"
 lines = PackedStringArray("RENJI: Two.")
 needs = Array[StringName]([&"metro_valve_1"])
-not_yet = PackedStringArray("SAKURA: Lowest first, or the pipes burst.")
+not_yet = PackedStringArray("SAKURA: Lowest first, he said! Or the pipes burst!")
 
 [node name="Valve3" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1160, -648)
@@ -384,28 +384,28 @@ script = ExtResource("switch")
 mark_id = &"metro_valve_3"
 prompt = "TURN"
 style = "valve"
-lines = PackedStringArray("SAKURA: Three! Look at the water. It's going down.")
+lines = PackedStringArray("SAKURA: Three! Look at the water! It's going down, it's really going down!")
 needs = Array[StringName]([&"metro_valve_2"])
-not_yet = PackedStringArray("SAKURA: Lowest first, or the pipes burst.")
+not_yet = PackedStringArray("SAKURA: Lowest first, he said! Or the pipes burst!")
 
 [node name="StarPumps" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1600, -756)
 script = ExtResource("starmark")
 mark_id = &"metro_star_pumps"
 prompt = "READ THE STARS"
-lines = PackedStringArray("RENJI: Four lines and a hook. I've seen that one. There was a hole in our roof.")
+lines = PackedStringArray("RENJI: Four lines and a hook. I know that one. Used to see it from my bed.")
 
 [node name="Arrive" type="Node2D" parent="Stage/Story"]
 position = Vector2(200, -860)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: That's a long way down.", "RENJI: Water's a long way up.")
+lines = PackedStringArray("SAKURA: That's a long way down.", "RENJI: Hold the rail. It's wet.")
 y_range = 60.0
 x_range = 200.0
 
 [node name="Drain" type="Node2D" parent="Stage/Story"]
 position = Vector2(1480, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Somewhere past that grating there's a waterfall.", "VOLT: The Sector 9 aqueduct. The hatch opens from the far side only.")
+lines = PackedStringArray("SAKURA: There's a waterfall somewhere behind that grating! I can hear it!", "VOLT (COMM): It is the Sector 9 aqueduct. The hatch opens from the far side. I would also like to see the waterfall.")
 y_range = 100.0
 x_range = 200.0
 

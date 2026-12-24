@@ -85,7 +85,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if not is_open:
-		if Input.is_action_just_pressed(&"map") and not get_tree().paused:
+		if Input.is_action_just_pressed(&"map") and not get_tree().paused and not _in_scene():
 			open()
 		return
 	_time += delta
@@ -103,6 +103,12 @@ func _process(delta: float) -> void:
 	_paper.queue_redraw()
 	_signs.queue_redraw()
 	_frame.queue_redraw()
+
+
+## Cutscenes and memories switch the pause menu off while they play. The map
+## stays shut for them too.
+func _in_scene() -> bool:
+	return _menu != null and _menu.process_mode == Node.PROCESS_MODE_DISABLED
 
 
 func open() -> void:

@@ -21,6 +21,8 @@ var needs_elsewhere := {}  # a quest step that's done in another ward -> its que
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -230,7 +232,7 @@ func _run() -> void:
 		if Party.get_lore(id) == null:
 			check(false, "lore entry %s has its text" % id)
 	for id: StringName in Party.items:
-		if not items_placed.has(id) and not Party.STARTING_ITEMS.has(id) and not NOT_PLACED_YET.has(id):
+		if not items_placed.has(id) and not Party.STARTING_ITEMS.has(id) and not Party.JOINING_ITEMS.values().has(id) and not NOT_PLACED_YET.has(id):
 			check(false, "%s can be found somewhere" % id)
 	for id: StringName in items_placed:
 		if Party.get_item(id) == null and Party.get_consumable(id) == null and Party.get_material(id) == null:

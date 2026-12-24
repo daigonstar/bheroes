@@ -14,6 +14,8 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -225,7 +227,7 @@ func _run() -> void:
 	menu.close()
 	await get_tree().process_frame
 	await frames(3)
-	Party.reset()
+	Party.start_over()
 	check(Party.keepsakes.is_empty() and Party.quests_done.is_empty() and Party.quests_active.is_empty(), "a new game forgets it all")
 
 	print("%d failure(s)" % failures.size())

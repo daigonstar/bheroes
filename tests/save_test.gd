@@ -61,6 +61,9 @@ func write(slot: int, text: String, ending := "") -> void:
 ## A party that has done everything there is.
 func fill_party() -> void:
 	Party.start_over()
+	Party.join(&"sakura")
+	Party.mark(&"kuro_joined")
+	Party.mark(&"volt_joined")
 	for id: StringName in Party.items:
 		Party.give(id, false)
 	for id: StringName in Party.lore_items:
@@ -144,11 +147,12 @@ func check_files() -> void:
 	print("Saves and updates")
 	# What an update can do to an old save: things added since, things gone since.
 	write(2, JSON.stringify({"version": 1, "party": {"owned": ["stormfang", "sword_from_the_future"], "quests_active": ["quest_from_the_future"],
-		"supplies": {"ember_tonic": 1, "pill_from_the_future": 3}, "unlocked": ["renji", "someone_new"]}, "place": {"place": "ward_from_the_future", "checkpoint": "X"}}))
+		"supplies": {"ember_tonic": 1, "pill_from_the_future": 3}, "unlocked": ["renji", "sakura", "someone_new"]}, "place": {"place": "ward_from_the_future", "checkpoint": "X"}}))
 	check(Saves.load_game(2) == Saves.HUB_SCENE, "a ward that isn't here leads to the bunker")
 	check(Party.owned.has(&"stormfang") and not Party.owned.has(&"sword_from_the_future"), "unknown items stay out of the menus")
 	check(Party.owned.has(&"kurogane_blade") and Party.unlocked.has(&"sakura"), "starting gear and heroes added since are there")
 	check(Party.lore_found.is_empty() and Party.credits == 0, "lists the save never had start empty")
+	check(Party.has_mark(&"sakura_joined") and not Party.has_mark(&"kuro_joined"), "whoever was playable has joined, as far as the story goes")
 	Saves.save_now()
 	var text := FileAccess.get_file_as_string(Saves.path_of(2))
 	check(["sword", "quest", "pill"].all(func(s: String) -> bool: return text.contains(s + "_from_the_future")), "and what this version doesn't know is kept for one that does")

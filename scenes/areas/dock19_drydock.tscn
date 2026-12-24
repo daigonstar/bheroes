@@ -385,10 +385,10 @@ collectable_id = &"dock19_core_bridge"
 position = Vector2(210, -620)
 script = ExtResource("giver")
 quest_id = &"dock19_hull_names"
-offer = PackedStringArray("SEFA: That's the Glad Tiding. Thirty of us built her for the ferry run.", "SEFA: Archon bought her for a hospital ship, so they said. Then their loaders pulled our names off her for scrap.", "SEFA: Four plates. They'll have dropped them all over the scaffold. And if you should trip over those loaders while you're down there...")
-remind = PackedStringArray("SEFA: Four brass plates, and those loaders off my floor.")
-finish = PackedStringArray("SEFA: Bram, Inga, Joss, and me. All four.", "SAKURA: This one says 'and Wick, who held the bolts'.", "SEFA: She was five. She held them very seriously.", "SEFA: I've something for you. I made it on a bad day, from a good keel.")
-after = PackedStringArray("SEFA: They go on the inside this time. Let them try and scrap that.")
+offer = PackedStringArray("SEFA: You! Hands out of your pockets! That's the Glad Tiding, and thirty of us built her for the ferry run!", "SEFA: Archon bought her for a 'hospital ship'. Then their loaders ripped our names off her. For SCRAP.", "SEFA: Four brass plates, dropped all over my scaffold. And if you happen to break those loaders, I'll be very cross. I'll be livid.")
+remind = PackedStringArray("SEFA: Four plates! And those loaders are still on my floor! Do I look like I'm paying you to stand there? I'm not paying you!")
+finish = PackedStringArray("SEFA: Bram, Inga, Joss, and me. That's four. Who said you could do a good job?", "SAKURA: This one's got extra on the bottom. 'And Wick, who held the bolts.'", "SEFA: She was five. She held them all day and never dropped one. Best worker I ever had. You tell anyone I said so and I'll have you.", "SEFA: Take this and get out of my yard. It's from a good keel. Don't you dare chip it.")
+after = PackedStringArray("SEFA: They're going on the inside this time. Let's see them scrap that. What are you smiling at? Get off my scaffold!")
 
 [node name="JossLocker" type="Area2D" parent="Stage/Quests"]
 position = Vector2(520, 0)
@@ -397,7 +397,7 @@ mark_id = &"dock19_joss_locker"
 prompt = "OPEN"
 style = "none"
 sound = &"ui_accept"
-lines = PackedStringArray("SAKURA: 'J. ARLEN'. Boots, a flask, and a drawing of two people holding one lantern.", "RENJI: There's a gap on the shelf. The lamp's gone with him, or somebody has it.")
+lines = PackedStringArray("SAKURA: 'J. Arlen.' Boots, a flask, and a drawing. It's two people holding one lamp. One of them's got enormous hands.", "RENJI: Gap on the shelf. That's where the lamp was.")
 
 [node name="RuyFlask" type="Area2D" parent="Stage/Quests"]
 position = Vector2(300, 0)
@@ -406,13 +406,13 @@ mark_id = &"dock19_flask_dry"
 needs = Array[StringName]([&"dock19_kettle_asked"])
 prompt = "RUY"
 style = "none"
-not_yet = PackedStringArray("RUY: Can't stop. If this pump stops, she floods, and Sefa kills me.")
-lines = PackedStringArray("RUY: Marek's soup? Put it where I can reach. No, closer. You're a saint.")
+not_yet = PackedStringArray("RUY: Can't stop! Can't talk! If this pump stops she floods and Sefa kills me! How are you? No, don't tell me!")
+lines = PackedStringArray("RUY: Marek's soup? Put it down there. Closer. No, closer, I've only got the one foot free! Is it the fish? Don't tell me! It's the fish!")
 
 [node name="Ship" type="Node2D" parent="Stage/Story"]
 position = Vector2(120, -620)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: They were building a ship in the middle of all this?", "RENJI: Finishing one. Slowly, by the look of it.")
+lines = PackedStringArray("SAKURA: They were building a ship? In the middle of all this?", "RENJI: Still are.", "VOLT (COMM): The hull has eleven thousand rivets. Somebody has painted a small face on one of them.")
 x_range = 500.0
 y_range = 100.0
 

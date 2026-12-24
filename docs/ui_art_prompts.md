@@ -133,6 +133,8 @@ For a new hero later, run the same prompt with one row.
 
 ## 3. Dialogue portraits: `portraits_<hero>.png`
 
+**Where they go now:** the dialogue box shows one square face per person, cut from the sprite sheet until there is a drawn one. Crop the first (calm) portrait to a square around the face and save it as `assets/ui/portraits_talk/<name>.png`, for example `renji.png` or `lantern.png`. Most wanted: renji, sakura, lantern, kuro, volt, ignis. The other moods wait until the box can show them.
+
 16:9. Grid 4 x 2. Final 512 x 288 (cells 128 x 144, busts about 112 x 128).
 One sheet per character: `portraits_renji.png`, `portraits_sakura.png`, and
 later `portraits_escort_sergeant.png` and the rest. Attach that character's

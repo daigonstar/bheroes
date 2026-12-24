@@ -216,7 +216,7 @@ label = "THE PUMP HOUSE"
 [node name="River" type="Node2D" parent="Stage/Story"]
 position = Vector2(280, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: There's a river under the plaza.", "RENJI: There's a river under everything. They just put a fountain on this one.")
+lines = PackedStringArray("SAKURA: There's a river! Under the plaza! Did you know that there was a river?", "RENJI: There's always a river. They put a fountain on this one.")
 x_range = 240.0
 
 [node name="Exits" type="Node2D" parent="Stage"]
@@ -228,7 +228,7 @@ ward = &"aqueduct"
 arrive_at = ""
 sign = ""
 prompt = "THE AQUEDUCT"
-shut_lines = PackedStringArray("RENJI: Old grate. Past it, the whole river goes down.", "SAKURA: I can hear how far. Let's not, today.")
+shut_lines = PackedStringArray("RENJI: Old grate. River drops off, past it.", "SAKURA: I can hear how far. Let's not. Not today.")
 size = Vector2(60, 56)
 
 [node name="Quests" type="Node2D" parent="Stage"]
@@ -237,11 +237,11 @@ size = Vector2(60, 56)
 position = Vector2(1740, -486)
 script = ExtResource("switch")
 mark_id = &"centre_mast_3"
-lines = PackedStringArray("KIT: Three! Oh, that's the sea. That's the actual sea. Come back up, come back up!")
+lines = PackedStringArray("KIT: And that's three! Listeners, that's the sea. That's the actual sea! Come back up, you two, come back up!")
 style = "valve"
 prompt = "TURN THE AERIAL"
 needs = Array[StringName]([&"centre_met_kit"])
-not_yet = PackedStringArray("RENJI: An aerial. In a drain.")
+not_yet = PackedStringArray("RENJI: Somebody's put an aerial in a drain.")
 
 [node name="Drain1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
 position = Vector2(700, -160)

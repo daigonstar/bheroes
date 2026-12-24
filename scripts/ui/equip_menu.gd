@@ -1,6 +1,6 @@
 class_name PauseMenu
 extends Control
-## The pause menu: a frame with five pages, each its own script in
+## The pause menu: a frame with six pages, each its own script in
 ## scripts/ui/menu/. Built for a controller first: LT / RT turns the page, LB /
 ## RB changes hero or tab, d-pad or stick moves, A chooses, B goes back and
 ## Start closes. Keyboard: Z / X, U / Tab, arrows, Enter, Esc.
@@ -9,7 +9,7 @@ signal opened
 signal closed
 
 const PANEL := Rect2(14, 10, 612, 340)
-const TAB_W := 78.0
+const TAB_W := 72.0
 const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
 const GLYPH_DIR := "res://assets/ui/ui_glyphs/"
 
@@ -18,8 +18,9 @@ var gear := GearPage.new()
 var inventory := InventoryPage.new()
 var quest_log := QuestLog.new()
 var lore := LorePage.new()
+var comms := CommsPage.new()
 var system := SystemPage.new()
-var pages: Array[MenuPage] = [gear, inventory, quest_log, lore, system]
+var pages: Array[MenuPage] = [gear, inventory, quest_log, lore, comms, system]
 var page_index := 0
 var _using_pad := false
 

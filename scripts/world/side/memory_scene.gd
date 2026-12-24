@@ -78,6 +78,8 @@ func play(skip := false) -> void:
 	hero.velocity.x = 0.0
 	var menu := _level.get_node(^"UI/EquipMenu")
 	menu.process_mode = Node.PROCESS_MODE_DISABLED  # Esc / Start skips instead
+	StoryCaption.hush(get_tree(), true)
+	StoryCaption.hold_chat(get_tree(), true)
 	_build_overlay()
 	var sakura := Party.lead and Party.lead.id == &"sakura"
 	_set_bars(true)
@@ -103,7 +105,7 @@ func play(skip := false) -> void:
 	await _play_out()
 
 	await fade(1.0, 0.2 if _skip else 1.2)
-	StoryCaption.hush(get_tree())
+	StoryCaption.hush(get_tree(), true)
 	_stage.queue_free()
 	_stage = null
 	hud.visible = true
@@ -122,6 +124,7 @@ func play(skip := false) -> void:
 	_set_bars(false)
 	hero.input = held
 	menu.process_mode = Node.PROCESS_MODE_ALWAYS
+	StoryCaption.hold_chat(get_tree(), false)
 	playing = false
 	finished.emit()
 	await get_tree().create_timer(0.4).timeout
@@ -139,7 +142,7 @@ func _play_out() -> void:
 
 ## Shows lines ("NAME: words") one after another and waits for them.
 func say(lines: PackedStringArray) -> void:
-	for line in lines:
+	for line in StoryCaption.for_crew(lines):
 		if _skip:
 			return
 		StoryCaption.say(get_tree(), [line])
@@ -150,7 +153,7 @@ func say(lines: PackedStringArray) -> void:
 				StoryCaption.next(get_tree())
 			await get_tree().process_frame
 	if _skip:
-		StoryCaption.hush(get_tree())
+		StoryCaption.hush(get_tree(), true)
 
 
 func wait(seconds: float) -> void:

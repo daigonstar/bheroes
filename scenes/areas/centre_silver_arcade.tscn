@@ -210,16 +210,16 @@ position = Vector2(1060, -324)
 position = Vector2(700, 0)
 script = ExtResource("giver")
 quest_id = &"centre_continue"
-offer = PackedStringArray("MIKI: See the table? Every score on it's mine, bar one.", "MIKI: Outer Ward Defence, third floor. The house drones used to shoot foam.", "MIKI: Somebody turned that off and nobody will say who.", "MIKI: Clear it. Then open the service panel on the top floor and tell me what it's running.")
-remind = PackedStringArray("MIKI: Third floor for the machine, top floor for the panel. Don't stand still in there.")
-finish = PackedStringArray("SAKURA: The targets are photographs. Real ones. One of them's wearing a dock jacket.", "MIKI: ...I've put four hundred hours into that machine.", "MIKI: I never once looked at who I was shooting.", "MIKI: Take the visor. I don't want to be player one of that.")
-after = PackedStringArray("MIKI: I'm on the claw machines now. The bears had it coming, but at least they're bears.")
+offer = PackedStringArray("MIKI: See the high scores? All me. Except that one. That one's a bug.", "MIKI: So there's this machine, Outer Ward Defence, third floor. The drones used to shoot foam. Somebody patched it. Not foam now.", "MIKI: Nobody's cleared it since. If you clear it, open the panel on the top floor and tell me what build it's running.")
+remind = PackedStringArray("MIKI: Third floor's the machine, top floor's the panel. Keep moving, they lead their shots. Total noob trap.")
+finish = PackedStringArray("SAKURA: The targets are photographs. They're real people. One of them's in a dock jacket.", "MIKI: ...No. It's just sprites. I've got four hundred hours in that.", "MIKI: I never looked. I got a combo bonus for not looking.", "MIKI: Take the visor. I don't want it. I don't want to be on that board.")
+after = PackedStringArray("MIKI: I'm doing the claw machines. I haven't won anything. It's nice, actually.")
 
 [node name="Panel" type="Area2D" parent="Stage/Quests"]
 position = Vector2(300, -486)
 script = ExtResource("switch")
 mark_id = &"centre_arcade_panel"
-lines = PackedStringArray("SAKURA: It's pulling faces from a list. 'Intake, outer wards. Reuse approved.'", "RENJI: They made a game out of the manifest.")
+lines = PackedStringArray("SAKURA: It's getting the faces off a list. 'Intake, outer wards. Reuse approved.'", "RENJI: It's the manifest. They made a game out of it.")
 prompt = "SERVICE PANEL"
 style = "none"
 
@@ -227,7 +227,7 @@ style = "none"
 position = Vector2(560, -162)
 script = ExtResource("switch")
 mark_id = &"centre_power_3"
-lines = PackedStringArray("SAKURA: Same timer. Nine o'clock, every night.")
+lines = PackedStringArray("SAKURA: Another timer! Nine o'clock, just like the others.")
 prompt = "POWER BOX"
 style = "valve"
 sound = &"turret_cut"
@@ -236,14 +236,14 @@ sound = &"turret_cut"
 position = Vector2(980, 0)
 script = ExtResource("switch")
 mark_id = &"centre_poster_arcade"
-lines = PackedStringArray("SAKURA: Next to the prize counter. Everyone looks at the prize counter.")
+lines = PackedStringArray("SAKURA: I'm putting him by the prize counter. Everybody looks at the prize counter.")
 style = "none"
 prompt = "PUT UP A POSTER"
 
 [node name="Collector" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1460, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("COLLECTOR: I've got eleven of the set.", "COLLECTOR: The twelfth's gold, and it isn't in any machine. I've checked. I have checked so much.")
+lines = PackedStringArray("COLLECTOR: Eleven. I have eleven of the set. Do you want to see them? You don't have to. This one's a bus.", "COLLECTOR: The twelfth one's gold. It isn't in any of these machines. I've checked them all. I've checked them all today.")
 
 [node name="Lore" type="Node2D" parent="Stage"]
 
@@ -273,11 +273,11 @@ collectable_id = &"centre_toy_vending"
 position = Vector2(1230, 0)
 script = ExtResource("switch")
 mark_id = &"centre_gift_light"
-lines = PackedStringArray("MACHINE: WINNER! WINNER! PLEASE TAKE YOUR FRIENDLY LIGHT.", "RENJI: It's shaped like a fish.", "SAKURA: It's perfect.")
+lines = PackedStringArray("MACHINE: WINNER! WINNER! PLEASE TAKE YOUR FRIENDLY LIGHT.", "RENJI: It's a fish.", "SAKURA: It's a fish that lights up! It's perfect!")
 style = "none"
 prompt = "THE PRIZE COUNTER"
 needs = Array[StringName]([&"centre_met_nozomi"])
-not_yet = PackedStringArray("SAKURA: A wall of things that light up. We'd need somebody to win one for.")
+not_yet = PackedStringArray("SAKURA: A whole wall of things that light up! I want one. We'd need somebody to win one for, though.")
 size = Vector2(60, 56)
 
 [node name="Scores" type="Area2D" parent="Stage/Keepsakes"]

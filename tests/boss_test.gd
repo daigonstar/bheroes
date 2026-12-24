@@ -14,6 +14,10 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
+	# These would hold the hero still in the middle of the test.
+	Party.mark(&"cinder_tunnel_talk")
 	_run.call_deferred()
 
 

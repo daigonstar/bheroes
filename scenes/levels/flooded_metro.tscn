@@ -598,7 +598,7 @@ ward = &"cinder_ward"
 arrive_at = "Stage/Exits/MetroTunnel"
 sign = "CINDER-WARD"
 prompt = "THE TUNNEL TO CINDER-WARD"
-shut_lines = PackedStringArray("SAKURA: Flood gate's shut. There's a wheel for it, look.")
+shut_lines = PackedStringArray("SAKURA: The flood gate's shut. There's a wheel, though, look! It's huge!")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"metro_cinder_tunnel"])
 
@@ -608,7 +608,7 @@ script = ExtResource("switch")
 mark_id = &"metro_cinder_tunnel"
 prompt = "TURN THE WHEEL"
 style = "valve"
-lines = PackedStringArray("SAKURA: It's the Line 3 tunnel. It comes out under home.", "RENJI: So we can walk it.")
+lines = PackedStringArray("SAKURA: It's the Line 3 tunnel! We're right under your street! We could've walked here!", "RENJI: Boots are wet either way.")
 
 [node name="LoreGates" type="Area2D" parent="Stage/Lore"]
 position = Vector2(340, 0)
@@ -643,31 +643,65 @@ lore_id = &"metro_stolen_drive"
 [node name="Start" type="Node2D" parent="Stage/Story"]
 position = Vector2(90, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: The stolen drive went down there? Into that?", "VOLT: Its signal ends on sub-level four, beneath the flooded platforms. Glass Choir territory.", "KURO: My clan had one rule about this station. Don't.", "RENJI: Then stay by the door, Kuro.", "KURO: ...I didn't say it was a good rule.")
+lines = PackedStringArray("SAKURA: The drive went down there? In the black water? The actual black water?", "VOLT (COMM): Its signal stops on the fourth level down. The Glass Choir live there. They do not like visitors.", "KURO (COMM): My clan had one rule about this station. It was 'do not'.", "LANTERN (COMM): I'd never send you down there for less, but that drive has every relay in the city on it.", "LANTERN (COMM): I'll lose your signal past the platforms. If you aren't back in an hour, I'm coming to look.", "SAKURA: Do you know the way?", "LANTERN (COMM): No.")
 
 [node name="Platform" type="Node2D" parent="Stage/Story"]
 position = Vector2(2090, 120)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: There are still cars down here. Half a train.", "RENJI: The last one left at 23:41. The gates locked three minutes later.", "SAKURA: With people on the platform.")
+lines = PackedStringArray("LANTERN (COMM): Renji? You're breaking... on the left-hand... whatever you do, don't...", "SAKURA: Don't what? Lantern? Don't WHAT?", "RENJI: Just us now.", "SAKURA: Okay. That's fine. There's half a train in here. It's fine.", "RENJI: Last one out left at 23:41. They locked the gates three minutes after.", "SAKURA: There were still people on the platform, weren't there?", "RENJI: Yeah.")
 y_range = 160.0
 
 [node name="Singing" type="Node2D" parent="Stage/Story"]
 position = Vector2(4210, 80)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: Do you hear singing?", "VOLT: Forty-one voices, one text. Each is a quarter of a second late.", "SAKURA: Late for what?", "VOLT: For each other.")
+lines = PackedStringArray("SAKURA: Can anybody else hear singing? Please say that somebody else can hear singing.", "VOLT (COMM): Forty-one voices. Each one is a quarter of a second late.", "SAKURA: Late for what?", "VOLT (COMM): For each other. I do not like it. I am aware that is not a measurement.")
 y_range = 160.0
 
 [node name="Kneelers" type="Node2D" parent="Stage/Story"]
 position = Vector2(6130, 200)
 script = ExtResource("beat")
-lines = PackedStringArray("CHOIR: Give the memory. Keep the shell. The Loom remembers what flesh forgets.", "SAKURA: Okay. That is deeply creepy.", "VOLT: They volunteer for partial Hollowing. Voss uses them as biological relay amplifiers.", "SAKURA: Volunteer?", "RENJI: Leave the ones on their knees alone.")
+lines = PackedStringArray("CHOIR: Give the memory. Keep the shell. The Loom remembers what flesh forgets.", "SAKURA: Okay. That is deeply creepy. Are they hurt? Why won't they look at us?", "VOLT (COMM): They asked for this. Voss takes a little at a time, and what is left of them carries his signal.", "SAKURA: They asked?", "RENJI: Leave the ones who're kneeling.")
 y_range = 120.0
 
 [node name="DriveTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(9800, -16)
 script = ExtResource("scene")
 mark_id = &"metro_drive"
-lines = PackedStringArray("VOLT: Drive recovered. Someone has added a file. A delivery schedule.", "RENJI: Whose?", "VOLT: Red Circuit's. Nine trucks a night, headlights off. All of them end at Dock 19.", "SAKURA: And her? Do we tell Lantern about her?", "RENJI: She said she doesn't trust Lantern.", "SAKURA: She also said she'd kill us.", "RENJI: She said if. Come on. Two nights on those trucks and we'll know what's in them.")
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura 60 0 idle left", "@cast VOLT volt -70", "@cast KURO kuro -160", "@camera -30 -10 0.7", "VOLT: The drive is intact. Somebody has added a file to it. It is a list of deliveries.", "RENJI: Whose?", "VOLT: The Red Circuit's. Nine trucks every night, with their headlights off. All of them go to Dock 19.", "SAKURA: What's in them?", "RENJI: Don't know. We'll go and watch.", "SAKURA: And her? The star lady? Do we tell Lantern? She said that she doesn't trust Lantern.", "RENJI: She did.", "SAKURA: She also said she'd kill us!", "RENJI: She said 'if'.", "KURO: I would say nothing. I generally say nothing. People then make their own mistakes.", "@wait 0.7", "LANTERN (COMM): ...read me? Anyone? Please. You've been gone for nineteen minutes.", "RENJI: Water in the line.", "@wait 0.5", "LANTERN (COMM): ...Water. All right. Come home. I've let the soup go cold, I'll do it again.", "@hero 0", "@camera hero")
+
+[node name="BackWire" type="Node2D" parent="Stage/Story"]
+position = Vector2(90, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("LANTERN (COMM): Otta's run a wire down the stairs for me, so I can hear you on the platforms now. Say something.", "RENJI: Something.", "LANTERN (COMM): ...Thank you, Renji. That's very clear.")
+
+[node name="BackWater" type="Node2D" parent="Stage/Story"]
+position = Vector2(2090, 120)
+script = ExtResource("beat")
+return_visit = true
+y_range = 160
+lines = PackedStringArray("KURO (COMM): The water is lower. I still do not like it.", "SAKURA: You didn't like it last time!", "KURO (COMM): I am consistent.")
+
+[node name="BackHumming" type="Node2D" parent="Stage/Story"]
+position = Vector2(4210, 80)
+script = ExtResource("beat")
+return_visit = true
+y_range = 160
+lines = PackedStringArray("SAKURA: The singing's stopped. But somebody's humming. Really badly.", "RENJI: That's Volt.", "VOLT (COMM): I was testing the echo. I tested it with a tune that Subaru likes.")
+
+[node name="BackKneelers" type="Node2D" parent="Stage/Story"]
+position = Vector2(6130, 200)
+script = ExtResource("beat")
+return_visit = true
+y_range = 120
+lines = PackedStringArray("SAKURA: There are four gone from the front row. There's just wet patches. They got up! They got up and went somewhere!", "RENJI: Otta'll have soup on.")
+
+[node name="BackStars" type="Node2D" parent="Stage/Story"]
+position = Vector2(9000, -16)
+script = ExtResource("beat")
+return_visit = true
+y_range = 260
+lines = PackedStringArray("SAKURA: Do you still see them? The stars?", "RENJI: When I'm tired.", "SAKURA: Is it horrible?", "RENJI: No. It's quiet.")
 
 [node name="TicketKiosk" type="Area2D" parent="Stage/Keepsakes"]
 position = Vector2(640, -94)

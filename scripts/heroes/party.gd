@@ -22,6 +22,8 @@ signal quest_started(quest: QuestData)
 signal quest_advanced(quest: QuestData)
 signal quest_finished(quest: QuestData)
 signal mission_finished(id: StringName)
+## Someone can be played from now on.
+signal hero_joined(hero: HeroData)
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
@@ -37,7 +39,10 @@ const ROSTER_PATHS := [
 ]
 
 var roster: Array[HeroData] = []
-const STARTING_HEROES: Array[StringName] = [&"renji", &"sakura"]
+## Renji starts alone. The others come in through the story: see join().
+const STARTING_HEROES: Array[StringName] = [&"renji"]
+## What a hero brings along when they join.
+const JOINING_ITEMS := {&"sakura": &"kurogane_blade"}
 var unlocked: Array[StringName] = STARTING_HEROES.duplicate()
 var main_hero: StringName = &"renji"
 var lead: HeroData
@@ -49,7 +54,7 @@ const ITEMS_DIR := "res://data/items"
 ## but everything found goes into one inventory. There is one of each item, so
 ## putting it on somebody takes it off whoever had it.
 const GEAR_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
-const STARTING_ITEMS: Array[StringName] = [&"ember_katana", &"kurogane_blade"]
+const STARTING_ITEMS: Array[StringName] = [&"ember_katana"]
 var items := {}
 var owned: Array[StringName] = []
 ## Weapon id by hero: {&"renji": &"stormfang"}.
@@ -168,12 +173,39 @@ func reset() -> void:
 	opened_missions.clear()
 	explored.clear()
 	_unknown.clear()
+	for hero_id in unlocked:
+		_bring_along(hero_id)
 	quick_item = &"ember_tonic"
 	restore_hp()
 	lead = get_hero(main_hero)
 	if lead == null and not roster.is_empty():
 		lead = roster[0]
 	lead_changed.emit(lead)
+
+
+## A hero joins the party for good, as strong as Renji is by then. Leaves the
+## mark "<id>_joined". False if they were in it already.
+func join(hero_id: StringName) -> bool:
+	var hero := get_hero(hero_id)
+	if hero == null or unlocked.has(hero_id):
+		return false
+	unlocked.append(hero_id)
+	levels[hero_id] = maxi(get_level(hero_id), get_level(main_hero))
+	_bring_along(hero_id)
+	_hp[hero_id] = max_hp_of(hero_id)
+	hp_changed.emit(hero_id, _hp[hero_id], _hp[hero_id])
+	hero_joined.emit(hero)
+	mark(StringName(hero_id + "_joined"))
+	return true
+
+
+## Their own weapon, and the mark the story knows them by.
+func _bring_along(hero_id: StringName) -> void:
+	if JOINING_ITEMS.has(hero_id):
+		give(JOINING_ITEMS[hero_id], false)
+	var joined := StringName(hero_id + "_joined")
+	if not STARTING_HEROES.has(hero_id) and not keepsakes.has(joined):
+		keepsakes.append(joined)
 
 
 ## Called when a stage is finished; finds the mission by its scene.
@@ -280,6 +312,16 @@ func load_state(data: Dictionary) -> void:
 		_reach_from_old_save()
 	if data.get("explored") is Dictionary:
 		explored = data["explored"].duplicate(true)
+	# Saves from before people joined during the story.
+	if cleared_missions.has(&"cinder_ward") and not unlocked.has(&"sakura"):
+		unlocked.append(&"sakura")
+		levels[&"sakura"] = maxi(get_level(&"sakura"), get_level(&"renji"))
+	for hero_id in unlocked:
+		_bring_along(hero_id)
+	if cleared_missions.has(&"ward7"):
+		for joined: StringName in [&"kuro_joined", &"volt_joined"]:
+			if not keepsakes.has(joined):
+				keepsakes.append(joined)
 	if data.get("supplies") is Dictionary:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)

@@ -101,7 +101,7 @@ func travel(hero: HeroController) -> bool:
 		else:
 			Sfx.play_at(&"ui_back", global_position)
 			StoryCaption.hush(get_tree())
-			StoryCaption.say(get_tree(), look)
+			StoryCaption.say(get_tree(), StoryCaption.for_crew(look))
 			return false
 	return super(hero)
 

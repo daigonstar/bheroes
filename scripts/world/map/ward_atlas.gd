@@ -54,6 +54,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	here = place_at(_stage.hero.global_position)
+	if StoryScene.showing:
+		return  # a cutscene's camera goes to places nobody has walked to yet
 	if here.look(_view()):
 		_dirty = true
 

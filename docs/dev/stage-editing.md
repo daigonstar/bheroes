@@ -43,7 +43,7 @@ The scene dock is laid out like this:
 | `Stage/Ambushes` | `AmbushArena` temporary combat lock-ins that open once their wave is beaten. |
 | `Stage/Platforms` | (Ward-7) `MovingPlatform` hoists and trays the hero rides. |
 | `Stage/SearchLights` | (Ward-7) `SearchLight` beams that call in an enemy. |
-| `Stage/Story` | (Ward-7) `StoryBeat` lines of dialogue that play as you walk past. |
+| `Stage/Story` | `StoryBeat` talk that plays as you walk past, and `StoryScene` cutscenes. See [cutscenes.md](cutscenes.md). |
 | `Decor` | Your own 2D sprites. Empty to start with. |
 | `Enemies`, `Items` | Troopers and pickups. |
 | `Hero` | Where the hero starts. |

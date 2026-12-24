@@ -153,7 +153,7 @@ label = "THE VAULT"
 [node name="In" type="Node2D" parent="Stage/Story"]
 position = Vector2(260, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: There's a whole street down here.", "RENJI: Nobody's looked at us once. I like it.")
+lines = PackedStringArray("SAKURA: There's a whole street down here! With a roof! Can you smell that? What is that?", "RENJI: Nobody's looked at us once. I like it.")
 x_range = 240.0
 
 [node name="Stalls" type="Node2D" parent="Stage"]
@@ -163,21 +163,21 @@ position = Vector2(460, 0)
 script = ExtResource("stall")
 size = Vector2(50, 56)
 item_id = &"ember_tonic"
-pitch = PackedStringArray("STALL: Same as the chemist's upstairs, without the photograph.")
+pitch = PackedStringArray("STALL: Same stuff as the chemist's upstairs, only they want your photograph. I don't want your photograph.")
 
 [node name="DraughtStall" type="Area2D" parent="Stage/Stalls"]
 position = Vector2(760, 0)
 script = ExtResource("stall")
 size = Vector2(50, 56)
 item_id = &"phase_draught"
-pitch = PackedStringArray("STALL: Fell off a clinic van. I was standing behind it with my arms out.")
+pitch = PackedStringArray("STALL: Fell off a clinic van. I was stood behind it at the time, with my arms out.")
 
 [node name="CloakStall" type="Area2D" parent="Stage/Stalls"]
 position = Vector2(1090, 0)
 script = ExtResource("stall")
 size = Vector2(50, 56)
 item_id = &"blackout_cloak"
-pitch = PackedStringArray("STALL: Cut from a cinema curtain. The street cameras can't make you out. Neither can waiters.")
+pitch = PackedStringArray("STALL: Used to be a cinema curtain. Street cameras can't see you in it. Trouble is, nor can waiters.")
 price = 420
 
 [node name="SpikeStall" type="Area2D" parent="Stage/Stalls"]
@@ -185,20 +185,20 @@ position = Vector2(1300, 0)
 script = ExtResource("stall")
 size = Vector2(50, 56)
 item_id = &"rail_spike"
-pitch = PackedStringArray("STALL: Last spike out of the Meridian Line, that. Hits like a timetable.")
+pitch = PackedStringArray("STALL: Last spike out of the Meridian Line, that is. My grandad pulled it. He was asked not to.")
 price = 520
 opens_after = &"city_centre"
-shut_lines = PackedStringArray("STALL: Not tonight. Come back when the clinic's stopped buying everything I've got.")
+shut_lines = PackedStringArray("STALL: Not tonight, friend. Clinic's been round and bought up everything I've got.")
 
 [node name="BootStall" type="Area2D" parent="Stage/Stalls"]
 position = Vector2(1510, 0)
 script = ExtResource("stall")
 size = Vector2(50, 56)
 item_id = &"courier_goggles"
-pitch = PackedStringArray("STALL: Courier's own. They outran the wall by a minute.")
+pitch = PackedStringArray("STALL: Courier's boots. Courier got out a minute before the wall went up. Quick feet. Bad arches.")
 price = 360
 opens_after = &"dock19"
-shut_lines = PackedStringArray("STALL: Waiting on a box from the docks. It's always tomorrow.")
+shut_lines = PackedStringArray("STALL: I'm waiting on a box from the docks. It's coming tomorrow. It's been coming tomorrow since June.")
 
 [node name="Quests" type="Node2D" parent="Stage"]
 
@@ -206,20 +206,20 @@ shut_lines = PackedStringArray("STALL: Waiting on a box from the docks. It's alw
 position = Vector2(1700, 0)
 script = ExtResource("giver")
 quest_id = &"centre_night_prices"
-offer = PackedStringArray("STALL: Bun? They're free if you're from past the wall. You are, aren't you? It's the boots.", "STALL: Trouble is, somebody's put prices up. Three of them, by the back shutters. They take half and call it a fee.", "STALL: I'm not asking. I'm just saying it out loud, near you.")
-remind = PackedStringArray("STALL: Upstairs, by the back shutters. Three of them. Mind the lanterns.")
-finish = PackedStringArray("STALL: Quiet up there. Lovely.", "STALL: Take what you like, for as long as you like. And that's off the wall, it was my mum's.")
-after = PackedStringArray("STALL: Free for you. Free for them. I do the sums on Sundays and then I burn them.")
+offer = PackedStringArray("STALL: Bun? They're, er, they're on offer. Free. If you're from past the wall. It's a promotion.", "STALL: Three lads by the back shutters have put the prices up, see. They take half, and they call it a fee.", "STALL: I'm not asking you to do anything. I'm just wiping this counter and talking to myself. Upstairs. Back shutters.")
+remind = PackedStringArray("STALL: Upstairs, by the back shutters. Three of them. I didn't tell you that. I was talking to the buns.")
+finish = PackedStringArray("STALL: Gone very quiet up there. Funny, that.", "STALL: You can have this, it's only taking up the wall. It was my mum's. It's not a present. I'm having a clear-out.")
+after = PackedStringArray("STALL: Free again. Promotion's been extended. I do the sums on a Sunday, and then I put them in the oven.")
 
 [node name="Bun" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1780, 0)
 script = ExtResource("switch")
 mark_id = &"centre_gift_bun"
-lines = PackedStringArray("STALL: For a little one? Then it's two. Keep it under your coat.")
+lines = PackedStringArray("STALL: For a little one? Then that's two. I made too many. Keep them under your coat.")
 style = "none"
 prompt = "A HOT BUN"
 needs = Array[StringName]([&"centre_met_nozomi"])
-not_yet = PackedStringArray("STALL: Eat that here, while it's hot. No? Suit yourself.")
+not_yet = PackedStringArray("STALL: Those are for eating here, while they're hot. No? You're sure? I'll leave it on the side.")
 
 [node name="Fee" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1300, -162)
@@ -241,11 +241,11 @@ aegis_max = 24
 position = Vector2(930, -162)
 script = ExtResource("switch")
 mark_id = &"centre_mast_2"
-lines = PackedStringArray("KIT: Two! I can hear frying. I'm so hungry.")
+lines = PackedStringArray("KIT: That's two! Listeners, I can hear frying! I'm so hungry!")
 style = "valve"
 prompt = "TURN THE AERIAL"
 needs = Array[StringName]([&"centre_met_kit"])
-not_yet = PackedStringArray("SAKURA: Another home-made aerial. Somebody's running a station.")
+not_yet = PackedStringArray("SAKURA: Somebody's made that aerial out of a coat hanger. Is somebody running a radio station?")
 
 [node name="Keepsakes" type="Node2D" parent="Stage"]
 

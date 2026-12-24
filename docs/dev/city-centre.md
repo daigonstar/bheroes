@@ -134,7 +134,7 @@ it that way if you change a line.
 Every line she says is in the Inspector on those nodes. The memory doesn't say
 why Sakura left home, because that belongs to an earlier chapter.
 
-A caption holds two lines, about 100 letters. Split anything longer into two;
+A caption holds two lines, about 130 letters. Split anything longer into two;
 the test tells you if one is too long.
 
 ## Director Shirane

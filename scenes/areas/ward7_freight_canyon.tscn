@@ -313,10 +313,10 @@ travel_time = 3.0
 position = Vector2(1420, 0)
 script = ExtResource("giver")
 quest_id = &"ward7_forty_cold"
-offer = PackedStringArray("DOV: I run the hoists. Ran. They run themselves now, dusk to four.", "DOV: Forty boxes came through this yard, all cold. Three never left. Somebody painted a white hand on them.", "DOV: I can't lift a door any more. Would you look? I need to know what I signed for.")
-remind = PackedStringArray("DOV: White hand on the side. One on the stack by the siding, one up at the crane cab, one shut in at the far end.")
-finish = PackedStringArray("RENJI: Benches. Belts. Food trays. They were moving people.", "DOV: ...I counted them. I thought that was the least I could do.", "SAKURA: You wrote it down. That's how we knew to look.", "DOV: Then take these. My hands are done lifting for anyone.")
-after = PackedStringArray("DOV: I start a new column tonight. How many come back.")
+offer = PackedStringArray("DOV: Forty boxes, that's what I signed for. Forty in, thirty-seven out. I ran the hoists. I can count.", "DOV: Three never left. They've got a white hand painted on the side. Two tonnes each, and they knocked when I lifted them.", "DOV: I told myself it was the cargo shifting. Would you look? I can't lift the doors any more.")
+remind = PackedStringArray("DOV: White hand on the side. One on the stack by the siding, one up by the crane cab, one right at the far end. That's three.")
+finish = PackedStringArray("RENJI: Benches in there. Belts. Food trays. It was people.", "DOV: ...Forty boxes. Eight to a bench, two benches. I've done that sum every night. I hoped I'd got it wrong.", "SAKURA: You wrote it down, though. Nobody else did. That's how we knew where to look.", "DOV: Then take the gloves. Four kilos the pair. I'm not lifting for anyone again.")
+after = PackedStringArray("DOV: I've started a new column. How many come back. It says one so far. That's not nothing, one.")
 
 [node name="Hand1" type="Area2D" parent="Stage/Quests"]
 position = Vector2(960, -200)
@@ -341,7 +341,7 @@ size = Vector2(120, 80)
 [node name="Enter" type="Node2D" parent="Stage/Story"]
 position = Vector2(240, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: So this is where the cranes drop things.", "RENJI: Boxes with air holes.")
+lines = PackedStringArray("SAKURA: So this is where the cranes put everything down. It's like the bottom of a toy box.", "RENJI: Those have air holes.", "KURO (COMM): Toy boxes do not have air holes.")
 x_range = 500
 
 [node name="Exits" type="Node2D" parent="Stage"]
@@ -353,7 +353,7 @@ ward = &"dock19"
 arrive_at = "Stage/Exits/FreightGate"
 sign = "DOCK 19"
 prompt = "FREIGHT GATE TO DOCK 19"
-shut_lines = PackedStringArray("RENJI: Dock 19. Welded from the harbour side.", "RENJI: Whoever closed it was in a hurry.")
+shut_lines = PackedStringArray("RENJI: Dock 19's through there. Welded, from the harbour side.", "SAKURA: They were in a rush. Look how messy it is. My aunt would be ashamed of that weld.")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"dock19_freight_gate"])
 

@@ -99,6 +99,7 @@ func _pickups(room: Node) -> Array:
 func check_menu() -> void:
 	print("The pause menu")
 	Party.start_over()
+	Party.join(&"sakura")
 	for id: StringName in Party.items:
 		Party.give(id, false)
 	Party.add_material(&"loom_filament", 5)
@@ -150,9 +151,13 @@ func check_menu() -> void:
 	menu.inventory.show_tab(InventoryPage.Tab.WEAPONS)
 	check(menu.inventory.entries.all(func(e: Dictionary) -> bool: return e.id != &"kurogane_blade"), "the blade of a hero who hasn't joined isn't shown")
 	check(menu.gear.heroes().size() == 1, "and neither is the hero")
+	StoryCaption.heard.assign([{"who": "LANTERN", "comm": true, "text": "Eat something."}, {"who": "RENJI", "comm": false, "text": "Later."}])
 	for page in menu.pages:
 		menu.show_page(page)
 		await frames(2)
+	menu.show_page(menu.comms)
+	await press(&"menu_page_next")
+	check(menu.system.visible and not menu.comms.visible, "Comms sits before System")
 	await press(&"pause")
 	await frames(3)
 	check(not menu.is_open and not get_tree().paused, "Start closes it")

@@ -16,6 +16,8 @@ var start := Vector2.ZERO
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 

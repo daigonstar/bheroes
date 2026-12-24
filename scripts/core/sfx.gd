@@ -84,6 +84,8 @@ const EVENTS := {
 	&"menu_open": {"volume": -5.0, "pitch": 0.0, "gap": 0.1},
 	&"menu_close": {"volume": -5.0, "pitch": 0.0, "gap": 0.1},
 	&"equip": {"volume": -4.0, "pitch": 0.0, "gap": 0.05},
+	&"comm": {"volume": -9.0, "pitch": 0.04, "gap": 0.4},  # someone on the radio
+	&"talk": {"volume": -12.0, "pitch": 0.05, "gap": 0.4},  # a caption opens
 }
 
 ## How far off screen (in game pixels) a play_at() sound fades to nothing.

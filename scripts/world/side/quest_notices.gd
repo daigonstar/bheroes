@@ -5,6 +5,12 @@ extends CanvasLayer
 ## that extends CinderWardLevel adds one.
 
 const SHOW := 3.4
+## Cards for the crew growing.
+const JOINED := {
+	&"sakura_joined": ["SAKURA JOINS THE PARTY", "Tab / RB to switch between heroes", Color(1.0, 0.66, 0.85)],
+	&"kuro_joined": ["KURO JOINS THE CREW", "Fights alone. Listens in on the comm.", Color(0.72, 0.6, 1.0)],
+	&"volt_joined": ["VOLT JOINS THE CREW", "On the comm from now on, with numbers.", Color(0.4, 0.95, 1.0)],
+}
 const BOX := Rect2(12, 142, 218, 32)
 
 var _queue: Array[Dictionary] = []
@@ -26,6 +32,9 @@ func _ready() -> void:
 
 
 func _on_marked(id: StringName) -> void:
+	if JOINED.has(id):
+		_add(JOINED[id][0], JOINED[id][1], JOINED[id][2])
+		return
 	var c := Party.get_collectable(id)
 	if c == null:
 		return

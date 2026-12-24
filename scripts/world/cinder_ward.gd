@@ -227,7 +227,7 @@ func _process(delta: float) -> void:
 	_sync_3d_camera()
 	_update_progress()
 	if _toast_time > 0.0:
-		_toast_time -= delta
+		_toast_time = 3.2 if StoryScene.showing else _toast_time - delta  # it comes up after a cutscene
 		var a := clampf(minf(_toast_time, 3.2 - _toast_time) * 2.0, 0.0, 1.0)
 		zone_title.modulate.a = a
 		zone_sub.modulate.a = a
