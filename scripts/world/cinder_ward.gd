@@ -152,6 +152,7 @@ func _ready() -> void:
 	add_child(atlas)
 	add_child(WardMap.new(atlas, get_node_or_null(^"UI/EquipMenu")))
 	clear_panel.visible = false
+	clear_panel.draw.connect(func() -> void: UiKit.nine(clear_panel, "ui_menu", "menu_frame", Rect2(Vector2.ZERO, clear_panel.size), 16))
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
 	area_banner.modulate.a = 0.0
@@ -623,6 +624,9 @@ func _on_relay_entered(body: Node) -> void:
 	var things := Party.collectable_count(ward)
 	if things.y > 0:
 		lines.append("Collectables  %d / %d" % [things.x, things.y])
+	# The WARD CLEAR banner pops up above the panel, so the panel sits below it.
+	clear_panel.offset_top += 40.0
+	clear_panel.offset_bottom += 40.0
 	if quests.y + things.y > 0:  # two more lines need a taller panel
 		clear_panel.offset_top -= 14.0
 		clear_panel.offset_bottom += 10.0

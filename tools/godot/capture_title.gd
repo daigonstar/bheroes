@@ -24,7 +24,7 @@ func _run() -> void:
 	_save(out + "/title_menu.png")
 	title.using_pad = true
 	title._set_state(title.State.OPTIONS)
-	await _frames(10)
+	await _frames(60)  # let the fade finish
 	_save(out + "/title_options.png")
 	title.time = 50.0
 	title._set_state(title.State.MENU)

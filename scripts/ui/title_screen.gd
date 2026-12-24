@@ -612,9 +612,9 @@ func _draw_options(top_center: Vector2) -> void:
 			ui.draw_string(FONT, Vector2(label_x, y), OPTIONS_TEXT[item].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
 			match item:
 				&"fullscreen":
-					ui.draw_string(FONT, Vector2(value_x, y), "ON" if Settings.fullscreen else "OFF", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+					_switch(Vector2(value_x, y), Settings.fullscreen, col)
 				&"all_wards":
-					ui.draw_string(FONT, Vector2(value_x, y), "ON" if Settings.all_wards_open else "OFF", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+					_switch(Vector2(value_x, y), Settings.all_wards_open, col)
 				&"music":
 					_volume_bar(Vector2(value_x, y - 6), Settings.music_volume, col)
 				&"sfx":
@@ -624,7 +624,25 @@ func _draw_options(top_center: Vector2) -> void:
 		y += 16.0
 
 
+## ON / OFF as the kit's switch, with the word beside it.
+func _switch(pos: Vector2, on: bool, col: Color) -> void:
+	var tex := UiKit.piece("ui_menu", "toggle_on" if on else "toggle_off")
+	var x := pos.x
+	if tex:
+		ui.draw_texture(tex, pos + Vector2(0, -9))
+		x += tex.get_width() + 4.0
+	ui.draw_string(FONT, Vector2(x, pos.y), "ON" if on else "OFF", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+
+
 func _volume_bar(pos: Vector2, steps: int, col: Color) -> void:
+	var track := UiKit.piece("ui_menu", "slider_track")
+	var knob := UiKit.piece("ui_menu", "slider_knob")
+	if track and knob:
+		var at := pos + Vector2(0, 0)
+		ui.draw_texture(track, at)
+		var travel := track.get_width() - knob.get_width()
+		ui.draw_texture(knob, at + Vector2(travel * float(steps) / maxf(Settings.STEPS, 1), (track.get_height() - knob.get_height()) / 2.0), Color.WHITE if col == AMBER else Color(0.75, 0.75, 0.8))
+		return
 	for s in Settings.STEPS:
 		var filled := s < steps
 		ui.draw_rect(Rect2(pos + Vector2(s * 6, 0), Vector2(4, 6)), col if filled else Color(DIM, 0.35))

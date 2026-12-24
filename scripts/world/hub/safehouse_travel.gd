@@ -36,7 +36,7 @@ func _show_prompt() -> void:
 	var label := Label.new()
 	label.text = "UP  back to the bunker"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.position = Vector2(120, 284)
+	label.position = Vector2(120, 324)  # below the clear panel
 	label.size = Vector2(400, 12)
 	label.add_theme_color_override(&"font_color", Color(1, 0.78, 0.5))
 	label.add_theme_color_override(&"font_outline_color", Color(0.03, 0.02, 0.06))

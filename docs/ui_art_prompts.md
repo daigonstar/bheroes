@@ -373,6 +373,54 @@ LEVEL UP, spelled L-E-V-E-L U-P`.
 
 ---
 
+## 12. Painted font: `ui_font.png`
+
+16:9. One alphabet painted as seven lines of letters. `tools/slice_font.py` cuts
+it into a game font (`assets/fonts/painted.fnt`) that any screen can draw with.
+Use it for titles, banners, names, numbers and button labels. Long dialogue text
+can use it too if the lowercase comes out clear (check at the real size with
+`tools/godot/capture_font.gd`); otherwise keep a plain font for sentences.
+
+Paste the **Style block** first (the magenta background rule stays), then this.
+Attach your finished `ui_hud.png` so the colours match.
+
+```text
+Create ONE font sheet: the whole alphabet and the symbols the game needs, painted as chunky pixel-art lettering in the exact style of the attached HUD sheet. 16:9.
+
+THE LETTERS (every one a separate piece, drawn once, in this exact order, left to right, in seven lines from top to bottom):
+- Line 1: A B C D E F G H I J K L M
+- Line 2: N O P Q R S T U V W X Y Z
+- Line 3: a b c d e f g h i j k l m
+- Line 4: n o p q r s t u v w x y z
+- Line 5: 0 1 2 3 4 5 6 7 8 9
+- Line 6: . , ! ? : ; ' " - +
+- Line 7: / % ( ) & # > < = *
+
+LOOK OF THE LETTERS:
+- Bold, simple, easy-to-read letter shapes, like a heavy block typeface for an action game: no serifs, no swirls, no ornaments, no gaps cut into strokes. Slight forward slant is fine, but the same slant on every letter.
+- Fill: pale warm cream-white with a lighter top edge and a 2-pixel ember-orange (#ff8426) lower edge, like lit metal. Around every letter a thick 2-pixel near-black navy (#120f1f) outline. A few chipped-paint specks are fine but never hide the shape.
+- Hard pixel edges, one consistent pixel size across the sheet. No glow, no shadow, no blur.
+
+SIZE AND SPACING:
+- All capital letters and digits are exactly the same height (about one eleventh of the image height). Lowercase letters are about three quarters of that height, except tall ones (b d f h k l t) which reach capital height. Letters like g j p q y hang below the line.
+- Every line of letters sits on its own straight, level baseline, and all seven lines are the same distance apart.
+- Every letter has a wide empty gap on all sides: no two letters touch, and nothing touches the edge of the image. The two dots of ":" and ";" and the two ticks of the quote mark stay close together so they read as one symbol.
+- Nothing else on the image: no frames, no lines, no boxes, no labels, no guides, no sample words.
+```
+
+If one letter comes out wrong, regenerate the sheet or fix it by asking for that
+one line again; the cutter wants all seven lines in one picture. With **Nano
+Banana 3** swap the background line for the transparent one in the Banana 3
+note above.
+
+Cut it with `python3 tools/slice_font.py` (needs Pillow, numpy and scipy). The
+default letter height is 14 game pixels; `--cap 18` makes it bigger. The size
+you cut is the size to draw at (a bitmap font doesn't stretch). The tool prints
+what it found and stops with a plain message if a line has the wrong number of
+letters.
+
+---
+
 ## Where each sheet ends up
 
 | Sheet | Replaces | Code that will use it |
@@ -385,6 +433,7 @@ LEVEL UP, spelled L-E-V-E-L U-P`.
 | `ui_glyphs.png` | text like "E use  C next" | HUD hints, menus, tutorial prompts |
 | `ui_numbers.png` | default font numbers | `scripts/ui/damage_number.gd` |
 | `ui_banners.png` | the toast line | `hud.gd` toasts, level-up, boss warning |
+| `ui_font.png` | the plain pixel font for titles, names and numbers | `assets/fonts/painted.fnt` (cut by `tools/slice_font.py`) |
 
 Bindings the glyphs need to cover today (from `project.godot`): jump A /
 Space, light attack X / J, heavy attack Y / L, dodge B / O, guard LB / U,
