@@ -155,6 +155,7 @@ func _sakura_arrives() -> void:
 	check(scene != null and hero.input != input, "at half its health the fight stops for a scene")
 	if scene == null:
 		return
+	check(fight.bar.modulate.a == 0.0, "with the boss bar out of the way of the words")
 	check(await until(func() -> bool: return not van.turret_alive, 3600) and scene.playing, "Sakura cuts the turret in it")
 	check(van.global_position.x > fight.arena_left + 450.0, "with the van out from between them (at +%d)" % (van.global_position.x - fight.arena_left))
 	check(await until(func() -> bool: return hero.input == input, 7200) and Party.unlocked.has(&"sakura"), "then the fight goes on with Sakura in the crew")

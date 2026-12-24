@@ -23,6 +23,7 @@ var _notches := PackedFloat32Array()
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # a scene holds the fight still, and the bar has to go
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
