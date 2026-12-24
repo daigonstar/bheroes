@@ -9,8 +9,10 @@ signal closed
 const BOX := Rect2(60, 262, 520, 74)
 const LIST := Rect2(130, 70, 380, 200)
 const ROW_H := 26.0
+## Where the words start in the talk box, past the face socket.
+const TALK_X := 66.0
 ## What three lines of the talk box can hold.
-const PAGE_CHARS := 190
+const PAGE_CHARS := 170
 const AMBER := Color(1, 0.78, 0.45)
 const PAPER := Color(0.93, 0.9, 0.98)
 const DIM := Color(0.6, 0.56, 0.7)
@@ -179,7 +181,11 @@ func _draw() -> void:
 		_draw_list()
 
 
-func _frame(r: Rect2) -> void:
+func _frame(r: Rect2, talk := false) -> void:
+	if talk and UiKit.nine_edges(self, "ui_dialogue", "dialogue_box", r.grow(6), 66, 14, 14, 14):
+		return
+	if not talk and UiKit.nine(self, "ui_menu", "menu_frame", r.grow(8), 16):
+		return
 	draw_rect(r, Color(0.045, 0.035, 0.075, 0.95))
 	draw_rect(r, Color(0.36, 0.27, 0.3), false, 1.0)
 	draw_rect(Rect2(r.position, Vector2(r.size.x, 2)), AMBER)
@@ -190,12 +196,17 @@ func _say(at: Vector2, text: String, c: Color, align := HORIZONTAL_ALIGNMENT_LEF
 
 
 func _draw_talk() -> void:
-	_frame(BOX)
+	_frame(BOX, true)
 	var who := _speaker()
 	if who != "":
-		_say(BOX.position + Vector2(12, 16), who, AMBER)
-	draw_multiline_string(get_theme_default_font(), BOX.position + Vector2(12, 32), _text().left(int(_shown)),
-		HORIZONTAL_ALIGNMENT_LEFT, BOX.size.x - 24, 8, 3, PAPER)
+		var tag := Rect2(BOX.position + Vector2(TALK_X - 4, 2), Vector2(get_theme_default_font().get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 10, 14))
+		UiKit.fill(self, "ui_dialogue", "name_plate", tag)
+		_say(BOX.position + Vector2(TALK_X, 13), who, PAPER)
+		# The speaker's face goes in the box's socket.
+		var socket := Rect2(BOX.position + Vector2(-6 + 11, -6 + 11), Vector2(36, 36))
+		StoryCaption.draw_face(self, who.to_upper(), socket)
+	draw_multiline_string(get_theme_default_font(), BOX.position + Vector2(TALK_X, 32), _text().left(int(_shown)),
+		HORIZONTAL_ALIGNMENT_LEFT, BOX.size.x - TALK_X - 12, 8, 3, PAPER)
 	if _shown >= _text().length():
 		_say(BOX.position + Vector2(12, 68), "A / ENTER", DIM, HORIZONTAL_ALIGNMENT_RIGHT, BOX.size.x - 24)
 
@@ -204,18 +215,25 @@ func _draw_list() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.01, 0.04, 0.45))
 	_frame(LIST)
 	_say(LIST.position + Vector2(14, 24), _title, AMBER, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
+	# What you can spend, on the wallet plate from the shop sheet.
+	var wallet := Rect2(LIST.end.x - 118, LIST.position.y + 4, 110, 22)
+	if UiKit.fill(self, "ui_shop_save", "wallet_plate", wallet):
+		UiKit.at(self, "ui_hud", "credit_icon", wallet.position + Vector2(8, 5))
+		_say(wallet.position + Vector2(0, 15), str(Party.credits), AMBER, HORIZONTAL_ALIGNMENT_RIGHT, wallet.size.x - 10)
 	for i in rows.size():
 		var row := rows[i]
 		var r := Rect2(LIST.position + Vector2(10, 36 + i * ROW_H), Vector2(LIST.size.x - 20, ROW_H - 2))
 		var on: bool = row.get("enabled", true)
 		if i == cursor:
-			draw_rect(r, Color(1, 0.55, 0.2, 0.18))
-			draw_rect(r, Color(AMBER, 0.7), false, 1.0)
+			if not UiKit.nine(self, "ui_menu", "row_highlight", r, 3):
+				draw_rect(r, Color(1, 0.55, 0.2, 0.18))
+				draw_rect(r, Color(AMBER, 0.7), false, 1.0)
 		var x := 8.0
 		var icon := _icon(row.get("icon", &""))
 		if icon:
-			draw_texture(icon, r.position + Vector2(2, 0), Color.WHITE if on else Color(0.5, 0.5, 0.5))
-			x = 32.0
+			draw_texture(icon, r.position + Vector2(10, 0), Color.WHITE if on else Color(0.5, 0.5, 0.5))
+			x = 40.0
+		x += 6.0 if icon == null else 0.0
 		_say(r.position + Vector2(x, 10), row["text"], PAPER if on else DIM)
 		_say(r.position + Vector2(x, 20), row.get("note", ""), DIM)
 		_say(r.position + Vector2(0, 14), row.get("right", ""), AMBER if on else DIM, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 8)

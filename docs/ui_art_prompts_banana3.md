@@ -101,3 +101,31 @@ Character lines to paste in:
 - Renji: `Renji, a young swordsman with dark spiky hair, a long dark coat with a high collar, guarded and quiet; accent amber-orange (#ff8426).`
 - Sakura: `Sakura, match the attached reference exactly; bright and warm, quick to tease; accent pink (#ff7eb6).`
 - Escort Sergeant: `the Archon Escort Sergeant, a helmeted corporate officer in matte-navy armour with a cyan visor; replace the 8 expressions with: 1 neutral, 2 barking orders, 3 visor flaring, 4 smug, 5 surprised, 6 hurt, 7 visor cracked, 8 visor dark (defeated); accent cyan (#59c8ff).` Attach `cinder_ward_enemies/boss_sergeant.png`.
+
+## ui_font.png (painted font, cut by tools/slice_font.py)
+
+Paste the Style block above first and attach `ui_hud.png`. Extra lines for Banana 3: the background is transparent, as in the Style block.
+
+```text
+Create ONE font sheet: the whole alphabet and the symbols the game needs, painted as chunky pixel-art lettering in the exact style of the attached HUD sheet. 16:9.
+
+THE LETTERS (every one a separate piece, drawn once, in this exact order, left to right, in seven lines from top to bottom):
+- Line 1: A B C D E F G H I J K L M
+- Line 2: N O P Q R S T U V W X Y Z
+- Line 3: a b c d e f g h i j k l m
+- Line 4: n o p q r s t u v w x y z
+- Line 5: 0 1 2 3 4 5 6 7 8 9
+- Line 6: . , ! ? : ; ' " - +
+- Line 7: / % ( ) & # > < = *
+
+LOOK OF THE LETTERS:
+- Bold, simple, easy-to-read letter shapes, like a heavy block typeface for an action game: no serifs, no swirls, no ornaments, no gaps cut into strokes. Slight forward slant is fine, but the same slant on every letter.
+- Fill: pale warm cream-white with a lighter top edge and a 2-pixel ember-orange (#ff8426) lower edge, like lit metal. Around every letter a thick 2-pixel near-black navy (#120f1f) outline. A few chipped-paint specks are fine but never hide the shape.
+- Hard pixel edges, one consistent pixel size across the sheet. No glow, no shadow, no blur.
+
+SIZE AND SPACING:
+- All capital letters and digits are exactly the same height (about one eleventh of the image height). Lowercase letters are about three quarters of that height, except tall ones (b d f h k l t) which reach capital height. Letters like g j p q y hang below the line.
+- Every line of letters sits on its own straight, level baseline, and all seven lines are the same distance apart.
+- Every letter has a wide empty gap on all sides: no two letters touch, and nothing touches the edge of the image. The two dots of ":" and ";" and the two ticks of the quote mark stay close together so they read as one symbol.
+- Nothing else on the image: no frames, no lines, no boxes, no labels, no guides, no sample words.
+```

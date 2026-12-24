@@ -39,6 +39,7 @@ func _draw() -> void:
 		return
 	var tint := Color(1, 1, 1, clampf(_left * 3.0, 0.0, 1.0))
 	if _ok:
+		UiKit.at(self, "ui_shop_save", "saved_banner", Vector2(382, 304), tint)
 		draw_texture(FRAMES[int(_left * 8.0) % FRAMES.size()], Vector2(612, 306), tint)
 		return
 	var text := "Couldn't save. Is the disk full?"
