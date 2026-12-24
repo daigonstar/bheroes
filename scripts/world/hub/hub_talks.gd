@@ -42,4 +42,4 @@ func usual() -> PackedStringArray:
 
 
 static func heard_mark(who: StringName, t: HubTalk) -> StringName:
-	return StringName("hub_%s_%s" % [String(who).to_snake_case(), t.after])
+	return StringName("hub_%s_%s" % [String(who).to_snake_case(), t.id if t.id != &"" else t.after])

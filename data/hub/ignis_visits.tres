@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="frog"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"frog"
+first = PackedStringArray("Sakura: Was Renji always like this? When you were little?", "Ignis: He cried ONCE! Over a frog! Great big wet eyes! I had to give it a funeral! With a DRUM!", "Renji: It was a good frog.", "Ignis: ...It was a good frog. Shut UP!")
+lines = PackedStringArray("Ignis: The drum was a BUCKET! We were EIGHT!")
+
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"guard"
+first = PackedStringArray("Ignis: Left hand UP! Higher! I'm teaching the kid to block, because SOMEBODY hasn't!", "Sakura: I'm holding soup, Ignis.", "Ignis: Then guard the SOUP! ...You're better than you were on that pier. Loads better. EAT YOUR NOODLES!")
+lines = PackedStringArray("Ignis: She blocked me with a LADLE! It was GREAT! Don't tell her I said great!")
+
+[sub_resource type="Resource" id="spoon"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"spoon"
+first = PackedStringArray("Ignis: I brought the spoon back! I didn't STEAL it, it was in my pocket!", "Sakura: That's a different spoon.", "Ignis: It's a BETTER spoon!", "Renji: Sit down. It's going cold.", "Ignis: ...Yeah. Alright. Only 'cause it's going cold!")
+lines = PackedStringArray("Ignis: I'm NOT staying! I'm just finishing THIS one! And maybe that one!")
+
+[sub_resource type="Resource" id="late"]
+script = ExtResource("2")
+after = &"city_centre"
+id = &"late"
+first = PackedStringArray("Ignis: I can't stop! I've got a THING!", "Sakura: You said that two hours ago. Before the dumplings.", "Ignis: It's a LATE thing!", "Subaru: I've told him there's a bunk made up. He pretended he'd gone deaf.")
+lines = PackedStringArray("Ignis: Is it true there's a bunk? Not that I CARE! ...Is it a top one?")
+
+[sub_resource type="Resource" id="poster"]
+script = ExtResource("2")
+after = &"city_centre"
+id = &"poster"
+first = PackedStringArray("Ignis: They left me OFF the poster! I burned half a pier down! Where's MY face?!", "Sakura: You're cross because you're not wanted?", "Ignis: I just thought you could do with one more up there with you, that's all! And the drawing's RUBBISH!")
+lines = PackedStringArray("Ignis: Tell that scarf fella they did his nose nice! ...What? They DID!")
+
+[sub_resource type="Resource" id="chiyo"]
+script = ExtResource("2")
+after = &"centre_chiyo_gone"
+id = &"chiyo"
+first = PackedStringArray("Ignis: Hey. I heard. I won't stop long.", "Sakura: You can stop long.", "Ignis: ...Okay.", "He sits down next to Sakura and doesn't say anything else. After a while he moves his bowl over beside hers.")
+lines = PackedStringArray("They're just sitting. There's a stool free.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("frog"), SubResource("guard"), SubResource("spoon"), SubResource("late"), SubResource("poster"), SubResource("chiyo")])

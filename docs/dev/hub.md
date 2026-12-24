@@ -24,12 +24,54 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 | `Decor` | Your own 2D sprites, in front of the 3D rooms |
 | `Set3D` | The 3D rooms, built by Blender. Don't edit these by hand |
 
-## No hero switching at home
+## You're always Renji at home
 
-You stay whoever was leading the last stage. The `Hero` node's **Can Switch**
-box is off in this scene, which stops Tab / RB and hides the bench on the HUD.
-In the pause menu, Tab / RB still shows the other hero's gear so you can equip
-them. Tick the box if you ever want switching back.
+Whoever was leading outside, the player is Renji in the bunker, and the other
+hero leads again when you go out. Everybody else is one of the people there.
+The `Hero` node's **Can Switch** box is off in this scene, which stops Tab / RB
+and hides the bench on the HUD. In the pause menu, Tab / RB still shows the
+other hero's gear so you can equip them.
+
+## How the bunker follows the story
+
+Several boxes in the inspector take **a point in the story**: a finished
+mission (`cinder_ward`, `ward7`, `flooded_metro`, `dock19`, `city_centre`), a
+mark (`sakura_joined`, `kuro_joined`, `volt_joined`, `centre_chiyo_gone`...) or
+a finished quest. In code that's `Party.happened(id)`.
+
+- **Appears After** on a person, station or prop: not there until then.
+- **Gone After** on a prop: taken away again. Kuro's mat is four props, each one
+  closer to the others.
+- **Talks** on a station: what's said from each point on. Double-click a file in
+  `data/hub/` to edit it. Each entry has **After**, **First** (the news, said
+  once) and **Lines** (every time after that). **Move To**, **Routine** and
+  **Quiet** change where they stand and what they do. Before the first entry,
+  the station's own **Lines** are used. A small amber light shows while there's
+  news to hear.
+
+Read [how everyone talks](../story/voices.md) before you write a line. A page
+holds 190 letters.
+
+### Cutscenes
+
+![Sakura sees the bunker for the first time](../images/hub/scene_arrival.png)
+
+The nodes under `Scenes` are cutscenes, written the same way as in the stages
+(the list of `@` directions is at the top of `scripts/world/side/story_scene.gd`).
+The people in the room are the actors, so there's no need for `@cast`: `@walk`,
+`@act` and `@face` work on them by name. **After** is the point in the story it
+waits for. When several wait at the same spot, only the newest plays. Use
+`@camera x 66 seconds`: the 66 leaves room for the caption box under the floor.
+
+### Ignis drops in
+
+![Ignis at the noodle bar](../images/hub/scene_ignis.png)
+
+The first time home after Dock 19 he's at the noodle bar with Sakura, in the
+scene `IgnisDropsIn`. After that he's there on about one visit in three:
+**Chance** on the `IgnisVisits` node. What they talk about is in
+`data/hub/ignis_visits.tres`. Each visit picks one that hasn't been heard, and
+newer chapters come first. To add one, give it an **Id** of its own.
 
 ## Change what something says or does
 
@@ -40,8 +82,7 @@ Click a node under `Stations` and look at the inspector.
 - **Lines**: one entry per page of talk. `Sakura: Hello` puts her name on the box.
 - **Size**: how close the hero has to be.
 - **Speaker**: the person whose "talk" animation plays.
-- **Hero Id**: only works while that hero is at home, not leading.
-
+- **Talks**: what they say as the story moves on, see above.
 - **Lore Id**: something to read, see below.
 - **Gift Item**, **Needs Item**, **Gift Lines**, **Done Lines**: hands over an
   item once, if the crew owns another one. The drinks machine works this way.
@@ -134,6 +175,10 @@ routine, like the cat. Tick **Follows** on their station so it goes with them.
 If one frame of a sheet has a small mistake, `"fixes"` in its `manifest.json`
 copies a box from another frame over it. Subaru's removes a second cloth that
 was drawn in four of the wiping frames.
+
+Borrowing a sheet: **Stand In** is any `anims.json`, **Stand In Anim** the row
+to rest in and **Talk Anim** the one for speaking. Kuro, Volt and Ignis do this
+until they have sheets of their own.
 
 No sheet yet? They show up as a grey silhouette, so you can still place them.
 Prompts for the first nine people are in

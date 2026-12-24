@@ -29,8 +29,8 @@ lines = PackedStringArray("Subaru: Whoever's humming that tune, hum something el
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Subaru: Is that a burn? Come here. Butter? No, never butter, who told you butter? Cold water, and hold still.", "Subaru: I hear there's a big lad down at the docks who eats out of delivery boxes. Cold! I'm sending him a proper one, and you can't stop me.")
-lines = PackedStringArray("Subaru: Two bowls went to the docks last night. One came back licked clean, one not touched, and far too much money under it. Silly boy.")
+first = PackedStringArray("Subaru: Is that a burn? Come here. Butter? No, never butter, who told you butter? Cold water, and hold still.", "Subaru: That friend of yours had three bowls and left far too much money under the last one. Silly boy. He's nothing but elbows.")
+lines = PackedStringArray("Subaru: I'm one spoon short. I know exactly who's got it, and I'm not asking for it back. He'll have to come and see us, won't he?")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")

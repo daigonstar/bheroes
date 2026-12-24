@@ -32,9 +32,6 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE }
 @export var speaker: NodePath
 ## Moves along with the speaker, for someone who strolls about.
 @export var follows := false
-## Set to a hero's id and it only works while that hero is at home (someone
-## else is leading).
-@export var hero_id: StringName = &""
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
 
@@ -133,7 +130,8 @@ func gift_ready() -> bool:
 func usable() -> bool:
 	if not Party.happened(appears_after):
 		return false
-	return hero_id == &"" or (Party.unlocked.has(hero_id) and Party.lead != null and Party.lead.id != hero_id)
+	var who := get_node_or_null(speaker) as HubNpc
+	return who == null or who.here()
 
 
 func _rebuild() -> void:

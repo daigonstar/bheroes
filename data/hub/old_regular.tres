@@ -17,7 +17,7 @@ first = PackedStringArray("Old regular: Who's the tall lass with the shiny coat?
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Old regular: Line 3? Ooh, no. No, love, you don't want Line 3. I should have been on the last train, you know. I'd stopped for a bowl.", "Old regular: My friend Pat went on ahead. Said, 'I'll save you a seat.' ...Is there any more tea in that pot, do you think?")
+first = PackedStringArray("Old regular: Line 3? Ooh, no. No, love, you don't want Line 3. I should have been on the last train, you know. I'd stopped for a bowl.", "Old regular: My friend Pat went on ahead. Said, 'I'll save you a seat.' ...Is there any more tea in that pot, do you think?", "Renji: I'll get it.")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")

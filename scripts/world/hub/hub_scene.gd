@@ -3,17 +3,20 @@ class_name HubScene
 extends StoryScene
 ## A cutscene in the bunker. It works like any StoryScene, with two differences:
 ## it waits for its point in the story, and its actors are the people already
-## standing in the hub (People/). Whoever the player is leading is played by
-## the hero. Several live side by side under Scenes, oldest first, and only the
-## newest one that's due plays: nobody sits through old news.
+## standing in the hub (People/). Renji is played by the hero. Several can wait
+## at the same spot under Scenes, oldest first: then only the newest one that's
+## due plays, and nobody sits through old news.
 
 ## The point in the story it follows: a mission's id, a mark or a quest.
 @export var after: StringName = &""
 ## Who stands somewhere else when it begins: name to pixels from the left.
 @export var starts: Dictionary[String, float] = {}
 
+## The visit that's over when this scene is, if any.
+@export var ends_visit: NodePath
+
 ## Names in the script that aren't the name of the node under People/.
-const NODES := {"RENJI": ^"RenjiAtHome", "SAKURA": ^"SakuraAtHome"}
+const NODES := {"SAKURA": ^"SakuraAtHome"}
 ## How far below the floor the camera may go in a scene, so that the caption box
 ## sits under people's feet: "@camera x 66 seconds".
 const ROOM_FOR_WORDS := 80
@@ -30,14 +33,14 @@ func _can_start(who: HeroController) -> bool:
 	if not super(who) or not due() or not _hub().is_free():
 		return false
 	for later in get_parent().get_children().slice(get_index() + 1):
-		if later is HubScene and later.due():
+		if later is HubScene and later.due() and later.position == position:
 			return false
 	return true
 
 
 func play(who: HeroController) -> void:
 	for older in get_parent().get_children().slice(0, get_index()):
-		if older is HubScene and older.due():
+		if older is HubScene and older.due() and older.position == position:
 			Party.mark(older.mark_id)
 	for npc: HubNpc in _hub().get_node(^"People").get_children():
 		if npc.walks <= 0.0:
@@ -55,10 +58,12 @@ func play(who: HeroController) -> void:
 func release() -> void:
 	for npc: HubNpc in _homes:
 		npc.speak(false)
-		npc.look(npc.flip)
 		npc.place(_homes[npc])
 	_homes.clear()
 	if playing:
+		var visit := get_node_or_null(ends_visit) as HubVisit
+		if visit:
+			visit.end()
 		(_hub().get_node(^"Stations") as Node2D).visible = true
 		create_tween().tween_property(_hub().camera, ^"limit_bottom", _floor, 0.0 if skipped else 0.6)
 	super()

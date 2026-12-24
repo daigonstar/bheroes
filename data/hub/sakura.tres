@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="cinder_ward"]
 script = ExtResource("2")
 after = &"cinder_ward"
-first = PackedStringArray("Sakura: Okay so there's a BED, with my name on it, on actual tape, and there's a drawer, and the drawer has nothing in it, it's just for me?", "Sakura: I had a whole room at Kurogane House and I never once cared about a drawer. Is that weird? That's weird. Which bunk's yours?")
+first = PackedStringArray("Sakura: Okay so there's a BED, with my name on it, on actual tape, and there's a drawer, and the drawer has nothing in it, it's just for me?", "Sakura: I had a whole room at Kurogane House and I never once cared about a drawer. Is that weird? That's weird. Which bunk's yours?", "Renji: Top one. It leaks. Take the bottom.")
 lines = PackedStringArray("Sakura: Okay, important. This couch has one bad spring, and I've named him Gerald. Sit on the left.")
 
 [sub_resource type="Resource" id="kuro_joined"]
@@ -17,32 +17,32 @@ first = PackedStringArray("Sakura: So Scarf Guy just falls out of the sky, tells
 [sub_resource type="Resource" id="ward7"]
 script = ExtResource("2")
 after = &"ward7"
-first = PackedStringArray("Sakura: Do you think Kuro likes me? He said four whole words at dinner. One of them was 'no', but he said it to me, so.", "Sakura: And Volt asked me what a blanket's for, and I started explaining and then I didn't actually know? Warm? Feelings? I gave her mine.")
+first = PackedStringArray("Sakura: Do you think Kuro likes me? He said four whole words at dinner. One of them was 'no', but he said it to me, so.", "Sakura: And Volt asked me what a blanket's for, and I started explaining and then I didn't actually know? Warm? Feelings? I gave her mine.", "Renji: He asked where you were. Earlier.")
 lines = PackedStringArray("Sakura: Don't look now. Kuro's asleep sitting up and the cat's on him. I said don't LOOK, he'll hear you looking.")
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Sakura: Can I say something, and you don't have to say anything back? When it was singing at you, you just... stopped. Your eyes were open.", "Sakura: I kept shouting your name. I didn't know if I was allowed to hit you. I nearly hit you.", "Sakura: Anyway. You're here. Do you want half of this? It's mostly crust.")
+first = PackedStringArray("Sakura: Can I say something, and you don't have to say anything back? When it was singing at you, you just... stopped. Your eyes were open.", "Sakura: I kept shouting your name. I didn't know if I was allowed to hit you. I nearly hit you.", "Sakura: Anyway. You're here. Do you want half of this? It's mostly crust.", "Renji: I heard you. Down there. Couldn't hear anything else.")
 lines = PackedStringArray("Sakura: I keep checking you're still in there. Sorry. I'll stop. ...Are you, though? Okay. Good. Stopping.")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Sakura: You had a whole brother-person? Who's on FIRE? And you were just never going to mention it?", "Sakura: He called me 'kid', which, rude, but then he asked if I'd eaten, so now I don't know what to do with him. Is he always like that?")
+first = PackedStringArray("Sakura: You had a whole brother-person? Who's on FIRE? And you were just never going to mention it?", "Sakura: He called me 'kid', which, rude, but then he asked if I'd eaten, so now I don't know what to do with him. Is he always like that?", "Renji: He asks that when he means something else.")
 lines = PackedStringArray("Sakura: I'm not a kid. Do I look like a kid? It's the hair clips, isn't it. I'm not taking them out.")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Sakura: I really thought that was it. I thought they'd see it and everyone would just... I don't know. Put their shopping down.", "Sakura: And then he talked for one minute, and this lady next to me went 'how awful'. About us.", "Sakura: Sorry. I'm not being much fun, am I.")
+first = PackedStringArray("Sakura: I really thought that was it. I thought they'd see it and everyone would just... I don't know. Put their shopping down.", "Sakura: And then he talked for one minute, and this lady next to me went 'how awful'. About us.", "Sakura: Sorry. I'm not being much fun, am I.", "Renji: You did good. ...Have you eaten.")
 lines = PackedStringArray("Sakura: There was one student who kept looking at the screen after it went off. I keep thinking about them. I hope they got home all right.")
 quiet = true
 
 [sub_resource type="Resource" id="centre_chiyo_gone"]
 script = ExtResource("2")
 after = &"centre_chiyo_gone"
-first = PackedStringArray("Sakura: She used to cut my toast into stars. I was fourteen. I told her to stop, and she did.", "Sakura: I wish I hadn't told her to stop.", "Sakura: You can stay if you want. You don't need to say anything.")
+first = PackedStringArray("Sakura: She used to cut my toast into stars. I was fourteen. I told her to stop, and she did.", "Sakura: I wish I hadn't told her to stop.", "Sakura: You can stay if you want. You don't need to say anything.", "Renji: There's tea. It's plum.")
 lines = PackedStringArray("Sakura: Hi. I'm okay. I'm not, but I'm okay. Sit with me a bit?")
 routine = PackedStringArray("sit")
 quiet = true

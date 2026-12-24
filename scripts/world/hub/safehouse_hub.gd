@@ -31,6 +31,8 @@ var _toast := 0.0
 var _ambient_target := Color.WHITE
 var _busy := false
 var _speaker: HubNpc
+## At home the player is always Renji. This is who was leading outside.
+var _led_before: HeroData
 var _blocks: Array[SolidBlock] = []
 
 @onready var hero: HeroController = $Hero
@@ -47,6 +49,8 @@ var _blocks: Array[SolidBlock] = []
 
 func _ready() -> void:
 	$Set3D.add_to_group(&"set_3d")
+	_led_before = Party.lead
+	Party.lead_with(&"renji")
 	add_to_group(Saves.PLACE_GROUP)
 	Saves.take_place(Saves.HUB)
 	Saves.request()
@@ -61,6 +65,7 @@ func _ready() -> void:
 	_setup_rain()
 	for s: HubStation in $Stations.get_children():
 		s.catch_up()
+	($IgnisVisits as HubVisit).decide()
 	for npc: HubNpc in $People.get_children():
 		npc.build($Set3D)
 	for prop: HubProp in $Props.get_children():
@@ -77,6 +82,12 @@ func _ready() -> void:
 	ambient.color = _ambient_target
 	fade.modulate.a = 1.0
 	create_tween().tween_property(fade, ^"modulate:a", 0.0, 0.5)
+
+
+## Out of the door: whoever was leading leads again.
+func _exit_tree() -> void:
+	if _led_before:
+		Party.lead_with(_led_before.id)
 
 
 func _process(delta: float) -> void:

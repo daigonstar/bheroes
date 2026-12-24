@@ -323,6 +323,16 @@ func cycle_lead() -> bool:
 	return true
 
 
+## Puts one particular hero in front, for places that need them. True if it did.
+func lead_with(hero_id: StringName) -> bool:
+	var hero := get_hero(hero_id)
+	if hero == null or not unlocked.has(hero_id) or lead == hero:
+		return false
+	lead = hero
+	lead_changed.emit(lead)
+	return true
+
+
 ## Called when the lead hero's HP hits 0. If another hero is still standing,
 ## they take the lead and this returns true; if not, false (the party is down
 ## and it's time for the checkpoint).

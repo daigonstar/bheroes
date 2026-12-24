@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="cinder_ward"]
 script = ExtResource("2")
 after = &"cinder_ward"
-first = PackedStringArray("Lantern: Before anything else, are you both all right? Good. There are dry socks on the pipe. They don't match, but they're clean.", "Lantern: The relay you took down has let go of Cinder-Ward, and nobody can listen in on that street any more. That hasn't happened since the Hollowing.", "Lantern: I went through the drive while you were eating. It was reporting to a tower in Ward-7. The Red Circuit gang holds the rooftops there.")
+first = PackedStringArray("Lantern: Before anything else, are you both all right?", "Renji: Fine.", "Lantern: Good. There are dry socks on the pipe. They don't match, but they're clean.", "Lantern: The relay you took down has let go of Cinder-Ward, and nobody can listen in on that street any more. That hasn't happened since the Hollowing.", "Lantern: I went through the drive while you were eating. It was reporting to a tower in Ward-7. The Red Circuit gang holds the rooftops there.")
 lines = PackedStringArray("Lantern: The tower is on top of the old slaughterhouse in Ward-7. I've marked it on the table. Have you slept yet?")
 
 [sub_resource type="Resource" id="kuro_joined"]
@@ -23,7 +23,7 @@ lines = PackedStringArray("Lantern: It's Line 3, four levels down. Please stay w
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Lantern: I lost you for eleven minutes down there. I kept calling. I expect I sounded a bit foolish.", "Lantern: Whatever it was, you can tell me when you're ready. I won't bring it up over supper.", "Lantern: Now, the drive. Nine trucks a night go to Dock 19 with their headlights off. Would you find out what's in them?")
+first = PackedStringArray("Lantern: I lost you for eleven minutes down there. I kept calling. I expect I sounded a bit foolish.", "Lantern: Whatever it was, you can tell me when you're ready. I won't bring it up over supper.", "Renji: ...Okay.", "Lantern: Now, the drive. Nine trucks a night go to Dock 19 with their headlights off. Would you find out what's in them?")
 lines = PackedStringArray("Lantern: There's a barge at berth four, and it will have a manifest. That's the list of what's on board. Bring me that, and bring yourselves back.")
 routine = PackedStringArray("listen", "idle", "table")
 

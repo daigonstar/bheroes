@@ -13,7 +13,7 @@ move_to = 1790.0
 [sub_resource type="Resource" id="ward7"]
 script = ExtResource("2")
 after = &"ward7"
-first = PackedStringArray("Kuro: Those samurai used my clan's techniques. Badly. The third one had his thumb in the wrong place.", "Kuro: I will be taking them back, every one. You happen to be walking the same way. Do not make it into something.")
+first = PackedStringArray("Kuro: Those samurai used my clan's techniques. Badly. The third one had his thumb in the wrong place.", "Kuro: I will be taking them back, every one. You happen to be walking the same way. Do not make it into something.", "Renji: There's rice.")
 lines = PackedStringArray("Kuro: You are standing on my mat. It is not my mat. You are still standing on it.")
 move_to = 1790.0
 
@@ -27,7 +27,7 @@ move_to = 1640.0
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Kuro: When my clan was killed, there was no list. I have had to keep it in my head. Thirty-one names. I say them in the morning.", "Kuro: I would like to help the ones who are on yours. I am asking. I do not do that often, so please answer quickly.")
+first = PackedStringArray("Kuro: When my clan was killed, there was no list. I have had to keep it in my head. Thirty-one names. I say them in the morning.", "Kuro: I would like to help the ones who are on yours. I am asking. I do not do that often, so answer quickly.", "Renji: Yes.")
 lines = PackedStringArray("Kuro: Your friend Ignis bowed to me. Wrong depth, wrong hand, and he nearly fell over. I returned it. It would have been rude not to.")
 move_to = 1520.0
 

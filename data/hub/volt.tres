@@ -12,7 +12,7 @@ lines = PackedStringArray("Volt: Subaru said to make myself at home, so I repair
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Volt: You asked me not to tell Lantern what we heard. I have never kept a secret before. Where do people put them?", "Volt: I called for you eleven times when you stopped moving. Once would have been enough to confirm it. I do not know why I kept going.")
+first = PackedStringArray("Volt: You asked me not to tell Lantern what we heard. I have never kept a secret before. Where do people put them?", "Renji: You just carry it.", "Volt: I called for you eleven times when you stopped moving. Once would have been enough to confirm it. I do not know why I kept going.")
 lines = PackedStringArray("Volt: Sakura told me to 'sleep on it'. I lay down on the problem for six hours. It did not help.")
 
 [sub_resource type="Resource" id="dock19"]
@@ -24,7 +24,7 @@ lines = PackedStringArray("Volt: Twenty-three now. I have started saying good mo
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Volt: A woman on the news called me 'the machine'. That is correct. I did not like it. Can both be true?", "Volt: One student has watched our pictures nine times. I am not supposed to have favourites. I have a favourite.")
+first = PackedStringArray("Volt: A woman on the news called me 'the machine'. That is correct. I did not like it. Can both be true?", "Renji: Yeah.", "Volt: One student has watched our pictures nine times. I am not supposed to have favourites. I have a favourite.")
 lines = PackedStringArray("Volt: Subaru threw a ladle at the television on our behalf. I have hung the ladle up where I can see it.")
 
 [resource]

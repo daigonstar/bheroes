@@ -7,6 +7,9 @@ extends Resource
 ## The point in the story: a cleared mission (cinder_ward, ward7, flooded_metro,
 ## dock19, city_centre), a mark, or a finished quest.
 @export var after: StringName = &""
+## Only needed when two talks in one list follow the same point: a name for
+## remembering that this one has been heard. Never change it afterwards.
+@export var id: StringName = &""
 ## The news. Said once, the first time you talk after that point.
 @export var first: PackedStringArray = []
 ## Said every time after that. Empty: what they said before this point.
