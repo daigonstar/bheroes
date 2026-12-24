@@ -139,9 +139,9 @@ one_way = true
 kind = "gantry"
 
 [node name="ChimneyFloor" type="StaticBody2D" parent="Level"]
-position = Vector2(560, 10108)
+position = Vector2(740, 10108)
 script = ExtResource("solid")
-size = Vector2(800, 10)
+size = Vector2(620, 10)
 one_way = true
 kind = "gantry"
 
@@ -158,11 +158,10 @@ size = Vector2(40, 824)
 kind = "chimney"
 
 [node name="FlueRung1" type="StaticBody2D" parent="Level"]
-position = Vector2(700, 10052)
+position = Vector2(790, 10054)
 script = ExtResource("solid")
-size = Vector2(150, 8)
-one_way = true
-kind = "rung"
+size = Vector2(60, 54)
+kind = "crate"
 
 [node name="FlueRung2" type="StaticBody2D" parent="Level"]
 position = Vector2(870, 9996)
@@ -230,7 +229,14 @@ kind = "rung"
 [node name="StackCrown" type="StaticBody2D" parent="Level"]
 position = Vector2(640, 9284)
 script = ExtResource("solid")
-size = Vector2(720, 10)
+size = Vector2(410, 10)
+one_way = true
+kind = "crown"
+
+[node name="StackCrownEast" type="StaticBody2D" parent="Level"]
+position = Vector2(1230, 9284)
+script = ExtResource("solid")
+size = Vector2(130, 10)
 one_way = true
 kind = "crown"
 
@@ -363,6 +369,12 @@ script = ExtResource("solid")
 size = Vector2(1900, 160)
 kind = "street"
 
+[node name="KilnCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(370, 16950)
+script = ExtResource("solid")
+size = Vector2(52, 50)
+kind = "crate"
+
 [node name="KilnWallLeft" type="StaticBody2D" parent="Level"]
 position = Vector2(-20, 15340)
 script = ExtResource("solid")
@@ -376,7 +388,7 @@ size = Vector2(20, 1660)
 kind = "side_wall"
 
 [node name="KilnStep1" type="StaticBody2D" parent="Level"]
-position = Vector2(430, 16942)
+position = Vector2(430, 16898)
 script = ExtResource("solid")
 size = Vector2(150, 8)
 one_way = true
@@ -576,7 +588,7 @@ position = Vector2(1000, 9800)
 position = Vector2(1000, 9420)
 
 [node name="CrownRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot")]
-position = Vector2(1180, 9284)
+position = Vector2(1290, 9284)
 respawn_time = -1.0
 
 [node name="CrownTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]

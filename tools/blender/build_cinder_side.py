@@ -307,7 +307,7 @@ def lantern_row(b, w):
             on = (i + int(x0)) % 7 == 0
             paper_lantern(b, px, 0.35, pz, "ff9a50" if on else "5a4440", r=0.15, light=on, drop=0.12)
     glow_panel(b, "row_sign", 3.6, 3.2, y - 0.3, "ff9a50", 1.3)
-    for x, p in ((6.4, "trash_can"), (16.9, "crates"), (30.0, "crates")):
+    for x, p in ((6.4, "trash_can"), (16.9, "crates")):
         cw.prop_card(b, p, x, y=0.35, back=WOOD)
     hub.bicycle(b, 24.4, 0.5, 0.0)
     for x in (13.0, 27.5):
@@ -480,9 +480,9 @@ def market_row(b, w):
         b.box(4.2 + i * 0.52, 4.62 + i * 0.52, 0.55 + (i % 2) * 0.2, 0.95 + (i % 2) * 0.2, 0.0, 0.1, c)
     glow_panel(b, "market_sign", 13.6, 3.6, y - 0.35, "ffb04a", 1.5)
     # stalls behind the lane's edge
-    for x, p in ((16.4, "stall_b"), (24.0, "stall_a"), (33.5, "stall_b")):
+    for x, p in ((19.9, "stall_b"), (24.0, "stall_a"), (33.5, "stall_b")):
         cw.prop_card(b, p, x, y=0.3, back=WOOD, depth=0.6)
-    for x, p in ((9.6, "crates"), (20.6, "crates"), (29.2, "trash_can"), (37.2, "crates")):
+    for x, p in ((9.6, "crates"), (22.1, "crates"), (29.2, "trash_can"), (37.2, "crates")):
         cw.prop_card(b, p, x, y=0.35, back=WOOD)
     hub.gas_bottles(b, 26.2, 0.8, 0.0)
     # the drawings, on the last shutter

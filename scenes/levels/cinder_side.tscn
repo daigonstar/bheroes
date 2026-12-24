@@ -61,11 +61,17 @@ size = Vector2(20, 420)
 kind = "side_wall"
 
 [node name="RowAwning1" type="StaticBody2D" parent="Level"]
-position = Vector2(430, 2340)
+position = Vector2(430, 2298)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "awning"
+
+[node name="RowCrate1" type="StaticBody2D" parent="Level"]
+position = Vector2(370, 2350)
+script = ExtResource("solid")
+size = Vector2(52, 50)
+kind = "crate"
 
 [node name="RowAc" type="StaticBody2D" parent="Level"]
 position = Vector2(610, 2288)
@@ -88,11 +94,17 @@ one_way = true
 kind = "balcony"
 
 [node name="RowAwning2" type="StaticBody2D" parent="Level"]
-position = Vector2(1250, 2338)
+position = Vector2(1250, 2298)
 script = ExtResource("solid")
 size = Vector2(130, 8)
 one_way = true
 kind = "awning"
+
+[node name="RowCrate2" type="StaticBody2D" parent="Level"]
+position = Vector2(1186, 2350)
+script = ExtResource("solid")
+size = Vector2(52, 50)
+kind = "crate"
 
 [node name="DojoYard" type="StaticBody2D" parent="Level"]
 position = Vector2(2000, 2400)
@@ -263,13 +275,13 @@ size = Vector2(20, 420)
 kind = "side_wall"
 
 [node name="MarketCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(470, 5560)
+position = Vector2(500, 5550)
 script = ExtResource("solid")
-size = Vector2(50, 40)
+size = Vector2(52, 50)
 kind = "crate"
 
 [node name="MarketAwning1" type="StaticBody2D" parent="Level"]
-position = Vector2(560, 5514)
+position = Vector2(560, 5498)
 script = ExtResource("solid")
 size = Vector2(150, 8)
 one_way = true
@@ -297,7 +309,7 @@ one_way = true
 kind = "balcony"
 
 [node name="MarketAwning2" type="StaticBody2D" parent="Level"]
-position = Vector2(1490, 5516)
+position = Vector2(1490, 5498)
 script = ExtResource("solid")
 size = Vector2(130, 8)
 one_way = true
@@ -724,7 +736,7 @@ script = ExtResource("keep")
 collectable_id = &"mem_register"
 
 [node name="RowTonic" parent="Finds" instance=ExtResource("pickup")]
-position = Vector2(1330, 2338)
+position = Vector2(1330, 2298)
 item_id = &"ember_tonic"
 
 [node name="CourtTonic" parent="Finds" instance=ExtResource("pickup")]
@@ -738,7 +750,7 @@ item_id = &"phase_draught"
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="RowTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
-position = Vector2(1160, 2400)
+position = Vector2(1120, 2400)
 respawn_time = -1.0
 aegis_max = 24
 

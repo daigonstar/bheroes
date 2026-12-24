@@ -867,12 +867,12 @@ def dress_street(b):
     # glowing neon signs & lanterns across street, market and back-alleys
     for piece, cx, zb, col_hex, sc in (
         ("sign_kanji_orange", 3.3, 3.5, "ff7a2e", 1.0),
-        ("lanterns", 12.5, 2.35, "ff9a50", 1.0),
+        ("lanterns", 12.5, 3.35, "ff9a50", 1.0),
         ("sign_neon_red_cyan", 17.0, 3.4, "ff4a58", 1.0),
         ("sign_vent_pink", 25.6, 3.4, "ff5cb8", 1.0),
         ("neon_frame", 28.6, 3.5, "6fe8ff", 1.0),
         ("sign_neon_orange", 36.2, 3.5, "ff8a3a", 1.0),
-        ("lanterns", 43.8, 2.5, "ff9a50", 1.0),
+        ("lanterns", 43.8, 3.35, "ff9a50", 1.0),
         ("sign_cyan_pink", 49.5, 3.6, "3ff0ff", 1.0),
         ("sign_kanji_orange", 60.5, 3.5, "ff7a2e", 1.0),
         ("neon_frame", 67.2, 3.6, "6fe8ff", 1.0),
@@ -893,14 +893,14 @@ def dress_street(b):
         decal(b, "pipes", px_pipe, 11.5, SF - 0.05)
 
     # ladders linking fire escapes
-    strip(b, "ladder_long", 20.2 - 0.5, 20.2 + 0.5, 1.9, 4.4, 0.2)
-    strip(b, "ladder_long", 21.6 - 0.5, 21.6 + 0.5, 3.5, 5.9, 0.2)
+    strip(b, "ladder_long", 16.4 - 0.5, 16.4 + 0.5, 1.9, 4.65, 0.2)
+    strip(b, "ladder_long", 19.7 - 0.5, 19.7 + 0.5, 3.5, 5.9, 0.2)
     strip(b, "ladder_long", 54.8 - 0.5, 54.8 + 0.5, 2.5, 4.9, 0.2)
 
     # street props, market stalls and ambush courtyard beacons
-    for tx in (7.5, 16.5, 41.2, 58.6, 74.2, 93.0):
+    for tx in (7.5, 41.2, 58.6, 73.4, 93.0):
         prop_card(b, "trash_can", tx, back=C["steel_dk"])
-    for sx, sp in ((28.8, "stall_a"), (43.5, "stall_b"), (60.2, "stall_a")):
+    for sx, sp in ((28.8, "stall_a"), (37.0, "stall_b"), (60.2, "stall_a")):
         prop_card(b, sp, sx, y=-0.1, back=C["wood"], depth=0.5)
     for cx_cr in (31.0, 50.8, 66.5, 88.8):
         prop_card(b, "crates", cx_cr)
@@ -908,7 +908,7 @@ def dress_street(b):
         card_at(b, "red_lamps", bx, 2.8, SF - 0.08, scale=1.0, mode="glow")
         b.lamp(bx, -0.4, 2.8, "ff3b3b", 5.5, 1.0)
 
-    for x in (4.25, 19.0, 33.25, 46.5, 61.5, 76.0, 91.5, 107.0):
+    for x in (4.25, 24.8, 34.4, 39.6, 61.5, 75.0, 91.5, 107.0):
         street_lamp3d(b, x)
     b.lamp(12.5, SF + 0.3, 1.6, "ffb070", 6.0, 2.2)  # noodle shop interior
     for wx, wz in ((4.0, 14.0), (44.0, 15.0), (85.0, 15.0)):
@@ -1003,7 +1003,7 @@ def noodle_shop(b, x0, x1, y=SF):
     b.box(x0, x0 + 0.12, y - 0.1, y + depth, 0.0, 2.9, C["concrete_dk"], "tex_concrete")
     b.box(x1 - 0.12, x1, y - 0.1, y + depth, 0.0, 2.9, C["concrete_dk"], "tex_concrete")
     b.box(x0, x1, y - 0.1, y, 2.15, 2.9, C["wood"])  # name board under the lanterns
-    b.box(x0 + 0.3, x1 - 0.3, y - 0.12, y - 0.1, 2.72, 2.78, C["n_warm"], "neon")  # strip light
+    b.box(x0 + 1.2, x1 - 1.7, y - 0.12, y - 0.1, 2.02, 2.08, C["n_warm"], "neon")  # strip light, under the awning
 
 
 def awning3d(b, x0, x1, z, y_front=-0.45, y_wall=SF):
@@ -1306,9 +1306,10 @@ def detailed_solid(b, s, zx0, zx1):
     elif k == "skybridge":
         skybridge3d(b, x0, x1, z1)
     elif k == "dumpster":
-        b.box(x0 + 0.04, x1 - 0.04, -0.45, 0.55, z0, z1 - 0.07, (0.34, 0.42, 0.40), "tex_metal", grime=0.05)
+        zb = on_pallet(b, x0, x1, z0, z1, piece_size("plat_dumpster")[1] * TEXEL_M)
+        b.box(x0 + 0.04, x1 - 0.04, -0.45, 0.55, zb, z1 - 0.07, (0.34, 0.42, 0.40), "tex_metal", grime=0.05)
         b.box(x0, x1, -0.48, 0.58, z1 - 0.07, z1, (0.60, 0.66, 0.64), "tex_plat_grate", grime=0.02)
-        b.card(x0 - 0.02, x1 + 0.02, z0, z1, -0.50, "plat_dumpster", "cut")
+        b.card(x0 - 0.02, x1 + 0.02, zb, z1, -0.50, "plat_dumpster", "cut")
     elif k == "wall":
         is_tunnel = TUNNEL_X[0] - 2.0 <= x0 < SHAFT_X[1]
         is_tower_shaft = "asc_shaft" in s["id"]
@@ -1325,9 +1326,18 @@ def detailed_solid(b, s, zx0, zx1):
     elif k == "transformer":
         transformer3d(b, x0, x1, z0, z1)
     elif k == "crate":
-        b.box(x0 + 0.03, x1 - 0.03, -0.42, 0.52, z0, z1 - 0.06, (0.42, 0.46, 0.56), "tex_plat_beam", grime=0.04)
-        b.box(x0, x1, -0.45, 0.55, z1 - 0.06, z1, (0.64, 0.68, 0.76), "tex_plat_grate", grime=0.02)
-        b.card(x0 - 0.02, x1 + 0.02, z0, z1, -0.47, "plat_crate", "cut")
+        n = max(1, round((z1 - z0) / (piece_size("plat_crate")[1] * TEXEL_M)))  # a tall block is a stack, not a stretched crate
+        for i in range(n):
+            c0, c1 = z0 + (z1 - z0) * i / n, z0 + (z1 - z0) * (i + 1) / n
+            c0 = on_pallet(b, x0, x1, c0, c1, piece_size("plat_crate")[1] * TEXEL_M)
+            b.box(x0 + 0.03, x1 - 0.03, -0.42, 0.52, c0, c1 - 0.06, (0.42, 0.46, 0.56), "tex_plat_beam", grime=0.04)
+            b.box(x0, x1, -0.45, 0.55, c1 - 0.06, c1, (0.64, 0.68, 0.76), "tex_plat_grate", grime=0.02)
+            b.card(x0 - 0.02, x1 + 0.02, c0, c1, -0.47, "plat_crate", "cut")
+    elif k == "plinth":
+        plinth3d(b, x0, x1, z0, z1, TW if TUNNEL_X[0] <= x0 < SHAFT_X[1] else y_wall)
+    elif k == "bench":
+        ground = -3.75 if TUNNEL_X[0] <= x0 < SHAFT_X[1] else 0.0
+        bench3d(b, x0, x1, ground, z1)
     elif k == "catwalk":
         in_tunnel = TUNNEL_X[0] - 1.0 <= x0 < SHAFT_X[1]
         in_tower = TOWER_X[0] <= x0 < ROOF_X
@@ -1555,6 +1565,43 @@ def stair_head(b, cx, zf):
     dark_way_in(b, cx, zf, y - 0.06, 0.8, 2.45, "ffc46b")
 
 
+def on_pallet(b, x0, x1, z0, z1, native):
+    """A crate or dumpster block taller than its picture stands on a pallet instead of
+    being stretched. Returns where the crate itself starts."""
+    zb = z1 - native
+    if zb - z0 < 0.12:
+        return z0
+    b.box(x0 + 0.02, x1 - 0.02, -0.44, 0.54, zb - 0.07, zb, C["wood"], "tex_metal")
+    w = (x1 - x0) / 5
+    for i in (0, 2, 4):
+        b.box(x0 + i * w + 0.02, x0 + (i + 1) * w - 0.02, -0.42, 0.5, z0, zb - 0.07, C["wood"])
+    return zb
+
+
+def plinth3d(b, x0, x1, z0, z1, back):
+    """A solid raised platform: the hero climbs onto it instead of walking through it."""
+    b.box(x0, x1, -0.55, back, z0, z1 - 0.1, C["concrete"], "tex_tunnel_tiles")
+    b.box(x0 - 0.04, x1 + 0.04, -0.62, back, z1 - 0.1, z1, (0.62, 0.62, 0.68), "tex_slab", grime=0.02)
+    strip(b, "hazard_edge", x0, x1, z1 - 0.42, z1 - 0.1, -0.57, col=(0.85, 0.82, 0.78))
+    b.lamp((x0 + x1) / 2, -1.8, z1 + 1.0, "ffc890", 6.0, 1.1)  # the tunnel lights hang behind its front
+
+
+def bench3d(b, x0, x1, z0, z1):
+    """A low one-way ledge at chest height: a bank of machinery standing just behind the
+    play plane, so the hero walks in front of it and can hop onto its top."""
+    b.box(x0 + 0.05, x1 - 0.05, 0.5, 1.5, z0, z1 - 0.08, (0.40, 0.44, 0.50), "tex_plate", grime=0.05)
+    b.box(x0, x1, 0.3, 1.55, z1 - 0.08, z1, (0.66, 0.70, 0.76), "tex_plat_grate", grime=0.02)
+    strip(b, "hazard_edge", x0, x1, z1 - 0.26, z1 - 0.08, 0.29)
+    n = max(1, round((x1 - x0) / 1.4))
+    w = (x1 - x0) / n
+    for i in range(n):  # vented doors along the front
+        a, c = x0 + i * w + 0.12, x0 + (i + 1) * w - 0.12
+        b.box(a, c, 0.44, 0.5, z0 + 0.12, z1 - 0.34, (0.30, 0.33, 0.39), "tex_metal")
+        for j in range(3):
+            b.box(a + 0.15, c - 0.15, 0.42, 0.44, z1 - 0.56 - j * 0.12, z1 - 0.51 - j * 0.12, C["black"])
+        b.box(c - 0.16, c - 0.08, 0.41, 0.44, z0 + 0.4, z0 + 0.48, C["n_cyan"] if i % 2 == 0 else C["n_warm"], "neon")
+
+
 def transformer3d(b, x0, x1, z0, z1, y0=-0.52, y1=1.2):
     """Substation transformer: 32-bit textured body, bright walkable top slab, insulators behind y=0.45."""
     b.box(x0, x1, y0, y1, z0, z1 - 0.10, (0.44, 0.52, 0.46), "tex_plate")
@@ -1578,7 +1625,7 @@ def catwalk3d(b, x0, x1, z, tunnel=False, rooftop=False):
     cap_w = min(0.32, (x1 - x0) * 0.20)
     strip(b, "hazard_edge", x0 - 0.03, x0 - 0.03 + cap_w, z - 0.20, z, -0.53)
     strip(b, "hazard_edge", x1 + 0.03 - cap_w, x1 + 0.03, z - 0.20, z, -0.53)
-    strip(b, "plat_truss", x0, x1, z - 0.90, z - 0.20, -0.49)
+    strip(b, "plat_truss", x0, x1, z - 0.66, z - 0.20, -0.49)  # cut short: a walkway at 104 px must clear a 72 px hero
     if tunnel:
         tiled_cards(b, "tunnel_catwalk", x0 - 0.05, x1, z + 0.35 - 1.25, 0.46, height=1.25, col=(0.82, 0.84, 0.88))
         for x in (x0 + 0.3, x1 - 0.4):
@@ -1788,8 +1835,11 @@ def dress_residential3d(b):
     )
     for bx0, bx1, h, col, tex, lit in specs:
         tenement(b, bx0, bx1, h, col, tex, y=2.4, lit=lit)
-    for lx in (357.0, 369.5, 382.5, 395.5, 408.5, 421.5):
+    for lx in (355.5, 361.0, 378.6, 385.0, 405.5, 421.5):
         street_lamp3d(b, lx)
+    # a shop under each awning, so it hangs over something
+    for sx0, sx1, names in ((363.6, 367.0, ("shutter_2",)), (391.9, 395.1, ("shutter_4",)), (416.2, 420.2, ("shutter_1",))):
+        shutter_bays(b, sx0, sx1, names, y=2.4)
     b.lamp(369.0, 0.4, 1.6, "ff80a8", 5.5, 0.95)
     b.lamp(427.2, 0.4, 1.6, "ffc46b", 6.0, 1.15)  # Apt 3B lobby doorway pool
 

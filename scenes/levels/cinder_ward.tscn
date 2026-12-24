@@ -97,22 +97,28 @@ size = Vector2(64, 840)
 kind = "wall"
 
 [node name="NoodleAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(420, -60)
+position = Vector2(420, -102)
 script = ExtResource("10_solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "awning"
 
-[node name="AcUnit" type="StaticBody2D" parent="Level"]
-position = Vector2(590, -112)
+[node name="NoodleCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(712, -52)
 script = ExtResource("10_solid")
-size = Vector2(50, 24)
+size = Vector2(52, 52)
+kind = "crate"
+
+[node name="AcUnit" type="StaticBody2D" parent="Level"]
+position = Vector2(790, -106)
+script = ExtResource("10_solid")
+size = Vector2(56, 24)
 kind = "ac"
 
 [node name="FireEscape1" type="StaticBody2D" parent="Level"]
-position = Vector2(700, -140)
+position = Vector2(620, -150)
 script = ExtResource("10_solid")
-size = Vector2(140, 8)
+size = Vector2(136, 8)
 one_way = true
 kind = "balcony"
 
@@ -144,11 +150,17 @@ size = Vector2(60, 40)
 kind = "dumpster"
 
 [node name="MarketAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(1680, -56)
+position = Vector2(1680, -102)
 script = ExtResource("10_solid")
 size = Vector2(160, 8)
 one_way = true
 kind = "awning"
+
+[node name="MarketCrate2" type="StaticBody2D" parent="Level"]
+position = Vector2(1864, -50)
+script = ExtResource("10_solid")
+size = Vector2(56, 50)
+kind = "crate"
 
 [node name="MarketCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(1920, -36)
@@ -177,15 +189,15 @@ size = Vector2(60, 40)
 kind = "dumpster"
 
 [node name="AlleyCrate1" type="StaticBody2D" parent="Level"]
-position = Vector2(3020, -40)
+position = Vector2(3020, -50)
 script = ExtResource("10_solid")
-size = Vector2(56, 40)
+size = Vector2(56, 50)
 kind = "crate"
 
 [node name="AlleyAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(3080, -88)
+position = Vector2(3080, -102)
 script = ExtResource("10_solid")
-size = Vector2(90, 8)
+size = Vector2(78, 8)
 one_way = true
 kind = "awning"
 
@@ -247,7 +259,7 @@ size = Vector2(120, 48)
 kind = "transformer"
 
 [node name="PipeBridge" type="StaticBody2D" parent="Level"]
-position = Vector2(5580, -100)
+position = Vector2(5580, -102)
 script = ExtResource("10_solid")
 size = Vector2(110, 8)
 one_way = true
@@ -365,26 +377,31 @@ kind = "ceiling"
 [node name="PlatformBenchLedge" type="StaticBody2D" parent="Level"]
 position = Vector2(10040, 95)
 script = ExtResource("10_solid")
-size = Vector2(160, 8)
-one_way = true
-kind = "catwalk"
+size = Vector2(160, 55)
+kind = "plinth"
 
 [node name="RailCatwalk1" type="StaticBody2D" parent="Level"]
-position = Vector2(10230, 92)
+position = Vector2(10230, 46)
 script = ExtResource("10_solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "catwalk"
 
+[node name="RailCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(10640, 98)
+script = ExtResource("10_solid")
+size = Vector2(52, 52)
+kind = "crate"
+
 [node name="RailCatwalk2" type="StaticBody2D" parent="Level"]
-position = Vector2(10710, 92)
+position = Vector2(10710, 46)
 script = ExtResource("10_solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "catwalk"
 
 [node name="TunnelUpperWalk" type="StaticBody2D" parent="Level"]
-position = Vector2(10910, 70)
+position = Vector2(10910, 46)
 script = ExtResource("10_solid")
 size = Vector2(95, 8)
 one_way = true
@@ -413,7 +430,7 @@ position = Vector2(12220, 95)
 script = ExtResource("10_solid")
 size = Vector2(120, 8)
 one_way = true
-kind = "catwalk"
+kind = "bench"
 
 [node name="VanWreck" type="StaticBody2D" parent="Level"]
 position = Vector2(12820, 90)
@@ -427,7 +444,7 @@ position = Vector2(13200, 95)
 script = ExtResource("10_solid")
 size = Vector2(100, 8)
 one_way = true
-kind = "catwalk"
+kind = "bench"
 
 [node name="PostBossCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(13480, 114)
@@ -466,13 +483,13 @@ size = Vector2(3480, 400)
 kind = "street"
 
 [node name="ResDumpster1" type="StaticBody2D" parent="Level"]
-position = Vector2(14460, -40)
+position = Vector2(14480, -52)
 script = ExtResource("10_solid")
-size = Vector2(60, 40)
+size = Vector2(64, 52)
 kind = "dumpster"
 
 [node name="ResAwning1" type="StaticBody2D" parent="Level"]
-position = Vector2(14560, -56)
+position = Vector2(14560, -104)
 script = ExtResource("10_solid")
 size = Vector2(150, 8)
 one_way = true
@@ -499,35 +516,41 @@ size = Vector2(52, 36)
 kind = "crate"
 
 [node name="ResDumpster2" type="StaticBody2D" parent="Level"]
-position = Vector2(15680, -40)
+position = Vector2(15600, -52)
 script = ExtResource("10_solid")
-size = Vector2(60, 40)
+size = Vector2(64, 52)
 kind = "dumpster"
 
 [node name="ResAwning2" type="StaticBody2D" parent="Level"]
-position = Vector2(15800, -58)
+position = Vector2(15684, -104)
 script = ExtResource("10_solid")
-size = Vector2(160, 8)
+size = Vector2(112, 8)
 one_way = true
 kind = "awning"
 
+[node name="ResCrate3" type="StaticBody2D" parent="Level"]
+position = Vector2(15930, -54)
+script = ExtResource("10_solid")
+size = Vector2(56, 54)
+kind = "crate"
+
 [node name="ResBalcony3" type="StaticBody2D" parent="Level"]
-position = Vector2(16010, -110)
+position = Vector2(16010, -108)
 script = ExtResource("10_solid")
 size = Vector2(170, 8)
 one_way = true
 kind = "balcony"
 
 [node name="ResCrate2" type="StaticBody2D" parent="Level"]
-position = Vector2(16520, -36)
+position = Vector2(16584, -50)
 script = ExtResource("10_solid")
-size = Vector2(52, 36)
+size = Vector2(52, 50)
 kind = "crate"
 
 [node name="ResAwning3" type="StaticBody2D" parent="Level"]
-position = Vector2(16640, -56)
+position = Vector2(16652, -102)
 script = ExtResource("10_solid")
-size = Vector2(160, 8)
+size = Vector2(148, 8)
 one_way = true
 kind = "awning"
 
@@ -542,7 +565,7 @@ position = Vector2(17210, -56)
 script = ExtResource("10_solid")
 size = Vector2(170, 8)
 one_way = true
-kind = "catwalk"
+kind = "bench"
 
 [node name="Asc2" type="StaticBody2D" parent="Level"]
 position = Vector2(17400, -112)
@@ -739,13 +762,13 @@ size = Vector2(1204, 820)
 kind = "rooftop"
 
 [node name="RelayCoverCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(19840, -596)
+position = Vector2(19840, -610)
 script = ExtResource("10_solid")
-size = Vector2(50, 36)
+size = Vector2(50, 50)
 kind = "crate"
 
 [node name="RelayCatwalk" type="StaticBody2D" parent="Level"]
-position = Vector2(19910, -648)
+position = Vector2(19910, -662)
 script = ExtResource("10_solid")
 size = Vector2(150, 8)
 one_way = true
@@ -782,13 +805,13 @@ width = 4800.0
 position = Vector2(9400, 150)
 script = ExtResource("12_art")
 style = "tunnel"
-width = 5080.0
+width = 4720.0
 
 [node name="Residential" type="Node2D" parent="Stage/ArtZones"]
-position = Vector2(14480, 0)
+position = Vector2(14120, 0)
 script = ExtResource("12_art")
 style = "residential"
-width = 3120.0
+width = 3480.0
 
 [node name="Rooftop" type="Node2D" parent="Stage/ArtZones"]
 position = Vector2(17600, -560)
@@ -1016,7 +1039,7 @@ script = ExtResource("14_cp")
 trigger_offset = -50.0
 
 [node name="Checkpoint9" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(14180, -70)
+position = Vector2(14180, 0)
 script = ExtResource("14_cp")
 trigger_offset = -40.0
 
@@ -1054,7 +1077,7 @@ rifle = true
 sight_range = 280.0
 
 [node name="MarketTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(1840, 0)
+position = Vector2(1800, 0)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1155,7 +1178,7 @@ sight_range = 280.0
 position = Vector2(9720, 150)
 
 [node name="PlatformTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(10120, 150)
+position = Vector2(10120, 95)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1178,7 +1201,7 @@ position = Vector2(11740, 150)
 position = Vector2(13900, 10)
 
 [node name="ShaftTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(14240, -70)
+position = Vector2(14240, 0)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1212,7 +1235,7 @@ sight_range = 280.0
 position = Vector2(19820, -560)
 
 [node name="RelayDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
-position = Vector2(19980, -690)
+position = Vector2(19980, -720)
 
 [node name="RelayBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("22_bruiser")]
 position = Vector2(20080, -560)
@@ -1473,7 +1496,7 @@ interior_bounds = Rect2(10000, -1670, 460, 260)
 inside_building = true
 
 [node name="RailCatwalk2Window" type="Area2D" parent="Stage/Doors"]
-position = Vector2(10780, 92)
+position = Vector2(10780, 46)
 script = ExtResource("30_door")
 target_path = NodePath("../TicketIntWindow")
 label = "TICKET OFFICE"
