@@ -14,12 +14,16 @@ extends Control
 ## Without one the line is left out. See for_crew().
 
 const GROUP := &"story_caption"
-const BOX := Rect2(96, 240, 448, 62)
+## The size of the drawn box (assets/ui/ui_dialogue/dialogue_box.png).
+const BOX := Rect2(86, 240, 467, 62)
 ## In a cutscene the box sits lower, so it doesn't cover anyone's feet.
 const SCENE_Y := 264.0
-const FACE := Rect2(5, 6, 50, 50)
+## The face socket inside the drawn box.
+const FACE := Rect2(12, 11, 39, 39)
 const TEXT_X := 64.0
-const TEXT_W := BOX.size.x - TEXT_X - 10.0
+const TEXT_W := BOX.size.x - TEXT_X - 14.0
+const BOX_ART := preload("res://assets/ui/ui_dialogue/dialogue_box.png")
+const COMMS_ART := preload("res://assets/ui/ui_dialogue/comms_box.png")
 const TEXT_SIZE := 15
 const FONT := preload("res://assets/fonts/BarlowCondensed-Medium.ttf")
 const NAME_FONT := preload("res://assets/fonts/BarlowCondensed-BoldItalic.ttf")
@@ -239,18 +243,15 @@ func _draw() -> void:
 	var col := color_of(_speaker)
 	var edge := COMM if _comm else col
 	var box := Rect2(Vector2(BOX.position.x, (SCENE_Y if _held else BOX.position.y) + (1.0 - a) * 6.0), BOX.size)
-	draw_rect(box.grow(2.0), Color(0.0, 0.0, 0.0, 0.5 * a))
-	draw_rect(box, Color(0.035, 0.025, 0.075, 0.94 * a))
-	draw_rect(Rect2(box.position, Vector2(box.size.x, 2)), Color(edge, a))
-	draw_rect(Rect2(box.position, Vector2(3, box.size.y)), Color(edge, a))
-	var x := box.position.x + 14.0
-	if draw_face(self, _speaker, Rect2(box.position + FACE.position, FACE.size), a, _comm):
-		x = box.position.x + TEXT_X
-	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
+	draw_texture(COMMS_ART if _comm else BOX_ART, box.position, Color(1, 1, 1, a))
+	draw_rect(Rect2(box.position + Vector2(TEXT_X - 6.0, 10.0), Vector2(2, box.size.y - 20.0)), Color(edge, 0.8 * a))
+	var x := box.position.x + TEXT_X
+	draw_face(self, _speaker, Rect2(box.position + FACE.position, FACE.size), a, _comm)
+	draw_string(NAME_FONT, Vector2(x, box.position.y + 20), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
 	if _comm:
 		var w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-		draw_string(get_theme_default_font(), Vector2(x + w + 8, box.position.y + 15), "ON COMM", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(COMM, 0.8 * a))
-	draw_multiline_string(FONT, Vector2(x, box.position.y + 34), _text, HORIZONTAL_ALIGNMENT_LEFT,
+		draw_string(get_theme_default_font(), Vector2(x + w + 8, box.position.y + 18), "ON COMM", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(COMM, 0.8 * a))
+	draw_multiline_string(FONT, Vector2(x, box.position.y + 36), _text, HORIZONTAL_ALIGNMENT_LEFT,
 		TEXT_W, TEXT_SIZE, 2, Color(0.97, 0.95, 1.0, a))
 
 

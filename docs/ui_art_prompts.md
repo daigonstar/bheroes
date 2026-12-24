@@ -12,7 +12,9 @@ font (`scripts/ui/hud.gd`, `equip_menu.gd`, `boss_bar.gd`,
 
 ## Sheets done so far
 
-`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make: `ui_icons_2` (icons for the newer items and the materials), `ui_menu`, `ui_dialogue`, `ui_boss` and the per-hero dialogue portraits.
+`ui_hud`, `portraits_hud`, `ui_icons`, `ui_icons_2`, `ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`, `ui_dialogue` and `ui_boss` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). The caption box uses `dialogue_box` and `comms_box`; the boss bar uses `boss_frame`, `boss_fill`, `boss_trail` and `phase_notch`; the boss name card uses `boss_card`. Sliced but not used yet: the name plates, advance arrows, choice boxes, shout burst, poise strips, emblem and warning strip. Still to make: `ui_menu` and the per-hero dialogue portraits.
+
+Banana 3 tends to draw a grid when a prompt mentions one. If a sheet comes back with grid lines or a flat magenta background, re-run it with the pieces placed in plain words (top-left, stacked under it) and no mention of a grid, rows or cells.
 
 ## How to run them
 

@@ -80,6 +80,26 @@ SHEETS = {
             "junos_pick", "knocking_stone", "lucky_egg", "lucky_ladle", "paper_lantern", "plum_cord", "post_strap", "star_chart",
             "stationmasters_whistle", "warm_scarf", "aegis_glass", "loom_filament", "ash_veil_steel", "boss_core", "ember_core", "keepsake")],
     },
+    "ui_dialogue": {
+        "dilate": 9,
+        "rows": [1, 1, 5, 3],
+        "names": [
+            ("dialogue_box", 0.1867), ("comms_box", 0.1867),
+            ("name_plate", 0.1), ("name_plate_enemy", 0.1),
+            ("advance_1", 0.1), ("advance_2", 0.1), ("advance_3", 0.1),
+            ("choice_box", 0.1867), ("choice_box_lit", 0.1867), ("shout_burst", 0.1867),
+        ],
+    },
+    "ui_boss": {
+        "dilate": 9,
+        "rows": [1, 1, 1, 1, 1, 3, 1],
+        "names": [
+            ("boss_frame", 0.147), ("boss_fill", 0.147), ("boss_trail", 0.147),
+            ("poise_fill", 0.147), ("poise_trail", 0.147),
+            ("boss_emblem", 0.07), ("phase_notch", 0.04), ("warning_strip", 0.147),
+            ("boss_card", 0.25),
+        ],
+    },
     "ui_glyphs": {
         "dilate": 9,
         "rows": [8, 8, 8, 8, 4, 4],

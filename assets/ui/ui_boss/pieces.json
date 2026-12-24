@@ -1,0 +1,38 @@
+{
+ "boss_frame": {
+  "w": 338,
+  "h": 29
+ },
+ "boss_fill": {
+  "w": 300,
+  "h": 12
+ },
+ "boss_trail": {
+  "w": 300,
+  "h": 12
+ },
+ "poise_fill": {
+  "w": 300,
+  "h": 8
+ },
+ "poise_trail": {
+  "w": 300,
+  "h": 8
+ },
+ "boss_emblem": {
+  "w": 25,
+  "h": 25
+ },
+ "phase_notch": {
+  "w": 3,
+  "h": 14
+ },
+ "warning_strip": {
+  "w": 134,
+  "h": 32
+ },
+ "boss_card": {
+  "w": 574,
+  "h": 61
+ }
+}
