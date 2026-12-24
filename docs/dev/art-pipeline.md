@@ -241,7 +241,16 @@ art arrives. For `portraits_<hero>.png` the slicer also writes the square
 face the dialogue box uses (`assets/ui/portraits_talk/<hero>.png`).
 
 Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
-`ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`, `ui_menu` (sliced, not wired into the pause menu yet). In the game today:
+`ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`, `ui_menu`, `ui_dialogue`, `ui_boss`, `ui_icons_2`. In the game today:
+
+- any screen can draw a piece with `UiKit` (`scripts/ui/ui_kit.gd`):
+  `UiKit.nine(self, "ui_menu", "menu_frame", rect, 16)` stretches a panel,
+  `UiKit.fill` / `UiKit.at` draw a flat piece, and each returns false if the
+  piece is missing so the screen can fall back to plain rectangles. Keep any
+  texture you load in a variable: a texture nobody holds is freed after the
+  draw and shows up as a white box. Hub talk box and shop, the ward map, city
+  map info box, minimap, area titles, save banner, title screen switches and
+  sliders all use it;
 
 - the HUD (`scripts/ui/hud.gd`) draws the plate, face, bars, quick slot and
   credits from `ui_hud`, `portraits_hud` and `ui_icons` (a consumable's icon
@@ -281,3 +290,11 @@ via `tools/pack_hero_sheets.py` (see [sakura_sprite_prompts.md](../sakura_sprite
 and [enemy_sprite_prompts.md](../enemy_sprite_prompts.md)). The older
 `tools/build_placeholder_sprites.py` script only cut temporary stand-ins from
 the Lodestone sheets and is no longer needed for current characters.
+
+### Painted font
+
+`ui_font.png` (prompt in `ui_art_prompts.md`, section 12) is one sheet of
+letters. `python3 tools/slice_font.py` cuts it into `assets/fonts/painted.png`
+and `painted.fnt`; Godot imports the `.fnt` as a normal font. A bitmap font
+doesn't resize, so cut it at the size you will draw it (`--cap 14` is the
+capital height in game pixels). Check it with `tools/godot/capture_font.gd`.
