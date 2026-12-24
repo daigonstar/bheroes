@@ -51,7 +51,7 @@ If your version can't make a transparent background, swap that rule for `Everyth
 | 28 | Mr. Arisugawa, Haruto, Nozomi, Gran | `portraits_cast_10.png` | `references/characters/cast_10.png` |
 | 29 | Joss, Broker, Little Sakura, Trooper | `portraits_cast_11.png` | `references/characters/cast_11.png` |
 
-1 to 3 can be made now, because those reference sheets exist.
+1 to 10 can be made now, because those reference sheets exist.
 
 ---
 
@@ -241,7 +241,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Takeda, an old sword master in his sixties, as Renji remembers him. Straight-backed and calm. Short swept-back white hair, clean-shaven, weathered, deeply lined skin, dark kind eyes that give little away. A long worn grey-brown coat over a plain charcoal training robe, a cedar-coloured sash, simple straw sandals. A plain wooden practice sword. No machinery, no armour, no glowing parts.
+CHARACTER: Takeda, an old sword master in his sixties, as Renji remembers him. Straight-backed and calm. White hair swept back into a short low ponytail, a small pointed white beard, weathered, deeply lined skin, dark kind eyes that give little away. A long worn grey-brown coat over a plain charcoal training robe, a cedar-coloured sash, simple straw sandals. A plain wooden practice sword. No machinery, no armour, no glowing parts.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art.
 LIGHT: soft light from the front, a crisp rim light in soft warm cedar (#c98a5a), low and gentle along the back edge.
 
@@ -266,7 +266,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Astrella, the last Astral Mage: calm, ancient, serene, looks like a young woman. Very long flowing lavender-violet hair, a glowing golden crescent-moon ornament on the left side of the hair, violet eyes. A deep midnight-indigo hooded cloak with gold filigree embroidery and tiny stars in its lining, over a layered indigo tunic-dress with gold trim, dark leggings, slim indigo-and-gold boots. A slender silver-lavender staff topped with an eight-pointed crystal star. She floats: both feet hang a little above the ground, toes down, in every full-body view. No machinery, no grime.
+CHARACTER: Astrella, the last Astral Mage: calm, ancient, serene, looks like a young woman. Very long flowing lavender-violet hair, a glowing golden crescent-moon ornament above the brow on the viewer's left, violet eyes. A deep midnight-indigo hooded cloak with gold filigree embroidery and tiny stars in its lining, over a layered indigo tunic-dress with gold trim, dark leggings, slim indigo-and-gold boots. A slender silver-lavender staff topped with an eight-pointed crystal star. She floats: both feet hang a little above the ground, toes down, in every full-body view. No machinery, no grime.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art.
 LIGHT: soft light from the front, a crisp rim light in violet and pale gold (#c084fc) along the back edge.
 
@@ -291,7 +291,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Kaelen Voss, head of the Archon Syndicate, admired across the city as a genius. Tall, lean, aristocratic older man, very composed. Slicked-back CHARCOAL hair with a few silver streaks (mostly dark, never all silver), pale ice-blue eyes, sharp cheekbones, a calm courteous half-smile. A tailored long high-collared black coat with thin neon-violet circuit seams along the collar, shoulders and lapels, sleek black trousers, polished black boots. No weapon, no scarf.
+CHARACTER: Kaelen Voss, head of the Archon Syndicate, admired across the city as a genius. Tall, lean, aristocratic older man, very composed. Slicked-back CHARCOAL hair with silver streaks at the temples (mostly dark, never all silver), pale ice-blue eyes, sharp cheekbones, a calm courteous half-smile. A tailored long high-collared black coat with thin neon-violet circuit seams along the collar, shoulders and lapels, sleek black trousers, polished black boots, dark violet gloves. No weapon, no scarf.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art.
 LIGHT: soft light from the front, a crisp rim light in neon violet (#a855f7) along the back edge.
 

@@ -2,7 +2,7 @@
 
 One reference sheet per character, in the style of your Renji, Sakura and Volt sheets. A sheet pins down the face, the outfit, the back view and the colours, so attach it whenever you make new art of that person. The portraits come next, in [portrait_prompts.md](portrait_prompts.md).
 
-**Done already:** Renji, Sakura and Volt (`references/characters/`).
+**Done already:** Renji, Sakura, Volt, Kuro, Ignis, Lantern, Subaru, Takeda, Astrella and Voss (`references/characters/`). Their prompts stay here in case you want a new version.
 
 ## How to run them
 
@@ -20,13 +20,13 @@ These prompts ask for a plain background, not the squared paper on the Sakura an
 
 | # | Sheet | Save as | Extra picture to attach |
 |---|---|---|---|
-| 1 | Kuro | `kuro.png` | `kuro_refs.png` |
-| 2 | Ignis | `ignis.png` | `ignis_refs.png` |
-| 3 | Lantern | `lantern.png` | `lantern_refs.png` |
-| 4 | Subaru | `subaru.png` | `subaru_refs.png` |
-| 5 | Takeda | `takeda.png` | `takeda_refs.png` |
-| 6 | Astrella | `astrella.png` | `astrella_refs.png` |
-| 7 | Voss | `voss.png` | `voss_refs.png` |
+| 1 | Kuro (done) | `kuro.png` | `kuro_refs.png` |
+| 2 | Ignis (done) | `ignis.png` | `ignis_refs.png` |
+| 3 | Lantern (done) | `lantern.png` | `lantern_refs.png` |
+| 4 | Subaru (done) | `subaru.png` | `subaru_refs.png` |
+| 5 | Takeda (done) | `takeda.png` | `takeda_refs.png` |
+| 6 | Astrella (done) | `astrella.png` | `astrella_refs.png` |
+| 7 | Voss (done) | `voss.png` | `voss_refs.png` |
 | 8 | Chiyo | `chiyo.png` | `chiyo_refs.png` |
 | 9 | Escort Sergeant | `sergeant.png` | `sergeant_refs.png` |
 | 10 | Relay Captain | `captain.png` | none |
@@ -47,7 +47,7 @@ These prompts ask for a plain background, not the squared paper on the Sakura an
 | 25 | Mr. Arisugawa, Haruto, Nozomi, Gran | `cast_10.png` | `cast_10_refs.png` |
 | 26 | Joss, Broker, Little Sakura, Trooper | `cast_11.png` | `cast_11_refs.png` |
 
-Start with 1 to 4: they talk the most. 13 to 15 (Chrono, Vex and Seraphine) can wait, because they aren't in the game yet.
+Next up is 8. 13 to 15 (Chrono, Vex and Seraphine) can wait, because they aren't in the game yet.
 
 **Looks I made up.** These people have lines in the game but nobody had described them, so change the CHARACTER text if you see them differently: Hana, Miss Imai, Mr. Okabe, Mags, Mr. Lund, Nell and Davi. The Relay Captain's face (shaved head, scarred jaw) is new too.
 
@@ -214,7 +214,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Takeda, an old sword master in his sixties, as Renji remembers him. Straight-backed and calm. Short swept-back white hair, clean-shaven, weathered, deeply lined skin, dark kind eyes that give little away. A long worn grey-brown coat over a plain charcoal training robe, a cedar-coloured sash, simple straw sandals. A plain wooden practice sword. No machinery, no armour, no glowing parts.
+CHARACTER: Takeda, an old sword master in his sixties, as Renji remembers him. Straight-backed and calm. White hair swept back into a short low ponytail, a small pointed white beard, weathered, deeply lined skin, dark kind eyes that give little away. A long worn grey-brown coat over a plain charcoal training robe, a cedar-coloured sash, simple straw sandals. A plain wooden practice sword. No machinery, no armour, no glowing parts.
 The attached picture called takeda_refs shows this character as they look now: match the face, hair, outfit and colours, and redraw them cleanly in the sheet's style.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -251,7 +251,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Astrella, the last Astral Mage: calm, ancient, serene, looks like a young woman. Very long flowing lavender-violet hair, a glowing golden crescent-moon ornament on the left side of the hair, violet eyes. A deep midnight-indigo hooded cloak with gold filigree embroidery and tiny stars in its lining, over a layered indigo tunic-dress with gold trim, dark leggings, slim indigo-and-gold boots. A slender silver-lavender staff topped with an eight-pointed crystal star. She floats: both feet hang a little above the ground, toes down, in every full-body view. No machinery, no grime.
+CHARACTER: Astrella, the last Astral Mage: calm, ancient, serene, looks like a young woman. Very long flowing lavender-violet hair, a glowing golden crescent-moon ornament above the brow on the viewer's left, violet eyes. A deep midnight-indigo hooded cloak with gold filigree embroidery and tiny stars in its lining, over a layered indigo tunic-dress with gold trim, dark leggings, slim indigo-and-gold boots. A slender silver-lavender staff topped with an eight-pointed crystal star. She floats: both feet hang a little above the ground, toes down, in every full-body view. No machinery, no grime.
 The attached picture called astrella_refs shows this character as they look now: match the face, hair, outfit and colours, and redraw them cleanly in the sheet's style.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -288,7 +288,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Kaelen Voss, head of the Archon Syndicate, admired across the city as a genius. Tall, lean, aristocratic older man, very composed. Slicked-back CHARCOAL hair with a few silver streaks (mostly dark, never all silver), pale ice-blue eyes, sharp cheekbones, a calm courteous half-smile. A tailored long high-collared black coat with thin neon-violet circuit seams along the collar, shoulders and lapels, sleek black trousers, polished black boots. No weapon, no scarf.
+CHARACTER: Kaelen Voss, head of the Archon Syndicate, admired across the city as a genius. Tall, lean, aristocratic older man, very composed. Slicked-back CHARCOAL hair with silver streaks at the temples (mostly dark, never all silver), pale ice-blue eyes, sharp cheekbones, a calm courteous half-smile. A tailored long high-collared black coat with thin neon-violet circuit seams along the collar, shoulders and lapels, sleek black trousers, polished black boots, dark violet gloves. No weapon, no scarf.
 The attached picture called voss_refs shows this character as they look now: match the face, hair, outfit and colours, and redraw them cleanly in the sheet's style.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
