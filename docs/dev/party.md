@@ -69,9 +69,14 @@ hovers and how fast she sinks meanwhile.
 ## Their art
 
 - **Kuro**: his eight painted sheets are in `art_source/heroes/kuro/`.
-- **Volt**: stand-in frames from the old game, built by `tools/hero_stand_ins.py`.
-  When her eight sheets are in `art_source/heroes/volt/`
-  ([prompts](../volt_sprite_prompts.md)), pack them and the stand-in is gone:
+- **Volt**: her eight painted sheets are in `art_source/heroes/volt/`. Her visor
+  cuts out when she takes damage: you see her bare face for a moment in `hurt`,
+  `knockdown` and `block_hit`, and on her portrait when her health is low. That's
+  on purpose, so keep it if a sheet is ever painted again. `hurt` and
+  `knockdown` play slower than other heroes' so you can see it before the white
+  hit flash fades.
+
+After changing a sheet or a manifest, pack that hero again:
 
 ```
 python3 tools/pack_hero_sheets.py art_source/heroes/volt/manifest.json

@@ -1,6 +1,6 @@
 # Volt ("Cyber Valkyrie"): sprite-sheet prompts (Nano Banana 3)
 
-The full playable set, in the look of `references/characters/volt.jpg`: 8 sheets, **42 animations, 238 frames**, matching `art_source/heroes/volt/manifest.json`.
+The full playable set, in the look of `references/characters/volt.jpg`: 8 sheets, **42 animations, 240 frames**, matching `art_source/heroes/volt/manifest.json`.
 
 Volt is the crew's **Tech** hero and owns the **Hover**, a long thruster glide across gaps, and the **Plasma Beam**, which burns through welds:
 - **Movement:** Volt doesn't run, she floats: a smooth thruster glide just above the ground, and no double jump: pressing jump again in the air and holding it makes her hover there for a moment. The game still calls that row `run`.
@@ -15,7 +15,9 @@ These 8 sheets replace the single `volt_00_arrival.png` scene sheet in `ward7_ar
 
 1. Make sheet 1 first and check it against the reference sheet. Every other sheet copies it, so ask again until it's right.
 2. Each prompt below is complete. Attach the files named above it and paste the whole block. Use the biggest size on offer: at least 2720 x 1530.
-3. Volt is playable with stand-in art until then, so there's no rush to have all 8. Swap them in together, though: the game needs every sheet before it can use any of them.
+3. All 8 are painted and in the game. To replace one, put the new picture over the old one under the same name.
+   - **Keep the visor going dark when Volt is hit.** The first frame of `hurt`, the first two of `knockdown` and the middle one of `block_hit` show the bare face. Robb likes it: the visor cuts out when Volt takes damage.
+   - The painted sheets have a few counts that differ from the first plan, and the prompts below now ask for the painted ones: `hard_land` 6, `light3` 9, `air1` 5 and `tag_in` 7.
 4. Save the 8 files in `art_source/heroes/volt/` under the names given, then run `python3 tools/pack_hero_sheets.py art_source/heroes/volt/manifest.json`. That puts them straight in the game.
 5. If the packer says a row has the wrong number of frames, ask for that sheet again. The counts matter more than anything else on it.
 
@@ -79,10 +81,10 @@ CHARACTER: Volt ("Cyber Valkyrie"), an android built in a secret lab and now fre
 - She NEVER runs, walks or strides. To travel along the ground she floats just above it on her thrusters, upright and calm, legs together and still.
 - No sword, no gun and no cape: the gauntlets are the weapon.
 
-EXACT LAYOUT: 5 HORIZONTAL ROWS (34 sprites), left to right:
+EXACT LAYOUT: 5 HORIZONTAL ROWS (35 sprites), left to right:
 Row 1 - jump_squat (2) + rise (2) + apex (2) + fall (2) = 8 sprites: 1-2 short, exact knee bend before takeoff; 3-4 rising straight up with heel flames burning downward; 5-6 weightless at the top of the jump, thrusters off, arms slightly out; 7-8 falling upright, hair lifted, one arm forward.
 Row 2 - hover, looping (6): Hover, looping: hanging in the air on her thrusters, upright, the body leaning only slightly forward, legs together and hanging a little behind, arms out a little for balance, two steady cyan thruster flames from the heels and two from the lower back, flames flickering over 6 frames while the body barely moves.
-Row 3 - land (3) + hard_land (5) = 8 sprites: 1-3 light, exact landing, knees absorbing it, back to stance; 4-8 heavy landing on one knee and one fist with small cyan sparks at the ground, rising to stance on frame 8 (standing reference pose).
+Row 3 - land (3) + hard_land (6) = 9 sprites: 1-3 light, exact landing, knees absorbing it, back to stance; 4-9 heavy landing on one knee and one fist with small cyan sparks at the ground, rising to stance on frame 9 (standing reference pose).
 Row 4 - ledge_grab (3) + drop_through (3) = 6 sprites: 1-3 catching a wall edge with one hand above the head, then hanging straight from that hand; 4-6 stepping down through a thin catwalk, arms in, hair lifted.
 Row 5 - climb_up (6): pulling up over the ledge with one arm and a short push from the heel thrusters, one foot onto the edge, then the standing stance.
 ```
@@ -112,9 +114,9 @@ CHARACTER: Volt ("Cyber Valkyrie"), an android built in a secret lab and now fre
 - She NEVER runs, walks or strides. To travel along the ground she floats just above it on her thrusters, upright and calm, legs together and still.
 - No sword, no gun and no cape: the gauntlets are the weapon.
 
-EXACT LAYOUT: 4 HORIZONTAL ROWS (35 sprites), left to right:
+EXACT LAYOUT: 4 HORIZONTAL ROWS (36 sprites), left to right:
 Row 1 - light1 (5) + light2 (5) = 10 sprites: 1-5 straight jab with the leading gauntlet, one small cyan spark at the knuckles; 6-10 cross with the other gauntlet, stepping in, with a short crisp cyan arc.
-Row 2 - light3 (8): chain finisher: 1-2 plants the front foot and turns, 3-5 a high roundhouse kick driven by a cyan heel flame that draws one long crisp curve, 6-8 foot down, back to stance.
+Row 2 - light3 (9): chain finisher: 1-2 plants the front foot and turns, 3-5 a high roundhouse kick driven by a cyan heel flame that draws one long crisp curve, 6-9 foot down, back to stance.
 Row 3 - heavy (9): Arc Discharge: 1-3 leading hand pulled back to the hip with cyan arcs crawling up the gauntlet (a clear wind-up pose), 4-6 steps in with an open-palm strike and a jagged burst of cyan lightning at the palm, 7-9 arm lowers, a last spark, stance.
 Row 4 - rising (8): 1-2 crouch with the leading fist low, 3-5 uppercut from the floor to overhead, up on the toes, with a tall thin cyan arc, 6-8 back down to stance.
 ```
@@ -144,8 +146,8 @@ CHARACTER: Volt ("Cyber Valkyrie"), an android built in a secret lab and now fre
 - She NEVER runs, walks or strides. To travel along the ground she floats just above it on her thrusters, upright and calm, legs together and still.
 - No sword, no gun and no cape: the gauntlets are the weapon.
 
-EXACT LAYOUT: 4 HORIZONTAL ROWS (35 sprites), left to right:
-Row 1 - air1 (4) + air2 (5) = 9 sprites: 1-4 quick mid-air jab forward with a small cyan spark; 5-9 mid-air spinning back-kick with a short crisp cyan curve from the heel.
+EXACT LAYOUT: 4 HORIZONTAL ROWS (36 sprites), left to right:
+Row 1 - air1 (5) + air2 (5) = 10 sprites: 1-5 quick mid-air jab forward with a small cyan spark; 6-10 mid-air spinning back-kick with a short crisp cyan curve from the heel.
 Row 2 - arc_slam (7): Arc Slam: 1-2 turns in the air with one fist raised and glowing cyan, 3-5 drives straight down fist first, flames above the heels, 6-7 lands on one knee, fist on the ground, with small jagged cyan arcs along the ground.
 Row 3 - plasma_beam (10): Plasma Beam: 1-3 leading arm rises level, the gauntlet opens and cyan light gathers in the palm (a clear wind-up pose), 4-7 braced side-on, arm straight out to the right at chest height, a compact bright cyan-white flash at the palm, body pushed back slightly, 8-10 gauntlet closes with a wisp of steam, arm lowers. Draw ONLY the flash at the hand, no beam: the game adds the beam.
 Row 4 - emp_pulse (9): EMP Pulse: 1-3 crosses both forearms over the chest as all cyan seams light up, 4-6 throws both arms wide and stands tall with short jagged cyan arcs all around the body, 7-9 arms lower, stance. Do NOT draw a big ring or dome: the game adds it.
@@ -177,7 +179,7 @@ CHARACTER: Volt ("Cyber Valkyrie"), an android built in a secret lab and now fre
 - No sword, no gun and no cape: the gauntlets are the weapon.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (23 sprites), left to right:
-Row 1 - block (2) + block_hit (3) = 5 sprites: 1-2 both forearm gauntlets raised together in front of the face and chest with a small flat pane of cyan light across them; 3-5 takes a blow on it with small cyan-white sparks, pushed back slightly.
+Row 1 - block (2) + block_hit (3) = 5 sprites: 1-2 both forearm gauntlets raised together in front of the face and chest with a small flat pane of cyan light across them; 3-5 takes a blow on it with small cyan-white sparks, pushed back slightly; on 4 the visor is OFF and the bare face shows.
 Row 2 - parry (5): 1 sharp outward sweep of the leading forearm with a bright white star spark, 2-3 exact, open stance with a finger of cyan lightning between the hands, 4-5 quick reset.
 Row 3 - static_counter (7): Static Counter: 1 weight shifts forward, 2-4 thruster-driven elbow and palm strike in one line with a sharp jagged cyan bolt along the arm, 5-7 returns to stance.
 Row 4 - dodge (6): fast upright side-slip to the right: leaning far forward, feet together just clear of the ground, one short cyan flame straight back from the heels, finishing in the standing stance on frame 6.
@@ -209,8 +211,8 @@ CHARACTER: Volt ("Cyber Valkyrie"), an android built in a secret lab and now fre
 - No sword, no gun and no cape: the gauntlets are the weapon.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (25 sprites), left to right:
-Row 1 - hurt (3) + air_hurt (3) = 6 sprites: 1-3 sharp standing flinch, head turned, a few cyan sparks at the shoulder; 4-6 knocked backward in mid-air, body arched.
-Row 2 - knockdown (6): thrown off the feet, hitting the ground on the back, skidding to lie flat on frame 6.
+Row 1 - hurt (3) + air_hurt (3) = 6 sprites: 1-3 sharp standing flinch, head turned, a few cyan sparks at the shoulder, the visor OFF on 1 so the bare face shows, and back on by 2; 4-6 knocked backward in mid-air, body arched.
+Row 2 - knockdown (6): thrown off the feet, hitting the ground on the back, skidding to lie flat on frame 6. The visor is OFF on 1-2 and flickers back on at 3.
 Row 3 - get_up (5): pushes up on one arm, a short flame from the back thrusters helps the body upright, standing stance on frame 5.
 Row 4 - death (8): staggers with sparks at the joints, drops to both knees, the cyan lights in the armour go out one by one, tips slowly onto one side and lies still. The body stays whole.
 ```
@@ -270,10 +272,10 @@ CHARACTER: Volt ("Cyber Valkyrie"), an android built in a secret lab and now fre
 - She NEVER runs, walks or strides. To travel along the ground she floats just above it on her thrusters, upright and calm, legs together and still.
 - No sword, no gun and no cape: the gauntlets are the weapon.
 
-EXACT LAYOUT: 5 HORIZONTAL ROWS (38 sprites), left to right:
+EXACT LAYOUT: 5 HORIZONTAL ROWS (37 sprites), left to right:
 Row 1 - interact (6): steps up to a terminal, lays the leading hand on it, two thin cyan threads of light run up the gauntlet, returns to stance.
 Row 2 - use_item (6): takes a small glowing capsule, clicks it into the forearm gauntlet, the seams pulse once, returns to stance.
 Row 3 - pick_up (4) + tag_out (4) = 8 sprites: 1-4 exact straight-backed crouch, picks something small off the ground, turns it over once, rises; 5-8 launches straight up out of the fight on four bright cyan thruster flames.
-Row 4 - tag_in (8): descends upright from above on steady heel flames, slows, touches down softly as the flames go out, and takes the stance.
+Row 4 - tag_in (7): descends upright from above on steady heel flames, slows, touches down softly as the flames go out, and takes the stance.
 Row 5 - victory (10): the visor slides up to show calm blue eyes, tilts her head to one side as if working something out, copies a small, slightly awkward thumbs-up, looks at her own hand, and gives the smallest possible smile.
 ```

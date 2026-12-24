@@ -15,7 +15,7 @@ These 8 sheets replace the single `kuro_00_arrival.png` scene sheet in `ward7_ar
 
 1. Make sheet 1 first and check it against the reference sheet. Every other sheet copies it, so ask again until it's right.
 2. Each prompt below is complete. Attach the files named above it and paste the whole block. Use the biggest size on offer: at least 2720 x 1530.
-3. Kuro is playable with stand-in art until then, so there's no rush to have all 8. Swap them in together, though: the game needs every sheet before it can use any of them.
+3. All 8 are painted and in the game. To replace one, put the new picture over the old one under the same name.
 4. Save the 8 files in `art_source/heroes/kuro/` under the names given, then run `python3 tools/pack_hero_sheets.py art_source/heroes/kuro/manifest.json`. That puts them straight in the game.
 5. If the packer says a row has the wrong number of frames, ask for that sheet again. The counts matter more than anything else on it.
 

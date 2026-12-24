@@ -158,8 +158,7 @@ func _test_crew() -> void:
 	Party.quests.erase(quest.id)
 
 
-## The stand-ins and the art to come have the same frames, so every move's hit
-## frames have to fit inside its animation.
+## Every move's hit frames have to fit inside its painted animation.
 func _test_sheets() -> void:
 	print("Moves and their animations")
 	for id: StringName in SWORDS:

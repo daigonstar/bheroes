@@ -47,7 +47,7 @@ id = &"light3"
 animation = &"light3"
 damage = 11
 hitbox = Rect2(0, -70, 66, 58)
-active_start = 2
+active_start = 3
 active_end = 4
 knockback = Vector2(205, -150)
 hitstun = 0.46
@@ -99,14 +99,14 @@ animation = &"air1"
 damage = 6
 hitbox = Rect2(-2, -60, 54, 46)
 active_start = 1
-active_end = 2
+active_end = 3
 knockback = Vector2(75, -55)
 hitstun = 0.3
 hitstop = 0.04
 shake = 0.8
 airborne = true
 next_light = &"air2"
-cancel_frame = 2
+cancel_frame = 3
 
 [sub_resource type="Resource" id="air2"]
 resource_name = "air2"
@@ -160,7 +160,7 @@ shake = 2.4
 projectile_speed = 1.0
 projectile_look = "beam"
 projectile_range = 400.0
-projectile_offset = Vector2(28, -42)
+projectile_offset = Vector2(28, -51)
 projectile_size = Vector2(24, 20)
 
 [sub_resource type="Resource" id="emp_pulse"]
@@ -186,8 +186,8 @@ id = &"static_counter"
 animation = &"static_counter"
 damage = 18
 hitbox = Rect2(0, -60, 80, 52)
-active_start = 1
-active_end = 3
+active_start = 2
+active_end = 4
 knockback = Vector2(235, -130)
 hitstun = 0.6
 launches = true
@@ -214,7 +214,7 @@ shake = 6.0
 projectile_speed = 1.0
 projectile_look = "beam"
 projectile_range = 620.0
-projectile_offset = Vector2(30, -40)
+projectile_offset = Vector2(26, -54)
 projectile_size = Vector2(40, 56)
 
 [resource]

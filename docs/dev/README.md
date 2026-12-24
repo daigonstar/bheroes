@@ -169,7 +169,5 @@ and the open pull requests before building on these:
 - **Physics engine.** Jolt was approved but isn't switched on in
   `project.godot` yet. Godot's Jolt only covers 3D physics; the gameplay is all
   2D, so expect little to change for you.
-- **Volt** is playable on stand-in art until her sheets are painted
-  ([party.md](party.md#their-art)).
 - **Sprite sheets for the other heroes** will be rebuilt with the expanded
   moveset. The sheet format ([art-pipeline](art-pipeline.md)) is stable.
