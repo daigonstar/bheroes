@@ -276,7 +276,7 @@ the full list and how to replace them.
 
 ## Legacy placeholder script
 
-Renji, Sakura and the Cinder Ward enemies all use packed Nano Banana 3 sheets
+Renji, Sakura, Kuro, Volt and the Cinder Ward enemies all use packed Nano Banana 3 sheets
 via `tools/pack_hero_sheets.py` (see [sakura_sprite_prompts.md](../sakura_sprite_prompts.md)
 and [enemy_sprite_prompts.md](../enemy_sprite_prompts.md)). The older
 `tools/build_placeholder_sprites.py` script only cut temporary stand-ins from

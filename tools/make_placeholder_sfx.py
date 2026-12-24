@@ -157,6 +157,42 @@ def sakura_wave():
     return mix(air, chime, chime2)
 
 
+def smoke_vanish():
+    d = 0.35
+    puff = shaped(lowpass(noise(d), 1800, 300), env(d, 0.02, 2.2))
+    low = shaped(tone(d, 180, 70), env(d, 0.01, 2.5)) * 0.35
+    return mix(puff, low)
+
+
+def star_throw():
+    d = 0.22
+    flick = shaped(highpass(noise(d), 3500), env(d, 0.003, 4.0)) * 0.7
+    ring = shaped(tone(d, 2600, 3100, "triangle"), env(d, 0.002, 4.0)) * 0.3
+    return mix(flick, at(flick * 0.7, 0.04), at(flick * 0.5, 0.08), ring)
+
+
+def plasma_beam():
+    d = 0.5
+    zap = shaped(tone(d, 1500, 220, "saw"), env(d, 0.002, 2.4)) * 0.45
+    hiss = shaped(highpass(noise(d), 2500), env(d, 0.002, 2.0)) * 0.5
+    body = shaped(tone(d, 240, 90), env(d, 0.002, 2.0)) * 0.7
+    return crush(mix(zap, hiss, body), 6)
+
+
+def emp_pulse():
+    d = 0.6
+    boom = shaped(tone(d, 160, 38), env(d, 0.004, 1.8))
+    sweep = shaped(tone(d, 300, 1900, "triangle"), env(d, 0.05, 2.5)) * 0.35
+    crackle = shaped(highpass(noise(d), 3000), env(d, 0.01, 3.5)) * 0.4
+    return mix(boom, sweep, crackle)
+
+
+def hover():
+    d = 0.4
+    jet = shaped(lowpass(highpass(noise(d), 400), 2600, 1500), env(d, 0.06, 1.2))
+    return mix(jet, shaped(tone(d, 210, 260), env(d, 0.05, 1.5)) * 0.25)
+
+
 def hit_light():
     d = 0.09
     snap = shaped(lowpass(noise(d), 3000, 600), env(d, 0.001, 4.0))

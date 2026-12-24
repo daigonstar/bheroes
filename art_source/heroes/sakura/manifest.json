@@ -1,400 +1,175 @@
 {
   "id": "sakura",
   "output": "assets/heroes/sakura",
-  "cell": [
-    160,
-    112
-  ],
-  "anchor": [
-    80,
-    108
-  ],
+  "cell": [160, 112],
+  "anchor": [80, 108],
   "height": 68,
-  "density": 2,
-  "colours": 32,
+  "density": 3,
+  "colours": 64,
   "effect_mode": "magenta",
-  "effect_palette_weight": 12,
+  "effect_palette_weight": 3,
+  "accents": ["#c98a2b", "#8f5a1e", "#2fa36c", "#1d5c44", "#4aa394"],
   "sheets": [
     {
       "file": "sakura_01_locomotion.png",
-      "ref": [
-        0,
-        0
+      "ref": [0, 0],
+      "tint": [
+        {"box": [126, 57, 137, 68], "hue": 0.115, "sat": 0.75},
+        {"box": [142, 59, 151, 70], "hue": 0.47, "sat": 0.5},
+        {"box": [397, 57, 408, 68], "hue": 0.115, "sat": 0.75},
+        {"box": [412, 59, 421, 70], "hue": 0.47, "sat": 0.5},
+        {"box": [669, 63, 680, 74], "hue": 0.115, "sat": 0.75},
+        {"box": [686, 65, 695, 76], "hue": 0.47, "sat": 0.5},
+        {"box": [938, 59, 949, 70], "hue": 0.115, "sat": 0.75},
+        {"box": [954, 61, 963, 72], "hue": 0.47, "sat": 0.5},
+        {"box": [1211, 63, 1222, 74], "hue": 0.115, "sat": 0.75},
+        {"box": [1226, 65, 1235, 76], "hue": 0.47, "sat": 0.5},
+        {"box": [1480, 59, 1491, 70], "hue": 0.115, "sat": 0.75},
+        {"box": [1496, 60, 1505, 71], "hue": 0.47, "sat": 0.5},
+        {"box": [1751, 59, 1762, 70], "hue": 0.115, "sat": 0.75},
+        {"box": [1767, 60, 1776, 71], "hue": 0.47, "sat": 0.5},
+        {"box": [2020, 59, 2031, 70], "hue": 0.115, "sat": 0.75},
+        {"box": [2036, 61, 2045, 72], "hue": 0.47, "sat": 0.5},
+        {"box": [2292, 60, 2303, 71], "hue": 0.115, "sat": 0.75},
+        {"box": [2307, 63, 2316, 74], "hue": 0.47, "sat": 0.5},
+        {"box": [2564, 62, 2575, 73], "hue": 0.115, "sat": 0.75},
+        {"box": [2580, 65, 2589, 76], "hue": 0.47, "sat": 0.5},
+        {"box": [197, 687, 208, 698], "hue": 0.115, "sat": 0.75},
+        {"box": [212, 689, 221, 700], "hue": 0.47, "sat": 0.5},
+        {"box": [461, 712, 472, 723], "hue": 0.115, "sat": 0.75},
+        {"box": [475, 714, 484, 725], "hue": 0.47, "sat": 0.5},
+        {"box": [734, 686, 745, 697], "hue": 0.115, "sat": 0.75},
+        {"box": [749, 689, 758, 700], "hue": 0.47, "sat": 0.5},
+        {"box": [1012, 686, 1023, 697], "hue": 0.115, "sat": 0.75},
+        {"box": [1027, 689, 1036, 700], "hue": 0.47, "sat": 0.5},
+        {"box": [1284, 687, 1295, 698], "hue": 0.115, "sat": 0.75},
+        {"box": [1299, 689, 1308, 700], "hue": 0.47, "sat": 0.5},
+        {"box": [1548, 712, 1559, 723], "hue": 0.115, "sat": 0.75},
+        {"box": [1562, 714, 1571, 725], "hue": 0.47, "sat": 0.5},
+        {"box": [1824, 686, 1835, 697], "hue": 0.115, "sat": 0.75},
+        {"box": [1836, 688, 1845, 699], "hue": 0.47, "sat": 0.5},
+        {"box": [2101, 686, 2112, 697], "hue": 0.115, "sat": 0.75},
+        {"box": [2116, 688, 2125, 699], "hue": 0.47, "sat": 0.5},
+        {"box": [2372, 687, 2383, 698], "hue": 0.115, "sat": 0.75},
+        {"box": [2386, 690, 2395, 701], "hue": 0.47, "sat": 0.5},
+        {"box": [2636, 712, 2647, 723], "hue": 0.115, "sat": 0.75},
+        {"box": [2651, 715, 2660, 726], "hue": 0.47, "sat": 0.5}
       ],
       "rows": [
-        [
-          {
-            "name": "idle",
-            "frames": 10,
-            "fps": 10,
-            "loop": true
-          }
-        ],
-        [
-          {
-            "name": "idle_to_run",
-            "frames": 3,
-            "fps": 22
-          }
-        ],
-        [
-          {
-            "name": "run",
-            "frames": 10,
-            "fps": 18,
-            "loop": true
-          }
-        ],
-        [
-          {
-            "name": "run_stop",
-            "frames": 4,
-            "fps": 22
-          }
-        ],
-        [
-          {
-            "name": "turn",
-            "frames": 3,
-            "fps": 22
-          }
-        ]
+        [{"name": "idle", "frames": 10, "fps": 10, "loop": true}],
+        [{"skip": true, "frames": 1}, {"name": "idle_to_run", "frames": 2, "fps": 22}],
+        [{"name": "run", "frames": 10, "fps": 18, "loop": true}],
+        [{"name": "run_stop", "frames": 1, "fps": 22}, {"skip": true, "frames": 1}, {"name": "run_stop", "frames": 2, "fps": 22}],
+        [{"name": "turn", "frames": 3, "fps": 22}]
       ]
     },
     {
       "file": "sakura_02_air_ledges.png",
-      "ref": [
-        2,
-        2
+      "ref": [2, 2],
+      "erase": [
+        [[173, 1058], [190, 1040], [196, 1038], [201, 1044], [200, 1050], [178, 1068]],
+        [[444, 1060], [461, 1042], [468, 1040], [474, 1046], [472, 1050], [449, 1070]],
+        [[716, 1061], [734, 1042], [740, 1039], [745, 1046], [744, 1050], [720, 1069]],
+        [[728, 742], [744, 736], [752, 740], [751, 746], [736, 756]],
+        [[1814, 754], [1830, 748], [1838, 753], [1836, 759], [1822, 768]],
+        [[2088, 742], [2104, 735], [2112, 741], [2111, 746], [2096, 756]],
+        [[1541, 1350], [1560, 1340], [1568, 1345], [1566, 1350], [1551, 1362], [1548, 1360]]
       ],
-      "scale_fix": 0.94,
+      "paint": [
+        {"shape": [[717, 756], [728, 742], [729, 743], [736, 756], [730, 761], [722, 763]], "fill": "#a83136"},
+        {"shape": [[728, 742], [730, 742], [738, 756], [736, 758]], "fill": "#1f1114"},
+        {"shape": [[1803, 769], [1814, 754], [1815, 756], [1823, 769], [1816, 774], [1809, 776]], "fill": "#a83136"},
+        {"shape": [[1814, 754], [1816, 755], [1824, 769], [1822, 770]], "fill": "#1f1114"},
+        {"shape": [[2079, 755], [2088, 741], [2089, 742], [2097, 757], [2091, 760], [2084, 762]], "fill": "#a83136"},
+        {"shape": [[2088, 740], [2090, 742], [2098, 757], [2096, 758]], "fill": "#1f1114"},
+        {"shape": [[1534, 1360], [1540, 1351], [1548, 1361], [1550, 1363], [1538, 1368]], "fill": "#a83136"},
+        {"shape": [[1540, 1350], [1542, 1350], [1551, 1363], [1550, 1364]], "fill": "#1f1114"}
+      ],
       "rows": [
-        [
-          {
-            "name": "jump_squat",
-            "frames": 2,
-            "fps": 30
-          },
-          {
-            "name": "rise",
-            "frames": 2,
-            "fps": 14,
-            "loop": true
-          },
-          {
-            "name": "apex",
-            "frames": 2,
-            "fps": 14,
-            "loop": true
-          },
-          {
-            "name": "fall",
-            "frames": 2,
-            "fps": 14,
-            "loop": true
-          }
-        ],
-        [
-          {
-            "name": "petal_jump",
-            "frames": 5,
-            "fps": 22,
-            "align": "row"
-          }
-        ],
-        [
-          {
-            "name": "land",
-            "frames": 3,
-            "fps": 22
-          },
-          {
-            "name": "hard_land",
-            "frames": 5,
-            "fps": 16
-          }
-        ],
-        [
-          {
-            "name": "ledge_grab",
-            "frames": 3,
-            "fps": 12,
-            "align": "row"
-          },
-          {
-            "name": "drop_through",
-            "frames": 3,
-            "fps": 16,
-            "align": "row"
-          }
-        ],
-        [
-          {
-            "name": "climb_up",
-            "frames": 6,
-            "fps": 16,
-            "align": "row"
-          }
-        ]
+        [{"name": "jump_squat", "frames": 2, "fps": 30}, {"name": "rise", "frames": 2, "fps": 14, "loop": true}, {"name": "apex", "frames": 2, "fps": 14, "loop": true}, {"name": "fall", "frames": 2, "fps": 14, "loop": true}],
+        [{"name": "petal_jump", "frames": 5, "fps": 22, "align": "row"}],
+        [{"name": "land", "frames": 3, "fps": 22}, {"name": "hard_land", "frames": 5, "fps": 16}],
+        [{"name": "ledge_grab", "frames": 3, "fps": 12, "align": "row"}, {"name": "drop_through", "frames": 3, "fps": 16, "align": "row"}],
+        [{"name": "climb_up", "frames": 6, "fps": 16, "align": "row"}]
       ]
     },
     {
       "file": "sakura_03_ground_attacks.png",
-      "ref": [
-        0,
-        0
+      "ref": [2, 7],
+      "erase": [
+        [[1260, 167], [1278, 154], [1286, 158], [1285, 164], [1264, 175], [1261, 174]],
+        [[1804, 162], [1826, 151], [1831, 157], [1830, 162], [1808, 172], [1806, 170]],
+        [[2619, 169], [2636, 154], [2644, 159], [2643, 166], [2624, 176], [2620, 174]]
+      ],
+      "belongs": [
+        {"to": [3, 2], "shape": [[783, 1000], [845, 1000], [845, 1084], [783, 1084]]}
       ],
       "rows": [
-        [
-          {
-            "name": "light1",
-            "frames": 5,
-            "fps": 26
-          },
-          {
-            "name": "light2",
-            "frames": 5,
-            "fps": 26
-          }
-        ],
-        [
-          {
-            "name": "light3",
-            "frames": 7,
-            "fps": 24
-          }
-        ],
-        [
-          {
-            "name": "light4",
-            "frames": 8,
-            "fps": 22
-          }
-        ],
-        [
-          {
-            "name": "heavy",
-            "frames": 9,
-            "fps": 22
-          }
-        ],
-        [
-          {
-            "name": "rising",
-            "frames": 8,
-            "fps": 22
-          }
-        ]
+        [{"name": "light1", "frames": 5, "fps": 26}, {"name": "light2", "frames": 5, "fps": 26}],
+        [{"name": "light3", "frames": 7, "fps": 24}],
+        [{"name": "light4", "frames": 8, "fps": 22}],
+        [{"name": "heavy", "frames": 9, "fps": 22}],
+        [{"name": "rising", "frames": 8, "fps": 22}]
       ]
     },
     {
       "file": "sakura_04_air_specials.png",
-      "ref": [
-        3,
-        6
-      ],
+      "ref": [4, 8],
       "rows": [
-        [
-          {
-            "name": "air1",
-            "frames": 4,
-            "fps": 26
-          },
-          {
-            "name": "air2",
-            "frames": 5,
-            "fps": 26
-          }
-        ],
-        [
-          {
-            "name": "air3",
-            "frames": 6,
-            "fps": 24
-          }
-        ],
-        [
-          {
-            "name": "petal_dive",
-            "frames": 7,
-            "fps": 22
-          }
-        ],
-        [
-          {
-            "name": "petal_step",
-            "frames": 7,
-            "fps": 24
-          }
-        ],
-        [
-          {
-            "name": "blossom_spiral",
-            "frames": 9,
-            "fps": 20,
-            "align": "row"
-          }
-        ]
+        [{"name": "air1", "frames": 4, "fps": 26}, {"skip": true, "frames": 1}, {"name": "air2", "frames": 5, "fps": 26}],
+        [{"name": "air3", "frames": 6, "fps": 24}],
+        [{"name": "petal_dive", "frames": 7, "fps": 22}],
+        [{"name": "petal_step", "frames": 7, "fps": 24}],
+        [{"name": "blossom_spiral", "frames": 9, "fps": 20, "align": "row"}]
       ]
     },
     {
       "file": "sakura_05_defence.png",
-      "ref": [
-        3,
-        5
+      "ref": [3, 5],
+      "belongs": [
+        {"to": [1, 1], "shape": [[279, 485], [283, 485], [340, 535], [383, 574], [380, 590], [374, 590], [340, 562], [282, 512]]}
       ],
       "rows": [
-        [
-          {
-            "name": "block",
-            "frames": 2,
-            "fps": 10,
-            "loop": true
-          },
-          {
-            "name": "block_hit",
-            "frames": 3,
-            "fps": 22
-          }
-        ],
-        [
-          {
-            "name": "parry",
-            "frames": 5,
-            "fps": 26
-          }
-        ],
-        [
-          {
-            "name": "blossom_counter",
-            "frames": 7,
-            "fps": 24
-          }
-        ],
-        [
-          {
-            "name": "dodge",
-            "frames": 6,
-            "fps": 26
-          }
-        ]
+        [{"name": "block", "frames": 2, "fps": 10, "loop": true}, {"name": "block_hit", "frames": 3, "fps": 22}],
+        [{"name": "parry", "frames": 5, "fps": 26}],
+        [{"name": "blossom_counter", "frames": 7, "fps": 24}],
+        [{"name": "dodge", "frames": 6, "fps": 26}]
       ]
     },
     {
       "file": "sakura_06_damage.png",
-      "ref": [
-        2,
-        4
+      "ref": [2, 4],
+      "erase": [
+        [[1725, 934], [1751, 917], [1758, 922], [1757, 930], [1730, 943], [1729, 941]],
+        [[2385, 1477], [2460, 1477], [2500, 1487], [2672, 1494], [2672, 1516], [2385, 1516]]
       ],
       "rows": [
-        [
-          {
-            "name": "hurt",
-            "frames": 3,
-            "fps": 16
-          },
-          {
-            "name": "air_hurt",
-            "frames": 3,
-            "fps": 16
-          }
-        ],
-        [
-          {
-            "name": "knockdown",
-            "frames": 6,
-            "fps": 15,
-            "align": "row"
-          }
-        ],
-        [
-          {
-            "name": "get_up",
-            "frames": 5,
-            "fps": 18
-          }
-        ],
-        [
-          {
-            "name": "death",
-            "frames": 8,
-            "fps": 10
-          }
-        ]
+        [{"name": "hurt", "frames": 3, "fps": 16}, {"name": "air_hurt", "frames": 3, "fps": 16}],
+        [{"name": "knockdown", "frames": 6, "fps": 15, "align": "row"}],
+        [{"name": "get_up", "frames": 5, "fps": 18}],
+        [{"name": "death", "frames": 8, "fps": 10}]
       ]
     },
     {
       "file": "sakura_07_super.png",
-      "ref": [
-        1,
-        0
-      ],
+      "ref": [1, 0],
       "rows": [
-        [
-          {
-            "name": "super",
-            "frames": 9,
-            "fps": 18
-          }
-        ],
-        [
-          {
-            "name": "super",
-            "frames": 9,
-            "fps": 18
-          }
-        ]
+        [{"name": "super", "frames": 9, "fps": 18}],
+        [{"name": "super", "frames": 9, "fps": 18}]
       ]
     },
     {
       "file": "sakura_08_field_crew.png",
-      "ref": [
-        0,
-        0
+      "ref": [0, 0],
+      "belongs": [
+        {"to": [4, 1], "shape": [[508, 1375], [521, 1375], [521, 1405], [508, 1405]]}
       ],
       "rows": [
-        [
-          {
-            "name": "interact",
-            "frames": 6,
-            "fps": 12
-          }
-        ],
-        [
-          {
-            "name": "use_item",
-            "frames": 6,
-            "fps": 12
-          }
-        ],
-        [
-          {
-            "name": "pick_up",
-            "frames": 4,
-            "fps": 16
-          },
-          {
-            "name": "tag_out",
-            "frames": 4,
-            "fps": 16,
-            "align": "row"
-          }
-        ],
-        [
-          {
-            "name": "tag_in",
-            "frames": 8,
-            "fps": 20,
-            "align": "row"
-          }
-        ],
-        [
-          {
-            "name": "victory",
-            "frames": 10,
-            "fps": 12
-          }
-        ]
+        [{"name": "interact", "frames": 6, "fps": 12}],
+        [{"name": "use_item", "frames": 6, "fps": 12}],
+        [{"name": "pick_up", "frames": 4, "fps": 16}, {"name": "tag_out", "frames": 4, "fps": 16, "align": "row"}],
+        [{"name": "tag_in", "frames": 8, "fps": 20, "align": "row"}],
+        [{"name": "victory", "frames": 10, "fps": 12}]
       ]
     }
   ]

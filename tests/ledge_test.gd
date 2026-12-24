@@ -5,7 +5,7 @@ extends Node
 ## are jumping up past, or one across a gap. Run:
 ##   godot --headless --path . res://tests/ledge_test.tscn
 
-const HEROES := ["res://data/heroes/renji.tres", "res://data/heroes/sakura.tres"]
+const HEROES := ["res://data/heroes/renji.tres", "res://data/heroes/sakura.tres", "res://data/heroes/kuro.tres", "res://data/heroes/volt.tres"]
 
 var failures: Array[String] = []
 var room: Node

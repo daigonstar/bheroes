@@ -1,0 +1,264 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/heroes/hero_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/heroes/kuro/portrait.png" id="3"]
+
+[sub_resource type="Resource" id="light"]
+resource_name = "light"
+script = ExtResource("1")
+id = &"light"
+animation = &"light1"
+damage = 5
+hitbox = Rect2(4, -50, 50, 34)
+active_start = 1
+active_end = 2
+knockback = Vector2(50, -15)
+hitstun = 0.26
+hitstop = 0.04
+shake = 0.6
+lunge = 60.0
+next_light = &"light2"
+next_heavy = &"heavy"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="light2"]
+resource_name = "light2"
+script = ExtResource("1")
+id = &"light2"
+animation = &"light2"
+damage = 5
+hitbox = Rect2(4, -46, 52, 36)
+active_start = 1
+active_end = 3
+knockback = Vector2(60, -20)
+hitstun = 0.26
+hitstop = 0.04
+shake = 0.8
+lunge = 70.0
+next_light = &"light3"
+next_heavy = &"heavy"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="light3"]
+resource_name = "light3"
+script = ExtResource("1")
+id = &"light3"
+animation = &"light3"
+damage = 11
+hitbox = Rect2(-4, -58, 68, 56)
+active_start = 2
+active_end = 4
+knockback = Vector2(190, -150)
+hitstun = 0.46
+launches = true
+hitstop = 0.08
+shake = 2.0
+lunge = 130.0
+
+[sub_resource type="Resource" id="heavy"]
+resource_name = "heavy"
+script = ExtResource("1")
+id = &"heavy"
+animation = &"heavy"
+damage = 16
+hitbox = Rect2(4, -60, 74, 50)
+active_start = 2
+active_end = 4
+knockback = Vector2(215, -80)
+hitstun = 0.44
+breaks_aegis = true
+from_behind = 0.4
+hitstop = 0.1
+shake = 2.6
+lunge = 150.0
+next_heavy = &"rising"
+cancel_frame = 6
+
+[sub_resource type="Resource" id="rising"]
+resource_name = "rising"
+script = ExtResource("1")
+id = &"rising"
+animation = &"rising"
+damage = 10
+hitbox = Rect2(-4, -88, 52, 82)
+active_start = 2
+active_end = 4
+knockback = Vector2(45, -315)
+hitstun = 0.58
+launches = true
+breaks_aegis = true
+hitstop = 0.07
+shake = 1.8
+lunge = 40.0
+
+[sub_resource type="Resource" id="air"]
+resource_name = "air"
+script = ExtResource("1")
+id = &"air"
+animation = &"air1"
+damage = 6
+hitbox = Rect2(-6, -60, 56, 50)
+active_start = 1
+active_end = 2
+knockback = Vector2(75, -55)
+hitstun = 0.3
+hitstop = 0.04
+shake = 0.8
+airborne = true
+next_light = &"air2"
+cancel_frame = 2
+
+[sub_resource type="Resource" id="air2"]
+resource_name = "air2"
+script = ExtResource("1")
+id = &"air2"
+animation = &"air2"
+damage = 9
+hitbox = Rect2(-10, -62, 68, 58)
+active_start = 1
+active_end = 3
+knockback = Vector2(140, -85)
+hitstun = 0.34
+hitstop = 0.06
+shake = 1.4
+airborne = true
+
+[sub_resource type="Resource" id="shadow_drop"]
+resource_name = "shadow_drop"
+script = ExtResource("1")
+id = &"shadow_drop"
+animation = &"shadow_drop"
+damage = 14
+hitbox = Rect2(-22, -40, 44, 46)
+active_start = 2
+active_end = 5
+knockback = Vector2(60, -190)
+hitstun = 0.46
+launches = true
+breaks_aegis = true
+from_behind = 0.4
+hitstop = 0.08
+shake = 2.8
+rise = 600.0
+airborne = true
+until_landing = true
+
+[sub_resource type="Resource" id="smoke_vanish"]
+resource_name = "smoke_vanish"
+script = ExtResource("1")
+id = &"smoke_vanish"
+animation = &"smoke_vanish"
+damage = 0
+hitbox = Rect2(-10, -50, 30, 46)
+active_start = 2
+active_end = 5
+knockback = Vector2(0, 0)
+hitstun = 0.0
+field_move = &"smoke_vanish"
+
+[sub_resource type="Resource" id="ambush"]
+resource_name = "ambush"
+script = ExtResource("1")
+id = &"ambush"
+animation = &"ambush"
+damage = 13
+hitbox = Rect2(-6, -58, 70, 54)
+active_start = 1
+active_end = 3
+knockback = Vector2(160, -110)
+hitstun = 0.5
+launches = true
+breaks_aegis = true
+from_behind = 0.8
+hitstop = 0.1
+shake = 2.6
+lunge = 140.0
+
+[sub_resource type="Resource" id="star_throw"]
+resource_name = "star_throw"
+script = ExtResource("1")
+id = &"star_throw"
+animation = &"star_throw"
+damage = 7
+hitbox = Rect2(10, -50, 30, 30)
+active_start = 3
+active_end = 4
+knockback = Vector2(90, -30)
+hitstun = 0.34
+hitstop = 0.04
+shake = 0.8
+projectile_speed = 620.0
+projectile_look = "stars"
+projectile_range = 300.0
+projectile_offset = Vector2(24, -38)
+projectile_size = Vector2(26, 40)
+
+[sub_resource type="Resource" id="ash_counter"]
+resource_name = "ash_counter"
+script = ExtResource("1")
+id = &"ash_counter"
+animation = &"ash_counter"
+damage = 19
+hitbox = Rect2(-4, -60, 84, 54)
+active_start = 1
+active_end = 3
+knockback = Vector2(240, -140)
+hitstun = 0.58
+launches = true
+breaks_aegis = true
+hitstop = 0.12
+shake = 3.5
+lunge = 230.0
+
+[sub_resource type="Resource" id="ash_veil_requiem"]
+resource_name = "ash_veil_requiem"
+script = ExtResource("1")
+id = &"ash_veil_requiem"
+animation = &"super"
+damage = 34
+hitbox = Rect2(-110, -104, 228, 110)
+active_start = 5
+active_end = 13
+knockback = Vector2(220, -240)
+hitstun = 0.8
+launches = true
+breaks_aegis = true
+hitstop = 0.16
+shake = 5.5
+lunge = 120.0
+
+[resource]
+script = ExtResource("2")
+id = &"kuro"
+sprite_sheet = "res://assets/heroes/kuro/anims.json"
+portrait = ExtResource("3")
+display_name = "Kuro"
+accent = Color(0.96, 0.25, 0.37, 1)
+blade_key_hue = 0.975
+blade_key_width = 0.05
+blade_key_bright = 0.85
+field_note = "Slips through lasers and grates"
+max_hp = 86
+run_speed = 185.0
+ground_accel = 1900.0
+ground_decel = 2200.0
+air_accel = 1150.0
+jump_velocity = 395.0
+body_size = Vector2(16, 50)
+hp_growth = 5.2
+attack_growth = 0.55
+defense_growth = 0.28
+air_heavy = &"shadow_drop"
+up_heavy = &"star_throw"
+counter_move = &"ash_counter"
+super_move = &"ash_veil_requiem"
+dash_move = &"smoke_vanish"
+dash_speed = 460.0
+dash_time = 0.26
+dash_follow = &"ambush"
+dash_smoke = true
+field_moves = Array[StringName]([&"smoke_vanish"])
+dodge_speed = 490.0
+ledge_reach = 69.0
+moves = Array[ExtResource("1")]([SubResource("light"), SubResource("light2"), SubResource("light3"), SubResource("heavy"), SubResource("rising"), SubResource("air"), SubResource("air2"), SubResource("shadow_drop"), SubResource("smoke_vanish"), SubResource("ambush"), SubResource("star_throw"), SubResource("ash_counter"), SubResource("ash_veil_requiem")])

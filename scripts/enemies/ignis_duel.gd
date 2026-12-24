@@ -60,15 +60,15 @@ func _renji_alone() -> void:
 	hero.can_switch = false
 	if Party.get_hp(&"renji") <= 0:
 		Party.set_hp(&"renji", Party.max_hp_of(&"renji") / 2)
-	for i in Party.roster.size():
-		if Party.lead and Party.lead.id != &"renji":
-			Party.cycle_lead()
+	Party.lead_with(&"renji")
 
 
 func _with_the_crew() -> void:
 	if hero:
 		hero.fights_alone = false
 		hero.can_switch = true
+		if Party.lead and not Party.in_pair(Party.lead.id):
+			Party.lead_with(Party.main_hero)
 
 
 func _entrance() -> void:

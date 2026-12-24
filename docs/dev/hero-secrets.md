@@ -17,13 +17,13 @@ Each hero's file in `data/heroes/` lists theirs under **Field Moves**:
 | `flame_dash` | Renji | flame gates |
 | `sakura_wave` | Sakura | strike plates out of a sword's reach |
 | `petal_jump` | Sakura | steps 110 px apart |
-| `smoke_vanish` | Kuro, once playable | laser grids, grates |
-| `plasma_beam` | Volt, once playable | welded doors |
+| `smoke_vanish` | Kuro | laser grids, grates |
+| `plasma_beam` | Volt | welded doors |
 
-**Kuro's and Volt's gates open by themselves when those heroes become
-playable.** Add the name to the new hero's **Field Moves**. For Volt's beam, also
-set **Field Move** on the attack itself (in the hero's **Moves**), because a
-welded door has to be hit with it. No ward needs changing.
+The right hero has to be **out on the mission**, one of the two picked at the
+city map ([party.md](party.md)). For a new hero, add the name to their **Field
+Moves**. A move that has to *hit* something (Volt's beam on a welded door) also
+needs **Field Move** set on the attack itself, in the hero's **Moves**.
 
 [Astral Sight](metro.md) isn't a hero's move but works the same way: star paths
 appear in every ward once the crew has it, after Chapter 3.
@@ -57,7 +57,7 @@ found nowhere else and a one-time cache of crafting material. The rooms are in
 - Pressing Up at a shut gate gets a line from whoever is there (**Look**).
 - The gate is then listed in the pause menu under **Quests > Ways in**, with a
   note when somebody in the crew can open it now.
-- The lamp over a door blinks when somebody in the crew can open it, and turns
+- The lamp over a door blinks when one of the two heroes here can open it, and turns
   green once it's open. An open gate stays open for everyone, and is saved.
 - A shard that no playable hero can reach isn't counted in the ward's totals.
   It joins them when the hero does. Set **Behind** on the collectable to the
@@ -94,5 +94,5 @@ in `LOOKS` and one function with the furniture for each room.
 - Before Sakura joins (the Cinder Ward boss), only Renji speaks at a gate.
 - Don't name a hero who hasn't joined, in a line or in the gate's hint.
 
-Test: `hero_secrets_test`. It lends the missing moves to Renji, opens every
+Test: `hero_secrets_test`. It lends the other moves to Renji, opens every
 gate, climbs every room and checks that every shard is placed once.

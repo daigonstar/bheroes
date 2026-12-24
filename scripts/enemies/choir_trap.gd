@@ -364,10 +364,11 @@ func _ending() -> void:
 	astrella.facing = -side
 	hero.facing = side
 	# Whoever isn't being played comes over too.
-	var other := SAKURA if hero.hero.id == &"renji" else RENJI
-	_join_talk(other, 45.0, side, AstralSight.GOLD)
-	_join_talk(KURO, 90.0, side, PALE)
-	_join_talk(VOLT, 135.0, side, CYAN)
+	var behind := 0.0
+	for who: Array in [[&"renji", RENJI, AstralSight.GOLD], [&"sakura", SAKURA, AstralSight.GOLD], [&"kuro", KURO, PALE], [&"volt", VOLT, CYAN]]:
+		if who[0] != hero.hero.id:
+			behind += 45.0
+			_join_talk(who[1], behind, side, who[2])
 	await scene.say(warning)
 	if take != _take:
 		return

@@ -9,11 +9,14 @@
     80,
     108
   ],
-  "height": 72,
-  "colours": 32,
+  "height": 75,
+  "density": 3,
+  "colours": 64,
+  "effect_mode": "cyan",
+  "effect_palette_weight": 3,
   "sheets": [
     {
-      "file": "volt_00_arrival.png",
+      "file": "volt_01_locomotion.png",
       "ref": [
         0,
         0
@@ -22,22 +25,534 @@
         [
           {
             "name": "idle",
-            "frames": 6,
-            "fps": 6,
-            "loop": true
-          }
-        ],
-        [
-          {
-            "name": "fall",
-            "frames": 4,
+            "frames": 10,
             "fps": 10,
             "loop": true
           }
         ],
         [
           {
-            "name": "special",
+            "name": "idle_to_run",
+            "frames": 3,
+            "fps": 22,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 10,
+            "fps": 18,
+            "loop": true,
+            "align": "row",
+            "lift": 5
+          }
+        ],
+        [
+          {
+            "name": "run_stop",
+            "frames": 4,
+            "fps": 22,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "turn",
+            "frames": 3,
+            "fps": 22
+          }
+        ]
+      ]
+    },
+    {
+      "file": "volt_02_air_ledges.png",
+      "ref": [
+        2,
+        8
+      ],
+      "rows": [
+        [
+          {
+            "name": "jump_squat",
+            "frames": 2,
+            "fps": 30
+          },
+          {
+            "name": "rise",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          },
+          {
+            "name": "apex",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "hover",
+            "frames": 6,
+            "fps": 12,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "land",
+            "frames": 3,
+            "fps": 22
+          },
+          {
+            "name": "hard_land",
+            "frames": 6,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "ledge_grab",
+            "frames": 3,
+            "fps": 12,
+            "align": "row"
+          },
+          {
+            "name": "drop_through",
+            "frames": 3,
+            "fps": 16,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "climb_up",
+            "frames": 6,
+            "fps": 16,
+            "align": "row"
+          }
+        ]
+      ],
+      "scale_fix": 0.97
+    },
+    {
+      "file": "volt_03_ground_attacks.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "light1",
+            "frames": 5,
+            "fps": 26
+          },
+          {
+            "name": "light2",
+            "frames": 5,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "light3",
+            "frames": 9,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 9,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "rising",
+            "frames": 8,
+            "fps": 22
+          }
+        ]
+      ],
+      "scale_fix": 1.07
+    },
+    {
+      "file": "volt_04_specials.png",
+      "ref": [
+        3,
+        8
+      ],
+      "rows": [
+        [
+          {
+            "name": "air1",
+            "frames": 5,
+            "fps": 26
+          },
+          {
+            "name": "air2",
+            "frames": 5,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "arc_slam",
+            "frames": 7,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "plasma_beam",
+            "frames": 10,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "emp_pulse",
+            "frames": 9,
+            "fps": 22
+          }
+        ]
+      ],
+      "scale_fix": 1.07,
+      "erase": [
+        [
+          [
+            1317,
+            890
+          ],
+          [
+            1362,
+            890
+          ],
+          [
+            1362,
+            900
+          ],
+          [
+            1345,
+            896
+          ]
+        ],
+        [
+          [
+            1317,
+            910
+          ],
+          [
+            1362,
+            910
+          ],
+          [
+            1362,
+            900
+          ],
+          [
+            1345,
+            904
+          ]
+        ],
+        [
+          [
+            1588,
+            890
+          ],
+          [
+            1633,
+            890
+          ],
+          [
+            1633,
+            902
+          ],
+          [
+            1616,
+            897
+          ]
+        ],
+        [
+          [
+            1588,
+            915
+          ],
+          [
+            1633,
+            915
+          ],
+          [
+            1633,
+            902
+          ],
+          [
+            1616,
+            907
+          ]
+        ],
+        [
+          [
+            1861,
+            884
+          ],
+          [
+            1906,
+            884
+          ],
+          [
+            1906,
+            904
+          ],
+          [
+            1889,
+            895
+          ]
+        ],
+        [
+          [
+            1861,
+            925
+          ],
+          [
+            1906,
+            925
+          ],
+          [
+            1906,
+            904
+          ],
+          [
+            1889,
+            913
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "volt_05_defence.png",
+      "ref": [
+        3,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "block",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "name": "block_hit",
+            "frames": 3,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "parry",
+            "frames": 5,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "static_counter",
+            "frames": 7,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "dodge",
+            "frames": 6,
+            "fps": 26
+          }
+        ]
+      ],
+      "erase": [
+        [
+          [
+            1622,
+            800
+          ],
+          [
+            1680,
+            800
+          ],
+          [
+            1680,
+            960
+          ],
+          [
+            1622,
+            960
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "volt_06_damage.png",
+      "ref": [
+        2,
+        4
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 3,
+            "fps": 5
+          },
+          {
+            "name": "air_hurt",
+            "frames": 3,
+            "fps": 16
+          }
+        ],
+        [
+          {
+            "name": "knockdown",
+            "frames": 6,
+            "fps": 10,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "get_up",
+            "frames": 5,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "death",
+            "frames": 8,
+            "fps": 10
+          }
+        ]
+      ],
+      "scale_fix": 1.03
+    },
+    {
+      "file": "volt_07_super.png",
+      "ref": [
+        1,
+        8
+      ],
+      "rows": [
+        [
+          {
+            "name": "super",
+            "frames": 9,
+            "fps": 18
+          }
+        ],
+        [
+          {
+            "name": "super",
+            "frames": 9,
+            "fps": 18
+          }
+        ]
+      ],
+      "scale_fix": 1.12,
+      "erase": [
+        [
+          [
+            319,
+            978
+          ],
+          [
+            382,
+            978
+          ],
+          [
+            382,
+            1005
+          ],
+          [
+            359,
+            993
+          ]
+        ],
+        [
+          [
+            319,
+            1032
+          ],
+          [
+            382,
+            1032
+          ],
+          [
+            382,
+            1005
+          ],
+          [
+            359,
+            1017
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "volt_08_field_crew.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "interact",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "use_item",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "pick_up",
+            "frames": 4,
+            "fps": 16
+          },
+          {
+            "name": "tag_out",
+            "frames": 4,
+            "fps": 16,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "tag_in",
+            "frames": 7,
+            "fps": 20,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "victory",
             "frames": 10,
             "fps": 12
           }

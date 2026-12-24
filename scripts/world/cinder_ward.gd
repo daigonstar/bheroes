@@ -104,7 +104,10 @@ func _ready() -> void:
 		return
 	# Attack effects put their 3D lights here (see scripts/fx/attack_fx.gd).
 	$Set3D.add_to_group(&"set_3d")
-	add_child(QuestNotices.new())
+	var notices := QuestNotices.new()
+	add_child(notices)
+	if Party.enter_mission(_mission_id()):
+		notices.pair_changed()
 	if get_tree().get_first_node_in_group(StoryCaption.GROUP) == null:
 		$UI.add_child(StoryCaption.new())
 	add_child(SafehouseTravel.new())  # once cleared, offers the way back to the hub

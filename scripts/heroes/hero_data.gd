@@ -14,6 +14,11 @@ extends Resource
 ## recolour pixels near it. Renji's blade glows orange.
 @export_range(0.0, 1.0) var blade_key_hue := 0.05
 @export_range(0.0, 0.5) var blade_key_width := 0.09
+## How bright a pixel has to be to count as blade. Raise it when the clothes have
+## the blade's hue but are darker (Kuro's scarf).
+@export_range(0.0, 1.0) var blade_key_bright := 0.5
+## What they can do to the world, in a few words. Shown when picking who goes.
+@export var field_note := ""
 
 @export_group("Stats")
 @export var max_hp := 100
@@ -51,10 +56,19 @@ extends Resource
 @export var dash_move: StringName = &""
 @export var dash_speed := 360.0
 @export var dash_time := 0.22
+## Light pressed during the dash, or just after it, does this move instead
+## (Kuro's Ambush). It turns to the nearest enemy first.
+@export var dash_follow: StringName = &""
+## The dash is a puff of smoke: see-through, and it hurts nobody by itself.
+@export var dash_smoke := false
 ## Extra mid-air jumps after leaving the ground (Sakura's Petal Jump = 1).
 @export var air_jumps := 0
 @export var air_jump_velocity := 365.0
 @export var air_jump_anim: StringName = &"petal_jump"
+## Seconds the hero can hover per jump: press jump again in the air and hold it (Volt).
+@export var hover_time := 0.0
+## How fast they sink meanwhile.
+@export var hover_sink := 14.0
 ## The moves that open ways through the world, for HeroDoor and HeroSwitch.
 ## Known names: flame_dash, sakura_wave, petal_jump, smoke_vanish (slips through
 ## lasers and grates), plasma_beam (burns welds). See docs/dev/hero-secrets.md.

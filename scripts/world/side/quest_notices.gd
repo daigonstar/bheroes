@@ -8,8 +8,8 @@ const SHOW := 3.4
 ## Cards for the crew growing.
 const JOINED := {
 	&"sakura_joined": ["SAKURA JOINS THE PARTY", "Tab / RB to switch between heroes", Color(1.0, 0.66, 0.85)],
-	&"kuro_joined": ["KURO JOINS THE CREW", "Fights alone. Listens in on the comm.", Color(0.72, 0.6, 1.0)],
-	&"volt_joined": ["VOLT JOINS THE CREW", "On the comm from now on, with numbers.", Color(0.4, 0.95, 1.0)],
+	&"kuro_joined": ["KURO JOINS THE CREW", "Pick who goes out at the city map", Color(0.72, 0.6, 1.0)],
+	&"volt_joined": ["VOLT JOINS THE CREW", "Pick who goes out at the city map", Color(0.4, 0.95, 1.0)],
 }
 const BOX := Rect2(12, 142, 218, 32)
 
@@ -30,6 +30,12 @@ func _ready() -> void:
 	Party.quest_finished.connect(func(q: QuestData) -> void: _add("SIDE QUEST DONE", q.title, Color(0.6, 1.0, 0.7)))
 	Party.quest_advanced.connect(_on_advanced)
 	Party.marked.connect(_on_marked)
+
+
+## Coming in by a door, not the city map, can change who's here (Party.enter_mission).
+func pair_changed() -> void:
+	var names := " and ".join(Party.pair.map(func(id: StringName) -> String: return Party.get_hero(id).display_name))
+	_add("STORY MISSION", names + " go in", Party.lead.accent)
 
 
 func _on_marked(id: StringName) -> void:

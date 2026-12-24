@@ -62,8 +62,8 @@ func write(slot: int, text: String, ending := "") -> void:
 func fill_party() -> void:
 	Party.start_over()
 	Party.join(&"sakura")
-	Party.mark(&"kuro_joined")
-	Party.mark(&"volt_joined")
+	Party.join(&"kuro")
+	Party.join(&"volt")
 	for id: StringName in Party.items:
 		Party.give(id, false)
 	for id: StringName in Party.lore_items:

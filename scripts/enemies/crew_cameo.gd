@@ -1,8 +1,8 @@
 class_name CrewCameo
 extends Node2D
 ## A crew member who turns up in a scene without being played: Kuro and Volt
-## at the Ward-7 relay. It drops in, strikes a pose and stays. Once they are
-## playable heroes this can go.
+## at the Ward-7 relay. It drops in, strikes a pose and stays. Used for whoever
+## isn't one of the two heroes out on the mission.
 
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 

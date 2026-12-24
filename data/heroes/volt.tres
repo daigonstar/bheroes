@@ -1,0 +1,251 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/heroes/hero_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/heroes/volt/portrait.png" id="3"]
+
+[sub_resource type="Resource" id="light"]
+resource_name = "light"
+script = ExtResource("1")
+id = &"light"
+animation = &"light1"
+damage = 5
+hitbox = Rect2(6, -52, 48, 30)
+active_start = 1
+active_end = 3
+knockback = Vector2(55, -15)
+hitstun = 0.28
+hitstop = 0.04
+shake = 0.7
+lunge = 45.0
+next_light = &"light2"
+next_heavy = &"heavy"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="light2"]
+resource_name = "light2"
+script = ExtResource("1")
+id = &"light2"
+animation = &"light2"
+damage = 6
+hitbox = Rect2(4, -54, 54, 34)
+active_start = 1
+active_end = 3
+knockback = Vector2(65, -20)
+hitstun = 0.28
+hitstop = 0.05
+shake = 0.9
+lunge = 60.0
+next_light = &"light3"
+next_heavy = &"heavy"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="light3"]
+resource_name = "light3"
+script = ExtResource("1")
+id = &"light3"
+animation = &"light3"
+damage = 11
+hitbox = Rect2(0, -70, 66, 58)
+active_start = 3
+active_end = 4
+knockback = Vector2(205, -150)
+hitstun = 0.46
+launches = true
+hitstop = 0.08
+shake = 2.1
+lunge = 100.0
+
+[sub_resource type="Resource" id="heavy"]
+resource_name = "heavy"
+script = ExtResource("1")
+id = &"heavy"
+animation = &"heavy"
+damage = 15
+hitbox = Rect2(6, -58, 66, 48)
+active_start = 3
+active_end = 5
+knockback = Vector2(190, -70)
+hitstun = 0.6
+breaks_aegis = true
+hitstop = 0.1
+shake = 2.6
+lunge = 95.0
+next_heavy = &"rising"
+cancel_frame = 6
+
+[sub_resource type="Resource" id="rising"]
+resource_name = "rising"
+script = ExtResource("1")
+id = &"rising"
+animation = &"rising"
+damage = 11
+hitbox = Rect2(-4, -92, 52, 86)
+active_start = 2
+active_end = 4
+knockback = Vector2(45, -315)
+hitstun = 0.58
+launches = true
+breaks_aegis = true
+hitstop = 0.07
+shake = 1.8
+lunge = 35.0
+
+[sub_resource type="Resource" id="air"]
+resource_name = "air"
+script = ExtResource("1")
+id = &"air"
+animation = &"air1"
+damage = 6
+hitbox = Rect2(-2, -60, 54, 46)
+active_start = 1
+active_end = 3
+knockback = Vector2(75, -55)
+hitstun = 0.3
+hitstop = 0.04
+shake = 0.8
+airborne = true
+next_light = &"air2"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="air2"]
+resource_name = "air2"
+script = ExtResource("1")
+id = &"air2"
+animation = &"air2"
+damage = 9
+hitbox = Rect2(-24, -60, 82, 54)
+active_start = 1
+active_end = 3
+knockback = Vector2(145, -85)
+hitstun = 0.36
+hitstop = 0.06
+shake = 1.4
+airborne = true
+
+[sub_resource type="Resource" id="arc_slam"]
+resource_name = "arc_slam"
+script = ExtResource("1")
+id = &"arc_slam"
+animation = &"arc_slam"
+damage = 13
+hitbox = Rect2(-34, -40, 68, 46)
+active_start = 2
+active_end = 5
+knockback = Vector2(120, -170)
+hitstun = 0.5
+launches = true
+breaks_aegis = true
+hitstop = 0.08
+shake = 3.0
+rise = 540.0
+airborne = true
+until_landing = true
+
+[sub_resource type="Resource" id="plasma_beam"]
+resource_name = "plasma_beam"
+script = ExtResource("1")
+id = &"plasma_beam"
+animation = &"plasma_beam"
+damage = 12
+hitbox = Rect2(26, -50, 60, 18)
+active_start = 3
+active_end = 4
+knockback = Vector2(130, -40)
+hitstun = 0.42
+breaks_aegis = true
+field_move = &"plasma_beam"
+hitstop = 0.08
+shake = 2.4
+projectile_speed = 1.0
+projectile_look = "beam"
+projectile_range = 400.0
+projectile_offset = Vector2(28, -51)
+projectile_size = Vector2(24, 20)
+
+[sub_resource type="Resource" id="emp_pulse"]
+resource_name = "emp_pulse"
+script = ExtResource("1")
+id = &"emp_pulse"
+animation = &"emp_pulse"
+damage = 10
+hitbox = Rect2(-72, -84, 144, 88)
+active_start = 3
+active_end = 5
+knockback = Vector2(95, -60)
+hitstun = 0.9
+breaks_aegis = true
+pulse = true
+hitstop = 0.08
+shake = 2.4
+
+[sub_resource type="Resource" id="static_counter"]
+resource_name = "static_counter"
+script = ExtResource("1")
+id = &"static_counter"
+animation = &"static_counter"
+damage = 18
+hitbox = Rect2(0, -60, 80, 52)
+active_start = 2
+active_end = 4
+knockback = Vector2(235, -130)
+hitstun = 0.6
+launches = true
+breaks_aegis = true
+hitstop = 0.12
+shake = 3.4
+lunge = 190.0
+
+[sub_resource type="Resource" id="overclock_railbeam"]
+resource_name = "overclock_railbeam"
+script = ExtResource("1")
+id = &"overclock_railbeam"
+animation = &"super"
+damage = 38
+hitbox = Rect2(26, -60, 80, 40)
+active_start = 9
+active_end = 12
+knockback = Vector2(260, -160)
+hitstun = 0.9
+launches = true
+breaks_aegis = true
+hitstop = 0.16
+shake = 6.0
+projectile_speed = 1.0
+projectile_look = "beam"
+projectile_range = 620.0
+projectile_offset = Vector2(26, -54)
+projectile_size = Vector2(40, 56)
+
+[resource]
+script = ExtResource("2")
+id = &"volt"
+sprite_sheet = "res://assets/heroes/volt/anims.json"
+portrait = ExtResource("3")
+display_name = "Volt"
+accent = Color(0.22, 0.86, 1, 1)
+blade_key_hue = 0.51
+blade_key_width = 0.045
+blade_key_bright = 0.7
+field_note = "Hovers over gaps, burns through welds"
+max_hp = 96
+run_speed = 158.0
+ground_accel = 1500.0
+ground_decel = 1300.0
+air_accel = 1000.0
+jump_velocity = 380.0
+body_size = Vector2(16, 54)
+hp_growth = 5.8
+attack_growth = 0.5
+defense_growth = 0.36
+air_heavy = &"arc_slam"
+up_heavy = &"emp_pulse"
+counter_move = &"static_counter"
+super_move = &"overclock_railbeam"
+dash_move = &"plasma_beam"
+hover_time = 1.5
+hover_sink = 14.0
+field_moves = Array[StringName]([&"plasma_beam", &"hover"])
+dodge_speed = 460.0
+ledge_reach = 78.0
+moves = Array[ExtResource("1")]([SubResource("light"), SubResource("light2"), SubResource("light3"), SubResource("heavy"), SubResource("rising"), SubResource("air"), SubResource("air2"), SubResource("arc_slam"), SubResource("plasma_beam"), SubResource("emp_pulse"), SubResource("static_counter"), SubResource("overclock_railbeam")])

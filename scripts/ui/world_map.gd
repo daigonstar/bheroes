@@ -5,10 +5,12 @@ extends Control
 ## picked once the story has reached it (Party.ward_open); a cleared one turns
 ## gold, its relay is ours, and it stays open to go back to. Wards further on, or
 ## not in the game yet, show as "No signal", without their name.
-## Direction keys / stick to move, A or Enter to go, B or Esc to leave.
+## Direction keys / stick to move, A or Enter to go, B or Esc to leave. Before
+## leaving, the player picks who goes (CrewPicker), if there's a choice.
 
 signal closed
-signal ward_chosen(ward: WardData)
+## The ward, and who goes there, the main hero first.
+signal ward_chosen(ward: WardData, heroes: Array[StringName])
 
 enum State { DARK, OPEN, OURS }
 
@@ -33,6 +35,7 @@ const MARKER_LIFT := 0.35
 var is_open := false
 var wards: Array[WardData] = []
 var selected: WardData
+var picker := CrewPicker.new()
 
 var _missions := {}
 var _view: SubViewport
@@ -49,6 +52,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
+	add_child(picker)
+	picker.picked.connect(func(heroes: Array[StringName]) -> void: ward_chosen.emit(selected, heroes))
+	picker.cancelled.connect(func() -> void: _wait = 0.1)  # or the same press would close the map
 	for file in ResourceLoader.list_directory(WARDS_DIR):
 		var w := load(WARDS_DIR.path_join(file)) as WardData
 		if w:
@@ -88,6 +94,7 @@ func close() -> void:
 
 ## Gone at once, for when the hub is leaving for a stage.
 func hide_now() -> void:
+	picker.close()
 	is_open = false
 	visible = false
 	if _view:
@@ -127,7 +134,7 @@ func _process(delta: float) -> void:
 	_wait -= delta
 	_pivot.rotation.y = sin(_time * 0.25) * 0.05
 	queue_redraw()
-	if _wait > 0.0:
+	if _wait > 0.0 or picker.is_open:
 		return
 	if Input.is_action_just_pressed(&"ui_cancel"):
 		close()
@@ -149,7 +156,11 @@ func accept() -> void:
 			_notice = "Nothing from there yet. %s comes first." % next.title
 		return
 	Sfx.play(&"ui_accept")
-	ward_chosen.emit(selected)
+	var mission := mission_of(selected)
+	if CrewPicker.needed(mission):
+		picker.open(mission, selected.title)
+	else:
+		ward_chosen.emit(selected, Party.pair_for(mission.id))
 
 
 ## Goes to the closest ward in that direction, as seen on screen.
