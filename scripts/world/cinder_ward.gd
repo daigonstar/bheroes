@@ -355,7 +355,11 @@ func _setup_boss() -> void:
 	# Boss music while the fight is on; the zone's music again after.
 	var boss_music := StringName(arena.get("music", ""))
 	if boss_music != &"":
-		boss.started.connect(func() -> void: Music.play(boss_music, 0.4))
+		boss.music_cue.connect(func(from: float) -> void:
+			if from < 0.0:
+				Music.stop(1.0)  # a breath of silence before the song
+			else:
+				Music.play_from(boss_music, from, 0.25))
 	boss.beaten.connect(func() -> void:
 		Music.play(zone_music, 2.0)
 		Saves.request())

@@ -149,6 +149,7 @@ already playing never restarts it.
 ```gdscript
 Music.play(&"boss_escort")       # crossfade over 1 second
 Music.play(&"boss_escort", 0.3)  # quicker crossfade; 0 cuts straight to it
+Music.play_from(&"boss_escort", 9.0)  # start 9 seconds in
 Music.stop()                     # fade to silence
 Music.current                    # the track asked for last
 ```

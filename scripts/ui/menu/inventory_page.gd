@@ -89,7 +89,7 @@ func _tab_of(item: EquipmentData) -> Tab:
 
 ## The starting weapon of a hero who hasn't joined yet would give them away.
 func _is_secret(item: EquipmentData) -> bool:
-	return Party.STARTING_ITEMS.has(item.id) and not Party.unlocked.has(item.hero_id)
+	return Party.JOINING_ITEMS.values().has(item.id) and not Party.unlocked.has(item.hero_id)
 
 
 func handle_input() -> bool:

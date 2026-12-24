@@ -240,8 +240,15 @@ func _run() -> void:
 	check(tunnel_gate.broken and hero.global_position.x > 11040.0,
 		"Abandoned Platform: Renji Flame Dashes into rectifier room (Surge Coil)")
 
-	# 6. Boss Arena: van wreck clearance.
-	await jump_to(Vector2(12760, 150), 1.0, 90, "Rail Tunnel: floor onto the van wreck")
+	# 6. Boss Arena: the van's wreck is background, so the way past it is flat.
+	hero.global_position = Vector2(12760, 150)
+	hero.velocity = Vector2.ZERO
+	await frames(10)
+	input.axis = 1.0
+	await frames(180)
+	input.axis = 0.0
+	check(hero.global_position.x > 13010.0 and absf(hero.global_position.y - 150.0) < 2.0,
+		"Rail Tunnel: walks straight past the van wreck (at %d, %d)" % [hero.global_position.x, hero.global_position.y])
 
 	# 7. Station Exit Stairwell -> Tenement Block (Residential) -> Vertical Tower Ascent Puzzle.
 	await jump_to(Vector2(13700, 150), 1.0, 100, "Station Exit: tunnel floor to step 1")

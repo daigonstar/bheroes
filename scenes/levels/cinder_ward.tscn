@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=51 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
@@ -30,6 +30,7 @@
 [ext_resource type="Sky" path="res://assets/textures/cinder_ward/cinder_ward_sky.tres" id="32_sky"]
 [ext_resource type="Script" path="res://scripts/ui/area_banner.gd" id="33_banner"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_cinder_ward.tscn" id="omens"]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/cinder_side.tscn" id="35_side"]
 [ext_resource type="PackedScene" path="res://scenes/areas/cinder_heights.tscn" id="40_heights"]
@@ -1336,6 +1337,9 @@ anim = &"idle_b"
 
 [node name="ArchonEscort" type="Node2D" parent="."]
 script = ExtResource("24_boss")
+song_kicks_in = 10.0
+boss_title = "ARCHON ESCORT"
+boss_subtitle = "Mag-van, Aegis projector"
 
 [node name="Items" type="Node2D" parent="."]
 
@@ -1939,3 +1943,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("38_caption")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

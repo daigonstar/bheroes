@@ -167,6 +167,8 @@ func _run_state(delta: float) -> void:
 				velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
 			if current_move.hitbox.has_area():
 				_do_hits(current_move)
+				if state != State.ATTACK or current_move == null:
+					return  # parried: the swing is over
 			_active_tick(current_move, delta)
 			if state == State.ATTACK and _state_time >= current_move.active:  # the move may have ended itself
 				_debug_rect = Rect2()

@@ -28,6 +28,11 @@ var armour := false
 var hitstop := 0.07
 var shake := 2.0
 var cooldown := 1.0
+## Share of the damage armour can't take away (see HitInfo). BossBody sets it.
+var bite := 0.0
+
+const FIELDS := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
+	"launches", "unblockable", "ember_drain", "lunge", "armour", "hitstop", "shake", "cooldown", "bite"]
 
 
 static func make(move_id: StringName, props: Dictionary = {}) -> EnemyMove:
@@ -39,6 +44,14 @@ static func make(move_id: StringName, props: Dictionary = {}) -> EnemyMove:
 	return m
 
 
+## The same move again, so one swing can be changed without changing the rest.
+func copy() -> EnemyMove:
+	var m := EnemyMove.new()
+	for p: String in FIELDS:
+		m.set(p, get(p))
+	return m
+
+
 func make_hit(facing: int, source: Node2D) -> HitInfo:
 	var hit := HitInfo.new()
 	hit.damage = damage
@@ -47,6 +60,7 @@ func make_hit(facing: int, source: Node2D) -> HitInfo:
 	hit.launches = launches
 	hit.unblockable = unblockable
 	hit.ember_drain = ember_drain
+	hit.bite = bite
 	hit.hitstop = hitstop
 	hit.shake = shake
 	hit.source = source

@@ -371,6 +371,32 @@ def overcharge():
     return shaped(lowpass(buzz, 800, 4000), env(d, 0.3, 0.8)) * 0.5
 
 
+def boss_card():
+    d = 0.9
+    boom = shaped(tone(d, 90, 34), env(d, 0.002, 2.5)) * 0.9
+    crash = shaped(lowpass(noise(d), 6000, 500), env(d, 0.001, 4.0)) * 0.5
+    return mix(boom, crash)
+
+
+def poise_break():
+    d = 0.6
+    crack = shaped(highpass(noise(0.08), 2000), env(0.08, 0.001, 2.0)) * 0.8
+    gong = shaped(mix(tone(d, 330, 300), tone(d, 497) * 0.6, tone(d, 811) * 0.3), env(d, 0.001, 2.5)) * 0.5
+    return mix(crack, gong)
+
+
+def horn():
+    d = 1.3
+    blast = mix(tone(d, 185, 180, "saw"), tone(d, 233, 226, "saw") * 0.8, tone(d, 92, 90, "square") * 0.6)
+    return shaped(lowpass(blast, 1400), env(d, 0.05, 0.7)) * 0.4
+
+
+def bell_toll():
+    d = 2.2
+    ring = mix(tone(d, 196), tone(d, 392) * 0.5, tone(d, 466) * 0.4, tone(d, 784) * 0.2)
+    return shaped(ring, env(d, 0.002, 2.6)) * 0.5
+
+
 def ui_move():
     return shaped(tone(0.04, 1200, 1200, "square"), env(0.04, 0.001, 1.5)) * 0.2
 

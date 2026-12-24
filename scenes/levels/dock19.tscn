@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3]
+[gd_scene load_steps=54 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/dock19.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/dock19/dock19_set.glb" id="glb"]
@@ -50,6 +50,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_vault_tall.png" id="pic_door_vault_tall"]
 [ext_resource type="Texture2D" path="res://assets/textures/dock19/container_orange.png" id="pic_container_orange"]
 [ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_dock19.tscn" id="omens"]
 
 [sub_resource type="Environment" id="Environment_dock19"]
 background_mode = 2
@@ -1069,6 +1070,9 @@ aegis_max = 24
 
 [node name="IgnisDuel" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 13.2
+boss_title = "IGNIS"
+boss_subtitle = "Old fire, same scars"
 mark_id = &"dock19_manifest"
 lore_id = &"dock19_manifest"
 drop_item = &"slag_wraps"
@@ -1216,3 +1220,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

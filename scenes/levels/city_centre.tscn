@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3]
+[gd_scene load_steps=58 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/centre/city_centre.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/city_centre_set.glb" id="glb"]
@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_hidden_rooms.tscn" id="area_hidden_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_buried_river.tscn" id="area_buried_river"]
 [ext_resource type="PackedScene" path="res://scenes/areas/centre_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_city_centre.tscn" id="omens"]
 [ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
 
 [sub_resource type="Environment" id="Env"]
@@ -1255,6 +1256,9 @@ rifle = true
 
 [node name="DirectorFight" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 19.2
+boss_title = "DIRECTOR SHIRANE"
+boss_subtitle = "Cure Clinic"
 
 [node name="Items" type="Node2D" parent="."]
 
@@ -1386,3 +1390,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/3d/metro/metro_set.glb" id="glb"]
 [ext_resource type="Script" path="res://scripts/world/metro/flooded_metro.gd" id="level"]
@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" path="res://scenes/areas/metro_hero_rooms.tscn" id="area_hero_rooms"]
 [ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
 [ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_grey_tall.png" id="pic_door_grey_tall"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_flooded_metro.tscn" id="omens"]
 
 [sub_resource type="Environment" id="Environment_metro"]
 background_mode = 1
@@ -1000,6 +1001,9 @@ position = Vector2(7220, 200)
 
 [node name="ChoirTrap" type="Node2D" parent="."]
 script = ExtResource("fight")
+song_kicks_in = 15.3
+boss_title = "THE ARCH-CANTOR"
+boss_subtitle = "Glass Choir"
 mark_id = &"metro_choir_broken"
 meeting = PackedStringArray("VOLT: Wait. Thermal spike behind the altar. It's a trap.", "SAKURA: The doors. Renji, the doors!", "CANTOR: You carry so much, all of you. It must be heavy. Put it down here.", "RENJI: We came for the drive.", "CANTOR: Give the memory. Keep the shell.", "RENJI: No.")
 again = PackedStringArray("CANTOR: You came back. They always come back. They never know why.")
@@ -1146,3 +1150,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

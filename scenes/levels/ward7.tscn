@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3]
+[gd_scene load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -45,6 +45,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_vault_tall.png" id="pic_door_vault_tall"]
 [ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
 [ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_ward7.tscn" id="omens"]
 [ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
 
 [sub_resource type="Environment" id="Environment_ward7"]
@@ -1058,6 +1059,9 @@ anim = &"idle"
 [node name="RelayCaptainFight" type="Node2D" parent="."]
 position = Vector2(0, 0)
 script = ExtResource("fight")
+song_kicks_in = 16.6
+boss_title = "RELAY CAPTAIN"
+boss_subtitle = "Red Circuit"
 
 [node name="Items" type="Node2D" parent="."]
 
@@ -1201,3 +1205,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

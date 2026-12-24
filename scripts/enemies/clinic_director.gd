@@ -1,5 +1,5 @@
 class_name ClinicDirector
-extends Enemy
+extends BossBody
 ## Director Shirane, who runs the Cure Clinic and believes in it. Her Aegis is
 ## fed by the lines over the cradles: while any of them is whole, nothing
 ## breaks it from the front or the back. Cut them all and she is wide open.
@@ -7,7 +7,8 @@ extends Enemy
 ##
 ## Moveset (sheets in art_source/enemies/clinic_director)
 ##   rounds       two measured baton cuts
-##   restrain     a rush to pin you against the wall
+##   restrain     red flash: a rush to pin you against the wall. Guarding doesn't
+##                help; roll or jump
 ##   sedate       three violet bolts, one after another, when you keep away
 ##   flatline     brings the baton down: a wave runs along the floor (jump it)
 ##   last_resort  at half health, once: hooks herself to the line
@@ -15,8 +16,6 @@ extends Enemy
 signal hooked_up
 
 const VIOLET := Color(0.72, 0.42, 1.0)
-const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
-	"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]
 
 ## Where the painted cable leaves the top of each overcharge frame, from her feet.
 ## The rest of it, up to the ceiling, is drawn here. The last frame has let go.
@@ -31,7 +30,6 @@ const CABLE_X := {&"overcharge_windup": [12.0, 4.5, -11.0, -12.0], &"overcharge"
 var fed := false
 var on_the_line := false
 
-var _queue: Array[EnemyMove] = []
 var _last_pick: StringName = &""
 var _shots_left := 0
 var _shot_timer := 0.0
@@ -47,8 +45,12 @@ var _round_2 := EnemyMove.make(&"round_2", {
 })
 var _restrain := EnemyMove.make(&"restrain", {
 	"anim": &"shield_bash", "windup": 0.62, "active": 0.42, "recovery": 0.7, "cooldown": 1.2, "armour": true,
-	"hitbox": Rect2(3, -72, 34, 70), "damage": 13, "knockback": Vector2(300, -110),
-	"lunge": 340.0, "shake": 3.0,
+	"hitbox": Rect2(3, -72, 34, 70), "damage": 17, "knockback": Vector2(300, -160),
+	"lunge": 340.0, "shake": 3.0, "unblockable": true, "launches": true,
+})
+var _round_3 := EnemyMove.make(&"round_3", {
+	"anim": &"baton_1", "windup": 0.3, "active": 0.14, "recovery": 0.12, "cooldown": 0.0,
+	"hitbox": Rect2(5, -72, 58, 46), "damage": 10, "knockback": Vector2(120, -40), "lunge": 90.0,
 })
 var _flatline := EnemyMove.make(&"flatline", {
 	"anim": &"shock_slam", "windup": 0.85, "active": 0.15, "recovery": 0.95, "cooldown": 1.3, "armour": true,
@@ -64,8 +66,7 @@ var _last_resort := EnemyMove.make(&"last_resort", {
 
 
 func _think(delta: float) -> void:
-	if not _queue.is_empty():
-		start_move(_queue.pop_front())
+	if _carry_on():
 		return
 	var target := find_target()
 	if target == null:
@@ -93,19 +94,15 @@ func _think(delta: float) -> void:
 	_last_pick = pick.id
 	if pick == _round_1:
 		_queue = [_round_2]
+		if on_the_line:
+			_queue.push_front(_round_3)
+	elif pick == _flatline and on_the_line and randf() < 0.5:
+		_queue = [_restrain]
 	start_move(pick)
 
 
-func start_move(move: EnemyMove) -> void:
-	super(move)
-	if on_the_line and move != _last_resort:
-		var fast := EnemyMove.new()
-		for p: String in COPIED:
-			fast.set(p, move.get(p))
-		fast.windup *= 0.82
-		fast.cooldown *= 0.7
-		fast.damage += 2
-		current_move = fast
+func _punish_heal() -> EnemyMove:
+	return _restrain
 
 
 func _windup_tick(move: EnemyMove, _delta: float) -> void:
@@ -127,6 +124,8 @@ func _move_started(move: EnemyMove) -> void:
 			_shot_timer = 0.0
 		&"last_resort":
 			on_the_line = true
+			pace = 0.8
+			extra_damage = 3
 			Sfx.play(&"overcharge")
 			GameFeel.shake(4.0, 0.4)
 			AttackFx.impact(get_parent(), global_position + Vector2(0, -48), VIOLET, 40)
@@ -172,11 +171,6 @@ func take_hit(hit: HitInfo) -> bool:
 	return super(hit)
 
 
-func stagger(time: float) -> void:
-	_queue.clear()
-	super(time)
-
-
 func _draw() -> void:
 	super()
 	var xs: Array = CABLE_X.get(sprite.animation, [])
@@ -187,13 +181,3 @@ func _draw() -> void:
 
 func move_color(_move: EnemyMove) -> Color:
 	return VIOLET
-
-
-func _die(hit: HitInfo) -> void:
-	super(hit)
-	_queue.clear()
-
-
-## Beaten, not killed: she stays where she falls.
-func _dead_tick(_delta: float) -> void:
-	sprite.modulate.a = 1.0

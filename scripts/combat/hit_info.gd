@@ -18,3 +18,15 @@ var unblockable := false
 var ember_drain := 0.0
 ## The field move behind this hit, if it is one: what a HeroDoor or HeroSwitch asks for.
 var field_move: StringName = &""
+## Share of the damage that armour can't take away (0 to 1). Bosses use it, so
+## good gear softens their hits but never turns them into a tickle. A blocked
+## hit with bite also costs a little health: only a parry or a dodge is free.
+var bite := 0.0
+
+
+func copy() -> HitInfo:
+	var hit := HitInfo.new()
+	for p in ["damage", "knockback", "hitstun", "launches", "hitstop", "shake", "facing", "source",
+			"breaks_aegis", "unblockable", "ember_drain", "bite", "field_move"]:
+		hit.set(p, get(p))
+	return hit

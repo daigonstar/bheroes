@@ -62,6 +62,7 @@ func _run() -> void:
 	hero = level.hero
 	hero.input = ScriptedInput.new()
 	fight = level.boss
+	fight.introduced = true  # the entrance has its own test (boss_entrances_test)
 	level.get_node("Enemies").free()
 	level.get_node("Stage/Ambushes").free()
 	level.get_node("Stage/SearchLights").free()
@@ -142,7 +143,9 @@ func _run() -> void:
 	check(await until(func() -> bool:
 		return fight._blades.any(func(b: Variant) -> bool: return not is_instance_valid(b) or b.state == Enemy.State.DEAD), 300), "Kuro takes one of them")
 	check(await until(func() -> bool: return fight.shots_fired >= fight.lance_shots, 1200), "the rail-lance fires")
-	check(await until(func() -> bool: return not fight._lance_model.visible, 300), "Volt burns out the rail-lance")
+	check(await until(func() -> bool: return not fight._lance_model.visible, 3600), "Volt burns out the rail-lance, in a scene of their own")
+	check(await until(func() -> bool: return not StoryScene.showing, 3600), "and the fight goes on")
+	await frames(2)
 	check(fight.captain.state == Enemy.State.STAGGER, "which staggers the captain")
 	fight.captain.take_hit(hit(9999, true, hero))
 	check(fight.phase == 3, "beating the captain ends the fight")

@@ -281,4 +281,4 @@ field_moves = Array[StringName]([&"sakura_wave", &"petal_jump"])
 air_jumps = 1
 air_jump_velocity = 365.0
 air_jump_anim = &"petal_jump"
-dodge_speed = 315.0
+dodge_speed = 520.0

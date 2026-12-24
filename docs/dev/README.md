@@ -41,6 +41,7 @@ that step needs.
 | [saving.md](saving.md) | What the game saves, what to do when you add something, and keeping old saves working after an update |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [sound-effects.md](sound-effects.md) | Every sound effect, how to replace one with your own file, and how to add new ones |
+| [boss-fights.md](boss-fights.md) | How a boss fight works, making one harder or kinder, entrances timed to the song, the build-up |
 | [music.md](music.md) | Adding your music: the track list, loops and intros, giving a zone or boss its track |
 | [art-pipeline.md](art-pipeline.md) | Getting art into the game: hero sheets, the tile set, the Blender set, title art, music and sounds |
 | [conventions.md](conventions.md) | The rules the project sticks to: resolution and pixels, controller support, code style, git and CI |

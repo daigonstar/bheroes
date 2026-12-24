@@ -28,7 +28,7 @@ const PALE := Color(0.78, 0.66, 1.0)
 ## Seconds to reach the bells, in each half of the fight.
 @export var refrain_time := 4.6
 @export var refrain_time_2 := 7.0
-@export var pulse_damage := 16
+@export var pulse_damage := 24
 ## How far each bell stands from the middle of the arena.
 @export var bell_reach := 300.0
 @export_group("What they say")
@@ -51,7 +51,6 @@ const PALE := Color(0.78, 0.66, 1.0)
 var cantor: ArchCantor
 var bells: Array[ChoirBell] = []
 var astrella: Astrella
-var scene := StoryScene.new()
 ## Seconds left of the Refrain being sung, or 0.
 var refrain_left := 0.0
 
@@ -59,16 +58,15 @@ var _allies: Array[Enemy] = []
 var _crew: Array[CrewCameo] = []
 var _next_refrain := 9.0
 var _met := false
+var _waves := 0
+var _wave_clock := 0.0
 var _told := false
 var _pulse := -1.0  # the ring going out, seconds since it started
-## Goes up when the fight restarts, so a scene still waiting on a timer stops.
-var _take := 0
 
 
 func _ready() -> void:
 	super()
 	z_index = 8
-	add_child(scene)
 
 
 func middle() -> float:
@@ -76,7 +74,7 @@ func middle() -> float:
 
 
 func _begin_fight() -> void:
-	_take += 1
+	_waves = 0
 	_next_refrain = 9.0
 	refrain_left = 0.0
 	cantor = CANTOR_SCENE.instantiate() as ArchCantor
@@ -92,24 +90,36 @@ func _begin_fight() -> void:
 		bell.struck.connect(_on_struck)
 		get_parent().add_child(bell)
 		bells.append(bell)
-	_opening()
 
 
-func _opening() -> void:
-	var take := _take
-	scene.hold(hero)
-	if _met:
-		await scene.say(again)
-	else:
-		_met = true
-		Sfx.play(&"van_impact")
-		GameFeel.shake(4.0, 0.4)
-		await scene.wait(0.5)
-		await scene.say(meeting)
-	if take != _take:
-		return
-	scene.release()
-	bar.show_boss("THE ARCH-CANTOR", "Glass Choir", cantor.hp, cantor.max_hp)
+func _entrance() -> void:
+	Sfx.play(&"van_impact")
+	GameFeel.shake(4.0, 0.4)
+	_met = true
+	await scene.perform(_lines())
+
+
+func _entrance_seconds() -> float:
+	return seconds_to_play(_lines())
+
+
+## What they say, with the camera going up to the altar for the Cantor.
+func _lines() -> PackedStringArray:
+	var out := PackedStringArray(["@wait 0.5"])
+	for line in meeting:
+		if line.begins_with("CANTOR") and not out.has("@camera %d -40 1.6" % int(middle() + 20.0 - arena_left)):
+			out.append("@camera %d -40 1.6" % int(middle() + 20.0 - arena_left))
+		out.append(line)
+	return out
+
+
+func _quick_entrance() -> void:
+	StoryCaption.say(get_tree(), again)
+
+
+func _open_fight() -> void:
+	bar.show_boss(boss_title, boss_subtitle, cantor.hp, cantor.max_hp)
+	bar.notch(PackedFloat32Array([0.6, 0.3]))
 	bar.track(cantor)
 	cantor.frozen = false
 
@@ -125,6 +135,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if phase == 1 and cantor.hp <= cantor.max_hp * 0.6 and not cantor.singing:
 		_the_choir_rises()
+	if phase == 2:
+		_call_more(delta)
 	if refrain_left > 0.0:
 		refrain_left -= delta
 		if refrain_left <= 0.0:
@@ -182,6 +194,7 @@ func _refrain_lands() -> void:
 	if hero:
 		var hit := HitInfo.new()
 		hit.damage = pulse_damage + hero.stats.defense / 2
+		hit.bite = 1.0
 		hit.unblockable = true
 		hit.ember_drain = 999.0
 		hit.hitstun = 0.5
@@ -210,6 +223,23 @@ func _the_choir_rises() -> void:
 	_join(blade)
 
 
+## Two more times, once the hall is empty again, the water gives up another pair.
+func _call_more(delta: float) -> void:
+	if _waves >= 2 or not _living().is_empty() or cantor.singing:
+		_wave_clock = 0.0
+		return
+	_wave_clock += delta
+	if _wave_clock < 14.0:
+		return
+	_waves += 1
+	for side: float in [-1.0, 1.0]:
+		var z := ZEALOT_SCENE.instantiate() as ChoirZealot
+		z.submerged = true
+		z.position = Vector2(clampf(hero.global_position.x + side * 200.0, arena_left + 60.0, arena_right - 60.0), floor_y)
+		_join(z)
+		z.surface()
+
+
 func _join(e: Enemy) -> void:
 	e.sight_range = 900.0
 	e.xp_reward = 15
@@ -224,6 +254,7 @@ func _clear_shots() -> void:
 	for node in get_parent().get_children():
 		if node is Bolt:
 			node.queue_free()
+	StrikeLine.clear(get_tree())
 
 
 func _on_had_enough() -> void:
@@ -381,8 +412,6 @@ func _walk_off(who: CrewCameo) -> void:
 
 
 func _clear_fight() -> void:
-	_take += 1
-	scene.release()
 	refrain_left = 0.0
 	_pulse = -1.0
 	if is_inside_tree():

@@ -181,9 +181,11 @@ func check_cutscene() -> void:
 	await frames(30)
 	var map := get_tree().get_first_node_in_group(WardMap.GROUP) as WardMap
 	check(StoryScene.showing, "a new game opens on a scene")
+	var cells := level.atlas.main.seen.size()  # what was on screen before it began
+	await frames(120)
 	await press(&"map")
 	check(not map.is_open and not get_tree().paused, "Select doesn't open the map over it")
-	check(level.atlas.found() == 0, "and what its camera shows isn't put on the map")
+	check(level.atlas.main.seen.size() == cells, "and what its camera shows isn't put on the map")
 	await press(&"pause")
 	for i in 300:
 		if not StoryScene.showing:

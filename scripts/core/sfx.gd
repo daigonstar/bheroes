@@ -76,6 +76,11 @@ const EVENTS := {
 	&"van_impact": {"volume": -1.0, "pitch": 0.04, "gap": 0.3},
 	&"van_destroyed": {"volume": 0.0, "pitch": 0.0, "gap": 0.5},
 	&"van_crash": {"volume": -1.0, "pitch": 0.0, "gap": 0.5},
+	# Every boss: the name card, poise running out, and signs of one ahead
+	&"boss_card": {"volume": 0.0, "pitch": 0.0, "gap": 0.5},
+	&"poise_break": {"volume": -1.0, "pitch": 0.03, "gap": 0.3},
+	&"horn": {"volume": -3.0, "pitch": 0.02, "gap": 1.0},
+	&"bell_toll": {"volume": -3.0, "pitch": 0.02, "gap": 0.8},
 	&"overcharge": {"volume": -2.0, "pitch": 0.0, "gap": 0.5},
 	# Menus
 	&"ui_move": {"volume": -6.0, "pitch": 0.0, "gap": 0.02},

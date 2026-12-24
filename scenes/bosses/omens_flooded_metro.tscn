@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/boss_omen.gd" id="omen"]
+
+[node name="Omens" type="Node2D"]
+
+[node name="Bell1" type="Node2D" parent="."]
+position = Vector2(2700, 120)
+script = ExtResource("omen")
+kind = 4
+strength = 0.5
+
+[node name="Bell2" type="Node2D" parent="."]
+position = Vector2(4700, 80)
+script = ExtResource("omen")
+kind = 4
+strength = 0.9
+
+[node name="Bell3" type="Node2D" parent="."]
+position = Vector2(6700, 200)
+script = ExtResource("omen")
+kind = 4
+strength = 1.4
+
+[node name="Hush" type="Node2D" parent="."]
+position = Vector2(7420, 200)
+script = ExtResource("omen")
+kind = 7
+strength = 1.0
