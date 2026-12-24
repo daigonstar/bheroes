@@ -29,11 +29,12 @@ func _ready() -> void:
 				person.build($Set3D/Ward)
 	if Party.has_mark(BROADCAST):
 		show_aftermath()
-	broadcast().finished.connect(finish_demo)
+	if broadcast():
+		broadcast().finished.connect(finish_demo)
 
 
 func broadcast() -> CrossingBroadcast:
-	return $Stage/Quests/Broadcast
+	return get_node_or_null(^"Stage/Quests/Broadcast")
 
 
 ## The city has turned on the crew. The mission is finished and saved before the
@@ -54,7 +55,7 @@ func finished() -> bool:
 ## In the demo the broadcast ends the mission, so nobody can walk past it to
 ## the relay. On later visits the relay works as it does everywhere.
 func _on_relay_entered(body: Node) -> void:
-	if demo_end and not finished():
+	if demo_end and broadcast() and not finished():
 		if body == hero:
 			broadcast().play()
 		return
