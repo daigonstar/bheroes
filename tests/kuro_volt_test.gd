@@ -41,16 +41,24 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## One step of the game. The freeze when a hit lands runs on the real clock, so a
+## fast computer can fit dozens of frames into it: those don't count.
+func step() -> void:
+	await get_tree().physics_frame
+	while GameFeel.is_frozen():
+		await get_tree().physics_frame
+
+
 func frames(n: int) -> void:
 	for i in n:
-		await get_tree().physics_frame
+		await step()
 
 
 func until(what: Callable, limit := 240) -> bool:
 	for i in limit:
 		if what.call():
 			return true
-		await get_tree().physics_frame
+		await step()
 	return what.call()
 
 
@@ -252,6 +260,6 @@ func _air_time(again: bool) -> int:
 	while not hero.is_on_floor() and n < 400:
 		n += 1
 		_highest = maxf(_highest, top - hero.global_position.y)
-		await get_tree().physics_frame
+		await step()
 	input.release(&"jump")
 	return n
