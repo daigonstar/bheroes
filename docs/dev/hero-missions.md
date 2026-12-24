@@ -136,4 +136,4 @@ Tuned with the bots, party at level 15, three fights each. A careful player wins
 
 ## Still to come
 
-Art and music: [hero_missions_art_prompts.md](../hero_missions_art_prompts.md). Tests: `gate_steps_test`, `thirty_two_test`, `good_morning_test`.
+Art and music: [hero_missions_art_prompts.md](../hero_missions_art_prompts.md). The boss songs and their words: [hero_missions_music_prompts.md](../hero_missions_music_prompts.md). Tests: `gate_steps_test`, `thirty_two_test`, `good_morning_test`.

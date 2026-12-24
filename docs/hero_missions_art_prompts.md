@@ -87,11 +87,7 @@ Instrumental, slow, sorrowful Japanese-influenced post-metal, 70 bpm, D minor. C
 
 ### The Shepherd (`boss_shepherd`)
 
-The entrance is about 25 seconds, so the song should kick in hard there.
-
-```text
-Instrumental cyberpunk metalcore boss theme, 140 bpm, D minor. Opens with 20 seconds of a slow music-box lullaby over a single tolling bell and mechanical footsteps, then drops into heavy down-tuned chugging guitars and double kick. The lullaby comes back on lead guitar in the chorus, bent out of tune. Half-time breakdown in the middle with the bell. Guitar-led, few synths, no vocals. Loop from the drop, about 3 minutes.
-```
+It has lyrics: ["Twenty-Six"](hero_missions_music_prompts.md).
 
 # Kuro: "Thirty-Two"
 
@@ -163,17 +159,9 @@ Drop the finished files in `assets/music/` under these names. Until then they bo
 Instrumental. Dark cyberpunk metalcore held back. A neat, polite waltz-time clean guitar figure like a music box in an old shop, plucked koto doubling it, brushed drums, a low palm-muted guitar that comes in every eighth bar and stops again. Uneasy, tidy. 96 BPM, D minor. No vocals. Loop-friendly.
 ```
 
-**`boss_tailor`** (loops, about 3 minutes)
+**`boss_tailor`** has lyrics: ["Made to Measure"](hero_missions_music_prompts.md).
 
-```text
-Instrumental. Heavy cyberpunk metalcore, guitar-led. Three distinct sections: a slow stomping breakdown groove, then a fast tremolo-picked lead with skittering drums, then half-time with one lonely shakuhachi line over chugging guitars. The shop waltz melody returns in each section, played by distorted guitar. 140 BPM, D minor. No vocals. Loop-friendly.
-```
-
-**`boss_tam`** (loops, about 3 minutes)
-
-```text
-Instrumental. Sad, driving post-metalcore. One clean guitar melody a child could hum, repeated and never resolved. Drums with a small skip on every third beat. Heavy guitars arrive underneath like weather, not anger. Shakuhachi and koto. It gets slower and quieter as it goes. 120 BPM, D minor to D major at the end. No vocals. Loop-friendly.
-```
+**`boss_tam`** has lyrics: ["From the Bow"](hero_missions_music_prompts.md).
 
 **`ward7_high_roof`** (loops, about 2 minutes)
 
@@ -234,11 +222,7 @@ Row 4 - paint, looping (4): leaning in close, a tiny stroke, leaning back, wipin
 Instrumental. Cyberpunk metalcore held right down. A bright, clean, cheerful clean-guitar jingle like a shop advert, slightly too slow, over a deep palm-muted pulse and a machine tick. Every few bars the jingle stops one note early. Pleasant and wrong. 84 BPM, F major leaning to D minor. No vocals. Loop-friendly.
 ```
 
-**`boss_ten`** (loops, about 3 minutes)
-
-```text
-Instrumental. Precise, cold cyberpunk metalcore, guitar-led. Mechanical staccato riffs locked to the drums, no swing at all, then in the second half one warm clean guitar line keeps trying to start and is cut off by the riff. Near the end it gets to finish. 150 BPM, D minor. No vocals. Loop-friendly.
-```
+**`boss_ten`** has lyrics: ["Good Morning, Ten"](hero_missions_music_prompts.md).
 
 **`centre_works_shop`** (loops, about 1 minute)
 
