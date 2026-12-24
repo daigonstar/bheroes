@@ -58,9 +58,17 @@
       "rows": [
         [{"name": "idle", "frames": 10, "fps": 10, "loop": true}],
         [{"skip": true, "frames": 1}, {"name": "idle_to_run", "frames": 2, "fps": 22}],
-        [{"name": "run", "frames": 10, "fps": 18, "loop": true}],
+        [{"skip": true, "frames": 10}],
         [{"name": "run_stop", "frames": 1, "fps": 22}, {"skip": true, "frames": 1}, {"name": "run_stop", "frames": 2, "fps": 22}],
         [{"name": "turn", "frames": 3, "fps": 22}]
+      ]
+    },
+    {
+      "file": "sakura_01b_run.png",
+      "ref": [0, 0],
+      "rows": [
+        [{"skip": true, "frames": 1}],
+        [{"name": "run", "frames": 12, "fps": 25, "loop": true, "align": "row", "pitch": [400, 235]}]
       ]
     },
     {

@@ -35,12 +35,7 @@
           }
         ],
         [
-          {
-            "name": "run",
-            "frames": 10,
-            "fps": 15,
-            "loop": true
-          }
+          {"skip": true, "frames": 10}
         ],
         [
           {
@@ -56,6 +51,14 @@
             "fps": 20
           }
         ]
+      ]
+    },
+    {
+      "file": "renji_01b_run.png",
+      "ref": [0, 0],
+      "rows": [
+        [{"skip": true, "frames": 1}],
+        [{"name": "run", "frames": 12, "fps": 21, "loop": true, "align": "row", "pitch": [400, 235]}]
       ]
     },
     {

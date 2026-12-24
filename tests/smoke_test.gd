@@ -52,11 +52,18 @@ func _run() -> void:
 	var x0 := hero.global_position.x
 	input.axis = 1.0
 	await frames(30)
+	var step_speed := hero.sprite.speed_scale
+	input.axis = 0.5
+	await frames(30)
+	var half_tilt := hero.sprite.speed_scale
 	input.axis = 0.0
+	check(is_equal_approx(step_speed, 1.0), "steps at the drawn speed at full run (%.2f)" % step_speed)
+	check(absf(half_tilt - 0.5) < 0.05, "steps slower with the stick half tilted (%.2f)" % half_tilt)
 	check(hero.global_position.x > x0 + 40.0, "walks right (%.0f px)" % (hero.global_position.x - x0))
 	check(hero.sprite.animation == &"run", "plays the run animation while moving")
 	await frames(20)
 	check(hero.sprite.animation == &"idle", "settles back to idle")
+	check(hero.sprite.speed_scale == 1.0, "idle plays at its own speed")
 
 	var y0 := hero.global_position.y
 	input.press(&"jump")

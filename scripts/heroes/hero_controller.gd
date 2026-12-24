@@ -916,6 +916,9 @@ func _enter(new_state: State) -> void:
 func _play(anim: StringName, restart := false) -> void:
 	if not has_anim(anim):
 		return
+	# The run is drawn to match run_speed. Stepping faster or slower with the
+	# hero (speeding up, a half-tilted stick, a speed bonus) stops the feet sliding.
+	sprite.speed_scale = clampf(absf(velocity.x) / hero.run_speed, 0.5, 1.6) if anim == &"run" else 1.0
 	if restart or sprite.animation != anim:
 		sprite.play(anim)
 		if restart:

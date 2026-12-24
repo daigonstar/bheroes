@@ -101,6 +101,33 @@ The prompts used for Renji's sheets are in the project files
 (`renji-sheets/renji-sprite-prompts.md`), a good template for the rest of
 the crew.
 
+### Run cycles
+
+Ask an image model for a 10-frame run and it draws one step, two and a half
+times over: the same leg always leads and the loop hitches. So Renji's, Sakura's
+and Kuro's runs are built from one painted run frame instead:
+
+```
+python3 tools/build_run_cycles.py renji
+python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json
+```
+
+The first script cuts the frame into legs, body, arms and cloth, moves them
+through a 12-frame run with both legs, and writes `renji_01b_run.png` beside the
+painting (which it never changes). To adjust the run, change the numbers at the
+top of the script: `SWING` is the path of the foot in the air, `stride` and
+`foot_front` are how far a step reaches, `BOB` is how much the body rises and
+falls.
+
+The planted foot has to move back exactly as fast as the hero moves forward, or
+the feet slide. The script prints the `fps` that does it for the hero's
+`run_speed`; put that in the manifest. If you change `run_speed` in
+`data/heroes/<id>.tres`, run both scripts again. In between speeds are handled
+for you: `hero_controller.gd` steps faster or slower with the hero.
+
+If you'd rather paint a run by hand, put the painting in the manifest instead of
+the `01b_run` sheet.
+
 ## The Cinder Ward tile set
 
 Your four sheets (street, industrial, tunnel, rooftop) are in
