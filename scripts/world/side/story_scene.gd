@@ -13,6 +13,7 @@ extends Node2D
 ##   @cast NAME sheet x [y] [animation] [left]   put someone on stage
 ##   @walk NAME x [speed]     @act NAME animation     @face NAME left / right
 ##   @drop NAME x [y]         @leap NAME x y seconds  @gone NAME
+##   @fly NAME x y seconds    @clear distance (enemies that near are out of sight until the end)
 ##   @camera x y seconds      @camera hero            @fade out / in seconds
 ##   @hero x [left]           @hide hero              @wait seconds
 ##   @cue name (tells the fight or place that plays the scene)
@@ -82,6 +83,7 @@ var _hud: CanvasItem
 var _speaker := ""
 var _run := 0
 var _frozen := {}
+var _hidden: Array[Node2D] = []
 
 
 func _ready() -> void:
@@ -185,6 +187,10 @@ func release() -> void:
 		if is_instance_valid(node):
 			node.process_mode = _frozen[node]
 	_frozen.clear()
+	for enemy in _hidden:
+		if is_instance_valid(enemy):
+			enemy.visible = true
+	_hidden.clear()
 	if is_instance_valid(_hero):
 		_hero.input = _held
 		_hero._invulnerable = 0.6
@@ -287,8 +293,12 @@ func _direct(entry: String) -> void:
 			_act(who, StringName(_text(w, 2, "idle")))
 		"face":
 			_face(who, w.has("left"))
+		"fly":
+			await _join(_fly.bind(who, Vector2(_num(w, 2), _num(w, 3)), _num(w, 4, 1.0)), meanwhile)
 		"gone":
 			_gone(who)
+		"clear":
+			_clear(_num(w, 1, 700.0))
 		"camera":
 			if who == "hero":
 				_camera_back()
@@ -361,7 +371,10 @@ func _walk(who: String, goal: float, speed := WALK_SPEED) -> void:
 	if actor == null:
 		return
 	_face(who, goal < actor.position.x)
-	_act(who, &"walk" if speed <= 90.0 and _has(actor, &"walk") else &"run")
+	var walks := speed <= 90.0 and _has(actor, &"walk")
+	_act(who, &"walk" if walks else &"run")
+	if not walks:
+		_sprite(who).speed_scale = clampf(speed / 170.0, 0.5, 1.2)
 	await _move(actor, Vector2(goal, actor.position.y), absf(goal - actor.position.x) / maxf(speed, 1.0))
 	if _cast.get(who) == actor:
 		_act(who, &"idle")
@@ -408,6 +421,28 @@ func _leap(who: String, to: Vector2, seconds: float) -> void:
 		_act(who, &"rise" if u < 0.4 else (&"apex" if u < 0.6 else &"fall"))
 
 
+## Straight to a place through the air: thrusters, or a lift.
+func _fly(who: String, to: Vector2, seconds: float) -> void:
+	var actor := _cast.get(who) as Node2D
+	if actor == null:
+		return
+	_act(who, &"apex")
+	await _move(actor, global_position + to, seconds, Tween.EASE_OUT)
+
+
+## Enemies nearby would stand in the picture: put them out of sight, and out of
+## action, until the scene is over.
+func _clear(distance: float) -> void:
+	for node in get_tree().get_nodes_in_group(&"enemy"):
+		var enemy := node as Node2D
+		if enemy and enemy.visible and enemy.global_position.distance_to(global_position) < distance:
+			enemy.visible = false
+			_hidden.append(enemy)
+			if not _frozen.has(enemy):
+				_frozen[enemy] = enemy.process_mode
+				enemy.process_mode = Node.PROCESS_MODE_DISABLED
+
+
 ## Leaves the stage in a puff of smoke.
 func _gone(who: String, smoke := true) -> void:
 	var actor := _cast.get(who) as Node2D
@@ -427,6 +462,7 @@ func _act(who: String, anim: StringName) -> void:
 		return
 	if not spr.sprite_frames.has_animation(anim):
 		anim = &"idle" if spr.sprite_frames.has_animation(&"idle") else StringName(spr.sprite_frames.get_animation_names()[0])
+	spr.speed_scale = 1.0
 	if spr.animation != anim or not spr.is_playing():
 		spr.play(anim)
 

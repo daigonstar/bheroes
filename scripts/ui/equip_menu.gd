@@ -28,6 +28,8 @@ var lore_mode := false
 var lore_index := 0
 ## The side quest page (scripts/ui/quest_log.gd), over this menu while it's open.
 var quest_log: QuestLog
+## Everything said so far (scripts/ui/comms_log.gd), the same way.
+var comms_log: CommsLog
 ## Whose gear is shown.
 var _shown: HeroData
 var _options: Array = []  # EquipmentData, or null for "remove"
@@ -45,6 +47,9 @@ func _ready() -> void:
 	quest_log = QuestLog.new()
 	add_child(quest_log)
 	quest_log.closed.connect(queue_redraw)
+	comms_log = CommsLog.new()
+	add_child(comms_log)
+	comms_log.closed.connect(queue_redraw)
 	Party.equipment_changed.connect(queue_redraw)
 	Party.lead_changed.connect(func(_h: HeroData) -> void:
 		_shown = Party.lead
@@ -65,6 +70,13 @@ func _process(delta: float) -> void:
 			close()
 		else:
 			quest_log.handle_input()
+		return
+	if comms_log.is_open:
+		if Input.is_action_just_pressed(&"pause"):
+			comms_log.close()
+			close()
+		else:
+			comms_log.handle_input()
 		return
 	if lore_mode:
 		if Input.is_action_just_pressed(&"pause"):
@@ -147,6 +159,11 @@ func _accept() -> void:
 			return
 		if slot_index == SLOTS.size() + 2:
 			Sfx.play(&"ui_accept")
+			comms_log.open()
+			queue_redraw()
+			return
+		if slot_index == SLOTS.size() + 3:
+			Sfx.play(&"ui_accept")
 			quit_to_title()
 			return
 		Sfx.play(&"ui_accept")
@@ -180,7 +197,7 @@ func quit_to_title() -> void:
 func _move(step: int) -> void:
 	Sfx.play(&"ui_move")
 	if column == 0:
-		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 3)
+		slot_index = wrapi(slot_index + step, 0, SLOTS.size() + 4)
 	elif not _options.is_empty():
 		item_index = wrapi(item_index + step, 0, _options.size())
 
@@ -281,7 +298,7 @@ func _text(pos: Vector2, text: String, color := Color(0.85, 0.83, 0.95), size :=
 
 func _draw() -> void:
 	_label_count = 0
-	if is_open and not quest_log.is_open:  # its page covers this one
+	if is_open and not quest_log.is_open and not comms_log.is_open:  # their pages cover this one
 		_draw_menu()
 	for i in range(_label_count, _labels.size()):
 		_labels[i].visible = false
@@ -338,28 +355,20 @@ func _draw_menu() -> void:
 				draw_texture_rect(empty_icon, Rect2(origin.x + 2, y, 18, 18), false, Color(1, 1, 1, 0.58))
 			_text(Vector2(origin.x + 24, y + 7), "-", Color(0.45, 0.43, 0.55))
 
-	# Ward Lore row below equipment slots.
-	var lore_y := top + SLOTS.size() * ROW_H * 1.4
-	if slot_index == SLOTS.size():
-		draw_rect(Rect2(origin.x - 4, lore_y - 2, 210, 20), Color(1, 1, 1, 0.16))
-		draw_rect(Rect2(origin.x - 4, lore_y - 2, 2, 20), Color(0.35, 0.92, 1.0))
-	_text(Vector2(origin.x + 4, lore_y - 1), "WARD LORE", Color(0.35, 0.92, 1.0))
-	_text(Vector2(origin.x + 13, lore_y + 7), "%d / %d found" % [Party.lore_found.size(), Party.lore_items.size()], Color.WHITE)
-
-	# Side quests row below that.
-	var quest_y := lore_y + 20.0
-	if slot_index == SLOTS.size() + 1:
-		draw_rect(Rect2(origin.x - 4, quest_y - 2, 210, 20), Color(1, 1, 1, 0.16))
-		draw_rect(Rect2(origin.x - 4, quest_y - 2, 2, 20), QuestLog.GOLD)
-	_text(Vector2(origin.x + 4, quest_y - 1), "SIDE QUESTS", QuestLog.GOLD)
-	_text(Vector2(origin.x + 13, quest_y + 7), "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], Color.WHITE)
-
-	# Save and quit row at the end.
-	var quit_y := quest_y + 20.0
-	if slot_index == SLOTS.size() + 2:
-		draw_rect(Rect2(origin.x - 4, quit_y - 2, 210, 13), Color(1, 1, 1, 0.16))
-		draw_rect(Rect2(origin.x - 4, quit_y - 2, 2, 13), Color(1.0, 0.52, 0.45))
-	_text(Vector2(origin.x + 4, quit_y - 1), "SAVE AND QUIT", Color(1.0, 0.52, 0.45))
+	# The other pages, one line each, below the equipment slots.
+	var pages := [
+		["WARD LORE", "%d / %d" % [Party.lore_found.size(), Party.lore_items.size()], Color(0.35, 0.92, 1.0)],
+		["SIDE QUESTS", "%d done, %d open" % [Party.quests_done.size(), Party.quests_active.size()], QuestLog.GOLD],
+		["COMMS LOG", "who said what", CommsLog.TINT],
+		["SAVE AND QUIT", "", Color(1.0, 0.52, 0.45)],
+	]
+	for i in pages.size():
+		var y := top + SLOTS.size() * ROW_H * 1.4 + i * 13.0
+		if slot_index == SLOTS.size() + i:
+			draw_rect(Rect2(origin.x - 4, y - 2, 210, 13), Color(1, 1, 1, 0.16))
+			draw_rect(Rect2(origin.x - 4, y - 2, 2, 13), pages[i][2])
+		_text(Vector2(origin.x + 4, y - 1), pages[i][0], pages[i][2])
+		_text(Vector2(origin.x + 104, y - 1), pages[i][1], Color(0.8, 0.78, 0.9))
 
 	# Item list for the chosen slot.
 	var list_x := origin.x + 230
@@ -368,6 +377,9 @@ func _draw_menu() -> void:
 		_text(Vector2(list_x, top), "Side quests and collectables", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "A / Enter  open", Color(0.45, 0.43, 0.55))
 	elif slot_index == SLOTS.size() + 2:
+		_text(Vector2(list_x, top), "Missed what somebody said?", Color(0.6, 0.58, 0.7))
+		_text(Vector2(list_x, top + ROW_H), "A / Enter  read it again", Color(0.45, 0.43, 0.55))
+	elif slot_index == SLOTS.size() + 3:
 		_text(Vector2(list_x, top), "Back to the title screen", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H), "Continue starts at your last checkpoint", Color(0.6, 0.58, 0.7))
 		_text(Vector2(list_x, top + ROW_H * 2.0), "A / Enter  save and quit", Color(0.45, 0.43, 0.55))
