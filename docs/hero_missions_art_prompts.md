@@ -12,7 +12,7 @@ Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-
 
 ## The list
 
-✓ means it is finished and saved in `references/characters/`.
+✓ means it is finished. Reference sheets are in `references/characters/`, sprite sheets in `art_source/` and in the game.
 
 | # | Picture | Save as |
 |---|---|---|
@@ -23,8 +23,8 @@ Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-
 | 5 ✓ | Tam (reference) | `tam.png` |
 | 6 ✓ | Nao (reference) | `nao.png` |
 | 7 | Edda (reference) | `edda.png` |
-| 8 | Suzu 1: standing, running, quick cuts | `suzu_01.png` |
-| 9 | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
+| 8 ✓ | Suzu 1: standing, running, quick cuts | `suzu_01.png` |
+| 9 ✓ | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
 | 10 | The Tailor 1: standing, walking, cuts | `tailor_01.png` |
 | 11 | The Tailor 2: charge, stamp, needles, defeat | `tailor_02.png` |
 | 12 | Ten 1: standing and floating | `ten_01.png` |
