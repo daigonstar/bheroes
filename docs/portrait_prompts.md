@@ -39,23 +39,12 @@ If your version can't make a transparent background, swap that rule for `Everyth
 | 16 | Chrono | `portraits_chrono.png` | `references/characters/chrono.png` |
 | 17 | Vex | `portraits_vex.png` | `references/characters/vex.png` |
 | 18 | Seraphine | `portraits_seraphine.png` | `references/characters/seraphine.png` |
-| 19 | Old Regular, Courier, Wick, Nadia | `portraits_cast_01.png` | `references/characters/cast_01.png` |
-| 20 | Hana, Miss Imai, Mr. Okabe, Mags | `portraits_cast_02.png` | `references/characters/cast_02.png` |
-| 21 | Mr. Lund, Ines, Dov, Mina | `portraits_cast_03.png` | `references/characters/cast_03.png` |
-| 22 | Jiro, Sato, Kid, Bram | `portraits_cast_04.png` | `references/characters/cast_04.png` |
-| 23 | Marek, Tove, Nell, Inga | `portraits_cast_05.png` | `references/characters/cast_05.png` |
-| 24 | Sefa, Ruy, Ilse, Agda | `portraits_cast_06.png` | `references/characters/cast_06.png` |
-| 25 | Otta, Remy, Ives, Pell | `portraits_cast_07.png` | `references/characters/cast_07.png` |
-| 26 | Marn, Davi, Choir, Samurai | `portraits_cast_08.png` | `references/characters/cast_08.png` |
-| 27 | Kit, Rei, Miki, Juno | `portraits_cast_09.png` | `references/characters/cast_09.png` |
-| 28 | Mr. Arisugawa, Haruto, Nozomi, Gran | `portraits_cast_10.png` | `references/characters/cast_10.png` |
-| 29 | Joss, Broker, Little Sakura, Trooper | `portraits_cast_11.png` | `references/characters/cast_11.png` |
 
-1 to 10 can be made now, because those reference sheets exist.
+Everyone except the Relay Captain and Dr. Shirane can be made now, because their reference sheets exist.
 
 ---
 
-# Part 1: the main cast, eight moods each
+# The prompts: eight moods each
 
 ## 1. `portraits_renji`: Renji
 
@@ -441,7 +430,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Chrono, a brilliant, arrogant young time-manipulator. Lean, tall, elegant posture. Slicked-back DARK GREEN hair, a wide opaque glowing mint-green visor that hides the eyes completely, dark earpieces, a pale sharp jaw, a small smug mouth. A long tall-collared dark emerald and charcoal trenchcoat with glowing green circuit lines on collar, lapels and shoulders, a diagonal dark chest strap, dark armoured gloves, dark combat trousers, armoured boots. A slim katana with a glowing emerald edge. No scarf.
+CHARACTER: Chrono, a brilliant, arrogant young time-manipulator. Lean, tall, elegant posture. Slicked-back WHITE hair, a wide opaque glowing mint-green visor that hides the eyes completely, dark earpieces, a pale sharp jaw, a small smug mouth. A long tall-collared dark emerald and charcoal trenchcoat with glowing green circuit lines on collar, lapels and shoulders, a diagonal dark chest strap, dark armoured gloves, dark combat trousers, armoured boots. A slim katana with a glowing emerald edge, its black scabbard at the left hip. No scarf.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art. The visor stays on and hides the eyes in all 8, so the mouth, jaw and head tilt carry the mood.
 LIGHT: soft light from the front, a crisp rim light in emerald green (#34d399) along the back edge.
 
@@ -466,7 +455,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Vex, a cyber-samurai rebuilt by the Red Circuit gang and now free. Same height and build as Kuro, but armoured. Messy black hair falling over the brow, a glowing red strip visor across the eyes, a dark steel lower-face mask, round red-rimmed ear units. Battered charcoal samurai armour with layered shoulder and hip plates laced with dull red cord over a black undersuit, thin red circuit lines on the neck, a red waist sash, armoured split-toe boots. One katana with a red edge. Visor glass has one hairline crack.
+CHARACTER: Vex, a cyber-samurai rebuilt by the Red Circuit gang and now free. Same height and build as Kuro, but armoured. Messy black hair falling over the brow, a glowing red strip visor across the eyes, a dark steel lower-face mask, round red-rimmed ear units. Battered charcoal samurai armour with layered shoulder and hip plates laced with dull red cord over a black undersuit, thin red circuit lines on the neck, a red waist sash, armoured split-toe boots. One katana with a red edge, in a black scabbard at the left hip. Visor glass has one hairline crack.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art. The visor and lower-face mask stay on in all 8, so the light in the visor and the tilt of the head carry the mood.
 LIGHT: soft light from the front, a crisp rim light in signal red (#ff3b3b) along the back edge.
 
@@ -491,7 +480,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Seraphine, who escaped the Glass Choir. Slight, wary, moves as if not used to being looked at. The head is smooth and hairless, pale porcelain-chrome with fine cracks; on the viewer's left is an ordinary human face with one grey human eye, on the viewer's right a cracked white mask half that can be lifted away. Slim pale chrome forearms and hands with visible joints. A torn, soaked, near-black hooded robe with the hood down, over a plain dark wrap dress to the ankles. Holds a palm-sized violet crystal shard. No weapon.
+CHARACTER: Seraphine, who escaped the Glass Choir. Slight, wary, moves as if not used to being looked at. The head is smooth and hairless, pale porcelain-chrome with fine cracks; on the viewer's left is an ordinary human face with one grey human eye, on the viewer's right a cracked white mask half whose eye is always an empty dark hole, and which can be lifted away. Slim pale chrome forearms and hands with visible joints. A torn, soaked, near-black hooded robe with the hood down, over a plain dark wrap dress to the ankles. Holds a palm-sized violet crystal shard. No weapon.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art.
 LIGHT: soft light from the front, a crisp rim light in violet (#c77dff) along the back edge.
 
@@ -504,293 +493,5 @@ RULES:
 - Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
 - Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
 - Hair, clothes and light stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-# Part 2: the people in the wards, two moods each
-
-## 19. `portraits_cast_01`: Old Regular, Courier, Wick, Nadia
-
-Attach: `references/characters/cast_01.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Old Regular: a bent, wiry old dock worker in a patched olive raincoat and flat cap, white stubble, one plain dull-steel prosthetic hand, a tin mug, kind eyes. Expression for the bottom: laughing at an old story.
-2. Courier: a lanky, cheerful courier of sixteen in a scuffed mustard rain jacket, knee pads, a brown cycle helmet pushed back, a big square delivery backpack with orange reflective tape. Expression for the bottom: panicking.
-3. Wick: a child of nine, small and wiry, short untidy brown hair, a large dark green waterproof coat with rolled sleeves, bright yellow rubber boots, a satchel of empty glass bottles, a small brass oil lamp on the belt. Expression for the bottom: stubborn, about to cry and not doing it.
-4. Nadia: a rooftop gardener in their sixties, small, sun-browned and tough, grey hair in a thick plait, a faded blue work shirt with rolled sleeves, a brown canvas apron with full pockets, muddy boots, a watering can. Expression for the bottom: furious.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 20. `portraits_cast_02`: Hana, Miss Imai, Mr. Okabe, Mags
-
-Attach: `references/characters/cast_02.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Hana: a brisk neighbour in their seventies, iron-grey hair in a tight knot, a dark plum house jacket with a paper-lantern pattern on the hem, a white apron, a feather duster through the belt, house slippers. Expression for the bottom: scolding fondly.
-2. Miss Imai: a primary school teacher in their fifties, neat black hair with one white streak, round glasses on a chain, a moss-green cardigan over a cream blouse, a long grey skirt, a class register held to the chest. Expression for the bottom: delighted, hands together.
-3. Mr. Okabe: a shy, soft father in his forties, thinning black hair, a round face, a rumpled brown work jacket over a checked shirt, a small photo held in both hands. Expression for the bottom: eyes full, smiling at the photo.
-4. Mags: a furnace stoker in their sixties, half deaf, square and strong, cropped white hair, soot-dark skin, brass-rimmed goggles on the forehead, a scorched leather apron, thick stoker's gloves, a big pocket watch. Expression for the bottom: shouting cheerfully, one hand cupped to an ear.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 21. `portraits_cast_03`: Mr. Lund, Ines, Dov, Mina
-
-Attach: `references/characters/cast_03.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Mr. Lund: an old postman, tall and thin, white moustache, a faded navy postal jacket and cap with a brass horn badge, a worn leather letter bag across the chest. Expression for the bottom: leaning in to share gossip.
-2. Ines: a short, broad person in their fifties with total authority over one pot of broth, dark hair under a mustard headscarf, a padded grey jacket with the sleeves pushed up, a stained rust-red apron, a ladle through the apron string. Expression for the bottom: giving an order.
-3. Dov: a retired crane operator in their late sixties, big-framed and stiff-backed, a faded orange work coat with torn reflective strips, thick grey beard, a flat cap, a clipboard under one arm, hands wrapped in old tape. Expression for the bottom: ashamed, looking down.
-4. Mina: a cook in their forties, sturdy, tired and steady, dark hair under a white cook's cap, a padded freezer coat over a stained white apron, wool gloves with the fingertips cut off. Expression for the bottom: whispering, a finger to the lips.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 22. `portraits_cast_04`: Jiro, Sato, Kid, Bram
-
-Attach: `references/characters/cast_04.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Jiro: a thin, frightened gang recruit of twenty, shaved sides and messy black hair, a black jacket with red piping a size too large, the sleeve badge half unpicked, wrapped hands. Expression for the bottom: apologising, wincing.
-2. Sato: a tall, thin, stooped person in their seventies who looks after paper lanterns, white hair, round wire glasses, a long patched indigo coat, a coil of cord on one shoulder, sooty fingertips. Expression for the bottom: complaining.
-3. Kid: a street kid of about ten, sharp-eyed and restless, an adult's yellow rain jacket with the hem cut off, rolled trousers, mismatched boots, a transit whistle on a string, cheerful. Expression for the bottom: telling a secret, wide grin.
-4. Bram: the last docker of the day gang, a wide, weathered person around sixty, a tarred canvas coat, a flat wool cap, a short grey beard, a cargo hook through the belt, enormous hands. Expression for the bottom: upset, blaming the smoke.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 23. `portraits_cast_05`: Marek, Tove, Nell, Inga
-
-Attach: `references/characters/cast_05.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Marek: who runs the dock canteen, a round, cheerful person in their fifties with tired eyes, a striped apron over a thick jumper, rolled sleeves, a tea towel on one shoulder, a steel ladle. Expression for the bottom: gossiping happily.
-2. Tove: who used to light the lamps, a tall, upright person in their seventies, a long navy oilskin, a knitted grey scarf, a long brass lighting pole, white hair in a plait. Expression for the bottom: grumbling.
-3. Nell: Tove's neighbour of forty years, a small, round person in their seventies, short curly grey hair, a raspberry-red raincoat over a nightdress, big wellington boots, a lit hand lamp. Expression for the bottom: cross and pleased at once.
-4. Inga: a net mender, a small, sturdy person in their sixties, a moss-green headscarf, thick glasses, a brown shawl, a wooden needle and a heap of net over one arm. Expression for the bottom: fretting kindly.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 24. `portraits_cast_06`: Sefa, Ruy, Ilse, Agda
-
-Attach: `references/characters/cast_06.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Sefa: a shipwright in their late forties, lean and strong, a heavy leather apron over a patched blue boiler suit, welding goggles pushed up into cropped dark curls, a rivet hammer, burn scars on the forearms. Expression for the bottom: a threat that's really a thank you.
-2. Ruy: who keeps a pump running, a thin, sleepless person in their thirties, an oversized orange waterproof bib, bare arms streaked with grease, a woolly hat, dark rings under the eyes. Expression for the bottom: straining, talking through gritted teeth.
-3. Ilse: a night nurse in their fifties, straight-backed and worn out, a pale grey-blue uniform dress with a darker cardigan, a plain cap, flat shoes, an empty clipboard, a torch in the pocket. Expression for the bottom: voice gone, close to tears.
-4. Agda: a lighthouse keeper, a stubborn, wiry person around eighty, a huge old sea coat with brass buttons, an unlit pipe, short white hair standing up in the wind. Expression for the bottom: sly and satisfied.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 25. `portraits_cast_07`: Otta, Remy, Ives, Pell
-
-Attach: `references/characters/cast_07.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Otta: a stationmaster past sixty, straight-backed in an old navy uniform greatcoat with polished brass buttons, a peaked cap, grey hair, a silver whistle on a chain. Expression for the bottom: moved, a hand at the throat.
-2. Remy: a bright, restless ten-year-old in an oversized orange jumper with rolled sleeves, messy brown hair, plasters on both knees, coloured string wound round one wrist. Expression for the bottom: correcting somebody, very serious.
-3. Ives: a tall, stooped, soft-eyed person around seventy, long white hair tied back, blue paint on every finger, a long grey smock, a brush behind the ear. Expression for the bottom: lost in wonder, looking up.
-4. Pell: a broad, bald, tired mechanic around fifty in oiled green waders and rubber gloves, a big wrench through the belt, a rag over one shoulder. Expression for the bottom: quiet, saying the thing that matters.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 26. `portraits_cast_08`: Marn, Davi, Choir, Samurai
-
-Attach: `references/characters/cast_08.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Marn: a worn-out person around forty, dark hair in a loose bun going grey at the front, a long rust-red coat, a folded blanket held to the chest. Expression for the bottom: crying with relief.
-2. Davi: Marn's partner, around forty, waking from a long trance, gentle hollow face, short brown hair flat on one side, a plain undyed Choir robe with Marn's rust-red scarf round the neck, bare feet. Expression for the bottom: surprised by the next word.
-3. Choir: a Glass Choir chanter: tall hood, a wide pale collar with a small grille at the throat, very long sleeves that hide the hands, near-black violet robe wet to the knee; the side of the face on the viewer's right is smooth mirrored chrome, the other half an ordinary tired human face; violet light behind the throat grille. Expression for the bottom: singing, throat grille glowing.
-4. Samurai: a Red Circuit samurai: lean and fast, charcoal armour plates laced with dull red cord over a black undersuit, a smooth faceplate with one thin red visor line, a short tattered waist cloth, a katana with a red edge. Expression for the bottom: visor flaring red.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 27. `portraits_cast_09`: Kit, Rei, Miki, Juno
-
-Attach: `references/characters/cast_09.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Kit: about nineteen, who runs a pirate radio station alone, spiky mint-green hair flattened by big taped headphones, a dark green jumper with a white badge, rolled sleeves, olive trousers. Expression for the bottom: laughing into a microphone.
-2. Rei: in their late twenties, who puts up posters of missing people, a dark bob, a mustard rain jacket, paste-stained gloves, a roll of posters under one arm. Expression for the bottom: trying not to hope.
-3. Miki: a teenager who lives at the arcade, bright aqua hair in a bun, an oversized blue bomber jacket with a white star badge, a clear yellow visor pushed up, rolled jeans, white trainers. Expression for the bottom: suddenly serious.
-4. Juno: a street musician of about twenty, spiked hot-pink hair, a torn black jacket covered in tape, plum trousers, a battered cyan electric guitar slung low. Expression for the bottom: singing, eyes shut.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 28. `portraits_cast_10`: Mr. Arisugawa, Haruto, Nozomi, Gran
-
-Attach: `references/characters/cast_10.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Mr. Arisugawa: in his sixties, very rich and only now ashamed of it, swept-back silver hair, a dark plum evening suit with a gold leaf pin, a glass in one hand. Expression for the bottom: composure slipping.
-2. Haruto: about forty, a polite former train driver who now sweeps the platform, short brown hair, a long slate coat, an orange knitted scarf, an old rail company cap in one hand. Expression for the bottom: listening, finger raised.
-3. Nozomi: a child of seven from Cinder Ward, dark bob, an orange raincoat too big for them, a cream scarf, mended boots, a smooth stone in one hand. Expression for the bottom: amazed, mouth open.
-4. Gran: Nozomi's grandmother, in her seventies, white hair in a bun, a long moss-green coat with an orange lining, a little stooped, a cloth bundle. Expression for the bottom: quietly proud.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
-- No text, letters, numbers or labels.
-```
-
-## 29. `portraits_cast_11`: Joss, Broker, Little Sakura, Trooper
-
-Attach: `references/characters/cast_11.png`
-
-```text
-Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
-
-EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR different people twice. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, over a plain dark navy-black backdrop (#120f1f).
-
-PEOPLE, left to right, the same order along the top and along the bottom:
-1. Joss: a broad dock crane fitter in his forties who has been very ill, cropped hair, hollow cheeks, an orange work jacket with a dock crew patch over a hospital gown and grey trousers. Expression for the bottom: remembering, eyes clearing.
-2. Broker: a pawnbroker in their sixties, white hair under a green cap, a brown cardigan with a brass loupe on a chain, broad and slow. Expression for the bottom: sorry, looking at the counter.
-3. Little Sakura: Sakura as a child of about eight: dark brown hair in a short bob tied with a small red ribbon, the eye on the viewer's left amber and the eye on the viewer's right blue-green, a white cotton practice jacket, dark red practice trousers, bare feet, small plasters on two fingers. Expression for the bottom: trying hard not to cry.
-4. Trooper: an Archon trooper: sleek matte-navy tactical armour over a black undersuit, a full helmet with a narrow glowing cyan visor slit, a compact pulse rifle on the back, a stun baton with a cyan tip. Expression for the bottom: frightened, visor flickering, shoulders up.
-TOP: each of the four, calm.
-BOTTOM: the same four, now with the expression given for them above. Only the expression changes.
-Match the attached reference sheet exactly for faces, hair, clothes and colours, redrawn as pixel art.
-LIGHT: soft warm light from the front, a thin cool rim light along the back edge.
-
-RULES:
-- Crisp pixel art with one consistent pixel size, bold readable features (these are shown small in the game), hard edges, no blur.
-- Everything outside the 8 rectangles is fully transparent (0% opacity): no fill, no checkerboard drawn in, no lines, no frames or borders.
-- Hair, clothes and props stay inside their own rectangle.
 - No text, letters, numbers or labels.
 ```

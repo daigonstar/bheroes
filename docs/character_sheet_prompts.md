@@ -2,7 +2,7 @@
 
 One reference sheet per character, in the style of your Renji, Sakura and Volt sheets. A sheet pins down the face, the outfit, the back view and the colours, so attach it whenever you make new art of that person. The portraits come next, in [portrait_prompts.md](portrait_prompts.md).
 
-**Done already:** Renji, Sakura, Volt, Kuro, Ignis, Lantern, Subaru, Takeda, Astrella and Voss (`references/characters/`). Their prompts stay here in case you want a new version.
+**Done already:** Renji, Sakura, Volt, Kuro, Ignis, Lantern, Subaru, Takeda, Astrella, Voss, Chiyo, the Escort Sergeant, the Arch-Cantor, Chrono, Vex and Seraphine (`references/characters/`). Their prompts stay here in case you want a new version.
 
 ## How to run them
 
@@ -27,35 +27,24 @@ These prompts ask for a plain background, not the squared paper on the Sakura an
 | 5 | Takeda (done) | `takeda.png` | `takeda_refs.png` |
 | 6 | Astrella (done) | `astrella.png` | `astrella_refs.png` |
 | 7 | Voss (done) | `voss.png` | `voss_refs.png` |
-| 8 | Chiyo | `chiyo.png` | `chiyo_refs.png` |
-| 9 | Escort Sergeant | `sergeant.png` | `sergeant_refs.png` |
+| 8 | Chiyo (done) | `chiyo.png` | `chiyo_refs.png` |
+| 9 | Escort Sergeant (done) | `sergeant.png` | `sergeant_refs.png` |
 | 10 | Relay Captain | `captain.png` | none |
-| 11 | Arch-Cantor | `cantor.png` | `cantor_refs.png` |
+| 11 | Arch-Cantor (done) | `cantor.png` | `cantor_refs.png` |
 | 12 | Dr. Shirane | `shirane.png` | `shirane_refs.png` |
-| 13 | Chrono | `chrono.png` | `chrono_refs.png` |
-| 14 | Vex | `vex.png` | `vex_refs.png` |
-| 15 | Seraphine | `seraphine.png` | `seraphine_refs.png` |
-| 16 | Old Regular, Courier, Wick, Nadia | `cast_01.png` | `cast_01_refs.png` |
-| 17 | Hana, Miss Imai, Mr. Okabe, Mags | `cast_02.png` | none |
-| 18 | Mr. Lund, Ines, Dov, Mina | `cast_03.png` | none |
-| 19 | Jiro, Sato, Kid, Bram | `cast_04.png` | none |
-| 20 | Marek, Tove, Nell, Inga | `cast_05.png` | none |
-| 21 | Sefa, Ruy, Ilse, Agda | `cast_06.png` | none |
-| 22 | Otta, Remy, Ives, Pell | `cast_07.png` | none |
-| 23 | Marn, Davi, Choir, Samurai | `cast_08.png` | none |
-| 24 | Kit, Rei, Miki, Juno | `cast_09.png` | `cast_09_refs.png` |
-| 25 | Mr. Arisugawa, Haruto, Nozomi, Gran | `cast_10.png` | `cast_10_refs.png` |
-| 26 | Joss, Broker, Little Sakura, Trooper | `cast_11.png` | `cast_11_refs.png` |
+| 13 | Chrono (done) | `chrono.png` | `chrono_refs.png` |
+| 14 | Vex (done) | `vex.png` | `vex_refs.png` |
+| 15 | Seraphine (done) | `seraphine.png` | `seraphine_refs.png` |
 
-Next up is 8. 13 to 15 (Chrono, Vex and Seraphine) can wait, because they aren't in the game yet.
+**Two left:** the Relay Captain and Dr. Shirane. This list is the main characters and main enemies. The people in the wards are parked in [ward_people_prompts.md](ward_people_prompts.md).
 
-**Looks I made up.** These people have lines in the game but nobody had described them, so change the CHARACTER text if you see them differently: Hana, Miss Imai, Mr. Okabe, Mags, Mr. Lund, Nell and Davi. The Relay Captain's face (shaved head, scarred jaw) is new too.
+**A look I made up.** Nobody had described the Relay Captain's face, so the shaved head and scarred jaw are mine. Change the CHARACTER text if you see him differently.
 
-**Keep to these.** Lantern is always hooded, helmeted and gloved. Chrono's hair is dark green: use the picture in the pack, not an older one with light hair. Voss's hair is charcoal with a few silver streaks.
+**Keep to these.** Lantern is always hooded, helmeted and gloved. Chrono's hair is white, as on the finished sheet. Voss's hair is charcoal with a few silver streaks.
 
 ---
 
-# Part 1: one sheet each
+# The prompts
 
 ## 1. `kuro`: Kuro
 
@@ -509,7 +498,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Chrono, a brilliant, arrogant young time-manipulator. Lean, tall, elegant posture. Slicked-back DARK GREEN hair, a wide opaque glowing mint-green visor that hides the eyes completely, dark earpieces, a pale sharp jaw, a small smug mouth. A long tall-collared dark emerald and charcoal trenchcoat with glowing green circuit lines on collar, lapels and shoulders, a diagonal dark chest strap, dark armoured gloves, dark combat trousers, armoured boots. A slim katana with a glowing emerald edge. No scarf.
+CHARACTER: Chrono, a brilliant, arrogant young time-manipulator. Lean, tall, elegant posture. Slicked-back WHITE hair, a wide opaque glowing mint-green visor that hides the eyes completely, dark earpieces, a pale sharp jaw, a small smug mouth. A long tall-collared dark emerald and charcoal trenchcoat with glowing green circuit lines on collar, lapels and shoulders, a diagonal dark chest strap, dark armoured gloves, dark combat trousers, armoured boots. A slim katana with a glowing emerald edge, its black scabbard at the left hip. No scarf.
 The attached picture called chrono_refs shows this character as they look now: match the face, hair, outfit and colours, and redraw them cleanly in the sheet's style.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -528,7 +517,7 @@ LAYOUT:
   2. CHRONO BLADE
   3. COLLAR CIRCUITS
   4. ARMOURED GLOVE
-- BOTTOM RIGHT: six flat colour swatches with their names beside them: "Dark Green Hair", "Emerald Coat", "Charcoal", "Visor Mint", "Circuit Green", "Pale Skin".
+- BOTTOM RIGHT: six flat colour swatches with their names beside them: "White Hair", "Emerald Coat", "Charcoal", "Visor Mint", "Circuit Green", "Pale Skin".
 
 RULES:
 - Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no lines across it, no height chart.
@@ -546,7 +535,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Vex, a cyber-samurai rebuilt by the Red Circuit gang and now free. Same height and build as Kuro, but armoured. Messy black hair falling over the brow, a glowing red strip visor across the eyes, a dark steel lower-face mask, round red-rimmed ear units. Battered charcoal samurai armour with layered shoulder and hip plates laced with dull red cord over a black undersuit, thin red circuit lines on the neck, a red waist sash, armoured split-toe boots. One katana with a red edge. Visor glass has one hairline crack.
+CHARACTER: Vex, a cyber-samurai rebuilt by the Red Circuit gang and now free. Same height and build as Kuro, but armoured. Messy black hair falling over the brow, a glowing red strip visor across the eyes, a dark steel lower-face mask, round red-rimmed ear units. Battered charcoal samurai armour with layered shoulder and hip plates laced with dull red cord over a black undersuit, thin red circuit lines on the neck, a red waist sash, armoured split-toe boots. One katana with a red edge, in a black scabbard at the left hip. Visor glass has one hairline crack.
 The attached picture called vex_refs shows this character as they look now: match the face, hair, outfit and colours, and redraw them cleanly in the sheet's style.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -583,7 +572,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic heroic proportions about 7.5 heads tall. This is smooth illustration, NOT pixel art. Use the Renji and Volt sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Seraphine, who escaped the Glass Choir. Slight, wary, moves as if not used to being looked at. The head is smooth and hairless, pale porcelain-chrome with fine cracks; on the viewer's left is an ordinary human face with one grey human eye, on the viewer's right a cracked white mask half that can be lifted away. Slim pale chrome forearms and hands with visible joints. A torn, soaked, near-black hooded robe with the hood down, over a plain dark wrap dress to the ankles. Holds a palm-sized violet crystal shard. No weapon.
+CHARACTER: Seraphine, who escaped the Glass Choir. Slight, wary, moves as if not used to being looked at. The head is smooth and hairless, pale porcelain-chrome with fine cracks; on the viewer's left is an ordinary human face with one grey human eye, on the viewer's right a cracked white mask half whose eye is always an empty dark hole, and which can be lifted away. Slim pale chrome forearms and hands with visible joints. A torn, soaked, near-black hooded robe with the hood down, over a plain dark wrap dress to the ankles. Holds a palm-sized violet crystal shard. No weapon.
 The attached picture called seraphine_refs shows this character as they look now: match the face, hair, outfit and colours, and redraw them cleanly in the sheet's style.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -609,329 +598,4 @@ RULES:
 - Wide empty space between all drawings: nothing overlaps, nothing is cropped by the edge.
 - The only text on the sheet is the title, the labels and the swatch names above, spelled exactly like that. No other notes, arrows, paragraphs, logos or watermarks.
 - One character only. Correct anatomy: two arms, two hands, five fingers on each hand. Fully clothed as described.
-```
-
-# Part 2: the people in the wards, four to a sheet
-
-## 16. `cast_01`: Old Regular, Courier, Wick, Nadia
-
-Attach: `renji.png`, `volt.jpg`, `cast_01_refs.png` (shows Old Regular and Courier)
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. OLD REGULAR: a bent, wiry old dock worker in a patched olive raincoat and flat cap, white stubble, one plain dull-steel prosthetic hand, a tin mug, kind eyes. Expression: laughing at an old story.
-2. COURIER: a lanky, cheerful courier of sixteen in a scuffed mustard rain jacket, knee pads, a brown cycle helmet pushed back, a big square delivery backpack with orange reflective tape. Expression: panicking.
-3. WICK: a child of nine, small and wiry, short untidy brown hair, a large dark green waterproof coat with rolled sleeves, bright yellow rubber boots, a satchel of empty glass bottles, a small brass oil lamp on the belt. Expression: stubborn, about to cry and not doing it.
-4. NADIA: a rooftop gardener in their sixties, small, sun-browned and tough, grey hair in a thick plait, a faded blue work shirt with rolled sleeves, a brown canvas apron with full pockets, muddy boots, a watering can. Expression: furious.
-The attached picture called cast_01_refs shows Old Regular and Courier as they look now: match them and redraw them cleanly in this style.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 17. `cast_02`: Hana, Miss Imai, Mr. Okabe, Mags
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. HANA: a brisk neighbour in their seventies, iron-grey hair in a tight knot, a dark plum house jacket with a paper-lantern pattern on the hem, a white apron, a feather duster through the belt, house slippers. Expression: scolding fondly.
-2. MISS IMAI: a primary school teacher in their fifties, neat black hair with one white streak, round glasses on a chain, a moss-green cardigan over a cream blouse, a long grey skirt, a class register held to the chest. Expression: delighted, hands together.
-3. MR. OKABE: a shy, soft father in his forties, thinning black hair, a round face, a rumpled brown work jacket over a checked shirt, a small photo held in both hands. Expression: eyes full, smiling at the photo.
-4. MAGS: a furnace stoker in their sixties, half deaf, square and strong, cropped white hair, soot-dark skin, brass-rimmed goggles on the forehead, a scorched leather apron, thick stoker's gloves, a big pocket watch. Expression: shouting cheerfully, one hand cupped to an ear.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 18. `cast_03`: Mr. Lund, Ines, Dov, Mina
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. MR. LUND: an old postman, tall and thin, white moustache, a faded navy postal jacket and cap with a brass horn badge, a worn leather letter bag across the chest. Expression: leaning in to share gossip.
-2. INES: a short, broad person in their fifties with total authority over one pot of broth, dark hair under a mustard headscarf, a padded grey jacket with the sleeves pushed up, a stained rust-red apron, a ladle through the apron string. Expression: giving an order.
-3. DOV: a retired crane operator in their late sixties, big-framed and stiff-backed, a faded orange work coat with torn reflective strips, thick grey beard, a flat cap, a clipboard under one arm, hands wrapped in old tape. Expression: ashamed, looking down.
-4. MINA: a cook in their forties, sturdy, tired and steady, dark hair under a white cook's cap, a padded freezer coat over a stained white apron, wool gloves with the fingertips cut off. Expression: whispering, a finger to the lips.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 19. `cast_04`: Jiro, Sato, Kid, Bram
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. JIRO: a thin, frightened gang recruit of twenty, shaved sides and messy black hair, a black jacket with red piping a size too large, the sleeve badge half unpicked, wrapped hands. Expression: apologising, wincing.
-2. SATO: a tall, thin, stooped person in their seventies who looks after paper lanterns, white hair, round wire glasses, a long patched indigo coat, a coil of cord on one shoulder, sooty fingertips. Expression: complaining.
-3. KID: a street kid of about ten, sharp-eyed and restless, an adult's yellow rain jacket with the hem cut off, rolled trousers, mismatched boots, a transit whistle on a string, cheerful. Expression: telling a secret, wide grin.
-4. BRAM: the last docker of the day gang, a wide, weathered person around sixty, a tarred canvas coat, a flat wool cap, a short grey beard, a cargo hook through the belt, enormous hands. Expression: upset, blaming the smoke.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 20. `cast_05`: Marek, Tove, Nell, Inga
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. MAREK: who runs the dock canteen, a round, cheerful person in their fifties with tired eyes, a striped apron over a thick jumper, rolled sleeves, a tea towel on one shoulder, a steel ladle. Expression: gossiping happily.
-2. TOVE: who used to light the lamps, a tall, upright person in their seventies, a long navy oilskin, a knitted grey scarf, a long brass lighting pole, white hair in a plait. Expression: grumbling.
-3. NELL: Tove's neighbour of forty years, a small, round person in their seventies, short curly grey hair, a raspberry-red raincoat over a nightdress, big wellington boots, a lit hand lamp. Expression: cross and pleased at once.
-4. INGA: a net mender, a small, sturdy person in their sixties, a moss-green headscarf, thick glasses, a brown shawl, a wooden needle and a heap of net over one arm. Expression: fretting kindly.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 21. `cast_06`: Sefa, Ruy, Ilse, Agda
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. SEFA: a shipwright in their late forties, lean and strong, a heavy leather apron over a patched blue boiler suit, welding goggles pushed up into cropped dark curls, a rivet hammer, burn scars on the forearms. Expression: a threat that's really a thank you.
-2. RUY: who keeps a pump running, a thin, sleepless person in their thirties, an oversized orange waterproof bib, bare arms streaked with grease, a woolly hat, dark rings under the eyes. Expression: straining, talking through gritted teeth.
-3. ILSE: a night nurse in their fifties, straight-backed and worn out, a pale grey-blue uniform dress with a darker cardigan, a plain cap, flat shoes, an empty clipboard, a torch in the pocket. Expression: voice gone, close to tears.
-4. AGDA: a lighthouse keeper, a stubborn, wiry person around eighty, a huge old sea coat with brass buttons, an unlit pipe, short white hair standing up in the wind. Expression: sly and satisfied.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 22. `cast_07`: Otta, Remy, Ives, Pell
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. OTTA: a stationmaster past sixty, straight-backed in an old navy uniform greatcoat with polished brass buttons, a peaked cap, grey hair, a silver whistle on a chain. Expression: moved, a hand at the throat.
-2. REMY: a bright, restless ten-year-old in an oversized orange jumper with rolled sleeves, messy brown hair, plasters on both knees, coloured string wound round one wrist. Expression: correcting somebody, very serious.
-3. IVES: a tall, stooped, soft-eyed person around seventy, long white hair tied back, blue paint on every finger, a long grey smock, a brush behind the ear. Expression: lost in wonder, looking up.
-4. PELL: a broad, bald, tired mechanic around fifty in oiled green waders and rubber gloves, a big wrench through the belt, a rag over one shoulder. Expression: quiet, saying the thing that matters.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 23. `cast_08`: Marn, Davi, Choir, Samurai
-
-Attach: `renji.png`, `volt.jpg`
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. MARN: a worn-out person around forty, dark hair in a loose bun going grey at the front, a long rust-red coat, a folded blanket held to the chest. Expression: crying with relief.
-2. DAVI: Marn's partner, around forty, waking from a long trance, gentle hollow face, short brown hair flat on one side, a plain undyed Choir robe with Marn's rust-red scarf round the neck, bare feet. Expression: surprised by the next word.
-3. CHOIR: a Glass Choir chanter: tall hood, a wide pale collar with a small grille at the throat, very long sleeves that hide the hands, near-black violet robe wet to the knee; the side of the face on the viewer's right is smooth mirrored chrome, the other half an ordinary tired human face; violet light behind the throat grille. Expression: singing, throat grille glowing.
-4. SAMURAI: a Red Circuit samurai: lean and fast, charcoal armour plates laced with dull red cord over a black undersuit, a smooth faceplate with one thin red visor line, a short tattered waist cloth, a katana with a red edge. Expression: visor flaring red.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 24. `cast_09`: Kit, Rei, Miki, Juno
-
-Attach: `renji.png`, `volt.jpg`, `cast_09_refs.png` (shows all four, in this order)
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. KIT: about nineteen, who runs a pirate radio station alone, spiky mint-green hair flattened by big taped headphones, a dark green jumper with a white badge, rolled sleeves, olive trousers. Expression: laughing into a microphone.
-2. REI: in their late twenties, who puts up posters of missing people, a dark bob, a mustard rain jacket, paste-stained gloves, a roll of posters under one arm. Expression: trying not to hope.
-3. MIKI: a teenager who lives at the arcade, bright aqua hair in a bun, an oversized blue bomber jacket with a white star badge, a clear yellow visor pushed up, rolled jeans, white trainers. Expression: suddenly serious.
-4. JUNO: a street musician of about twenty, spiked hot-pink hair, a torn black jacket covered in tape, plum trousers, a battered cyan electric guitar slung low. Expression: singing, eyes shut.
-The attached picture called cast_09_refs shows all four, in this order as they look now: match them and redraw them cleanly in this style.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 25. `cast_10`: Mr. Arisugawa, Haruto, Nozomi, Gran
-
-Attach: `renji.png`, `volt.jpg`, `cast_10_refs.png` (shows Mr. Arisugawa)
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. MR. ARISUGAWA: in his sixties, very rich and only now ashamed of it, swept-back silver hair, a dark plum evening suit with a gold leaf pin, a glass in one hand. Expression: composure slipping.
-2. HARUTO: about forty, a polite former train driver who now sweeps the platform, short brown hair, a long slate coat, an orange knitted scarf, an old rail company cap in one hand. Expression: listening, finger raised.
-3. NOZOMI: a child of seven from Cinder Ward, dark bob, an orange raincoat too big for them, a cream scarf, mended boots, a smooth stone in one hand. Expression: amazed, mouth open.
-4. GRAN: Nozomi's grandmother, in her seventies, white hair in a bun, a long moss-green coat with an orange lining, a little stooped, a cloth bundle. Expression: quietly proud.
-The attached picture called cast_10_refs shows Mr. Arisugawa as they look now: match them and redraw them cleanly in this style.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
-```
-
-## 26. `cast_11`: Joss, Broker, Little Sakura, Trooper
-
-Attach: `renji.png`, `volt.jpg`, `cast_11_refs.png` (shows Little Sakura and the Trooper)
-
-```text
-Create a professional character reference sheet for a video game showing FOUR different supporting characters, 16:9 landscape, at the largest resolution available (4K).
-
-ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, natural proportions. This is smooth illustration, NOT pixel art. Use the attached Renji and Volt sheets ONLY for drawing style: neither of them appears here.
-
-THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
-1. JOSS: a broad dock crane fitter in his forties who has been very ill, cropped hair, hollow cheeks, an orange work jacket with a dock crew patch over a hospital gown and grey trousers. Expression: remembering, eyes clearing.
-2. BROKER: a pawnbroker in their sixties, white hair under a green cap, a brown cardigan with a brass loupe on a chain, broad and slow. Expression: sorry, looking at the counter.
-3. LITTLE SAKURA: Sakura as a child of about eight: dark brown hair in a short bob tied with a small red ribbon, the eye on the viewer's left amber and the eye on the viewer's right blue-green, a white cotton practice jacket, dark red practice trousers, bare feet, small plasters on two fingers. Expression: trying hard not to cry.
-4. TROOPER: an Archon trooper: sleek matte-navy tactical armour over a black undersuit, a full helmet with a narrow glowing cyan visor slit, a compact pulse rifle on the back, a stun baton with a cyan tip. Expression: frightened, visor flickering, shoulders up.
-The attached picture called cast_11_refs shows Little Sakura and the Trooper as they look now: match them and redraw them cleanly in this style.
-
-LAYOUT, the same for each of the four:
-- The name in bold black capitals at the top.
-- Below it two full-body standing drawings of that person side by side, the same height, whole figure visible from head to toe: front view, then back view.
-- Below those, three head-and-shoulders drawings of the same person in a row: calm; the expression given for them above; smiling (or, if the face is covered, a side view).
-- Adults are drawn at one shared scale across the sheet; children are clearly smaller.
-
-RULES:
-- Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no dividing lines, no boxes or frames.
-- Wide empty space between people and between drawings: nothing overlaps, nothing is cropped by the edge.
-- Each person is IDENTICAL in all of their own drawings, and clearly different from the other three in face, build, age and outline.
-- The only text is the four names, spelled exactly like that.
-- Everyone is fully clothed, ordinary and unglamorous. Correct anatomy: two arms, two hands, five fingers on each hand.
 ```
