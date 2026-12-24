@@ -89,6 +89,8 @@ var zone_music: StringName = &""
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
 @onready var ambient: CanvasModulate = $Ambient
+## What's been explored, for the map (M / Select) and the minimap.
+var atlas: WardAtlas
 ## The boss fight: the StageBoss placed directly under the stage's root.
 @onready var boss: StageBoss = _find_boss()
 
@@ -143,6 +145,9 @@ func _ready() -> void:
 	_setup_districts()
 	if boss:
 		items_total += boss_drops
+	atlas = WardAtlas.new(self, _mission_id())
+	add_child(atlas)
+	add_child(WardMap.new(atlas, get_node_or_null(^"UI/EquipMenu")))
 	clear_panel.visible = false
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
@@ -158,6 +163,7 @@ func _ready() -> void:
 ## Where a save made right now puts the player back (see Saves). Once the
 ## mission is cleared, that's the bunker.
 func save_place() -> Dictionary:
+	atlas.store()
 	if mission_cleared or _mission_id() == &"":
 		return {"place": Saves.HUB}
 	var out := {"place": _mission_id(), "elapsed": int(elapsed), "boss_beaten": boss != null and boss.phase == 3}
@@ -252,7 +258,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		Saves.visit(next_stage)
 		get_tree().change_scene_to_file(next_stage)
-	elif event.is_action_pressed(&"reset_room") and (mission_cleared or OS.is_debug_build()):
+	elif (event.is_action_pressed(&"reset_room") and (mission_cleared or OS.is_debug_build())) or _pad_again(event):
 		# Run the stage again. The party keeps everything; before the end it's only for testing.
 		Engine.time_scale = 1.0
 		Party.restore_hp()
@@ -260,6 +266,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"debug_hitboxes"):
 		Combat.debug_draw = not Combat.debug_draw
 		set_collision_visible(Combat.debug_draw)
+
+
+## Y on a controller runs the stage again, but only from the clear panel.
+func _pad_again(event: InputEvent) -> bool:
+	return mission_cleared and _clear_age > 0.8 and event is InputEventJoypadButton and event.is_action_pressed(&"attack_heavy")
 
 
 func set_collision_visible(on: bool) -> void:
@@ -610,7 +621,7 @@ func _on_relay_entered(body: Node) -> void:
 	lines.append("")
 	if _can_go_on():
 		lines.append("Enter / A  on to %s" % next_stage_name)
-	lines.append("R / Select  run it again")
+	lines.append("R / Y  run it again")
 	clear_label.text = "\n".join(lines)
 	clear_panel.visible = true
 

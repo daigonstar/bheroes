@@ -29,6 +29,7 @@ dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-b
 | Switch hero | Tab or Q | RB |
 | Use the quick-use item (healing) | E | Right stick click |
 | Next quick-use item | C | Left stick click |
+| Map (the city map in the bunker) | M | Select |
 | Pause / equip menu | Esc or P | Start |
 | Menu: move, choose, back | Arrows, Enter, Esc | D-pad or stick, A, B |
 | Reset room | R | Back |

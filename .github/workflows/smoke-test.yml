@@ -65,6 +65,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_doors_test.tscn
       - name: Story order test (wards open one by one and stay open)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/story_order_test.tscn
+      - name: Ward map test (every ward's map, the minimap, and keeping it)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_map_test.tscn
       - name: Run flooded metro areas test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/metro_areas_test.tscn
       - name: Run Glass Choir fights test

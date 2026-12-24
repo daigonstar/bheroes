@@ -96,6 +96,8 @@ func _process(delta: float) -> void:
 	_find_station()
 	if station and not _busy and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
 		use(station)
+	elif Input.is_action_just_pressed(&"map") and not _busy and not get_tree().paused:
+		open_map()  # the same button as the ward map in a stage
 
 
 func _unhandled_input(event: InputEvent) -> void:

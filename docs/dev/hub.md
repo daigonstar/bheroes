@@ -101,7 +101,7 @@ that's too far on says which ward comes first.
 
 **Going back.** A finished ward opens to walk around in: its boss stays beaten,
 and the pause menu has **Back to the bunker**. To fight the boss again, reach
-the relay and choose "run it again" (while testing, R / Select does it at once).
+the relay and choose "run it again" (while testing, R does it at once).
 
 **Testing a ward further on.** On the title screen, set **Options > All wards
 (test)** to On. Every ward is then open on the map, and every pause menu has
