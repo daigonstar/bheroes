@@ -353,7 +353,7 @@ action = 1
 prompt = "Buy"
 size = Vector2(130, 60)
 prompt_height = 88.0
-lines = PackedStringArray("Subaru: You're dripping on my floor again. Sit. Eat something hot.", "Subaru: And stock up before you go back out there.")
+lines = PackedStringArray("Subaru: Look at the state of you. Is that rain or river? Sit down, I've got one on already. No, not there, I've just wiped that.", "Subaru: And don't go back out with empty pockets. I'll do you a flask. You'll forget it, but I'll do you one.")
 speaker = NodePath("../../People/Subaru")
 talks = ExtResource("talk_subaru")
 
@@ -373,7 +373,7 @@ action = 0
 prompt = "Lantern"
 size = Vector2(60, 60)
 prompt_height = 92.0
-lines = PackedStringArray("Lantern: You made it down in one piece. Good. Sit a minute, then come look at this.", "Lantern: Every relay we take is a street they can't hear. The table shows which ones are still talking.", "Lantern: Pick one and go. I'll be in your ear the whole way.")
+lines = PackedStringArray("Lantern: You found us. Are you hurt anywhere? You can tell me. ...All right. Then sit down for a minute and get warm.", "Lantern: The map shows every relay in the city. Archon uses them to listen to people, and to hold on to the ones it took. I'd like to turn them off.", "Lantern: I can't do that from here, and I'm no use in a fight. I'll be on the radio the whole time, though. I promise.")
 speaker = NodePath("../../People/Lantern")
 talks = ExtResource("talk_lantern")
 
@@ -385,7 +385,7 @@ prompt = "Sakura"
 hero_id = &"sakura"
 size = Vector2(56, 60)
 prompt_height = 88.0
-lines = PackedStringArray("Sakura: This couch has a spring that stabs you. I respect it.")
+lines = PackedStringArray("Sakura: Careful, this couch has one really bad spring. I've named him Gerald. Sit on the left.")
 speaker = NodePath("../../People/SakuraAtHome")
 talks = ExtResource("talk_sakura")
 
@@ -397,7 +397,7 @@ prompt = "Renji"
 hero_id = &"renji"
 size = Vector2(56, 60)
 prompt_height = 88.0
-lines = PackedStringArray("Renji: ...You left the lights on. Leave them on.")
+lines = PackedStringArray("Renji: Leave the light on. Bulb's fine.")
 speaker = NodePath("../../People/RenjiAtHome")
 talks = ExtResource("talk_renji")
 
@@ -408,7 +408,7 @@ action = 0
 prompt = "Talk"
 size = Vector2(56, 60)
 prompt_height = 92.0
-lines = PackedStringArray("Old regular: Forty years on the docks. This is the only stool that never moved under me.", "Old regular: Get the broth. Don't ask what's in it. Subaru doesn't like that.")
+lines = PackedStringArray("Old regular: Forty years on the docks, son, and I never found a stool like this one. There was one in Harbour Row, but that had a nail in it. Big nail.", "Old regular: Have the broth, love. I asked what's in it once. Or was that the other place? Have the broth.")
 speaker = NodePath("../../People/OldRegular")
 talks = ExtResource("talk_old_regular")
 
@@ -419,7 +419,7 @@ action = 0
 prompt = "Talk"
 size = Vector2(56, 60)
 prompt_height = 92.0
-lines = PackedStringArray("Courier: Three streets shut, two bridges out, and the noodles are still hot. I'm that good.", "Courier: Don't tell Subaru I leave the bike in here.")
+lines = PackedStringArray("Courier: Right, so, three streets are shut and there's a bridge just GONE, and I still got here in nine minutes. Nine! Feel that, it's hot. Feel it.", "Courier: Oh, and the bike's not here. If Subaru asks. That's not a bike.")
 speaker = NodePath("../../People/Courier")
 talks = ExtResource("talk_courier")
 
@@ -1073,7 +1073,7 @@ position = Vector2(960, 0)
 script = ExtResource("scene")
 after = &"cinder_ward"
 mark_id = &"hub_scene_arrival"
-lines = PackedStringArray("@hero 1080", "@camera 190 0 1.5", "LANTERN: You found the stairs. Good. Shake the rain off, then come and look at this.", "SAKURA: This is it? This is the Beacon? There's a NOODLE SHOP.", "LANTERN: The noodle shop was here first. The rest of us moved in round it.", "@act LANTERN point", "LANTERN: Every light on this table is a relay. An ear and a hook. That much you know.", "LANTERN: Here's the rest. Three years ago the Loom reached through all of them at once. One night.", "SAKURA: The Hollowing.", "LANTERN: It never let go. Every relay still has its hook in everyone it caught.", "RENJI: Cinder-Ward's is off.", "LANTERN: Since tonight. They won't wake up. Not yet. But nothing's pulling on them any more.", "SAKURA: Then we take all of them.", "LANTERN: That's the plan. It's a short plan. The drive says Ward-7 is next.", "RENJI: I work alone.", "LANTERN: You did. There's a bunk made up for each of you.")
+lines = PackedStringArray("@hero 120", "@camera 190 66 1.5", "LANTERN: I told you to stay home.", "SAKURA: I know, I know, and I was going to, and then I didn't. Hi! You're so much shorter than your voice!", "LANTERN: Are you hurt? Either of you?", "RENJI: No.", "SAKURA: He is. It's his arm.", "RENJI: It's fine.", "LANTERN: There's a kit under the bunks. First, come here. You ought to know what you did tonight.", "@act LANTERN point", "LANTERN: Three years ago the Loom took hold of people through these relays. All of them, in one night.", "SAKURA: The Hollowing. Our whole street just stood there. I thought they were playing a game.", "LANTERN: It's still holding on to them. That's why we go after relays. When one stops, it has to let go.", "SAKURA: So they'll wake up? In Cinder-Ward? Are they waking up now?", "LANTERN: No. I'm sorry. I don't know how to do that part yet. But they're not being pulled any more.", "RENJI: How many relays?", "LANTERN: One in every ward. The next is in Ward-7.", "SAKURA: Okay. Okay! We can do that. We can, right? ...Is that a noodle shop?", "LANTERN: Go and eat. I've put your names on a bunk each.")
 
 [node name="FourOfUs" type="Node2D" parent="Scenes"]
 position = Vector2(960, 0)
@@ -1081,30 +1081,30 @@ script = ExtResource("scene")
 after = &"ward7"
 starts = {"KURO": 1320.0}
 mark_id = &"hub_scene_ward7"
-lines = PackedStringArray("@hero 1010", "@camera 190 0 1", "VOLT: This bunker has eleven exits. Two are decorative. Your server rack is upside down.", "LANTERN: It works.", "VOLT: It works upside down.", "SAKURA: So that's the couch, that's the cat, and Subaru does the noodles. Kuro, do you want a... Kuro?", "@walk KURO 1790", "@camera 830 0 1.2", "KURO: I'm by the door.", "SAKURA: That's not the door. That's the furthest wall from us.", "KURO: Yes.", "@camera 190 0 1.4", "LANTERN: Ash-Veil. I'm sorry about your people.", "KURO: Everyone's sorry. Where's the drive?", "VOLT: Red Circuit extracted it during the fight. The signal ends below the flooded metro.", "RENJI: Then that's where we go.", "LANTERN: Tomorrow. Tonight you're four people who've had one bowl between you.", "KURO: I'm not staying.", "RENJI: Nobody asked you to. There's a mat by the wall.")
+lines = PackedStringArray("@hero 120", "@camera 190 66 1", "VOLT: Your server rack is upside down.", "LANTERN: Yes. I know.", "VOLT: Would you like it to be the right way up?", "LANTERN: I'd have to turn it off first. I've been scared to.", "@walk+ KURO 830 170", "SAKURA: And that's the cat, and that's Gerald, he's a spring, and there's four kinds of noodles, and Kuro, which... Kuro?", "@camera 830 66 1.2", "KURO: I can hear perfectly well from here.", "SAKURA: You're in a different ROOM!", "KURO: It is the same room. It is the correct end of it.", "@camera 190 66 1.4", "LANTERN: Kuro. I knew some of the Ash-Veil, a little. I'm very sorry.", "KURO: ...Thank you. I would prefer to talk about the drive.", "VOLT: Red Circuit carried it into the metro. I followed the signal down four levels, and then it was gone.", "RENJI: We'll go down.", "LANTERN: Not tonight. You're swaying, Renji.", "RENJI: I'm not.", "VOLT: You are. It is quite slow.", "KURO: I should say that I am not staying.", "RENJI: Mat's by the wall.")
 
 [node name="WaterInTheLine" type="Node2D" parent="Scenes"]
 position = Vector2(960, 0)
 script = ExtResource("scene")
 after = &"flooded_metro"
 mark_id = &"hub_scene_metro"
-lines = PackedStringArray("@hero 1080", "@camera 190 0 1.2", "LANTERN: Drive first. Then sit down, all of you, before you fall down.", "VOLT: One file has been added. Nine trucks a night, headlights off. Dock 19, berth four.", "@act LANTERN table", "LANTERN: 'Water in the line.' I've been thinking about that.", "LANTERN: It's a dry line.", "@wait 1.2", "RENJI: ...Then it was something else.", "LANTERN: All right. When you want to tell me what, you know where I am.", "@camera 330 0 1.6", "SAKURA: I don't like that.", "RENJI: Neither do I.", "KURO: She said don't trust the one with the secrets. We're standing in the secrets' kitchen.", "SAKURA: She also said she'd end us. I'm not taking everything she said to heart.", "RENJI: Somebody left a light on for us. That counts. We keep our eyes open, and we go to Dock 19.")
+lines = PackedStringArray("@hero 120", "@camera 190 66 1.2", "LANTERN: Sit down, all of you, please. Who has the drive?", "VOLT: I do. Somebody has added to it. Nine trucks go to Dock 19 every night, with their lights off.", "@act LANTERN table", "LANTERN: That's good work. Renji, may I ask you about the radio?", "RENJI: Water in the line.", "LANTERN: I laid that line myself. It doesn't go near the water.", "@wait 1.2", "RENJI: ...Don't know, then.", "LANTERN: All right. I won't push. I was frightened, that's all.", "@camera 330 66 1.6", "SAKURA: I feel sick. Do you feel sick? I hate this. Why didn't we just say?", "KURO: Because we were told not to trust the one with the secrets. That is plainly Lantern.", "SAKURA: Or it's you! You've got loads! You won't even tell me your birthday!", "KURO: It is in March. I will not be saying more.", "RENJI: Lantern waited up.", "SAKURA: ...Yeah. Yeah, they did.", "RENJI: Dock 19. Then we ask.")
 
 [node name="ReturnsNone" type="Node2D" parent="Scenes"]
 position = Vector2(960, 0)
 script = ExtResource("scene")
 after = &"dock19"
 mark_id = &"hub_scene_dock19"
-lines = PackedStringArray("@hero 1080", "@camera 190 0 1.2", "LANTERN: Read me hold two again.", "VOLT: Patients, two hundred and twelve, outer wards. Consignee, Archon Cure Clinic. Returns, none.", "@wait 1.2", "KURO: You've gone quiet.", "LANTERN: I'm counting. Somebody should.", "RENJI: The transport runs again tomorrow night. We ride in behind it.", "LANTERN: Into the centre. No curfew, no Hollows, and everybody loves him.", "SAKURA: Then we show them. Pictures. All of it. They can't love that.", "LANTERN: Take a camera. And take care. People don't thank you for what they didn't want to see.", "@camera 330 0 1.4", "SAKURA: What about Ignis?", "RENJI: He'll be about.", "SAKURA: Should we leave him a bowl?", "RENJI: Two. He always orders two.")
+lines = PackedStringArray("@hero 120", "@camera 190 66 1.2", "LANTERN: Would you read me that last part again, Volt?", "VOLT: Two hundred and twelve patients, to the Archon Cure Clinic. Expected to return: none.", "@wait 1.2", "SAKURA: Maybe it's a mistake. Maybe somebody just didn't fill it in. People don't fill things in.", "VOLT: It has been filled in, Sakura. I am sorry.", "LANTERN: I think that's my fault. I kept telling people it couldn't be as bad as it looked.", "RENJI: When's the next one?", "LANTERN: Tomorrow, at eleven. It goes to the city centre.", "KURO: People there bow to the clinic when they pass it. I have seen them. They bow very nicely.", "SAKURA: Then we take pictures! And we put them up on the big screens, and everybody will have to... they'll have to.", "LANTERN: I hope so. I really do. Pack something warm.", "@camera 330 66 1.4", "SAKURA: Is Ignis going to be okay? He was doing that thing where he laughs too much.", "RENJI: He does that.", "SAKURA: Should we send him some food?", "RENJI: Two bowls.", "SAKURA: Two? Is somebody with him?", "RENJI: ...No.")
 
 [node name="OnEveryScreen" type="Node2D" parent="Scenes"]
 position = Vector2(960, 0)
 script = ExtResource("scene")
 after = &"city_centre"
 mark_id = &"hub_scene_centre"
-lines = PackedStringArray("@hero 1080", "@camera 190 0 1.2", "VOSS: ...a gang calling itself the Beacon broke into a hospital. If you see them, let us know.", "LANTERN: That's the ninth time tonight. Turn it off, Volt.", "VOLT: Done.", "@wait 0.8", "SAKURA: We showed them everything. Every row. And he just said good evening.", "LANTERN: He's had three years to practise. You had one night.", "KURO: They have our faces.", "VOLT: They have four outlines and a ward. That is enough.", "RENJI: Somebody in that crowd kept looking. After the speech. Still looking.", "LANTERN: Then it wasn't for nothing. One person who can't unsee it. That's how this place started.", "SAKURA: How many were there?", "@wait 1", "LANTERN: Twelve, in the end.", "RENJI: The vans go to Ward-3 next.", "LANTERN: I've nobody inside. Give me time to find you a door.", "LANTERN: Now go and eat. All of you. I'll watch the stairs.")
+lines = PackedStringArray("@hero 120", "@camera 190 66 1.2", "VOSS (COMM): ...a gang calling itself the Beacon broke into a hospital. If you see them, let us know.", "LANTERN: Would somebody turn that off, please?", "VOLT: It is off.", "@wait 0.8", "SAKURA: They saw it, though. They saw the beds. How do you see that and then just go and get the train?", "LANTERN: I don't know. I think it's easier to believe you're a liar than to believe that.", "KURO: They have drawn my scarf on the wrong side.", "SAKURA: Kuro!", "KURO: I am upset. This is what I am able to say about it.", "VOLT: I would like to report something. One person is still watching our pictures.", "SAKURA: One?", "VOLT: One. They have played it nine times. They keep stopping it on the faces.", "RENJI: Student. Green bag. I saw them.", "LANTERN: This place started with one person who couldn't stop looking. It was twelve, by the end.", "SAKURA: What happened to the twelve?", "@wait 1", "LANTERN: Another night. The vans go to Ward-3 next, and I need time to find you a way in.", "LANTERN: Subaru has made dumplings. Go on. I'll stay by the stairs.")
 extra_mark = &"centre_chiyo_gone"
-extra_lines = PackedStringArray("RENJI: Sakura lost someone tonight.", "LANTERN: I heard. The light by the bunks stays on, Sakura. As long as you want it.", "SAKURA: ...Thank you.")
+extra_lines = PackedStringArray("RENJI: Lantern. Sakura lost someone tonight.", "LANTERN: I heard. I'm so sorry, Sakura. I'll leave the light on by the bunks.", "SAKURA: ...Okay. Thanks.")
 
 [node name="Hero" parent="." instance=ExtResource("5")]
 position = Vector2(110, 0)

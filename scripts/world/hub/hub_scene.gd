@@ -14,8 +14,12 @@ extends StoryScene
 
 ## Names in the script that aren't the name of the node under People/.
 const NODES := {"RENJI": ^"RenjiAtHome", "SAKURA": ^"SakuraAtHome"}
+## How far below the floor the camera may go in a scene, so that the caption box
+## sits under people's feet: "@camera x 66 seconds".
+const ROOM_FOR_WORDS := 80
 ## Where people stood when it began, to put them back if it's skipped.
 var _homes := {}
+var _floor := 0
 
 
 func due() -> bool:
@@ -38,6 +42,10 @@ func play(who: HeroController) -> void:
 	for npc: HubNpc in _hub().get_node(^"People").get_children():
 		if npc.walks <= 0.0:
 			_homes[npc] = npc.position.x
+	var camera := _hub().camera
+	_floor = camera.limit_bottom
+	camera.limit_bottom = _floor + ROOM_FOR_WORDS
+	(_hub().get_node(^"Stations") as Node2D).visible = false  # no lights over their heads
 	for actor in starts:
 		if person(actor):
 			person(actor).place(starts[actor])
@@ -50,6 +58,9 @@ func release() -> void:
 		npc.look(npc.flip)
 		npc.place(_homes[npc])
 	_homes.clear()
+	if playing:
+		(_hub().get_node(^"Stations") as Node2D).visible = true
+		create_tween().tween_property(_hub().camera, ^"limit_bottom", _floor, 0.0 if skipped else 0.6)
 	super()
 
 
@@ -62,3 +73,36 @@ func _hub() -> SafehouseHub:
 func person(who: String) -> HubNpc:
 	var npc := _hub().get_node(^"People").get_node_or_null(NODES.get(who, NodePath(who.capitalize()))) as HubNpc
 	return npc if npc and npc.sprite and npc.sprite.visible else null
+
+
+# ------------------------------------------------------------------ stage directions
+
+func _walk(who: String, goal: float, speed := WALK_SPEED) -> void:
+	var npc := person(who)
+	if npc:
+		await npc.walk_to(goal, speed, func() -> bool: return skipped or not playing)
+	else:
+		await super(who, goal, speed)
+
+
+func _act(who: String, what: StringName) -> void:
+	var npc := person(who)
+	if npc:
+		npc.act(what)
+	else:
+		super(who, what)
+
+
+func _face(who: String, left: bool) -> void:
+	var npc := person(who)
+	if npc:
+		npc.look(left)
+	else:
+		super(who, left)
+
+
+func _speaking(who: String) -> void:
+	super(who)
+	var speaker := person(who)
+	for npc: HubNpc in _hub().get_node(^"People").get_children():
+		npc.speak(npc == speaker)

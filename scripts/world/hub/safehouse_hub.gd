@@ -83,8 +83,10 @@ func _process(delta: float) -> void:
 	_sync_3d_camera()
 	_update_zone()
 	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 3.0))
-	_toast = maxf(_toast - delta, 0.0)
-	var a := clampf(minf(_toast, 3.2 - _toast) * 2.0, 0.0, 1.0)
+	var watching := in_scene()
+	if not watching:
+		_toast = maxf(_toast - delta, 0.0)
+	var a := 0.0 if watching else clampf(minf(_toast, 3.2 - _toast) * 2.0, 0.0, 1.0)
 	zone_title.modulate.a = a
 	zone_sub.modulate.a = a
 	var at := hero.global_position / px_per_metre
@@ -110,8 +112,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Nothing else is going on: no talk box, map, cutscene or way out.
 func is_free() -> bool:
-	return not _busy and not panel.is_open and not world_map.is_open \
-			and not $Scenes.get_children().any(func(s: HubScene) -> bool: return s.playing)
+	return not _busy and not panel.is_open and not world_map.is_open and not in_scene()
+
+
+## A cutscene is on.
+func in_scene() -> bool:
+	return $Scenes.get_children().any(func(s: HubScene) -> bool: return s.playing)
 
 
 ## The nearest station the hero is standing in, if they're free to use it.

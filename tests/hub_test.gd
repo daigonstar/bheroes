@@ -461,4 +461,5 @@ func _story() -> void:
 		check(not scene.playing and hero.input == input, "...and can be skipped")
 		await frames(30)
 		check(hub.get_node("Scenes").get_children().all(func(s: HubScene) -> bool: return not s.due()), "...and nothing old plays after it")
+		check((hub.get_node("Stations") as Node2D).visible and hub.camera.limit_bottom == int(hub.layout["bounds"]["bottom"]), "...the camera goes back to normal")
 		check(absf((hub.get_node("People/Kuro") as Node2D).position.x - station("Kuro").position.x) < 2.0, "...and everybody's back in place")

@@ -205,14 +205,14 @@ func look(left: bool) -> void:
 
 
 ## In a cutscene: crosses the room to x, in pixels from the left, and stops
-## there. People whose sheet has no steps in it stay where they are.
-func walk_to(x: float, speed: float) -> void:
+## there. Stop is asked on the way whether to give up. People whose sheet has no steps in it stay where they are.
+func walk_to(x: float, speed: float, stop: Callable) -> void:
 	var step := &"walk" if sprite.sprite_frames.has_animation(&"walk") else &"run"
 	if not sprite.sprite_frames.has_animation(step):
 		return
 	_face(x < position.x)
 	sprite.play(step)
-	while is_inside_tree() and not is_equal_approx(position.x, x):
+	while is_inside_tree() and not stop.call() and not is_equal_approx(position.x, x):
 		place(move_toward(position.x, x, speed * get_process_delta_time()))
 		await get_tree().process_frame
 	_carry_on()

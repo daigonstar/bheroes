@@ -3,30 +3,30 @@
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
 
-[sub_resource type="Resource" id="ward7"]
+[sub_resource type="Resource" id="volt_joined"]
 script = ExtResource("2")
 after = &"volt_joined"
-first = PackedStringArray("Volt: I have assessed this bunker. Structure: sound. Morale: one couch.", "Volt: Lantern took a limiter out of my head six months ago. I have been deciding things since. I decided this.")
-lines = PackedStringArray("Volt: You average four hours and ten minutes of sleep. I am not judging. I am recording.")
+first = PackedStringArray("Volt: Hello. Lantern says I live here now. I have never lived anywhere. I was stored.", "Volt: Sakura has given me a blanket. I do not get cold. I have decided not to tell her.")
+lines = PackedStringArray("Volt: Subaru said to make myself at home, so I repaired the rice cooker. I believe that is what was meant.")
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Volt: For eleven minutes I had no data. I did not enjoy it. I did not know I could not enjoy things.", "Volt: I logged the event as 'water in the line'. It is the first lie in my records.")
-lines = PackedStringArray("Volt: Sakura asked what I was thinking. I said 'nothing'. That was the second.")
+first = PackedStringArray("Volt: You asked me not to tell Lantern what we heard. I have never kept a secret before. Where do people put them?", "Volt: I called for you eleven times when you stopped moving. Once would have been enough to confirm it. I do not know why I kept going.")
+lines = PackedStringArray("Volt: Sakura told me to 'sleep on it'. I lay down on the problem for six hours. It did not help.")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Volt: I am checking the manifest against the missing notices on that wall. Nineteen match so far.", "Volt: I will do all two hundred and twelve.")
-lines = PackedStringArray("Volt: Twenty-three match now.")
+first = PackedStringArray("Volt: I am matching the names on the list to the missing posters. I have found nineteen. One of them is holding a fish in his picture. He looks pleased with it.", "Volt: I used to read lists like this all day. It did not take me this long. I keep stopping to look at the photographs.")
+lines = PackedStringArray("Volt: Twenty-three now. I have started saying good morning to them. Is that strange?")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Volt: Public opinion of us: minus eighty-one percent. But one viewer has replayed our footage nine times.", "Volt: I am rounding that up.")
-lines = PackedStringArray("Volt: Eleven viewers now. I check every hour. It is not necessary to check every hour.")
+first = PackedStringArray("Volt: A woman on the news called me 'the machine'. That is correct. I did not like it. Can both be true?", "Volt: One student has watched our pictures nine times. I am not supposed to have favourites. I have a favourite.")
+lines = PackedStringArray("Volt: Subaru threw a ladle at the television on our behalf. I have hung the ladle up where I can see it.")
 
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])
+talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

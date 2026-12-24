@@ -6,39 +6,39 @@
 [sub_resource type="Resource" id="cinder_ward"]
 script = ExtResource("2")
 after = &"cinder_ward"
-first = PackedStringArray("Lantern: One relay down. Stand on Noodle Street tonight and nobody's listening. First time in three years.", "Lantern: The drive you pulled says where it was reporting to. A tower in Ward-7. Red Circuit holds the roofs, so go quick.")
-lines = PackedStringArray("Lantern: Ward-7 is on the table. The tower's on top of the old slaughterhouse. Of course it is.")
+first = PackedStringArray("Lantern: Before anything else, are you both all right? Good. There are dry socks on the pipe. They don't match, but they're clean.", "Lantern: The relay you took down has let go of Cinder-Ward, and nobody can listen in on that street any more. That hasn't happened since the Hollowing.", "Lantern: I went through the drive while you were eating. It was reporting to a tower in Ward-7. The Red Circuit gang holds the rooftops there.")
+lines = PackedStringArray("Lantern: The tower is on top of the old slaughterhouse in Ward-7. I've marked it on the table. Have you slept yet?")
 
 [sub_resource type="Resource" id="kuro_joined"]
 script = ExtResource("2")
 after = &"kuro_joined"
-first = PackedStringArray("Lantern: Ash-Veil. I thought there was nobody left. Let him stand where he likes.")
+first = PackedStringArray("Lantern: So that was one of the Ash-Veil. I was told none of them got out. I'm glad I was told wrong.", "Lantern: I won't ask him to stay. I've put a mat out, in case he'd like one.")
 
 [sub_resource type="Resource" id="ward7"]
 script = ExtResource("2")
 after = &"ward7"
-first = PackedStringArray("Lantern: Four of you came down off that tower. I'll need a bigger table.", "Lantern: Red Circuit got away with the drive. Volt says its signal goes under the metro and stops. Nothing just stops.")
-lines = PackedStringArray("Lantern: Line 3, sub-level four. Watch each other down there. People go in on purpose.")
+first = PackedStringArray("Lantern: I counted four of you on the stairs. I'm not used to counting that high, so I did it twice.", "Lantern: I know the drive got away. Volt followed its signal as far as the metro, and then it stopped dead. I don't understand that yet.")
+lines = PackedStringArray("Lantern: It's Line 3, four levels down. Please stay where you can see each other. People have walked into that place because they wanted to.")
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Lantern: Eleven minutes with no comms. I counted. You don't have to tell me why. I'd like it if you did.", "Lantern: Nine trucks a night, headlights off, all to Dock 19. That isn't a supply run. That's a habit.")
-lines = PackedStringArray("Lantern: There's a barge at berth four. I want its manifest. Damp is fine. Ash isn't.")
+first = PackedStringArray("Lantern: I lost you for eleven minutes down there. I kept calling. I expect I sounded a bit foolish.", "Lantern: Whatever it was, you can tell me when you're ready. I won't bring it up over supper.", "Lantern: Now, the drive. Nine trucks a night go to Dock 19 with their headlights off. Would you find out what's in them?")
+lines = PackedStringArray("Lantern: There's a barge at berth four, and it will have a manifest. That's the list of what's on board. Bring me that, and bring yourselves back.")
 routine = PackedStringArray("listen", "idle", "table")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Lantern: Two hundred and twelve people, and a column for returns that says none. I've read it four times. It keeps saying it.", "Lantern: A Cure Clinic, in the centre, with flowers outside. Everybody can see the front door. Nobody looks at the back.")
-lines = PackedStringArray("Lantern: The transport leaves at twenty-three hundred. Get in, get pictures, get out. The city ought to see it.")
+first = PackedStringArray("Lantern: I've read that list all the way through, twice. Two hundred and twelve people. I wanted somebody to have read it properly.", "Lantern: They're being sent to a Cure Clinic in the city centre. The form has a space for how many come home again. Somebody typed 'none'.")
+lines = PackedStringArray("Lantern: The next transport leaves at eleven tonight. You can ride in behind it. Take pictures of everything, and eat before you go, please.")
 routine = PackedStringArray("table", "idle")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Lantern: Voss had that speech ready before you sent a frame. That isn't you failing. That's somebody frightened of being seen.", "Lantern: You're on every screen up there. Down here you're only late for supper. Go and eat.")
-lines = PackedStringArray("Lantern: The clinic's vans go to Ward-3 next. I've no eyes in there, and no way in yet. Rest. I mean it.")
+first = PackedStringArray("Lantern: I need to say something, and I'd like you to listen. You did that right. All of it.", "Lantern: Voss had that speech written before we ever sent a picture. I should have thought of that, and I didn't. That part is mine.")
+lines = PackedStringArray("Lantern: The clinic's vans are going to Ward-3 next, and I don't know anybody inside. I'm working on it. Will you please go to bed?")
 routine = PackedStringArray("listen", "table")
 
 [resource]

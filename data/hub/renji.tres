@@ -6,38 +6,38 @@
 [sub_resource type="Resource" id="cinder_ward"]
 script = ExtResource("2")
 after = &"cinder_ward"
-first = PackedStringArray("Renji: Top bunk's yours. Don't thank me. It leaks.")
-lines = PackedStringArray("Renji: ...You left the lights on. Leave them on.")
+first = PackedStringArray("Renji: Top bunk leaks. Take the bottom.", "Renji: ...I like the top one.")
+lines = PackedStringArray("Renji: Leave the light on. Bulb's fine.")
 
 [sub_resource type="Resource" id="ward7"]
 script = ExtResource("2")
 after = &"ward7"
-first = PackedStringArray("Renji: Four of us. I work alone. I'm sure I said that to somebody.", "Renji: Volt's been timing how long I sleep. She says it isn't a number to be proud of.")
-lines = PackedStringArray("Renji: Leave Kuro the corner. He'll come in when he's cold.")
+first = PackedStringArray("Renji: Kuro doesn't like people behind him. Go round.", "Renji: Volt walks about at night. Checked the stairs with her. Took a while.")
+lines = PackedStringArray("Renji: Didn't sleep. It's all right. Neither did Volt.")
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Renji: When it had me, in the chapel, I couldn't find anybody. But I could hear you shouting.", "Renji: ...So. Good that you're loud.")
-lines = PackedStringArray("Renji: It was water in the line. That's all Lantern gets, until I know what she meant.")
+first = PackedStringArray("Renji: You were shouting. Down there.", "Renji: I could hear it. Couldn't hear anything else.", "Renji: ...Eat the rest of that. I'm not hungry.")
+lines = PackedStringArray("Renji: Told Lantern it was water. I don't know what else to say yet.")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Renji: Takeda had us share a bunk. Ignis kicks.", "Renji: He read the list before he threw it. He always reads it.")
-lines = PackedStringArray("Renji: He'll turn up. He'll say he was passing.")
+first = PackedStringArray("Renji: Ignis was at the dojo. Same years.", "Renji: He'd take the blame for things. Got it wrong, mostly. Blamed himself for stuff that never happened.")
+lines = PackedStringArray("Renji: His hands shake after. He'll say it's the cold.")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Renji: On the screens I'm a black shape with a shadow for a face. Takeda used to say the same.", "Renji: You kept watching that crowd. So did I. One of them stayed.")
-lines = PackedStringArray("Renji: Eat something. Then sleep. I'll take the door.")
+first = PackedStringArray("Renji: Saw you crying at the crossing. Didn't say anything. Should have.", "Renji: ...You did good.")
+lines = PackedStringArray("Renji: Got you a dumpling. It's gone cold. Sorry.")
 
 [sub_resource type="Resource" id="centre_chiyo_gone"]
 script = ExtResource("2")
 after = &"centre_chiyo_gone"
-first = PackedStringArray("Renji: She told me you don't say when you're hungry. That somebody has to put it in front of you.", "Renji: ...So. It's in front of you.")
-lines = PackedStringArray("Renji: Doesn't have to be tonight. It'll keep.")
+first = PackedStringArray("Renji: Chiyo said you don't tell people when you're hungry.", "Renji: So.", "Renji: It's rice. Subaru did the egg.")
+lines = PackedStringArray("Renji: I'm just over there. If you want.")
 
 [resource]
 script = ExtResource("1")

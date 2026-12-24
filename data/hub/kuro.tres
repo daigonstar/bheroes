@@ -6,36 +6,36 @@
 [sub_resource type="Resource" id="kuro_joined"]
 script = ExtResource("2")
 after = &"kuro_joined"
-first = PackedStringArray("Kuro: I'm not staying. I'm waiting for the rain to stop.")
-lines = PackedStringArray("Kuro: It hasn't stopped.")
+first = PackedStringArray("Kuro: I am not a guest here. A guest is invited, and then stays. I was invited. That is all.")
+lines = PackedStringArray("Kuro: I am waiting for the rain to stop. I do not care that we are underground.")
 move_to = 1790.0
 
 [sub_resource type="Resource" id="ward7"]
 script = ExtResource("2")
 after = &"ward7"
-first = PackedStringArray("Kuro: Those samurai fought with my clan's hands. I took back what I could carry. There's more.", "Kuro: I'm not staying. You're going the same way. That's all.")
-lines = PackedStringArray("Kuro: Don't sit there.")
+first = PackedStringArray("Kuro: Those samurai used my clan's techniques. Badly. The third one had his thumb in the wrong place.", "Kuro: I will be taking them back, every one. You happen to be walking the same way. Do not make it into something.")
+lines = PackedStringArray("Kuro: You are standing on my mat. It is not my mat. You are still standing on it.")
 move_to = 1790.0
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Kuro: My clan had one rule about that station. I broke it. I'd like that noted.", "Kuro: The cat is not mine.")
-lines = PackedStringArray("Kuro: It follows me. I haven't encouraged it.")
+first = PackedStringArray("Kuro: My clan did not enter that station for two hundred years. It was the only rule my grandmother never explained. I should have asked her.", "Kuro: The cat has decided to sleep on my coat. I have told it that this is temporary.")
+lines = PackedStringArray("Kuro: I am not feeding it. I dropped some fish. Near it. On a plate.")
 move_to = 1640.0
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Kuro: Somebody wrote those names down. All of them, in a column. Nobody wrote down ours.", "Kuro: If there's a door between you and the rest of that list, I'll hold it.")
-lines = PackedStringArray("Kuro: The one with the fists is an idiot. He also left us a clear way out. Both are true.")
+first = PackedStringArray("Kuro: When my clan was killed, there was no list. I have had to keep it in my head. Thirty-one names. I say them in the morning.", "Kuro: I would like to help the ones who are on yours. I am asking. I do not do that often, so please answer quickly.")
+lines = PackedStringArray("Kuro: Your friend Ignis bowed to me. Wrong depth, wrong hand, and he nearly fell over. I returned it. It would have been rude not to.")
 move_to = 1520.0
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Kuro: They put my shape on a wall. My clan managed four hundred years without that.", "Kuro: I moved my mat. It's a better line to the door.")
-lines = PackedStringArray("Kuro: A better line to the door. I said.")
+first = PackedStringArray("Kuro: They have drawn my scarf on the wrong side. On every screen in the city. I have written a letter. I will not send it.", "Kuro: I have moved my mat. There was a draught.")
+lines = PackedStringArray("Kuro: There is no draught here. That is the only reason I am sitting with you.")
 move_to = 1350.0
 
 [resource]
