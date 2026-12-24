@@ -151,7 +151,7 @@ Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpu
 
 Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
 
-CHARACTER: Sakura exactly as in the attached sheets, off duty: rose-and-crimson haori loose, katana sheathed at her hip or laid across her knees, never drawn.
+CHARACTER: Sakura exactly as in the attached sheets, off duty: high ponytail with a red ribbon, red haori worn loose, one amber and one blue-green eye, katana sheathed at her hip or laid across her knees, never drawn.
 
 EXACT LAYOUT: 5 HORIZONTAL ROWS (34 sprites), left to right:
 Row 1 - idle, looping (6): standing at ease, weight on one leg, blade sheathed, hair ribbon swaying. Frame 1 is a plain upright standing pose.
