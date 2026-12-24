@@ -22,6 +22,8 @@ extends Node2D
 ## Only once this mark is there / only while this one isn't (Party.mark).
 @export var needs_mark: StringName = &""
 @export var until_mark: StringName = &""
+## Only on a return visit, once the stage's mission is finished.
+@export var return_visit := false
 ## Talk on a stage's main route stops once its mission is finished: nobody
 ## points out the relay you already took. Tick this for talk that should go on.
 @export var after_clear := false
@@ -32,7 +34,8 @@ var done := false
 func _ready() -> void:
 	visible = Engine.is_editor_hint()
 	if not Engine.is_editor_hint():
-		done = Party.has_mark(talk_id()) or (not after_clear and mission_over(self))
+		var over := mission_over(self)
+		done = Party.has_mark(talk_id()) or (over and not after_clear and not return_visit) or (return_visit and not over)
 
 
 func _physics_process(_delta: float) -> void:
