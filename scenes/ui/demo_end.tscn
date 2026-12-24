@@ -1,0 +1,124 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/demo_end.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_logo.png" id="logo"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Regular.woff2" id="font"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_menu/button_plate.png" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_menu/button_plate_lit.png" id="plate_lit"]
+
+[sub_resource type="StyleBoxTexture" id="Plate"]
+texture = ExtResource("plate")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.62, 0.62, 0.7, 1)
+
+[sub_resource type="StyleBoxTexture" id="PlateLit"]
+texture = ExtResource("plate_lit")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="DemoEnd" type="CanvasLayer"]
+layer = 80
+script = ExtResource("script")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dark" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.02, 0.06, 0.93)
+
+[node name="Logo" type="TextureRect" parent="Screen"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 18.0
+offset_right = 470.0
+offset_bottom = 116.0
+texture = ExtResource("logo")
+
+[node name="Thanks" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 126.0
+offset_right = 580.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "Thank you for playing!"
+horizontal_alignment = 1
+
+[node name="Words" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 162.0
+offset_right = 550.0
+offset_bottom = 246.0
+theme_override_colors/font_color = Color(0.86, 0.84, 0.94, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+text = "That's the end of the demo. The story goes on in the full game.
+
+The bunker is still open. Go back for the side quests,
+revisit the wards and look for the secrets you missed."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bunker" type="Button" parent="Screen"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 260.0
+offset_right = 420.0
+offset_bottom = 286.0
+focus_neighbor_top = NodePath("../Title")
+focus_neighbor_bottom = NodePath("../Title")
+theme_override_colors/font_color = Color(0.86, 0.84, 0.94, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.86, 0.84, 0.94, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Plate")
+theme_override_styles/hover = SubResource("Plate")
+theme_override_styles/pressed = SubResource("PlateLit")
+theme_override_styles/disabled = SubResource("Plate")
+theme_override_styles/focus = SubResource("PlateLit")
+text = "Back to the bunker"
+
+[node name="Title" type="Button" parent="Screen"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 292.0
+offset_right = 420.0
+offset_bottom = 318.0
+focus_neighbor_top = NodePath("../Bunker")
+focus_neighbor_bottom = NodePath("../Bunker")
+theme_override_colors/font_color = Color(0.86, 0.84, 0.94, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.86, 0.84, 0.94, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Plate")
+theme_override_styles/hover = SubResource("Plate")
+theme_override_styles/pressed = SubResource("PlateLit")
+theme_override_styles/disabled = SubResource("Plate")
+theme_override_styles/focus = SubResource("PlateLit")
+text = "Save and quit to title"
+
+[node name="Notice" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 326.0
+offset_right = 520.0
+offset_bottom = 344.0
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+horizontal_alignment = 1

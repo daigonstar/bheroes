@@ -32,11 +32,17 @@ painted):
   "scale_fix": 0.9             the whole sheet came out too big or too small
   "recolour": "crimson"        its orange glow should have been this colour
   "erase": [[[x, y], ...]]     shapes to rub out
+  "paint": [{"shape": [[x, y], ...], "fill": "#a02c30"}]
+                               flat colour over something that shouldn't be there
+  "tint": [{"box": [x0, y0, x1, y1], "hue": 0.11, "sat": 0.75}]
+                               recolour an eye (0 to 1); skin, whites and lashes stay
   "gather": [[x0, y0, x1, y1]] everything in this box is one frame, such as a
                                ring of smoke puffs with nobody in it
   "belongs": [{"to": [row, frame], "shape": [[x, y], ...], "fill": "#23252b"}]
                                this shape is part of that frame, though it's drawn
                                over its neighbour; "fill" closes the hole it leaves
+"accents": ["#2f9e6a"] beside "colours" keeps small colours the shared palette would
+drop, such as eyes and jewellery.
 The manifest is written in game pixels. The sheet holds DENSITY picture pixels
 for each of those, so the drawn detail survives; anims.json says how many
 ("density"), and the game shows the character at the same size either way.
@@ -63,7 +69,7 @@ import os
 import statistics
 import sys
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageColor, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALPHA_MIN = 128  # source alpha that counts as part of a sprite (faint fringes can bridge neighbours)
@@ -195,6 +201,19 @@ def recolour(im: Image.Image, mode: str) -> Image.Image:
     return Image.frombytes("RGBA", im.size, bytes(data))
 
 
+def tint_iris(im: Image.Image, hue: float, sat: float) -> Image.Image:
+    """Give an eye one colour, so it doesn't change from frame to frame."""
+    data = bytearray(im.tobytes())
+    for i in range(0, len(data), 4):
+        h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in data[i: i + 3]))
+        white = s < 0.22 and v > 0.62
+        skin = v > 0.62 and (h < 0.095 or h > 0.9)
+        if data[i + 3] == 0 or v < 0.24 or white or skin:
+            continue
+        data[i: i + 3] = bytes(round(c * 255) for c in colorsys.hsv_to_rgb(hue, max(s, sat), v))
+    return Image.frombytes("RGBA", im.size, bytes(data))
+
+
 def _shape_mask(size, shape) -> Image.Image:
     mask = Image.new("L", size, 0)
     ImageDraw.Draw(mask).polygon([tuple(p) for p in shape], fill=255)
@@ -209,6 +228,10 @@ def touch_up(im: Image.Image, sheet):
     clear = Image.new("RGBA", im.size, (0, 0, 0, 0))
     for shape in sheet.get("erase", []):
         im = Image.composite(clear, im, _shape_mask(im.size, shape))
+    for part in sheet.get("paint", []):
+        im = Image.composite(Image.new("RGBA", im.size, part["fill"]), im, _shape_mask(im.size, part["shape"]))
+    for part in sheet.get("tint", []):
+        im.paste(tint_iris(im.crop(part["box"]), part["hue"], part["sat"]), tuple(part["box"][:2]))
     given = {}
     for part in sheet.get("belongs", []):
         mask = _shape_mask(im.size, part["shape"])
@@ -631,7 +654,11 @@ def pack(manifest, args):
     if len(opaque_rgb) < 3:
         opaque_rgb = bytearray([0, 0, 0])
     sample_img = Image.frombytes("RGB", (n_opaque, 1), bytes(opaque_rgb))
-    pal = sample_img.quantize(colors=colours, method=Image.Quantize.MEDIANCUT)
+    accents = [ImageColor.getrgb(c) for c in man.get("accents", [])]
+    pal = sample_img.quantize(colors=colours - len(accents), method=Image.Quantize.MEDIANCUT)
+    if accents:
+        kept = pal.getpalette()[: (colours - len(accents)) * 3]
+        pal.putpalette(kept + [v for c in accents for v in c])
     quant_rgb = sheet_rgba.convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE).convert("RGB")
     out_img = quant_rgb.copy()
     out_img.putalpha(alpha)

@@ -1,6 +1,7 @@
 [gd_scene load_steps=59 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/centre/city_centre.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/ui/demo_end.tscn" id="demo_end"]
 [ext_resource type="PackedScene" path="res://assets/3d/centre/city_centre_set.glb" id="glb"]
 [ext_resource type="Sky" path="res://assets/textures/centre/centre_sky.tres" id="sky"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="font"]
@@ -77,6 +78,7 @@ size = Vector2(90, 120)
 
 [node name="CityCentre" type="Node2D"]
 script = ExtResource("level")
+demo_end = ExtResource("demo_end")
 layout_path = "res://levels/city_centre/layout.json"
 blender_script = "res://tools/blender/build_city_centre.py"
 clear_title = "ON EVERY SCREEN"

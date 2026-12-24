@@ -24,7 +24,11 @@ rim of key-coloured spill is trimmed off the edges.
 Portrait sheets (portraits_<hero>.png, 4 x 2 busts) need no table entry: the
 pieces are written to assets/ui/portraits_<hero>/<hero>_<mood>.png and the
 calm one is also cropped square into assets/ui/portraits_talk/<hero>.png,
-which the dialogue box picks up.
+which the dialogue box picks up. <hero> is the speaker's name in the dialogue,
+in small letters with _ for spaces and no dots (MR. OKABE is mr_okabe).
+
+Ward people share sheets (portraits_cast_<n>.png): four people, calm along the
+top and a second mood along the bottom. PORTRAIT_CASTS says who is on which.
 """
 import json
 import os
@@ -291,18 +295,37 @@ def build_number_strips():
         strip.save(os.path.join(d, f"strip_{style}.png"))
 
 
+# Who is on each shared portrait sheet, left to right (docs/portrait_prompts.md).
+PORTRAIT_CASTS = {
+    "cast_01": ("old_regular", "courier", "wick", "nadia"),
+    "cast_02": ("hana", "miss_imai", "mr_okabe", "mags"),
+    "cast_03": ("mr_lund", "ines", "dov", "mina"),
+    "cast_04": ("jiro", "sato", "kid", "bram"),
+    "cast_05": ("marek", "tove", "nell", "inga"),
+    "cast_06": ("sefa", "ruy", "ilse", "agda"),
+    "cast_07": ("otta", "remy", "ives", "pell"),
+    "cast_08": ("marn", "davi", "choir", "samurai"),
+    "cast_09": ("kit", "rei", "miki", "juno"),
+    "cast_10": ("mr_arisugawa", "haruto", "nozomi", "gran"),
+    "cast_11": ("joss", "broker", "little_sakura", "trooper"),
+}
+
+
 def portrait_spec(hero):
+    if hero in PORTRAIT_CASTS:
+        people = PORTRAIT_CASTS[hero]
+        return {"dilate": 9, "rows": [4, 4], "names": [(f"{who}_{m}", ("h", 128)) for m in ("neutral", "moved") for who in people]}
     moods = ("neutral", "determined", "angry", "amused", "surprised", "pained", "soft", "flustered")
     return {"dilate": 9, "rows": [4, 4], "names": [(f"{hero}_{m}", ("h", 128)) for m in moods]}
 
 
-def slice_portrait_talk(hero):
+def slice_portrait_talk(sheet, who):
     """The calm bust, cropped square from the top, for the dialogue box."""
-    src = os.path.join(OUT, f"portraits_{hero}", f"{hero}_neutral.png")
+    src = os.path.join(OUT, f"portraits_{sheet}", f"{who}_neutral.png")
     img = Image.open(src)
     side = min(img.width, img.height)
     os.makedirs(os.path.join(OUT, "portraits_talk"), exist_ok=True)
-    img.crop((0, 0, side, side)).save(os.path.join(OUT, "portraits_talk", hero + ".png"))
+    img.crop((0, 0, side, side)).save(os.path.join(OUT, "portraits_talk", who + ".png"))
 
 
 if __name__ == "__main__":
@@ -318,7 +341,8 @@ if __name__ == "__main__":
         elif s.startswith("portraits_"):
             hero = s[len("portraits_"):]
             slice_sheet(s, portrait_spec(hero))
-            slice_portrait_talk(hero)
+            for who in PORTRAIT_CASTS.get(hero, (hero,)):
+                slice_portrait_talk(hero, who)
         else:
             raise SystemExit(f"unknown sheet {s}")
     build_number_strips()

@@ -359,10 +359,9 @@ func _broadcast() -> void:
 	await send.play(true)
 	check(Party.has_mark(CityCentreLevel.BROADCAST) and not send.usable(), "it goes out, once")
 	check(get_tree().get_nodes_in_group(Crowd.GROUP).all(func(c: Crowd) -> bool: return c.mood == Crowd.Mood.WARY), "the crowd turns wary")
-	level._on_relay_entered(hero)
-	await frames(10)
-	check(level.mission_cleared and Party.cleared_missions.has(&"city_centre"), "the relay clears the mission")
-	check("Shirane" in level.clear_label.text or "SHIRANE" in level.clear_label.text.to_upper(), "the clear panel names her")
+	check(level.mission_cleared and Party.cleared_missions.has(&"city_centre"), "which finishes the mission")
+	check(level.find_children("*", "DemoEnd", false, false).size() == 1, "and thanks the player: see demo_end_test")
+	get_tree().paused = false
 
 
 ## Coming back later: Chiyo is gone, and the city remembers the broadcast.
@@ -377,6 +376,9 @@ func _second_visit() -> void:
 	check(not walk.npc.sprite.visible, "Chiyo isn't there any more")
 	check(not level.get_node("Stage/Quests/ChiyoMemory").usable() and not level.get_node("Stage/Quests/BenchTicket").usable(), "the bench is empty")
 	check(get_tree().get_nodes_in_group(Crowd.GROUP).all(func(c: Crowd) -> bool: return c.mood == Crowd.Mood.WARY), "the crowd is still wary")
+	level._on_relay_entered(hero)
+	await frames(10)
+	check(level.mission_cleared and "SHIRANE" in level.clear_label.text.to_upper(), "the relay shows how it went, and names her")
 	level.free()
 
 

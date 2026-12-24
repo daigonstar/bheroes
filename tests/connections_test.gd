@@ -200,8 +200,14 @@ func check_road() -> void:
 		var level := get_tree().current_scene as CinderWardLevel
 		var onward := level.next_stage if titles.has(level.next_stage) else HUB
 		level._on_relay_entered(level.hero)
-		await get_tree().create_timer(1.2).timeout
-		await press(&"move_up" if onward == HUB else &"ui_accept")
+		if level is CityCentreLevel and level.demo_end:  # the relay plays the broadcast, which ends the demo
+			level.broadcast()._skip = true
+			await level.broadcast().finished
+			await get_tree().create_timer(DemoEnd.DELAY + 0.3).timeout
+			await press(&"ui_accept")
+		else:
+			await get_tree().create_timer(1.2).timeout
+			await press(&"move_up" if onward == HUB else &"ui_accept")
 		check(await wait_for_scene(onward), "clearing %s leads to %s" % [m.title, titles.get(onward, "the bunker")])
 	if get_tree().current_scene.scene_file_path != HUB:
 		get_tree().change_scene_to_file(HUB)
