@@ -1,8 +1,8 @@
 # Sakura ("Blossom Ronin"): sprite-sheet prompts (Nano Banana 3)
 
-**New look (24 December 2026).** Robb chose the design on `references/characters/sakura.png`: high ponytail, red haori, dark skirt, one amber and one blue-green eye. The sprites in the game still have the old pink look, so all 8 sheets need drawing again. The moves, the rows and the frame counts haven't changed.
+**New look (24 December 2026).** Robb chose the design on `references/characters/sakura.png` and painted all 8 sheets, and they're in the game. These prompts stay here in case one sheet ever needs painting again.
 
-Full 8-sheet hero pack for Sakura (`68 px` tall in `160 x 112` cells, feet at `80, 108`, 32-colour palette): **42 animations, 247 frames**, matching `art_source/heroes/sakura/manifest.json`.
+Full 8-sheet hero pack for Sakura (`68 px` tall in `160 x 112` cells, feet at `80, 108`): **44 animations, 247 frames** (the game uses 245 of them), matching `art_source/heroes/sakura/manifest.json`.
 
 Sakura is the crew's **Speed** archetype and owns the **Petal Jump** (mid-air double jump) traversal ability:
 - **Movement:** swift low iaido sprint, nimble turn and slide-stop, and a 5-frame mid-air *Petal Jump* kick off a burst of compressed-air petals.
@@ -13,10 +13,10 @@ Sakura is the crew's **Speed** archetype and owns the **Petal Jump** (mid-air do
 ## How to run them
 
 1. Make sheet 1 first and check it against the reference sheet. Every other sheet copies it, so ask again until it's right.
-2. Each prompt below is complete. Attach the files named above it and paste the whole block. Use the biggest size on offer: the old sheets were 1344 x 756, which is why Sakura looks softer than Renji. The new ones should be at least 2720 x 1530.
-3. Keep the old sheets in the game until all 8 new ones are done. A mix would make Sakura change clothes in the middle of a move.
-4. Save the 8 files over the old ones in `art_source/heroes/sakura/`. In `manifest.json` there, change `"density": 2` to `3` and delete the `scale_fix` line, which only corrected an old sheet. Then run `python3 tools/pack_hero_sheets.py art_source/heroes/sakura/manifest.json`.
-5. After that, redo Sakura at home (sheet 5 in `hub_sprite_prompts.md`).
+2. Each prompt below is complete. Attach the files named above it and paste the whole block. Use the biggest size on offer, at least 2720 x 1530.
+3. Save a new sheet over the old one in `art_source/heroes/sakura/`, then run `python3 tools/pack_hero_sheets.py art_source/heroes/sakura/manifest.json`.
+4. The paintings themselves are never edited. Small corrections live in `manifest.json`, per sheet: `erase` and `paint` hide a second sword hilt in the scabbard, `tint` keeps the eye colours steady, `belongs` gives a cut-off blade back to its own frame, and `skip` leaves out a frame that jumps. They use positions in the picture, so clear them for any sheet you paint again.
+5. Still in the old pink look: Sakura at home (sheet 5 in `hub_sprite_prompts.md`).
 
 ---
 
