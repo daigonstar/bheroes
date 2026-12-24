@@ -50,6 +50,7 @@ func _ready() -> void:
 	Party.leveled_up.connect(_on_leveled_up)
 	Party.consumables_changed.connect(queue_redraw)
 	Party.supply_found.connect(func(c: ConsumableData) -> void: _toast("Picked up %s" % c.display_name, c.icon_color.lightened(0.3), 2.0))
+	Party.material_found.connect(func(m: MaterialData, n: int) -> void: _toast(m.display_name + (" x%d" % n if n > 1 else ""), m.icon_color.lightened(0.3), 2.0))
 	Party.hero_fell.connect(_on_hero_fell)
 	Party.equipment_changed.connect(queue_redraw)
 	Party.leveled_up.connect(func(_id: StringName, _l: int) -> void: _refresh())

@@ -32,6 +32,8 @@ dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-b
 | Map (the city map in the bunker) | M | Select |
 | Pause / equip menu | Esc or P | Start |
 | Menu: move, choose, back | Arrows, Enter, Esc | D-pad or stick, A, B |
+| Menu: turn the page | Z / X | LT / RT |
+| Menu: change hero or tab | U / Tab | LB / RB |
 | Reset room | R | Back |
 | Show hitboxes | F1 | |
 
@@ -49,10 +51,10 @@ launchers and respawns a few seconds after it's beaten.
 
 Three items are hidden in the test room: **Stormfang**, a lightning katana for Renji, on the high ledge; the **Kindred Ring**, dropped by the trooper the first time you beat it; and the **Ward Coat** on top of the far pillar. Cinder Ward adds **Gale Edge** (a wind-vented katana for Sakura), **Runner's Visor** (head gear), **Surge Coil** (accessory) and the Escort Sergeant's **Aegis Shard**. Open the pause menu to equip them. Stormfang adds 4 attack, turns hit sparks blue and recolours Renji's blade and slash glow; Gale Edge boosts Sakura's attack and speed and tints her blade jade; the ring heals 10% of the damage you deal; the coat and visor add defence and max HP.
 
-![The equip menu](images/prototype-6_equip_menu.png)
+![The gear page of the pause menu](images/prototype-6_equip_menu.png)
 
 - Items are `EquipmentData` resources in `data/items/`. Every file there is picked up automatically.
-- Weapons belong to one hero and stay within that hero's weapon type. Body, head and the two accessory slots are shared by the whole crew.
+- Weapons belong to one hero and stay within that hero's weapon type. Body, head and the two accessory slots fit anyone, but there is one of each item: giving it to another hero takes it off the first.
 - `Party` holds the inventory and what's equipped, and combines it into `EquipStats` (attack, defence, max HP, speed, lifesteal, blade tint, element colour).
 - Blade recolouring is a shader: it shifts bright, saturated pixels near the hero's `blade_key_hue` (orange for Renji) to the weapon's tint, so weapon variants reuse the same animations. New sheets that keep the blade glow in one distinct colour get this for free.
 - Drop an item into the world with `scenes/items/item_pickup.tscn` (set `item_id`), or give an enemy a `drop_item`.

@@ -217,13 +217,11 @@ func _run() -> void:
 	# The page in the pause menu, and starting over.
 	var menu := level.get_node("UI/EquipMenu")
 	menu.open()
-	menu.slot_index = 6
-	menu._accept()
-	check(menu.quest_log.is_open and menu.quest_log.rows().size() == 7, "the side quest page lists 4 quests and 3 sets")
+	menu.show_page(menu.quest_log)
+	check(menu.quest_log.visible and menu.quest_log.rows().size() == 7, "the side quest page lists 4 quests and 3 sets")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	check(menu._labels.all(func(l: Label) -> bool: return not l.visible), "and hides the equipment page behind it")
-	menu.quest_log.close()
+	check(not menu.gear.visible, "and hides the gear page")
 	menu.close()
 	await get_tree().process_frame
 	await frames(3)

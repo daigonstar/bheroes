@@ -68,7 +68,6 @@ func _ready() -> void:
 	panel.closed.connect(_on_panel_closed)
 	world_map.closed.connect(_on_panel_closed)
 	world_map.ward_chosen.connect(_on_ward_chosen)
-	equip_menu.changes_lead = hero.can_switch
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
 	_update_zone()

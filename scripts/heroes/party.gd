@@ -9,6 +9,8 @@ signal equipment_changed
 signal item_received(item: EquipmentData)
 signal consumables_changed
 signal supply_found(item: ConsumableData)
+## Crafting materials were picked up (see add_material).
+signal material_found(material: MaterialData, amount: int)
 signal consumable_used(item: ConsumableData, hero_id: StringName)
 signal hero_fell(hero: HeroData, replacement: HeroData)
 signal xp_changed(hero_id: StringName)
@@ -43,12 +45,16 @@ var _hp := {}
 
 ## Equipment. Every item in data/items/ is known; owned is what's been found.
 const ITEMS_DIR := "res://data/items"
-## Slots shared by the whole crew. Weapons are per hero.
-const SHARED_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
+## The slots every hero has besides their weapon. Each hero wears their own gear,
+## but everything found goes into one inventory. There is one of each item, so
+## putting it on somebody takes it off whoever had it.
+const GEAR_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
 const STARTING_ITEMS: Array[StringName] = [&"ember_katana", &"kurogane_blade"]
 var items := {}
 var owned: Array[StringName] = []
+## Weapon id by hero: {&"renji": &"stormfang"}.
 var weapons := {}
+## The rest by hero, then slot: {&"renji": {&"head": &"runner_visor"}}.
 var gear := {}
 
 ## Consumables (healing items) are shared by the crew. Every file in
@@ -61,6 +67,14 @@ var supplies := {}
 var quick_item: StringName = &""
 ## Money for the hub shop, earned from enemies.
 var credits := 0
+
+## Crafting materials, shared by the crew. Every file in data/materials/ is
+## known; salvage is how many of each you have.
+const MATERIALS_DIR := "res://data/materials"
+## Given once for each mission finished.
+const BOSS_CORE := &"boss_core"
+var materials := {}
+var salvage := {}
 
 ## Ward lore entries loaded from data/lore/. lore_found stores ids discovered.
 const LORE_DIR := "res://data/lore"
@@ -107,6 +121,10 @@ func _ready() -> void:
 		var cons := load(CONSUMABLES_DIR.path_join(file)) as ConsumableData
 		if cons:
 			consumables[cons.id] = cons
+	for file in ResourceLoader.list_directory(MATERIALS_DIR):
+		var stuff := load(MATERIALS_DIR.path_join(file)) as MaterialData
+		if stuff:
+			materials[stuff.id] = stuff
 	for file in ResourceLoader.list_directory(LORE_DIR):
 		var entry := load(LORE_DIR.path_join(file)) as LoreData
 		if entry:
@@ -141,6 +159,7 @@ func reset() -> void:
 		give(item_id, false)
 	supplies = STARTING_SUPPLIES.duplicate()
 	credits = 0
+	salvage.clear()
 	lore_found.clear()
 	keepsakes.clear()
 	quests_active.clear()
@@ -163,6 +182,7 @@ func clear_mission(scene_path: String) -> void:
 		if m.scene == scene_path and not cleared_missions.has(m.id):
 			cleared_missions.append(m.id)
 			reach(m.id)
+			add_material(BOSS_CORE)
 			mission_finished.emit(m.id)
 
 
@@ -223,10 +243,11 @@ func save_state() -> Dictionary:
 		"xp": xp.duplicate(),
 		"owned": owned + _set_aside("owned"),
 		"weapons": weapons.duplicate(),
-		"gear": gear.duplicate(),
+		"gear": gear.duplicate(true),
 		"supplies": supplies.duplicate(),
 		"quick_item": quick_item,
 		"credits": credits,
+		"salvage": salvage.duplicate(),
 		"lore_found": lore_found + _set_aside("lore_found"),
 		"keepsakes": keepsakes.duplicate(),
 		"quests_active": quests_active + _set_aside("quests_active"),
@@ -263,6 +284,9 @@ func load_state(data: Dictionary) -> void:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)
 	credits = _whole(data.get("credits"), credits)
+	_load_numbers(data, "salvage", salvage)
+	if not data.has("salvage") and not cleared_missions.is_empty():  # from before there were materials
+		salvage[BOSS_CORE] = cleared_missions.size()
 	quick_item = StringName(str(data.get("quick_item", quick_item)))
 	var worn: Variant = data.get("weapons")
 	if worn is Dictionary:
@@ -270,8 +294,10 @@ func load_state(data: Dictionary) -> void:
 			equip(StringName(hero_id), &"weapon", StringName(str(worn[hero_id])))
 	worn = data.get("gear")
 	if worn is Dictionary:
-		for slot_key: String in worn:
-			equip(&"", StringName(slot_key), StringName(str(worn[slot_key])))
+		for hero_id: String in worn:
+			if worn[hero_id] is Dictionary:
+				for slot_key: String in worn[hero_id]:
+					equip(StringName(hero_id), StringName(slot_key), StringName(str(worn[hero_id][slot_key])))
 	set_main(StringName(str(data.get("main_hero", main_hero))))
 	restore_hp()
 	var leader := get_hero(StringName(str(data.get("lead", main_hero))))
@@ -485,6 +511,26 @@ func use_consumable(item_id: StringName = &"") -> bool:
 	return true
 
 
+# --- Materials ----------------------------------------------------------
+
+func get_material(material_id: StringName) -> MaterialData:
+	return materials.get(material_id)
+
+
+func material_count(material_id: StringName) -> int:
+	return salvage.get(material_id, 0)
+
+
+## Add some of a material. False if there's no such material.
+func add_material(material_id: StringName, amount := 1) -> bool:
+	var stuff := get_material(material_id)
+	if stuff == null or amount <= 0:
+		return false
+	salvage[material_id] = material_count(material_id) + amount
+	material_found.emit(stuff, amount)
+	return true
+
+
 # --- Equipment ----------------------------------------------------------
 
 func get_item(item_id: StringName) -> EquipmentData:
@@ -505,11 +551,23 @@ func give(item_id: StringName, announce := true) -> bool:
 	return true
 
 
-## Slot keys: &"weapon" (for hero_id), or one of SHARED_SLOTS.
+## What a hero has in a slot: &"weapon" or one of GEAR_SLOTS. Null if it's empty.
 func equipped(hero_id: StringName, slot_key: StringName) -> EquipmentData:
 	if slot_key == &"weapon":
 		return get_item(weapons.get(hero_id, &""))
-	return get_item(gear.get(slot_key, &""))
+	return get_item(_worn_by(hero_id).get(slot_key, &""))
+
+
+## The hero who has this item on, or null if it's in the bag.
+func wearer_of(item_id: StringName) -> HeroData:
+	for hero in roster:
+		if weapons.get(hero.id) == item_id or _worn_by(hero.id).values().has(item_id):
+			return hero
+	return null
+
+
+func _worn_by(hero_id: StringName) -> Dictionary:
+	return gear.get(hero_id, {})
 
 
 ## Items that could go in this slot for this hero.
@@ -522,24 +580,28 @@ func options_for(hero_id: StringName, slot_key: StringName) -> Array[EquipmentDa
 	return result
 
 
-## Equip an owned item, or pass &"" to empty a shared slot.
+## Equip an owned item, or pass &"" to empty a slot (a weapon can only be
+## swapped). If someone else has the item on, they hand it over.
 func equip(hero_id: StringName, slot_key: StringName, item_id: StringName) -> bool:
+	if get_hero(hero_id) == null:
+		return false
 	if item_id == &"":
 		if slot_key == &"weapon":
 			return false
-		gear.erase(slot_key)
+		_worn_by(hero_id).erase(slot_key)
 	else:
-		var item := get_item(item_id)
-		if not owned.has(item_id) or not _fits(item, hero_id, slot_key):
+		if not owned.has(item_id) or not _fits(get_item(item_id), hero_id, slot_key):
 			return false
 		if slot_key == &"weapon":
 			weapons[hero_id] = item_id
 		else:
-			# An accessory can only be worn once.
-			for other in SHARED_SLOTS:
-				if gear.get(other) == item_id:
-					gear.erase(other)
-			gear[slot_key] = item_id
+			for worn: Dictionary in gear.values():
+				for other: StringName in worn.keys():
+					if worn[other] == item_id:
+						worn.erase(other)
+			if not gear.has(hero_id):
+				gear[hero_id] = {}
+			gear[hero_id][slot_key] = item_id
 	for hero in roster:
 		_hp[hero.id] = mini(_hp.get(hero.id, 0), max_hp_of(hero.id))
 	equipment_changed.emit()
@@ -560,9 +622,21 @@ func growth_for(hero_id: StringName) -> EquipStats:
 
 func stats_for(hero_id: StringName) -> EquipStats:
 	var stats := growth_for(hero_id)
-	stats.add(get_item(weapons.get(hero_id, &"")))
-	for slot_key in SHARED_SLOTS:
-		stats.add(get_item(gear.get(slot_key, &"")))
+	stats.add(equipped(hero_id, &"weapon"))
+	for slot_key in GEAR_SLOTS:
+		stats.add(equipped(hero_id, slot_key))
+	return stats
+
+
+## What the hero's stats would be with this item (or nothing) in a slot.
+func stats_with(hero_id: StringName, slot_key: StringName, item: EquipmentData) -> EquipStats:
+	var stats := growth_for(hero_id)
+	for key: StringName in [&"weapon"] + GEAR_SLOTS:
+		var worn := equipped(hero_id, key)
+		if key == slot_key:
+			stats.add(item)
+		elif worn != item:  # it can't be in two slots at once
+			stats.add(worn)
 	return stats
 
 

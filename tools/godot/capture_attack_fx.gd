@@ -87,8 +87,8 @@ func _run() -> void:
 	await wait(60)
 	# The equip menu after equipping an item.
 	level.get_node("UI/EquipMenu").open()
-	level.get_node("UI/EquipMenu")._accept()
-	level.get_node("UI/EquipMenu")._accept()
+	level.get_node("UI/EquipMenu").gear.choose()
+	level.get_node("UI/EquipMenu").gear.choose()
 	await wait(4)
 	snap("equip_menu")
 	get_tree().quit()
