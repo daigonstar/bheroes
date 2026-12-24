@@ -2,6 +2,8 @@
 
 Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-in. 28 pictures. Each prompt is complete: attach the files named above it and paste the whole block.
 
+The walls, floors and props of the new places are in [hero_missions_environment_prompts.md](hero_missions_environment_prompts.md).
+
 ## How to run them
 
 1. Go in the order of the list. If you only have a few goes, do Suzu, the Tailor, Ten and the Shepherd first: they are the ones you look at longest.
@@ -19,7 +21,7 @@ Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-
 | 1 ✓ | Suzu (reference) | `suzu.png` |
 | 2 ✓ | The Tailor (reference) | `tailor.png` |
 | 3 ✓ | Ten (reference) | `ten.png` |
-| 4 | The Shepherd (reference) | `shepherd.png` |
+| 4 ✓ | The Shepherd (reference) | `shepherd.png` |
 | 5 ✓ | Tam (reference) | `tam.png` |
 | 6 ✓ | Nao (reference) | `nao.png` |
 | 7 | Edda (reference) | `edda.png` |
