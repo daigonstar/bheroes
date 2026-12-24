@@ -22,13 +22,16 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE }
 ## What's said (Talk), or said first (Shop, Map). One line per page.
 ## "Sakura: Hello" puts Sakura's name on the box.
 @export var lines: PackedStringArray = []
+## What's said as the story goes on, in a file of its own (data/hub/). Until
+## its first point is reached, Lines above is used. A small amber light shows
+## while there's something new to hear.
+@export var talks: HubTalks
+## Only here from this point in the story on: a mission's id, a mark or a quest.
+@export var appears_after: StringName = &""
 ## The HubNpc who does the talking, if any.
 @export var speaker: NodePath
 ## Moves along with the speaker, for someone who strolls about.
 @export var follows := false
-## Set to a hero's id and it only works while that hero is at home (someone
-## else is leading).
-@export var hero_id: StringName = &""
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
 
@@ -76,7 +79,7 @@ func _process(delta: float) -> void:
 		var who := get_node_or_null(speaker) as Node2D
 		if who:
 			global_position.x = who.global_position.x
-	if lore_id != &"" and not Engine.is_editor_hint() and unread():
+	if not Engine.is_editor_hint() and (unread() or news()):
 		_t += delta
 		queue_redraw()
 
@@ -85,13 +88,50 @@ func unread() -> bool:
 	return lore_id != &"" and not Party.lore_found.has(lore_id)
 
 
+## Something to say that hasn't been heard yet, or null.
+func news() -> HubTalk:
+	return talks.news(name) if talks and usable() else null
+
+
+## What's said right now. Hearing the news makes it old.
+func words() -> PackedStringArray:
+	if talks == null:
+		return lines
+	var fresh := news()
+	if fresh:
+		talks.hear(name, fresh)
+		queue_redraw()
+		return fresh.first
+	var usual := talks.usual()
+	return lines if usual.is_empty() else usual
+
+
+## Puts the speaker where the story has them by now.
+func catch_up() -> void:
+	if talks == null:
+		return
+	var who := get_node_or_null(speaker) as HubNpc
+	for t in talks.reached():
+		if t.move_to > 0.0:
+			position.x = t.move_to
+			if who:
+				who.position.x = t.move_to
+		if who:
+			if not t.routine.is_empty():
+				who.routine = t.routine
+			who.quiet = t.quiet
+
+
 ## True when using it now would hand over the gift.
 func gift_ready() -> bool:
 	return gift_item != &"" and not Party.owned.has(gift_item) and (needs_item == &"" or Party.owned.has(needs_item))
 
 
 func usable() -> bool:
-	return hero_id == &"" or (Party.unlocked.has(hero_id) and Party.lead != null and Party.lead.id != hero_id)
+	if not Party.happened(appears_after):
+		return false
+	var who := get_node_or_null(speaker) as HubNpc
+	return who == null or who.here()
 
 
 func _rebuild() -> void:
@@ -122,6 +162,9 @@ func _draw() -> void:
 		var s := 2.0 + roundf(1.5 + 1.5 * sin(_t * 4.0))
 		draw_line(glint - Vector2(s, 0), glint + Vector2(s + 1, 0), Color(0.6, 0.95, 1.0, 0.9), 1.0)
 		draw_line(glint - Vector2(0, s), glint + Vector2(0, s + 1), Color(0.6, 0.95, 1.0, 0.9), 1.0)
+	if news() and not active:
+		var y := -prompt_height + 6.0 + roundf(sin(_t * 3.0))
+		draw_colored_polygon(PackedVector2Array([Vector2(-3, y), Vector2(0, y - 3), Vector2(3, y), Vector2(0, y + 3)]), Color(c, 0.95))
 	if not active:
 		return
 	var font := ThemeDB.get_project_theme().default_font

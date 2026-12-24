@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Someone has straightened the practice sword. There's a thumbprint in soot on the shelf.")
+lines = PackedStringArray("A scroll from the old dojo, and a practice sword cracked clean through.", "The incense is fresh. So is the soot.")
+
+[sub_resource type="Resource" id="centre_chiyo_gone"]
+script = ExtResource("2")
+after = &"centre_chiyo_gone"
+first = PackedStringArray("A second candle, next to Takeda's. There's a plum-coloured thread tied round it.")
+lines = PackedStringArray("Two candles. Neither has been let go out.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("dock19"), SubResource("centre_chiyo_gone")])

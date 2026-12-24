@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("CINDER-WARD, crossed out, with a string running from it to a tower in WARD-7.", "Beside the string: 'Where the drive was reporting to.'")
+lines = PackedStringArray("CINDER-WARD, crossed out, with a string running from it to a tower in WARD-7.", "Beside the string: 'Where the drive was reporting to.'")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("WARD-7, crossed out twice. The string runs off the bottom of the map.", "Beside it: 'Drive stolen. Signal ends under Line 3.'")
+lines = PackedStringArray("WARD-7, crossed out twice. The string runs off the bottom of the map.", "Beside it: 'Drive stolen. Signal ends under Line 3.'")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Nine little trucks in a row, drawn in pink pen, all pointing at DOCK 19. One of them has a face.", "Beside it, in Lantern's square hand: 'What's in them?'")
+lines = PackedStringArray("Nine little trucks in a row, drawn in pink pen, all pointing at DOCK 19. One of them has a face.", "Beside it, in Lantern's square hand: 'What's in them?'")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("The answer is one number. 212. Nobody has drawn anything next to it.", "A new string runs to a blue cross in the city centre. 'Cure Clinic. Returns: none.'")
+lines = PackedStringArray("The answer is one number. 212. Nobody has drawn anything next to it.", "A new string runs to a blue cross in the city centre. 'Cure Clinic. Returns: none.'")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("A wanted sheet, pinned over the blue cross. Under it, in four different hands: 'One's a start.'", "The last string runs to WARD-3. Lantern hasn't written anything beside it yet.")
+lines = PackedStringArray("A wanted sheet, pinned over the blue cross. Under it, in four different hands: 'One's a start.'", "The last string runs to WARD-3. Lantern hasn't written anything beside it yet.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

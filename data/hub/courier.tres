@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Courier: Right, so, there's NO drones. On Noodle Street. None! So I did the corner no-handed, and then I did it again so somebody would see, and...", "Courier: ...and I dropped a soup. Don't tell Subaru about the soup.")
+lines = PackedStringArray("Courier: I'm not hiding, I'm on a break. It's a long break. Is Subaru looking?")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Courier: Did YOU fix my bike? Somebody fixed my bike. It's got these blue bolts, and it does sixty now. I mean, it could. If I tried. Which I haven't.")
+lines = PackedStringArray("Courier: So the metal lady said 'wear a helmet', and I said 'I'm fine', and she just looked at me. Anyway, this is my helmet.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Courier: You know that bell sound? Under the road? You don't? I thought everybody... I've been hearing it for a YEAR. I thought it was my ears.", "Courier: It's stopped. Was that you? That was you! I'm not scared of it. I wasn't. I just went the long way round.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Courier: Right, so, there's this massive guy on a crane, yeah, and he goes 'is that noodles', and his hand's on FIRE, and I go 'yep'.", "Courier: He gave me a hundred! For a six! I'm basically his mate now.")
+lines = PackedStringArray("Courier: He asked if the quiet one's eating all right. I said who? And he went 'nobody, forget it', and ate the box. The actual box.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Courier: You're famous! I mean, bad famous. You're on my delivery box. I put a prawn sticker over your face, no offence, it's the only sticker I had.")
+lines = PackedStringArray("Courier: They stopped me at the bridge and I went, 'It's just noodles', and my voice did this thing, this squeak. But they let me through!")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])

@@ -110,6 +110,9 @@ the five 3D sets again too. The heights are listed at the top of that script. On
 the yellow platform edge is still drawn by `tools/make_metro_textures.py`. The
 stand-in people come from `tools/make_metro_people.py`.
 
+The Arch-Cantor's sheet 1 is Robb's; `tools/clean_cantor_sheet.py` tidies it and
+borrows its poses for the rows of sheets 2 and 3 that aren't painted yet.
+
 Art still to make: [metro_art_prompts.md](../metro_art_prompts.md). Music still
 to make, with the words to the boss song: [metro_music_prompts.md](../metro_music_prompts.md).
 

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="cinder_ward"]
+script = ExtResource("2")
+after = &"cinder_ward"
+first = PackedStringArray("Old regular: I walked home down the middle of the road, love. The middle! I did a little dance by the post box. At my age. My knee's killing me.", "Old regular: What was I saying? The road. Yes. Lovely road.")
+lines = PackedStringArray("Old regular: Forty years on the docks, son, and I never found a stool like this one. There was one in Harbour Row, but that had a nail in it. Big nail.")
+
+[sub_resource type="Resource" id="ward7"]
+script = ExtResource("2")
+after = &"ward7"
+first = PackedStringArray("Old regular: Who's the tall lass with the shiny coat? Armour, is it? Well, she held the door for me. You don't see that now.", "Old regular: And that lad in the scarf, he's been sat behind me an hour. I told him about the eel. He never interrupted once. Lovely manners.")
+
+[sub_resource type="Resource" id="flooded_metro"]
+script = ExtResource("2")
+after = &"flooded_metro"
+first = PackedStringArray("Old regular: Line 3? Ooh, no. No, love, you don't want Line 3. I should have been on the last train, you know. I'd stopped for a bowl.", "Old regular: My friend Pat went on ahead. Said, 'I'll save you a seat.' ...Is there any more tea in that pot, do you think?", "Renji: I'll get it.")
+
+[sub_resource type="Resource" id="dock19"]
+script = ExtResource("2")
+after = &"dock19"
+first = PackedStringArray("Old regular: Berth four! I had berth four! Thirty years I tied up there. It was oranges, then. You'd smell of oranges till Tuesday.", "Old regular: Who've you got on that list, son? Read us a few. Go slow, my ears are bad. I might know somebody's mum.")
+lines = PackedStringArray("Old regular: Arlen? Joss Arlen? He's still got my coat! Good coat, that. You tell him I want it back. You tell him he's to bring it himself.")
+
+[sub_resource type="Resource" id="city_centre"]
+script = ExtResource("2")
+after = &"city_centre"
+first = PackedStringArray("Old regular: You were on the telly in the chip shop! I said, 'I know them!' and then I thought, ooh, no, better not, so I said I knew the newsreader.", "Old regular: They think I'm courting the newsreader now, love.")
+lines = PackedStringArray("Old regular: Two fellas showed me your picture. I told them about the eel. All of it. They'd gone before I got to the boat.")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])
