@@ -286,6 +286,16 @@ func _defend() -> bool:
 		if gap > 0.0 and gap < 60.0 and signf(me.x - _fight.van.global_position.x) == _fight.van.dir and me.y > _fight.floor_y - 30.0:
 			input.press(&"jump")
 			return true
+	for s: StrikeLine in get_tree().get_nodes_in_group(&"strike_line"):
+		var t := s.wait - s._age
+		var near := Geometry2D.get_closest_point_to_segment(me + Vector2(0, -28), s.global_position, s.global_position + s.dir * s.length)
+		if t < 0.16 and absf(near.x - me.x) < 24.0:
+			if not _bolts.has(s.get_instance_id()):
+				_bolts[s.get_instance_id()] = randf() < skill
+			if _bolts[s.get_instance_id()]:
+				input.axis = hero.facing
+				input.tap(&"dodge")
+				return true
 	for e in get_tree().get_nodes_in_group(&"enemy"):
 		if not e is Enemy or e.state not in [Enemy.State.WINDUP, Enemy.State.ATTACK] or e.current_move == null:
 			continue

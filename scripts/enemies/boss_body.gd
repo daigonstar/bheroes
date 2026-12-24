@@ -6,6 +6,8 @@ extends Enemy
 ##               yellow gauge under the health bar (heavies, launchers and
 ##               parries wear it most). Empty it and the boss reels: that is the
 ##               big opening. Leave the boss alone and the gauge fills again.
+##   openings    hits do full damage while the boss recovers from a move or reels.
+##               At any other time it's braced and they do about half (braced).
 ##   parry       turns one swing aside. In the middle of a string the boss
 ##               carries on with the next swing, so parry that one too; at the
 ##               end of a string it leaves a short opening.
@@ -36,6 +38,9 @@ const LATE_SWING := 1.45
 ## Share of a hit's damage armour can't take away.
 @export_range(0.0, 1.0, 0.05) var bite := 0.6
 @export var poise_max := 220.0
+## Share of the damage a hit does while the boss is braced: not recovering, not
+## reeling.
+@export_range(0.0, 1.0, 0.05) var braced := 0.5
 ## How long the boss reels once its poise is gone.
 @export var poise_stagger := 2.4
 ## Seconds without being hit before the gauge fills again, and how fast.
@@ -140,6 +145,8 @@ func take_hit(hit: HitInfo) -> bool:
 	# The hit keeps its damage; poise decides what else it does.
 	soft.breaks_aegis = false
 	soft.launches = false
+	if state not in [State.RECOVER, State.STAGGER]:
+		soft.damage = maxi(ceili(hit.damage * braced), 1)
 	var landed := super(soft)
 	if state == State.DEAD or frozen or hp == before:
 		return landed

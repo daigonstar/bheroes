@@ -63,7 +63,7 @@ const POD_BOTTOM := 13.0
 const BOB_HEIGHT := 0.05
 const BOB_SPEED := 3.2
 
-@export var projector_max := 380
+@export var projector_max := 240
 @export var cruise_speed := 70.0
 @export var ram_speed := 400.0
 @export var field_down_time := 3.4
@@ -78,7 +78,7 @@ var max_x := 4900.0
 var mode := Mode.OFF
 ## Front faces this way (-1: left, like the wreck in the layout).
 var dir := -1
-var projector_hp := 380
+var projector_hp := 240
 var field_up := true:
 	set(value):
 		field_up = value
@@ -616,7 +616,7 @@ func _turret_fire_tick(delta: float) -> void:
 	_shot_timer -= delta
 	var t := _target()
 	if _shot_timer <= 0.0 and t:
-		_shot_timer = 1.9
+		_shot_timer = 2.2
 		for i in 3:
 			_fire_turret_shot.call_deferred(t, i * 0.18)
 
@@ -628,7 +628,7 @@ func _fire_turret_shot(t: Node2D, delay: float) -> void:
 		return
 	var muzzle := muzzle_point()
 	var aim := (t.global_position + Vector2(0, -26) - muzzle).normalized()
-	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 9, "bite": bite, "color": Color(1, 0.4, 0.35), "sfx": &"turret_fire"})
+	Bolt.fire(get_parent(), muzzle, aim * 210.0, {"damage": 7, "bite": bite, "color": Color(1, 0.4, 0.35), "sfx": &"turret_fire"})
 	_muzzle_time = 0.12
 
 
