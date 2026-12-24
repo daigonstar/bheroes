@@ -191,7 +191,7 @@ not_yet = PackedStringArray("RENJI: An aerial. Somebody's wired it up by hand.")
 [node name="StarPath" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1960, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("SAKURA: Look up. There's a way over the gate, if you squint.", "RENJI: I'm not squinting.")
+lines = PackedStringArray("SAKURA: Look up. There's a way over the gate, if you squint. No, properly squint.", "RENJI: I'm not squinting.")
 prompt = "LOOK"
 
 [node name="PlatformGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]

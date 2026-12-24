@@ -105,8 +105,9 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	if playing:
+	if playing:  # the stage was left in the middle: whatever was waiting stops
 		showing = false
+		playing = false
 
 
 func _physics_process(_delta: float) -> void:

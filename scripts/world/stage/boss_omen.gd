@@ -86,6 +86,11 @@ func _physics_process(delta: float) -> void:
 		return
 	if done:
 		return
+	if _sprite and _boss_beaten():  # back in a finished ward: nobody keeps watch
+		done = true
+		_sprite.queue_free()
+		_sprite = null
+		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
 	if hero == null or absf(hero.global_position.y - global_position.y) > y_range:
 		return

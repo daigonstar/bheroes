@@ -76,7 +76,7 @@ func _one(who: String, round_no: int) -> void:
 	Party.equip(&"renji", &"weapon", kit[1])
 	for k in 4:
 		if kit[2 + k] != &"":
-			Party.equip(&"", [&"body", &"head", &"acc1", &"acc2"][k], kit[2 + k])
+			Party.equip(&"renji", [&"body", &"head", &"acc1", &"acc2"][k], kit[2 + k])
 	Party.restore_hp()
 	var level: CinderWardLevel = load("res://scenes/levels/%s.tscn" % STAGES[who]).instantiate()
 	add_child(level)

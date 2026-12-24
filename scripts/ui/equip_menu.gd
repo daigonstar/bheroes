@@ -9,6 +9,8 @@ signal opened
 signal closed
 
 const PANEL := Rect2(14, 10, 612, 340)
+## Whatever is in this group (talk, notices, prompts) is hidden while the menu is up.
+const COVERED := &"under_menu"
 const TAB_W := 72.0
 const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
 const GLYPH_DIR := "res://assets/ui/ui_glyphs/"
@@ -36,6 +38,7 @@ func _ready() -> void:
 		show_page(gear)
 		gear.show_item(item))
 	system.chosen.connect(_on_system_chosen)
+	closed.connect(func() -> void: get_tree().set_group(COVERED, &"visible", true))
 
 
 func _input(event: InputEvent) -> void:
@@ -69,6 +72,7 @@ func open() -> void:
 	is_open = true
 	visible = true
 	get_tree().paused = true
+	get_tree().set_group(COVERED, &"visible", false)
 	gear.hero = Party.lead
 	show_page(pages[page_index])
 	Sfx.play(&"menu_open")

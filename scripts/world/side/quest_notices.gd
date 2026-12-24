@@ -21,6 +21,7 @@ var _card: Control
 
 func _ready() -> void:
 	layer = 3
+	add_to_group(PauseMenu.COVERED)
 	_card = Control.new()
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card.draw.connect(_draw_card)

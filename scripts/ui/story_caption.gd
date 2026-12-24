@@ -158,6 +158,7 @@ static func fighting(tree: SceneTree) -> bool:
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	add_to_group(PauseMenu.COVERED)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 

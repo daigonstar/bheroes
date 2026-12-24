@@ -599,6 +599,7 @@ func _on_relay_entered(body: Node) -> void:
 	if mission_cleared or body != hero:
 		return
 	mission_cleared = true
+	StoryCaption.hush(get_tree())  # the panel comes up where people talk
 	hero.play_action(&"victory")
 	var hud := get_node_or_null(^"UI/HUD")
 	if hud and hud.has_method(&"show_banner"):
