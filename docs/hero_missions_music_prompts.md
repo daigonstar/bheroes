@@ -2,6 +2,8 @@
 
 Five boss songs with lyrics, in the same style as "Embers of Cinder Ward" and "Blossoms in the Ash". The missions are in [dev/hero-missions.md](dev/hero-missions.md). Their quieter tracks are in [hero_missions_art_prompts.md](hero_missions_art_prompts.md).
 
+**In the game since 24 December:** `boss_shepherd` ("Twenty-six on the Stair"), `boss_tailor` ("Thirty-Two"), `boss_tam` ("Once More, From the Bow") and `boss_ten` ("Good Morning, Ten"). **Still to make:** `boss_suzu`, "Two Winters".
+
 | File name | Song | Plays in | Speed | Key |
 |---|---|---|---|---|
 | `boss_shepherd` | Twenty-Six | Sakura's mission, the Shepherd | 158 BPM | D minor |

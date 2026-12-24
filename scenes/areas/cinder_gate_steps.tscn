@@ -310,7 +310,7 @@ music = &"boss_shepherd"
 meeting = PackedStringArray("@camera 60 40 1.4", "SHEPHERD: Good evening. Please stay where you are. You don't need to bring anything.", "@cue climb", "@wait 3.2", "SHEPHERD: One step at a time. There is room for everybody.", "@camera 260 -20 0.8", "SAKURA: No. No, they're staying here. They've waited, they've done nothing but wait!", "RENJI: Then it doesn't get past us.")
 at_the_gate = PackedStringArray("@cue reach", "@camera 440 -40 1.4", "SHEPHERD: Smallest first, please.", "@cue take", "@wait 1.4", "SAKURA: That's Teo. Put him down! Put him DOWN!", "@cue run", "@camera 550 -50 0.7", "@cue hammer", "@wait 0.4", "@cue hammer", "@wait 0.5", "SAKURA: Itsuki! It's me! Open the gate!", "@cue hammer", "@wait 1.0", "ITSUKI: Sakura? Are you hurt? Go round by the garden. I can get you in. Just you.", "SAKURA: There are twenty-six people out here.", "@wait 3.0", "SAKURA: ...Okay.", "@wait 0.8", "@camera hero")
 wrecked = PackedStringArray("SHEPHERD: Thank you for your patience. Thank you for your pati—", "SAKURA: Is everybody... count them. Somebody count them, I can't.", "RENJI: Twenty-six.")
-song_kicks_in = 19.2
+song_kicks_in = 11.7
 boss_title = "THE SHEPHERD"
 boss_subtitle = "Archon collection unit"
 

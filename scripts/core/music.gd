@@ -41,12 +41,9 @@ const BORROWED := {
 	&"cinder_downworks": &"dock19_hold",
 	&"cinder_kiln_heights": &"ward7_rooftops",
 	&"cinder_gate_steps": &"ward7_oath_hall",
-	&"boss_shepherd": &"boss_clinic_director",
 	&"ward7_tailor": &"dock19_hold",
 	&"ward7_high_roof": &"ward7_rooftops",
-	&"boss_tailor": &"boss_relay_captain",
 	&"boss_suzu": &"boss_clinic_director",
-	&"boss_tam": &"ward7_oath_hall",
 	&"metro_hall": &"centre_underpass",
 	&"metro_tunnel": &"cinder_tunnel",
 	&"metro_nave": &"centre_ward_zero",
@@ -58,7 +55,6 @@ const BORROWED := {
 	&"centre_arcade": &"centre_heights",
 	&"centre_works_shop": &"centre_clinic",
 	&"centre_works": &"centre_ward_zero",
-	&"boss_ten": &"boss_clinic_director",
 }
 
 ## The track asked for last (empty when stopped). Set even when its file is
