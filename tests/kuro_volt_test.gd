@@ -152,18 +152,13 @@ func _test_crew() -> void:
 	check(Party.pair == [&"sakura", &"renji"], "and keeps its main hero")
 
 	print("A hero's own side mission")
-	var quest := QuestData.new()
-	quest.id = &"test_kuro_quest"
-	quest.ward = &"ward7"
-	quest.hero = &"kuro"
-	Party.quests[quest.id] = quest
+	var quest: QuestData = Party.quests[&"thirty_two"]
 	check(not Party.quest_offered(quest.id), "not offered while Kuro is at home")
 	check(Party.hero_quest(&"kuro", &"ward7") == quest and Party.hero_quest(&"volt", &"ward7") == null, "the map knows it's waiting for him")
 	Party.set_pair([&"volt", &"kuro"])
 	check(Party.quest_offered(quest.id), "offered when he comes back")
 	Party.cleared_missions.erase(&"ward7")
 	check(not Party.quest_offered(quest.id) and Party.hero_quest(&"kuro", &"ward7") == null, "but not before the ward's story is done")
-	Party.quests.erase(quest.id)
 
 
 ## Every move's hit frames have to fit inside its painted animation.

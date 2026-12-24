@@ -1420,6 +1420,9 @@ def build_doors3d(b, doors):
         if did == "stack_gate":
             stack_gate(b, cx, zf)
             continue
+        if did == "gate_stair":
+            gate_stair(b, cx, zf)
+            continue
         if did.endswith("_stair"):
             stair_head(b, cx, zf)
             continue
@@ -1554,6 +1557,28 @@ def stack_gate(b, cx, zf):
         b.cyl((cx + 7.0, 26.0, 4.0 + i * 9.0), 3.4 - i * 0.22, 9.0, "z", C["brick_dk"], 14, "tex_brick")
         b.cyl((cx + 7.0, 26.0, 8.4 + i * 9.0), 3.55 - i * 0.22, 0.5, "z", C["steel_dk"], 14)
     b.box(cx + 5.4, cx + 8.6, 22.9, 23.1, 51.0, 51.5, hexcol("ff4a3a"), "neon")
+
+
+def gate_stair(b, cx, zf):
+    """The foot of the long stair to the Kurogane gate: two stone posts between the
+    blocks, steps going up into the dark, and the light of a lamp a long way up."""
+    y = 2.4
+    stone, dark = hexcol("6a6874"), hexcol("3c3a46")
+    b.box(cx - 1.5, cx + 1.5, y - 0.06, y + 0.1, zf, zf + 4.1, C["black"], "lit", grime=0)
+    for i in range(9):  # drawn one behind the other: each step is higher and darker
+        k = 1.0 - i * 0.085
+        s = 1.42 - i * 0.055
+        b.box(cx - s, cx + s, y - 0.62 + i * 0.06, y - 0.5 + i * 0.06, zf, zf + 0.2 + i * 0.27, tuple(v * k for v in stone), "tex_slab")
+    for i, s in enumerate((0.62, 0.4, 0.2)):  # the lamp, at the top of all that
+        b.box(cx - s, cx + s, y - 0.09 - i * 0.01, y - 0.08 - i * 0.01, zf + 2.75 + i * 0.12, zf + 3.7 - i * 0.12,
+              tuple(v * (0.10 + 0.13 * i) for v in hexcol("ff9a50")), "neon")
+    for x in (cx - 1.75, cx + 1.75):
+        b.box(x - 0.3, x + 0.3, y - 0.75, y + 0.1, zf, zf + 3.5, dark, "tex_slab")
+        b.taper(x, y - 0.32, zf + 3.5, zf + 4.0, 0.76, 0.96, 0.2, 0.3, stone, "tex_slab")
+    b.box(cx - 1.75, cx - 0.1, y - 0.7, y - 0.64, zf + 1.0, zf + 1.05, hexcol("b8a888"))  # a rope across half of it
+    b.box(cx - 1.0, cx - 0.5, y - 0.74, y - 0.71, zf + 0.72, zf + 1.02, hexcol("d8d0c0"))
+    b.lamp(cx, y - 1.4, zf + 2.6, "ff9a50", 5.0, 1.1)
+    b.lamp(cx, y - 1.6, zf + 0.9, "8a9aff", 4.5, 0.9)
 
 
 def stair_head(b, cx, zf):

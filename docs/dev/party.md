@@ -51,6 +51,10 @@ set **Hero** on the quest to `sakura`, `kuro` or `volt`. That's all it takes:
 - the "Who goes?" cards say that something there is waiting for them;
 - once it has been started, anybody can carry it on.
 
+To keep a door shut without that hero, set **Needs Hero** on the `BuildingDoor`,
+and **Needs Hero Until** to the quest that opens it for everybody. The missions
+themselves are in [hero-missions.md](hero-missions.md).
+
 In code: `Party.quest_offered(quest_id)` and `Party.hero_quest(hero, ward)`.
 
 ## The four heroes

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"tailor_order_book"
+title = "The Order Book"
+location = "The Tailor's"
+category = "Accounts"
+body = "No. 32. Girl, 17. Walked in with the raid party, in a rig two sizes too big. The others only wore theirs; she rides hers. Can't be unpicked, only copied while she runs. First winter: runs nights. Fault in the left foot, a hop. Have told her. Second winter: hops louder. Spring: stopped of her own accord on the 9th. Rig ran on until the 14th. NOT FOR SALE. Last week: her feet stolen off the stand by a boy, about 15. No need to look for him. They will run him into the ground, and then I'll fetch them back."
+accent = Color(1, 0.84, 0.5, 1)

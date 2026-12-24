@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"suzus_bell"
+display_name = "Suzu's Bell"
+description = "A practice bell, worn thin on one side. She took the silk off it so that it would be heard."
+slot = 3
+icon_color = Color(0.72, 0.8, 1, 1)
+attack = 3
+max_hp = 20

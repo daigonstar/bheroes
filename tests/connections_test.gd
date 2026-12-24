@@ -50,6 +50,10 @@ func gather(root: Node, marks := {}) -> void:
 		for key: StringName in [&"mark_id", &"talk_mark", &"collectable_id"]:
 			if key in node and node.get(key) != &"":
 				marks[node.get(key)] = marks.get(node.get(key), 0) + 1
+		if node is StoryScene:  # "@mark id" in a cutscene
+			for line: String in node.lines:
+				if line.begins_with("@mark "):
+					marks[StringName(line.get_slice(" ", 1))] = marks.get(StringName(line.get_slice(" ", 1)), 0) + 1
 
 
 func check_stage(mission: MissionData) -> void:
@@ -72,6 +76,9 @@ func check_stage(mission: MissionData) -> void:
 		Party.mark(door.locked_until)
 	for door: BuildingDoor in doors:
 		var name := String(level.get_path_to(door))
+		if door.needs_hero != &"":  # a hero's own side mission
+			Party.join(door.needs_hero)
+			Party.set_pair([&"renji", door.needs_hero] as Array[StringName])
 		var dest := door.target_door()
 		if dest == null:
 			check(false, "%s leads nowhere" % name)
@@ -95,7 +102,8 @@ func check_stage(mission: MissionData) -> void:
 	check(true, "%d doors walked through" % doors.size())
 	for district: SideDistrict in get_tree().get_nodes_in_group(&"side_district"):
 		for area in district.parts(^"Stage/Areas"):
-			check(areas.has(area), "%s can be reached" % area.title)
+			if area.on_map:
+				check(areas.has(area), "%s can be reached" % area.title)
 
 	# Quests and collectables.
 	var marks := {}

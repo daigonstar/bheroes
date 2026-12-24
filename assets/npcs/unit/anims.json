@@ -1,0 +1,92 @@
+{
+ "id": "unit",
+ "source": "stand-in: Volt's sheets with the colour and the lights taken out (docs/hero_missions_art_prompts.md)",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 160,
+ "cell_h": 112,
+ "anchor_x": 80,
+ "anchor_y": 108,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     48,
+     77,
+     56,
+     32
+    ]
+   ]
+  },
+  "hang": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     48,
+     0,
+     48,
+     79,
+     56,
+     30
+    ]
+   ]
+  },
+  "kneel": {
+   "row": 2,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     96,
+     0,
+     58,
+     46,
+     51,
+     63
+    ]
+   ]
+  },
+  "back": {
+   "row": 3,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     154,
+     0,
+     50,
+     75,
+     55,
+     34
+    ]
+   ]
+  },
+  "head": {
+   "row": 4,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     204,
+     0,
+     28,
+     25,
+     62,
+     83
+    ]
+   ]
+  }
+ }
+}

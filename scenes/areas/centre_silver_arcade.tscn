@@ -182,6 +182,17 @@ target_path = NodePath("../../../../../Stage/Doors/ArcadeWindow")
 label = "OUT TO THE FOOTBRIDGE"
 style = "window"
 
+[node name="ShopDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(390, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../Works/Stage/Doors/ArcadeSide")
+label = "POLITE COMPANY"
+style = "door"
+locked_until = &"gn_asked"
+locked_label = "POLITE COMPANY. BY APPOINTMENT"
+needs_hero = &"volt"
+needs_hero_until = &"good_morning_nine"
+
 [node name="Ambushes" type="Node2D" parent="Stage"]
 
 [node name="GameAmbush" type="Node2D" parent="Stage/Ambushes"]

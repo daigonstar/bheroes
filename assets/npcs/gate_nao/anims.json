@@ -1,0 +1,108 @@
+{
+ "id": "gate_nao",
+ "source": "stand-in: centre_crowd_04's sheet, until gate_nao has its own (docs/hero_missions_art_prompts.md)",
+ "sheet": "../centre_crowd_04/sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     72,
+     47,
+     21
+    ],
+    [
+     26,
+     0,
+     26,
+     73,
+     47,
+     20
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     52,
+     0,
+     26,
+     73,
+     47,
+     20
+    ]
+   ]
+  },
+  "phone": {
+   "row": 2,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     78,
+     0,
+     32,
+     71,
+     44,
+     22
+    ]
+   ]
+  },
+  "walk": {
+   "row": 3,
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "boxes": [
+    [
+     110,
+     0,
+     32,
+     72,
+     44,
+     21
+    ],
+    [
+     142,
+     0,
+     32,
+     72,
+     44,
+     21
+    ],
+    [
+     174,
+     0,
+     32,
+     72,
+     44,
+     21
+    ],
+    [
+     206,
+     0,
+     32,
+     72,
+     44,
+     21
+    ]
+   ]
+  }
+ }
+}

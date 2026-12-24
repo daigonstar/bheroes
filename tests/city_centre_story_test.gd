@@ -196,7 +196,7 @@ func _side_quests() -> void:
 	check(Party.quests_done.has(&"centre_continue") and Party.owned.has(&"arcade_visor"), "Miki's quest can be finished")
 	await _hidden_places()
 	var quests := Party.quest_count(&"city_centre")
-	check(quests.x == quests.y and quests.y == 11, "all 11 side quests can be finished (%d of %d)" % [quests.x, quests.y])
+	check(quests == Vector2i(11, 12), "every side quest but Volt's own can be finished (%d of %d)" % [quests.x, quests.y])
 
 
 func _hidden_places() -> void:

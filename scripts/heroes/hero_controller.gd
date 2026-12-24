@@ -21,6 +21,8 @@ signal aegis_broken
 
 enum State { MOVE, ATTACK, HURT, KNOCKDOWN, DEAD, DASH, DODGE, GUARD, LEDGE, CLIMB, ACTION }
 
+## Edge of light on a hero who is past caring (fury).
+const FURY_RIM := Color(1.0, 0.16, 0.22, 1.0)
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 const COYOTE_TIME := 0.1
 const JUMP_BUFFER := 0.12
@@ -57,6 +59,17 @@ const EMBER_PER_PARRY := 20.0
 @export var can_switch := true
 ## On in a duel: if this hero falls, nobody tags in for them.
 var fights_alone := false
+## Past caring (Kuro against the last of the Tailor's styles, TailorFight): hits
+## count this many times over, and blows hurt but don't stop anybody. 1 is off.
+var fury := 1.0:
+	set(v):
+		if (v > 1.0) != (fury > 1.0):
+			var mat := sprite.material as ShaderMaterial
+			if v > 1.0:
+				_calm_rim = mat.get_shader_parameter(&"rim_color")
+			mat.set_shader_parameter(&"rim_color", FURY_RIM if v > 1.0 else _calm_rim)
+		fury = v
+var _calm_rim: Variant
 
 var input: HeroInput = LocalInput.new()
 var state := State.MOVE
@@ -766,7 +779,7 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 	for box in Combat.query(get_world_2d(), rect, Combat.LAYER_ENEMY_HURTBOX, exclude):
 		exclude.append(box)
 		var hit := move.make_hit(direction, self)
-		hit.damage += stats.attack
+		hit.damage = roundi((hit.damage + stats.attack) * fury)
 		var target := box.get_parent()
 		if move.from_behind > 0.0 and target and target.get("facing") == direction:
 			hit.damage = roundi(hit.damage * (1.0 + move.from_behind))
@@ -832,6 +845,9 @@ func take_hit(hit: HitInfo) -> bool:
 		velocity.y = minf(velocity.y, -220.0)
 		_enter(State.KNOCKDOWN)
 		_play(&"knockdown", true)
+	elif fury > 1.0:
+		Sfx.play(&"hero_hurt")
+		velocity.x *= 0.3
 	else:
 		Sfx.play(&"hero_hurt")
 		_hurt_time = hit.hitstun
@@ -1006,6 +1022,7 @@ func _update_flash(delta: float) -> void:
 		and int(_invulnerable * 20.0) % 2 == 0
 	(sprite.material as ShaderMaterial).set_shader_parameter(&"flash", _flash)
 	var smoke := state == State.DASH and hero.dash_smoke and _state_time < hero.dash_time
+	sprite.modulate = Color(1.5, 0.72, 0.72) if fury > 1.0 else Color.WHITE
 	sprite.modulate.a = 0.4 if blink else (0.55 if smoke else 1.0)
 
 

@@ -1,0 +1,108 @@
+{
+ "id": "gate_teo",
+ "source": "stand-in: centre_crowd_07's sheet, until gate_teo has its own (docs/hero_missions_art_prompts.md)",
+ "sheet": "../centre_crowd_07/sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     32,
+     72,
+     44,
+     21
+    ],
+    [
+     32,
+     0,
+     44,
+     72,
+     38,
+     21
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     76,
+     0,
+     36,
+     72,
+     42,
+     21
+    ]
+   ]
+  },
+  "phone": {
+   "row": 2,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     112,
+     0,
+     42,
+     71,
+     39,
+     22
+    ]
+   ]
+  },
+  "walk": {
+   "row": 3,
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "boxes": [
+    [
+     154,
+     0,
+     46,
+     69,
+     37,
+     24
+    ],
+    [
+     200,
+     0,
+     34,
+     71,
+     43,
+     22
+    ],
+    [
+     234,
+     0,
+     50,
+     70,
+     35,
+     23
+    ],
+    [
+     284,
+     0,
+     34,
+     71,
+     43,
+     22
+    ]
+   ]
+  }
+ }
+}

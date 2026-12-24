@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import X, Z, hexcol  # noqa: E402
-from build_city_centre import (BLUE, CYAN, DUSK, GOLD, PALE, PINK, SHADE, VIOLET, WHITE, door, door_x, floor,  # noqa: E402
+from build_city_centre import (CLEAN, BLUE, CYAN, DUSK, GOLD, PALE, PINK, SHADE, VIOLET, WHITE, door, door_x, floor,  # noqa: E402
                                glow_card, lasers, ledge, load_layout, open_window, place, save, slab)
 
 BACK = 4.0
@@ -60,7 +60,7 @@ def dress(b, layout):
         # Rows of machines, leaving the stairs, doors and prize counter clear.
         keep = [stairwells[f - 1] if f else (0, 0), stairwells[f] if f < 3 else (0, 0)]
         if f == 0:
-            keep += [(1.4, 5.2), (16.6, 19.4), (22.6, 26.4), (35.0, 38.6)]
+            keep += [(1.4, 5.2), (7.6, 12.0), (16.6, 19.4), (22.6, 26.4), (35.0, 38.6)]
         if f == 1:
             keep += [(13.0, 15.0)]
         if f == 2:
@@ -74,6 +74,14 @@ def dress(b, layout):
                 b.box(x - 0.5, x + 0.5, 1.75, 2.5, z, z + 1.6, SHADE, "tex_pale_stone")
             x += 1.75
             i += 1
+    # Polite Company: the shop with the androids in the window (Volt's side mission).
+    sx = door_x(doors["shop_door"], BACK - 0.1, WIDTH)
+    b.box(sx - 2.2, sx + 2.2, BACK - 0.09, BACK - 0.02, 0.0, 2.9, PALE, "tex_pale_stone")
+    for wx in (sx - 1.5, sx + 1.5):
+        b.box(wx - 0.55, wx + 0.55, BACK - 0.14, BACK - 0.09, 0.4, 2.3, (0.36, 0.44, 0.50), "neon")
+        b.box(wx - 0.6, wx + 0.6, BACK - 0.3, BACK - 0.09, 0.28, 0.4, CLEAN, "tex_pale_stone")
+    b.box(sx - 1.9, sx + 1.9, BACK - 0.16, BACK - 0.09, 2.62, 2.72, hexcol(WHITE), "neon")
+    door(b, "glass_doors", sx, 0.0, BACK - 0.1, WHITE)
     d = doors["street_door"]
     door(b, "glass_doors", door_x(d, BACK - 0.1, WIDTH), 0.0, BACK - 0.1, PINK)
     place(b, "capsule_machines", 36.8, 0.0, 1.7, col=(0.62, 0.62, 0.68))

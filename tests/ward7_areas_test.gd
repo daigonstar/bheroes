@@ -194,7 +194,7 @@ func _connected() -> void:
 	await _cold_store(stage)
 	await _oath_hall(stage, row)
 	var quests := Party.quest_count(&"ward7")
-	check(quests.x == quests.y and quests.y == 5, "all 5 side quests can be finished (%d of %d)" % [quests.x, quests.y])
+	check(quests == Vector2i(5, 6), "every side quest but Kuro's own can be finished (%d of %d)" % [quests.x, quests.y])
 	for node in stage.find_children("*", "KeepsakePickup", true, false):
 		if not node.is_queued_for_deletion():
 			Party.mark(node.collectable_id)

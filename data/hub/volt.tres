@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -27,6 +27,20 @@ after = &"city_centre"
 first = PackedStringArray("Volt: A woman on the news called me 'the machine'. That is correct. I did not like it. Can both be true?", "Renji: Yeah.", "Volt: One student has watched our pictures nine times. I am not supposed to have favourites. I have a favourite.")
 lines = PackedStringArray("Volt: Subaru threw a ladle at the television on our behalf. I have hung the ladle up where I can see it.")
 
+[sub_resource type="Resource" id="nine"]
+script = ExtResource("2")
+after = &"good_morning_nine"
+first = PackedStringArray("Volt: Edda says good morning to me every day. I say it back. I am told that it used to be my favourite thing.", "Renji: Do you like it now?", "Volt: I do not know yet. I have only had it four times.")
+lines = PackedStringArray("Volt: Edda has asked if I would like my old thumb corrected. I said no. It is how I knew.")
+quiet = true
+
+[sub_resource type="Resource" id="nine_first"]
+script = ExtResource("2")
+after = &"hub_edda_good_morning_nine"
+id = &"said_first"
+first = PackedStringArray("Volt: Good morning, Edda.", "Edda: Oh! ...You said it first.", "Volt: You were late. I noticed that I was waiting for it.")
+lines = PackedStringArray("Volt: I say it first on most days now. It is not a competition. I am ahead.")
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])
+talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("nine"), SubResource("nine_first")])

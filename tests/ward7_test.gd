@@ -95,7 +95,7 @@ func _run() -> void:
 	check(level.boss is RelayCaptainFight, "the stage finds its own boss")
 	check(hero.is_on_floor() and absf(hero.global_position.y) < 1.0, "hero starts on the first roof")
 	check(level.items_total == 4, "4 pieces of gear counted (%d)" % level.items_total)
-	check(level.lore_total == 15, "15 lore entries placed (%d)" % level.lore_total)
+	check(level.lore_total == 16, "16 lore entries placed (%d)" % level.lore_total)
 	for node in level.get_node("Stage/Lore").get_children():
 		check(Party.lore_items.has(node.lore_id), "lore entry '%s' exists" % node.lore_id)
 	for node in level.get_node("Items").get_children():
@@ -225,7 +225,7 @@ func _run() -> void:
 	input.axis = 0.0
 	await frames(5)
 	check(level.mission_cleared and level.clear_panel.visible, "reaching the relay clears the mission")
-	check("RELAY DARK" in level.clear_label.text and "Lore found  0 / 15" in level.clear_label.text, "the clear panel counts this stage")
+	check("RELAY DARK" in level.clear_label.text and "Lore found  0 / 16" in level.clear_label.text, "the clear panel counts this stage")
 
 	check(level.get_children().any(func(n: Node) -> bool: return n is SafehouseTravel), "a cleared Ward-7 offers the way back to the safehouse")
 
