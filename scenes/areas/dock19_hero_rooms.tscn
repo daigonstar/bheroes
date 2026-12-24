@@ -57,12 +57,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "bonded_ceiling"
 
-[node name="BondedShelf1" type="StaticBody2D" parent="Level"]
+[node name="BondedCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(300, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "bonded_shelf"
+size = Vector2(100, 54)
+kind = "bonded_crate"
 
 [node name="BondedShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(450, -108)
@@ -132,12 +131,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "container_ceiling"
 
-[node name="ContainerShelf1" type="StaticBody2D" parent="Level"]
+[node name="ContainerCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(1500, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "container_shelf"
+size = Vector2(100, 54)
+kind = "container_crate"
 
 [node name="ContainerShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(1650, -108)

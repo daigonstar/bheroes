@@ -140,12 +140,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "lockup_ceiling"
 
-[node name="LockupShelf1" type="StaticBody2D" parent="Level"]
+[node name="LockupCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(1500, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "lockup_shelf"
+size = Vector2(100, 54)
+kind = "lockup_crate"
 
 [node name="LockupShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(1650, -108)
@@ -215,12 +214,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "signal_ceiling"
 
-[node name="SignalShelf1" type="StaticBody2D" parent="Level"]
+[node name="SignalCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(2700, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "signal_shelf"
+size = Vector2(100, 54)
+kind = "signal_crate"
 
 [node name="SignalShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(2850, -108)
@@ -266,3 +264,4 @@ item_id = &"green_lamp"
 script = ExtResource("set")
 light_energy_scale = 0.85
 own_textures = "res://assets/textures/cinder_ward"
+more_textures = PackedStringArray("res://assets/textures/dock19")

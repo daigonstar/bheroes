@@ -219,7 +219,7 @@ func _run() -> void:
 			hero.global_position = find.global_position
 			hero.velocity = Vector2.ZERO
 			await frames(4)
-	check(Party.collectable_count(&"cinder_ward") == Vector2i(6, 16), "all six postcards found")
+	check(Party.collectable_count(&"cinder_ward") == Vector2i(6, 18), "all six postcards found")
 	giver("WickQuest").use()
 	check(Party.quests_done.has(&"bottle_post") and Party.owned.has(&"harbour_glass"), "Wick hands over the letters")
 	for id: StringName in [&"post_12", &"post_23", &"post_31"]:

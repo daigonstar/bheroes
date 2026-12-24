@@ -27,6 +27,8 @@ extends BuildingDoor
 const WAY := Vector2(48, 78)
 
 var _picture: Node2D
+## The lamp and the lasers, which the night doesn't dim.
+var _glow: Node2D
 var _hurtbox: Hurtbox
 ## 0 shut, 1 open: the seal goes away over half a second.
 var _gone := 0.0
@@ -42,6 +44,12 @@ func _ready() -> void:
 	_picture.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_picture.draw.connect(_draw_picture)
 	add_child(_picture)
+	_glow = Node2D.new()
+	var bright := CanvasItemMaterial.new()
+	bright.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_glow.material = bright
+	_glow.draw.connect(_draw_glow)
+	_picture.add_child(_glow)
 	if Engine.is_editor_hint():
 		return
 	if HeroGateData.find(gate_id) == null:
@@ -73,6 +81,7 @@ func _process(delta: float) -> void:
 	var here := get_viewport().get_camera_2d()
 	if here and absf(here.get_screen_center_position().x - global_position.x) < 500.0:
 		_picture.queue_redraw()
+		_glow.queue_redraw()
 
 
 func needs() -> StringName:
@@ -160,6 +169,13 @@ func _draw_picture() -> void:
 		on.draw_texture_rect_region(door_picture, Rect2(-wide / 2.0, -WAY.y, wide, WAY.y),
 			Rect2(Vector2((from.x - take.x) / 2.0, 0), take), Color(0.7, 0.68, 0.76))
 	_draw_seal(on, way)
+
+
+func _draw_glow() -> void:
+	var on := _glow
+	var dark := Color(0.07, 0.06, 0.1)
+	if seal == "lasers":
+		_draw_lasers(on, Rect2(Vector2(-WAY.x / 2.0, -WAY.y), WAY))
 	# The lamp over the door: the seal's colour while shut, brighter if someone
 	# in the crew could open it now, green once it's open.
 	var lamp := _seal_color()
@@ -177,16 +193,6 @@ func _draw_seal(on: Node2D, way: Rect2) -> void:
 	var left := 1.0 - _gone
 	var c := _seal_color()
 	match seal:
-		"lasers":
-			for i in 7:
-				var y := way.position.y + 8.0 + i * 10.5
-				for x in [way.position.x - 2.0, way.end.x - 2.0]:
-					on.draw_rect(Rect2(x, y - 2, 4, 4), Color(0.4, 0.14, 0.18))
-				if left > 0.0 and (_gone == 0.0 or int(_t * 30.0 + i) % 2 == 0):
-					var a := left * (0.85 + 0.15 * sin(_t * 40.0 + i))
-					on.draw_line(Vector2(way.position.x, y), Vector2(way.end.x, y), Color(c, 0.3 * a), 5.0)
-					on.draw_line(Vector2(way.position.x, y), Vector2(way.end.x, y), Color(c, a), 2.0)
-					on.draw_line(Vector2(way.position.x, y), Vector2(way.end.x, y), Color(1, 0.9, 0.85, a), 1.0)
 		"grate":
 			# Slides up into the frame when it opens.
 			var bottom := way.position.y + way.size.y * left
@@ -228,3 +234,17 @@ func _draw_seal(on: Node2D, way: Rect2) -> void:
 				on.draw_rect(Rect2(way.position.x, way.position.y + y + 1, way.size.x, 1), Color(0.18, 0.16, 0.24))
 				y -= 6.0
 			on.draw_rect(Rect2(way.position.x, way.position.y + h - 3, way.size.x, 3), c.darkened(0.35))
+
+
+func _draw_lasers(on: Node2D, way: Rect2) -> void:
+	var left := 1.0 - _gone
+	var c := _seal_color()
+	for i in 7:
+		var y := way.position.y + 8.0 + i * 10.5
+		for x: float in [way.position.x - 2.0, way.end.x - 2.0]:
+			on.draw_rect(Rect2(x, y - 2, 4, 4), Color(0.4, 0.14, 0.18))
+		if left > 0.0 and (_gone == 0.0 or int(_t * 30.0 + i) % 2 == 0):
+			var a := left * (0.85 + 0.15 * sin(_t * 40.0 + i))
+			on.draw_line(Vector2(way.position.x, y), Vector2(way.end.x, y), Color(c, 0.3 * a), 5.0)
+			on.draw_line(Vector2(way.position.x, y), Vector2(way.end.x, y), Color(c, a), 2.0)
+			on.draw_line(Vector2(way.position.x, y), Vector2(way.end.x, y), Color(1, 0.9, 0.85, a), 1.0)

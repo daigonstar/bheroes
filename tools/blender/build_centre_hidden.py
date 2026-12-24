@@ -297,10 +297,7 @@ def night_market(b, layout):
         b.lamp(x, -0.4, up + 2.2, (PINK, VIOLET)[i % 2], 6.0, 1.0)
     for piece, x, z, col in (("blade_ramen", 15.4, 1.6, WARM), ("blade_bar", 23.6, up + 0.6, PINK), ("blade_books", 40.8, up + 0.4, GOLD)):
         glow_card(b, piece, x, z, back - 0.4, col, 4.5, 0.9)
-    # The vault nobody here has ever opened.
-    b.box(49.0, 51.0, back - 0.5, back - 0.1, 0.0, 3.2, CLEAN, "tex_metal")
-    for k in range(6):
-        b.box(48.9, 51.1, back - 0.56, back - 0.52, 0.3 + k * 0.5, 0.36 + k * 0.5, hexcol("ff4a58"), "neon")
+    # The vault nobody here has ever opened: a HeroDoor in the scene draws it.
     b.lamp(50.0, back - 1.6, 1.6, "ff4a58", 4.0, 0.9)
     doors(b, layout, "door_service", back - 0.35, 2200.0, WARM)
 
@@ -435,11 +432,7 @@ def buried_river(b, layout):
         b.box(x - 1.2, x + 1.2, 0.6, 2.4, top - 0.1, top - 0.04, hexcol(WHITE), "neon")
         b.lamp(x, 0.6, top - 2.6, WHITE, 9.0, 1.4)
     place(b, "crates", 9.0, 0.0, 1.6, col=CARD)
-    # A door welded twice, and the grate where the river leaves.
-    b.box(47.7, 50.3, 2.3, 2.7, 0.0, 3.4, CLEAN, "tex_metal")
-    b.box(47.9, 50.1, 2.24, 2.3, 0.1, 3.2, (0.34, 0.28, 0.26), "tex_plate")
-    for z in (0.8, 1.7, 2.6):
-        b.box(47.9, 50.1, 2.2, 2.24, z, z + 0.09, hexcol("ff9a50"), "neon")
+    # The grate where the river leaves. (The welded door is a HeroDoor in the scene.)
     x = exits(layout)["aqueduct"][0]
     b.box(x - 1.3, x + 1.3, 2.4, 2.6, 0.0, 3.4, (0.02, 0.03, 0.05), "neon")
     for k in range(7):

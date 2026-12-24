@@ -56,12 +56,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "rack_ceiling"
 
-[node name="RackShelf1" type="StaticBody2D" parent="Level"]
+[node name="RackCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(300, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "rack_shelf"
+size = Vector2(100, 54)
+kind = "rack_crate"
 
 [node name="RackShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(450, -108)

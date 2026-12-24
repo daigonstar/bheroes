@@ -57,12 +57,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "vault_ceiling"
 
-[node name="VaultShelf1" type="StaticBody2D" parent="Level"]
+[node name="VaultCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(300, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "vault_shelf"
+size = Vector2(100, 54)
+kind = "vault_crate"
 
 [node name="VaultShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(450, -108)
@@ -132,12 +131,11 @@ script = ExtResource("solid")
 size = Vector2(800, 140)
 kind = "pumphouse_ceiling"
 
-[node name="PumphouseShelf1" type="StaticBody2D" parent="Level"]
+[node name="PumphouseCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(1500, -54)
 script = ExtResource("solid")
-size = Vector2(120, 8)
-one_way = true
-kind = "pumphouse_shelf"
+size = Vector2(100, 54)
+kind = "pumphouse_crate"
 
 [node name="PumphouseShelf2" type="StaticBody2D" parent="Level"]
 position = Vector2(1650, -108)

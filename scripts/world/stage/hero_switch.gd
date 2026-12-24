@@ -17,6 +17,10 @@ var _flash := 0.0
 
 func _ready() -> void:
 	z_index = 2
+	# Lit from behind, so the night doesn't dim it: it has to be seen from the street.
+	var bright := CanvasItemMaterial.new()
+	bright.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = bright
 	if Engine.is_editor_hint():
 		return
 	var box := Hurtbox.new()
@@ -60,8 +64,8 @@ func _draw() -> void:
 	var dark := Color(0.07, 0.06, 0.1)
 	var c := Color(0.45, 1.0, 0.6) if used() else Color(1.0, 0.49, 0.71)
 	draw_rect(Rect2(-SIZE / 2.0, SIZE), dark)
-	draw_rect(Rect2(-SIZE / 2.0, SIZE).grow(-1), Color(0.34, 0.32, 0.4))
-	draw_rect(Rect2(-SIZE / 2.0 + Vector2(1, 1), Vector2(SIZE.x - 2, 1)), Color(0.58, 0.55, 0.66))
+	draw_rect(Rect2(-SIZE / 2.0, SIZE).grow(-1), Color(0.24, 0.22, 0.3))
+	draw_rect(Rect2(-SIZE / 2.0 + Vector2(1, 1), Vector2(SIZE.x - 2, 1)), Color(0.42, 0.4, 0.5))
 	for p: Vector2 in [Vector2(-10, -12), Vector2(8, -12), Vector2(-10, 10), Vector2(8, 10)]:
 		draw_rect(Rect2(p, Vector2(2, 2)), dark)
 	# A crescent cut into the plate, lit from behind.
