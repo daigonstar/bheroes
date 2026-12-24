@@ -56,7 +56,7 @@ func prompt_y() -> float:
 
 func _use() -> void:
 	Party.mark(talk_mark)
-	StoryCaption.hush(get_tree())
+	StoryCaption.hush(get_tree(), true)
 	if Party.quests_done.has(quest_id):
 		_say(after)
 	elif not Party.quests_active.has(quest_id):
@@ -73,7 +73,7 @@ func _use() -> void:
 
 
 func _say(lines: PackedStringArray) -> void:
-	StoryCaption.say(get_tree(), lines)
+	StoryCaption.say(get_tree(), StoryCaption.for_crew(lines))
 
 
 func _wake() -> void:
