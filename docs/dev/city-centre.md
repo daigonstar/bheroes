@@ -92,6 +92,23 @@ picture is the same size, so any of them fits any screen.
 After the broadcast the mark `centre_broadcast` is left. From then on the
 screens show the crew's faces and the crowd turns to stare.
 
+## The end of the demo
+
+The broadcast is where the demo ends. Once the crew have said their last lines,
+the mission is finished, the game saves, and a thank-you screen offers the way
+back to the bunker or the title screen. After that everything stays open: the
+wards, side quests and secrets, this ward included. It shows once per save.
+
+- **Change the words:** open `scenes/ui/demo_end.tscn` and edit the labels.
+- **Take it out** when the next chapter is ready: select the root of
+  `scenes/levels/city_centre.tscn` and clear **Demo End**. The mission then ends
+  at the relay past the broadcast room, as in the other wards.
+- **Anything that should open after the demo** can wait for the mission
+  `city_centre` to be cleared. There's no separate mark for it.
+
+If the game is closed halfway through the broadcast, Continue leads back to the
+ward and the footage can be sent again.
+
 ## Side quests
 
 | Side quest | Who, where | What it takes | Reward |

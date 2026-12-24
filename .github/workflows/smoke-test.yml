@@ -77,6 +77,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_map_test.tscn
       - name: Playthrough test (a new game through the first ward and back, and an old save)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/playthrough_test.tscn
+      - name: Demo end test (the thank-you screen, saves, and carrying on)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/demo_end_test.tscn
       - name: Run boss entrances test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_entrances_test.tscn
       - name: Run flooded metro areas test
