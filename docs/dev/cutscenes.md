@@ -1,0 +1,99 @@
+# Dialogue and cutscenes
+
+Two nodes do nearly all the talking, and both are edited in the Inspector:
+
+| Node | What it does |
+|---|---|
+| `StoryBeat` | People talk while you keep playing. For banter. |
+| `StoryScene` | The game stops and a cutscene plays, with film bars and actors. For big moments. |
+
+Before writing a line, read [how everyone talks](../story/voices.md).
+
+## Lines
+
+A line is `NAME: what they say`. On the radio it's `NAME (COMM): what they say`,
+which gives a crackle and a cyan picture. A line has to fit two lines of the
+box (about 130 letters). `story_test` finds any that don't.
+
+**People who haven't joined can't talk.** In banter and quests a line from
+Sakura, Kuro or Volt is left out until they are in the crew. Give somebody else
+a line for that after a bar:
+
+```
+SAKURA: Is that a garden? On a roof? | RENJI: Somebody's growing tomatoes.
+```
+
+Cinder Ward can be played before Sakura joins, so check that her talks still
+make sense without her.
+
+## Banter: StoryBeat
+
+1. Open the stage, duplicate a node under `Stage/Story` (Ctrl+D) and drag it to
+   where the talk should start, on the floor.
+2. Rename it. The name is how the game remembers that it's been heard, so don't
+   rename it after a release.
+3. Edit **Lines**.
+
+It waits until a fight is over, and is heard once per game. Everything said is in the pause
+menu under **Comms Log**. Useful settings:
+
+- **Return Visit**: only after the mission is finished.
+- **Needs Mark**: only once something has happened, like `volt_joined` or
+  `dock19_manifest`.
+- **X Range**: for places you can walk into from both ends.
+
+## Cutscenes: StoryScene
+
+A `StoryScene` is one list. Lines are said in order, and entries that start
+with `@` are stage directions. Positions are pixels from the node: right and
+down are plus, left and up are minus, and 40 is one metre.
+
+| Direction | What happens |
+|---|---|
+| `@cast KURO kuro 300 -40` | puts somebody on stage: name, sheet folder, x, y. Add an animation and `left` if you like |
+| `@walk KURO 120 80` | walks to x at a speed. Under 90 walks if the sheet has a walk, otherwise runs |
+| `@act KURO victory` | plays an animation from the sheet |
+| `@face KURO left` | turns round |
+| `@drop KURO 300 -40` | falls in from above |
+| `@leap KURO 480 -300 0.8` | jumps to a place, in seconds |
+| `@fly VOLT 380 -120 0.7` | moves through the air in a straight line |
+| `@gone KURO` | leaves in a puff of smoke |
+| `@hide hero` / `@hero 130` | the real hero disappears / comes back at x |
+| `@camera 240 0 4` / `@camera hero` | moves there in 4 seconds (0 is a cut) / goes back |
+| `@fade out 0.5` / `@fade in 0.5` | to black and back |
+| `@wait 0.8` | a pause |
+| `@clear 900` | hides enemies that near until the scene ends |
+| `@shake 3 0.4`, `@sound van_crash`, `@music hub` | what it says |
+| `@mark kuro_joined`, `@join sakura` | remembers something / adds a hero to the party |
+| `@cue beam` | tells the fight that plays the scene to do its part |
+
+Add `+` to carry on without waiting: `@camera+ 240 0 6` moves the camera while
+people talk.
+
+If the player skips, marks, joins, cues, music and where the hero ends up still
+happen.
+
+**Use actors, not the hero.** Start with `@hide hero` and `@cast RENJI renji 0`,
+and end with `@hero 0` and `@camera hero`. The player may be Sakura when the
+scene starts, and this way both of them are in the picture.
+
+Settings: **Mark Id** (needed, so that it plays once), **Opening** (for the spot
+where a stage begins: the picture starts black), **Freeze** (fighters stand
+still), **By Hand** (a script plays it), **Needs Marks**, **After Clear**.
+
+Good ones to copy: `Opening` in Cinder Ward, `LedgeTalk` in Ward-7,
+`scenes/story/volt_joins.tscn` (played by the boss fight).
+
+### See it without playing
+
+```
+godot --path . --script res://tools/godot/capture_story.gd -- out res://scenes/levels/ward7.tscn LedgeTalk sakura_joined
+```
+
+saves a picture of every line in the folder `out`.
+
+## Faces
+
+Faces are cut from each character's sprite sheet. For a drawn one, save it as
+`assets/ui/portraits_talk/<name>.png` (square, 100x100 or larger, lower case, such as
+`renji.png`) and it's used instead. No code to change.
