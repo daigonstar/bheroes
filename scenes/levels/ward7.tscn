@@ -862,7 +862,7 @@ mark_id = &"tw_lio"
 after_clear = true
 any_pair = true
 needs_marks = Array[StringName]([&"tw_asked"])
-lines = PackedStringArray("@clear 900", "@camera 70 -60 1.0", "LIO: Don't lean on that, it's wet.", "KURO: You wrote this.", "LIO: My cousin's faster than a train now. He's fifteen. He'd never been in a fight, he used to be scared of our stairs.", "LIO: I shouted at him last night. Tam, Tam, it's me. He looked right at me, and then his feet went.", "KURO: Who gave him the feet?", "LIO: There's a tailor. Under the slaughterhouse roof, there's a hatch with a thimble on it. He only went so we could eat.", "KURO: How does he run? Show me.", "LIO: I can't, nobody can. It's like... there's a little hop in it. Like he's happy.", "@wait 1.4", "KURO: Go home. Leave the door open for him.", "@camera hero")
+lines = PackedStringArray("@clear 900", "@camera 70 -60 1.0", "LIO: Don't lean on that, it's wet.", "KURO: You wrote this.", "LIO: My cousin's faster than a train now. He's fifteen. He'd never been in a fight, he used to be scared of our stairs.", "LIO: I shouted at him last night. Tam, Tam, it's me. He looked right at me, and then his feet went.", "KURO: Who gave him the feet?", "LIO: Nobody. He nicked them. There's a tailor under the slaughterhouse roof, there's a hatch with a thimble on it.", "LIO: He was going to sell them so we could eat. He only put them on to see if they worked.", "KURO: How does he run? Show me.", "LIO: I can't, nobody can. It's like... there's a little hop in it. Like he's happy.", "@wait 1.4", "KURO: Go home. Leave the door open for him.", "@camera hero")
 
 [node name="TamRunsPast" type="Node2D" parent="Stage/Story"]
 position = Vector2(1080, -28)

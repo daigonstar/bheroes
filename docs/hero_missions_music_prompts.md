@@ -1,11 +1,12 @@
 # Boss songs for the hero side missions (Suno and Google)
 
-Four boss songs with lyrics, in the same style as "Embers of Cinder Ward" and "Blossoms in the Ash". The missions are in [dev/hero-missions.md](dev/hero-missions.md). Their quieter tracks are in [hero_missions_art_prompts.md](hero_missions_art_prompts.md).
+Five boss songs with lyrics, in the same style as "Embers of Cinder Ward" and "Blossoms in the Ash". The missions are in [dev/hero-missions.md](dev/hero-missions.md). Their quieter tracks are in [hero_missions_art_prompts.md](hero_missions_art_prompts.md).
 
 | File name | Song | Plays in | Speed | Key |
 |---|---|---|---|---|
 | `boss_shepherd` | Twenty-Six | Sakura's mission, the Shepherd | 158 BPM | D minor |
 | `boss_tailor` | Made to Measure | Kuro's mission, the Tailor | 150 BPM, 6/8 | C minor |
+| `boss_suzu` | Two Winters | Kuro's mission, the end of the Tailor's fight | 184 BPM | C minor |
 | `boss_tam` | From the Bow | Kuro's mission, Tam | 172 BPM | D minor |
 | `boss_ten` | Good Morning, Ten | Volt's mission, Ten | 164 BPM | C sharp minor |
 
@@ -17,7 +18,7 @@ The speeds and keys are my suggestion.
 2. **Google (Lyria):** paste the Google prompt, then the lyrics under it.
 3. Save the song under the file name in the table (`.ogg` is best, `.mp3` and `.wav` work) in `assets/music/`. The game plays it with no code to change. Until then these fights borrow other songs.
 
-**Pick the version that gets going fastest.** With test bots, the Shepherd lasts about 105 seconds, the Tailor about 90, Ten about two minutes and Tam only about 35. The first chorus should land inside 45 seconds, and Tam's should be the very first thing you hear.
+**Pick the version that gets going fastest.** With test bots, the Shepherd lasts about 105 seconds, the Tailor about 50 before Suzu's part and 30 in it, Ten about two minutes and Tam only about 35. The first chorus should land inside 45 seconds, and in Two Winters and Tam's it should be the very first thing you hear.
 
 If a version comes out too electronic, put `electric guitars, real drums, live band` at the very start of Styles.
 
@@ -171,12 +172,12 @@ It says that the gate stays shut and never why, so the later story about her fam
 
 ## `boss_tailor`: "Made to Measure", the Tailor, under the slaughterhouse
 
-A thrash waltz, counted in three because there are three people being worn. The Tailor croons and then screams. Kuro has the chorus, low and clean.
+A thrash waltz, counted in three because there are three people being worn. The Tailor croons and then screams. Kuro has the chorus, and it is **cold**: these three trained Kuro, and that is all they did. It stops dead when Suzu comes out, and [the next song](#boss_suzu-two-winters-the-tailor-wearing-suzu) takes over.
 
 **Suno, Styles box**
 
 ```text
-guitar-driven cyberpunk metalcore waltz with vocals, live band, down-tuned electric guitars, Japanese instruments, character-action boss battle anthem, 6/8 time, 150 BPM, C minor. Male singer one: a charming, well-mannered shopkeeper's croon that snaps into gleeful, vicious harsh screams. Male singer two: low, controlled, grieving clean voice that opens into a huge soaring chorus. Gang shouts counting numbers. Twin drop-C guitars carry everything: swinging, lurching waltz-time chugs, sudden stops, scissor-sharp pick scrapes, a harmonised lead hook. Koto and shamisen play the shop's neat little waltz tune, then the guitars play it back distorted. Three changing sections: stomping and huge, fast and thin, almost silent and then sudden. One crushing breakdown. Vocals and guitars loudest, punchy organic mix, only a faint synth pad far in the background
+guitar-driven cyberpunk metalcore waltz with vocals, live band, down-tuned electric guitars, Japanese instruments, character-action boss battle anthem, 6/8 time, 150 BPM, C minor. Male singer one: a charming, well-mannered shopkeeper's croon that snaps into gleeful, vicious harsh screams. Male singer two: low, controlled, ice-cold clean voice that opens into a huge soaring chorus. Gang shouts counting numbers. Twin drop-C guitars carry everything: swinging, lurching waltz-time chugs, sudden stops, scissor-sharp pick scrapes, a harmonised lead hook. Koto and shamisen play the shop's neat little waltz tune, then the guitars play it back distorted. Three changing sections: stomping and huge, fast and thin, almost silent and then sudden. One crushing breakdown. Vocals and guitars loudest, punchy organic mix, only a faint synth pad far in the background
 ```
 
 **Suno, Exclude styles**
@@ -215,10 +216,10 @@ I KEEP VERY GOOD BOOKS!
 [Chorus]
 [Huge soaring clean male vocals, harmonised lead guitar]
 Take it off! That is my uncle's stand!
-Take it off! That is my family's hand!
+Take it off! That is my master's hand!
 You can sew every step that the dead ever knew,
-But they never once danced for a cutter like you!
-Take it off! I have known it all my life!
+And I feel not a thing, for the coat or for you!
+Take it off! I was taught it all my life!
 Every thread that you pulled, I will cut with the knife!
 
 [Post-Chorus]
@@ -244,15 +245,15 @@ SHALL WE TRY THE NEXT ONE?
 [Chorus]
 [Huge soaring clean male vocals, harmonised lead guitar]
 Take it off! That is my auntie's stand!
-Take it off! That is my family's hand!
+Take it off! That is my master's hand!
 You can sew every step that the dead ever knew,
-But they never once danced for a cutter like you!
-Take it off! I have known it all my life!
+And I feel not a thing, for the coat or for you!
+Take it off! I was taught it all my life!
 Every thread that you pulled, I will cut with the knife!
 
 [Bridge]
 [Koto alone, one breath, low clean vocal very close]
-She was old, and so quick, and she let me win twice...
+If you cry, little one, you are easy to find...
 [Silence]
 [Whispered croon]
 Behind you.
@@ -264,10 +265,10 @@ BEHIND YOU!
 CUT!
 THE!
 CLOTH!
-WHO'S LEFT? WHO'S LEFT?
-NOBODY MOVES LIKE THAT!
+NOT A TEAR! NOT A TEAR!
+WHAT ARE YOU MADE OF?
 [Low clean voice, spoken, alone]
-I do.
+What they made.
 
 [Solo]
 [Shredding lead guitar duels shamisen in waltz time]
@@ -277,24 +278,24 @@ I do.
 Take it off! Let the old ones stand!
 (LET THEM STAND!)
 Take it off! Put the thread out of your hand!
-Every step that you stole, I have carried it too,
-And they walk when I walk, and they are coming for you!
-(COMING FOR YOU!)
-Take it off! I have known it all my life!
+They were cold, they were hard, and they taught me it too,
+And there's nothing in here you can get a hand through!
+(GET A HAND THROUGH!)
+Take it off! I was taught it all my life!
 There is nobody left in your shop but the knife!
 
 [Outro]
 [The neat little waltz, slower, falling apart]
 (One... two... three...)
-[Charming croon, fading breath]
-Thirty-two. I keep very good books.
-[Shop bell, sudden stop]
+[Charming croon, smiling]
+There is one more. I don't show people her...
+[Three soft footsteps and a small hop. Sudden silence]
 ```
 
 **Google**
 
 ```text
-Guitar-driven cyberpunk metalcore in waltz time with vocals, played by a live band with koto and shamisen: a boss battle anthem in a tailor's workshop under a slaughterhouse. 6/8 time, 150 BPM, in C minor. One male singer is a charming, well-mannered shopkeeper who croons and then snaps into gleeful harsh screams; the other has a low, controlled, grieving clean voice that opens into a huge soaring chorus. Gang shouts count numbers. Twin down-tuned electric guitars carry everything: swinging, lurching waltz-time chugs, sudden stops, scissor-sharp pick scrapes and a harmonised lead hook. Koto and shamisen play a neat little waltz tune that the guitars play back distorted. One crushing breakdown.
+Guitar-driven cyberpunk metalcore in waltz time with vocals, played by a live band with koto and shamisen: a boss battle anthem in a tailor's workshop under a slaughterhouse. 6/8 time, 150 BPM, in C minor. One male singer is a charming, well-mannered shopkeeper who croons and then snaps into gleeful harsh screams; the other has a low, controlled, ice-cold clean voice that opens into a huge soaring chorus. Gang shouts count numbers. Twin down-tuned electric guitars carry everything: swinging, lurching waltz-time chugs, sudden stops, scissor-sharp pick scrapes and a harmonised lead hook. Koto and shamisen play a neat little waltz tune that the guitars play back distorted. One crushing breakdown.
 The vocals and electric guitars are the loudest parts. Synths only as a faint background pad, no synth lead, no arpeggios. Full-length song, no fade out.
 
 Lyrics:
@@ -305,14 +306,147 @@ Lyrics:
 
 | Line | In the game |
 |---|---|
-| "Do wipe your feet", "I keep very good books", "nobody will ever move like that again" | the Tailor's own lines |
+| "Do wipe your feet", "I keep very good books" | the Tailor's own lines |
 | Thirty-one against thirty-two | the argument they have before the fight |
-| Shoulder, silk and wrists, behind you | the three people worn in the fight, in order: Genzo, Ise and Haru |
-| "She put out the lamps" | Kuro on Ise |
-| "She let me win twice" | Kuro on Haru |
-| "I do." | Kuro's answer when the third one breaks |
+| Shoulder, silk and wrists, behind you | the first three worn in the fight, in order: Genzo, Ise and Haru |
+| Easy to find | Kuro on Haru: a child who cries is a child who can be found |
+| Not a tear | the Tailor, disappointed, each time Kuro feels nothing |
+| There is one more | what the Tailor says before Suzu comes out |
+| "What they made." | why Kuro is cold |
 
-It argues about the number and never says who the thirty-second is. The box by the lift does that.
+It argues about the number and never says who the thirty-second is. The fight stops for that.
+
+## `boss_suzu`: "Two Winters", the Tailor, wearing Suzu
+
+The moment Kuro loses it. The fight has been silent for a minute, through the memory and what the Tailor says next, and then this **starts at full volume with no intro at all**. It is the only time Kuro ever screams. The bell in it is hers. This part lasts 25 to 40 seconds, so the best of it has to be at the front.
+
+**Suno, Styles box**
+
+```text
+extremely heavy guitar-driven metalcore with vocals, live band, down-tuned electric guitars, Japanese instruments, enraged and heartbroken character-action boss battle anthem, 184 BPM, C minor. Starts instantly at full force with a raw scream, no intro. Lead male voice: raw, throat-tearing screams of grief that break into a huge desperate clean chorus. Young woman's clear light voice, half-sung, almost cheerful, only in the gaps. No gang shouts, he is alone. Drop-A guitars carry everything: relentless blast-beat tremolo riffs, savage chugs that skip one beat at the end of each phrase, a crying lead melody. Taiko under the drums. One small brass bell rings alone whenever the band stops. A breakdown that keeps going after it should have ended. Vocals and guitars loudest, punchy raw organic mix, only a faint synth pad far in the background
+```
+
+**Suno, Exclude styles**
+
+```text
+synth lead, synthwave, EDM, arpeggiator, techno, dubstep, trap, rap, pop, fade out
+```
+
+**Suno, Lyrics box**
+
+```text
+[Starts instantly, no intro, raw scream, full band]
+TWO WINTERS! TWO WINTERS! UP AND DOWN YOUR FLOOR!
+
+[Chorus]
+[Huge desperate clean male vocals over blast beats]
+I was here! I was here! I was over your head!
+I was counting the names, and I had you with the dead!
+You were ringing, you were ringing, you were ringing for me,
+And I told myself rain! And I told myself sleep!
+I was here! I was here! I could always hear you!
+Every step! Every step! Why did I not hear you?
+
+[Everything stops. One small brass bell]
+[Young woman's voice, light, almost cheerful]
+You can always hear it.
+
+[Verse 1]
+[Raw screams over savage chugs that skip a beat]
+I BURIED A COAT! I BURIED A SLEEVE!
+I STOOD IN THE ASH AND I LET MYSELF LEAVE!
+SHE WALKED THROUGH YOUR DOOR! SHE WALKED IN ON HER OWN!
+SHE WAS SEVENTEEN! SHE WAS WAITING FOR HOME!
+
+[Pre-Chorus]
+[Clean voice, shaking]
+I gave her the rig. I said, that will do.
+I said, be earlier. It fired before you...
+[Scream]
+IT RAN! AND IT RAN! AND IT RAN WITHOUT YOU!
+
+[Chorus]
+[Huge desperate clean male vocals, crying lead guitar]
+I was here! I was here! I was over your head!
+I was counting the names, and I had you with the dead!
+You were ringing, you were ringing, you were ringing for me,
+And I told myself rain! And I told myself sleep!
+I was here! I was here! I could always hear you!
+Every step! Every step! Why did I not hear you?
+
+[Verse 2]
+[Raw screams, faster, taiko]
+THEY TAUGHT ME TO BURY! THEY TAUGHT ME TO FREEZE!
+THIRTY-ONE COFFINS, AND NOT ON MY KNEES!
+THERE WAS ONE THING! ONE THING! THAT I COULD NOT KILL!
+AND YOU WOUND IT UP TIGHT! AND IT'S RUNNING STILL!
+
+[Bridge]
+[Band drops out. Clean guitar, shakuhachi, the bell on every third step]
+[Young woman's voice, close and warm]
+Is that better?
+[Male voice, barely sung]
+Yes. That is better.
+[Young woman's voice]
+You smiled!
+[Male voice, breaking]
+I did not...
+I did not...
+[Rising into a scream]
+I DID!
+
+[Breakdown]
+[Crushing, slow, guttural screams]
+RUN!
+UP!
+AND DOWN!
+I WILL TELL YOU WHEN!
+RUN!
+UP!
+AND DOWN!
+AGAIN!
+[It should end here. It doesn't. The same hit, over and over, slower]
+AGAIN!
+AGAIN!
+...again...
+
+[Final Chorus]
+[Clean vocals and the young woman's voice together at last]
+I was here! I was here! I was over your head!
+Say it now! Say it loud! Say the name that I never said!
+You were ringing, you were ringing, you were ringing for me!
+Let it ring! Let it ring! Let it ring over me!
+I was here! I am here! And at last I can hear you!
+Every step! Every step! Every step! I can hear you!
+
+[Outro]
+[Band cut dead in the middle of a hit]
+[Silence. One small brass bell]
+```
+
+**Google**
+
+```text
+Extremely heavy guitar-driven metalcore with vocals, played by a live band with taiko and shakuhachi: a brother finds out how his sister really died, and stops holding back. 184 BPM, in C minor. It starts instantly at full force with a raw scream and has no intro. The lead male voice tears through screams of grief that break into a huge, desperate clean chorus. A young woman's clear, light voice, half-sung and almost cheerful, is heard only in the gaps. Down-tuned electric guitars carry everything: blast-beat tremolo riffs, savage chugs that skip one beat at the end of each phrase, and a crying lead melody. One small brass bell rings alone whenever the band stops. The breakdown keeps going after it should have ended.
+The vocals and electric guitars are the loudest parts. Synths only as a faint background pad, no synth lead, no arpeggios. Full-length song, no fade out.
+
+Lyrics:
+(paste the lyrics above here)
+```
+
+**Where the words come from**
+
+| Line | In the game |
+|---|---|
+| "Two winters", "up and down" | what the Tailor did, in the Tailor's own words |
+| "I buried a coat" | Kuro at the temple, after the raid |
+| "You can always hear it", "Is that better?", "You smiled!" | Suzu in the long hall |
+| "I was over your head", "I told myself rain" | Kuro slept on that roof last winter and heard something once. Kuro says it at the box |
+| "It ran without you" | the rig went on for five days |
+| The breakdown that doesn't stop | Kuro, when the fight is over |
+| A skipped beat at the end of each phrase | the small hop |
+
+Kuro only tells the others about the roof after the fight, at the box. The song says it first, so if you would rather keep that back, cut "I was over your head".
 
 ## `boss_tam`: "From the Bow", Tam, on the high roof
 
@@ -348,7 +482,7 @@ ICHI! NI! SAN!
 [Verse 1]
 [Frightened teenage voice, cracking into screams]
 GET AWAY! GET AWAY! IT GOES FOR THE THROAT!
-I ONLY BOUGHT SOMETHING TO KEEP US AFLOAT!
+I STOLE THEM TO SELL, JUST TO KEEP US AFLOAT!
 MY FEET LEFT THE GROUND AND I DIDN'T SAY GO!
 IT KNOWS HOW TO KILL YOU! IT'S ALL THAT I KNOW!
 [Calm deep clean voice]
@@ -376,7 +510,7 @@ He is not the one fighting! Once more! From the bow!
 [Teenage voice, screams, faster]
 MY ARMS ARE ON FIRE! MY HANDS WON'T CLOSE!
 IT'S OVER THE ROOFTOPS WHEREVER IT GOES!
-I SOLD ALL MY TOMORROWS! I PAID WITH MY BONES!
+THEY'RE SOMEBODY ELSE'S! THEY'RE STEEL AND THEY'RE BONE!
 [Calm deep clean voice]
 Do your arms hurt? Good. Those are your own.
 [Gang shouts]
@@ -419,8 +553,9 @@ One last time through it, and then... take a bow!
 [Outro]
 [Band falls away to the simple melody on clean guitar]
 [Deep voice, almost spoken]
-That is enough practice.
-Go to bed.
+That was the whole hall.
+[Almost too quiet to hear]
+I heard you.
 [One small brass bell]
 ```
 
@@ -443,7 +578,7 @@ Lyrics:
 | "I did" | Kuro's "I know. I taught it." |
 | "Your weight is late", "those are your own" | what Kuro tells Tam in the fight |
 | The skip in the turn | the small hop in the step, which was Suzu's |
-| "That is enough practice. Go to bed." | the end of the last scene, without her name |
+| "That was the whole hall", "I heard you" | the end of the last scene |
 
 The words follow the fight: Kuro never sings about hitting, only about standing there. The bell in the box has been found by this point, so nothing is given away early.
 

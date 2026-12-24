@@ -45,6 +45,7 @@ const BORROWED := {
 	&"ward7_tailor": &"dock19_hold",
 	&"ward7_high_roof": &"ward7_rooftops",
 	&"boss_tailor": &"boss_relay_captain",
+	&"boss_suzu": &"boss_clinic_director",
 	&"boss_tam": &"ward7_oath_hall",
 	&"metro_hall": &"centre_underpass",
 	&"metro_tunnel": &"cinder_tunnel",

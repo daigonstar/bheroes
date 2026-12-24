@@ -103,6 +103,8 @@ func _one(who: String, round_no: int) -> void:
 	if ELSEWHERE.has(who):
 		_fight = level.get_node(ELSEWHERE[who])
 	_fight.introduced = true
+	if _fight is TailorFight:  # only the fighting
+		_fight._heard = {0: true, 1: true, 2: true, 3: true}
 	hero.global_position = Vector2(_fight.trigger_x + 10.0, _fight.floor_y)
 	if ELSEWHERE.has(who):
 		level._inside_building = true

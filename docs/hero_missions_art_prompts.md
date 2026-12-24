@@ -17,9 +17,9 @@ Kuro's ([jump to them](#kuro-thirty-two)):
 |---|---|---|
 | Tam | 1 sheet, 34 frames | Kuro's sheet in brown and amber |
 | The Tailor | 1 sheet, 30 frames | Director Shirane's sheet, recoloured |
-| Suzu | 1 sheet, 8 frames | the small Sakura from Chiyo's memory, recoloured |
+| Suzu | 1 sheet, 44 frames | Sakura's sheet in grey, with the ribbon in Kuro's red |
 | Lio | 1 sheet, 6 frames | the bunker's courier, recoloured |
-| Four music tracks | Suno or Google | borrowed tracks |
+| Five music tracks | Suno or Google | borrowed tracks |
 
 Volt's ([jump to them](#volt-good-morning-nine)):
 
@@ -96,7 +96,7 @@ It has lyrics: ["Twenty-Six"](hero_missions_music_prompts.md).
 Attach Kuro's sheets: every pose is one of Kuro's, done by somebody smaller who doesn't want to be doing it.
 
 ```text
-CHARACTER: Tam, 15, a thin roof runner from Ward-7. A head shorter than Kuro. Messy brown hair, frightened open face with no mask, an oversized tan hooded jacket with the sleeves rolled, patched trousers, bare shins with new steel-and-amber reflex implants around both ankles that look too small for him. Carries a length of pipe like a sword. Accent colour: amber light at the ankles only.
+CHARACTER: Tam, 15, a thin roof runner from Ward-7. A head shorter than Kuro. Messy brown hair, frightened open face with no mask, an oversized tan hooded jacket with the sleeves rolled, patched trousers, bare shins with scuffed old steel-and-amber leg braces strapped around both feet and ankles: stolen, made for somebody else, the wrong size. Carries a length of pipe like a sword. Accent colour: amber light at the ankles only.
 
 EXACT LAYOUT: 8 HORIZONTAL ROWS (34 sprites), left to right:
 Row 1 - idle, looping (4): a fighter's stance, leaning away from his own feet.
@@ -126,13 +126,21 @@ Row 7 - hurt and undone (3): threads snapping, stumbling, sitting down among the
 
 ## Suzu (`art_source/npcs/suzu/suzu.png`)
 
-```text
-CHARACTER: Suzu, 9, Kuro's little sister. Small, quick, black hair tied up badly with a grey silk ribbon, a cut-down grey training uniform with one sleeve longer than the other, bare feet, a small brass bell on the left ankle. A gap in her teeth. Accent colour: brass.
+She is in three places: teaching herself in the long hall, as a pale light over the Tailor in the last part of the fight, and for a moment on the high roof in Tam's place. Attach Kuro's sheets, because every move is one of Kuro's, done lighter and slightly late.
 
-EXACT LAYOUT: 3 HORIZONTAL ROWS (8 sprites), left to right:
-Row 1 - idle, looping (2): bouncing slightly on her toes.
-Row 2 - creep, looping (4): crossing a floor on tiptoe, arms out, a little hop on the last frame, left foot turned in.
-Row 3 - talk, looping (2): both hands in the air, arguing.
+```text
+CHARACTER: Suzu, 17, Kuro's little sister. Slim, quick, half a head shorter than Kuro. Long black hair coming loose from a crimson ribbon that is a strip of the same cloth as Kuro's scarf. Plain grey training uniform with long sleeves and long dark leggings. Over it, an old matte-black shinobi reflex rig that is plainly somebody else's and two sizes too big: steel along the spine and forearms, braces around both feet, straps pulled to the last hole. A small brass bell on the left ankle. Pale steel blade. Open, stubborn, funny face, no mask. Accent colours: crimson ribbon, brass bell.
+
+EXACT LAYOUT: 9 HORIZONTAL ROWS (44 sprites), left to right:
+Row 1 - idle, looping (6): bouncing slightly on her toes, left foot turned in.
+Row 2 - run, looping (8): very light. On the last two frames the braces get ahead of her and she hops to catch up.
+Row 3 - first cut (5): quick and flat.
+Row 4 - second cut (5): straight back the other way.
+Row 5 - the hop (4): both feet off the floor, arms out, not in control of it.
+Row 6 - late cut (6): big, overhead, landing half a beat after the hop.
+Row 7 - run through (4): low, blade trailing.
+Row 8 - fall and get up (4): flat on her back, laughing at herself, sitting up.
+Row 9 - hurt (2): a flinch, one arm up.
 ```
 
 ## Lio (`art_source/npcs/lio/lio.png`)
@@ -160,6 +168,8 @@ Instrumental. Dark cyberpunk metalcore held back. A neat, polite waltz-time clea
 ```
 
 **`boss_tailor`** has lyrics: ["Made to Measure"](hero_missions_music_prompts.md).
+
+**`boss_suzu`** has lyrics: ["Two Winters"](hero_missions_music_prompts.md). It starts when Suzu's style comes out.
 
 **`boss_tam`** has lyrics: ["From the Bow"](hero_missions_music_prompts.md).
 

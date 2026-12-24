@@ -41,7 +41,7 @@ move_to = 1350.0
 [sub_resource type="Resource" id="thirty_two"]
 script = ExtResource("2")
 after = &"thirty_two"
-first = PackedStringArray("Kuro: Thirty-two. I had been counting wrong.", "Renji: Who's the last one?", "Kuro: She is not the last. She is first now. Suzu. She was nine.", "Renji: Suzu.", "Kuro: Yes. Like that.")
+first = PackedStringArray("Kuro: Thirty-two. I had been leaving one out.", "Renji: Your sister.", "Kuro: The others taught me not to feel anything. She was the only one I was bad at it with.", "Kuro: Suzu. I say it first now.", "Renji: Suzu.", "Kuro: Yes. Like that.")
 lines = PackedStringArray("Kuro: There is a bell on the nail by my mat. Nobody is to move it. The cat may ring it.")
 quiet = true
 

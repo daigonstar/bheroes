@@ -47,16 +47,20 @@ Tuned with the bots in `tools/godot/boss_bench.gd` (party at level 12, three fig
 
 Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and listens (x 270).
 
-1. **The water tank.** Lio's cousin Tam, fifteen, bought a cheap set of reflexes to feed the family. Now his feet run without him, and there's a small hop in the step.
+1. **The water tank.** Lio's cousin Tam, fifteen, stole a pair of reflex braces to sell. He put them on to see if they worked, and now his feet run without him. There's a small hop in the step.
 2. **The hatch** with the thimble on it (x 6340, on the slaughterhouse roof) goes down to the Tailor's. Turning lamps, shelves to stand under, and thirty-one strands on hooks.
-3. **The Tailor** wears Kuro's uncle, aunt and grandmother, one after another. Each time one breaks, Kuro says who it was.
-4. **The box by the lift.** A child's practice bell with silk round the tongue: Suzu, Kuro's sister, nine. There are thirty-two.
-5. **The high roof.** Tam can't be beaten by hitting him. Kuro blocks until he's out of breath.
-6. **The form.** Kuro asks for it once more, corrects the left foot, says good night, and cuts it out.
+3. **The Tailor** wears Kuro's uncle, aunt and grandmother, one after another. Kuro feels nothing about any of them, and says why.
+4. **Suzu.** The last style has the hop in it. Kuro remembers the long hall: teaching a younger sister to use an old rig that always fired before she did. She was the only person Kuro cared about. Kuro thought she died in the raid. She didn't: she walked in here, and the Tailor ran her up and down this floor for two winters to copy her.
+5. **Kuro loses it**, sends the other one out, and doesn't stop when the Tailor does.
+6. **The box by the lift.** The rig, and her practice bell with the silk taken off, so that it would be heard. Then the night of the raid: she crosses the hall without a sound, and Kuro isn't there to hear it.
+7. **The high roof.** Tam can't be beaten by hitting him. Kuro blocks until he's out of breath.
+8. **The form.** Kuro asks for it once more, corrects the left foot, and for a moment it's Suzu standing there. Then Kuro cuts the braces off, and with them the last of her.
 
-Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro says a new number in the bunker (`data/hub/kuro.tres`).
+Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro talks about Suzu in the bunker (`data/hub/kuro.tres`).
 
-**What it hides:** what Tam carries is movement, never memory. The mission says nothing about anybody from Kuro's clan being alive. Keep it that way.
+**The number:** Kuro says thirty-one names in the morning, there and in the bunker after Dock 19, because one of them is too hard to say. There were always thirty-two.
+
+**What it hides:** what Tam and the Tailor carry is movement, never memory. The mission says nothing about anybody from Kuro's clan being alive now. Keep it that way.
 
 ### Where things are
 
@@ -64,18 +68,19 @@ Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and
 |---|---|
 | Kuro listening, Lio, Tam running past, the visit afterwards | `Quests` and `Stage/Story` in `scenes/levels/ward7.tscn` |
 | The workshop, the hall, the roof, and their scenes and lines | `scenes/areas/ward7_tailor.tscn` |
-| What the box and the last scene do | `scripts/world/side/thirty_two.gd` (on `Stage/Quests/Run`) |
+| The two memories of the hall, the red light, the last scene | `scripts/world/side/thirty_two.gd` (on `Stage/Quests/Run`) |
+| What is said in the Tailor's fight, and how much stronger Kuro gets | `Stage/Quests/TailorFight` in the same scene (**Her**, **Fury**) |
 | The Tailor's health and damage | `scenes/enemies/tailor.tscn`, moves in `scripts/enemies/tailor.gd` |
 | Tam's breath, and what tires him | `scenes/enemies/tam.tscn` (Max Hp is breath), `scripts/enemies/tam.gd` |
 | The 3D set | `tools/blender/build_ward7_tailor.py` |
 
 ### The two fights
 
-The Tailor: **Genzo** hardly feels hits from the front and turns round slowly. **Ise** keeps away and throws, and can't throw at somebody next to her. **Haru** disappears and always comes back on your left.
+The Tailor: **Genzo** hardly feels hits from the front and turns round slowly. **Ise** keeps away and throws, and can't throw at somebody next to her. **Haru** disappears and always comes back on your left. **Suzu** is two quick cuts, a hop and a late one: hit her in the hop and the Tailor reels. Kuro says so in the memory. That part is Kuro's alone. Hits count 1.4 times, and blows hurt but don't stop anything (`fury` in `hero_controller.gd`). After a defeat the long scenes aren't played again.
 
 Tam: a swing that is blocked costs him 8 breath, a parry 13, a miss 5. Hitting him gives him 3 back. He slows down as it goes. Only Kuro fights, and nobody can be switched in.
 
-Tuned with the bots, party at level 13, three fights each. The Tailor: a careful player wins in about 90 seconds, a sloppy one wins two in three. Tam: a careful player needs about 35 seconds, a sloppy one often loses the first time. Neither has been tuned by hand.
+Tuned with the bots, party at level 13, three or four fights each. The Tailor: a careful player wins in about 80 seconds, a sloppy one wins about half. Tam: a careful player needs about 35 seconds, a sloppy one often loses the first time. Neither has been tuned by hand.
 
 ### Marks it leaves
 

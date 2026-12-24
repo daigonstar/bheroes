@@ -1,7 +1,7 @@
 extends Node
 ## Headless test for Kuro's side mission, "Thirty-Two"
 ## (docs/dev/hero-missions.md): only he opens it, the workshop can be crossed
-## under the lamps, the Tailor breaks three times, Tam can't be beaten by hitting
+## under the lamps, the Tailor breaks three times and then wears Suzu, Kuro fights that one alone, Tam can't be beaten by hitting
 ## him but tires when he's blocked, and the ward is different afterwards.
 ## Run:  godot --headless --path . --fixed-fps 60 res://tests/thirty_two_test.tscn
 
@@ -81,6 +81,20 @@ func hit(damage: int, facing := 1) -> HitInfo:
 	h.damage = damage
 	h.facing = facing
 	return h
+
+
+## The grandmother's quiet step.
+func haru(boss: Tailor) -> void:
+	for i in 400:
+		await get_tree().physics_frame
+		if boss.out_of_sight:
+			break
+	check(boss.out_of_sight, "Haru goes out of sight")
+	for i in 200:
+		await get_tree().physics_frame
+		if not boss.out_of_sight:
+			break
+	check(boss.global_position.x < hero.global_position.x and boss.facing == 1, "...and comes back on the left")
 
 
 func _run() -> void:
@@ -163,7 +177,7 @@ func _run() -> void:
 	before = boss.hp
 	boss.take_hit(hit(100, -1))
 	check(before - boss.hp > front * 2, "Genzo feels it from behind (%d, %d from the front)" % [before - boss.hp, front])
-	for style in 2:
+	for style in 3:
 		boss._enter(Enemy.State.RECOVER)
 		boss.take_hit(hit(5000, -1))
 		check(boss.hp >= boss.lowest_hp() and boss._broken, "one hit can't take more than one of them")
@@ -171,23 +185,37 @@ func _run() -> void:
 		await frames(4)
 		check(boss.style == style + 1 and not boss.frozen, "...and the Tailor puts on the next (%d)" % boss.style)
 		hero._invulnerable = 9999.0
-	for i in 400:
+		if style != 1:
+			continue
+		await haru(boss)
+	check(Party.lead.id == &"kuro" and hero.fights_alone and not hero.can_switch and hero.fury > 1.0, "Suzu's is Kuro's to fight, alone and past caring")
+	check(level.side_area.title == "THE TAILOR'S" and level.camera.limit_left == int(fight.arena_left - 16.0), "...back from the long hall, with the arena closed")
+	var hopped := false
+	for i in 900:
 		await get_tree().physics_frame
-		if boss.out_of_sight:
+		hero.global_position.x = clampf(hero.global_position.x, boss.global_position.x - 60.0, boss.global_position.x + 60.0)
+		if boss.state == Enemy.State.ATTACK and boss.current_move.id == &"catch_up":
+			hopped = true
 			break
-	check(boss.out_of_sight, "Haru goes out of sight")
-	for i in 200:
-		await get_tree().physics_frame
-		if not boss.out_of_sight:
-			break
-	check(boss.global_position.x < hero.global_position.x and boss.facing == 1, "...and comes back on the left")
+	check(hopped, "her form has the small hop in it")
+	before = boss.hp
+	boss.take_hit(hit(20))
+	check(boss.hp < before and boss.state == Enemy.State.STAGGER, "hit in the hop, the Tailor reels")
+	hero._invulnerable = 0.0
+	hero.take_hit(hit(5, -hero.facing))
+	check(hero.state != HeroController.State.HURT, "a blow doesn't stop Kuro now")
+	hero._invulnerable = 9999.0
 	boss._enter(Enemy.State.RECOVER)
 	boss.hp = 1
 	boss.take_hit(hit(50))
-	for i in 90:
+	for i in 600:  # hit-stop runs on the wall clock, so not a fixed number
 		await get_tree().physics_frame
+		if StoryScene.showing:
+			break
 	await skip_scenes()
+	await frames(4)
 	check(fight.phase == 3 and Party.has_mark(&"tw_tailor"), "the Tailor has nobody left to wear")
+	check(hero.fury == 1.0 and hero.can_switch and not hero.fights_alone, "Kuro stops, and the others are back")
 
 	# The box, and up.
 	var lift: BuildingDoor = place.get_node("Stage/Doors/Lift")

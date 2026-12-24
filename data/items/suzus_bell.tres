@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"suzus_bell"
 display_name = "Suzu's Bell"
-description = "A child's practice bell. The silk has been taken off it. It rings when you move, if you want it to."
+description = "A practice bell, worn thin on one side. She took the silk off it so that it would be heard."
 slot = 3
 icon_color = Color(0.72, 0.8, 1, 1)
 attack = 3

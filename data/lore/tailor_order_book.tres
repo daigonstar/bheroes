@@ -8,5 +8,5 @@ id = &"tailor_order_book"
 title = "The Order Book"
 location = "The Tailor's"
 category = "Accounts"
-body = "Boy, 15, Red Circuit, a runner. Wants to be quick. Can't pay for a full set. Fitted from the scrap box: one pair of feet, child's size, sold at a discount. Small fault in the left. Customer has been told."
+body = "No. 32. Girl, 17. Walked in with the raid party, in a rig two sizes too big. The others only wore theirs; she rides hers. Can't be unpicked, only copied while she runs. First winter: runs nights. Fault in the left foot, a hop. Have told her. Second winter: hops louder. Spring: stopped of her own accord on the 9th. Rig ran on until the 14th. NOT FOR SALE. Last week: her feet stolen off the stand by a boy, about 15. No need to look for him. They will run him into the ground, and then I'll fetch them back."
 accent = Color(1, 0.84, 0.5, 1)
