@@ -10,7 +10,9 @@
     166
   ],
   "height": 112,
-  "colours": 32,
+  "colours": 64,
+  "effect_mode": "magenta",
+  "effect_palette_weight": 3,
   "sheets": [
     {
       "file": "arch_cantor_01.png",
@@ -94,7 +96,8 @@
             "loop": true
           }
         ]
-      ]
+      ],
+      "ref_ratio": 0.951
     },
     {
       "file": "arch_cantor_03_reactions.png",
@@ -125,7 +128,8 @@
             "fps": 7
           }
         ]
-      ]
+      ],
+      "ref_ratio": 1.017
     }
   ]
 }

@@ -1,10 +1,12 @@
 # Flooded metro art prompts (Nano Banana 3)
 
-What Chapter 3 still needs from you. The ward is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. **The Arch-Cantor first** makes the biggest difference: the boss is on a picture sheet with one or two frames a move.
+What Chapter 3 still needs from you. The ward is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. **The Arch-Cantor's sheets 2 and 3 first** make the biggest difference: sheet 1 is in the game, and the rest of the boss's moves borrow poses from it.
+
+Your Arch-Cantor sheet 1 set the look of the Glass Choir: cream robes with gold edging and purple trim. The prompts below now ask for that instead of near-black violet.
 
 | Character | id | Height | Sheets | Frames | Stand-in today |
 |---|---|---|---|---|---|
-| The Arch-Cantor (boss) | `arch_cantor` | 112 px | 3 | 78 | `s1_boss_choir.png` |
+| The Arch-Cantor (boss) | `arch_cantor` | 112 px | 2 left of 3 | 48 left | poses borrowed from your sheet 1 |
 | Choir zealot | `choir_zealot` | 72 px | 2 | 40 | `s1_choir.png` |
 | Choir chanter | `choir_chanter` | 70 px | 2 | 43 | `s1_choir.png` |
 | Astrella (story scene) | `astrella` | 72 px | 1 | 22 | `astrella.png` |
@@ -17,7 +19,7 @@ Nine people, three kneelers and two environment sheets are further down. The sta
 2. Paste the **Style block**, then the character block, then the sheet's **Layout block**.
 3. Save the PNGs next to the character's `manifest.json` (already made, in `art_source/enemies/<id>/`, or `art_source/npcs/<id>/` for Astrella and the people) with the file names given.
 4. Pack: `python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json`. The game uses it straight away.
-5. For these four, add the id to `PACKED` near the bottom of `tools/build_placeholder_sprites.py`, so that script can't put the stand-in back over your art.
+5. The Arch-Cantor's sheets go in `art_source/enemies/arch_cantor/originals/` instead. Run `python3 tools/clean_cantor_sheet.py` before packing: it takes the loose specks and glow off, and stops making the borrowed poses once your sheet is there. Then set that sheet's `ref_ratio` in the manifest so the size matches sheet 1 (the packer prints a scale for each sheet; it should be about the same for all three).
 
 Frame 1 of every attack row is the **anticipation pose**: the game holds it during the wind-up. It is how the player knows what is coming, so keep it clear.
 
@@ -31,7 +33,7 @@ Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpu
 BACKGROUND AND TECHNICAL RULES:
 - Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
 - Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
-- Limited palette of about 32 colours, gritty and desaturated: near-black violet cloth, tarnished steel, mirror chrome, cold blue shadows and thin violet rim highlights. Glowing parts use ONE accent per character as named in the character block.
+- Limited palette of about 32 colours, gritty and desaturated: worn cream cloth with purple trim, tarnished gold and steel, mirror chrome, cold blue shadows and thin violet rim highlights. Glowing parts use ONE accent per character as named in the character block.
 - Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row (airborne frames sit above it).
 - Generous empty space between every sprite and every row: no weapon, limb, cable or effect touches a neighbouring frame or the canvas edge.
 - Smooth animation: each row is a continuous sequence where every frame is a small, even step from the one before (anticipation, contact, follow-through), and looping rows end one step before frame 1.
@@ -45,19 +47,10 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## The Arch-Cantor (`arch_cantor`, 112 px)
 
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_boss_choir.png` and, for mood, `references/lodestone-beacon/story/images/ep3a-glass-choir.jpg`.
+Attach: your finished sheet 1, `art_source/enemies/arch_cantor/originals/arch_cantor_01.png`. Sheet 1 (idle, walk and the two tolls) is done.
 
 ```text
-CHARACTER: the Arch-Cantor, warden of a shrine made of server racks. Very tall and narrow, more like a bell than a person. The WHOLE face is one smooth mirrored chrome mask with no eyes, mouth or features at all. A tall spiked crown of dark steel. Heavy layered robes, near-black violet with a pale inner lining, soaked and dripping at the hem, thin cables sewn through them like embroidery. Long hands with chrome fingertips. Carries a great two-pronged tuning fork taller than a person, as a weapon. Calm, gentle, wrong. Accent colour: violet light between the prongs of the fork only.
-```
-
-**Sheet 1** (`arch_cantor_01.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (30 sprites), left to right:
-Row 1 - idle, looping (8): towering and still, great fork held upright, robes moving as if under water.
-Row 2 - walk, looping (8): gliding step, the feet never seen, fork carried upright.
-Row 3 - toll_1 (7): 1-2 fork swung far back at shoulder height (anticipation, must be very clear), 3-4 a wide level sweep, 5-7 the weight carries the fork round behind.
-Row 4 - toll_2 (7): 1-2 fork low behind the hip (anticipation), 3-4 a huge rising swing that ends high overhead, 5-7 lowered again.
+CHARACTER: the Arch-Cantor, exactly as on the attached sheet. The WHOLE face is one smooth mirrored chrome mask with no eyes, mouth or features at all, inside a cream hood. A tall crown of gold and purple crystal. Long cream robes with patterned gold edging, a purple collar, belt and centre panel, and a loose purple sash. Purple gloves, dark boots. Carries a great two-pronged tuning fork of violet crystal on a dark staff, with one thin ring of light round the prongs. The staff is always gripped in a closed hand unless a row says otherwise: it never floats beside an open hand. Calm, gentle, wrong. Accent colour: violet light on the fork only, with no soft glow around it.
 ```
 
 **Sheet 2** (`arch_cantor_02.png`)
@@ -82,10 +75,10 @@ The Cantor is beaten, not killed, so the last frame has to read as somebody knee
 
 ## Choir zealot (`choir_zealot`, 72 px)
 
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_choir.png`.
+Attach: your finished Arch-Cantor sheet 1, for the cloth, the colours and the pixel size, and `references/lodestone-beacon/games/streets/assets/enemies/s1_choir.png` for the split face.
 
 ```text
-CHARACTER: a Glass Choir zealot, an ordinary person who volunteered. A hooded near-black violet robe, wet to the knee, with a pale rope belt. The side of the face towards us is smooth mirrored chrome with no features; the far side is a tired human face, just visible. Chrome plates on the forearms. Holds a staff that ends in a two-pronged tuning fork. Accent colour: violet between the prongs only.
+CHARACTER: a Glass Choir zealot, an ordinary person who volunteered. A plain hooded cream robe with a narrow purple trim, wet and grey to the knee, with a purple rope belt: a poor copy of the Arch-Cantor's, with no gold, no crown and no pattern. The side of the face towards us is smooth mirrored chrome with no features; the far side is a tired human face, just visible. Chrome plates on the forearms. Holds a staff that ends in a two-pronged tuning fork. Accent colour: violet between the prongs only.
 ```
 
 **Sheet 1** (`choir_zealot_01.png`)
@@ -111,7 +104,7 @@ Row 4 - ko (4): drops to the knees, the staff falls, folds forward and lies stil
 Attach: your finished zealot sheet 1.
 
 ```text
-CHARACTER: a Glass Choir chanter, the voice at the back. Same order as the attached zealot, but no staff: a taller hood, a wide pale collar with a small grille at the throat, very long sleeves that hide the hands. It must be easy to tell from a zealot at a glance, so make the outline wide at the sleeves and collar. Accent colour: violet light behind the throat grille only.
+CHARACTER: a Glass Choir chanter, the voice at the back. Same order and same cream cloth as the attached zealot, but no staff: a taller hood, a wide purple collar with a small grille at the throat, very long sleeves that hide the hands. It must be easy to tell from a zealot at a glance, so make the outline wide at the sleeves and collar. Accent colour: violet light behind the throat grille only.
 ```
 
 **Sheet 1** (`choir_chanter_01.png`)
@@ -304,7 +297,7 @@ The people on their knees in the server hall. One picture each, 8 frames in one 
 
 `metro_kneeler_1` (`metro_kneeler_1.png`)
 ```text
-CHARACTER: somebody kneeling in shallow water, seen from the side, in dark violet robes, hands pressed together. Hood up. Half the face is smooth mirrored chrome, the other half an ordinary tired human face. No weapon.
+CHARACTER: somebody kneeling in shallow water, seen from the side, in a plain cream robe with a purple trim, hands pressed together. Hood up. Half the face is smooth mirrored chrome, the other half an ordinary tired human face. No weapon.
 
 EXACT LAYOUT: 1 HORIZONTAL ROW (8 sprites), left to right:
 Row 1 - idle, looping (8): swaying slowly forward and back, lips moving. Knees never move.
@@ -312,7 +305,7 @@ Row 1 - idle, looping (8): swaying slowly forward and back, lips moving. Knees n
 
 `metro_kneeler_2` (`metro_kneeler_2.png`)
 ```text
-CHARACTER: somebody kneeling in shallow water, seen from the side, in plum robes, hands open on the knees. Hood up. Half the face is smooth mirrored chrome, the other half an ordinary tired human face. No weapon.
+CHARACTER: somebody kneeling in shallow water, seen from the side, in a plain cream robe under a plum shawl, hands open on the knees. Hood up. Half the face is smooth mirrored chrome, the other half an ordinary tired human face. No weapon.
 
 EXACT LAYOUT: 1 HORIZONTAL ROW (8 sprites), left to right:
 Row 1 - idle, looping (8): swaying slowly forward and back, lips moving. Knees never move.
@@ -320,7 +313,7 @@ Row 1 - idle, looping (8): swaying slowly forward and back, lips moving. Knees n
 
 `metro_kneeler_3` (`metro_kneeler_3.png`)
 ```text
-CHARACTER: somebody kneeling in shallow water, seen from the side, in slate-blue robes, head bowed low. Hood up. Half the face is smooth mirrored chrome, the other half an ordinary tired human face. No weapon.
+CHARACTER: somebody kneeling in shallow water, seen from the side, in a plain cream robe gone grey with damp, head bowed low. Hood up. Half the face is smooth mirrored chrome, the other half an ordinary tired human face. No weapon.
 
 EXACT LAYOUT: 1 HORIZONTAL ROW (8 sprites), left to right:
 Row 1 - idle, looping (8): swaying slowly forward and back, lips moving. Knees never move.
