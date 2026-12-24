@@ -50,7 +50,7 @@ Open its scene in `scenes/enemies/` and look at the **Boss** group in the Inspec
 
 The mag-van isn't a `BossBody`: its numbers are at the top of `scripts/enemies/mag_van.gd`.
 
-Then let two bots play it. The *masher* never defends and should usually lose. The *player* parries about
+Then let two bots play it. The *masher* never defends and should lose, or only just survive. The *player* parries about
 as many hits as the last number says and should win, with some damage taken:
 
 ```
