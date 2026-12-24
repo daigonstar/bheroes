@@ -249,6 +249,7 @@ func _text(on: Node2D, at: Vector2, text: String, color: Color) -> void:
 func _draw_frame() -> void:
 	for bar in [Rect2(0, 0, 640, VIEW.position.y), Rect2(0, VIEW.end.y, 640, 360 - VIEW.end.y)]:
 		_frame.draw_rect(bar, Color(0.05, 0.04, 0.1))
+		UiKit.nine(_frame, "ui_menu", "detail_panel", bar.grow(-1), 6)
 	for y in [VIEW.position.y - 1.0, VIEW.end.y]:
 		_frame.draw_rect(Rect2(0, y, 640, 1), Color(0.95, 0.54, 0.24, 0.8))
 	_frame.draw_string(DISPLAY_FONT, Vector2(12, 21), _title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, AMBER)

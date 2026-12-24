@@ -259,12 +259,19 @@ func _draw() -> void:
 		draw_rect(Rect2(box.position, Vector2(3, box.size.y)), Color(edge, a))
 	if draw_face(self, _speaker, face_at, a, _comm):
 		x = box.position.x + text_x
+	if art:
+		var tag_w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12
+		UiKit.fill(self, "ui_dialogue", "name_plate_enemy" if _is_enemy(_speaker) else "name_plate", Rect2(x - 5, box.position.y + 3, tag_w, 17), Color(1, 1, 1, 0.9 * a))
 	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
 	if _comm:
 		var w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		draw_string(get_theme_default_font(), Vector2(x + w + 8, box.position.y + 15), "ON COMM", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(COMM, 0.8 * a))
 	draw_multiline_string(FONT, Vector2(x, box.position.y + 34), _text, HORIZONTAL_ALIGNMENT_LEFT,
 		TEXT_W, TEXT_SIZE, 2, Color(0.97, 0.95, 1.0, a))
+
+
+static func _is_enemy(who: String) -> bool:
+	return (SHEETS.get(who, "") as String).begins_with("enemies/")
 
 
 static func _box_art(comm: bool) -> Texture2D:

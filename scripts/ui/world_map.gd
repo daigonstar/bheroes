@@ -294,9 +294,10 @@ func name_of(w: WardData) -> String:
 
 
 func _draw_info() -> void:
-	draw_rect(INFO, Color(0.045, 0.035, 0.075, 0.95))
-	draw_rect(INFO, Color(0.36, 0.27, 0.3), false, 1.0)
-	draw_rect(Rect2(INFO.position, Vector2(INFO.size.x, 2)), AMBER)
+	if not UiKit.nine(self, "ui_menu", "menu_frame", INFO.grow(6), 16):
+		draw_rect(INFO, Color(0.045, 0.035, 0.075, 0.95))
+		draw_rect(INFO, Color(0.36, 0.27, 0.3), false, 1.0)
+		draw_rect(Rect2(INFO.position, Vector2(INFO.size.x, 2)), AMBER)
 	if selected == null:
 		return
 	var state := state_of(selected)

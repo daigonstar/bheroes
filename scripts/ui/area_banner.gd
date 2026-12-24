@@ -3,6 +3,8 @@ extends Control
 
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
+	if UiKit.nine(self, "ui_hud", "toast_ribbon", r, 8):
+		return
 	draw_rect(r, Color(0.035, 0.025, 0.075, 0.94))
 	draw_rect(Rect2(0, 0, size.x, 2), Color(0.95, 0.28, 0.61))
 	draw_rect(Rect2(0, size.y - 2, size.x, 1), Color(0.35, 0.32, 0.48, 0.9))

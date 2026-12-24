@@ -198,6 +198,9 @@ func _draw_hero(item: EquipmentData) -> void:
 		if row[2] != row[1]:
 			line = "%d > %d%s" % [row[1], row[2], row[3]]
 			color = GOOD if row[2] > row[1] else BAD
+			var arrow := menu_piece("stat_up" if row[2] > row[1] else "stat_down")
+			if arrow:
+				draw_texture(arrow, Vector2(AREA.position.x + 132 - 8 - text_width(line) - 12, y - 8))
 		text(Vector2(26, y), line, color, 132, HORIZONTAL_ALIGNMENT_RIGHT)
 		draw_rect(Rect2(26, y + 4, 132, 1), Color(1, 1, 1, 0.06))
 		y += 16.0
