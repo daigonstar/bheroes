@@ -4,7 +4,7 @@ Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-
 
 ## How to run them
 
-1. Go in the order of the list. If you only have a few goes today, do Suzu, the Tailor, Ten and the Shepherd: they are the ones you look at longest.
+1. Go in the order of the list. If you only have a few goes, do Suzu, the Tailor, Ten and the Shepherd first: they are the ones you look at longest.
 2. Use 16:9 and the biggest size on offer (4K).
 3. Files to attach that already exist are in the project files under `hero-missions/attach/`. The rest are pictures you made earlier in the list.
 4. On sprite sheets, count the sprites in each row before you keep it. The counts matter more than anything else.
@@ -12,14 +12,16 @@ Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-
 
 ## The list
 
+✓ means it is finished and saved in `references/characters/`.
+
 | # | Picture | Save as |
 |---|---|---|
-| 1 | Suzu (reference) | `suzu.png` |
-| 2 | The Tailor (reference) | `tailor.png` |
-| 3 | Ten (reference) | `ten.png` |
+| 1 ✓ | Suzu (reference) | `suzu.png` |
+| 2 ✓ | The Tailor (reference) | `tailor.png` |
+| 3 ✓ | Ten (reference) | `ten.png` |
 | 4 | The Shepherd (reference) | `shepherd.png` |
-| 5 | Tam (reference) | `tam.png` |
-| 6 | Nao (reference) | `nao.png` |
+| 5 ✓ | Tam (reference) | `tam.png` |
+| 6 ✓ | Nao (reference) | `nao.png` |
 | 7 | Edda (reference) | `edda.png` |
 | 8 | Suzu 1: standing, running, quick cuts | `suzu_01.png` |
 | 9 | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
@@ -56,7 +58,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic proportions. This is smooth illustration, NOT pixel art. Use the attached sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Suzu, 17, a girl training in a shinobi clan. Slim and quick. Long black hair tied back and coming loose from a crimson ribbon, which is a strip of the same cloth as her brother's scarf. An open, stubborn, funny face, dark eyes, no mask. A plain slate-grey training uniform with long sleeves, a dark sash and long dark leggings. Over it, an old matte-black reflex rig that is plainly somebody else's and two sizes too big: a jointed steel strip down the spine, a steel brace on each forearm and each foot, every strap pulled to its last hole with the loose end hanging. A small round brass bell on a cord at the LEFT ankle. A straight short sword with a plain pale steel blade.
+CHARACTER: Suzu, 17, a girl training in a shinobi clan. Slim and quick. Black hair in a high ponytail with loose strands round the face, tied with a torn crimson ribbon, which is a strip of the same cloth as her brother's scarf. An open, stubborn, funny face, dark eyes, no mask. A plain slate-grey training tunic with long sleeves, a dark sash and long dark leggings. Over it, an old reflex rig that is plainly somebody else's and two sizes too big: a scuffed matte-black chest and back plate with a jointed pale-steel strip down the spine, and a pale-steel brace on each forearm and each foot, every brown leather strap pulled to its last hole with the loose end hanging. A small round brass bell on a cord at the LEFT ankle. A straight short sword with a plain pale steel blade.
 The attached picture called suzu_refs is a rough stand-in from the game: use it only for the general outfit and colours. The face, the rig and the bell come from the description.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -130,7 +132,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic proportions. This is smooth illustration, NOT pixel art. Use the attached sheets ONLY for drawing style and presentation, and use Volt's sheet for her build, face and the shapes of the armour. Do not copy Volt's colours, hair or wear.
 
-CHARACTER: Unit Ten, a combat android: the same build and the same face as Volt on the attached reference sheet, made again and kept spotless. The armour has the same shapes as Volt's, but it is glossy white and black with thin red light lines where Volt has blue and cyan. White hair, perfectly straight, cut level at the jaw. A red visor over the eyes. No scratches, no wear, nothing personal. Perfect posture.
+CHARACTER: Unit Ten, a combat android: the same build and the same face as Volt, made again and kept spotless. Smooth glossy white armour plates over a black undersuit, with thin red light lines. No ear-pieces, no antennas. White hair, perfectly straight, cut level at the jaw. A red visor over the eyes. No scratches, no wear, nothing personal. Perfect posture.
 The game puts Ten and Volt side by side: the player must see at once that they are the same model, and at once which is which.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -204,7 +206,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic proportions. This is smooth illustration, NOT pixel art. Use the attached sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Tam, 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed matte-black steel braces with a thin line of amber light: stolen, made for somebody else and the wrong size, the straps wrapped round twice. Holds a length of steel pipe like a sword.
+CHARACTER: Tam, 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed pale-steel braces with brown leather straps and a thin line of amber light: the ones from Suzu's rig, stolen, made for somebody else and the wrong size. Holds a length of steel pipe like a sword.
 You are drawing this character for the first time: follow the description closely.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -223,7 +225,7 @@ LAYOUT:
   2. FOOT BRACE (light out, straps undone)
   3. PIPE (used as a sword)
   4. ROLLED SLEEVE and hood
-- BOTTOM RIGHT: six flat colour swatches with their names beside them: "Tan", "Patch Brown", "Hair Brown", "Matte Black", "Amber", "Skin".
+- BOTTOM RIGHT: six flat colour swatches with their names beside them: "Tan", "Patch Brown", "Hair Brown", "Pale Steel", "Amber", "Skin".
 
 RULES:
 - Plain flat pale grey background (#dcdcdc). No scenery, no pattern on the background, no lines across it, no height chart.
@@ -241,7 +243,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic proportions. This is smooth illustration, NOT pixel art. Use the attached sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Nao, 19, a girl from the poor streets below a rich family's gate. Slim, with short untidy black hair tucked behind one ear and dark eyes. An open, trusting face. A dark green school-style jacket she has outgrown, too short at the wrists, over a grey jumper, a dark skirt over warm leggings, worn trainers soaked by rain. A small dull grey metal jack at the RIGHT temple with no light in it. No weapon.
+CHARACTER: Nao, 19, a girl from the poor streets below a rich family's gate. Slim, with short untidy black hair tucked behind one ear and dark eyes. An open, trusting face. A dark green school-style jacket she has outgrown, too short at the wrists, over a grey jumper, a dark skirt over warm leggings, worn trainers soaked by rain. A small round dull grey metal jack set into the skin of the RIGHT temple, with no light in it. It is a socket, not a hair clip. No weapon.
 You are drawing this character for the first time: follow the description closely.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -328,7 +330,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Suzu, exactly as on the attached reference sheet `suzu.png`: 17, a girl training in a shinobi clan. Slim and quick. Long black hair tied back and coming loose from a crimson ribbon, which is a strip of the same cloth as her brother's scarf. An open, stubborn, funny face, dark eyes, no mask. A plain slate-grey training uniform with long sleeves, a dark sash and long dark leggings. Over it, an old matte-black reflex rig that is plainly somebody else's and two sizes too big: a jointed steel strip down the spine, a steel brace on each forearm and each foot, every strap pulled to its last hole with the loose end hanging. A small round brass bell on a cord at the LEFT ankle. A straight short sword with a plain pale steel blade.
+CHARACTER: Suzu, exactly as on the attached reference sheet `suzu.png`: 17, a girl training in a shinobi clan. Slim and quick. Black hair in a high ponytail with loose strands round the face, tied with a torn crimson ribbon, which is a strip of the same cloth as her brother's scarf. An open, stubborn, funny face, dark eyes, no mask. A plain slate-grey training tunic with long sleeves, a dark sash and long dark leggings. Over it, an old reflex rig that is plainly somebody else's and two sizes too big: a scuffed matte-black chest and back plate with a jointed pale-steel strip down the spine, and a pale-steel brace on each forearm and each foot, every brown leather strap pulled to its last hole with the loose end hanging. A small round brass bell on a cord at the LEFT ankle. A straight short sword with a plain pale steel blade.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (28 sprites), left to right:
@@ -356,7 +358,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Suzu, exactly as on the attached reference sheet `suzu.png`: 17, a girl training in a shinobi clan. Slim and quick. Long black hair tied back and coming loose from a crimson ribbon, which is a strip of the same cloth as her brother's scarf. An open, stubborn, funny face, dark eyes, no mask. A plain slate-grey training uniform with long sleeves, a dark sash and long dark leggings. Over it, an old matte-black reflex rig that is plainly somebody else's and two sizes too big: a jointed steel strip down the spine, a steel brace on each forearm and each foot, every strap pulled to its last hole with the loose end hanging. A small round brass bell on a cord at the LEFT ankle. A straight short sword with a plain pale steel blade.
+CHARACTER: Suzu, exactly as on the attached reference sheet `suzu.png`: 17, a girl training in a shinobi clan. Slim and quick. Black hair in a high ponytail with loose strands round the face, tied with a torn crimson ribbon, which is a strip of the same cloth as her brother's scarf. An open, stubborn, funny face, dark eyes, no mask. A plain slate-grey training tunic with long sleeves, a dark sash and long dark leggings. Over it, an old reflex rig that is plainly somebody else's and two sizes too big: a scuffed matte-black chest and back plate with a jointed pale-steel strip down the spine, and a pale-steel brace on each forearm and each foot, every brown leather strap pulled to its last hole with the loose end hanging. A small round brass bell on a cord at the LEFT ankle. A straight short sword with a plain pale steel blade.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 6 HORIZONTAL ROWS (32 sprites), left to right:
@@ -435,7 +437,8 @@ Repaint the attached pixel-art sprite sheet `volt_01_locomotion.png`. Keep EVERY
 
 NEW CHARACTER: Unit Ten, exactly as on the attached reference sheet `ten.png`. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: white, perfectly straight, cut level at the jaw, in place of the swept blue hair. It hangs neatly in every frame, even in fast ones.
-- Armour: the same shapes, now glossy white and black. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
+- Ears: remove Volt's ear-pieces and tall fin antennas in every frame. The straight hair covers that place.
+- Armour: Ten's smooth glossy white plates over a black undersuit, as on `ten.png`, in the place of Volt's armour. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
 - Visor and eyes: every cyan visor becomes red. Where the visor is off in the original, it is off here too, and the eyes are pale grey.
 - Every cyan or blue effect (plasma, arcs, thrusters, sparks) becomes bright red with a white core, in the same shape and place.
 - Nothing blue, cyan or magenta is left anywhere on the sheet.
@@ -455,7 +458,8 @@ Repaint the attached pixel-art sprite sheet `volt_03_ground_attacks.png`. Keep E
 
 NEW CHARACTER: Unit Ten, exactly as on the attached reference sheet `ten.png`. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: white, perfectly straight, cut level at the jaw, in place of the swept blue hair. It hangs neatly in every frame, even in fast ones.
-- Armour: the same shapes, now glossy white and black. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
+- Ears: remove Volt's ear-pieces and tall fin antennas in every frame. The straight hair covers that place.
+- Armour: Ten's smooth glossy white plates over a black undersuit, as on `ten.png`, in the place of Volt's armour. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
 - Visor and eyes: every cyan visor becomes red. Where the visor is off in the original, it is off here too, and the eyes are pale grey.
 - Every cyan or blue effect (plasma, arcs, thrusters, sparks) becomes bright red with a white core, in the same shape and place.
 - Nothing blue, cyan or magenta is left anywhere on the sheet.
@@ -476,7 +480,8 @@ Repaint the attached pixel-art sprite sheet `volt_04_specials.png`. Keep EVERYTH
 
 NEW CHARACTER: Unit Ten, exactly as on the attached reference sheet `ten.png`. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: white, perfectly straight, cut level at the jaw, in place of the swept blue hair. It hangs neatly in every frame, even in fast ones.
-- Armour: the same shapes, now glossy white and black. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
+- Ears: remove Volt's ear-pieces and tall fin antennas in every frame. The straight hair covers that place.
+- Armour: Ten's smooth glossy white plates over a black undersuit, as on `ten.png`, in the place of Volt's armour. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
 - Visor and eyes: every cyan visor becomes red. Where the visor is off in the original, it is off here too, and the eyes are pale grey.
 - Every cyan or blue effect (plasma, arcs, thrusters, sparks) becomes bright red with a white core, in the same shape and place.
 - Nothing blue, cyan or magenta is left anywhere on the sheet.
@@ -497,7 +502,8 @@ Repaint the attached pixel-art sprite sheet `volt_06_damage.png`. Keep EVERYTHIN
 
 NEW CHARACTER: Unit Ten, exactly as on the attached reference sheet `ten.png`. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: white, perfectly straight, cut level at the jaw, in place of the swept blue hair. It hangs neatly in every frame, even in fast ones.
-- Armour: the same shapes, now glossy white and black. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
+- Ears: remove Volt's ear-pieces and tall fin antennas in every frame. The straight hair covers that place.
+- Armour: Ten's smooth glossy white plates over a black undersuit, as on `ten.png`, in the place of Volt's armour. Every blue panel becomes white or black. Every cyan light line becomes a thin red one. No scratches or dirt.
 - Visor and eyes: every cyan visor becomes red. Where the visor is off in the original, it is off here too, and the eyes are pale grey.
 - Every cyan or blue effect (plasma, arcs, thrusters, sparks) becomes bright red with a white core, in the same shape and place.
 - Nothing blue, cyan or magenta is left anywhere on the sheet.
@@ -527,7 +533,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Unit Ten, exactly as on the attached reference sheet `ten.png`: a combat android: the same build and the same face as Volt on the attached reference sheet, made again and kept spotless. The armour has the same shapes as Volt's, but it is glossy white and black with thin red light lines where Volt has blue and cyan. White hair, perfectly straight, cut level at the jaw. A red visor over the eyes. No scratches, no wear, nothing personal. Perfect posture. She floats just above the ground, legs together and still: she never walks or runs.
+CHARACTER: Unit Ten, exactly as on the attached reference sheet `ten.png`: a combat android: the same build and the same face as Volt, made again and kept spotless. Smooth glossy white armour plates over a black undersuit, with thin red light lines. No ear-pieces, no antennas. White hair, perfectly straight, cut level at the jaw. A red visor over the eyes. No scratches, no wear, nothing personal. Perfect posture. She floats just above the ground, legs together and still: she never walks or runs.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 5 HORIZONTAL ROWS (20 sprites), left to right:
@@ -610,7 +616,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Tam, exactly as on the attached reference sheet `tam.png`: 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed matte-black steel braces with a thin line of amber light: stolen, made for somebody else and the wrong size, the straps wrapped round twice. Holds a length of steel pipe like a sword.
+CHARACTER: Tam, exactly as on the attached reference sheet `tam.png`: 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed pale-steel braces with brown leather straps and a thin line of amber light: the ones from Suzu's rig, stolen, made for somebody else and the wrong size. Holds a length of steel pipe like a sword.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (30 sprites), left to right:
@@ -638,7 +644,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Tam, exactly as on the attached reference sheet `tam.png`: 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed matte-black steel braces with a thin line of amber light: stolen, made for somebody else and the wrong size, the straps wrapped round twice. Holds a length of steel pipe like a sword.
+CHARACTER: Tam, exactly as on the attached reference sheet `tam.png`: 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed pale-steel braces with brown leather straps and a thin line of amber light: the ones from Suzu's rig, stolen, made for somebody else and the wrong size. Holds a length of steel pipe like a sword.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 5 HORIZONTAL ROWS (32 sprites), left to right:
@@ -667,7 +673,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Tam, exactly as on the attached reference sheet `tam.png`: 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed matte-black steel braces with a thin line of amber light: stolen, made for somebody else and the wrong size, the straps wrapped round twice. Holds a length of steel pipe like a sword.
+CHARACTER: Tam, exactly as on the attached reference sheet `tam.png`: 15, a thin boy who runs parcels over the rooftops. Messy brown hair, a frightened, open face with freckles, no mask. An oversized tan hooded jacket with the sleeves rolled up, patched brown trousers cut off below the knee, bare shins, old canvas shoes. Strapped over both feet and ankles, scuffed pale-steel braces with brown leather straps and a thin line of amber light: the ones from Suzu's rig, stolen, made for somebody else and the wrong size. Holds a length of steel pipe like a sword.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (23 sprites), left to right:
@@ -695,7 +701,7 @@ BACKGROUND AND TECHNICAL RULES:
 - One person in each sprite: never two together.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: ROWS 1 TO 5 are Nao, exactly as on the attached reference sheet `nao.png`: 19, a girl from the poor streets below a rich family's gate. Slim, with short untidy black hair tucked behind one ear and dark eyes. An open, trusting face. A dark green school-style jacket she has outgrown, too short at the wrists, over a grey jumper, a dark skirt over warm leggings, worn trainers soaked by rain. A small dull grey metal jack at the RIGHT temple with no light in it. No weapon.
+CHARACTER: ROWS 1 TO 5 are Nao, exactly as on the attached reference sheet `nao.png`: 19, a girl from the poor streets below a rich family's gate. Slim, with short untidy black hair tucked behind one ear and dark eyes. An open, trusting face. A dark green school-style jacket she has outgrown, too short at the wrists, over a grey jumper, a dark skirt over warm leggings, worn trainers soaked by rain. A small round dull grey metal jack set into the skin of the RIGHT temple, with no light in it. It is a socket, not a hair clip. No weapon.
 ROW 6 is a different person, her little brother Teo, 8: as tall as Nao's waist, round face, black hair under a knitted hat with ear flaps, a yellow raincoat, red wellington boots, the same dull grey jack at the temple, blank eyes.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
@@ -774,7 +780,7 @@ Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvan
 EXACT LAYOUT: 5 portraits of 5 DIFFERENT characters in ONE HORIZONTAL ROW. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
 CHARACTERS, left to right:
-1) Nao, as on `nao.png`: awake, unsure, half a smile. Rim light soft green (#8ec8a0).
+1) Nao, as on `nao.png`: awake, unsure, half a smile, the round grey jack set into the skin of her temple. Rim light soft green (#8ec8a0).
 2) The Shepherd, as on `shepherd.png`: the smooth white head tilted, the one round pale-blue lamp lit. Rim light pale blue (#a8d8ff).
 3) Unit Ten, as on `ten.png`: level, red visor lit. Rim light red (#ff4040).
 4) Unit Nine, the same person as Volt on `volt.jpg` on her very first day: the same face and blue hair, armour brand new without one scratch, visor OFF so the blue eyes show, surprised and curious. Rim light cyan (#59c8ff).
