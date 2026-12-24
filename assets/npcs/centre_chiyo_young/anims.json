@@ -1,41 +1,15 @@
 {
   "id": "centre_chiyo_young",
-  "source": "stand-in (tools/make_centre_people.py)",
+  "source": "art_source/npcs/centre_chiyo_young/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 6, "fps": 6, "loop": true, "boxes": [[0, 0, 26, 68, 47, 25], [26, 0, 26, 68, 47, 25], [52, 0, 26, 68, 47, 25], [78, 0, 26, 68, 47, 25], [104, 0, 26, 68, 47, 25], [130, 0, 26, 68, 47, 25]]},
+    "talk": {"row": 1, "frames": 6, "fps": 8, "loop": true, "boxes": [[156, 0, 36, 68, 42, 25], [192, 0, 36, 68, 42, 25], [228, 0, 38, 68, 41, 25], [266, 0, 38, 68, 41, 25], [304, 0, 38, 68, 41, 25], [342, 0, 38, 68, 41, 25]]},
+    "walk": {"row": 2, "frames": 8, "fps": 10, "loop": true, "boxes": [[380, 0, 30, 69, 45, 24], [410, 0, 28, 69, 46, 24], [438, 0, 28, 69, 46, 24], [466, 0, 36, 68, 42, 25], [502, 0, 36, 68, 42, 25], [538, 0, 28, 68, 46, 25], [566, 0, 24, 69, 48, 24], [590, 0, 34, 68, 43, 25]]}
   }
 }

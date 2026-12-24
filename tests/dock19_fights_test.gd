@@ -12,6 +12,8 @@ var duel: IgnisDuel
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -56,7 +58,7 @@ func until(cond: Callable, limit: int) -> bool:
 func skip_scene() -> void:
 	await frames(20)
 	duel.scene.skipped = true
-	await frames(10)
+	await frames(60)
 
 
 func spawn(id: String, at: Vector2) -> Enemy:
@@ -161,7 +163,8 @@ func _run() -> void:
 
 	# 65%: they lock. Then the deck burns.
 	await until(func() -> bool: return not duel.ignis.is_busy(), 300)
-	duel.ignis.take_hit(hit(duel.ignis.hp - int(duel.ignis.max_hp * 0.6)))
+	duel.ignis.hp = int(duel.ignis.max_hp * 0.66)
+	duel.ignis.take_hit(hit(200))
 	check(await until(func() -> bool: return duel.scene.playing, 200), "at 65% they lock blades")
 	await frames(3)
 	check(duel.ignis.sprite.animation == &"lock", "and Ignis leans into it")

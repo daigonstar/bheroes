@@ -261,8 +261,8 @@ mark_id = &"dock19_flask_light"
 needs = Array[StringName]([&"dock19_kettle_asked"])
 prompt = "AGDA"
 style = "none"
-not_yet = PackedStringArray("AGDA: I'm told to keep it dark, so I'm keeping it dark. I'm also told to go home. One thing at a time.")
-lines = PackedStringArray("AGDA: Is that soup? From him? ...Tell him please. I mean thank you. Tell him thank you.", "AGDA: I can't light that lamp. I was ordered not to. I can't stop you tripping over the switch, though.")
+not_yet = PackedStringArray("AGDA: My orders say to keep it dark. So it's dark. My orders also say to go home. They don't say which to do first.")
+lines = PackedStringArray("AGDA: Is that soup, from him? Tell him 'please'. No. 'Thank you.' I mean, tell him 'thank you'. I'm on duty.", "AGDA: Now, I've been ordered not to light that lamp. Nobody's ordered me to stop you. I'll be facing the wall.")
 
 [node name="GreatLight" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1420, -810)
@@ -271,12 +271,12 @@ mark_id = &"dock19_great_light"
 prompt = "LIGHT THE GREAT LAMP"
 style = "valve"
 sound = &"ember_full"
-lines = PackedStringArray("SAKURA: Whoa. You can see the whole harbour.", "RENJI: And it can see us. Good.")
+lines = PackedStringArray("SAKURA: Oh, wow. You can see the whole harbour!", "RENJI: Whole harbour can see us.", "SAKURA: Good! Hello, harbour!")
 
 [node name="Light" type="Node2D" parent="Stage/Story"]
 position = Vector2(260, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: A lighthouse with the light off.", "RENJI: So nobody comes in close enough to look.")
+lines = PackedStringArray("SAKURA: Who turns off a lighthouse? What about the boats?", "RENJI: They don't want boats coming close.")
 x_range = 500.0
 y_range = 100.0
 

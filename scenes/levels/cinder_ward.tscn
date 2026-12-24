@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=51 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
@@ -30,12 +30,25 @@
 [ext_resource type="Sky" path="res://assets/textures/cinder_ward/cinder_ward_sky.tres" id="32_sky"]
 [ext_resource type="Script" path="res://scripts/ui/area_banner.gd" id="33_banner"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-BoldItalic.ttf" id="34_display_font"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_cinder_ward.tscn" id="omens"]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/cinder_side.tscn" id="35_side"]
 [ext_resource type="PackedScene" path="res://scenes/areas/cinder_heights.tscn" id="40_heights"]
 [ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="36_giver"]
 [ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="37_keep"]
 [ext_resource type="Script" path="res://scripts/ui/story_caption.gd" id="38_caption"]
+[ext_resource type="PackedScene" path="res://scenes/areas/cinder_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_grey_tall.png" id="pic_door_grey_tall"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/concrete_wall.png" id="pic_concrete_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_hazard_tall.png" id="pic_door_hazard_tall"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_switch.gd" id="hero_switch"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/tiles/cinder_ward/catwalk_1.png" id="catwalk_1"]
+[ext_resource type="Texture2D" path="res://assets/tiles/cinder_ward/catwalk_2.png" id="catwalk_2"]
+[ext_resource type="Texture2D" path="res://assets/tiles/cinder_ward/catwalk_3.png" id="catwalk_3"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
 
 [sub_resource type="Environment" id="Environment_rain"]
 background_mode = 2
@@ -97,22 +110,28 @@ size = Vector2(64, 840)
 kind = "wall"
 
 [node name="NoodleAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(420, -60)
+position = Vector2(420, -102)
 script = ExtResource("10_solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "awning"
 
-[node name="AcUnit" type="StaticBody2D" parent="Level"]
-position = Vector2(590, -112)
+[node name="NoodleCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(712, -52)
 script = ExtResource("10_solid")
-size = Vector2(50, 24)
+size = Vector2(52, 52)
+kind = "crate"
+
+[node name="AcUnit" type="StaticBody2D" parent="Level"]
+position = Vector2(790, -106)
+script = ExtResource("10_solid")
+size = Vector2(56, 24)
 kind = "ac"
 
 [node name="FireEscape1" type="StaticBody2D" parent="Level"]
-position = Vector2(700, -140)
+position = Vector2(620, -150)
 script = ExtResource("10_solid")
-size = Vector2(140, 8)
+size = Vector2(136, 8)
 one_way = true
 kind = "balcony"
 
@@ -144,11 +163,17 @@ size = Vector2(60, 40)
 kind = "dumpster"
 
 [node name="MarketAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(1680, -56)
+position = Vector2(1680, -102)
 script = ExtResource("10_solid")
 size = Vector2(160, 8)
 one_way = true
 kind = "awning"
+
+[node name="MarketCrate2" type="StaticBody2D" parent="Level"]
+position = Vector2(1864, -50)
+script = ExtResource("10_solid")
+size = Vector2(56, 50)
+kind = "crate"
 
 [node name="MarketCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(1920, -36)
@@ -177,15 +202,15 @@ size = Vector2(60, 40)
 kind = "dumpster"
 
 [node name="AlleyCrate1" type="StaticBody2D" parent="Level"]
-position = Vector2(3020, -40)
+position = Vector2(3020, -50)
 script = ExtResource("10_solid")
-size = Vector2(56, 40)
+size = Vector2(56, 50)
 kind = "crate"
 
 [node name="AlleyAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(3080, -88)
+position = Vector2(3080, -102)
 script = ExtResource("10_solid")
-size = Vector2(90, 8)
+size = Vector2(78, 8)
 one_way = true
 kind = "awning"
 
@@ -247,7 +272,7 @@ size = Vector2(120, 48)
 kind = "transformer"
 
 [node name="PipeBridge" type="StaticBody2D" parent="Level"]
-position = Vector2(5580, -100)
+position = Vector2(5580, -102)
 script = ExtResource("10_solid")
 size = Vector2(110, 8)
 one_way = true
@@ -365,26 +390,31 @@ kind = "ceiling"
 [node name="PlatformBenchLedge" type="StaticBody2D" parent="Level"]
 position = Vector2(10040, 95)
 script = ExtResource("10_solid")
-size = Vector2(160, 8)
-one_way = true
-kind = "catwalk"
+size = Vector2(160, 55)
+kind = "plinth"
 
 [node name="RailCatwalk1" type="StaticBody2D" parent="Level"]
-position = Vector2(10230, 92)
+position = Vector2(10230, 46)
 script = ExtResource("10_solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "catwalk"
 
+[node name="RailCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(10640, 98)
+script = ExtResource("10_solid")
+size = Vector2(52, 52)
+kind = "crate"
+
 [node name="RailCatwalk2" type="StaticBody2D" parent="Level"]
-position = Vector2(10710, 92)
+position = Vector2(10710, 46)
 script = ExtResource("10_solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "catwalk"
 
 [node name="TunnelUpperWalk" type="StaticBody2D" parent="Level"]
-position = Vector2(10910, 70)
+position = Vector2(10910, 46)
 script = ExtResource("10_solid")
 size = Vector2(95, 8)
 one_way = true
@@ -413,7 +443,7 @@ position = Vector2(12220, 95)
 script = ExtResource("10_solid")
 size = Vector2(120, 8)
 one_way = true
-kind = "catwalk"
+kind = "bench"
 
 [node name="VanWreck" type="StaticBody2D" parent="Level"]
 position = Vector2(12820, 90)
@@ -427,7 +457,7 @@ position = Vector2(13200, 95)
 script = ExtResource("10_solid")
 size = Vector2(100, 8)
 one_way = true
-kind = "catwalk"
+kind = "bench"
 
 [node name="PostBossCrate" type="StaticBody2D" parent="Level"]
 position = Vector2(13480, 114)
@@ -466,13 +496,13 @@ size = Vector2(3480, 400)
 kind = "street"
 
 [node name="ResDumpster1" type="StaticBody2D" parent="Level"]
-position = Vector2(14460, -40)
+position = Vector2(14480, -52)
 script = ExtResource("10_solid")
-size = Vector2(60, 40)
+size = Vector2(64, 52)
 kind = "dumpster"
 
 [node name="ResAwning1" type="StaticBody2D" parent="Level"]
-position = Vector2(14560, -56)
+position = Vector2(14560, -104)
 script = ExtResource("10_solid")
 size = Vector2(150, 8)
 one_way = true
@@ -499,35 +529,41 @@ size = Vector2(52, 36)
 kind = "crate"
 
 [node name="ResDumpster2" type="StaticBody2D" parent="Level"]
-position = Vector2(15680, -40)
+position = Vector2(15600, -52)
 script = ExtResource("10_solid")
-size = Vector2(60, 40)
+size = Vector2(64, 52)
 kind = "dumpster"
 
 [node name="ResAwning2" type="StaticBody2D" parent="Level"]
-position = Vector2(15800, -58)
+position = Vector2(15684, -104)
 script = ExtResource("10_solid")
-size = Vector2(160, 8)
+size = Vector2(112, 8)
 one_way = true
 kind = "awning"
 
+[node name="ResCrate3" type="StaticBody2D" parent="Level"]
+position = Vector2(15930, -54)
+script = ExtResource("10_solid")
+size = Vector2(56, 54)
+kind = "crate"
+
 [node name="ResBalcony3" type="StaticBody2D" parent="Level"]
-position = Vector2(16010, -110)
+position = Vector2(16010, -108)
 script = ExtResource("10_solid")
 size = Vector2(170, 8)
 one_way = true
 kind = "balcony"
 
 [node name="ResCrate2" type="StaticBody2D" parent="Level"]
-position = Vector2(16520, -36)
+position = Vector2(16584, -50)
 script = ExtResource("10_solid")
-size = Vector2(52, 36)
+size = Vector2(52, 50)
 kind = "crate"
 
 [node name="ResAwning3" type="StaticBody2D" parent="Level"]
-position = Vector2(16640, -56)
+position = Vector2(16652, -102)
 script = ExtResource("10_solid")
-size = Vector2(160, 8)
+size = Vector2(148, 8)
 one_way = true
 kind = "awning"
 
@@ -542,7 +578,7 @@ position = Vector2(17210, -56)
 script = ExtResource("10_solid")
 size = Vector2(170, 8)
 one_way = true
-kind = "catwalk"
+kind = "bench"
 
 [node name="Asc2" type="StaticBody2D" parent="Level"]
 position = Vector2(17400, -112)
@@ -739,13 +775,13 @@ size = Vector2(1204, 820)
 kind = "rooftop"
 
 [node name="RelayCoverCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(19840, -596)
+position = Vector2(19840, -610)
 script = ExtResource("10_solid")
-size = Vector2(50, 36)
+size = Vector2(50, 50)
 kind = "crate"
 
 [node name="RelayCatwalk" type="StaticBody2D" parent="Level"]
-position = Vector2(19910, -648)
+position = Vector2(19910, -662)
 script = ExtResource("10_solid")
 size = Vector2(150, 8)
 one_way = true
@@ -782,13 +818,13 @@ width = 4800.0
 position = Vector2(9400, 150)
 script = ExtResource("12_art")
 style = "tunnel"
-width = 5080.0
+width = 4720.0
 
 [node name="Residential" type="Node2D" parent="Stage/ArtZones"]
-position = Vector2(14480, 0)
+position = Vector2(14120, 0)
 script = ExtResource("12_art")
 style = "residential"
-width = 3120.0
+width = 3480.0
 
 [node name="Rooftop" type="Node2D" parent="Stage/ArtZones"]
 position = Vector2(17600, -560)
@@ -1016,7 +1052,7 @@ script = ExtResource("14_cp")
 trigger_offset = -50.0
 
 [node name="Checkpoint9" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(14180, -70)
+position = Vector2(14180, 0)
 script = ExtResource("14_cp")
 trigger_offset = -40.0
 
@@ -1037,6 +1073,30 @@ trigger_offset = -40.0
 
 [node name="Decor" type="Node2D" parent="."]
 
+[node name="Catwalk1" type="Sprite2D" parent="Decor"]
+z_index = -1
+position = Vector2(11980, -44)
+texture = ExtResource("catwalk_1")
+centered = false
+
+[node name="Catwalk2" type="Sprite2D" parent="Decor"]
+z_index = -1
+position = Vector2(12058, -44)
+texture = ExtResource("catwalk_2")
+centered = false
+
+[node name="Catwalk3" type="Sprite2D" parent="Decor"]
+z_index = -1
+position = Vector2(12136, -44)
+texture = ExtResource("catwalk_1")
+centered = false
+
+[node name="Catwalk4" type="Sprite2D" parent="Decor"]
+z_index = -1
+position = Vector2(12214, -44)
+texture = ExtResource("catwalk_3")
+centered = false
+
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="StreetTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
@@ -1054,7 +1114,7 @@ rifle = true
 sight_range = 280.0
 
 [node name="MarketTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(1840, 0)
+position = Vector2(1800, 0)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1155,7 +1215,7 @@ sight_range = 280.0
 position = Vector2(9720, 150)
 
 [node name="PlatformTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(10120, 150)
+position = Vector2(10120, 95)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1178,7 +1238,7 @@ position = Vector2(11740, 150)
 position = Vector2(13900, 10)
 
 [node name="ShaftTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(14240, -70)
+position = Vector2(14240, 0)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1212,7 +1272,7 @@ sight_range = 280.0
 position = Vector2(19820, -560)
 
 [node name="RelayDrone1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("21_drone")]
-position = Vector2(19980, -690)
+position = Vector2(19980, -720)
 
 [node name="RelayBruiser" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("22_bruiser")]
 position = Vector2(20080, -560)
@@ -1277,6 +1337,9 @@ anim = &"idle_b"
 
 [node name="ArchonEscort" type="Node2D" parent="."]
 script = ExtResource("24_boss")
+song_kicks_in = 10.0
+boss_title = "ARCHON ESCORT"
+boss_subtitle = "Mag-van, Aegis projector"
 
 [node name="Items" type="Node2D" parent="."]
 
@@ -1473,7 +1536,7 @@ interior_bounds = Rect2(10000, -1670, 460, 260)
 inside_building = true
 
 [node name="RailCatwalk2Window" type="Area2D" parent="Stage/Doors"]
-position = Vector2(10780, 92)
+position = Vector2(10780, 46)
 script = ExtResource("30_door")
 target_path = NodePath("../TicketIntWindow")
 label = "TICKET OFFICE"
@@ -1578,6 +1641,36 @@ target_path = NodePath("../../../Heights/Stage/Doors/KilnRoofDoor")
 label = "KILN HEIGHTS ROOF"
 opens_from_other_side = &"kiln_roof_open"
 
+[node name="LoftGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(15210, 0)
+script = ExtResource("hero_door")
+gate_id = &"cinder_loft"
+seal = "shutter"
+look = PackedStringArray("RENJI: No handle. Something up on the wall works it. I can't reach that from here.")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/LoftDoor")
+label = "DEAD LETTER LOFT"
+
+[node name="LockupGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(6620, 0)
+script = ExtResource("hero_door")
+gate_id = &"cinder_lockup"
+seal = "lasers"
+look = PackedStringArray("RENJI: Lasers. Too close together, even for me.")
+door_picture = ExtResource("pic_door_grey_tall")
+housing = ExtResource("pic_concrete_wall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/LockupDoor")
+label = "EVIDENCE OFFICE"
+
+[node name="SignalGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(10500, 150)
+script = ExtResource("hero_door")
+gate_id = &"cinder_signal"
+seal = "welded"
+look = PackedStringArray("RENJI: Welded shut. And there's a green light under the door.")
+door_picture = ExtResource("pic_door_hazard_tall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/SignalDoor")
+label = "SIGNAL BOX 3"
+
 [node name="Exits" type="Node2D" parent="Stage"]
 
 [node name="MetroTunnel" type="Area2D" parent="Stage/Exits"]
@@ -1587,7 +1680,7 @@ ward = &"flooded_metro"
 arrive_at = "Stage/Exits/CinderTunnel"
 sign = "LINE 3 TUNNEL"
 prompt = "THE TUNNEL TO THE METRO"
-shut_lines = PackedStringArray("SAKURA: The tunnel goes on. The flood gate's shut from the far side.", "RENJI: Then we come at it from the far side.")
+shut_lines = PackedStringArray("SAKURA: It just keeps going. There's a flood gate, though, and it's shut from the other side. | LANTERN (COMM): There's a flood gate down there. It only opens from the far side.", "RENJI: We'll come at it from there, then.")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"metro_cinder_tunnel"])
 
@@ -1633,9 +1726,189 @@ position = Vector2(16900, -1450)
 script = ExtResource("31_lore")
 lore_id = &"high_terrace_note"
 
+[node name="Secrets" type="Node2D" parent="Stage"]
+
+[node name="LoftSwitch" type="Node2D" parent="Stage/Secrets"]
+position = Vector2(15264, -196)
+script = ExtResource("hero_switch")
+gate_id = &"cinder_loft"
+
+[node name="EchoStars" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(18965, -942)
+script = ExtResource("37_keep")
+collectable_id = &"echo_cinder_stars"
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="SecretStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(19050, -780)
+script = ExtResource("star")
+
+[node name="SecretStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(19180, -834)
+script = ExtResource("star")
+
+[node name="SecretStar3" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(19050, -888)
+script = ExtResource("star")
+
+[node name="SecretStar4" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(18910, -942)
+script = ExtResource("star")
+
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Opening" type="Node2D" parent="Stage/Story"]
+position = Vector2(80, 0)
+script = ExtResource("scene")
+mark_id = &"cinder_opening"
+opening = true
+freeze = true
+lines = PackedStringArray("@hide hero", "@cast RENJI renji -120", "@camera 760 -330 0", "@fade in 1.6", "@camera+ 240 0 6", "LANTERN (COMM): Good evening, Renji. It's past curfew, it's raining, and you're forty minutes late.", "RENJI: Boots were wet.", "LANTERN (COMM): Were they dry when you left?", "RENJI: No.", "@walk RENJI 300 80", "WOMAN: —don't forget your umbrella, it's going to—", "RENJI: She's still here.", "LANTERN (COMM): Three years now. Don't stand with her too long. You know how you get.", "RENJI: Tell me again what the relay does.", "LANTERN (COMM): I've told you twice.", "RENJI: Was tired both times.", "LANTERN (COMM): Every ward has one, up on a mast. The night of the Hollowing it got a hook into everybody here.", "LANTERN (COMM): It's still pulling. What's left of her goes up to the Spire a little at a time. Take the relay, and it lets go.", "RENJI: Does she wake up?", "LANTERN (COMM): Not from that alone. I won't tell you that she does.", "RENJI: All right.", "LANTERN (COMM): You'll need its key first. There's a van bringing it through the Line 3 tunnel tonight, with an escort.", "LANTERN (COMM): A girl from Kurogane House keeps calling to help you with it. I've told her to stay at home.", "RENJI: Good.", "@act RENJI interact", "@wait 0.9", "RENJI: ...Umbrella. I'll remember.", "@hero 300", "@camera hero")
+
+[node name="ShieldTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(1020, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("LANTERN (COMM): There's an Archon patrol ahead of you. Bullets don't get through those shields, but heat does.", "RENJI: Takeda used to say that.", "LANTERN (COMM): What did he say, exactly?", "RENJI: 'Heat breaks the shield.' Then he'd make us do it a hundred times.")
+
+[node name="LightsTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(1560, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: Noodle place still has its lights on.", "LANTERN (COMM): Nobody cut the power down there. I can turn it off from here, if it bothers you.", "RENJI: No. Leave it.")
+
+[node name="AlleyTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(2870, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("LANTERN (COMM): My map stops at the alleys, Renji. What's back there?", "RENJI: Laundry. The old dojo.", "LANTERN (COMM): Do you want to talk about it?", "RENJI: Gate sticks. That's all.")
+
+[node name="YardTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(4680, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("LANTERN (COMM): The drones can't see into the transformer yard, so stay close to the machines. Don't touch them.", "RENJI: How close?", "LANTERN (COMM): If your hair stands up, that's too close.")
+
+[node name="BakeryTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(6000, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: Used to be a bakery on Fourth. You could smell it from here.", "LANTERN (COMM): What did you get?", "RENJI: Whatever was left. We went at closing.", "LANTERN (COMM): Who's 'we'?", "RENJI: ...What's after the yard.")
+
+[node name="DriveTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(7330, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("RENJI: Why not just break the relay.", "LANTERN (COMM): Because it screams, and then the Spire sends everyone it has. With its key it just goes to sleep.", "LANTERN (COMM): I was there when somebody tried it the other way.", "RENJI: When?", "LANTERN (COMM): The arcs in there fire one after another. Count them before you go through.")
+
+[node name="LineThreeTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(9480, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("LANTERN (COMM): Line 3 is right underneath you, and the van's stopped. I make it four minutes until it moves again.", "RENJI: Stopped for what?", "LANTERN (COMM): I don't know. I'd feel better if I did.")
+
+[node name="QuietComm" type="Node2D" parent="Stage/Story"]
+position = Vector2(10290, 150)
+script = ExtResource("beat")
+lines = PackedStringArray("LANTERN (COMM): That Kurogane girl's stopped calling. She was ringing every ten minutes.", "RENJI: Good.", "LANTERN (COMM): No, Renji. It isn't.")
+
+[node name="TunnelTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(13470, 150)
+script = ExtResource("scene")
+mark_id = &"cinder_tunnel_talk"
+freeze = true
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -330", "@camera 40 0 0.6", "@walk+ RENJI 130 80", "SAKURA: Hey! You can't just pick up the drive and walk off! We fought a van! Together!", "@walk SAKURA 50 230", "SAKURA: Are you all right? You look like you haven't slept since the grid went up. Have you? Is that blood or oil?", "@face RENJI left", "RENJI: Oil.", "RENJI: You've still got a home. Go back to it.", "@wait 0.8", "SAKURA: No.", "SAKURA: When it happened, my family shut the doors. We've got very thick walls. We could still hear it.", "SAKURA: I'm not going back to sit behind them. You don't have to like me. Just tell me where to stand.", "@wait 1.2", "LANTERN (COMM): I did tell her to stay home. Twice.", "SAKURA: Three times!", "@face RENJI right", "RENJI: ...Keep up, then. And don't get killed.", "LANTERN (COMM): The relay is above you now, over the rooftops. There's bread in Renji's left pocket. Eat it, both of you.", "@hero 130", "@camera hero")
+
+[node name="QuietBlockTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(14170, -70)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: It's so quiet. I'm going to talk, is that all right? I talk when it's quiet. I'm doing it now.", "RENJI: Noticed.", "LANTERN (COMM): Let her, Renji. I've had three years of you saying 'fine'.")
+
+[node name="LookTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(15110, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: You don't look at them. The people. You go all the way round and you don't look.", "RENJI: Look too long and you start hearing things.", "SAKURA: Then I'll do it. Somebody should. Hello! Sorry, excuse us, we're just coming past.")
+
+[node name="GateTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(17670, -560)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: You can see our gate from here! The one with the lamps. They'll have found my note by now, and my mother will be...", "SAKURA: Anyway! Roofs! I like roofs.", "RENJI: You can still go.", "SAKURA: You asked me that already.")
+
+[node name="HoodTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(18650, -560)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: What's Lantern like? In person? Tall? I've decided tall.", "RENJI: Wears a hood.", "SAKURA: Indoors?", "RENJI: Didn't ask.", "LANTERN (COMM): I can hear you both. There's a drone on the next roof.")
+
+[node name="RelayTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(20260, -560)
+script = ExtResource("scene")
+mark_id = &"cinder_relay_talk"
+freeze = true
+lines = PackedStringArray("@clear 520", "@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -60", "@camera 110 -20 0.8", "SAKURA: That's it? I thought it'd be bigger. It hums. It's like a fridge, a really sad fridge.", "LANTERN (COMM): That hum is people, Sakura.", "@wait 0.6", "SAKURA: ...Oh.", "LANTERN (COMM): Hold the drive against the mast. It'll think that somebody's come to service it, and it won't call for help.", "RENJI: And then.", "LANTERN (COMM): Then it lets go of Cinder Ward. You'll hear it stop. The drive ought to tell us where the next one is, too.", "SAKURA: And everybody down there wakes up?", "RENJI: No.", "RENJI: But nobody takes any more off them.", "@wait 0.6", "SAKURA: Okay. That's still good. That's really good, isn't it?", "LANTERN (COMM): It's the first good thing in three years. Do it, and then come home. There are dry socks.", "@hero 0", "@camera hero")
+
+[node name="BackHum" type="Node2D" parent="Stage/Story"]
+position = Vector2(330, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("SAKURA: It's stopped, the hum. I didn't know I'd been hearing it until it wasn't there. | LANTERN (COMM): The hum's stopped. Can you hear that?", "RENJI: Slept through last night.", "SAKURA: You did? The whole night? Renji, that's huge!", "RENJI: Don't make it a thing.")
+
+[node name="BackSoup" type="Node2D" parent="Stage/Story"]
+position = Vector2(1560, 0)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"kuro_joined"
+lines = PackedStringArray("KURO (COMM): You have stopped at that noodle shop four times. There is no tactical reason to stop there.", "RENJI: There's soup.", "KURO (COMM): ...What kind of soup.")
+
+[node name="BackCat" type="Node2D" parent="Stage/Story"]
+position = Vector2(2300, 0)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"volt_joined"
+lines = PackedStringArray("VOLT (COMM): Renji says that this ward is home. I have stood in it for an hour. What am I supposed to feel?", "SAKURA: I don't know! Is anything nice? Is there anything where you are that's nice? | RENJI: Depends where you're standing.", "VOLT (COMM): There is a cat asleep on my foot.", "SAKURA: That's it! That's the feeling! | RENJI: That's it.")
+
+[node name="BackBakery" type="Node2D" parent="Stage/Story"]
+position = Vector2(5200, 0)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"dock19_manifest"
+lines = PackedStringArray("SAKURA: Somebody's melted the lock off the bakery. And they've left money on the counter? Who breaks in and leaves money?", "RENJI: Ignis. Put a ball through that window when we were nine.", "SAKURA: So he came back to pay for it. He's not that scary, is he?", "RENJI: Don't tell him that.")
+
+[node name="BackSteps" type="Node2D" parent="Stage/Story"]
+position = Vector2(6000, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("LANTERN (COMM): Somebody's swept the steps on Fourth. It wasn't anyone I sent.", "RENJI: Broom's still here.", "LANTERN (COMM): Then leave it where it is. They'll want it tomorrow.")
+
+[node name="BackPosters" type="Node2D" parent="Stage/Story"]
+position = Vector2(7330, 0)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"centre_broadcast"
+lines = PackedStringArray("SAKURA: We're on the posters now! They've got my nose wrong. Do I look like that? That's a criminal's nose.", "RENJI: We should get you a hat.", "KURO (COMM): There is no poster of me. I have checked every wall.")
+
+[node name="BackBench" type="Node2D" parent="Stage/Story"]
+position = Vector2(15110, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("SAKURA: She's moved. The lady by the bench. She was facing the wall before, I know she was, I said hello to her.", "RENJI: ...She's facing the street.", "SAKURA: Hello! It's us again!")
+
+[node name="BackTiles" type="Node2D" parent="Stage/Story"]
+position = Vector2(17670, -560)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"kuro_joined"
+lines = PackedStringArray("KURO (COMM): Three tiles on this roof were loose. I have fixed them.", "SAKURA: Aw, Kuro! For the neighbours? | RENJI: Good of you.", "KURO (COMM): They were noisy. I dislike noise. That is all it was.")
+
+[node name="BackMast" type="Node2D" parent="Stage/Story"]
+position = Vector2(18650, -560)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"volt_joined"
+lines = PackedStringArray("VOLT (COMM): That mast has been silent since you took the relay. I still listen to it every night. I cannot say why.", "LANTERN (COMM): So do I, Volt.")
+
 [node name="SideDistrict" parent="." instance=ExtResource("35_side")]
 
 [node name="Heights" parent="." instance=ExtResource("40_heights")]
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 21000)
 
 [node name="Quests" type="Node2D" parent="."]
 
@@ -1643,10 +1916,10 @@ lore_id = &"high_terrace_note"
 position = Vector2(510, 0)
 script = ExtResource("36_giver")
 quest_id = &"two_bowls"
-offer = PackedStringArray("MR. OKABE: —two bowls, extra egg, she always wants extra—", "SAKURA: He's ordering for two. Who's the other bowl for?", "RENJI: There's a laundry tag on his collar. The court's off the back alleys.")
+offer = PackedStringArray("MR. OKABE: —two bowls, extra egg, she always wants extra—", "SAKURA: He's ordering for two. Who's the other bowl for? Is somebody meeting him? | LANTERN (COMM): He's ordering for two, Renji. Who was he waiting for?", "RENJI: Tag on his collar. Laundry Court, off the alleys. Could ask there.")
 remind = PackedStringArray("MR. OKABE: —two bowls, extra egg—", "RENJI: Laundry Court first.")
-finish = PackedStringArray("SAKURA: Sir? This was in the lost property. It's you, I think. And her.", "MR. OKABE: ...Emi. That's Emi. She blinked last, she always wins.", "MR. OKABE: How long have I been standing here?", "RENJI: A while. She'll be glad you're late.", "MR. OKABE: Take this. One egg, any bowl. I have to go and find my girl.")
-after = PackedStringArray("MR. OKABE: Two bowls. I'll order when she's here.")
+finish = PackedStringArray("SAKURA: Sir? This was in the lost property. I think that's you, and I think that's her. | RENJI: This was in the lost property. That's you.", "MR. OKABE: ...Emi. That's my Emi. She pulled that face on purpose, you know, she always does.", "MR. OKABE: Is it late? She doesn't like walking home on her own. How long have I been here?", "RENJI: A while. She'll want to see you.", "MR. OKABE: Then you have this, please. It was for her egg. I'll buy her another. I have to go and find Emi.")
+after = PackedStringArray("MR. OKABE: I won't order yet. It'd go cold. Emi likes hers hot.")
 hollow = NodePath("../../Hollows/NoodleHollow2")
 awake_line = "Emi. Her name's Emi."
 prompt = "LISTEN"
@@ -1670,3 +1943,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("38_caption")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

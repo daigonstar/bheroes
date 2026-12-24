@@ -2,9 +2,10 @@
   "id": "burner",
   "source": "references/lodestone-beacon/games/streets/assets/enemies/stage2_magma_trooper.png (placeholder art)",
   "sheet": "sheet.png",
-  "cell_w": 71,
+  "density": 2,
+  "cell_w": 72,
   "cell_h": 78,
-  "anchor_x": 33,
+  "anchor_x": 34,
   "anchor_y": 76,
   "animations": {
     "idle": {

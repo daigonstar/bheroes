@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_cinder_loft"
+title = "Undelivered"
+ward = &"cinder_ward"
+kind = 0
+set_name = "Echo Shards"
+body = "A courier counting parcels to stay awake. \"Two left, then home.\" The count starts again, and never gets to one."
+behind = &"sakura_wave"
+color = Color(0.56, 0.9, 1, 1)

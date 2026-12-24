@@ -374,6 +374,37 @@ prompt_height = 88.0
 lines = PackedStringArray("Renji: ...You left the lights on. Leave them on.")
 speaker = NodePath("../../People/RenjiAtHome")
 
+[node name="OldRegular" type="Area2D" parent="Stations"]
+position = Vector2(496, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Talk"
+size = Vector2(56, 60)
+prompt_height = 92.0
+lines = PackedStringArray("Old regular: Forty years on the docks. This is the only stool that never moved under me.", "Old regular: Get the broth. Don't ask what's in it. Subaru doesn't like that.")
+speaker = NodePath("../../People/OldRegular")
+
+[node name="Courier" type="Area2D" parent="Stations"]
+position = Vector2(284, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Talk"
+size = Vector2(56, 60)
+prompt_height = 92.0
+lines = PackedStringArray("Courier: Three streets shut, two bridges out, and the noodles are still hot. I'm that good.", "Courier: Don't tell Subaru I leave the bike in here.")
+speaker = NodePath("../../People/Courier")
+
+[node name="Cat" type="Area2D" parent="Stations"]
+position = Vector2(1580, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Pet"
+size = Vector2(48, 60)
+prompt_height = 88.0
+lines = PackedStringArray("It allows this.")
+speaker = NodePath("../../People/Cat")
+follows = true
+
 [node name="Jukebox" type="Area2D" parent="Stations"]
 position = Vector2(1396, 0)
 script = ExtResource("13")
@@ -541,6 +572,36 @@ tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
 flip = true
 
+[node name="OldRegular" type="Node2D" parent="People"]
+position = Vector2(500, 0)
+script = ExtResource("14")
+sheet_id = &"old_regular"
+anim = &"sit"
+routine = PackedStringArray("sit", "drink")
+depth = 0.5
+lift = 0.33
+tint = Color(1, 0.9, 0.8, 1)
+
+[node name="Courier" type="Node2D" parent="People"]
+position = Vector2(284, 0)
+script = ExtResource("14")
+sheet_id = &"courier"
+routine = PackedStringArray("idle", "check")
+after_talk = &"wave"
+depth = 0.8
+flip = true
+
+[node name="Cat" type="Node2D" parent="People"]
+position = Vector2(1580, 0)
+script = ExtResource("14")
+sheet_id = &"stray_cat"
+anim = &"sit"
+routine = PackedStringArray("sit", "walk", "groom", "sleep", "walk")
+after_talk = &"groom"
+walks = 110.0
+depth = 0.3
+tint = Color(1.35, 1.25, 1.2, 1)
+
 [node name="RenjiAtHome" type="Node2D" parent="People"]
 position = Vector2(1290, 0)
 script = ExtResource("14")
@@ -555,6 +616,8 @@ position = Vector2(1290, 0)
 script = ExtResource("14")
 sheet_id = &"sakura_hub"
 anim = &"sit"
+routine = PackedStringArray("sit", "polish")
+after_talk = &"laugh"
 depth = 1.6
 flip = true
 hero_id = &"sakura"

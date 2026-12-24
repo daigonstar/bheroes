@@ -9,11 +9,18 @@ extends ArcHazard
 const BEAM := Color(1.0, 0.24, 0.26)
 
 @export var sealed := false
+## Sealed lasers with a file in data/gates/: the hero with that field move
+## dodges or dashes through, and they stay off from then on.
+@export var gate_id: StringName = &""
+
+var _wall: StaticBody2D
 
 
 func _ready() -> void:
 	super._ready()
-	if sealed and not Engine.is_editor_hint():
+	if gate_id != &"" and not Engine.is_editor_hint():
+		add_to_group(&"map_locked")
+	if sealed and not Engine.is_editor_hint() and not map_open():
 		var wall := StaticBody2D.new()
 		wall.collision_layer = 1
 		wall.collision_mask = 0
@@ -24,10 +31,40 @@ func _ready() -> void:
 		shape.position = Vector2(width / 2.0, -height / 2.0)
 		wall.add_child(shape)
 		add_child(wall)
+		_wall = wall
+
+
+## True once the gate has been passed: the ward map takes its lock away.
+func map_open() -> bool:
+	return gate_id != &"" and Party.has_mark(HeroGateData.open_mark(gate_id))
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if _wall and gate_id != &"":
+		_watch_gate()
+
+
+func _watch_gate() -> void:
+	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
+	if hero == null:
+		return
+	var off := hero.global_position - global_position - Vector2(width / 2.0, 0.0)
+	if absf(off.y) > height or absf(off.x) > 90.0:
+		return
+	Party.mark(HeroGateData.seen_mark(gate_id))
+	var gate := HeroGateData.find(gate_id)
+	if gate and hero.hero.field_moves.has(gate.needs) and absf(off.x) < width / 2.0 + 24.0 \
+			and hero.state in [HeroController.State.DASH, HeroController.State.DODGE]:
+		Party.mark(HeroGateData.open_mark(gate_id))
+		_wall.queue_free()
+		_wall = null
+		Sfx.play_at(&"aegis_break", global_position)
+		GameFeel.spark(get_parent(), global_position + Vector2(width / 2.0, -height / 2.0), BEAM, 24)
 
 
 func is_active() -> bool:
-	return sealed or super.is_active()
+	return (sealed and not map_open()) or (not sealed and super.is_active())
 
 
 func is_warning() -> bool:

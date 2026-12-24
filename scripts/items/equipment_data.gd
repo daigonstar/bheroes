@@ -1,8 +1,8 @@
 class_name EquipmentData
 extends Resource
 ## One piece of equipment. Weapons belong to one hero and stay within that
-## hero's weapon type, so they reuse the hero's animations; everything else is
-## shared by the whole crew.
+## hero's weapon type, so they reuse the hero's animations. Everything else fits
+## anyone, but only one hero can have it on at a time.
 
 enum Slot { WEAPON, BODY, HEAD, ACCESSORY }
 

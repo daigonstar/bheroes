@@ -1,5 +1,5 @@
 class_name IgnisRival
-extends Enemy
+extends BossBody
 ## Ignis, fighting Renji in earnest and holding nothing back except the last
 ## blow. Same school, same height, fists on fire.
 ##
@@ -10,7 +10,9 @@ extends Enemy
 ##   uppercut    for anyone jumping at him
 ##   rush        Inferno Rush: crosses the deck and leaves burning tracks
 ##   ring        Magma Ring: slams the deck, fire runs both ways. Jump it
-##   burst       breaks out after four hits in a row, so nobody juggles him
+##   collar      red flash: grabs Renji by the coat, through any guard. Roll it
+##   meteor      jumps out of sight, comes down where Renji is, fire both ways
+##   burst       breaks out after five hits in a row, so nobody pins him down
 ## He knows how Renji fights: land the same attack a third time in a short
 ## while and he blocks it and answers. Mixing attacks beats him.
 ##
@@ -24,8 +26,6 @@ signal locked_blades
 
 const FLAME := Color(1.0, 0.45, 0.18)
 const REMEMBERS := 6
-const COPIED := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
-	"launches", "unblockable", "lunge", "armour", "hitstop", "shake", "cooldown"]
 
 @export var close_range := 62.0
 ## Health he won't go below, and the health at which the two of them lock.
@@ -37,7 +37,6 @@ var angry := false
 
 ## What he does instead of his idle stance while the fight is paused.
 var _pose := &""
-var _queue: Array[EnemyMove] = []
 var _seen: Array[StringName] = []
 var _taken := 0
 var _last := &""
@@ -77,6 +76,17 @@ var _ring := EnemyMove.make(&"ring", {
 	"hitbox": Rect2(-54, -40, 108, 40), "damage": 15, "knockback": Vector2(200, -250),
 	"launches": true, "hitstop": 0.12, "shake": 6.0,
 })
+var _collar := EnemyMove.make(&"collar", {
+	"anim": &"throw", "windup": 0.55, "active": 0.24, "recovery": 0.75, "cooldown": 0.8, "armour": true,
+	"hitbox": Rect2(2, -76, 48, 66), "damage": 18, "knockback": Vector2(-260, -260),
+	"launches": true, "unblockable": true, "lunge": 280.0, "hitstop": 0.14, "shake": 4.0,
+})
+var _meteor := EnemyMove.make(&"meteor", {
+	"anim": &"rise", "windup": 0.45, "active": 1.5, "recovery": 0.9, "cooldown": 0.9, "armour": true,
+	"hitbox": Rect2(-44, -60, 88, 64), "damage": 18, "knockback": Vector2(180, -260),
+	"launches": true, "hitstop": 0.12, "shake": 6.0,
+})
+var _falling := false
 var _burst := EnemyMove.make(&"burst", {
 	"anim": &"super", "windup": 0.22, "active": 0.2, "recovery": 0.5, "cooldown": 0.5, "armour": true,
 	"hitbox": Rect2(-60, -84, 120, 84), "damage": 7, "knockback": Vector2(280, -130), "shake": 3.0,
@@ -89,13 +99,17 @@ func move_color(_move: EnemyMove) -> Color:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	if _falling and state != State.ATTACK:
+		_falling = false
 	if _since_hit > 1.4:
 		_taken = 0
 
 
 func _think(delta: float) -> void:
-	if not _queue.is_empty():
-		start_move(_queue.pop_front())
+	if _taken >= 5:
+		_break_out()
+		return
+	if _carry_on():
 		return
 	var target := find_target()
 	if target == null:
@@ -116,14 +130,26 @@ func _think(delta: float) -> void:
 		return
 	if dx <= close_range:
 		if _last == &"jab":
-			_go(_sweep if randf() < 0.6 else _ring)
+			_go([_sweep, _collar, _ring].pick_random())
+			if angry and _last == &"sweep":
+				_queue = [_uppercut]
 		else:
 			_go(_jab)
 			_queue = [_haymaker]
+			if angry:
+				if randf() < 0.5:
+					_queue.push_front(_jab)
+				else:
+					_queue.append(_sweep)
 	elif dx <= 260.0 and _last != &"rush" and randf() < 0.05:
 		_go(_rush)
 	elif dx > 260.0 and randf() < 0.04:
-		_go(_ring if _last == &"rush" else _rush)
+		if angry and _last != &"meteor" and randf() < 0.5:
+			_go(_meteor)
+		else:
+			_go(_ring if _last == &"rush" else _rush)
+			if angry and _last == &"rush":
+				_queue = [_rush]
 	else:
 		state = State.CHASE
 		velocity.x = move_toward(velocity.x, walk_speed * facing, 800.0 * delta)
@@ -137,15 +163,19 @@ func _go(move: EnemyMove) -> void:
 
 func start_move(move: EnemyMove) -> void:
 	_taken = 0
-	if angry:
-		var fast := EnemyMove.new()
-		for p: String in COPIED:
-			fast.set(p, move.get(p))
-		fast.windup *= 0.82
-		fast.cooldown *= 0.6
-		fast.recovery *= 0.9
-		move = fast
+	pace = 0.82 if angry else 1.0
 	super(move)
+
+
+func _punish_heal() -> EnemyMove:
+	return _rush
+
+
+## Shakes Renji off in a burst of fire.
+func _break_out() -> void:
+	_queue.clear()
+	_last = &"burst"
+	start_move(_burst)
 
 
 func _move_started(move: EnemyMove) -> void:
@@ -155,6 +185,11 @@ func _move_started(move: EnemyMove) -> void:
 			Sfx.play_at(&"flame_dash", global_position)
 		&"uppercut":
 			velocity.y = -210.0
+		&"meteor":
+			_falling = false
+			velocity.y = -640.0
+			Sfx.play_at(&"flame_dash", global_position)
+			GameFeel.spark(get_parent(), global_position, FLAME, 24)
 		&"ring":
 			_fire_ring(230.0)
 			if angry:
@@ -175,6 +210,9 @@ func _fire_ring(speed: float) -> void:
 
 
 func _active_tick(move: EnemyMove, delta: float) -> void:
+	if move.id == &"meteor":
+		_fly(delta)
+		return
 	if move.id != &"rush":
 		return
 	velocity.x = move_toward(velocity.x, 0.0, 500.0 * delta)
@@ -185,6 +223,33 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 			"ground": true, "size": Vector2(18, 18), "damage": 7, "life": 0.9, "color": FLAME,
 			"knockback": Vector2(90, -150), "source": self, "sfx": &"",
 		})
+
+
+## Up, over to where Renji is, a beat in the air, then straight down.
+func _fly(delta: float) -> void:
+	var target := find_target()
+	if _falling:
+		velocity = Vector2(0, 760.0)
+		if is_on_floor():
+			_falling = false
+			_state_time = 99.0  # landed: into the recovery
+			_fire_ring(240.0)
+			AttackFx.impact(get_parent(), global_position + Vector2(0, -10), FLAME, 70.0)
+			GameFeel.shake(6.0, 0.35)
+	elif velocity.y > -120.0:
+		velocity.y = 0.0
+		if target and _state_time < 0.95:
+			global_position.x = move_toward(global_position.x, target.global_position.x, 520.0 * delta)
+		if _state_time > 1.12:
+			_falling = true
+	elif target:
+		global_position.x = move_toward(global_position.x, target.global_position.x, 300.0 * delta)
+
+
+## The swing only counts on the way down.
+func _do_hits(move: EnemyMove) -> void:
+	if move.id != &"meteor" or _falling:
+		super(move)
 
 
 # --- Taking hits ----------------------------------------------------------
@@ -210,12 +275,8 @@ func take_hit(hit: HitInfo) -> bool:
 		_seen.append(id)
 		if _seen.size() > REMEMBERS:
 			_seen.pop_front()
-	var floor_hp := roundi(max_hp * stops_at)
-	var softened := HitInfo.new()
-	for p in ["knockback", "hitstun", "launches", "hitstop", "shake", "facing", "source", "breaks_aegis", "unblockable"]:
-		softened.set(p, hit.get(p))
-	softened.damage = mini(hit.damage, maxi(hp - floor_hp, 0))
-	super(softened)
+	var floor_hp := lowest_hp()
+	super(hit)
 	hp = maxi(hp, floor_hp)
 	if hp <= floor_hp:
 		_done = true
@@ -226,6 +287,10 @@ func take_hit(hit: HitInfo) -> bool:
 		_stop()
 		locked_blades.emit()
 	return true
+
+
+func lowest_hp() -> int:
+	return roundi(max_hp * stops_at)
 
 
 func _on_damaged(_hit: HitInfo) -> void:
@@ -270,19 +335,6 @@ func _stop() -> void:
 	velocity = Vector2.ZERO
 	_enter(State.IDLE)
 	_play(&"idle", true)
-
-
-func _run_state(delta: float) -> void:
-	super(delta)
-	if state == State.HURT and _taken >= 4 and is_on_floor():
-		_queue.clear()
-		_last = &"burst"
-		start_move(_burst)
-
-
-func stagger(time: float) -> void:
-	_queue.clear()
-	super(time)
 
 
 ## His sheet has no launched or knocked-out rows, only a knockdown.

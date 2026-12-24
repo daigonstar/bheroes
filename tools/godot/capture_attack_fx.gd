@@ -17,7 +17,6 @@ func _ready() -> void:
 
 func snap(name: String) -> void:
 	var img := get_viewport().get_texture().get_image()
-	img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
 	img.save_png("%s/%02d_%s.png" % [out_dir, shot, name])
 	shot += 1
 
@@ -88,8 +87,8 @@ func _run() -> void:
 	await wait(60)
 	# The equip menu after equipping an item.
 	level.get_node("UI/EquipMenu").open()
-	level.get_node("UI/EquipMenu")._accept()
-	level.get_node("UI/EquipMenu")._accept()
+	level.get_node("UI/EquipMenu").gear.choose()
+	level.get_node("UI/EquipMenu").gear.choose()
 	await wait(4)
 	snap("equip_menu")
 	get_tree().quit()

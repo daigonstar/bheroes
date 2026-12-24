@@ -30,14 +30,18 @@ that step needs.
 | **This page** | Setting up, running the game, the daily loop, where everything lives |
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
+| [hero-secrets.md](hero-secrets.md) | Places only some heroes can reach: what's where, how they open for a new hero, and how to add one |
+| [cutscenes.md](cutscenes.md) | Dialogue, banter and cutscenes: how to write and stage them. How each character talks: [voices.md](../story/voices.md) |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
 | [metro.md](metro.md) | The Flooded Metro ward: its areas, quests, the Glass Choir, and Astral Sight |
 | [city-centre.md](city-centre.md) | The City Centre ward: its areas, the crowd and big screens, Chiyo's quest, Director Shirane |
+| [ward-map.md](ward-map.md) | The map on M / Select and the minimap: what shows on them and what new places need |
 | [ward-connections.md](ward-connections.md) | How the wards join up, and how to add a way from one to another |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |
 | [saving.md](saving.md) | What the game saves, what to do when you add something, and keeping old saves working after an update |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [sound-effects.md](sound-effects.md) | Every sound effect, how to replace one with your own file, and how to add new ones |
+| [boss-fights.md](boss-fights.md) | How a boss fight works, making one harder or kinder, entrances timed to the song, the build-up |
 | [music.md](music.md) | Adding your music: the track list, loops and intros, giving a zone or boss its track |
 | [art-pipeline.md](art-pipeline.md) | Getting art into the game: hero sheets, the tile set, the Blender set, title art, music and sounds |
 | [conventions.md](conventions.md) | The rules the project sticks to: resolution and pixels, controller support, code style, git and CI |

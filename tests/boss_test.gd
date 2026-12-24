@@ -14,6 +14,10 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
+	# These would hold the hero still in the middle of the test.
+	Party.mark(&"cinder_tunnel_talk")
 	_run.call_deferred()
 
 
@@ -50,6 +54,7 @@ func _run() -> void:
 	hero = level.hero
 	hero.input = input
 	boss = level.boss
+	boss.introduced = true  # the entrance has its own test (boss_entrances_test)
 	level.get_node("Enemies").queue_free()
 	await frames(10)
 	print("Archon Escort boss test")
@@ -142,7 +147,7 @@ func _run() -> void:
 	check(not van.field_up, "Flame Dash (an Aegis-breaking hit) drops the dome")
 	van.take_hit(hit(30))
 	check(van.projector_hp == hp0 - 30, "the bare projector takes damage")
-	van.take_hit(hit(20))
+	van.take_hit(hit(100))
 	var cut := false
 	for i in 400:
 		keep_hero_safe()
@@ -171,8 +176,9 @@ func _run() -> void:
 	check(rammed and not van.field_up, "a ram ends against the buffer with the dome down")
 
 	# Destroy the projector: phase 2.
-	van.take_hit(hit(200))
+	van.take_hit(hit(999))
 	check(boss.phase == 2, "destroying the projector ends phase 1")
+	check(boss.reached == ArchonEscort.Part.SERGEANT, "from here a defeat comes back to the sergeant")
 	var bodies := 0
 	for i in 150:
 		keep_hero_safe()
@@ -187,9 +193,9 @@ func _run() -> void:
 		"the wreck sits on dead, grounded grav pods")
 	check(is_instance_valid(boss.sergeant), "the Escort Sergeant kicks out of the van")
 	await frames(3)
-	check(wreck.collision_layer == 1, "the wreck is solid now")
+	check(wreck.collision_layer == 0 and van.model.position.z <= -van.wreck_depth + 0.01, "the wreck is out of the way, back against the wall")
 	var sgt := boss.sergeant
-	await frames(30)
+	await until_free(boss)
 
 	# Sergeant: front Aegis, stagger on a break, overcharge below 45%.
 	sgt.face(hero)
@@ -198,7 +204,9 @@ func _run() -> void:
 	sgt.take_hit(hit(10, false, from))
 	check(sgt.hp == shp, "his Aegis wall soaks a frontal hit")
 	sgt.take_hit(hit(12, true, from))
-	check(sgt.state == Enemy.State.STAGGER and sgt.hp < shp, "a heavy breaks it into a long stagger")
+	check(sgt.aegis_up(), "one heavy only cracks it")
+	sgt.take_hit(hit(12, true, from))
+	check(sgt.state == Enemy.State.STAGGER and sgt.hp <= shp, "the second breaks it into a long stagger")
 	sgt.hp = int(sgt.max_hp * 0.4)
 	var over := false
 	for i in 300:
@@ -217,13 +225,22 @@ func _run() -> void:
 			moves[sgt.current_move.id] = true
 	print("    moves seen: ", moves.keys())
 	check(moves.size() >= 3, "he mixes his moves (%d seen)" % moves.size())
-	sgt.take_hit(hit(999, false, sgt.facing))
+	sgt.take_hit(hit(9999, false, sgt.facing))
 	check(boss.phase == 3, "beating the sergeant wins the fight")
 	await frames(200)
 	check(boss._walls.is_empty() and not boss.bar.visible, "the arena opens again")
 
+	# After a defeat it picks up at the sergeant; the van is already a wreck.
+	boss.reset_fight()
+	hero.global_position = Vector2(boss.arena_left - 40.0, boss.floor_y)
+	await frames(5)
+	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
+	await frames(5)
+	check(boss.phase == 2 and is_instance_valid(boss.sergeant) and boss.van.mode == MagVan.Mode.WRECK, "a retry starts at the part you got to")
+
 	# A second run where the hero falls mid-fight resets it.
 	boss.reset_fight()
+	boss.reached = ArchonEscort.Part.VAN
 	hero.global_position = Vector2(boss.arena_left - 40.0, boss.floor_y)
 	await frames(10)
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
@@ -257,6 +274,7 @@ func _run() -> void:
 	hero._enter(HeroController.State.MOVE)
 	hero.take_hit(hit(9999))
 	boss.sergeant.take_hit(hit(9999, true))
+	boss.sergeant.take_hit(hit(9999, true))
 	boss.sergeant.take_hit(hit(9999))
 	check(boss.phase == 3 and hero.state == HeroController.State.DEAD, "both go down together")
 	await frames(260)
@@ -265,6 +283,15 @@ func _run() -> void:
 
 	print("%d failure(s)" % failures.size())
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+
+## Until the sergeant's name has been and gone and he moves.
+func until_free(fight: ArchonEscort) -> void:
+	for i in 200:
+		keep_hero_safe()
+		await get_tree().physics_frame
+		if not fight.sergeant.frozen:
+			return
 
 
 func _hits_shield(van: MagVan, at: Vector2) -> bool:

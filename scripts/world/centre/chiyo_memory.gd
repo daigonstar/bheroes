@@ -44,6 +44,7 @@ func _play_out() -> void:
 	woman.play(&"idle")
 	await say(garden)
 	woman.play(&"talk")
+	child.play(&"talk")  # holding her hand out for the cord
 	await wait(0.6)
 	await say(tying)
 	_cord(child)
@@ -73,10 +74,10 @@ func _petals() -> void:
 	_stage.add_child(p)
 
 
-## The cord round her wrist: two pixels of plum red.
+## The cord round her wrist: a thin band of plum red.
 func _cord(child: AnimatedSprite2D) -> void:
 	var cord := ColorRect.new()
 	cord.color = Color(0.8, 0.2, 0.42)
-	cord.size = Vector2(5, 2)
-	cord.position = child.position + Vector2(-9, -34)
+	cord.size = Vector2(2, 4)
+	cord.position = child.position + Vector2(-9, -30)
 	_stage.add_child(cord)

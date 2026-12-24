@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_centre_pumphouse"
+title = "Pipes"
+ward = &"city_centre"
+kind = 0
+set_name = "Echo Shards"
+body = "Three workers told to weld a door and ask nothing. One of them knocks first. Something knocks back. \"Pipes,\" says the foreman."
+behind = &"plasma_beam"
+color = Color(0.56, 0.9, 1, 1)

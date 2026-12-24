@@ -12,6 +12,8 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -168,12 +170,8 @@ func _run() -> void:
 	check(not machine.gift_ready(), "...only once")
 
 	# --- The lore list scrolls --------------------------------------------------
-	var menu := hub.equip_menu
-	menu.lore_index = 0
-	check(menu.lore_first_row(20) == 0, "the lore list starts at the top")
-	menu.lore_index = 19
-	check(menu.lore_first_row(20) + menu.LORE_ROWS == 20, "...and scrolls to the last entry")
-	menu.lore_index = 0
+	check(MenuPage.first_row(0, LorePage.ROWS, 30) == 0, "the lore list starts at the top")
+	check(MenuPage.first_row(29, LorePage.ROWS, 30) + LorePage.ROWS == 30, "...and scrolls to the last entry")
 	await stand_at(Vector2(560, 0))
 	await frames(10)
 
@@ -243,6 +241,37 @@ func _run() -> void:
 	check(sakura.sprite.visible and not renji.sprite.visible, "only the hero you aren't playing is at home")
 	await stand_at(Vector2(1290, 0))
 	check(hub.station == station("Sakura"), "you can talk to Sakura on the sofa")
+	check(sakura.sprite.sprite_frames.has_animation(&"polish"), "...and they have their own at-home sheet")
+	for who in ["OldRegular", "Courier"]:
+		var npc: HubNpc = hub.get_node("People/" + who)
+		await stand_at(Vector2(npc.position.x, 0))
+		check(hub.station == station(who), "you can talk to %s" % who)
+		await press(&"move_up")
+		check(hub.panel.is_open and npc.sprite.animation == &"talk", "...and they answer")
+		await frames(12)
+		await press(&"ui_cancel")
+		await frames(15)
+	var cat: HubNpc = hub.get_node("People/Cat")
+	var cat_home := cat._home_x
+	cat.position.x = cat_home
+	cat._heading = 1.0
+	cat.act(&"walk")
+	await frames(60)
+	check(cat.position.x > cat_home + 5 and absf(station("Cat").global_position.x - cat.global_position.x) < 2.0, "the cat strolls about, and you can pet it wherever it goes")
+	await stand_at(Vector2(cat.position.x, 0))
+	await press(&"move_up")
+	check(hub.panel.is_open and cat.sprite.animation == &"sit", "...it sits down for that")
+	await frames(12)
+	await press(&"ui_cancel")
+	await frames(15)
+	cat.position.x = cat_home + cat.walks - 1.0
+	cat._heading = 1.0
+	cat.act(&"walk")
+	await frames(30)
+	check(cat.sprite.animation != &"walk" and cat.position.x == cat_home + cat.walks, "...and stops at the end of its walk")
+	cat.act(&"walk")
+	await frames(30)
+	check(cat.sprite.flip_h and cat.position.x < cat_home + cat.walks, "...then turns round")
 
 	# --- No hero switching at home --------------------------------------------
 	var lead := Party.lead
@@ -253,7 +282,7 @@ func _run() -> void:
 	hub.equip_menu.open()
 	await frames(3)
 	await press(&"switch_hero")
-	check(Party.lead == lead and hub.equip_menu._hero_id() != lead.id, "the equip menu shows the other hero's gear without switching")
+	check(Party.lead == lead and hub.equip_menu.gear.hero != lead, "the equip menu shows the other hero's gear without switching")
 	hub.equip_menu.close()
 	await frames(5)
 	# Whoever led the last stage is who you are at home.
@@ -283,6 +312,7 @@ func _run() -> void:
 	for i in range(1, missions.size()):
 		check(missions[i - 1].order < missions[i].order, "%s comes before %s" % [missions[i - 1].title, missions[i].title])
 	check(missions.all(func(m: MissionData) -> bool: return ResourceLoader.exists(m.scene)), "every mission's scene exists")
+	Settings.all_wards_open = false
 	var map := hub.world_map
 	for m in missions:
 		check(map.wards.any(func(w: WardData) -> bool: return w.mission == m.id), "%s has a ward on the map" % m.id)

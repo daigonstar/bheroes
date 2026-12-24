@@ -6,8 +6,9 @@ extends Node
 ## A track is a file in assets/music/ named after it. Drop the file in and the
 ## game picks it up; no code to change:
 ##   assets/music/cinder_street.ogg      (or .mp3 / .wav)
-## A track with no file is silent and the game carries on as normal, so you can
-## name tracks in scenes before you've written them.
+## A track with no file plays the one it borrows in BORROWED, until you add the
+## real file. With nothing to borrow it is silent and the game carries on as
+## normal, so you can name tracks in scenes before you've written them.
 ##
 ## Tracks loop, apart from the ones listed in PLAY_ONCE (short jingles). For a
 ## track with an intro, set its Loop Offset in Godot's Import dock (seconds
@@ -17,6 +18,7 @@ extends Node
 ## StageZone and the StageBossArena have a Music field. From a script:
 ##   Music.play(&"boss_escort")        crossfade to a track
 ##   Music.play(&"boss_escort", 0.3)   faster crossfade (seconds)
+##   Music.play_from(&"boss_escort", 9.0)   start 9 seconds in
 ##   Music.stop()                      fade out to silence
 
 ## Emitted when a different track is asked for (even one with no file yet).
@@ -28,6 +30,26 @@ const DEFAULT_FADE := 1.0
 const BUS := &"Music"
 ## Tracks that play once and stop instead of looping.
 const PLAY_ONCE: Array[StringName] = [&"mission_clear", &"game_over"]
+## Tracks that aren't made yet, and the finished track each one borrows. A file
+## with the track's own name always wins, so there's nothing to change here when
+## you add one; you can delete its line whenever you like.
+const BORROWED := {
+	&"cinder_lantern_row": &"ward7_street",
+	&"cinder_dojo": &"ward7_oath_hall",
+	&"cinder_dojo_memory": &"ward7_oath_hall",
+	&"cinder_stack": &"ward7_tower",
+	&"cinder_downworks": &"dock19_hold",
+	&"cinder_kiln_heights": &"ward7_rooftops",
+	&"metro_hall": &"centre_underpass",
+	&"metro_tunnel": &"cinder_tunnel",
+	&"metro_nave": &"centre_ward_zero",
+	&"metro_concourse": &"dock19_row",
+	&"metro_pumps": &"dock19_drydock",
+	&"metro_robing": &"dock19_sheds",
+	&"metro_halt": &"centre_crossing",
+	&"dock19_light": &"centre_gardens",
+	&"centre_arcade": &"centre_heights",
+}
 
 ## The track asked for last (empty when stopped). Set even when its file is
 ## missing, so the game knows what should be playing.
@@ -60,9 +82,12 @@ func play(track: StringName, fade := DEFAULT_FADE) -> void:
 		return
 	if track == current:
 		return
+	var before := find_stream(current)
 	current = track
 	track_changed.emit(track)
 	var stream := find_stream(track)
+	if stream != null and stream == before and is_playing():
+		return  # both names share one song (see BORROWED), so let it carry on
 	if stream == null:
 		if not _warned.has(track):
 			_warned[track] = true
@@ -71,6 +96,14 @@ func play(track: StringName, fade := DEFAULT_FADE) -> void:
 		return
 	_set_looping(stream, not PLAY_ONCE.has(track))
 	_fade_to(stream, fade)
+
+
+## Like play(), but from `seconds` into the song. If it's already playing it
+## jumps there. Boss fights use it to land on the moment the band comes in.
+func play_from(track: StringName, seconds: float, fade := DEFAULT_FADE) -> void:
+	play(track, fade)
+	if is_playing() and find_stream(track) != null:
+		active_player().seek(seconds)
 
 
 ## Fades the music out to silence.
@@ -95,7 +128,8 @@ func has_track(track: StringName) -> bool:
 
 
 ## The stream for a track: one added with add_track, else the first of
-## assets/music/<track>.ogg / .mp3 / .wav that exists. Null if none.
+## assets/music/<track>.ogg / .mp3 / .wav that exists, else the track it borrows
+## in BORROWED. Null if none.
 func find_stream(track: StringName) -> AudioStream:
 	if _extra.has(track):
 		return _extra[track]
@@ -103,6 +137,8 @@ func find_stream(track: StringName) -> AudioStream:
 		var path := "%s%s.%s" % [FOLDER, track, ext]
 		if ResourceLoader.exists(path):
 			return load(path) as AudioStream
+	if BORROWED.has(track):
+		return find_stream(BORROWED[track])
 	return null
 
 

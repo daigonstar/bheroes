@@ -117,6 +117,8 @@ var stage: Dock19Level
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -291,7 +293,7 @@ func _connected() -> void:
 		if not node.is_queued_for_deletion():
 			Party.mark(node.collectable_id)
 	var found := Party.collectable_count(&"dock19")
-	check(found.x == found.y and found.y == 12, "every tally, core and stamp is placed somewhere (%d of %d)" % [found.x, found.y])
+	check(found.x == found.y and found.y == 15, "every tally, core, stamp and shard is placed somewhere (%d of %d)" % [found.x, found.y])
 
 	# Into the water: back to the last safe ground, not lost.
 	stage.get_node("Enemies").free()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -40,6 +40,13 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/red_samurai.tscn" id="red_samurai"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/areas/ward7_hero_rooms.tscn" id="area_hero_rooms"]
+[ext_resource type="Script" path="res://scripts/world/stage/hero_door.gd" id="hero_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/cinder_ward/door_vault_tall.png" id="pic_door_vault_tall"]
+[ext_resource type="Script" path="res://scripts/world/side/star_platform.gd" id="star"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/omens_ward7.tscn" id="omens"]
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
 
 [sub_resource type="Environment" id="Environment_ward7"]
 background_mode = 2
@@ -658,6 +665,7 @@ damage = 12
 [node name="PenLasers" type="Node2D" parent="Stage/Hazards"]
 position = Vector2(7724, 40)
 script = ExtResource("laser")
+gate_id = &"ward7_pen"
 width = 20.0
 height = 100.0
 idle_time = 1.5
@@ -768,6 +776,16 @@ target_path = NodePath("../../../Areas/OathHall/Stage/Doors/RoofStairs")
 label = "DOWN TO THE OATH HALL"
 style = "hatch"
 
+[node name="RackGate" type="Area2D" parent="Stage/Doors"]
+position = Vector2(8170, 200)
+script = ExtResource("hero_door")
+gate_id = &"ward7_rack"
+seal = "welded"
+look = PackedStringArray("SAKURA: Welded. From the outside.", "RENJI: Then they didn't mean to come back for it.")
+door_picture = ExtResource("pic_door_vault_tall")
+target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/RackDoor")
+label = "THE FITTING ROOM"
+
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreCrewTag" type="Area2D" parent="Stage/Lore"]
@@ -802,35 +820,82 @@ lore_id = &"observer_dossier"
 
 [node name="Story" type="Node2D" parent="Stage"]
 
-[node name="Ledge" type="Node2D" parent="Stage/Story"]
-position = Vector2(220, 0)
-script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: That's the relay. All the way over there. Obviously.", "RENJI: Red Circuit holds every roof between here and it.", "SAKURA: So we go loud?", "RENJI: We go quick.")
-
 [node name="FirstBlade" type="Node2D" parent="Stage/Story"]
 position = Vector2(1090, -28)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: That one moves wrong. Too fast for his feet.", "RENJI: When the blade shines, don't swing at the front.")
+lines = PackedStringArray("RENJI: That one moves wrong. Too quick for his own feet.", "KURO (COMM): Those are my uncle's steps. He had a bad knee. They have copied the knee.", "SAKURA: ...Oh, Kuro.", "KURO (COMM): When the blade shines, do not stand in front of it. That was also my uncle's.")
 
 [node name="Cranes" type="Node2D" parent="Stage/Story"]
 position = Vector2(2900, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: The cranes still run. Who's paying the power bill?", "RENJI: Us, probably.")
+lines = PackedStringArray("SAKURA: The cranes are still going! Who's driving? Nobody's driving! I'm calling that one Gerald. Look at him, he's a Gerald.", "RENJI: Gerald's got a box over your head.", "KURO (COMM): Do not name the machinery.")
 
 [node name="Lights" type="Node2D" parent="Stage/Story"]
 position = Vector2(5240, -40)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: Searchlights. Stay out of the beam.")
+lines = PackedStringArray("RENJI: Searchlights. Stay out of the beam.", "SAKURA: What happens if you're in the beam?", "KURO (COMM): I was in it for one second. I will not be discussing it.")
 
 [node name="Pens" type="Node2D" parent="Stage/Story"]
 position = Vector2(8560, 200)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: They were keeping people in here.", "RENJI: Keep moving. We shut the relay, this stops.")
+lines = PackedStringArray("SAKURA: There are blankets in these pens. Somebody's folded them. Renji, they folded them.", "RENJI: We shut the relay, there's no reason to bring anyone here.", "RENJI: Come on. Walk next to me.")
 
-[node name="Crown" type="Node2D" parent="Stage/Story"]
+[node name="LedgeTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(80, 0)
+script = ExtResource("scene")
+mark_id = &"ward7_ledge"
+opening = true
+freeze = true
+lines = PackedStringArray("@clear 1000", "@hide hero", "@cast RENJI renji 262 -40", "@cast SAKURA sakura 352 -40", "@camera 9840 -690 0", "@fade in 1.2", "@wait 0.5", "LANTERN (COMM): That's your relay, on top of the old slaughterhouse. You've every roof in Ward-7 to cross first.", "@camera 305 -44 4.5", "SAKURA: Six guards. No, seven, but one of them's sitting down, does he count? They've got the good shields, too.", "RENJI: Red Circuit. Voss pays them.", "SAKURA: So do we sneak? Or do we run at them? Or is there a third thing? I'd love it if there was a third...", "@cast KURO kuro 306 -340 fall", "@drop KURO 306 -40", "@act SAKURA block", "SAKURA: AAH!", "@face SAKURA left", "KURO: You're loud. Move, or get cut.", "SAKURA: Excuse me?! We were here first! Who even are you? Where did you come from? There isn't a door!", "RENJI: Fangs on the hilt. He's Ash-Veil.", "RENJI: Heard that Voss killed all of you.", "@wait 0.6", "@face KURO left", "KURO: He missed one.", "KURO: Those enforcers have my clan's reflexes sewn into them. I have come to take them back. In pieces.", "SAKURA: Sewn into... Oh. That's horrible. I'm sorry. I'm Sakura. What's your name?", "KURO: It is not important.", "LANTERN (COMM): His name's Kuro. He's been sleeping on my roof for a week, and he thinks that I haven't noticed.", "KURO: ...I was passing.", "RENJI: We want the relay. You want them. It's the same roof.", "KURO: I am going that way. If you also go that way, that is your affair.", "@gone KURO", "@wait 0.7", "SAKURA: He just... Did he take my spare comm?!", "KURO (COMM): You are still loud.", "RENJI: He took it.", "LANTERN (COMM): Good. Then there are three of you, and I can shout at all of you at once. Go carefully.", "@mark kuro_joined", "@fade out 0.3", "@hero 0", "@camera hero", "@fade in 0.4")
+
+[node name="LoomTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(4200, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: Lantern, can I ask a stupid question? When the relays pull on people, where does it all go?", "LANTERN (COMM): It isn't stupid. It goes up, to the top of the Spire. There's a machine there that he calls the Loom.", "SAKURA: What does he want it for? You can't do anything with somebody else's birthdays.", "LANTERN (COMM): He tells everyone it's medicine. I don't have a better answer for you tonight.")
+
+[node name="FloorTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(6985, 200)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: What did they do in here? Before?", "RENJI: Cows.", "SAKURA: And after?", "LANTERN (COMM): Keep walking, both of you. I'll tell you when you're home, and sitting down.")
+
+[node name="RelayTalk" type="Node2D" parent="Stage/Story"]
+position = Vector2(10440, -620)
+script = ExtResource("scene")
+mark_id = &"ward7_relay_talk"
+freeze = true
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -60", "@cast KURO kuro -190", "@cast VOLT volt 66 0 idle left", "@camera -30 -10 0.8", "SAKURA: It's empty. The bit where the key goes, it's just a hole. Where's the drive?", "VOLT: It was removed while we were fighting. I followed it for nine seconds. It is below us, and it is going further down.", "RENJI: Below us is the metro.", "LANTERN (COMM): Then that's tomorrow. Somebody put a hand on the mast, please. I can shut it from here, now that you're next to it.", "LANTERN (COMM): Ward-7's let go. But the other relays are all written on that drive, and somebody else is holding it.", "KURO: The enforcers are finished. So I am finished here.", "VOLT: You are still standing here.", "KURO: I am resting.", "SAKURA: He's still got my comm in!", "@face KURO left", "KURO: It is stuck.", "LANTERN (COMM): Come home, all of you. Volt, I've found you a socket. Kuro, there's a bed, and it's got a roof on it for a change.", "@fade out 0.5", "@gone KURO", "@gone VOLT", "@gone SAKURA", "@gone RENJI", "@cast IGNIS ignis -420 0 crossed", "@camera -420 -10 0", "@fade in 0.6", "@wait 0.8", "IGNIS: Four of 'em now. FOUR! Took you long enough to get some friends, you miserable...", "@wait 0.6", "IGNIS: ...Keep your guard up, Renji.", "@act IGNIS jump_squat", "@wait 0.25", "@leap IGNIS -640 -260 0.7", "@fade out 0.3", "@hero 0", "@camera hero", "@fade in 0.4")
+
+[node name="BackUncle" type="Node2D" parent="Stage/Story"]
+position = Vector2(1090, -28)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("KURO (COMM): Nobody is using my uncle's steps on this roof any more. It is very quiet.", "RENJI: Want a minute?", "KURO (COMM): ...One.")
+
+[node name="BackGerald" type="Node2D" parent="Stage/Story"]
+position = Vector2(2900, 0)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("SAKURA: Gerald! He's still going! Hi, Gerald!", "VOLT (COMM): The crane is called Gerald?", "SAKURA: Well, look at him!", "VOLT (COMM): I have updated the map.")
+
+[node name="BackScorch" type="Node2D" parent="Stage/Story"]
+position = Vector2(4200, 0)
+script = ExtResource("beat")
+return_visit = true
+needs_mark = &"dock19_manifest"
+lines = PackedStringArray("SAKURA: There's a big scorched handprint on that vent. Is that Ignis? Is he following us?", "RENJI: He'd say he was going the same way.", "KURO (COMM): That is a perfectly good thing to say.")
+
+[node name="BackPens" type="Node2D" parent="Stage/Story"]
+position = Vector2(8560, 200)
+script = ExtResource("beat")
+return_visit = true
+lines = PackedStringArray("SAKURA: I took the blankets to Mina, down in the cold store. I washed them first. Was that a silly thing to do?", "RENJI: No. She'll use them.")
+
+[node name="BackEstimate" type="Node2D" parent="Stage/Story"]
 position = Vector2(9200, -620)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: One man on the roof.", "RENJI: One man with a very long sword.")
+return_visit = true
+needs_mark = &"volt_joined"
+lines = PackedStringArray("VOLT (COMM): I first saw you from that crane. My estimate of you was very poor.", "SAKURA: How poor?", "VOLT (COMM): I have corrected it. I kept the old one, so that I could look at the difference.")
 
 [node name="Exits" type="Node2D" parent="Stage"]
 
@@ -841,9 +906,39 @@ ward = &"cinder_ward"
 arrive_at = "Heights/Stage/Exits/RoofsToWardSeven"
 sign = "CINDER-WARD"
 prompt = "OVER THE ROOFS TO CINDER-WARD"
-shut_lines = PackedStringArray("SAKURA: Home's that way. We can't go back yet.")
+shut_lines = PackedStringArray("SAKURA: Home's that way. Your home, I mean. We can't go back yet, can we?", "RENJI: Not yet.")
 size = Vector2(40, 56)
 needs_cleared = Array[StringName]([&"cinder_ward"])
+
+[node name="Stars" type="Node2D" parent="Stage"]
+
+[node name="SecretStar1" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2760, -108)
+script = ExtResource("star")
+
+[node name="SecretStar2" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2890, -162)
+script = ExtResource("star")
+
+[node name="SecretStar3" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2760, -216)
+script = ExtResource("star")
+
+[node name="SecretStar4" type="StaticBody2D" parent="Stage/Stars"]
+position = Vector2(2620, -270)
+script = ExtResource("star")
+
+[node name="Secrets" type="Node2D" parent="Stage"]
+
+[node name="EchoStars" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(2675, -270)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward7_stars"
+
+[node name="EchoPen" type="Area2D" parent="Stage/Secrets"]
+position = Vector2(7845, 40)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward7_pen"
 
 [node name="Decor" type="Node2D" parent="."]
 
@@ -860,6 +955,9 @@ position = Vector2(0, 7000)
 
 [node name="OathHall" parent="Areas" instance=ExtResource("area_ward7_oath_hall")]
 position = Vector2(0, 9000)
+
+[node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
+position = Vector2(0, 11000)
 
 [node name="Enemies" type="Node2D" parent="."]
 
@@ -961,6 +1059,9 @@ anim = &"idle"
 [node name="RelayCaptainFight" type="Node2D" parent="."]
 position = Vector2(0, 0)
 script = ExtResource("fight")
+song_kicks_in = 16.6
+boss_title = "RELAY CAPTAIN"
+boss_subtitle = "Red Circuit"
 
 [node name="Items" type="Node2D" parent="."]
 
@@ -1104,3 +1205,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_menu")
+
+[node name="Omens" parent="." instance=ExtResource("omens")]

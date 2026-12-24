@@ -43,7 +43,7 @@ The scene dock is laid out like this:
 | `Stage/Ambushes` | `AmbushArena` temporary combat lock-ins that open once their wave is beaten. |
 | `Stage/Platforms` | (Ward-7) `MovingPlatform` hoists and trays the hero rides. |
 | `Stage/SearchLights` | (Ward-7) `SearchLight` beams that call in an enemy. |
-| `Stage/Story` | (Ward-7) `StoryBeat` lines of dialogue that play as you walk past. |
+| `Stage/Story` | `StoryBeat` talk that plays as you walk past, and `StoryScene` cutscenes. See [cutscenes.md](cutscenes.md). |
 | `Decor` | Your own 2D sprites. Empty to start with. |
 | `Enemies`, `Items` | Troopers and pickups. |
 | `Hero` | Where the hero starts. |
@@ -97,6 +97,13 @@ So you don't build a ledge nobody can reach:
 
 A grid helps: turn it on under **View → Grid**, and set its step (8 or 16 px
 works well) with **Configure Snap** in the **⋮** menu next to the snap buttons.
+
+## How low can a platform hang?
+
+Heroes are 72 px tall. Put awnings and catwalks at least **100 px** above the
+floor so nobody walks through them head first, and a crate about 50 px tall
+beside them as the first step up. `tests/cinder_ward_test.tscn` names anything in
+Cinder Ward that hangs too low or cuts into another platform.
 
 ## Checkpoints
 
@@ -275,7 +282,8 @@ What follows your edits when you rebuild:
   zone they're built in that zone's style.
 - **Kind** picks the shape: `street`, `wall`, `awning`, `ac`, `balcony`,
   `skybridge`, `dumpster`, `transformer`, `crate`, `catwalk`, `step`,
-  `tunnel_floor`, `ceiling`, `van`, `rooftop`. Anything else becomes a plain
+  `tunnel_floor`, `ceiling`, `van`, `rooftop`, `plinth` (a solid raised floor),
+  `bench` (a low ledge drawn as machinery behind the hero). Anything else becomes a plain
   concrete block.
 - **The relay** mast moves with the `Relay` node.
 

@@ -78,7 +78,12 @@ pitch a little, which helps too.
 | `turret_cut` | Sakura cuts the turret in half |
 | `van_rev` / `van_impact` | the van revs before a ram; it slams into a wall or lands |
 | `van_destroyed` / `van_crash` | the projector is destroyed; the van grinds down to a wreck |
+| `boss_card` | a boss's name lands on the screen |
+| `poise_break` | a boss's poise runs out and it reels |
+| `horn` | the mag-van's horn, before and in its fight |
+| `bell_toll` | a Glass Choir bell, somewhere ahead |
 | `overcharge` | the Escort Sergeant overcharges |
+| `comm` / `talk` | somebody speaks on the radio; a dialogue box opens |
 | `ui_move` / `ui_accept` / `ui_back` | moving, choosing and going back in menus |
 | `menu_open` / `menu_close` | opening and closing the equipment menu |
 | `equip` | equipping an item |

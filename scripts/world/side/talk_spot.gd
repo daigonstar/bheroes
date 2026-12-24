@@ -8,5 +8,5 @@ extends Interactable
 
 
 func _use() -> void:
-	StoryCaption.hush(get_tree())
-	StoryCaption.say(get_tree(), lines)
+	StoryCaption.hush(get_tree(), true)
+	StoryCaption.say(get_tree(), StoryCaption.for_crew(lines))

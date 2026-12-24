@@ -11,14 +11,14 @@ One prompt for each track Chapter 3 needs. The style is **guitar-led cyberpunk m
 
 If a version still comes out too electronic, put `electric guitars, real drums, live band` at the very start of the prompt. The first words count the most.
 
-None of these exist yet, so for now each place keeps playing whatever was on before.
+The boss song, "Keep the Shell" (`boss_glass_choir`), is in the game (Robb, 23 December 2026). It plays whole, and its last chord rings on under the opening as it starts again. **The other seven are still to make**; until then those places [borrow a finished track](dev/music.md#borrowed-tracks).
 
 | File name | Plays in | Speed | Key |
 |---|---|---|---|
 | `metro_hall` | The station hall, and the stairs behind the shrine | 124 BPM | C# minor |
 | `metro_tunnel` | The Choir tunnel | 136 BPM | C# minor |
 | `metro_nave` | The server hall, up to the shrine | 88 BPM | C# minor |
-| `boss_glass_choir` | The trap at the Loom shrine | 170 BPM | C# minor |
+| `boss_glass_choir` (done) | The trap at the Loom shrine | 170 BPM | C# minor |
 | `metro_concourse` | The Dry Concourse | 84 BPM | E major |
 | `metro_pumps` | The Pump Rooms | 112 BPM | B minor |
 | `metro_robing` | The Robing Cars | 72 BPM | F# minor |

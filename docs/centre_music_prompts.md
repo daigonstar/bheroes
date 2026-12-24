@@ -1,8 +1,10 @@
 # City Centre music prompts (Suno and Google)
 
+**Still to make: `centre_arcade`, for the Silver Arcade.** Robb made the other twelve on 23 December 2026 and they are in the game. Their prompts stay here in case you want another version.
+
 One prompt for each track the City Centre needs. The style is **guitar-led cyberpunk metalcore**, like the other wards, with one difference: this ward is rich, bright and untouched, so the street tracks are cleaner and catchier, and the heaviness is something that keeps pushing through from underneath. The nearer you get to Ward Zero, the more of it there is. Synths stay a faint background. Everything is instrumental except the boss fight, which has lyrics.
 
-The ward is playable without any of these: a place whose track isn't made yet stays silent, or keeps the last one going.
+The arcade [borrows a finished track](dev/music.md#borrowed-tracks) until its own is in.
 
 ## How to use them
 
@@ -29,7 +31,7 @@ If a version comes out too electronic, put `electric guitars, real drums, live b
 | `centre_dead_air` | Dead Air, Kit's pirate station | 164 BPM | G major |
 | `boss_clinic_director` | The Director Shirane fight | 152 BPM | C sharp minor |
 
-The speeds and keys are my suggestion. `boss_clinic_director` shares its key with `centre_ward_zero`, because one fades into the other. If you only make three to start with, make `centre_crossing`, `centre_chiyo` and the boss.
+The speeds and keys are my suggestion. `boss_clinic_director` shares its key with `centre_ward_zero`, because one fades into the other.
 
 ## `centre_crossing`: Hikari Crossing and the plaza
 

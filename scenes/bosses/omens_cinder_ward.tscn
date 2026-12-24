@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/boss_omen.gd" id="omen"]
+
+[node name="Omens" type="Node2D"]
+
+[node name="YardRumble" type="Node2D" parent="."]
+position = Vector2(6300, 0)
+script = ExtResource("omen")
+kind = 0
+strength = 0.6
+
+[node name="TunnelRumble" type="Node2D" parent="."]
+position = Vector2(9960, 150)
+script = ExtResource("omen")
+kind = 0
+strength = 1.0
+
+[node name="Headlights" type="Node2D" parent="."]
+position = Vector2(10700, 150)
+script = ExtResource("omen")
+kind = 1
+strength = 1.0
+
+[node name="HornAgain" type="Node2D" parent="."]
+position = Vector2(11350, 150)
+script = ExtResource("omen")
+kind = 1
+strength = 1.6
+
+[node name="Hush" type="Node2D" parent="."]
+position = Vector2(11700, 150)
+script = ExtResource("omen")
+kind = 7
+strength = 1.0

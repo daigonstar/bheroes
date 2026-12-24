@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/boss_omen.gd" id="omen"]
+
+[node name="Omens" type="Node2D"]
+
+[node name="Watcher1" type="Node2D" parent="."]
+position = Vector2(2400, 0)
+script = ExtResource("omen")
+kind = 2
+strength = 1.0
+watcher_sheet = "res://assets/enemies/relay_captain/anims.json"
+
+[node name="FirstShot" type="Node2D" parent="."]
+position = Vector2(2800, 0)
+script = ExtResource("omen")
+kind = 3
+strength = 1.0
+
+[node name="SecondShot" type="Node2D" parent="."]
+position = Vector2(5700, -40)
+script = ExtResource("omen")
+kind = 3
+strength = 1.0
+
+[node name="Watcher2" type="Node2D" parent="."]
+position = Vector2(9330, -620)
+script = ExtResource("omen")
+kind = 2
+strength = 1.0
+watcher_sheet = "res://assets/enemies/relay_captain/anims.json"
+
+[node name="Hush" type="Node2D" parent="."]
+position = Vector2(9180, -620)
+script = ExtResource("omen")
+kind = 7
+strength = 1.0

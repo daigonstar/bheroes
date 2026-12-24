@@ -2,6 +2,7 @@
   "id": "choir_chanter",
   "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_choir.png (placeholder art)",
   "sheet": "sheet.png",
+  "density": 2,
   "cell_w": 104,
   "cell_h": 94,
   "anchor_x": 52,

@@ -12,6 +12,8 @@ var trap: ChoirTrap
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -56,7 +58,7 @@ func until(cond: Callable, limit: int) -> bool:
 func skip_scene() -> void:
 	await frames(20)
 	trap.scene.skipped = true
-	await frames(10)
+	await frames(60)
 
 
 func spawn(id: String, at: Vector2) -> Enemy:
@@ -178,7 +180,7 @@ func _run() -> void:
 
 	# 60%: the Choir rises.
 	await calm()
-	trap.cantor.take_hit(hit(trap.cantor.hp - int(trap.cantor.max_hp * 0.58)))
+	trap.cantor.hp = int(trap.cantor.max_hp * 0.58)
 	check(await until(func() -> bool: return trap.phase == 2, 120) and trap._living().size() == 3, "at 60%% the Choir rises (%d)" % trap._living().size())
 	await calm()
 	trap.start_refrain()

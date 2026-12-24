@@ -1,41 +1,14 @@
 {
   "id": "centre_juno",
-  "source": "stand-in (tools/make_centre_people.py)",
+  "source": "art_source/npcs/centre_juno/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 4, "fps": 4, "loop": true, "boxes": [[0, 0, 62, 72, 29, 21], [62, 0, 62, 72, 29, 21], [124, 0, 62, 72, 29, 21], [186, 0, 62, 72, 29, 21]]},
+    "talk": {"row": 1, "frames": 6, "fps": 7, "loop": true, "boxes": [[248, 0, 62, 72, 29, 21], [310, 0, 60, 73, 30, 20], [370, 0, 60, 73, 30, 20], [430, 0, 60, 72, 30, 21], [490, 0, 62, 73, 29, 20], [552, 0, 62, 72, 29, 21]]}
   }
 }

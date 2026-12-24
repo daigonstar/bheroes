@@ -371,6 +371,32 @@ def overcharge():
     return shaped(lowpass(buzz, 800, 4000), env(d, 0.3, 0.8)) * 0.5
 
 
+def boss_card():
+    d = 0.9
+    boom = shaped(tone(d, 90, 34), env(d, 0.002, 2.5)) * 0.9
+    crash = shaped(lowpass(noise(d), 6000, 500), env(d, 0.001, 4.0)) * 0.5
+    return mix(boom, crash)
+
+
+def poise_break():
+    d = 0.6
+    crack = shaped(highpass(noise(0.08), 2000), env(0.08, 0.001, 2.0)) * 0.8
+    gong = shaped(mix(tone(d, 330, 300), tone(d, 497) * 0.6, tone(d, 811) * 0.3), env(d, 0.001, 2.5)) * 0.5
+    return mix(crack, gong)
+
+
+def horn():
+    d = 1.3
+    blast = mix(tone(d, 185, 180, "saw"), tone(d, 233, 226, "saw") * 0.8, tone(d, 92, 90, "square") * 0.6)
+    return shaped(lowpass(blast, 1400), env(d, 0.05, 0.7)) * 0.4
+
+
+def bell_toll():
+    d = 2.2
+    ring = mix(tone(d, 196), tone(d, 392) * 0.5, tone(d, 466) * 0.4, tone(d, 784) * 0.2)
+    return shaped(ring, env(d, 0.002, 2.6)) * 0.5
+
+
 def ui_move():
     return shaped(tone(0.04, 1200, 1200, "square"), env(0.04, 0.001, 1.5)) * 0.2
 
@@ -399,6 +425,18 @@ def equip():
     click = shaped(lowpass(noise(0.03), 5000), env(0.03, 0.001, 3.0)) * 0.5
     clink = shaped(mix(tone(0.25, 1500), tone(0.25, 2250) * 0.5), env(0.25, 0.001, 3.0)) * 0.3
     return mix(click, at(clink, 0.02))
+
+
+def comm():
+    """A radio opening: a click, a breath of static, two short beeps."""
+    click = shaped(highpass(noise(0.02), 2500), env(0.02, 0.001, 3.0)) * 0.6
+    hiss = shaped(highpass(lowpass(noise(0.16), 5200), 1100), env(0.16, 0.01, 1.2)) * 0.28
+    beeps = then(shaped(tone(0.045, 1320), env(0.045, 0.004, 1.5)), shaped(tone(0.06, 1760), env(0.06, 0.004, 1.8)), gap=0.02) * 0.32
+    return mix(click, at(hiss, 0.01), at(beeps, 0.05))
+
+
+def talk():
+    return shaped(tone(0.05, 520, 640, "triangle"), env(0.05, 0.004, 2.0)) * 0.5
 
 
 # --- Writing -----------------------------------------------------------------

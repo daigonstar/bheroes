@@ -27,6 +27,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/side_areas_test.tscn
       - name: Run tall areas test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/heights_test.tscn
+      - name: Run hero secrets test (gates, hidden rooms, star paths)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/hero_secrets_test.tscn
       - name: Run connections test
         run: timeout 300 ./godot --headless --path . res://tests/connections_test.tscn
       - name: Run title screen test
@@ -47,8 +49,12 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/sfx_test.tscn
       - name: Run save test
         run: timeout 300 ./godot --headless --path . res://tests/save_test.tscn
+      - name: Run story test
+        run: timeout 300 ./godot --headless --path . res://tests/story_test.tscn
       - name: Run party test
         run: timeout 300 ./godot --headless --path . res://tests/party_test.tscn
+      - name: Run inventory test
+        run: timeout 300 ./godot --headless --path . res://tests/inventory_test.tscn
       - name: Run stage mechanics test
         run: timeout 300 ./godot --headless --path . res://tests/stage_mechanics_test.tscn
       - name: Run Ward-7 test
@@ -63,6 +69,14 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_centre_story_test.tscn
       - name: Ward doors test (every way between wards, both directions)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_doors_test.tscn
+      - name: Story order test (wards open one by one and stay open)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/story_order_test.tscn
+      - name: Ward map test (every ward's map, the minimap, and keeping it)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_map_test.tscn
+      - name: Playthrough test (a new game through the first ward and back, and an old save)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/playthrough_test.tscn
+      - name: Run boss entrances test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_entrances_test.tscn
       - name: Run flooded metro areas test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/metro_areas_test.tscn
       - name: Run Glass Choir fights test

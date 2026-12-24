@@ -16,6 +16,8 @@ var start := Vector2.ZERO
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -56,10 +58,7 @@ func _run() -> void:
 func _hand_height_in_art() -> float:
 	var frames_res := hero.sprite.sprite_frames
 	var last := frames_res.get_frame_count(&"ledge_grab") - 1
-	var img := frames_res.get_frame_texture(&"ledge_grab", last).get_image()
-	if img.is_compressed():
-		img.decompress()
-	var used := img.get_used_rect()
+	var used := SpriteSheet.load_sheet(hero.hero.sprite_sheet).used_rect(&"ledge_grab", last)
 	# The frame is drawn at sprite.offset (feet anchor at the origin).
 	return -(hero.sprite.offset.y + used.position.y)
 

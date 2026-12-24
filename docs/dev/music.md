@@ -2,7 +2,7 @@
 
 Every track in the game is a file in `assets/music/` named after the slot it
 fills. Drop a file in and the game plays it; no code to change. A slot with no
-file is silent, so the game always runs, finished music or not.
+file borrows another track (see [Borrowed tracks](#borrowed-tracks)) or is silent, so the game always runs, finished music or not.
 
 The `Music` autoload (`scripts/core/music.gd`) does the rest: it plays one
 track at a time on the **Music** bus (so the Music volume in Options works),
@@ -42,6 +42,9 @@ is paused.
 | `centre_gardens` | City Centre: the Skyline Gardens | `scenes/areas/centre_skyline_gardens.tscn` |
 | `centre_underpass` | City Centre: Meridian Station | `scenes/areas/centre_last_platform.tscn` |
 | `centre_chiyo` | City Centre: the garden memory and bed twelve | `Stage/Quests/ChiyoMemory` and Recovery's `Bed12` |
+| `centre_interchange` | City Centre: the Interchange | `scenes/areas/centre_interchange.tscn` |
+| `centre_night_market` | City Centre: the Night Market | `scenes/areas/centre_night_market.tscn` |
+| `centre_dead_air` | City Centre: Dead Air, Kit's station | `scenes/areas/centre_hidden_rooms.tscn` |
 | `boss_clinic_director` | City Centre: Director Shirane | `Stage/BossArena` → **Music** |
 | `metro_hall` | Flooded Metro: the station hall, and behind the shrine | `scenes/levels/flooded_metro.tscn` → `Stage/Zones` |
 | `metro_tunnel` | Flooded Metro: the Choir tunnel | the same |
@@ -62,7 +65,32 @@ is paused.
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room ([prompts](../hub_music_prompts.md)) | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
-A side area whose track isn't made yet keeps the street's music going.
+## Borrowed tracks
+
+Some tracks aren't made yet, so for now they borrow a finished one. The list is
+`BORROWED` at the top of `scripts/core/music.gd`. Add a file with the track's
+own name to `assets/music/` and it takes over by itself.
+
+| Not made yet | Borrows |
+|---|---|
+| `cinder_lantern_row` | `ward7_street` |
+| `cinder_dojo` | `ward7_oath_hall` |
+| `cinder_dojo_memory` | `ward7_oath_hall` |
+| `cinder_stack` | `ward7_tower` |
+| `cinder_downworks` | `dock19_hold` |
+| `cinder_kiln_heights` | `ward7_rooftops` |
+| `metro_hall` | `centre_underpass` |
+| `metro_tunnel` | `cinder_tunnel` |
+| `metro_nave` | `centre_ward_zero` |
+| `metro_concourse` | `dock19_row` |
+| `metro_pumps` | `dock19_drydock` |
+| `metro_robing` | `dock19_sheds` |
+| `metro_halt` | `centre_crossing` |
+| `dock19_light` | `centre_gardens` |
+| `centre_arcade` | `centre_heights` |
+
+A side area whose track has no file and borrows nothing keeps the street's
+music going.
 
 The scenes are in `scenes/levels/cinder_ward.tscn` unless noted. Names are
 only labels: rename a slot by typing a new name in the **Music** field and
@@ -121,6 +149,7 @@ already playing never restarts it.
 ```gdscript
 Music.play(&"boss_escort")       # crossfade over 1 second
 Music.play(&"boss_escort", 0.3)  # quicker crossfade; 0 cuts straight to it
+Music.play_from(&"boss_escort", 9.0)  # start 9 seconds in
 Music.stop()                     # fade to silence
 Music.current                    # the track asked for last
 ```

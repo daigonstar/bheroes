@@ -35,11 +35,16 @@ play out with a window; the results are printed in the Output panel.
 | `smoke_test` | test room | walk, jump, short hop, both combos and an air attack on the dummy, taking a hit, beating the trooper, picking up and equipping gear (damage and lifesteal), XP sharing, level-ups and the cap, switching heroes |
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
 | `ledge_test` | test room | for every hero: only ledges right at the hands are grabbed, the hands hang on the ledge top, and `ledge_reach` matches the hand in the `ledge_grab` art |
-| `cinder_ward_test` | Cinder Ward | the 440 m stage blocks and layout, the 3D set and lights load, every jump, rooftop chasm bridge, Flame Dash vault and Sakura Petal Jump loft on the route can be cleared |
+| `cinder_ward_test` | Cinder Ward | the 440 m stage blocks and layout, the 3D set and lights load, every jump, rooftop chasm bridge, Flame Dash vault and Sakura Petal Jump loft on the route can be cleared, a hero fits under every platform, and no platforms cut into each other |
 | `side_areas_test` | Cinder Ward | every alley leads in and out, every climb in the side areas, coming back after a fall, Renji's memory, four side quests and nine collectables, the side quest page |
+| `boss_entrances_test` | all five stages | every boss's entrance and its timing, the second try, poise, parries, the roll, the signs before a boss. Add `--fixed-fps 60` |
 | `heights_test` | Cinder Ward | the Cinder Stack, the Downworks and Kiln Heights: every jump, lift and drop, the optional sump fight, four side quests and six postcards. Add `--fixed-fps 60` to run it faster |
+| `hero_secrets_test` | every ward | the gates only one hero opens: the wrong hero is turned away, the right move opens it, every hidden room and star path can be climbed, every Echo Shard is placed once, ward totals, the pause menu's ways in, and saving. Add `--fixed-fps 60` |
 | `connections_test` | every stage and the bunker | the whole game hangs together: every door leads somewhere and back, every quest can be finished, everything in `data/` can be found, a second visit remembers the first, and every stage leads on to its next stage or to the bunker. It also lists music still to make |
 | `ward_doors_test` | every ward | every way from one ward to another, walked in both directions: shut on a new game, open when it should be, and arriving at the right spot. Add `--fixed-fps 60` |
+| `ward_map_test` | every ward and the bunker | the map on Select and the minimap: every place is on it, none overlap, it only shows what's been seen, and a save brings it back. Add `--fixed-fps 60` |
+| `playthrough_test` | title screen, Cinder Ward, the bunker | where the big systems meet: a new game, the opening, Sakura joining halfway through the first boss, the menus afterwards, the relay, the bunker, a second visit, and a save from before Sakura had to join. Add `--fixed-fps 60`. Without `--headless`, `-- out_dir` saves a picture of each step |
+| `story_order_test` | the bunker and two wards | wards open one by one in story order and stay open: on the map, in old saves and after an update adds a chapter. Also going back to a finished ward, the way home, and the testing option. Add `--fixed-fps 60` |
 | `ward7_test` | Ward-7 | the layout and 3D set, every jump to the relay including the moving platforms, the Flame Dash hut, falls, lasers, searchlights, and mission clear |
 | `ward7_fights_test` | Ward-7 | the samurai's stance, the rail-lancer's aimed shot, and the whole relay captain fight with Kuro and Volt, including starting over |
 | `city_centre_test` | City Centre | every jump and lift in the street, on the roofs and in the ten side areas, and that every line of talk fits its caption. Add `--fixed-fps 60` to run it faster |
@@ -51,10 +56,12 @@ play out with a window; the results are printed in the Output panel.
 | `stage_mechanics_test` | synthetic arena | new Cinder Ward gear (`Gale Edge`, `Runner's Visor`, `Surge Coil`), `FlameGate`, Petal Jump loft height, `ArcHazard` cycle, `PitZone` rescue and lethal falls, `AmbushArena` lock-in/clear/reset, and `StageLayout` export |
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `save_test` | every stage and the bunker | everything the party has comes back, continuing at checkpoints and in side areas, damaged, newer and older saves, the slot screen, and that a new variable in `party.gd` isn't forgotten |
+| `story_test` | every stage | every line of dialogue fits its box, stage directions make sense, nobody talks before joining, and both mid-fight arrivals play and can be skipped |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
 | `hub_test` | the bunker hub | every room can be walked to, the climb to the hidden crawlspace, the hidden room, the drinks machine, everything that can be read, the shop, resting, who's at home, no hero switching, Lantern, the city map |
 | `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
+| `inventory_test` | test room | gear belongs to one hero at a time, enemies drop the right materials, a marked cache is found once, and the pause menu driven by its buttons |
 | `switch_test` | test room | switching back and forth repeatedly, mid-air and mid-attack, without locking up |
 
 When a test fails, the `FAIL` line says what. Run that one test again while

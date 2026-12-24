@@ -77,7 +77,10 @@ the 3D set and never get in the way.
 
 They pick their looks from every folder in `assets/npcs/` called
 `centre_crowd_01`, `centre_crowd_02` and so on. Add the next number and it
-joins in.
+joins in. Three painted sheets hold four people each, one per row
+(`art_source/npcs/centre_crowd/`), and each person's `manifest.json` says which
+row is theirs. Poses with one picture still move a little: `crowd.gd` makes
+everyone who stands still breathe.
 
 ## The big screens
 
@@ -131,7 +134,7 @@ it that way if you change a line.
 Every line she says is in the Inspector on those nodes. The memory doesn't say
 why Sakura left home, because that belongs to an earlier chapter.
 
-A caption holds two lines, about 100 letters. Split anything longer into two;
+A caption holds two lines, about 130 letters. Split anything longer into two;
 the test tells you if one is too long.
 
 ## Director Shirane
@@ -170,15 +173,19 @@ The first makes every jump and rides every lift. The second plays Chiyo's quest
 from start to finish, every other side quest, both locked fights, the Director
 and the broadcast.
 
+In the main street, **Kind** `lockers` is a chest-high bank of parcel lockers:
+use it for the first step up to an `awning`. A jump clears about 54 px and a
+hero is 72 px tall, so an awning low enough to be the first step hangs at head
+height.
+
 **Floors under lamps burn out easily here**, because everything is pale. In the
 build scripts, floor tops use the darker `FOOTING` colour for that reason.
 
 ## Still to make
 
-- Art: every person is a simple stand-in from `tools/make_centre_people.py`, and
-  the signs, back doors, train and clinic cradle come from
-  `tools/make_centre_textures.py`. The walls, floors and towers are Robb's,
-  sliced by `tools/slice_centre_surfaces.py`, and so are the screens, shopfronts,
-  machines and garden pieces, sliced by `tools/slice_centre_props.py`.
-  Prompts: [centre_art_prompts.md](../centre_art_prompts.md).
-- Music: all thirteen tracks. Prompts: [centre_music_prompts.md](../centre_music_prompts.md).
+- Art: 4 pictures (two sheets of people, two of the rail-lancer). The list,
+  with prompts, is [centre_art_prompts.md](../centre_art_prompts.md). Until
+  then those people come from `tools/make_centre_people.py`. What Robb has painted, and how to change it,
+  is in [centre_art_done.md](../centre_art_done.md).
+- Music: one track, `centre_arcade` for the Silver Arcade. The other twelve are
+  Robb's. Prompt: [centre_music_prompts.md](../centre_music_prompts.md).

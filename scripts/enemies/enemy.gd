@@ -47,6 +47,11 @@ const FALLBACK := {
 ## Scales every healing-item drop chance. Bosses and tough enemies can raise it.
 @export var supply_drop_mult := 1.0
 @export var xp_reward := 25
+## Crafting material this enemy can drop, by id (data/materials/). Left empty, an
+## enemy with an Aegis drops Aegis Glass and any other drops none.
+@export var salvage: StringName = &""
+## Chance (0 to 1) that it does.
+@export_range(0.0, 1.0) var salvage_chance := 0.35
 ## Heavy enemies don't flinch from ordinary hits and can't be launched.
 @export var heavy := false
 @export var uses_gravity := true
@@ -162,6 +167,8 @@ func _run_state(delta: float) -> void:
 				velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
 			if current_move.hitbox.has_area():
 				_do_hits(current_move)
+				if state != State.ATTACK or current_move == null:
+					return  # parried: the swing is over
 			_active_tick(current_move, delta)
 			if state == State.ATTACK and _state_time >= current_move.active:  # the move may have ended itself
 				_debug_rect = Rect2()
@@ -428,6 +435,7 @@ func _die(hit: HitInfo) -> void:
 		Party.gain_xp(xp_reward)
 		Party.add_credits(credit_reward)
 		_drop_supply()
+		_drop_salvage()
 
 
 func _drop() -> void:
@@ -565,3 +573,14 @@ func _draw_aegis() -> void:
 	for i in range(0, pts.size() - 1, 2):
 		var c := pts[i].lerp(pts[i + 1], 0.5)
 		draw_arc(c, 3.0, 0.0, TAU, 6, col, 1.0)
+
+
+## Maybe leave a crafting material behind, a step away from any other drop.
+func _drop_salvage() -> void:
+	var id := salvage if salvage != &"" or aegis_max <= 0 else &"aegis_glass"
+	if id == &"" or randf() >= salvage_chance:
+		return
+	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
+	pickup.item_id = id
+	pickup.position = position - Vector2(12.0 * facing, 0)
+	_place_drop.call_deferred(pickup, get_parent())

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
 [ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
 
 [node name="CinderSide" type="Node2D"]
 script = ExtResource("district")
@@ -61,11 +62,17 @@ size = Vector2(20, 420)
 kind = "side_wall"
 
 [node name="RowAwning1" type="StaticBody2D" parent="Level"]
-position = Vector2(430, 2340)
+position = Vector2(430, 2298)
 script = ExtResource("solid")
 size = Vector2(140, 8)
 one_way = true
 kind = "awning"
+
+[node name="RowCrate1" type="StaticBody2D" parent="Level"]
+position = Vector2(370, 2350)
+script = ExtResource("solid")
+size = Vector2(52, 50)
+kind = "crate"
 
 [node name="RowAc" type="StaticBody2D" parent="Level"]
 position = Vector2(610, 2288)
@@ -88,11 +95,17 @@ one_way = true
 kind = "balcony"
 
 [node name="RowAwning2" type="StaticBody2D" parent="Level"]
-position = Vector2(1250, 2338)
+position = Vector2(1250, 2298)
 script = ExtResource("solid")
 size = Vector2(130, 8)
 one_way = true
 kind = "awning"
+
+[node name="RowCrate2" type="StaticBody2D" parent="Level"]
+position = Vector2(1186, 2350)
+script = ExtResource("solid")
+size = Vector2(52, 50)
+kind = "crate"
 
 [node name="DojoYard" type="StaticBody2D" parent="Level"]
 position = Vector2(2000, 2400)
@@ -263,13 +276,13 @@ size = Vector2(20, 420)
 kind = "side_wall"
 
 [node name="MarketCrate" type="StaticBody2D" parent="Level"]
-position = Vector2(470, 5560)
+position = Vector2(500, 5550)
 script = ExtResource("solid")
-size = Vector2(50, 40)
+size = Vector2(52, 50)
 kind = "crate"
 
 [node name="MarketAwning1" type="StaticBody2D" parent="Level"]
-position = Vector2(560, 5514)
+position = Vector2(560, 5498)
 script = ExtResource("solid")
 size = Vector2(150, 8)
 one_way = true
@@ -297,7 +310,7 @@ one_way = true
 kind = "balcony"
 
 [node name="MarketAwning2" type="StaticBody2D" parent="Level"]
-position = Vector2(1490, 5516)
+position = Vector2(1490, 5498)
 script = ExtResource("solid")
 size = Vector2(130, 8)
 one_way = true
@@ -520,25 +533,33 @@ lore_id = &"siding_tally"
 position = Vector2(200, 2400)
 script = ExtResource("beat")
 x_range = 600.0
-lines = PackedStringArray("SAKURA: Somebody lived down here. Look at all the lanterns.", "RENJI: Everybody lived down here.")
+lines = PackedStringArray("SAKURA: Look at all these lanterns! Did somebody live down here? | LANTERN (COMM): I've got you on Lantern Row. I didn't think anyone lived there.", "RENJI: Whole street did.", "KURO (COMM): Eleven lanterns are hung too low. I walked into one. It was the lantern's fault.")
 
 [node name="YardBeat" type="Node2D" parent="Stage/Story"]
 position = Vector2(2170, 2400)
 script = ExtResource("beat")
 x_range = 600.0
-lines = PackedStringArray("RENJI: Gate used to stick. You had to lift it.")
+lines = PackedStringArray("RENJI: Gate sticks. You lift it, then push.", "SAKURA: How do you know that? | LANTERN (COMM): You've gone quiet, Renji. Quieter.", "RENJI: ...It's just a gate.")
 
 [node name="MarketBeat" type="Node2D" parent="Stage/Story"]
 position = Vector2(420, 5600)
 script = ExtResource("beat")
 x_range = 600.0
-lines = PackedStringArray("SAKURA: Renji. There's chalk all down the kerb.", "RENJI: Kids. Keep your eyes up, though.")
+lines = PackedStringArray("SAKURA: There's chalk all down the kerb. Somebody's drawn a cat. Or a bus? It's a cat-bus. | LANTERN (COMM): There was a school round the back of that market.", "RENJI: Kids' chalk. Mind your feet.")
 
 [node name="SidingBeat" type="Node2D" parent="Stage/Story"]
 position = Vector2(230, 7000)
 script = ExtResource("beat")
 x_range = 600.0
-lines = PackedStringArray("SAKURA: The doors were opened from the inside. By hand.", "RENJI: Then somebody got them open. Good.")
+lines = PackedStringArray("SAKURA: These doors were pulled open from the inside. By hand. Look at the marks. | RENJI: Doors were pulled open from inside. By hand.", "RENJI: So somebody got them open.", "VOLT (COMM): It would take nine adults. Or fewer, if they were frightened. I have only recently learned that.")
+
+[node name="DojoIgnis" type="Node2D" parent="Stage/Story"]
+position = Vector2(2790, 2400)
+script = ExtResource("scene")
+mark_id = &"cinder_dojo_ignis"
+needs_marks = Array[StringName]([&"memory_dojo", &"dock19_manifest"])
+after_clear = true
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast IGNIS ignis 170 0 idle", "@camera 90 0 0.8", "IGNIS: Don't say anything.", "RENJI: Wasn't going to.", "@face IGNIS left", "IGNIS: I was in the area! It's a free ward! I can stand in a room!", "@walk RENJI 90 70", "@wait 0.8", "IGNIS: Gate still sticks.", "RENJI: You have to lift it.", "IGNIS: I KNOW you have to lift it! I'm the one who bent it!", "@wait 0.8", "IGNIS: ...Hey. The old man's floor. You swept it.", "RENJI: Somebody had to.", "IGNIS: Yeah. Well. I'd have done it if you'd told me. You look thin. That kid, is she eating properly? Not that I care!", "RENJI: Ask her. She's behind you.", "IGNIS: She's WHAT?", "@cast SAKURA sakura 330 0 idle left", "@walk SAKURA 235 90", "SAKURA: Hi! I didn't want to interrupt! You were having a nice moment!", "@face IGNIS right", "IGNIS: WE WEREN'T HAVING ANY KIND OF MOMENT!", "@act IGNIS jump_squat", "@wait 0.25", "@leap IGNIS 20 -330 0.7", "@shake 3 0.3", "@gone IGNIS", "@wait 0.5", "SAKURA: ...Did he just go out through the hole in the roof?", "RENJI: He made that hole.", "@hero 90", "@camera hero")
 
 [node name="Exits" type="Node2D" parent="Stage"]
 
@@ -549,7 +570,7 @@ ward = &"city_centre"
 arrive_at = "Areas/Interchange/Stage/Exits/LineThree"
 sign = "LINE 3"
 prompt = "LINE 3 TO THE CITY CENTRE"
-shut_lines = PackedStringArray("RENJI: The old Line 3. It used to go all the way in.", "SAKURA: No power, and no idea what's at the other end.")
+shut_lines = PackedStringArray("RENJI: Line 3. Used to go all the way in.", "SAKURA: In where? The centre? With the shops? Can we? Oh. There's no power. | LANTERN (COMM): There's no power on that line, and I can't see what's at the other end.")
 size = Vector2(60, 56)
 needs = Array[StringName]([&"centre_interchange", &"line3_power"])
 
@@ -559,7 +580,7 @@ needs = Array[StringName]([&"centre_interchange", &"line3_power"])
 position = Vector2(1260, 7000)
 script = ExtResource("switch")
 mark_id = &"line3_power"
-lines = PackedStringArray("RENJI: That's the rail live.", "SAKURA: Listen to it. It's been waiting to do that for a year.")
+lines = PackedStringArray("RENJI: Rail's live.", "SAKURA: Listen to it! It sounds pleased. Can trains be pleased? | LANTERN (COMM): Well, I'll be. That hasn't shown on my board for a year.")
 style = "valve"
 prompt = "LINE 3 POWER"
 
@@ -582,10 +603,10 @@ face_left = true
 position = Vector2(860, 2400)
 script = ExtResource("giver")
 quest_id = &"leave_one_lit"
-offer = PackedStringArray("HANA: —leave one lit, so he can find the way ho—", "RENJI: The Row's dark. She'd have hated that.", "SAKURA: Then we light them. There are four still hanging.")
-remind = PackedStringArray("HANA: —leave one lit, so he can—", "SAKURA: Four lanterns. Two of them are up on the ledges.")
-finish = PackedStringArray("HANA: ...Who hung those crooked?", "SAKURA: That was him.", "HANA: Renji? You got tall. Takeda's boy, in my light, dripping on my step.", "RENJI: Evening, Hana.", "HANA: Take the little one. It never blows out. I'll mind the Row.")
-after = PackedStringArray("HANA: One stays lit. That's the rule. Off you go.")
+offer = PackedStringArray("HANA: —leave one lit, so he can find the way ho—", "RENJI: Hana made every lantern on this row. She'd be furious, it being dark.", "SAKURA: Then let's light them! There are four still hanging up. | LANTERN (COMM): There are four still hanging, if you've got a minute. You have got a minute.")
+remind = PackedStringArray("HANA: —leave one lit, so he can—", "SAKURA: Four lanterns. I can see two of them up on the ledges. | RENJI: Four lanterns. Two are up on the ledges.")
+finish = PackedStringArray("HANA: ...Who hung these? They're all crooked.", "SAKURA: He did. | RENJI: Me.", "HANA: Renji? Takeda's Renji? Look at the size of you. Wipe your feet, you're dripping on my step.", "RENJI: Evening, Hana.", "HANA: Don't you 'evening' me. You broke two of these when you were eight. Take the little one, it never blows out.")
+after = PackedStringArray("HANA: One stays lit, that's the rule. And stand up straight, you were a lovely tall boy.")
 hollow = NodePath("../HanaMori")
 awake_line = "Crooked. Every one of them. Leave them, they're lovely."
 prompt = "LISTEN"
@@ -628,10 +649,10 @@ script = ExtResource("giver")
 quest_id = &"name_board"
 prompt = "NAME BOARD"
 size = Vector2(84, 60)
-offer = PackedStringArray("RENJI: Everyone who trained here had a tag. Six pegs, no tags.", "SAKURA: Looters wouldn't want them. They'll have been dropped.", "RENJI: All over the ward, then. If we see one, we bring it home.")
+offer = PackedStringArray("RENJI: Everyone who trained here hung a tag on that board. Six pegs. No tags.", "SAKURA: Would somebody steal them? No, why would they? They'll have been dropped somewhere. | LANTERN (COMM): Nobody would steal those. They'll have been dropped.", "RENJI: If I see one I'll bring it back.")
 remind = PackedStringArray("RENJI: Still pegs empty.")
-finish = PackedStringArray("RENJI: Emi. Goro. Hana. Sato. Tomo.", "SAKURA: There's nothing written on the last one.", "RENJI: Somebody was starting on Monday.", "SAKURA: ...We keep the peg for them.", "RENJI: Yeah. We keep the peg.")
-after = PackedStringArray("RENJI: Full house.")
+finish = PackedStringArray("RENJI: Emi. Goro. Hana. Sato. Tomo.", "SAKURA: This one's blank. There's nothing on it at all. | RENJI: Last one's blank.", "RENJI: New student. Was meant to start on the Monday.", "SAKURA: ...We'll keep the peg for them. | LANTERN (COMM): Hang it up anyway, Renji.", "RENJI: Yeah.")
+after = PackedStringArray("RENJI: All there.")
 
 [node name="ImaiHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(270, 5600)
@@ -643,10 +664,10 @@ position = Vector2(270, 5600)
 script = ExtResource("giver")
 quest_id = &"count_to_nine"
 prompt = "LISTEN"
-offer = PackedStringArray("MISS IMAI: —seven, eight... count them again, there should be ni—", "SAKURA: She's a teacher. She's still counting her class.", "RENJI: Then we find out where the class went.")
-remind = PackedStringArray("MISS IMAI: —seven, eight...", "RENJI: The far wall, then the siding under Line 3. Somebody wrote it down.")
-finish = PackedStringArray("SAKURA: Miss? We found your register. Look. All nine are ticked.", "MISS IMAI: ...eight. Nine. Nine! They got out?", "RENJI: On foot. With a runner from the Beacon.", "MISS IMAI: The one with the lamp. Oda said they'd come back for me. Did they?", "RENJI: We don't know. We'll find out.")
-after = PackedStringArray("MISS IMAI: Nine. I keep saying it. Nine.")
+offer = PackedStringArray("MISS IMAI: —seven, eight... count them again, there should be ni—", "SAKURA: She's a teacher! She's counting her class. One's missing and she can't get past it. | RENJI: Miss Imai. She's counting her class.", "RENJI: Find out where they went, then.")
+remind = PackedStringArray("MISS IMAI: —seven, eight...", "RENJI: Far wall first. Then the siding under Line 3. Somebody'll have written it down.")
+finish = PackedStringArray("SAKURA: Miss? We found your register. You ticked them all, look, there are nine ticks. | RENJI: Found your register, Miss. Nine ticks.", "MISS IMAI: ...Eight. Nine. Nine! Oh, well done. Well done, everybody. They got out?", "RENJI: On foot. With one of our runners.", "MISS IMAI: The young person with the lamp. Oda. Oda said, 'I'll come back for you, Miss,' and I said, 'You may.' Did they?", "RENJI: Don't know. We'll look.")
+after = PackedStringArray("MISS IMAI: Nine. And it's 'nine of us are', Renji, not 'nine of us is'. I haven't forgotten.")
 hollow = NodePath("../ImaiHollow")
 awake_line = "Nine. All nine."
 
@@ -665,13 +686,13 @@ mark_id = &"memory_dojo"
 place = NodePath("../MemoryPlace")
 light = Color(0.86, 0.72, 0.56, 1)
 music = &"cinder_dojo_memory"
-before = PackedStringArray("SAKURA: This is where you grew up?", "RENJI: Ten years. The board was there. He stood about where you are.")
-before_sakura = PackedStringArray("RENJI: Hold on. I know this floor.", "SAKURA: Take as long as you need.")
-training = PackedStringArray("TAKEDA: Again.", "IGNIS: We've done it a hundred times, old man!", "TAKEDA: Then this is a hundred and one. Heat breaks the shield.", "RENJI: Force finishes what heat starts.", "IGNIS: He means hit it twice! Why does it have to be a poem?", "TAKEDA: You will forget a lesson, Ignis. You won't forget a poem.")
-names = PackedStringArray("TAKEDA: There. Now the house knows who to wait up for.", "IGNIS: You spelled mine right! Renji, look, he spelled mine right!", "RENJI: I'm looking.")
-night = PackedStringArray("IGNIS: Renji! The roof's going!", "RENJI: Not without him!", "TAKEDA: Stay... back. Both of you.")
-taken = PackedStringArray("RENJI: Get away from him!", "TAKEDA: Look after each other. That's the whole lesson.")
-after = PackedStringArray("RENJI: We couldn't get to him.", "SAKURA: You were hurt. You were both hurt.", "RENJI: ...Yeah.", "SAKURA: And Ignis? Where's he now?", "RENJI: Another day.", "SAKURA: Okay. Another day.")
+before = PackedStringArray("SAKURA: This is where you grew up? It's lovely. It's a bit burned. Sorry. It's lovely, though.", "RENJI: Ten years. Board was there. He stood about where you are.")
+before_sakura = PackedStringArray("RENJI: Hold on. I know this floor.", "SAKURA: Take as long as you want. I'll stand here. I won't even talk.")
+training = PackedStringArray("TAKEDA: Again.", "IGNIS: We've done it a hundred times, old man!", "TAKEDA: Then you're nearly there. Heat breaks the shield.", "RENJI: Force finishes what heat starts.", "IGNIS: He means hit it twice! Why can't he just say hit it twice?!", "TAKEDA: You'd forget that, Ignis. You haven't forgotten this.")
+names = PackedStringArray("TAKEDA: There. Now the house knows who to wait up for.", "IGNIS: You spelled mine right! Renji, look! He spelled it right!", "RENJI: I'm looking.")
+night = PackedStringArray("IGNIS: Renji! The roof's going! MOVE!", "RENJI: Not without him!", "TAKEDA: Stay back. Both of you. Stay... back.")
+taken = PackedStringArray("RENJI: Get away from him!", "TAKEDA: Look after each other. That's the whole lesson. There isn't another one.")
+after = PackedStringArray("RENJI: Couldn't get to him.", "SAKURA: You were hurt. You were both hurt.", "LANTERN (COMM): ...I'm still here, Renji. You don't have to say anything.", "RENJI: ...Yeah.", "SAKURA: And Ignis? Where is he now?", "RENJI: Another day.", "SAKURA: Okay. Another day.")
 
 [node name="MemoryPlace" type="Marker2D" parent="Quests"]
 position = Vector2(4220, 2400)
@@ -724,7 +745,7 @@ script = ExtResource("keep")
 collectable_id = &"mem_register"
 
 [node name="RowTonic" parent="Finds" instance=ExtResource("pickup")]
-position = Vector2(1330, 2338)
+position = Vector2(1330, 2298)
 item_id = &"ember_tonic"
 
 [node name="CourtTonic" parent="Finds" instance=ExtResource("pickup")]
@@ -738,7 +759,7 @@ item_id = &"phase_draught"
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="RowTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
-position = Vector2(1160, 2400)
+position = Vector2(1120, 2400)
 respawn_time = -1.0
 aegis_max = 24
 

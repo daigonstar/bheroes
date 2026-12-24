@@ -23,6 +23,8 @@ var _banner_timer := 0.0
 var _using_pad := false
 var _super_was_ready := false
 var _low_hp_warned := false
+## The small map in the top right corner. The combo counter sits under it.
+var _minimap := Minimap.new()
 
 @onready var name_label: Label = $NameLabel
 @onready var bench_label: Label = $BenchLabel
@@ -48,9 +50,12 @@ func _ready() -> void:
 	Party.leveled_up.connect(_on_leveled_up)
 	Party.consumables_changed.connect(queue_redraw)
 	Party.supply_found.connect(func(c: ConsumableData) -> void: _toast("Picked up %s" % c.display_name, c.icon_color.lightened(0.3), 2.0))
+	Party.material_found.connect(func(m: MaterialData, n: int) -> void: _toast(m.display_name + (" x%d" % n if n > 1 else ""), m.icon_color.lightened(0.3), 2.0))
 	Party.hero_fell.connect(_on_hero_fell)
+	Party.hero_joined.connect(func(_h: HeroData) -> void: _refresh())
 	Party.equipment_changed.connect(queue_redraw)
 	Party.leveled_up.connect(func(_id: StringName, _l: int) -> void: _refresh())
+	add_child(_minimap)
 	combo_label.visible = false
 	combo_label.offset_left = -112.0
 	combo_label.offset_right = -8.0
@@ -90,6 +95,11 @@ func show_banner(key: String, seconds := 1.6) -> void:
 		_banner_name = key
 		_banner_timer = seconds
 		queue_redraw()
+
+
+## How far down the combo counter starts.
+func _combo_top() -> float:
+	return Minimap.SIZE.y + 10.0 if _minimap.visible else 0.0
 
 
 func _on_ember_changed(value: float) -> void:
@@ -173,6 +183,8 @@ func _on_hit_landed(_target: Node, _hit: HitInfo) -> void:
 	_combo_timer = 1.2
 	combo_label.visible = _combo >= 2
 	combo_label.text = "%d HITS" % _combo
+	combo_label.offset_top = _combo_top() + 8.0
+	combo_label.offset_bottom = _combo_top() + 28.0
 
 
 var _tex_cache := {}
@@ -249,7 +261,7 @@ func _draw() -> void:
 	if _combo >= 2:
 		var combo_plate := _piece(UI_DIR + "combo_plate.png")
 		if combo_plate:
-			draw_texture(combo_plate, Vector2(size.x - combo_plate.get_width() - 8, 6))
+			draw_texture(combo_plate, Vector2(size.x - combo_plate.get_width() - 8, 6 + _combo_top()))
 	if toast_label.visible:
 		var ribbon := _piece(UI_DIR + "toast_ribbon.png")
 		if ribbon:
@@ -296,6 +308,7 @@ func _draw_control_legend() -> void:
 			{"glyph": "pad_lt", "key": "", "text": "SUPER"},
 			{"glyph": "pad_r3", "key": "", "text": "ITEM"},
 			{"glyph": "pad_l3", "key": "", "text": "NEXT"},
+			{"glyph": "pad_back", "key": "", "text": "MAP"},
 			{"glyph": "pad_start", "key": "", "text": "MENU"},
 		]
 	else:
@@ -310,6 +323,7 @@ func _draw_control_legend() -> void:
 			{"glyph": "key_blank", "key": "H", "text": "SUPER"},
 			{"glyph": "key_blank", "key": "E", "text": "ITEM"},
 			{"glyph": "key_blank", "key": "C", "text": "NEXT"},
+			{"glyph": "key_blank", "key": "M", "text": "MAP"},
 			{"glyph": "key_esc", "key": "", "text": "MENU"},
 		]
 	var font := ThemeDB.fallback_font

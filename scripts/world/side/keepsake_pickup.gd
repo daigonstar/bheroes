@@ -68,6 +68,14 @@ func _draw() -> void:
 			var pts := PackedVector2Array([Vector2(-6, y - 5), Vector2(1, y - 7), Vector2(7, y - 3), Vector2(4, y + 6), Vector2(-5, y + 5)])
 			draw_colored_polygon(pts, Color(c, 0.85))
 			draw_polyline(pts + PackedVector2Array([pts[0]]), Color(1, 1, 1, 0.8), 1.0)
+		_ when _data and _data.set_name == "Echo Shards":
+			# A splinter of glass with somebody's voice in it.
+			for i in 3:
+				draw_arc(Vector2(0, y), 9.0 + fposmod(_t * 9.0 + i * 6.0, 18.0), 0.0, TAU, 20, Color(c, 0.3 * (1.0 - fposmod(_t * 9.0 + i * 6.0, 18.0) / 18.0)), 1.0)
+			var glass := PackedVector2Array([Vector2(-1, y - 12), Vector2(5, y - 3), Vector2(3, y + 9), Vector2(-3, y + 11), Vector2(-6, y + 1)])
+			draw_colored_polygon(glass, c.darkened(0.3))
+			draw_colored_polygon(PackedVector2Array([Vector2(-1, y - 12), Vector2(1, y + 1), Vector2(-3, y + 11), Vector2(-6, y + 1)]), c.lightened(0.25))
+			draw_polyline(glass + PackedVector2Array([glass[0]]), Color(1, 1, 1, 0.85), 1.0)
 		_ when _data and _data.set_name == "Capsule toys":
 			# A two-part plastic capsule, clear on top, with something inside.
 			draw_circle(Vector2(0, y), 9.0, Color(0.08, 0.07, 0.13))

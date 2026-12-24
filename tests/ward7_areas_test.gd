@@ -75,6 +75,8 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -193,12 +195,11 @@ func _connected() -> void:
 	await _oath_hall(stage, row)
 	var quests := Party.quest_count(&"ward7")
 	check(quests.x == quests.y and quests.y == 5, "all 5 side quests can be finished (%d of %d)" % [quests.x, quests.y])
-	for district in get_tree().get_nodes_in_group(&"side_district"):
-		for node in district.parts(^"Stage/Keepsakes"):
-			if not node.is_queued_for_deletion():
-				Party.mark(node.collectable_id)
+	for node in stage.find_children("*", "KeepsakePickup", true, false):
+		if not node.is_queued_for_deletion():
+			Party.mark(node.collectable_id)
 	var found := Party.collectable_count(&"ward7")
-	check(found.x == found.y, "every charm and core is placed somewhere (%d of %d)" % [found.x, found.y])
+	check(found.x == found.y, "every charm, core and shard is placed somewhere (%d of %d)" % [found.x, found.y])
 	stage.free()
 
 

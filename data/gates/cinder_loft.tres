@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroGateData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/hero_gate_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cinder_loft"
+ward = &"cinder_ward"
+title = "The mail shutter"
+place = "The Quiet Block"
+hint = "A roller shutter with no handle. High on the wall there is a plate with a crescent cut in it, too far up for a sword."
+needs = &"sakura_wave"

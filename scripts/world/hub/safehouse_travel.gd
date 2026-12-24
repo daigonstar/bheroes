@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 func _show_prompt() -> void:
 	_layer = CanvasLayer.new()
 	_layer.layer = 4
+	_layer.add_to_group(PauseMenu.COVERED)
 	add_child(_layer)
 	var label := Label.new()
 	label.text = "UP  back to the bunker"

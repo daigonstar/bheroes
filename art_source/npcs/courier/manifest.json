@@ -10,7 +10,7 @@
     92
   ],
   "height": 64,
-  "colours": 32,
+  "colours": 56,
   "sheets": [
     {
       "file": "courier.png",
@@ -52,5 +52,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "effect_palette_weight": 16
 }

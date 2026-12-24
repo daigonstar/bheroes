@@ -258,34 +258,34 @@ item_id = &"ember_tonic"
 [node name="Arrive" type="Node2D" parent="Stage/Story"]
 position = Vector2(240, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: There are people down here. There's a washing line.", "RENJI: Boots off, it says.", "SAKURA: You're actually doing it.")
+lines = PackedStringArray("SAKURA: There are people down here! There's a washing line! Somebody's got a dog!", "RENJI: Sign says boots off.", "SAKURA: You're really taking them off. You wouldn't do that for my grandmother.")
 
 [node name="OttaQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(600, 0)
 script = ExtResource("giver")
 quest_id = &"metro_last_call"
-offer = PackedStringArray("OTTA: Stand clear of the doors, please. Sorry. Habit. I was the stationmaster. I suppose I still am.", "OTTA: The night they locked the gates I was halfway through an announcement. The speakers cut out on 'please'.", "RENJI: Please what?", "OTTA: Nobody knows. That's the trouble. Folk get lost in those tunnels and the only voices they hear are the Choir's.", "OTTA: Three speakers. One up behind Ives, one in the Robing Cars, one at Meridian Halt. A good thump should do it.")
-remind = PackedStringArray("OTTA: Mezzanine, Robing Cars, Meridian Halt. Thump, don't kick. They're older than you.")
-finish = PackedStringArray("OTTA: Is it... Oh. That's me. That's me coming back round the tunnels.", "OTTA: Attention, please. The last train has gone. The lights are on at the Dry Concourse, and there is soup.", "OTTA: If you can hear this, walk towards it. Mind the gap.", "SAKURA: ...That was perfect.", "OTTA: I had time to rehearse.")
-after = PackedStringArray("OTTA: Two came in last night. Two! Remy had to ask me what comes after sixty-three.")
+offer = PackedStringArray("OTTA: Stand clear of the doors, please. Oh, do forgive me, there aren't any doors. I was the stationmaster, please. Am.", "OTTA: The night they locked the gates I was making an announcement. The speakers cut out on 'please'.", "RENJI: Please what?", "OTTA: That's what everyone asks! People get lost in those tunnels, and the only voices they hear are the Choir's.", "OTTA: Three speakers. One up behind Ives, one in the Robing Cars, one at Meridian Halt. A good thump each, please.")
+remind = PackedStringArray("OTTA: Mezzanine, Robing Cars, Meridian Halt. Calling at all three, please. Thump, don't kick.")
+finish = PackedStringArray("OTTA: Is it... Oh. That's me. That's me coming back round the tunnels.", "OTTA: Attention, please. The last train has gone. The lights are on at the Dry Concourse, and there is soup.", "OTTA: If you can hear this, please walk towards it. Mind the gap.", "SAKURA: ...That was perfect.", "OTTA: I've been saying it to the kettle for three years, please.")
+after = PackedStringArray("OTTA: Two arrivals last night. Two! On time! There isn't a time, but they were on it.")
 
 [node name="RemyQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1780, 0)
 script = ExtResource("giver")
 quest_id = &"metro_line_four"
-offer = PackedStringArray("REMY: Don't step on Sector 6. That's string. It's a map.", "REMY: Line 4 went everywhere. All the wards. This bit goes to the city centre, where the screens are bigger than houses.", "SAKURA: What's this knot?", "REMY: That's us. If somebody threw the two breakers at Meridian Halt and pulled the big lever, the lamps would come on the whole way.", "REMY: I'd do it, but I'm ten and a half. They said eleven.")
-remind = PackedStringArray("REMY: Two breakers, then the lever. One's up high. The lever's on the platform.")
-finish = PackedStringArray("REMY: It hummed! The string hummed! I'm not making it up.", "RENJI: I believe you.", "REMY: So I made a sword. Out of a points lever. I was told not to.", "SAKURA: It's the best one I've ever been given.", "REMY: It's green because green means go.")
-after = PackedStringArray("REMY: When I'm eleven I'm going to go to the end of every single line. You can come.")
+offer = PackedStringArray("REMY: You're standing on Sector 6! That's string! It's a map!", "REMY: Line 4 went to all the wards. This bit's the city centre. They've got screens bigger than a house. That's true, I asked.", "SAKURA: What's this knot here?", "REMY: That's us. There's two breakers at Meridian Halt and a big lever, and if you did them the lamps would come on the WHOLE way.", "REMY: I'm allowed when I'm eleven. I'm ten and a half. Ten and seven months, really, but nobody counts the month.")
+remind = PackedStringArray("REMY: Two breakers, and then the lever. One's up high. The lever's on the platform. Not the other way round!")
+finish = PackedStringArray("REMY: It hummed! The string hummed! I'm not making it up!", "RENJI: I believe you.", "REMY: I made a sword. It's a points lever. I was told not to. It's green because green means go.", "SAKURA: It's the best one I've ever been given. And I've been given a lot of swords.")
+after = PackedStringArray("REMY: When I'm eleven I'm going to the end of every single line. It's five months. You can come if you're not busy.")
 
 [node name="IvesQuest" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1940, -208)
 script = ExtResource("giver")
 quest_id = &"metro_ceiling"
-offer = PackedStringArray("IVES: Mind the paint. That's the Heron up there, and that's the Two Brothers. I used to work nights. You look up a lot.", "IVES: There are children here who've never seen it. They think I'm inventing it.", "IVES: Three stars I can't place. A woman told me she'd scratched them on the walls for me. Pump Rooms, Robing Cars, Meridian Halt.", "IVES: I looked. Bare walls. She said I'd need somebody with better eyes. She never got her feet wet, that one.", "RENJI: What woman?", "IVES: Purple. Very rude about my Heron.")
-remind = PackedStringArray("IVES: Pump Rooms, Robing Cars, Meridian Halt. If you see nothing, come back when you can see something.")
-finish = PackedStringArray("IVES: There. And there. And... oh, of course it was there. How did I lose that one?", "SAKURA: It looks so deep. Like you could fall into it.", "IVES: That's how you know it's right.", "RENJI: We had a hole in our roof. You could see that one from the floor.", "IVES: Then you know what I'm talking about. Take the chart. I've got the ceiling.")
-after = PackedStringArray("IVES: Fourteen of them asleep on the floor last night, and every one of them on their back.")
+offer = PackedStringArray("IVES: Mind the paint. Now, that's the Heron, and those are the Two Brothers, and that one is, are you following? You at the back?", "IVES: There are children down here who've never seen the sky. They think I'm making it up. I taught it for thirty years!", "IVES: Three stars I can't place. A woman told me she'd scratched them on the walls: Pump Rooms, Robing Cars, Meridian Halt.", "IVES: I looked. Bare walls. She said that I'd need somebody with better eyes. She stood on the water while she said it.", "RENJI: What woman?", "IVES: Purple. Extremely rude about my Heron. What was I saying? Three stars.")
+remind = PackedStringArray("IVES: Pump Rooms, Robing Cars, Meridian Halt. If you can't see anything, well, neither could I. Try again with better eyes.")
+finish = PackedStringArray("IVES: There. And there. And... oh, of course it goes there. How did I lose that one? Can anybody tell me how I lost that one?", "SAKURA: It looks so deep. Like you could fall up into it.", "IVES: Full marks.", "RENJI: There was a hole in our roof. You could see that one from the floor.", "IVES: Then you did your homework lying down. Quite right. Take the chart, I've got the ceiling now.")
+after = PackedStringArray("IVES: Fourteen of them went to sleep on the floor last night, all on their backs. Best class I've ever had.")
 
 [node name="SpeakerMezz" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1560, -208)
@@ -293,7 +293,7 @@ script = ExtResource("switch")
 mark_id = &"metro_speaker_concourse"
 prompt = "THUMP THE SPEAKER"
 style = "none"
-lines = PackedStringArray("SAKURA: It said 'please'. In a very small voice.")
+lines = PackedStringArray("SAKURA: It said 'please'! In a tiny little voice!", "VOLT (COMM): I have answered it. It seemed rude not to.")
 
 [node name="Set3D" type="Node3D" parent="."]
 

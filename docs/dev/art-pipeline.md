@@ -36,8 +36,21 @@ hard-coded. You can draw a sheet straight into this grid by hand and write
 `anims.json` yourself; the packing tool below is only for loose generated art.
 
 **Size**: heroes are **72 px tall** on the 640 x 360 screen (Renji: 160 x 112
-cells, feet at 80, 108). Draw at the size it'll be shown; don't draw large and
-scale down in Godot.
+cells, feet at 80, 108). Those are *game pixels*, and so are all the numbers in
+`anims.json` and `manifest.json`.
+
+**Density**: how many picture pixels fill one game pixel, each way. At
+`"density": 3` Renji is 72 game pixels tall but drawn with 216, so his face and
+armour stay clear. He takes up the same space on screen and his hitboxes don't
+change. Without a `density` it's 1, the old chunky look.
+
+- The packing tool uses 3 (1:1 on a 1920 x 1080 screen). Put `"density": 2` in
+  the manifest if the source sprites are small: the tool warns you when it has
+  to enlarge them. Sakura and the Escort Sergeant are at 2 for that reason.
+- For the full 3, a standing hero in the source sheet should be at least 216 px
+  tall. Sheets about 2700 px wide with 8 to 10 sprites a row are right.
+- Packed sheets are also trimmed: `boxes` in `anims.json` says where each frame
+  is, so don't edit a packed `sheet.png` by hand. Change the source and repack.
 
 **Animation names the hero scene uses** (missing ones are skipped, and the
 ability that needs them switches off):
@@ -68,7 +81,7 @@ Image models give loose rows of sprites at random scales.
    knockdowns and leaps that move vertically; leave it out to put the feet on
    the ground line). `ref` picks a standing frame `[row, index]` used to set
    the scale. Top level: `output`, `cell`, `anchor`, `height` (72),
-   `colours` (palette size).
+   `colours` (palette size; the tool allows 4 times as many above density 1).
 3. Run:
 
    ```
@@ -171,6 +184,13 @@ game pixels. In `build_cinder_ward.py`:
   It also makes the half-size `insulators_*_small`;
 - the `city_*` pictures have windows painted on, so use them only for distant
   buildings. Near walls use `brick` or `concrete`;
+- leave room for the hero. An awning's skirt hangs 21 px below the line you walk
+  on, a catwalk's girder 27 px, so put them **100 px or more** above the floor.
+  That is too high for one jump, so add a crate about 50 px tall beside it;
+- a low ledge heroes walk past (boss arenas) gets the kind `bench`: machinery
+  drawn behind the hero. A raised floor gets `plinth`, which is solid;
+- crates and dumpsters taller than their picture stand on a pallet or stack up;
+  the build does that for you;
 - a railing or edge must end where its platform ends, or players will try to
   stand on it.
 
@@ -223,7 +243,8 @@ Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
 
 If a piece is missing, both fall back to the old plain drawing.
 Still to do: menus, dialogue, boss bar (sheets not made yet), and wiring the
-icons into the equip menu and the glyphs and banners into prompts and toasts.
+banners into toasts. The sheet `ui_icons_2` (newer items and materials) isn't made
+yet; until then those items show a tinted slot icon.
 
 ## Title screen art, music and sounds
 

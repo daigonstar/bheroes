@@ -6,7 +6,7 @@ background: frames are not on a grid, rows are uneven and every sheet comes out
 at its own scale. This script turns a set of those sheets into the one layout
 the game reads (see docs/prototype.md):
 
-    assets/heroes/<id>/sheet.png    one animation per row, uniform cells
+    assets/heroes/<id>/sheet.png    every frame, trimmed and packed together
     assets/heroes/<id>/anims.json   cell size, feet anchor, animation table
 
 What it does, per source sheet:
@@ -23,12 +23,20 @@ What it does, per source sheet:
   5. Applies the manifest's "fixes", if any: {"anim", "frame", "from", "box"}
      copies one box (x, y, w, h in cell pixels) from another frame of the same
      animation, to undo something drawn in one frame only. Frames count from 0.
-Then it snaps every frame to one shared palette and writes the sheet.
+The manifest is written in game pixels. The sheet holds DENSITY picture pixels
+for each of those, so the drawn detail survives; anims.json says how many
+("density"), and the game shows the character at the same size either way.
+Then it trims the frames, packs them together, snaps every frame to one shared palette and writes the sheet.
 
 Usage:
     python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json [--debug DIR]
     python3 tools/pack_hero_sheets.py art_source/heroes/sakura/manifest.json [--debug DIR]
     python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json
+    python3 tools/pack_hero_sheets.py art_source/npcs/centre_crowd_*/manifest.json
+
+Several manifests can be packed in one go; ones whose sheet isn't drawn yet are
+passed over. Several people can share one sheet: each has their own manifest,
+and the rows that belong to somebody else say {"skip": true, "frames": N}.
 
 --debug writes an overlay per source sheet showing what was detected.
 Needs Pillow (works with or without numpy/scipy).
@@ -44,6 +52,9 @@ from PIL import Image, ImageChops, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALPHA_MIN = 128  # source alpha that counts as part of a sprite (faint fringes can bridge neighbours)
+DENSITY = 3  # picture pixels per game pixel: 1:1 on a 1080p screen
+COLOUR_BOOST = 4  # the finer sheets have room for more shades than the manifest's count
+SHEET_WIDTH = 4096  # picture pixels; frames wrap onto a new row past this
 BOX_FILTER = getattr(Image, "Resampling", Image).BOX
 
 
@@ -370,18 +381,61 @@ def count_opaque(im: Image.Image) -> int:
     return len(a) - a.count(0)
 
 
+def layout_frames(anims, density: int):
+    """Place each animation's frames, trimmed, left to right in rows.
+
+    Returns (boxes, width, height). A box is [x, y, w, h, left, top] in game
+    pixels: where the frame is in the sheet, and where it sits in its cell.
+    Every box keeps a clear game pixel all round for the outline shader.
+    """
+    boxes, x, y, shelf, widest = [], 0, 0, 0, 0
+    for cells in anims:
+        row = []
+        for cell in cells:
+            cw, ch = cell.size[0] // density, cell.size[1] // density
+            x0, y0, x1, y1 = cell.getchannel("A").getbbox() or (0, 0, density, density)
+            # Trim the same amount off both sides: Godot's Sprite3D doesn't mirror an
+            # uneven trim when a sprite is flipped, and the character would jump.
+            left = max(0, min(x0 // density, cw - -(-x1 // density)) - 1)
+            top = max(0, y0 // density - 1)
+            w = cw - left * 2
+            h = min(ch, -(-y1 // density) + 1) - top
+            if x and (x + w) * density > SHEET_WIDTH:
+                x, y, shelf = 0, y + shelf, 0
+            row.append([x, y, w, h, left, top])
+            x += w
+            shelf = max(shelf, h)
+            widest = max(widest, x)
+        boxes.append(row)
+    return boxes, widest * density, (y + shelf) * density
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("manifest")
+    ap.add_argument("manifests", nargs="+", metavar="manifest")
+    ap.add_argument("--density", type=int, help="picture pixels per game pixel (default: the manifest's, or 3)")
     ap.add_argument("--debug", help="write detection overlays here")
     args = ap.parse_args()
+    for path in args.manifests:
+        if len(args.manifests) > 1:
+            folder = os.path.dirname(os.path.abspath(path))
+            with open(path) as fh:
+                missing = [s["file"] for s in json.load(fh)["sheets"] if not os.path.exists(os.path.join(folder, s["file"]))]
+            if missing:
+                print(f"{os.path.basename(folder)}: waiting for {', '.join(os.path.basename(m) for m in missing)}")
+                continue
+        pack(path, args)
 
-    with open(args.manifest) as fh:
+
+def pack(manifest, args):
+    with open(manifest) as fh:
         man = json.load(fh)
-    src_dir = os.path.dirname(os.path.abspath(args.manifest))
-    cell_w, cell_h = man["cell"]
-    ax, ay = man["anchor"]
-    target_h = man["height"]
+    src_dir = os.path.dirname(os.path.abspath(manifest))
+    # The manifest is in game pixels; the sheet holds `density` picture pixels for each.
+    density = args.density or man.get("density", DENSITY)
+    cell_w, cell_h = (v * density for v in man["cell"])
+    ax, ay = (v * density for v in man["anchor"])
+    target_h = man["height"] * density
     effect_mode = man.get("effect_mode", "orange")
     out_dir = os.path.join(ROOT, man["output"])
     if args.debug:
@@ -406,7 +460,7 @@ def main():
                 for i_idx, s in enumerate(row):
                     d.rectangle([s["x0"], s["y0"], s["x1"], s["y1"]], outline=(0, 255, 120), width=3)
                     d.text((s["x0"] + 4, s["y0"] + 2), f"{r_idx}.{i_idx}", fill=(255, 255, 0))
-            bg.convert("RGB").save(os.path.join(args.debug, sheet["file"].replace(".png", "_detect.png")))
+            bg.convert("RGB").save(os.path.join(args.debug, os.path.basename(sheet["file"]).replace(".png", "_detect.png")))
 
         if found != counts:
             continue
@@ -416,11 +470,17 @@ def main():
         scale = target_h * sheet.get("ref_ratio", 1.0) / head_height(ref, effect_mode)
         scale *= sheet.get("scale_fix", 1.0)
         print(f"{sheet['file']}: rows {found}, scale {scale:.3f}")
+        if scale > 1.1:
+            print(f"  ! drawn too small for density {density}: it's being enlarged. "
+                  "Set a lower \"density\" in the manifest, or make the sheet bigger.")
 
         for r_idx, row in enumerate(rows):
             row_bottom = max(s["y1"] for s in row)
             i = 0
             for spec in sheet["rows"][r_idx]:
+                if spec.get("skip"):
+                    i += spec["frames"]
+                    continue
                 cells = []
                 for s in row[i: i + spec["frames"]]:
                     spr = cut_sprite(im, runs_by_y, s)
@@ -456,16 +516,17 @@ def main():
     by_name = {name: cells for name, _, cells in anims}
     for fix in man.get("fixes", []):
         cells = by_name[fix["anim"]]
-        x, y, w, h = fix["box"]
+        x, y, w, h = (v * density for v in fix["box"])
         cells[fix["frame"]].paste(cells[fix["from"]].crop((x, y, x + w, y + h)), (x, y))
 
-    # Assemble full sheet and quantise opaque pixels to one shared palette.
-    max_frames = max(len(c) for _, _, c in anims)
-    full_w, full_h = cell_w * max_frames, cell_h * len(anims)
+    # Trim every frame to what is drawn in it and lay the frames out in rows,
+    # then quantise opaque pixels to one shared palette.
+    boxes, full_w, full_h = layout_frames([cells for _, _, cells in anims], density)
     sheet_rgba = Image.new("RGBA", (full_w, full_h), (0, 0, 0, 0))
-    for row_idx, (_, _, cells) in enumerate(anims):
-        for f_idx, cell in enumerate(cells):
-            sheet_rgba.paste(cell, (f_idx * cell_w, row_idx * cell_h))
+    for (_, _, cells), row_boxes in zip(anims, boxes):
+        for cell, (sx, sy, bw, bh, ox, oy) in zip(cells, row_boxes):
+            sx, sy, bw, bh, ox, oy = (v * density for v in (sx, sy, bw, bh, ox, oy))
+            sheet_rgba.paste(cell.crop((ox, oy, ox + bw, oy + bh)), (sx, sy))
 
     alpha = sheet_rgba.getchannel("A")
     rgb_bytes = sheet_rgba.convert("RGB").tobytes()
@@ -480,7 +541,7 @@ def main():
             if fx_boost > 1 and _is_effect_px(px_rgb[0], px_rgb[1], px_rgb[2], effect_mode):
                 opaque_rgb.extend(px_rgb * (fx_boost - 1))
 
-    colours = man.get("colours", 32)
+    colours = min(256, man.get("colours", 32) * (1 if density == 1 else COLOUR_BOOST))
     n_opaque = max(1, len(opaque_rgb) // 3)
     if len(opaque_rgb) < 3:
         opaque_rgb = bytearray([0, 0, 0])
@@ -497,12 +558,13 @@ def main():
     out_img.save(os.path.join(out_dir, "sheet.png"))
     meta = {
         "id": man["id"],
-        "source": os.path.relpath(args.manifest, ROOT) + " (built by tools/pack_hero_sheets.py)",
+        "source": os.path.relpath(manifest, ROOT) + " (built by tools/pack_hero_sheets.py)",
         "sheet": "sheet.png",
-        "cell_w": cell_w,
-        "cell_h": cell_h,
-        "anchor_x": ax,
-        "anchor_y": ay - man.get("origin_lift", 0),
+        "density": density,
+        "cell_w": man["cell"][0],
+        "cell_h": man["cell"][1],
+        "anchor_x": man["anchor"][0],
+        "anchor_y": man["anchor"][1] - man.get("origin_lift", 0),
         "animations": {},
     }
     for row_idx, (name, spec, cells) in enumerate(anims):
@@ -511,10 +573,13 @@ def main():
             "frames": len(cells),
             "fps": spec["fps"],
             "loop": spec.get("loop", False),
+            "boxes": boxes[row_idx],
         }
     with open(os.path.join(out_dir, "anims.json"), "w") as fh:
-        json.dump(meta, fh, indent=2)
-        fh.write("\n")
+        # One line per animation keeps the file readable now that it lists boxes.
+        lines = [f"    {json.dumps(k)}: {json.dumps(v)}" for k, v in meta.pop("animations").items()]
+        head = json.dumps(meta, indent=2)[:-2]
+        fh.write(head + ',\n  "animations": {\n' + ",\n".join(lines) + "\n  }\n}\n")
     print(f"Wrote {len(anims)} animations, {sum(len(c) for _, _, c in anims)} frames to {os.path.relpath(out_dir, ROOT)}")
 
 

@@ -14,6 +14,17 @@ A train line opens when **its far end has been switched on** and the crew has
 that it runs both ways. The other ways through have one lock each, opened from
 one side.
 
+A way also stays shut until the story has reached the ward it leads to, the same
+as on the [city map](hub.md#the-city-map). So a door can never take the player
+ahead of the story, whatever is switched on.
+
+## Where things are
+
+South is the front of the city map. **Dock 19 is on the southern edge, on the
+sea**, in the south-east corner below the Foundry. The freight line runs down to
+it from Ward-7 and the truck road from the city centre, and Cinder-Ward's storm
+drains come out there. Keep signs and dialogue in line with that.
+
 ## What joins to what
 
 | Way | One end | The other end | Opens when |
@@ -52,7 +63,9 @@ ward, pointing at each other.
 4. Do the same in the other ward, pointing back.
 5. To keep it shut for a while, add marks to **Needs** (a `QuestSwitch` leaves
    one) or missions to **Needs Cleared**, on **both** ends. Write what the
-   heroes say when it's shut in **Shut Lines**.
+   heroes say when it's shut in **Shut Lines**. **Too Soon Lines** are for when
+   it works but the story hasn't got to that ward: leave the usual ones, or
+   write your own.
 6. **Sign** hangs a small sign over the door. Signed doors in the city centre
    also show up on the line map in the Interchange.
 7. Run the test:

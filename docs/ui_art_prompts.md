@@ -12,7 +12,7 @@ font (`scripts/ui/hud.gd`, `equip_menu.gd`, `boss_bar.gd`,
 
 ## Sheets done so far
 
-`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make: `ui_menu`, `ui_dialogue`, `ui_boss` and the per-hero dialogue portraits.
+`ui_hud`, `portraits_hud`, `ui_icons`, `ui_glyphs`, `ui_numbers`, `ui_banners` and `ui_shop_save` are made and sliced (`tools/slice_ui.py`, pieces in `assets/ui/`). Still to make: `ui_icons_2` (icons for the newer items and the materials), `ui_menu`, `ui_dialogue`, `ui_boss` and the per-hero dialogue portraits.
 
 ## How to run them
 
@@ -55,6 +55,7 @@ plain and even, with all ornament in the corners.
 | `ui_boss.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | boss bar, emblem, intro card |
 | `ui_shop_save.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | shop panel, tags, save terminal |
 | `ui_icons.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | 24 px item and slot icons |
+| `ui_icons_2.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | icons for the newer items and the materials |
 | `ui_glyphs.png` | 4:3 | 8 x 6 | 24 px | 192 x 144 | gamepad and keyboard prompts |
 | `ui_numbers.png` | 21:9 | 12 x 5 | 16 px | 192 x 80 | damage number fonts |
 | `ui_banners.png` | 16:9 | 2 x 4 | 160 x 45 px | 320 x 180 | LEVEL UP, WARNING and so on |
@@ -131,6 +132,8 @@ Keep each character's face IDENTICAL across their four squares apart from the ex
 For a new hero later, run the same prompt with one row.
 
 ## 3. Dialogue portraits: `portraits_<hero>.png`
+
+**Where they go now:** the dialogue box shows one square face per person, cut from the sprite sheet until there is a drawn one. Crop the first (calm) portrait to a square around the face and save it as `assets/ui/portraits_talk/<name>.png`, for example `renji.png` or `lantern.png`. Most wanted: renji, sakura, lantern, kuro, volt, ignis. The other moods wait until the box can show them.
 
 16:9. Grid 4 x 2. Final 512 x 288 (cells 128 x 144, busts about 112 x 128).
 One sheet per character: `portraits_renji.png`, `portraits_sakura.png`, and
@@ -246,6 +249,24 @@ Row 6 (system and key items): 1 Data Drive (a battered corporate drive with a cy
 Rows 2-5 include spare icons for items that don't exist yet: rename them
 freely, the names above are just suggestions.
 
+## 8b. More item icons: `ui_icons_2.png`
+
+4:3. Grid 8 x 6. Final 256 x 192 (cells of 32 px, icons 24 x 24). Every item
+that still shows a tinted slot icon in the inventory, plus the crafting
+materials. Attach the finished `ui_icons.png` so the style matches. Save it as
+`art_source/ui/ui_icons_2.png` and run `python3 tools/slice_ui.py ui_icons_2`:
+the menu finds the icons by itself.
+
+```text
+EXACT LAYOUT: 6 HORIZONTAL ROWS of 8 square item icons (48 icons), each a single object, centred, filling about three quarters of its cell, drawn at a slight top-down three-quarter angle with a 1-pixel dark outline and the light from the top-left. Small, bold and readable, in the exact style of the attached icon sheet. No text on any icon.
+Row 1 (weapons): 1 slim katana with pressure vents along the blade and a jade-green edge, 2 katana with a hot red glowing edge and a filed-off mark, 3 short sword made from a railway points lever with a green edge, 4 polished display katana with a pale ice-white blade, 5 plain matte grey-blue katana with no shine, 6 broad heavy blade cut from a ship's keel with a teal edge, 7 long rusty railway spike ground into a sword with an orange edge, 8 copper coil loop with violet sparks.
+Row 2 (coats and gloves): 1 grey patched hooded cloak, 2 heavy black velvet cloak, 3 navy wool railway coat with brass buttons, 4 spotless white doctor's coat with a cyan lining, 5 brown waxed canvas coat with a steel hook, 6 cream robe with wool patches, 7 scorched hand wraps glowing orange at the knuckles, 8 thick brown leather furnace gloves.
+Row 3 (head): 1 retro arcade visor with a pink lens, 2 dark blue oilskin hood, 3 navy conductor's cap with a brass badge, 4 round courier goggles with a leather strap, 5 big headphones taped at the hinge, 6 half of a mirrored glass face mask, 7 red lacquer warrior mask with a crack, 8 cracked amber visor.
+Row 4 (accessories): 1 round amber searchlight lens in a steel ring, 2 shrine charm wrapped in grey silk, 3 small cedar wood name tag on a string, 4 small electronic breaker with a red switch, 5 pair of worn rope-handling gloves, 6 gold leaf-shaped pin, 7 square brass boat lantern, 8 smooth piece of sea-green glass.
+Row 5 (accessories): 1 bright pink guitar pick, 2 round grey stone worn flat on one side, 3 wooden token with a painted egg, 4 steel soup ladle, 5 tiny glowing paper lantern, 6 braided plum-purple cord, 7 blue canvas shoulder strap with a buckle, 8 folded paper star chart with three bright stars.
+Row 6 (whistle, scarf, materials, key items): 1 brass whistle on a chain, 2 knitted pink scarf, 3 jagged pane of cyan glass with a faint hexagon pattern, 4 spool of shining violet thread, 5 folded bar of grey layered steel, 6 cracked round machine core glowing orange, 7 small glowing ember in a brass cage, 8 small cloth pouch tied with string.
+```
+
 ## 9. Button prompts: `ui_glyphs.png`
 
 4:3. Grid 8 x 6. Final 192 x 144 (cells of 24 px, glyphs about 18 x 18).
@@ -300,7 +321,7 @@ LEVEL UP, spelled L-E-V-E-L U-P`.
 | Sheet | Replaces | Code that will use it |
 |---|---|---|
 | `ui_hud.png` + `portraits_hud.png` | plain bars, coloured square for the quick item, "TAB switch" text | `scripts/ui/hud.gd` |
-| `ui_menu.png` + `ui_icons.png` | flat panel, 5 px colour squares in the equip list | `scripts/ui/equip_menu.gd`, options and title menu in `title_screen.gd` |
+| `ui_menu.png` + `ui_icons.png` | flat panels, tinted slot icons for items without art | `scripts/ui/equip_menu.gd`, `scripts/ui/menu/`, options and title menu in `title_screen.gd` |
 | `ui_dialogue.png` + `portraits_<hero>.png` | the one line under the boss bar (`bar.say`) | a new dialogue box scene |
 | `ui_boss.png` | plain red bar and default-font name | `scripts/ui/boss_bar.gd` |
 | `ui_shop_save.png` | nothing yet (shop and save points are planned) | new shop and save screens |

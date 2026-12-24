@@ -12,8 +12,8 @@ const ROUTES := {
 		["bay to the crate", Vector2(530, 0), 1, -40],
 		["crate to gantry 1", Vector2(650, -40), 1, -94],
 		["gantry 1 to 2", Vector2(825, -94), 1, -148],
-		["street to awning 1", Vector2(2215, 0), 1, -54],
-		["awning 1 to 2", Vector2(2360, -54), 1, -106],
+		["street to the parcel lockers", Vector2(2215, 0), 1, -54],
+		["lockers to awning 2", Vector2(2360, -54), 1, -106],
 		["awning 2 to 3", Vector2(2540, -106), 1, -158],
 		["awning 3 to 4", Vector2(2710, -158), 1, -210],
 		["awning 4 to the footbridge", Vector2(2890, -210), 1, -262],
@@ -21,8 +21,8 @@ const ROUTES := {
 		["sign ledge 1 to 2", Vector2(3170, -316), 1, -370],
 		["sign ledge 2 to 3", Vector2(3340, -370), 1, -424],
 		["sign ledge 3 to the top of the big screen", Vector2(3530, -424), 1, -478],
-		["street to awning 8", Vector2(3990, 0), -1, -54],
-		["awning 8 to 7", Vector2(3840, -54), -1, -106],
+		["street to the far lockers", Vector2(3990, 0), -1, -54],
+		["far lockers to awning 7", Vector2(3840, -54), -1, -106],
 		["awning 7 to 6", Vector2(3790, -106), 1, -158],
 		["awning 6 to 5", Vector2(3840, -158), -1, -210],
 		["awning 5 to the footbridge", Vector2(3690, -210), -1, -262],
@@ -165,6 +165,8 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -202,15 +204,12 @@ func jump(start: Vector2, dir: float, land_y: float, what: String) -> void:
 
 ## A caption holds two lines. Anything longer would lose its end.
 func _captions(area: Node) -> void:
-	var font := ThemeDB.get_project_theme().default_font if ThemeDB.get_project_theme() else ThemeDB.fallback_font
-	var line_h := font.get_multiline_string_size("A", HORIZONTAL_ALIGNMENT_LEFT, -1, 8).y
-	var width := StoryCaption.BOX.size.x - 18
 	var long: Array[String] = []
 	for node in [area] + area.find_children("*", "", true, false):
 		for p in node.get_property_list():
 			if p["type"] == TYPE_PACKED_STRING_ARRAY and p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
 				for line: String in node.get(p["name"]):
-					if font.get_multiline_string_size(line.substr(line.find(":") + 1).strip_edges(), HORIZONTAL_ALIGNMENT_LEFT, width, 8).y > line_h * 2.5:
+					if not StoryCaption.fits(line):
 						long.append(line)
 	check(long.is_empty(), "every line of talk fits its caption %s" % [long if long else ""])
 

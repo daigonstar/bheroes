@@ -2,7 +2,7 @@
 
 Everything 2D the first hub needs: `scenes/hub/safehouse.tscn`, the crew's underground bunker below Cinder-Ward, with Subaru's noodle shop inside it. The rooms and furniture are already 3D models. These sheets put your art **on** them (1 and 2), **in front** of them (3), and **people** in them (4 to 12). The last two are for the city map screen (13 and 14).
 
-The game runs without any of them: plain shapes on the city map, and Renji and Sakura borrow a pose from their fighting sheets.
+The game runs without any of them: plain shapes on the city map, and Renji borrows a pose from the fighting sheets.
 
 ## What to make, in order
 
@@ -16,7 +16,7 @@ The game runs without any of them: plain shapes on the city map, and Renji and S
 | 6 | `renji_hub` | Renji at home, 72 px, 30 frames (under the loft, whenever someone else leads) | `art_source/npcs/renji_hub/renji_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/renji_hub/manifest.json` |
 | 7 | `old_regular` | Old regular, 60 px, 24 frames (a bar stool) | `art_source/npcs/old_regular/old_regular.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/old_regular/manifest.json` |
 | 8 | `courier` | Night courier, 64 px, 24 frames (the lift landing) | `art_source/npcs/courier/courier.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/courier/manifest.json` |
-| 9 | `stray_cat` | Stray cat, 16 px at the shoulder, 30 frames (anywhere; it's a cat) | `art_source/npcs/stray_cat/stray_cat.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/stray_cat/manifest.json` |
+| 9 | `stray_cat` | Stray cat, 21 px to the tip of the tail, 30 frames (anywhere; it's a cat) | `art_source/npcs/stray_cat/stray_cat.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/stray_cat/manifest.json` |
 | 10 | `kuro_hub` | Kuro at home, 70 px, 24 frames (joins after Episode 2) | `art_source/npcs/kuro_hub/kuro_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/kuro_hub/manifest.json` |
 | 11 | `volt_hub` | Volt at home, 68 px, 26 frames (joins after Episode 2) | `art_source/npcs/volt_hub/volt_hub.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/volt_hub/manifest.json` |
 | 12 | `lantern` | Lantern, masked, 72 px, 32 frames (beside the map table) | `art_source/npcs/lantern/lantern.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/lantern/manifest.json` |
@@ -26,7 +26,7 @@ The game runs without any of them: plain shapes on the city map, and Renji and S
 | 15 | `hub_rooms` | 4 pictures for the barracks, washroom and hidden room | `art_source/hub/hub_rooms.png` | `python3 tools/slice_hub.py` |
 | 16 | `hub_props_2` | 14 loose props for those rooms | `art_source/hub/hub_props_2.png` | `python3 tools/slice_hub.py` |
 
-**Done and in the game (23 December 2026):** 1, 2, 3, 4 `subaru`, 12 `lantern`, 15 and 16. Next most visible: 5 and 6, Sakura and Renji at home. 10 and 11 can wait until Kuro and Volt join the crew.
+**Done and in the game (23 December 2026):** 1 to 5, 7 to 9, 12, 15 and 16. Next most visible: 6, `renji_hub`, Renji at home. 10 and 11 can wait until Kuro and Volt join the crew.
 
 ## How to run them
 

@@ -13,7 +13,7 @@
   "colours": 32,
   "sheets": [
     {
-      "file": "centre_crowd_09.png",
+      "file": "../centre_crowd/crowd_3.png",
       "ref": [
         0,
         0
@@ -22,33 +22,45 @@
         [
           {
             "name": "idle",
-            "frames": 6,
-            "fps": 6,
+            "frames": 2,
+            "fps": 0.5,
             "loop": true
-          }
-        ],
-        [
-          {
-            "name": "walk",
-            "frames": 8,
-            "fps": 10,
-            "loop": true
-          }
-        ],
-        [
+          },
           {
             "name": "look",
-            "frames": 6,
+            "frames": 1,
+            "fps": 1,
+            "loop": true
+          },
+          {
+            "name": "phone",
+            "frames": 1,
+            "fps": 1,
+            "loop": true
+          },
+          {
+            "name": "walk",
+            "frames": 4,
             "fps": 5,
             "loop": true
           }
         ],
         [
           {
-            "name": "phone",
-            "frames": 6,
-            "fps": 6,
-            "loop": true
+            "skip": true,
+            "frames": 8
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
           }
         ]
       ]

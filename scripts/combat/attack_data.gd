@@ -17,6 +17,9 @@ extends Resource
 @export var launches := false
 ## Breaks an enemy's Phase-Weave Aegis (heavy blows, Flame Dash, supers).
 @export var breaks_aegis := false
+## The field move this attack is, if it opens something in the world, e.g.
+## &"sakura_wave" (docs/dev/hero-secrets.md). Empty for ordinary attacks.
+@export var field_move: StringName = &""
 @export var hitstop := 0.06
 @export var shake := 1.5
 @export_group("Movement")
@@ -56,5 +59,6 @@ func make_hit(facing: int, source: Node2D) -> HitInfo:
 	hit.hitstop = hitstop
 	hit.shake = shake
 	hit.source = source
+	hit.field_move = field_move
 	hit.facing = facing
 	return hit

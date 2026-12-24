@@ -68,7 +68,6 @@ func _ready() -> void:
 	panel.closed.connect(_on_panel_closed)
 	world_map.closed.connect(_on_panel_closed)
 	world_map.ward_chosen.connect(_on_ward_chosen)
-	equip_menu.changes_lead = hero.can_switch
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
 	_update_zone()
@@ -96,6 +95,8 @@ func _process(delta: float) -> void:
 	_find_station()
 	if station and not _busy and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
 		use(station)
+	elif Input.is_action_just_pressed(&"map") and not _busy and not get_tree().paused:
+		open_map()  # the same button as the ward map in a stage
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -272,7 +273,9 @@ func travel(scene: String) -> void:
 	hero.process_mode = Node.PROCESS_MODE_DISABLED
 	var t := create_tween()
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.45)
-	t.tween_callback(get_tree().change_scene_to_file.bind(scene))
+	t.tween_callback(func() -> void:
+		Saves.visit(scene)
+		get_tree().change_scene_to_file(scene))
 
 
 # ------------------------------------------------------------------ the room

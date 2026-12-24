@@ -3,15 +3,24 @@ extends RefCounted
 ## Loads a character sheet described by an anims.json file and turns it into
 ## SpriteFrames for an AnimatedSprite2D.
 ##
-## Sheet layout: one animation per row, every cell cell_w x cell_h, the
+## Simple layout: one animation per row, every cell cell_w x cell_h, the
 ## character's feet at (anchor_x, anchor_y) inside each cell. New sheets only
 ## need to follow this layout and come with their own anims.json.
+##
+## Two optional extras, both written by tools/pack_hero_sheets.py:
+##   density  how many picture pixels make one game pixel. Everything else in
+##            anims.json stays in game pixels, so a finer sheet never changes a
+##            hitbox, an offset or a size on screen.
+##   boxes    per animation, one [x, y, w, h, left, top] per frame: where the
+##            trimmed frame is in the sheet, and where it sits in its cell.
 
 static var _cache := {}
 
 var frames: SpriteFrames
 var anchor := Vector2.ZERO
 var cell_size := Vector2i.ZERO
+## Picture pixels per game pixel, each way. 1 for the old chunky sheets.
+var density := 1
 
 
 static func load_sheet(json_path: String) -> SpriteSheet:
@@ -24,6 +33,13 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 		return null
 	var sheet := SpriteSheet.new()
 	var texture: Texture2D = load(json_path.get_base_dir().path_join(meta["sheet"]))
+	sheet.density = int(meta.get("density", 1))
+	if sheet.density > 1:
+		# The picture is finer than the game's pixels. Telling Godot it is smaller
+		# than it is keeps every size, offset and shader in game pixels.
+		var fine := ImageTexture.create_from_image(texture.get_image())
+		fine.set_size_override(Vector2i(texture.get_size()) / sheet.density)
+		texture = fine
 	sheet.cell_size = Vector2i(int(meta["cell_w"]), int(meta["cell_h"]))
 	sheet.anchor = Vector2(meta["anchor_x"], meta["anchor_y"])
 	sheet.frames = SpriteFrames.new()
@@ -37,7 +53,14 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 		for i in int(a["frames"]):
 			var atlas := AtlasTexture.new()
 			atlas.atlas = texture
-			atlas.region = Rect2(i * sheet.cell_size.x, int(a["row"]) * sheet.cell_size.y, sheet.cell_size.x, sheet.cell_size.y)
+			if a.has("boxes"):
+				# Trimmed frame: where it is in the sheet, then where it sits in its cell.
+				var b: Array = a["boxes"][i]
+				var size := Vector2(b[2], b[3])
+				atlas.region = Rect2(Vector2(b[0], b[1]), size)
+				atlas.margin = Rect2(Vector2(b[4], b[5]), Vector2(sheet.cell_size) - size)
+			else:
+				atlas.region = Rect2(Vector2(i, int(a["row"])) * Vector2(sheet.cell_size), sheet.cell_size)
 			sheet.frames.add_frame(anim_name, atlas)
 	_cache[json_path] = sheet
 	return sheet
@@ -48,3 +71,22 @@ func apply_to(sprite: AnimatedSprite2D) -> void:
 	sprite.sprite_frames = frames
 	sprite.centered = false
 	sprite.offset = -anchor
+	sprite.texture_filter = filter_2d()
+
+
+## Fine sheets are smoothed, because a window that isn't exactly `density` times
+## the game's size would otherwise drop rows of pixels. Chunky ones stay square.
+func filter_2d() -> CanvasItem.TextureFilter:
+	return CanvasItem.TEXTURE_FILTER_LINEAR if density > 1 else CanvasItem.TEXTURE_FILTER_NEAREST
+
+
+func filter_3d() -> BaseMaterial3D.TextureFilter:
+	return BaseMaterial3D.TEXTURE_FILTER_LINEAR if density > 1 else BaseMaterial3D.TEXTURE_FILTER_NEAREST
+
+
+## Where the drawing sits inside its cell, in game pixels.
+func used_rect(anim: StringName, frame: int) -> Rect2:
+	var tex := frames.get_frame_texture(anim, frame) as AtlasTexture
+	var region := Rect2i(tex.region.position * density, tex.region.size * density)
+	var used := Rect2(tex.atlas.get_image().get_region(region).get_used_rect())
+	return Rect2(used.position / density + tex.margin.position, used.size / density)

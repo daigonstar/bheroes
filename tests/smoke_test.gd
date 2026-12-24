@@ -11,6 +11,8 @@ var party
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -169,8 +171,8 @@ func _run() -> void:
 	await press_ui(&"pause")
 	check(menu.is_open and get_tree().paused, "Start / Esc opens the equip menu and pauses")
 	await press_ui(&"ui_accept")      # Weapon slot
-	var choice: int = menu._options.find(party.get_item(&"stormfang"))
-	for i in choice - menu.item_index:
+	var choice: int = menu.gear.options.find(party.get_item(&"stormfang"))
+	for i in choice - menu.gear.option_index:
 		await press_ui(&"ui_down")
 	await press_ui(&"ui_accept")
 	check(party.equipped(&"renji", &"weapon").id == &"stormfang", "menu equips Stormfang")

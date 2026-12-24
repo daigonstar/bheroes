@@ -42,7 +42,6 @@ func _run() -> void:
 		for f in 40:
 			await process_frame
 		var img := root.get_texture().get_image()
-		img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
 		img.save_png("%s/shot_%02d.png" % [out_dir, i])
 		i += 1
 	quit()

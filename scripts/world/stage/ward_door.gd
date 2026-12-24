@@ -6,7 +6,8 @@ extends Interactable
 ## start, so put one at each end and point them at each other
 ## (docs/dev/ward-connections.md).
 ## While the way is shut (the power is off, or the other ward isn't in the game
-## yet) it says the Shut Lines instead.
+## yet) it says the Shut Lines instead. It also stays shut until the story has
+## reached the other ward, so a door never leads ahead of the city map.
 
 ## Which ward it leads to: the id of a mission in data/missions/.
 @export var ward: StringName = &""
@@ -19,6 +20,9 @@ extends Interactable
 @export var needs_cleared: Array[StringName] = []
 ## Said when it's tried while shut. One "NAME: words" each.
 @export var shut_lines := PackedStringArray()
+## Said when everything is switched on but the story hasn't reached the other
+## ward yet.
+@export var too_soon_lines := PackedStringArray(["RENJI: Not that way. Not yet."])
 ## What the prompt says while it's shut.
 @export var shut_prompt := "LOOK"
 
@@ -43,6 +47,11 @@ func built() -> bool:
 
 ## Whether it can be used right now.
 func open() -> bool:
+	return unlocked() and Party.ward_open(ward)
+
+
+## Whether the way itself works: the power is on, the gate is cut.
+func unlocked() -> bool:
 	return built() and needs.all(Party.has_mark) and needs_cleared.all(func(id: StringName) -> bool: return Party.cleared_missions.has(id))
 
 
@@ -59,10 +68,10 @@ func usable() -> bool:
 
 
 func _use() -> void:
-	StoryCaption.hush(get_tree())
+	StoryCaption.hush(get_tree(), true)
 	if not open():
 		Sfx.play(&"ui_back")
-		StoryCaption.say(get_tree(), shut_lines)
+		StoryCaption.say(get_tree(), StoryCaption.for_crew(too_soon_lines if unlocked() else shut_lines))
 		return
 	_leaving = true
 	Sfx.play(&"ui_accept")

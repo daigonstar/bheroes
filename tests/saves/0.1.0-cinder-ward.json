@@ -1,0 +1,55 @@
+{
+	"game_version": "0.1.0-prototype",
+	"party": {
+		"cleared_missions": [],
+		"credits": 0,
+		"gear": {
+			"acc1": "lucky_egg",
+			"body": "ward_coat",
+			"head": "runner_visor"
+		},
+		"keepsakes": [],
+		"lead": "renji",
+		"levels": {
+			"renji": 4,
+			"sakura": 4
+		},
+		"lore_found": [],
+		"main_hero": "renji",
+		"owned": [
+			"ember_katana",
+			"kurogane_blade",
+			"ward_coat",
+			"runner_visor",
+			"lucky_egg",
+			"stormfang"
+		],
+		"quests_active": [],
+		"quests_done": [],
+		"quick_item": "ember_tonic",
+		"supplies": {
+			"ember_tonic": 2
+		},
+		"unlocked": [
+			"renji",
+			"sakura"
+		],
+		"weapons": {
+			"renji": "stormfang",
+			"sakura": "kurogane_blade"
+		},
+		"xp": {
+			"renji": 131,
+			"sakura": 31
+		}
+	},
+	"place": {
+		"boss_beaten": false,
+		"checkpoint": "Stage/Checkpoints/Checkpoint3",
+		"elapsed": 0,
+		"place": "cinder_ward"
+	},
+	"play_time": 0,
+	"saved_at": 1798076439,
+	"version": 1
+}

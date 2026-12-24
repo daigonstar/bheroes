@@ -12,6 +12,8 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	StoryScene.openings = false
+	Party.join(&"sakura")
 	_run.call_deferred()
 
 
@@ -99,8 +101,43 @@ func _same_layout(a: Dictionary, b: Dictionary) -> bool:
 	return JSON.stringify(a) == JSON.stringify(b)
 
 
+## How far the picture of a one-way or hanging block reaches below its walking line
+## (see detailed_solid in tools/blender/build_cinder_ward.py). Others: their own height.
+const DRAWN := {"awning": 21.0, "catwalk": 27.0, "grating": 27.0, "balcony": 9.0, "gantry": 8.0, "skybridge": 16.0, "ac": 33.0}
+const HERO_TALL := 72.0
+
+
+## Nothing may hang so low that a hero standing under it has their head in it, and no two
+## platforms may cut into each other. "bench" ledges are drawn behind the hero, so they may be low.
+func check_clearance() -> void:
+	var blocks: Array = level.find_children("*", "SolidBlock", true, false)
+	var low: PackedStringArray = []
+	var cut: PackedStringArray = []
+	for a: SolidBlock in blocks:
+		if a.live or a.size.y >= 150.0:
+			continue
+		var ra := Rect2(a.global_position, a.size)
+		for b: SolidBlock in blocks:
+			if a == b or b.live or b.kind == "bench":
+				continue
+			var rb := Rect2(b.global_position, b.size)
+			if minf(ra.end.x, rb.end.x) - maxf(ra.position.x, rb.position.x) < 4.0:
+				continue
+			if b.size.y < 150.0 and ra.intersects(rb):
+				cut.append("%s and %s" % [a.name, b.name])
+			var rests := absf(ra.end.y - rb.position.y) < 1.0
+			var room: float = rb.position.y - (ra.position.y + DRAWN.get(a.kind, a.size.y))
+			if a.kind != "bench" and not rests and rb.position.y > ra.position.y and room < HERO_TALL:
+				low.append("%s over %s: %.0f px" % [a.name, b.name, room])
+	check(blocks.size() > 150 and low.is_empty(), "a hero fits under everything, side areas included %s" % low)
+	check(cut.is_empty(), "no platforms cut into each other %s" % cut)
+
+
 func _run() -> void:
 	Party.reset()
+	# These would hold the hero still in the middle of the test.
+	Party.mark(&"cinder_tunnel_talk")
+	Party.mark(&"cinder_relay_talk")
 	level = load("res://scenes/levels/cinder_ward.tscn").instantiate()
 	add_child(level)
 	hero = level.hero
@@ -134,6 +171,8 @@ func _run() -> void:
 	check((level.layout.get("lore", []) as Array).size() == 8 and level.lore_total == 21,
 		"8 lore entries placed on the main route, 21 with the side areas (%d)" % level.lore_total)
 
+	check_clearance()
+
 	# Remove enemies, hazards and boss so the route checks purely verify traversal geometry.
 	level.get_node("Enemies").queue_free()
 	level.get_node("Stage/Hazards").queue_free()
@@ -141,12 +180,15 @@ func _run() -> void:
 	await frames(2)
 
 	# 1. Noodle Street & Market Row: skybridge to Stormfang + Sakura's Market Loft.
-	await jump_to(Vector2(545, -60), 1.0, -112, "Noodle Street: awning to AC unit")
-	await jump_to(Vector2(630, -112), 1.0, -140, "Noodle Street: AC unit to fire escape 1")
-	await jump_to(Vector2(800, -140), 0.0, -200, "Noodle Street: fire escape 1 to 2")
+	await jump_to(Vector2(690, 0), 1.0, -52, "Noodle Street: street to crate")
+	await jump_to(Vector2(750, -52), 1.0, -106, "Noodle Street: crate to AC unit")
+	await jump_to(Vector2(800, -106), -1.0, -150, "Noodle Street: AC unit to fire escape 1")
+	await jump_to(Vector2(742, -150), 1.0, -200, "Noodle Street: fire escape 1 to 2")
+	await jump_to(Vector2(630, -150), -1.0, -102, "Noodle Street: fire escape 1 onto the noodle shop awning")
 	await jump_to(Vector2(880, -200), 1.0, -258, "Noodle Street: fire escape 2 to skybridge")
 	await petal_jump_to(Vector2(1300, -258), 0.0, -372, "Market Row: Sakura Petal Jump onto market loft")
 	await ensure_renji()
+	await jump_to(Vector2(1878, -50), -1.0, -102, "Market Row: crate to market awning")
 	await jump_to(Vector2(1955, -36), 1.0, -92, "Market Row: crate to balcony 1")
 	await jump_to(Vector2(2155, -92), 1.0, -146, "Market Row: balcony 1 to balcony 2")
 
@@ -159,13 +201,13 @@ func _run() -> void:
 	await frames(30)
 	check(alley_gate.broken and hero.global_position.x > 3180.0,
 		"Back-Alleys: Renji Flame Dashes through AlleyGate into the courier stash")
-	await jump_to(Vector2(3050, -40), 1.0, -88, "Back-Alleys: crate to alley awning")
-	await jump_to(Vector2(3155, -88), 1.0, -132, "Back-Alleys: awning onto stash roof")
+	await jump_to(Vector2(3062, -50), 1.0, -102, "Back-Alleys: crate to alley awning")
+	await jump_to(Vector2(3145, -102), 1.0, -132, "Back-Alleys: awning onto stash roof")
 
 	# 3. Sector 4: Transformer Yard catwalk over arc coil + gantry to Ward Coat.
 	await jump_to(Vector2(4995, -56), 1.0, -104, "Transformer Yard: transformer 1 to arc bypass catwalk")
-	await jump_to(Vector2(5530, -48), 1.0, -100, "Transformer Yard: transformer 2 to pipe bridge")
-	await jump_to(Vector2(5680, -100), 1.0, -152, "Transformer Yard: pipe bridge to gantry")
+	await jump_to(Vector2(5530, -48), 1.0, -102, "Transformer Yard: transformer 2 to pipe bridge")
+	await jump_to(Vector2(5680, -102), 1.0, -152, "Transformer Yard: pipe bridge to gantry")
 
 	# 4. Substation Core: catwalk chain over twin coils + Sakura Petal Jump to Gale Edge.
 	await jump_to(Vector2(7605, -52), 1.0, -104, "Substation Core: transformer to coil walk 1")
@@ -183,7 +225,12 @@ func _run() -> void:
 	await frames(30)
 	check(hero.is_on_floor() and absf(hero.global_position.y - 150) < 2.0 and hero.global_position.x > 9640,
 		"Transit Tunnel: walks down the steps onto the concourse floor")
-	await jump_to(Vector2(10200, 150), 1.0, 92, "Abandoned Platform: floor onto rail catwalk 1")
+	await jump_to(Vector2(10015, 150), 1.0, 95, "Abandoned Platform: floor onto the ticket platform")
+	await jump_to(Vector2(10185, 95), 1.0, 46, "Abandoned Platform: ticket platform to rail catwalk 1")
+	await jump_to(Vector2(10616, 150), 1.0, 98, "Abandoned Platform: floor onto the crate")
+	await jump_to(Vector2(10680, 98), 1.0, 46, "Abandoned Platform: crate to rail catwalk 2")
+	await jump_to(Vector2(10835, 46), 1.0, 46, "Abandoned Platform: rail catwalk 2 to the upper walk")
+	await jump_to(Vector2(10990, 46), 1.0, 18, "Abandoned Platform: upper walk onto the stash roof")
 	var tunnel_gate := level.get_node("Stage/Gates/TunnelGate") as FlameGate
 	hero.global_position = Vector2(10975, 150)
 	hero.facing = 1
@@ -193,16 +240,26 @@ func _run() -> void:
 	check(tunnel_gate.broken and hero.global_position.x > 11040.0,
 		"Abandoned Platform: Renji Flame Dashes into rectifier room (Surge Coil)")
 
-	# 6. Boss Arena: van wreck clearance.
-	await jump_to(Vector2(12760, 150), 1.0, 90, "Rail Tunnel: floor onto the van wreck")
+	# 6. Boss Arena: the van's wreck is background, so the way past it is flat.
+	hero.global_position = Vector2(12760, 150)
+	hero.velocity = Vector2.ZERO
+	await frames(10)
+	input.axis = 1.0
+	await frames(180)
+	input.axis = 0.0
+	check(hero.global_position.x > 13010.0 and absf(hero.global_position.y - 150.0) < 2.0,
+		"Rail Tunnel: walks straight past the van wreck (at %d, %d)" % [hero.global_position.x, hero.global_position.y])
 
 	# 7. Station Exit Stairwell -> Tenement Block (Residential) -> Vertical Tower Ascent Puzzle.
 	await jump_to(Vector2(13700, 150), 1.0, 100, "Station Exit: tunnel floor to step 1")
 	await jump_to(Vector2(13840, 100), 1.0, 50, "Station Exit: step 1 to step 2")
 	await jump_to(Vector2(13980, 50), 1.0, 0, "Station Exit: step 2 onto Residential street")
-	await jump_to(Vector2(14500, -40), 1.0, -56, "Tenement Block: dumpster to awning 1")
-	await jump_to(Vector2(14690, -56), 1.0, -110, "Tenement Block: awning 1 to balcony 1")
+	await jump_to(Vector2(14530, -52), 1.0, -104, "Tenement Block: dumpster to awning 1")
+	await jump_to(Vector2(14696, -104), 1.0, -110, "Tenement Block: awning 1 to balcony 1")
 	await jump_to(Vector2(14890, -110), 1.0, -162, "Tenement Block: balcony 1 to balcony 2")
+	await jump_to(Vector2(15650, -52), 1.0, -104, "Tenement Block: dumpster to awning 2")
+	await jump_to(Vector2(15972, -54), 1.0, -108, "Tenement Block: crate to balcony 3")
+	await jump_to(Vector2(16622, -50), 1.0, -102, "Tenement Block: crate to awning 3")
 	await jump_to(Vector2(17195, 0), 1.0, -56, "Tower Ascent: shaft floor to tier 1 catwalk")
 	await jump_to(Vector2(17355, -56), 1.0, -112, "Tower Ascent: tier 1 to tier 2 balcony")
 	await jump_to(Vector2(17425, -112), -1.0, -168, "Tower Ascent: tier 2 switchback to tier 3 awning")
@@ -261,6 +318,8 @@ func _run() -> void:
 	await ensure_renji()
 	await jump_to(Vector2(19290, -560), 1.0, -550, "Rooftop Chasm 2: Mid Roof onto girder catwalk 3")
 	await jump_to(Vector2(19500, -550), 1.0, -560, "Rooftop Chasm 2: girder catwalk 3 onto Relay Plaza")
+
+	await jump_to(Vector2(19878, -610), 1.0, -662, "Relay Plaza: crate onto the relay catwalk")
 
 	# Reaching the Beacon Relay clears the mission.
 	check(not level.mission_cleared, "mission not cleared before the relay")

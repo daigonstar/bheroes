@@ -13,6 +13,7 @@ size = Vector2(28, 66)
 collision_layer = 4
 collision_mask = 33
 script = ExtResource("1_s")
+salvage = &"loom_filament"
 sprite_sheet = "res://assets/enemies/choir_chanter/anims.json"
 display_name = "Glass Choir chanter"
 max_hp = 46
