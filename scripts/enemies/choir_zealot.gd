@@ -4,9 +4,11 @@ extends Enemy
 ## Some wait under the black water (Submerged) and stand up when you're close.
 ##   thrust  a long jab with the fork. It reaches further than your sword
 ##   pulse   a slow siphon ring. It hurts little but takes your super meter:
-##           guard it, parry it or jump over it
+##           guard it, parry it, crouch under it or jump over it
 
 const SIPHON := Color(0.74, 0.5, 1.0)
+## Height of the fork's tip in the art. The ring passes over a crouching hero.
+const PULSE_Y := -46.0
 
 ## Waits under the water until a hero is within Rise Range.
 @export var submerged := false
@@ -88,7 +90,7 @@ func _think(delta: float) -> void:
 
 func _move_started(move: EnemyMove) -> void:
 	if move == _pulse:
-		Bolt.fire(get_parent(), global_position + Vector2(facing * 34, -36), Vector2(facing * 150, 0), {
+		Bolt.fire(get_parent(), global_position + Vector2(facing * 34, PULSE_Y), Vector2(facing * 150, 0), {
 			"size": Vector2(14, 18), "damage": 6, "life": 2.4, "color": SIPHON, "ember_drain": pulse_drain,
 			"knockback": Vector2(80, -40), "source": self,
 		})

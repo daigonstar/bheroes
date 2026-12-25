@@ -17,6 +17,7 @@ dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-b
 |---|---|---|
 | Move | A / D or arrows | Left stick, d-pad |
 | Jump (hold for higher; Sakura can **Petal Jump** once in mid-air) | Space or K | A |
+| Crouch (ducks under rifle shots and high swings) | Hold S or Down | Hold down |
 | Drop through a thin ledge | Down + Jump | Down + A |
 | Light attack | J | X |
 | Heavy attack | L | Y |

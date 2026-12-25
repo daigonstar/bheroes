@@ -59,6 +59,7 @@ ability that needs them switches off):
 |---|---|
 | Always | `idle`, `run`, `rise`, `apex`, `fall`, `land`, `hurt`, `knockdown` |
 | Movement polish | `idle_to_run`, `run_stop`, `turn`, `hard_land`, `drop_through` |
+| Crouch | `crouch` (last frame is held). Without one, `crouch_frames` in `data/heroes/<id>.tres` borrows frames from other animations, such as `"land:1"` |
 | Abilities | `dodge`, `block`, `block_hit`, `parry`, `ledge_grab`, `climb_up`, `get_up`, `air_hurt`, `death` |
 | One-offs | `tag_in` (switching in), `victory` (mission clear), anything passed to `play_action()` |
 | Attacks | whatever the moves' `animation` fields name |

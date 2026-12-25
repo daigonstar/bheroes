@@ -235,6 +235,7 @@ ground_decel = 1300.0
 air_accel = 1000.0
 jump_velocity = 380.0
 body_size = Vector2(16, 54)
+crouch_frames = PackedStringArray("hard_land:2", "get_up:2")
 hp_growth = 5.8
 attack_growth = 0.5
 defense_growth = 0.36

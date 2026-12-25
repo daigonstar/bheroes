@@ -66,6 +66,26 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 	return sheet
 
 
+## Make an animation out of frames the sheet already has. Each pick is
+## "animation:frame", counting from 0. Does nothing if the sheet has its own.
+func borrow(anim: StringName, picks: PackedStringArray, fps := 20.0) -> void:
+	if frames.has_animation(anim) or picks.is_empty():
+		return
+	var textures: Array[Texture2D] = []
+	for pick in picks:
+		var from := pick.get_slice(":", 0)
+		var index := pick.get_slice(":", 1).to_int()
+		if not frames.has_animation(from) or index >= frames.get_frame_count(from):
+			push_error("SpriteSheet: no frame %s to borrow for %s" % [pick, anim])
+			return
+		textures.append(frames.get_frame_texture(from, index))
+	frames.add_animation(anim)
+	frames.set_animation_speed(anim, fps)
+	frames.set_animation_loop(anim, false)
+	for texture in textures:
+		frames.add_frame(anim, texture)
+
+
 ## Point an AnimatedSprite2D at this sheet, with its feet on the node origin.
 func apply_to(sprite: AnimatedSprite2D) -> void:
 	sprite.sprite_frames = frames

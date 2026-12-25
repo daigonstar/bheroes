@@ -32,6 +32,13 @@ extends Resource
 @export var fall_gravity_scale := 1.5
 @export var max_fall_speed := 520.0
 @export var body_size := Vector2(16, 46)
+## How tall the hero is to an attack while crouching. 35 is under a trooper's
+## rifle shots, but not under a shot aimed at them.
+@export var crouch_height := 35.0
+## The crouch, borrowed from other animations on the sheet: "animation:frame",
+## on the way down, ending on the pose to hold. A sheet with its own "crouch"
+## animation uses that instead.
+@export var crouch_frames: PackedStringArray = []
 @export_group("Growth per level")
 @export var hp_growth := 6.0
 @export var attack_growth := 0.5
