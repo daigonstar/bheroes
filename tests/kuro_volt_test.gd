@@ -193,7 +193,7 @@ func _test_kuro() -> void:
 	check(hero.current_attack != null and hero.current_attack.id == &"ambush" and hero.facing == -1, "light straight after: an ambush, facing them")
 	await done()
 	var plain: int = Party.get_hero(&"kuro").get_move(&"ambush").damage + hero.stats.attack
-	check(foe.hits.size() == 1 and foe.hits[0].damage == roundi(plain * 1.8), "from behind it does 80%% more (%s hits, %s)" % [foe.hits.size(), foe.hits.map(func(h: HitInfo) -> int: return h.damage)])
+	check(foe.hits.size() == 1 and foe.hits[0].damage == roundi(plain * 2.3), "from behind it does 130%% more (%s hits, %s)" % [foe.hits.size(), foe.hits.map(func(h: HitInfo) -> int: return h.damage)])
 	await place(60)
 	await tap(&"dash")
 	await tap(&"attack_light")

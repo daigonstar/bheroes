@@ -209,7 +209,7 @@ func _boss_rules() -> void:
 	hero._invulnerable = 999.0
 	var hp := boss.hp
 	boss.take_hit(hit(40))
-	check(hp - boss.hp == 20 and boss.state != Enemy.State.HURT, "a hit on a braced boss does half and doesn't interrupt it")
+	check(hp - boss.hp == 12 and boss.state != Enemy.State.HURT, "a hit on a braced boss does a third and doesn't interrupt it")
 	for i in 40:
 		if boss.state == Enemy.State.STAGGER:
 			break

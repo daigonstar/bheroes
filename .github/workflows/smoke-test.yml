@@ -95,6 +95,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/demo_end_test.tscn
       - name: Run boss entrances test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_entrances_test.tscn
+      - name: Weak points, finishers and partner test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/weakness_test.tscn
       - name: Run flooded metro areas test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/metro_areas_test.tscn
       - name: Run Glass Choir fights test

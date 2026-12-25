@@ -131,7 +131,7 @@ func giver(n: String) -> QuestGiver:
 
 func beat(enemy: Enemy) -> void:
 	enemy.process_mode = Node.PROCESS_MODE_INHERIT
-	for i in 60:
+	for i in 400:  # a boss can't be hurt past halfway until it has changed
 		if enemy.state == Enemy.State.DEAD:
 			return
 		var hit := HitInfo.new()

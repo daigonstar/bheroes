@@ -891,7 +891,9 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 ## Whether this hit comes from behind its target: the hero stands at its back and
 ## swings the way it is looking.
 func _is_behind(target: Node, hit: HitInfo) -> bool:
-	return target is Enemy and target.facing == hit.facing and not target.hit_from_front(hit)
+	if target is Enemy:
+		return target.facing == hit.facing and not target.hit_from_front(hit)
+	return target != null and target.get("facing") == hit.facing
 
 
 ## The colour of this hero's attacks: the weapon's element if it has one.
