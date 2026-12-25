@@ -320,135 +320,133 @@ It argues about the number and never says who the thirty-second is. The fight st
 
 ## `boss_suzu`: "Two Winters", the Tailor, wearing Suzu
 
-The moment Kuro loses it. The fight has been silent for a minute, through the memory and what the Tailor says next, and then this **starts at full volume with no intro at all**. It is the only time Kuro ever screams. The bell in it is hers. This part lasts 25 to 40 seconds, so the best of it has to be at the front.
+Redone on 25 December for the new story: Suzu was the Tailor's captive the whole time. Kuro sings all of it. It starts at full volume because this part of the fight is short.
 
 **Suno, Styles box**
 
 ```text
-extremely heavy guitar-driven metalcore with vocals, live band, down-tuned electric guitars, Japanese instruments, enraged and heartbroken character-action boss battle anthem, 184 BPM, C minor. Starts instantly at full force with a raw scream, no intro. Lead male voice: raw, throat-tearing screams of grief that break into a huge desperate clean chorus. Young woman's clear light voice, half-sung, almost cheerful, only in the gaps. No gang shouts, he is alone. Drop-A guitars carry everything: relentless blast-beat tremolo riffs, savage chugs that skip one beat at the end of each phrase, a crying lead melody. Taiko under the drums. One small brass bell rings alone whenever the band stops. A breakdown that keeps going after it should have ended. Vocals and guitars loudest, punchy raw organic mix, only a faint synth pad far in the background
+extremely heavy guitar-driven cyberpunk metalcore with vocals, live band, down-tuned electric guitars, Japanese instruments, enraged and heartbroken character-action boss battle anthem, 184 BPM, C minor. Starts instantly at full force, no intro. Male harsh screamed verses, raw, throat-tearing, spat fast; huge soaring desperate clean male chorus; gang shouts; dark epic choir and strings lifting every chorus. Twin drop-tuned guitars carry everything: savage tremolo riffs, blistering tapped leads, relentless double-kick and blast beats, a crying harmonised lead hook under the chorus. Furious Tsugaru shamisen, taiko on the big accents. One quiet koto bridge, one crushing half-time breakdown, a screaming shred solo, then a key lift for the last chorus. Never loses momentum. Vocals and guitars loudest, punchy organic mix
 ```
 
 **Suno, Exclude styles**
 
 ```text
-synth lead, synthwave, EDM, arpeggiator, techno, dubstep, trap, rap, pop, fade out
+synth lead, synthwave, EDM, arpeggiator, techno, dubstep, trap, rap, pop, spoken word, narration, musical theatre, slow intro, fade out
 ```
 
 **Suno, Lyrics box**
 
 ```text
-[Starts instantly, no intro, raw scream, full band]
-TWO WINTERS! TWO WINTERS! UP AND DOWN YOUR FLOOR!
+[Cold Open]
+[Starts instantly, full band, raw harsh scream]
+TWO WINTERS! TWO WINTERS! GIVE HER BACK!
 
 [Chorus]
-[Huge desperate clean male vocals over blast beats]
-I was here! I was here! I was over your head!
-I was counting the names, and I had you with the dead!
-You were ringing, you were ringing, you were ringing for me,
-And I told myself rain! And I told myself sleep!
-I was here! I was here! I could always hear you!
-Every step! Every step! Why did I not hear you?
-
-[Everything stops. One small brass bell]
-[Young woman's voice, light, almost cheerful]
-You can always hear it.
+[Epic soaring clean vocals, choir, crying lead guitar]
+Two winters in the dark, and she's calling my name,
+Two winters of silence, and nobody came!
+You took her to pieces, you couldn't break through,
+There's one thing she loved, and it's coming for you!
+Two winters in the dark, now the dark's coming down,
+I'll burn every thread till you're under the ground!
 
 [Verse 1]
-[Raw screams over savage chugs that skip a beat]
-I BURIED A COAT! I BURIED A SLEEVE!
-I STOOD IN THE ASH AND I LET MYSELF LEAVE!
-SHE WALKED THROUGH YOUR DOOR! SHE WALKED IN ON HER OWN!
-SHE WAS SEVENTEEN! SHE WAS WAITING FOR HOME!
+[Harsh screamed vocals, blast beats]
+NEEDLE BY NEEDLE! THREAD BY THREAD!
+YOU KEPT HER BREATHING! I MOURNED HER DEAD!
+PIECE BY PIECE ON A BUTCHER'S CHAIN!
+PAID FOR THE SLAUGHTER! PAID FOR THE PAIN!
+EVERY LAST FORM TORN OUT OF THE BONE!
+SHE CALLED FOR HER BROTHER! SHE SCREAMED ALONE!
 
 [Pre-Chorus]
-[Clean voice, shaking]
-I gave her the rig. I said, that will do.
-I said, be earlier. It fired before you...
-[Scream]
-IT RAN! AND IT RAN! AND IT RAN WITHOUT YOU!
+[Gang shouts over taiko]
+SAY HER NAME! (SUZU!)
+SAY HER NAME! (SUZU!)
+[Harsh scream]
+YOU DON'T GET TO WEAR HER!
 
 [Chorus]
-[Huge desperate clean male vocals, crying lead guitar]
-I was here! I was here! I was over your head!
-I was counting the names, and I had you with the dead!
-You were ringing, you were ringing, you were ringing for me,
-And I told myself rain! And I told myself sleep!
-I was here! I was here! I could always hear you!
-Every step! Every step! Why did I not hear you?
+[Epic soaring clean vocals, choir, crying lead guitar]
+Two winters in the dark, and she's calling my name,
+Two winters of silence, and nobody came!
+You took her to pieces, you couldn't break through,
+There's one thing she loved, and it's coming for you!
+Two winters in the dark, now the dark's coming down,
+I'll burn every thread till you're under the ground!
+
+[Post-Chorus]
+[Tsugaru shamisen and tapped lead guitar trade phrases]
+[Harsh scream]
+GIVE HER BACK!
 
 [Verse 2]
-[Raw screams, faster, taiko]
-THEY TAUGHT ME TO BURY! THEY TAUGHT ME TO FREEZE!
-THIRTY-ONE COFFINS, AND NOT ON MY KNEES!
-THERE WAS ONE THING! ONE THING! THAT I COULD NOT KILL!
-AND YOU WOUND IT UP TIGHT! AND IT'S RUNNING STILL!
+[Harsh screamed vocals, fast double-kick]
+TAUGHT TO BE STONE AND TAUGHT TO BE SNOW!
+TAUGHT ME TO BURY! TAUGHT ME LET GO!
+ALL OF THE ICE IN MY BLOOD IS GONE!
+RUN FOR THE LAMPS! THERE ISN'T ONE ON!
+EVERY LAST SOUL THAT YOU HUNG ON THE WALL
+COMES THROUGH THIS BLADE! I'M BRINGING THEM ALL!
+
+[Pre-Chorus]
+[Gang shouts over taiko]
+SAY HER NAME! (SUZU!)
+SAY HER NAME! (SUZU!)
+[Harsh scream]
+SAY IT ON YOUR KNEES!
 
 [Bridge]
-[Band drops out. Clean guitar, shakuhachi, the bell on every third step]
-[Young woman's voice, close and warm]
-Is that better?
-[Male voice, barely sung]
-Yes. That is better.
-[Young woman's voice]
-You smiled!
-[Male voice, breaking]
-I did not...
-I did not...
-[Rising into a scream]
-I DID!
+[Quiet koto and clean guitar, one small brass bell]
+[Soft breaking clean vocal]
+Left foot in, a little too soon...
+One small bell in an empty room...
+[Snare build, rising harsh scream]
+I! SHOULD! HAVE! COME!
 
 [Breakdown]
-[Crushing, slow, guttural screams]
-RUN!
-UP!
-AND DOWN!
-I WILL TELL YOU WHEN!
-RUN!
-UP!
-AND DOWN!
-AGAIN!
-[It should end here. It doesn't. The same hit, over and over, slower]
+[Brutal half-time breakdown, taiko, guttural screams]
+RIP! THE! THREAD!
+BURN! THE! ROOM!
+TWO! LONG! WINTERS!
+HERE'S! YOUR! TOMB!
 AGAIN!
 AGAIN!
-...again...
+AGAIN!
+
+[Guitar Solo]
+[Screaming shred lead guitar over choir and double-kick]
 
 [Final Chorus]
-[Clean vocals and the young woman's voice together at last]
-I was here! I was here! I was over your head!
-Say it now! Say it loud! Say the name that I never said!
-You were ringing, you were ringing, you were ringing for me!
-Let it ring! Let it ring! Let it ring over me!
-I was here! I am here! And at last I can hear you!
-Every step! Every step! Every step! I can hear you!
+[Key lift, maximum intensity, soaring clean vocals with harsh screamed backing]
+Two winters in the dark, now I'm calling your name!
+(SUZU! SUZU!)
+Hold on to my voice, I am here, I came!
+He took you to pieces, he couldn't break through,
+The best of this blade was always you!
+(ALWAYS YOU!)
+Two winters in the dark, now the dark's coming down,
+I'll carry you home from under the ground!
 
 [Outro]
-[Band cut dead in the middle of a hit]
-[Silence. One small brass bell]
+[Main riff, harsh screams]
+SAY HER NAME!
+SAY HER NAME!
+SUZU!
+[Sudden sharp final impact]
+[One small brass bell]
+[End]
 ```
 
 **Google**
 
 ```text
-Extremely heavy guitar-driven metalcore with vocals, played by a live band with taiko and shakuhachi: a brother finds out how his sister really died, and stops holding back. 184 BPM, in C minor. It starts instantly at full force with a raw scream and has no intro. The lead male voice tears through screams of grief that break into a huge, desperate clean chorus. A young woman's clear, light voice, half-sung and almost cheerful, is heard only in the gaps. Down-tuned electric guitars carry everything: blast-beat tremolo riffs, savage chugs that skip one beat at the end of each phrase, and a crying lead melody. One small brass bell rings alone whenever the band stops. The breakdown keeps going after it should have ended.
-The vocals and electric guitars are the loudest parts. Synths only as a faint background pad, no synth lead, no arpeggios. Full-length song, no fade out.
+Extremely heavy guitar-driven cyberpunk metalcore with vocals, played by a live band with Tsugaru shamisen, taiko and koto: an enraged, heartbroken boss battle anthem, a swordsman facing the man who held his sister captive for two years. 184 BPM, in C minor. It starts instantly at full force with no intro. Male harsh screamed verses, raw and fast, and a huge, soaring, desperate clean male chorus lifted by a dark epic choir and strings, with gang shouts. Twin down-tuned electric guitars carry everything: savage tremolo riffs, blistering tapped leads, relentless double-kick drums and a crying harmonised lead hook under the chorus. One quiet koto bridge, one crushing half-time breakdown, a screaming shred solo, then a key lift for the last chorus. It never loses momentum. No spoken words.
+The vocals and electric guitars are the loudest parts. No synth lead, no arpeggios. Full-length song, no fade out.
 
 Lyrics:
 (paste the lyrics above here)
 ```
-
-**Where the words come from**
-
-| Line | In the game |
-|---|---|
-| "Two winters", "up and down" | what the Tailor did, in the Tailor's own words |
-| "I buried a coat" | Kuro at the temple, after the raid |
-| "You can always hear it", "Is that better?", "You smiled!" | Suzu in the long hall |
-| "I was over your head", "I told myself rain" | Kuro slept on that roof last winter and heard something once. Kuro says it at the box |
-| "It ran without you" | the rig went on for five days |
-| The breakdown that doesn't stop | Kuro, when the fight is over |
-| A skipped beat at the end of each phrase | the small hop |
-
-Kuro only tells the others about the roof after the fight, at the box. The song says it first, so if you would rather keep that back, cut "I was over your head".
 
 ## `boss_tam`: "From the Bow", Tam, on the high roof
 

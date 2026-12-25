@@ -68,15 +68,19 @@ Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and l
 1. **The water tank.** Lio's cousin Tam, fifteen, stole a pair of reflex braces to sell. He put them on to see if they worked, and now his feet run without him. There's a small hop in the step.
 2. **The hatch** with the thimble on it (x 6340, on the slaughterhouse roof) goes down to the Tailor's. Turning lamps, shelves to stand under, and thirty-one strands on hooks.
 3. **The Tailor** wears Kuro's uncle, aunt and grandmother, one after another. Kuro feels nothing about any of them, and says why.
-4. **Suzu.** The last style has the hop in it. Kuro remembers the long hall: teaching a younger sister to use an old rig that always fired before she did. She was the only person Kuro cared about. Kuro thought she died in the raid. She didn't: she walked in here, and the Tailor ran her up and down this floor for two winters to copy her.
+4. **Suzu.** The last style has the hop in it. Kuro remembers the long hall: teaching a younger sister to use an old rig that always fired before she did. She was the only person Kuro cared about. Kuro thought she died in the raid. She didn't. The clan was brought here alive, all thirty-two, and the Tailor took each of them apart piece by piece, with a question about the clan's techniques for every piece. The others lasted days. Suzu lasted two winters, and lied about the footwork all the way.
 5. **Kuro loses it**, sends the other one out, and doesn't stop when the Tailor does.
-6. **The box by the lift.** The rig, and her practice bell with the silk taken off, so that it would be heard. Then the night of the raid: she crosses the hall without a sound, and Kuro isn't there to hear it.
+6. **The box by the lift.** The rig, and her practice bell with the silk taken off, so that it would be heard. Kuro slept on the roof above her once and took it for a loose tile. Then the night of the raid: she crosses the hall without a sound, and Kuro isn't there to hear it.
 7. **The high roof.** Tam can't be beaten by hitting him. Kuro blocks until he's out of breath.
 8. **The form.** Kuro asks for it once more, corrects the left foot, and for a moment it's Suzu standing there. Then Kuro cuts the braces off, and with them the last of her.
 
 Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro talks about Suzu in the bunker (`data/hub/kuro.tres`).
 
 **The number:** Kuro says thirty-one names in the morning, there and in the bunker after Dock 19, because one of them is too hard to say. There were always thirty-two.
+
+**Who paid:** Voss. The clan used to kill his business and political enemies for him, and never asked who was paying. Then they were loose ends, so he hired the Tailor to get rid of them. What they knew was the Tailor's to keep.
+
+**How dark it gets:** what was done to Suzu and the others is only ever told, in the Tailor's polite shop talk, the labels, the order book and what Kuro works out. It is never shown. Keep it that way: it's worse in the player's head.
 
 **What it hides:** what Tam and the Tailor carry is movement, never memory. The mission says nothing about anybody from Kuro's clan being alive now. Keep it that way.
 
