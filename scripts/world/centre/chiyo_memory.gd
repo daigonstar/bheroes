@@ -12,7 +12,15 @@ extends MemoryScene
 @export var chiyo: NodePath
 
 const YOUNG := "res://assets/npcs/centre_chiyo_young/anims.json"
+const SAKURA := "res://assets/heroes/sakura/anims.json"
 const CHILD := "res://assets/npcs/centre_sakura_child/anims.json"
+
+
+## Set by ChiyoMeeting: the picture is black already, so start from there.
+var from_black := false
+
+var _sakura: AnimatedSprite2D
+var _untitled := false  # straight from the walk, "Clinic Plaza" can do without a fanfare
 
 
 func usable() -> bool:
@@ -28,6 +36,38 @@ func _process(delta: float) -> void:
 	if not Engine.is_editor_hint() and not playing and not usable():
 		return
 	super(delta)
+	if _untitled and playing:
+		_level.hide_area_title()
+
+
+func _build_overlay() -> void:
+	super()
+	if from_black:
+		_black.color.a = 1.0
+		(_level.get_node(^"UI/HUD") as Control).visible = false
+		_untitled = true
+	from_black = false
+
+
+## Sakura is the one who answers, whoever is leading.
+func _back() -> void:
+	if Party.lead and Party.lead.id == &"sakura":
+		return
+	_sakura = AnimatedSprite2D.new()
+	var sheet := SpriteSheet.load_sheet(SAKURA)
+	sheet.apply_to(_sakura)
+	_sakura.scale = Vector2.ONE * sheet.scale
+	var her := get_node(chiyo) as ChiyoWalk
+	_sakura.position = Vector2(her.bench_x - 44.0, her.global_position.y)
+	_sakura.z_index = 3
+	_level.add_child(_sakura)
+	_sakura.play(&"idle")
+
+
+func _done() -> void:
+	_untitled = false
+	if is_instance_valid(_sakura):
+		_sakura.queue_free()
 
 
 func _play_out() -> void:

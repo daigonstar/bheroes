@@ -86,6 +86,7 @@ func _run() -> void:
 	level.free()
 	await _second_visit()
 	await _saved_halfway()
+	await _cannot_miss_her()
 	print("%d failure(s)" % failures.size())
 	Sfx.stop_all()
 	Music.stop(0.0)
@@ -105,28 +106,27 @@ func _chiyo() -> void:
 	var cord: KeepsakePickup = area("Backstreets").get_node("Stage/Keepsakes/Cord")
 	check(not memory.usable() and not ticket.usable() and not bed.usable(), "nothing on the bench or in bed twelve before she's been met")
 	check(not card.usable(), "...and no name card")
-	await stand_at(Vector2(1640, 0))
-	check(Party.quests_active.has(&"centre_walk_me"), "she knows Sakura as the crew arrives, and her quest starts")
-	# Left alone she waits; walked with, she gets there.
-	await stand_at(Vector2(80, 0))
-	StoryCaption.hush(get_tree())
-	var from := walk._x
-	await frames(60)
-	check(absf(walk._x - from) < 2.0, "she waits if you leave her behind")
-	var met := {}
+	var meeting: ChiyoMeeting = level.get_node("Stage/Story/ChiyoMeets")
+	check(not walk.usable() and walk.npc.sprite.visible, "she's at the crossing, with nothing to press")
+	# The meeting and the walk are one cutscene, played to the end here.
+	hero.global_position = Vector2(1640, 0)
+	check(await until(func() -> bool: return meeting.playing, 2400), "she knows Sakura as the crew arrives, and a cutscene starts")
+	var lines := {}
 	var there := await until(func() -> bool:
-		hero.global_position = Vector2(minf(walk._x + 24.0, 4560.0), 0)
-		hero.velocity = Vector2.ZERO
-		for m in walk.stop_marks:
-			if Party.has_mark(m):
-				met[m] = true
 		if StoryCaption.talking(get_tree()):
 			StoryCaption.next(get_tree())
-		return walk.at_bench(), 6000)
-	check(there, "walked with, she reaches the bench")
-	check(met.size() == 3, "she stops to talk three times")
-	check(memory.usable() and not cord.visible, "the bench has something to remember; the cord isn't out yet")
-	await memory.play(true)
+		if Party.quests_active.has(&"centre_walk_me"):
+			lines["quest"] = true
+		if not walk.npc.sprite.visible:
+			lines["stage"] = true
+		return memory.playing, 9000)
+	check(there and lines.size() == 2, "Sakura walks her to the bench, her quest starts, and the memory follows")
+	check(not meeting.skipped and hero.global_position.y > -4.0 and absf(hero.global_position.x - walk.bench_x) < 160.0, "...with the hero beside the bench")
+	check(walk.at_bench() and not cord.visible or Party.has_mark(&"centre_chiyo_bench"), "...and Chiyo sitting on it")
+	await until(func() -> bool:
+		if StoryCaption.talking(get_tree()):
+			StoryCaption.next(get_tree())
+		return not memory.playing, 9000)
 	check(Party.has_mark(&"centre_chiyo_bench") and hero.input == input and not memory.usable(), "the memory plays once and gives the hero back")
 	ticket.use()
 	check(not Party.has_mark(&"centre_chiyo_called") and walk.at_bench(), "without the cord she stays on the bench")
@@ -386,8 +386,8 @@ func _second_visit() -> void:
 func _saved_halfway() -> void:
 	print("Saved halfway through Chiyo's quest")
 	for part: Array in [
-			["on the way", [&"centre_chiyo_stop_1"], 2020.0],
-			["at the bench", [&"centre_chiyo_stop_1", &"centre_chiyo_stop_2", &"centre_chiyo_stop_3", &"centre_chiyo_bench"], 4690.0]]:
+			["at the bench", [&"centre_chiyo_walked", &"centre_chiyo_bench"], 4690.0],
+			["at the bench, in an older save", [&"centre_chiyo_stop_3", &"centre_chiyo_bench"], 4690.0]]:
 		Party.reset()
 		Party.start_quest(&"centre_walk_me")
 		for m: StringName in part[1]:
@@ -403,4 +403,33 @@ func _saved_halfway() -> void:
 		var walk: ChiyoWalk = level.get_node("Stage/Quests/Chiyo")
 		check(Party.quests_active.has(&"centre_walk_me") and walk.npc.sprite.visible and absf(walk._x - part[2]) < 3.0, "%s: she is where you left her" % part[0])
 		check(area("Backstreets").get_node("Stage/Keepsakes/Cord").visible == Party.has_mark(&"centre_chiyo_bench"), "...and the cord is only out once you've sat with her")
+		level.free()
+
+
+## Street, roofs or further along: whichever way the crew comes, they meet her.
+## An older save from the middle of the walk gets the whole scene.
+func _cannot_miss_her() -> void:
+	print("Nobody can miss Chiyo")
+	for at: Array in [["on the street", Vector2(1640, 0), &""], ["up on the footbridge", Vector2(3600, -262), &""],
+			["further along", Vector2(3300, 0), &""], ["in an older save, on the way", Vector2(2600, 0), &"centre_chiyo_stop_1"]]:
+		Party.reset()
+		Party.mark(&"sakura_joined")
+		if at[2] != &"":
+			Party.start_quest(&"centre_walk_me")
+			Party.mark(at[2])
+		level = load("res://scenes/levels/city_centre.tscn").instantiate()
+		add_child(level)
+		hero = level.hero
+		hero.input = input
+		await frames(10)
+		var meeting: ChiyoMeeting = level.get_node("Stage/Story/ChiyoMeets")
+		var memory: ChiyoMemory = level.get_node("Stage/Quests/ChiyoMemory")
+		var before := Party.has_mark(meeting.mark_id)
+		hero.global_position = at[1]
+		check(not before and await until(func() -> bool: return meeting.playing, 2400), "%s: the scene starts" % at[0])
+		meeting.skipped = true
+		check(await until(func() -> bool: return memory.playing, 600), "...skipping it leads to the memory")
+		memory._skip = true
+		await until(func() -> bool: return not memory.playing, 900)
+		check(Party.quests_active.has(&"centre_walk_me") and Party.has_mark(&"centre_chiyo_bench") and hero.input == input and hero.is_on_floor(), "...the quest is on and the hero is free")
 		level.free()

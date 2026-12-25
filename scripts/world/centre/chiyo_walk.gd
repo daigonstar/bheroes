@@ -1,28 +1,20 @@
 @tool
 class_name ChiyoWalk
 extends QuestGiver
-## Chiyo, from the crossing to the bench outside the clinic. She recognises
-## Sakura as the crew arrives, and that starts her quest. She walks beside the
-## hero at her own pace, stops three times to talk, and waits at the bench.
+## Chiyo herself, wherever she is standing or sitting in the street: on the
+## crossing until the crew meets her, then on the bench outside the clinic. The
+## meeting and the walk between the two are a cutscene (ChiyoMeeting).
 ## Everything that happens to her after that is in ChiyoMemory, BenchTicket and
 ## ChiyoGoodbye. No jokes in any of it.
 ##
-## Put this node where she first stands. The stops are x positions in the stage.
+## Put this node where she first stands.
 
 const SHEET := &"centre_chiyo"
+const WALKED := &"centre_chiyo_walked"
 const BENCH_MARK := &"centre_chiyo_bench"
 const CORD := &"centre_mem_cord"
 const CALLED := &"centre_chiyo_called"
-## How close the hero has to be for her to talk or keep walking.
-const COMPANY := 300.0
 
-@export var notice_range := 170.0
-@export var speed := 78.0
-@export var stops := PackedFloat32Array([2020, 2900, 3800])
-@export var stop_marks: Array[StringName] = [&"centre_chiyo_stop_1", &"centre_chiyo_stop_2", &"centre_chiyo_stop_3"]
-@export var first_stop := PackedStringArray()
-@export var second_stop := PackedStringArray()
-@export var third_stop := PackedStringArray()
 ## Where she sits down.
 @export var bench_x := 4690.0
 
@@ -40,12 +32,6 @@ func _ready() -> void:
 	npc.depth = 0.35
 	npc.tint = Color(0.95, 0.9, 0.96)
 	add_child(npc)
-	_x = global_position.x
-	for i in stops.size():
-		if Party.has_mark(stop_marks[i]):
-			_x = stops[i]
-	if Party.has_mark(BENCH_MARK):
-		_x = bench_x
 	_build.call_deferred()
 
 
@@ -58,7 +44,7 @@ func _build() -> void:
 	_place()
 
 
-## She never has a prompt of her own: she talks when she wants to.
+## She never has a prompt of her own: the crew meets her in a cutscene.
 func usable() -> bool:
 	return false
 
@@ -73,6 +59,13 @@ func at_bench() -> bool:
 	return npc != null and npc.sprite != null and npc.sprite.visible and absf(_x - bench_x) < 4.0
 
 
+## While the cutscene has her on stage, she isn't in the street as well.
+func on_stage(on: bool) -> void:
+	if npc and npc.sprite:
+		npc.sprite.visible = not on and not _gone_for_good()
+		_place()
+
+
 func _gone_for_good() -> bool:
 	return Party.has_mark(CALLED) or (Party.has_mark(BENCH_MARK) and Party.has_mark(CORD))
 
@@ -81,57 +74,20 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or npc == null or npc.sprite == null or not npc.sprite.visible:
 		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as HeroController
 	if hero == null:
 		return
-	var gap := hero.global_position.x - _x
-	var here := absf(hero.global_position.y - global_position.y) < 400.0
-	if not Party.quests_active.has(quest_id) and not Party.quests_done.has(quest_id):
-		_play(&"idle", signi(int(gap)))
-		if here and absf(gap) < notice_range and hero.is_on_floor():
-			_begin()
-		return
-	if Party.has_mark(BENCH_MARK):
-		_play(&"sit" if npc.sprite.sprite_frames.has_animation(&"sit") else &"idle", 1 if gap >= 0.0 else -1)
-		# Once her cord is found she is called in, but never while anyone is looking.
-		if _gone_for_good() and (not here or absf(gap) > 700.0):
-			npc.sprite.visible = false
-		return
-	var next := _next_stop()
-	var goal := stops[next] if next < stops.size() else bench_x
-	if absf(_x - goal) < 2.0:
-		if next < stops.size():
-			_play(&"idle", 1 if gap >= 0.0 else -1)
-			if here and absf(gap) < COMPANY and not StoryCaption.talking(get_tree()):
-				Party.mark(stop_marks[next])
-				StoryCaption.say(get_tree(), [first_stop, second_stop, third_stop][next])
-		else:
-			_play(&"idle", 1 if gap >= 0.0 else -1)
-		return
-	# She sets off when there is someone to walk with, and waits if they fall behind.
-	if here and gap > -COMPANY and not (gap < -40.0 and StoryCaption.talking(get_tree())):
-		_x = move_toward(_x, goal, speed * delta)
-		_play(&"walk", 1 if goal > _x else -1)
-	else:
-		_play(&"idle", 1 if gap >= 0.0 else -1)
 	_place()
-
-
-func _begin() -> void:
-	Party.mark(talk_mark)
-	StoryCaption.hush(get_tree())
-	StoryCaption.say(get_tree(), offer)
-	Party.start_quest(quest_id)
-
-
-func _next_stop() -> int:
-	for i in stops.size():
-		if not Party.has_mark(stop_marks[i]):
-			return i
-	return stops.size()
+	var gap := hero.global_position.x - _x
+	var sits := at_bench() and npc.sprite.sprite_frames.has_animation(&"sit")
+	_play(&"sit" if sits else &"idle", 1 if gap >= 0.0 else -1)
+	# Once her cord is found she is called in, but never while anyone is looking.
+	var here := absf(hero.global_position.y - global_position.y) < 400.0
+	if _gone_for_good() and (not here or absf(gap) > 700.0):
+		npc.sprite.visible = false
 
 
 func _play(anim: StringName, dir: int) -> void:
@@ -145,4 +101,5 @@ func _play(anim: StringName, dir: int) -> void:
 
 
 func _place() -> void:
+	_x = bench_x if Party.has_mark(WALKED) or Party.has_mark(BENCH_MARK) else global_position.x
 	npc.sprite.global_position.x = _x / HubNpc.PPM

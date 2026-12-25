@@ -17,6 +17,9 @@ var _hero: HeroController
 var _shape: CollisionShape2D
 
 
+var _scene_on := false  # so the prompt is redrawn when a cutscene starts or ends
+
+
 func _ready() -> void:
 	z_index = 30  # the prompt sits over people and their speech
 	collision_layer = 0
@@ -46,7 +49,10 @@ func _process(_delta: float) -> void:
 		return
 	if visible != present():
 		visible = not visible
-	if visible and _hero and _hero.state == HeroController.State.MOVE and _hero.is_on_floor() \
+	if _hero and _scene_on != StoryScene.showing:  # no prompts over a cutscene
+		_scene_on = StoryScene.showing
+		queue_redraw()
+	if visible and not StoryScene.showing and _hero and _hero.state == HeroController.State.MOVE and _hero.is_on_floor() \
 			and usable() and Input.is_action_just_pressed(&"move_up"):
 		use()
 
@@ -94,7 +100,7 @@ func _draw() -> void:
 	if Engine.is_editor_hint():
 		draw_rect(Rect2(-size.x * 0.5, -size.y, size.x, size.y), Color(accent, 0.7), false, 1.0)
 		StageDraw.label(self, Vector2(-size.x * 0.5, -size.y - 26), String(name), accent)
-	if (_hero and usable()) or Engine.is_editor_hint():
+	if (_hero and usable() and not StoryScene.showing) or Engine.is_editor_hint():
 		draw_prompt(self, prompt, prompt_y(), accent)
 
 
