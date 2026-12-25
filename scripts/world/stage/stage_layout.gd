@@ -6,7 +6,7 @@ extends RefCounted
 ## from it every time the scene is saved (addons/stage_tools).
 ##
 ## What a stage scene needs (see scenes/levels/cinder_ward.tscn):
-##   Level/            SolidBlock nodes: the ground, walls and platforms
+##   Level/            SolidBlock nodes: the ground, walls and platforms (StairBlock for stairs)
 ##   Stage/Bounds      StageBounds: how far the camera may scroll
 ##   Stage/ArtZones/   StageArtZone nodes
 ##   Stage/Zones/      StageZone nodes
@@ -47,6 +47,10 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 		if b.live:
 			s["live"] = true
 		solids.append(s)
+	for b in _children(root, ^"Level", "StairBlock"):
+		solids.append({"id": String(b.name).to_snake_case(), "kind": b.kind, "stair": "down" if b.down_right else "up",
+			"x": _num(b.global_position.x), "y": _num(b.global_position.y),
+			"w": _num(b.size.x), "h": _num(b.size.y)})
 	out["solids"] = solids
 
 	var cps := []

@@ -214,7 +214,7 @@ func _run() -> void:
 	await frames(6)
 	imai.use()
 	check(Party.quests_done.has(&"count_to_nine"), "Miss Imai stops counting")
-	check(Party.quest_count(&"cinder_ward") == Vector2i(4, 8), "4 of the ward's 8 side quests are down here, all done")
+	check(Party.quest_count(&"cinder_ward") == Vector2i(4, 9), "4 of the ward's 9 side quests are down here, all done")
 
 	# The page in the pause menu, and starting over.
 	var menu := level.get_node("UI/EquipMenu")

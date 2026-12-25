@@ -195,6 +195,8 @@ func _find_places() -> void:
 	var from := Vector2(b["left"], b["top"])
 	main = _add_place(MAIN, "", Rect2(from, Vector2(b["right"], b["bottom"]) - from), Vector2.ZERO)
 	for area: SideArea in get_tree().get_nodes_in_group(&"side_area"):
+		if not area.on_map:
+			continue
 		_add_place(_path(area), area.title, area.rect(), area.global_position)
 	# Rooms inside the main route's buildings have their own camera box.
 	for door: BuildingDoor in get_tree().get_nodes_in_group(&"cinder_door"):
@@ -214,10 +216,13 @@ func _find_solids() -> void:
 			var block := node as SolidBlock
 			if block == null or block.live:
 				continue
-			var box := Rect2(block.global_position, block.size)
-			for p in places:
-				if p.rect.intersects(box):
-					(p.ledges if block.one_way else p.solids).append(box)
+			var boxes: Array[Rect2] = [Rect2(block.global_position, block.size)]
+			if block is StairBlock:
+				boxes = (block as StairBlock).slices()
+			for box in boxes:
+				for p in places:
+					if p.rect.intersects(box):
+						(p.ledges if block.one_way else p.solids).append(box)
 
 
 func _find_doors() -> void:

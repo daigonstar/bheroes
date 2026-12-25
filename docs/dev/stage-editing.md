@@ -84,6 +84,10 @@ The easy way is to copy one that's close to what you want:
 From scratch: right-click `Level` → **Add Child Node** → search
 **SolidBlock** → **Create**. Then set its size and kind.
 
+For stairs, search **StairBlock** instead. The box is the whole flight, climbing
+to the right (or to the left with **Down Right** on). Keep it at least twice as
+wide as it is tall. The hero walks up it without jumping.
+
 To delete a block, select it and press **Delete**.
 
 ## How high can the hero jump?

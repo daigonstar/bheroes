@@ -32,7 +32,8 @@
   ],
   "doors": [
     {"id":"street_door","x":130,"y":0,"style":"door","label":"OUT TO THE CROSSING","inside":false},
-    {"id":"bridge_window","x":820,"y":-486,"style":"window","label":"OUT TO THE FOOTBRIDGE","inside":false}
+    {"id":"bridge_window","x":820,"y":-486,"style":"window","label":"OUT TO THE FOOTBRIDGE","inside":false},
+    {"id":"shop_door","x":390,"y":0,"style":"door","label":"POLITE COMPANY","inside":false}
   ],
   "side_areas": [
     {"id":"area","x":0,"y":-640,"w":1600,"h":740}

@@ -11,6 +11,7 @@ extends RefCounted
 ##   density  how many picture pixels make one game pixel. Everything else in
 ##            anims.json stays in game pixels, so a finer sheet never changes a
 ##            hitbox, an offset or a size on screen.
+##   scale    how big to draw it, 1 if left out (a stand-in borrowed from somebody taller).
 ##   boxes    per animation, one [x, y, w, h, left, top] per frame: where the
 ##            trimmed frame is in the sheet, and where it sits in its cell.
 
@@ -21,6 +22,9 @@ var anchor := Vector2.ZERO
 var cell_size := Vector2i.ZERO
 ## Picture pixels per game pixel, each way. 1 for the old chunky sheets.
 var density := 1
+## How big the person is drawn, beside a full-size one. For a stand-in borrowed
+## from somebody taller.
+var scale := 1.0
 
 
 static func load_sheet(json_path: String) -> SpriteSheet:
@@ -34,6 +38,7 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 	var sheet := SpriteSheet.new()
 	var texture: Texture2D = load(json_path.get_base_dir().path_join(meta["sheet"]))
 	sheet.density = int(meta.get("density", 1))
+	sheet.scale = float(meta.get("scale", 1.0))
 	if sheet.density > 1:
 		# The picture is finer than the game's pixels. Telling Godot it is smaller
 		# than it is keeps every size, offset and shader in game pixels.

@@ -12,6 +12,9 @@ extends Node2D
 @export var face_left := false
 ## Which of the three Hollow looks to wear (idle, idle_b, idle_c on the sheet).
 @export var anim: StringName = &"idle"
+## For a Hollow who wears a townsperson's sheet: takes the colour out of them.
+## It comes back when they wake.
+@export var drained := false
 
 ## True once a side quest has given them their memory back (QuestGiver).
 var awake := false
@@ -30,7 +33,13 @@ func _ready() -> void:
 		sprite.play(anim if sheet.frames.has_animation(anim) else &"idle")
 	sprite.flip_h = face_left
 	sprite.self_modulate = Color(0.8, 0.8, 0.9)
+	if drained:
+		var mat := ShaderMaterial.new()
+		mat.shader = preload("res://shaders/drained.gdshader")
+		sprite.material = mat
 	label.text = line
+	label.scale = Vector2.ONE / scale  # a child's words are as big as anybody's
+	label.position.x *= label.scale.x
 	label.modulate.a = 0.0
 	_t = randf() * repeat_every
 
@@ -44,9 +53,12 @@ func wake(new_line: String) -> void:
 	label.text = new_line
 	_t = 0.0
 	sprite.self_modulate = Color(1.0, 0.96, 0.9)
+	if drained:
+		create_tween().tween_method(func(v: float) -> void: (sprite.material as ShaderMaterial).set_shader_parameter(&"drained", v), 1.0, 0.0, 2.5)
 
 
 func _process(delta: float) -> void:
+	label.visible = not StoryScene.showing
 	_t = fmod(_t + delta, repeat_every)
 	var near := false
 	for h in get_tree().get_nodes_in_group(&"hero"):

@@ -167,6 +167,9 @@ stands on. Then run `python tools/blender/build_city_map.py` to move its
 buildings. A new ward gets one plain block until you add a function with its
 name to that script.
 
+The ward pictures and markers are painted: `art_source/hub/map_wards.png` and
+`map_icons.png`, cut by `python3 tools/slice_hub.py map_wards map_icons`.
+
 The code is `scripts/ui/world_map.gd`, and the glow is `city_map.gdshader`.
 
 ## Lantern

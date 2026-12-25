@@ -162,12 +162,12 @@ func _run() -> void:
 	check(hero.is_on_floor() and absf(hero.global_position.y) < 1.0, "hero starts on Noodle Street")
 	check(level.enemies_total == 43, "43 enemies placed across 8 stretches (%d)" % level.enemies_total)
 	check(level.items_total == 7, "7 pieces of gear counted for mission clear (%d)" % level.items_total)
-	check(get_tree().get_nodes_in_group(&"hollow").size() == 14, "14 Hollows stand in the ward, side areas included")
+	check(get_tree().get_nodes_in_group(&"hollow").size() == 40, "40 Hollows stand in the ward, side areas included")
 	check((level.layout.get("gates", []) as Array).size() == 2, "2 Flame Dash gates placed")
 	check((level.layout.get("hazards", []) as Array).size() == 6, "6 electrical arc hazards placed")
 	check((level.layout.get("pits", []) as Array).size() == 2, "2 rooftop chasm pit zones placed")
 	check((level.layout.get("ambushes", []) as Array).size() == 2, "2 combat ambush lock-ins placed")
-	check((level.layout.get("doors", []) as Array).size() == 23, "23 linked building doors/windows placed")
+	check((level.layout.get("doors", []) as Array).size() == 24, "24 linked building doors/windows placed")
 	check((level.layout.get("lore", []) as Array).size() == 8 and level.lore_total == 21,
 		"8 lore entries placed on the main route, 21 with the side areas (%d)" % level.lore_total)
 

@@ -16,6 +16,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
+from slice_ui import key_out
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SRC = os.path.join(ROOT, "art_source", "hub")
 TEXTURES = os.path.join(ROOT, "assets", "textures", "hub")
@@ -67,10 +69,11 @@ SHEETS = {
         "out": CITY_MAP, "rows": [5], "trim": 0.0,
         "pieces": [("marker_dark", 11), ("marker_open", 17), ("marker_ours", 17), ("marker_home", 13), ("cursor", 31)]},
     "map_wards": {
-        "out": CITY_MAP, "rows": [4, 4, 3], "trim": 0.0,
+        "out": CITY_MAP, "rows": [4, 4, 4], "trim": 0.01,
+        "gain": {"ward_dock19": 1.5, "ward_old_vault": 1.4},  # too dark to make out this small
         "pieces": [("ward_" + w, (96, 54)) for w in (
             "cinder_ward", "ward7", "dock19", "foundry", "ward3", "monorail", "temple", "archon_spire",
-            "flooded_metro", "aqueduct", "old_vault")]},
+            "flooded_metro", "aqueduct", "old_vault", "city_centre")]},
 }
 
 
@@ -122,6 +125,8 @@ def shrink(img, size):
 
 def slice_sheet(name, spec, out_dir):
     img = Image.open(os.path.join(SRC, name + ".png")).convert("RGBA")
+    if img.getextrema()[3][0] > 0:  # painted on a flat colour instead of nothing
+        img = key_out(img)
     print(name)
     img.putalpha(Image.fromarray(tidy(np.asarray(img)[..., 3]).astype(np.uint8)))
     boxes = find_pieces(np.asarray(img)[..., 3], spec["rows"])
