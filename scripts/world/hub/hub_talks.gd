@@ -36,8 +36,9 @@ func usual() -> PackedStringArray:
 	var all := reached()
 	all.reverse()
 	for t in all:
-		if not t.lines.is_empty():
-			return t.lines
+		var now := StoryCaption.so_far(t.lines)
+		if not now.is_empty():
+			return now
 	return PackedStringArray()
 
 

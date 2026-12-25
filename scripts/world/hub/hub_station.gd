@@ -101,7 +101,7 @@ func words() -> PackedStringArray:
 	if fresh:
 		talks.hear(name, fresh)
 		queue_redraw()
-		return fresh.first
+		return StoryCaption.so_far(fresh.first)
 	var usual := talks.usual()
 	return lines if usual.is_empty() else usual
 

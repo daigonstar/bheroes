@@ -560,7 +560,7 @@ func _story() -> void:
 				check(not told.has(first), "...and it's new")
 				told[first] = true
 	await _visit(5)
-	check(_shown("Props/WantedSheet") and _shown("Props/KuroMatByTheSofa") and not _shown("Props/KuroMat"), "the rooms change too: posters go up, Kuro's mat comes closer")
+	check(_shown("Props/WantedSheet") and _shown("Props/KuroMat") and not _shown("Props/KuroMatByTheSofa"), "the rooms change too: posters go up. Kuro's mat stays by the wall (kuro_opens_up_test)")
 	check(not _shown("Props/PlumCandle"), "no candle for Chiyo yet")
 	Party.mark(&"centre_chiyo_gone")
 	check(station("Sakura").news().after == &"centre_chiyo_gone" and station("Sakura").news() != null, "Sakura has news after Chiyo")

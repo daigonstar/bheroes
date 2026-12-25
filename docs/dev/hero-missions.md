@@ -77,6 +77,15 @@ Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and l
 
 Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro talks about Suzu in the bunker (`data/hub/kuro.tres`).
 
+**What it changes:** Kuro. Until this is finished he stays cold to the crew and avoids Astrella, for the whole game. Afterwards he opens up:
+
+- He sits down with the others in the bunker (`Scenes/KuroSitsDown` in `scenes/hub/safehouse.tscn`), his mat moves from the wall to the sofa, and he and Sakura have new things to say (`data/hub/`).
+- His banter in the wards has a second version. Search the scenes for `?thirty_two`.
+- Astrella is gentle with him in the metro (**Warning** on `ChoirTrap`), on the pier (`PierAstrella` in Dock 19) and over the city (`RoofAstrella` in the City Centre). Before, he gets away from her. After, he stays and she is happy for him.
+- If they had already met, she comes to find him the next time he's out: `scenes/story/astrella_glad.tscn`, placed by the hatch and at the start of Ward-7, the metro, Dock 19 and the City Centre. It plays once, and not if she has been glad already (the mark `astrella_kuro_glad`).
+
+Her hints never say what hurts him. Test: `kuro_opens_up_test`.
+
 **The number:** Kuro says thirty-one names in the morning, there and in the bunker after Dock 19, because one of them is too hard to say. There were always thirty-two.
 
 **Who paid:** Voss. The clan used to kill his business and political enemies for him, and never asked who was paying. Then they were loose ends, so he hired the Tailor to get rid of them. What they knew was the Tailor's to keep.

@@ -1,5 +1,6 @@
-[gd_scene load_steps=54 format=3]
+[gd_scene load_steps=55 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/story/astrella_glad.tscn" id="astrella_glad"]
 [ext_resource type="Script" path="res://scripts/world/dock19.gd" id="level"]
 [ext_resource type="PackedScene" path="res://assets/3d/dock19/dock19_set.glb" id="glb"]
 [ext_resource type="Sky" path="res://assets/textures/dock19/dock19_sky.tres" id="sky"]
@@ -744,6 +745,9 @@ position = Vector2(9860, 0)
 script = ExtResource("lore")
 lore_id = &"dock19_loading_board"
 
+[node name="AstrellaGlad" parent="Stage/Story" instance=ExtResource("astrella_glad")]
+position = Vector2(200, 0)
+
 [node name="Gate" type="Node2D" parent="Stage/Story"]
 position = Vector2(120, 0)
 script = ExtResource("beat")
@@ -797,6 +801,14 @@ lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sak
 extra_mark = &"wick_father_shipped"
 extra_lines = PackedStringArray("SAKURA: And bed fifty-seven. Joss Arlen. That's Wick's dad, Renji. He's on here.", "RENJI: Then the letters come with us.")
 
+[node name="PierAstrella" type="Node2D" parent="Stage/Story"]
+position = Vector2(9990, 0)
+script = ExtResource("scene")
+mark_id = &"dock19_pier_astrella"
+needs_marks = Array[StringName]([&"dock19_pier"])
+freeze = true
+lines = PackedStringArray("@clear 700", "@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -52", "@cast VOLT volt -104", "@cast KURO kuro -156", "@camera 20 -30 0.8", "@cast ASTRELLA astrella 170 -260 idle left", "@sound heal", "@fly ASTRELLA 170 -6 2.4", "@act ASTRELLA idle", "SAKURA: It's her! The star lady! Hi! ...Are you here to kill us?", "ASTRELLA: Not tonight.", "ASTRELLA: The man who burns was not angry with you, little spark. He was frightened for you. You knew that before he swung.", "RENJI: ...He could've said.", "ASTRELLA: No. He could not.", "@wait 0.8", "!thirty_two ASTRELLA: And you, quiet one. You look so tired. I do not mean your legs.", "!thirty_two KURO: I have to check the crane.", "!thirty_two SAKURA: You were just ON the crane!", "!thirty_two KURO: It may have moved.", "!thirty_two @gone KURO", "!thirty_two @wait 0.8", "!thirty_two SAKURA: You're so gentle with him. You're not gentle with anybody.", "!thirty_two ASTRELLA: He is carrying something, and he thinks that it does not show. Do not ask him. Stay near him. He will pretend to mind.", "!thirty_two VOLT: He is standing behind that container.", "!thirty_two ASTRELLA: I know. ...Good night, Kuro.", "!thirty_two @wait 1.4", "!thirty_two KURO (COMM): ...Good night.", "?thirty_two @walk KURO 70 70", "?thirty_two !astrella_kuro_glad KURO: I was going to say that I had to check the crane. I do not have to.", "?thirty_two !astrella_kuro_glad ASTRELLA: No. You do not.", "?thirty_two !astrella_kuro_glad KURO: You saw it, in the metro. It was my sister. Her name was Suzu. I went back for her.", "?thirty_two !astrella_kuro_glad @wait 1.0", "?thirty_two !astrella_kuro_glad ASTRELLA: Thank you for telling me her name. ...I am happy, Kuro. I had forgotten how that goes.", "?thirty_two ?astrella_kuro_glad KURO: Good evening, Astrella. You must be cold out here.", "?thirty_two ?astrella_kuro_glad ASTRELLA: I am never cold. But you walked over here to ask me.", "?thirty_two ?astrella_kuro_glad KURO: I did.", "?thirty_two ?astrella_kuro_glad ASTRELLA: I like that very much.", "?thirty_two SAKURA: Is she smiling? Renji. Is that what that is?", "?thirty_two @mark astrella_kuro_glad", "@wait 0.6", "@sound heal", "@fly ASTRELLA 170 -320 1.4", "!thirty_two SAKURA: Should we say something to him?", "!thirty_two RENJI: No. Save him some rice.", "?thirty_two KURO: She is not so frightening. I should have stood still sooner.", "@hero 0", "@camera hero")
+
 [node name="BackTrucks" type="Node2D" parent="Stage/Story"]
 position = Vector2(120, 0)
 script = ExtResource("beat")
@@ -814,7 +826,7 @@ lines = PackedStringArray("SAKURA: There's a soup bowl up on that crane. And a j
 position = Vector2(4300, 0)
 script = ExtResource("beat")
 return_visit = true
-lines = PackedStringArray("KURO (COMM): A docker asked for my name. I said that it was not important. They now call me 'Not Important'.", "SAKURA: They waved at you!", "KURO (COMM): They shouted 'Morning, Not Important.' I have been given a mug.")
+lines = PackedStringArray("KURO (COMM): A docker asked for my name. I said that it was not important. They now call me 'Not Important'.", "SAKURA: They waved at you!", "!thirty_two KURO (COMM): They shouted 'Morning, Not Important.' I have been given a mug.", "?thirty_two KURO (COMM): I went back and told them that it is Kuro. They have painted it on a mug. I am very pleased with the mug.")
 
 [node name="BackNotice" type="Node2D" parent="Stage/Story"]
 position = Vector2(5940, 0)

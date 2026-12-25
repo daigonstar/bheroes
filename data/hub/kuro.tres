@@ -20,29 +20,27 @@ move_to = 1790.0
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
-first = PackedStringArray("Kuro: My clan did not enter that station for two hundred years. It was the only rule my grandmother never explained. I should have asked her.", "Kuro: The cat has decided to sleep on my coat. I have told it that this is temporary.")
+first = PackedStringArray("!thirty_two Kuro: My clan did not enter that station for two hundred years. Nobody explained why. I will not be guessing.", "?thirty_two Kuro: My clan did not enter that station for two hundred years. It was the only rule my grandmother never explained. I should have asked her.", "?thirty_two Renji: What was she like?", "?thirty_two Kuro: Small. She frightened everybody. I will tell you about her, if you have the time.", "Kuro: The cat has decided to sleep on my coat. I have told it that this is temporary.")
 lines = PackedStringArray("Kuro: I am not feeding it. I dropped some fish. Near it. On a plate.")
-move_to = 1640.0
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
-first = PackedStringArray("Kuro: When my clan was killed, there was no list. I have had to keep it in my head. Thirty-one names. I say them in the morning.", "Kuro: I would like to help the ones who are on yours. I am asking. I do not do that often, so answer quickly.", "Renji: Yes.")
+first = PackedStringArray("!thirty_two Kuro: When my clan was killed, there was no list. I keep it in my head. Thirty-one names. I say them in the morning.", "!thirty_two Renji: Want company?", "!thirty_two Kuro: No. I told you so that you would stop walking past at that hour.", "?thirty_two Kuro: When my clan was killed, there was no list. I have had to keep it in my head. Thirty-two names. I say them in the morning.", "?thirty_two Kuro: I would like to help the ones who are on yours. I am asking. I am not very used to it, so answer quickly.", "?thirty_two Renji: Yes.")
 lines = PackedStringArray("Kuro: Your friend Ignis bowed to me. Wrong depth, wrong hand, and he nearly fell over. I returned it. It would have been rude not to.")
-move_to = 1520.0
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Kuro: They have drawn my scarf on the wrong side. On every screen in the city. I have written a letter. I will not send it.", "Kuro: I have moved my mat. There was a draught.")
-lines = PackedStringArray("Kuro: There is no draught here. That is the only reason I am sitting with you.")
-move_to = 1350.0
+first = PackedStringArray("Kuro: They have drawn my scarf on the wrong side. On every screen in the city. I have written a letter. I will not send it.", "!thirty_two Kuro: Sakura has asked me to come and sit with everyone. I can hear all of you perfectly well from the wall.", "?thirty_two Kuro: Sakura says that I should send it. She has drawn the scarf on it for them. On the right side.")
+lines = PackedStringArray("Kuro: I am comfortable here. You do not need to keep checking.")
 
 [sub_resource type="Resource" id="thirty_two"]
 script = ExtResource("2")
 after = &"thirty_two"
 first = PackedStringArray("Kuro: Thirty-two. I had been leaving one out.", "Renji: Your sister.", "Kuro: The others taught me not to feel anything. She was the only one I was bad at it with.", "Kuro: Suzu. I say it first now.", "Renji: Suzu.", "Kuro: Yes. Like that.")
-lines = PackedStringArray("Kuro: There is a bell on the nail by my mat. Nobody is to move it. The cat may ring it.")
+lines = PackedStringArray("!dock19 Kuro: There is a bell on the nail by my mat. Nobody is to move it. The cat may ring it.", "?dock19 !city_centre Kuro: I am teaching your friend Ignis to bow, when he comes. He fell over. We both laughed. I did not know that I still could.", "?city_centre Kuro: Sit down, Renji. You do not need a reason. I have stopped needing one.")
+move_to = 1350.0
 quiet = true
 
 [resource]

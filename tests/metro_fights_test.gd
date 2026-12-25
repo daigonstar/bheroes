@@ -208,7 +208,7 @@ func _run() -> void:
 	trap.cantor.take_hit(hit(9999))
 	check(await until(func() -> bool: return trap.scene.playing, 300), "the Cantor falls and the crew talks")
 	check(await until(func() -> bool: return trap._crew.size() == 3, 2400), "everybody in the crew is there")
-	check(await until(func() -> bool: return not trap._walls.size() and not trap.scene.playing, 6000), "the hall opens and the hero can move")
+	check(await until(func() -> bool: return not trap._walls.size() and not trap.scene.playing, 10800), "the hall opens and the hero can move")
 	check(Party.has_mark(&"metro_choir_broken") and AstralSight.awake(), "the crew has Astral Sight")
 	for item in get_tree().root.find_children("*", "ItemPickup", true, false):
 		if item.item_id == &"mirror_mask":

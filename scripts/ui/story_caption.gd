@@ -13,6 +13,10 @@ extends Control
 ## for that after a bar: "SAKURA: Who lived here? | RENJI: Everybody lived here."
 ## Without one the line is left out. With two bars, whoever is along says it:
 ## "RENJI: How many. || SAKURA: How many are there?" See for_crew().
+##
+## A line can depend on what has happened (Party.happened): "?thirty_two KURO: ..."
+## is only said once that quest, mission or mark is done, "!thirty_two KURO: ..."
+## only until then. See so_far().
 
 const GROUP := &"story_caption"
 const BOX := Rect2(96, 240, 448, 62)
@@ -88,8 +92,34 @@ static func chat(tree: SceneTree, lines: PackedStringArray) -> void:
 static func _add(tree: SceneTree, lines: PackedStringArray, polite: bool) -> void:
 	var box := tree.get_first_node_in_group(GROUP) as StoryCaption
 	if box:
-		for line in lines:
+		for line in so_far(lines):
 			box._queue.append({"line": line, "polite": polite})
+
+
+## The lines that are true by now, without the "?mark " or "!mark " in front.
+static func so_far(lines: PackedStringArray) -> PackedStringArray:
+	var out := PackedStringArray()
+	for line in lines:
+		if conditions(line).all(func(c: String) -> bool: return Party.happened(StringName(c.substr(1))) == c.begins_with("?")):
+			out.append(bare(line))
+	return out
+
+
+## What a line waits for: ["?thirty_two", "!astrella_kuro_glad"], or nothing.
+static func conditions(line: String) -> Array[String]:
+	var out: Array[String] = []
+	for word in line.split(" "):
+		if word.length() < 2 or not word[0] in "?!" or not word.substr(1).is_valid_ascii_identifier():
+			break
+		out.append(word)
+	return out
+
+
+## A line without its conditions.
+static func bare(line: String) -> String:
+	for c in conditions(line):
+		line = line.substr(c.length() + 1)
+	return line
 
 
 ## Who is here changes how a line is heard: somebody back at the bunker says it
@@ -106,7 +136,7 @@ static func as_heard(line: String) -> String:
 ## in_person: everyone is there, whoever is out on the mission (a memory).
 static func for_crew(lines: PackedStringArray, in_person := false) -> PackedStringArray:
 	var out := PackedStringArray()
-	for line in lines:
+	for line in so_far(lines):
 		if " || " in line:
 			line = _whoever_is_here(line.split(" || "))
 		var bar := line.find(" | ")
@@ -136,6 +166,7 @@ static func in_crew(who: String) -> bool:
 
 
 static func speaker_of(line: String) -> String:
+	line = bare(line)
 	return line.get_slice(":", 0).trim_suffix("(COMM)").strip_edges() if ":" in line else ""
 
 

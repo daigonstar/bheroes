@@ -40,8 +40,8 @@ mark (`sakura_joined`, `kuro_joined`, `volt_joined`, `centre_chiyo_gone`...) or
 a finished quest. In code that's `Party.happened(id)`.
 
 - **Appears After** on a person, station or prop: not there until then.
-- **Gone After** on a prop: taken away again. Kuro's mat is four props, each one
-  closer to the others.
+- **Gone After** on a prop: taken away again. Kuro's mat is two props: by the
+  wall, and by the sofa once his side mission is finished.
 - **Talks** on a station: what's said from each point on. Double-click a file in
   `data/hub/` to edit it. Each entry has **After**, **First** (the news, said
   once) and **Lines** (every time after that). **Move To**, **Routine** and
