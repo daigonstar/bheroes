@@ -44,6 +44,16 @@ func tone(secs: float) -> AudioStreamWAV:
 	return w
 
 
+func killing_blow() -> HitInfo:
+	# Down to the last hero, so the level brings them back at the checkpoint.
+	for member: HeroData in Party.roster:
+		Party.set_hp(member.id, 0)
+	var hit := HitInfo.new()
+	hit.damage = 9999
+	hit.unblockable = true
+	return hit
+
+
 func _run() -> void:
 	print("Music test")
 	var tracks := [&"title_theme", &"cinder_street", &"cinder_yard", &"cinder_tunnel",
@@ -84,6 +94,14 @@ func _run() -> void:
 	Music.stop(0.1)
 	await wait(0.3)
 	check(Music.current == &"" and not Music.is_playing(), "stop() fades to silence")
+
+	# Three changes in a row, quicker than the fades: only the last one is left.
+	Music.play(&"test_a", 0.0)
+	Music.play(&"test_b", 0.5)
+	await wait(0.1)
+	Music.stop(0.2)
+	await wait(0.4)
+	check(not first.playing and not second.playing, "stopping in the middle of a crossfade silences both tracks")
 
 	# --- Borrowed tracks ----------------------------------------------------
 	for t: StringName in Music.BORROWED:
@@ -138,6 +156,15 @@ func _run() -> void:
 		hero.global_position = Vector2(step[0], step[3])
 		await frames(3)
 		check(Music.current == step[1], "%s: %s" % [step[2], step[1]])
+	# The way to the boss goes quiet. Falling there mustn't leave it that way.
+	level._zone_index = -1
+	level._update_progress()
+	Music.stop(0.0)
+	hero.take_hit(killing_blow())
+	await wait(0.5)
+	check(Music.current == &"", "the hush before the boss is silent")
+	await wait(3.0)
+	check(hero.hp > 0 and Music.current == level.zone_music and Music.is_playing(), "the music comes back after a fall in the hush")
 	var boss := level.boss
 	boss.introduced = true
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)

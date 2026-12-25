@@ -160,7 +160,6 @@ func add_track(track: StringName, stream: AudioStream) -> void:
 func _fade_to(stream: AudioStream, fade: float) -> void:
 	if _tween and _tween.is_valid():
 		_tween.kill()
-	var old := _players[_active]
 	var new: AudioStreamPlayer = null
 	if stream != null:
 		_active = 1 - _active
@@ -169,19 +168,23 @@ func _fade_to(stream: AudioStream, fade: float) -> void:
 		new.stream = stream
 		_set_level(0.0 if fade > 0.0 else 1.0, new)
 		new.play()
+	# Everything else goes quiet: the last track, and one still on its way out
+	# from the change before that.
+	var leaving := _players.filter(func(p: AudioStreamPlayer) -> bool: return p != new)
 	if fade <= 0.0:
-		if old != new:
-			old.stop()
+		for p: AudioStreamPlayer in leaving:
+			p.stop()
 		return
 	_tween = create_tween().set_parallel(true).set_ignore_time_scale(true)
 	_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	if old != new and old.playing:
-		_tween.tween_method(_set_level.bind(old), _get_level(old), 0.0, fade)
+	for p: AudioStreamPlayer in leaving:
+		if p.playing:
+			_tween.tween_method(_set_level.bind(p), _get_level(p), 0.0, fade)
 	if new:
 		_tween.tween_method(_set_level.bind(new), 0.0, 1.0, fade)
 	_tween.chain().tween_callback(func() -> void:
-		if old != new:
-			old.stop())
+		for p: AudioStreamPlayer in leaving:
+			p.stop())
 
 
 ## Volume as 0..1 (how loud it sounds), not decibels.
