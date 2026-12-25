@@ -67,10 +67,10 @@ SHEETS = {
         "out": CITY_MAP, "rows": [5], "trim": 0.0,
         "pieces": [("marker_dark", 11), ("marker_open", 17), ("marker_ours", 17), ("marker_home", 13), ("cursor", 31)]},
     "map_wards": {
-        "out": CITY_MAP, "rows": [4, 4, 3], "trim": 0.0,
+        "out": CITY_MAP, "rows": [4, 4, 4], "trim": 0.0,
         "pieces": [("ward_" + w, (96, 54)) for w in (
             "cinder_ward", "ward7", "dock19", "foundry", "ward3", "monorail", "temple", "archon_spire",
-            "flooded_metro", "aqueduct", "old_vault")]},
+            "flooded_metro", "aqueduct", "old_vault", "city_centre")]},
 }
 
 

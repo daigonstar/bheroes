@@ -73,6 +73,8 @@ Row 2 - kneel, looping (4): down on one knee, one hand pressed to the side of hi
 
 ## Textures and signs
 
+> The newest version of this prompt is in [environment_art_prompts.md](environment_art_prompts.md). Use that one.
+
 Save each one over the file of the same name in `assets/textures/cinder_side/`, at the size it has now, because the 3D set is built to those sizes. For the tiling ones a picture pixel is 2 game pixels, like the tile set. For the scroll, the drawing and the train door it is 1. Then don't run `tools/make_side_textures.py` for that name again, or the stand-in comes back. Start each prompt with:
 
 ```text

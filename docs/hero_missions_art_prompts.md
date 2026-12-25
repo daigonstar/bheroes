@@ -2,7 +2,7 @@
 
 Everything in Sakura's, Kuro's and Volt's side missions that still uses a stand-in. 28 pictures. Each prompt is complete: attach the files named above it and paste the whole block.
 
-The walls, floors and props of the new places are in [hero_missions_environment_prompts.md](hero_missions_environment_prompts.md).
+The walls, floors and props of the new places are in [environment_art_prompts.md](environment_art_prompts.md).
 
 ## How to run them
 

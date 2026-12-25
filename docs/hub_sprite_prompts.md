@@ -22,7 +22,7 @@ The game runs without any of them: plain shapes on the city map, and Renji borro
 | 12 | `lantern` | Lantern, masked, 72 px, 32 frames (beside the map table) | `art_source/npcs/lantern/lantern.png` | `python3 tools/pack_hero_sheets.py art_source/npcs/lantern/manifest.json` |
 
 | 13 | `map_icons` | 5 markers for the city map | `art_source/hub/map_icons.png` | `python3 tools/slice_hub.py` |
-| 14 | `map_wards` | 11 small ward pictures for the city map | `art_source/hub/map_wards.png` | `python3 tools/slice_hub.py` |
+| 14 | `map_wards` | 12 small ward pictures for the city map | `art_source/hub/map_wards.png` | `python3 tools/slice_hub.py` |
 | 15 | `hub_rooms` | 4 pictures for the barracks, washroom and hidden room | `art_source/hub/hub_rooms.png` | `python3 tools/slice_hub.py` |
 | 16 | `hub_props_2` | 14 loose props for those rooms | `art_source/hub/hub_props_2.png` | `python3 tools/slice_hub.py` |
 
@@ -374,6 +374,8 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## 13. `map_icons`: markers for the city map
 
+> The newest version of this prompt is in [environment_art_prompts.md](environment_art_prompts.md). Use that one.
+
 They sit on a glowing 3D model of the city, so they have to read at a glance and very small.
 
 Attach: `art_source/ui/` icons sheet (for style).
@@ -393,6 +395,8 @@ RULES:
 Names and heights in game pixels: `marker_dark` (11), `marker_open` (17), `marker_ours` (17), `marker_home` (13), `cursor` (31).
 
 ## 14. `map_wards`: a picture of each ward
+
+> The newest version of this prompt is in [environment_art_prompts.md](environment_art_prompts.md). Use that one.
 
 Shown at the bottom of the map when a ward is picked. Only places in the game appear, so the later ones stay hidden until their stage is built.
 
