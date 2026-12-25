@@ -47,6 +47,13 @@ const COUNTER_WINDOW := 0.6
 const CHIP := 0.2
 ## How long after a dash light still does the hero's dash_follow move.
 const FOLLOW_WINDOW := 0.22
+## Crouching: how far down has to be held, and how much less keeps it going, so
+## a stick near the edge doesn't flicker. Running wins over a stick that is only
+## a little below level.
+const CROUCH_PRESS := 0.6
+const CROUCH_KEEP := 0.4
+## How long getting back up shows.
+const STAND_TIME := 0.06
 const HARD_LANDING_SPEED := 500.0
 const EMBER_MAX := 100.0
 const EMBER_PER_HIT := 5.0
@@ -96,6 +103,8 @@ var _was_on_floor := true
 var _land_time := 0.0
 var _land_anim: StringName = &"land"
 var _turn_time := 0.0
+var _crouching := false
+var _stand_time := 0.0
 var _stop_time := 0.0
 var _start_time := 0.0
 var _dash_cooldown := 0.0
@@ -149,15 +158,16 @@ func apply_hero(data: HeroData) -> void:
 	hero = data
 	var sheet := SpriteSheet.load_sheet(hero.sprite_sheet)
 	if sheet:
+		sheet.borrow(&"crouch", hero.crouch_frames)
 		sheet.apply_to(sprite)
 	var body := RectangleShape2D.new()
 	body.size = hero.body_size
 	body_shape.shape = body
 	body_shape.position = Vector2(0, -hero.body_size.y / 2.0)
-	var hurt := RectangleShape2D.new()
-	hurt.size = hero.body_size + Vector2(6, 4)
-	hurt_shape.shape = hurt
-	hurt_shape.position = Vector2(0, -hurt.size.y / 2.0)
+	hurt_shape.shape = RectangleShape2D.new()
+	_crouching = false
+	_stand_time = 0.0
+	_size_hurtbox()
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
 	_follow_time = 0.0
 	_hovering = false
@@ -172,6 +182,37 @@ func apply_hero(data: HeroData) -> void:
 	if switching and is_on_floor() and has_anim(&"tag_in"):
 		play_action(&"tag_in")
 	hero_applied.emit(hero)
+
+
+## The part that can be hit is lower while crouching. The body that bumps into
+## walls stays the same, so nobody can get stuck standing up.
+func _size_hurtbox() -> void:
+	var hurt := hero.body_size + Vector2(6, 4)
+	if _crouching:
+		hurt.y = minf(hurt.y, hero.crouch_height)
+	(hurt_shape.shape as RectangleShape2D).size = hurt
+	hurt_shape.position = Vector2(0, -hurt.y / 2.0)
+
+
+func is_crouching() -> bool:
+	return _crouching
+
+
+func _set_crouching(on: bool) -> void:
+	if on == _crouching:
+		return
+	_crouching = on
+	_stand_time = 0.0 if on else STAND_TIME
+	_size_hurtbox()
+
+
+func _wants_crouch(axis: float) -> bool:
+	if not is_on_floor() or not has_anim(&"crouch"):
+		return false
+	var down := input.down_strength()
+	if _crouching:
+		return down >= CROUCH_KEEP and down >= absf(axis) * 0.6
+	return down >= CROUCH_PRESS and down >= absf(axis)
 
 
 ## True if the current hero's sheet has this animation.
@@ -199,6 +240,7 @@ func _physics_process(delta: float) -> void:
 	_land_time = maxf(_land_time - delta, 0.0)
 	_turn_time = maxf(_turn_time - delta, 0.0)
 	_stop_time = maxf(_stop_time - delta, 0.0)
+	_stand_time = maxf(_stand_time - delta, 0.0)
 	_start_time = maxf(_start_time - delta, 0.0)
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
 	_dodge_cooldown = maxf(_dodge_cooldown - delta, 0.0)
@@ -254,6 +296,8 @@ func _physics_process(delta: float) -> void:
 		_last_fall_speed = velocity.y
 	move_and_slide()
 	var on_floor := is_on_floor()
+	if state != State.MOVE or not on_floor:  # attacks, jumps and hits stand the hero up
+		_set_crouching(false)
 	if on_floor:
 		_air_dash_used = false
 		_air_jumps_used = 0
@@ -281,6 +325,7 @@ func _physics_process(delta: float) -> void:
 func _state_move(delta: float) -> void:
 	var axis := input.move_axis()
 	var on_floor := is_on_floor()
+	_set_crouching(_wants_crouch(axis))
 	if absf(axis) > 0.2:
 		var new_facing := 1 if axis > 0.0 else -1
 		if new_facing != facing and on_floor and absf(velocity.x) > 60.0:
@@ -293,6 +338,9 @@ func _state_move(delta: float) -> void:
 	var target := axis * hero.run_speed * stats.speed_mult
 	var accel := hero.ground_accel if on_floor else hero.air_accel
 	if on_floor and absf(axis) < 0.2:
+		accel = hero.ground_decel
+	if _crouching:
+		target = 0.0
 		accel = hero.ground_decel
 	if _land_time > 0.0 and _land_anim == &"hard_land":
 		target = 0.0
@@ -386,12 +434,16 @@ func _state_move(delta: float) -> void:
 	elif on_floor:
 		if _land_time > 0.0:
 			_play(_land_anim)
+		elif _crouching:
+			_play(&"crouch")
 		elif _turn_time > 0.0 and has_anim(&"turn"):
 			_play(&"turn")
 		elif absf(velocity.x) > 12.0:
 			_play(&"idle_to_run" if _start_time > 0.0 and has_anim(&"idle_to_run") else &"run")
 		elif _stop_time > 0.0 and has_anim(&"run_stop"):
 			_play(&"run_stop")
+		elif _stand_time > 0.0 and sprite.animation == &"crouch":
+			sprite.frame = 0  # back up through the first frame
 		else:
 			_play(&"idle")
 	elif _drop_timer > 0.0 and sprite.animation == &"drop_through":
@@ -1041,5 +1093,8 @@ func _update_flash(delta: float) -> void:
 func _draw() -> void:
 	if Combat.debug_draw:
 		draw_rect(Rect2(body_shape.position - hero.body_size / 2.0, hero.body_size), Color(0.3, 0.6, 1.0, 0.5), false)
+		if _crouching:
+			var hurt := (hurt_shape.shape as RectangleShape2D).size
+			draw_rect(Rect2(hurt_shape.position - hurt / 2.0, hurt), Color(0.4, 1.0, 0.5, 0.6), false)
 		if _debug_rect.has_area():
 			draw_rect(Rect2(_debug_rect.position - global_position, _debug_rect.size), Color(1, 0.2, 0.2, 0.5))
