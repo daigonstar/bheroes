@@ -41,4 +41,23 @@ func _run() -> void:
 	for i in 6:
 		await get_tree().process_frame
 	await _save(out + "/panel_shop.png")
+	panel.close()
+	await get_tree().create_timer(0.3).timeout
+	# The hero picker at the city map.
+	Party.join(&"sakura")
+	var picker := CrewPicker.new()
+	picker.size = Vector2(640, 360)
+	layer.add_child(picker)
+	var mission := load("res://data/missions/cinder_ward.tres") as MissionData
+	picker.open(mission, "Cinder Ward")
+	for i in 8:
+		await get_tree().process_frame
+	await _save(out + "/panel_picker.png")
+	picker.close()
+	# The thank-you screen.
+	var end: Node = load("res://scenes/ui/demo_end.tscn").instantiate()
+	add_child(end)
+	await get_tree().create_timer(1.4).timeout
+	await _save(out + "/panel_demo_end.png")
+	get_tree().paused = false
 	get_tree().quit()

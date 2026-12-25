@@ -26,6 +26,12 @@ func _ready() -> void:
 	for button in buttons:
 		button.disabled = true
 		button.focus_entered.connect(Sfx.play.bind(&"ui_move"))
+	# A painted frame behind the thank-you words, just above the dark backing.
+	var frame := Control.new()
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.draw.connect(func() -> void: UiKit.nine(frame, "ui_menu", "menu_frame", Rect2(80, 120, 480, 134), 16))
+	screen.add_child(frame)
+	screen.move_child(frame, 1)
 	screen.modulate.a = 0.0
 	var t := create_tween()
 	t.tween_property(screen, ^"modulate:a", 1.0, DELAY)
