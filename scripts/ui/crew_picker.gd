@@ -10,8 +10,8 @@ signal picked(heroes: Array[StringName])
 signal cancelled
 
 const PANEL := Rect2(112, 40, 416, 296)
-const CARD := Vector2(194, 196)
-const CARDS_TOP := 84.0
+const CARD := Vector2(194, 192)
+const CARDS_TOP := 102.0
 ## Where the hero's feet are, and how big they stand, inside a card.
 const FEET := Vector2(97, 128)
 const HERO_SCALE := 1.4
@@ -145,33 +145,54 @@ func _draw() -> void:
 		draw_rect(PANEL, Color(0.045, 0.035, 0.075, 0.97))
 		draw_rect(PANEL, Color(0.36, 0.27, 0.3), false, 1.0)
 		draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), GOLD)
-	heading(PANEL.position + Vector2(12, 21), "Who goes to %s?" % place, GOLD)
-	text(PANEL.position + Vector2(12, 36), "First time through: %s leads, you pick who comes along." % Party.get_hero(Party.STORY_LEAD).display_name \
+	# The title sits on the kit's ribbon, below the frame's inner line.
+	var ribbon := Rect2(PANEL.position + Vector2(10, 14), Vector2(PANEL.size.x - 20, 26))
+	if not UiKit.nine(self, "ui_hud", "toast_ribbon", ribbon, 8):
+		draw_rect(ribbon, Color(0.1, 0.08, 0.16))
+	heading(Vector2(PANEL.position.x + 24, ribbon.position.y + 19), "Who goes to %s?" % place, GOLD)
+	text(PANEL.position + Vector2(14, 56), "First time through: %s leads, you pick who comes along." % Party.get_hero(Party.STORY_LEAD).display_name \
 		if locked(0) else "You've been here before. Take any two.", BODY)
 	for i in heroes.size():
 		_draw_card(i)
-	var foot := PANEL.end.y - 8.0
+	var foot := PANEL.end.y - 12.0
 	var line := _notice if _notice != "" else quest_line()
-	text(Vector2(PANEL.position.x + 12, foot - 18), line, GOLD)
-	text(Vector2(PANEL.position.x + 12, foot), "ARROWS / STICK choose      A / ENTER go      B / ESC back", DIM)
+	text(Vector2(PANEL.position.x + 14, foot - 22), line, GOLD)
+	# Button prompts with the kit's key and pad glyphs.
+	var x := PANEL.position.x + 14.0
+	for hint: Array in [["pad_dpad_h", "key_left", "CHOOSE"], ["pad_a", "key_enter", "GO"], ["pad_b", "key_esc", "BACK"]]:
+		var glyph := UiKit.piece("ui_glyphs", hint[0] if _using_pad() else hint[1])
+		if glyph:
+			draw_texture(glyph, Vector2(x, foot - 12))
+			x += glyph.get_width() + 4.0
+		text(Vector2(x, foot), hint[2], DIM)
+		x += text_width(hint[2]) + 16.0
+
+
+func _using_pad() -> bool:
+	return Input.get_connected_joypads().size() > 0
 
 
 func _draw_card(i: int) -> void:
 	var hero := Party.get_hero(heroes[i])
 	var rect := card(i)
 	var on := i == slot
-	if UiKit.nine(self, "ui_menu", "detail_panel", rect, 6, hero.accent.lightened(0.35) if on else Color(0.6, 0.6, 0.68)):
+	# The card is a kit row: lit orange when chosen, plain steel when not.
+	if UiKit.nine(self, "ui_menu", "detail_panel", rect, 6, Color(0.85, 0.85, 0.92) if on else Color(0.6, 0.6, 0.68)):
+		draw_rect(rect.grow(-4), Color(hero.accent, 0.12 if on else 0.04))
 		if on:
-			draw_rect(rect.grow(-3), Color(hero.accent, 0.1))
+			UiKit.nine(self, "ui_menu", "item_cell_selected", rect.grow(2), 10)
 	else:
 		draw_rect(rect, Color(hero.accent, 0.1 if on else 0.04))
 		draw_rect(rect, Color(hero.accent, 0.95) if on else LINE, false, 1.0)
-	text(rect.position + Vector2(8, 14), ROLES[i], hero.accent if on else DIM)
+	# The role on a tab plate.
+	var tab := Rect2(rect.position + Vector2(10, 10), Vector2(84, 13))
+	UiKit.fill(self, "ui_menu", "tab_on" if on else "tab_off", tab)
+	text(tab.position + Vector2(0, 10), ROLES[i], MenuPage.ON_TAB_TEXT if on else DIM, tab.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	if locked(i):
-		text(rect.position + Vector2(0, 14), "LOCKED", FAINT, CARD.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
+		text(rect.position + Vector2(0, 18), "LOCKED", FAINT, CARD.x - 14, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_rect(Rect2(rect.position + Vector2(24, FEET.y), Vector2(CARD.x - 48, 1)), Color(hero.accent, 0.5))
 	if on:
-		var x := rect.position.x + CARD.x - 14.0
+		var x := rect.position.x + CARD.x - 16.0
 		for way: float in [-1.0, 1.0]:  # up and down arrows: there's more to see
 			var y := rect.position.y + 74.0 + way * 9.0
 			var arrow := UiKit.piece("ui_menu", "scroll_up" if way < 0.0 else "scroll_down")
@@ -179,6 +200,9 @@ func _draw_card(i: int) -> void:
 				draw_texture(arrow, Vector2(x - arrow.get_width() / 2.0, y - arrow.get_height() / 2.0 + way * 3.0), hero.accent.lightened(0.3))
 			else:
 				draw_colored_polygon(PackedVector2Array([Vector2(x - 5, y), Vector2(x + 5, y), Vector2(x, y + way * 6.0)]), hero.accent)
-	heading(rect.position + Vector2(8, 148), hero.display_name, hero.accent)
-	text(rect.position + Vector2(0, 147), "LV %d    HP %d" % [Party.get_level(hero.id), Party.max_hp_of(hero.id)], BODY, CARD.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
-	paragraph(hero.field_note, rect.position + Vector2(8, 164), CARD.x - 16, DIM)
+	# Name on the name plate, stats and note in the kit's detail panel.
+	var info := Rect2(rect.position + Vector2(6, 134), Vector2(CARD.x - 12, 52))
+	UiKit.nine(self, "ui_menu", "detail_panel", info, 6)
+	heading(info.position + Vector2(8, 17), hero.display_name, hero.accent)
+	text(info.position + Vector2(0, 16), "LV %d    HP %d" % [Party.get_level(hero.id), Party.max_hp_of(hero.id)], BODY, info.size.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
+	paragraph(hero.field_note, info.position + Vector2(8, 31), info.size.x - 16, DIM)
