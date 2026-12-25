@@ -47,7 +47,7 @@ const COLORS := {
 	"CANTOR": Color(0.8, 0.62, 1.0), "CHOIR": Color(0.66, 0.6, 0.86), "ASTRELLA": Color(1.0, 0.88, 0.56), "OTTA": Color(0.56, 0.72, 1.0),
 	"REMY": Color(1.0, 0.72, 0.4), "IVES": Color(0.72, 0.8, 1.0), "PELL": Color(0.64, 0.9, 0.6), "MARN": Color(1.0, 0.7, 0.66), "DAVI": Color(0.7, 0.85, 0.9),
 	"NEWSREADER": Color(1.0, 0.82, 0.66), "SHOPPER": Color(1.0, 0.7, 0.72), "OFFICE WORKER": Color(0.72, 0.82, 1.0), "CONDUCTOR": Color(0.7, 0.92, 0.86),
-	"NAO": Color(0.5, 0.9, 0.82), "ITSUKI": Color(0.86, 0.6, 0.66), "SHEPHERD": Color(0.62, 0.86, 1.0),
+	"NAO": Color(0.5, 0.9, 0.82), "ITSUKI": Color(0.86, 0.6, 0.66), "MOTHER": Color(0.8, 0.74, 0.86), "SHEPHERD": Color(0.62, 0.86, 1.0),
 	"TAM": Color(1.0, 0.76, 0.3), "LIO": Color(0.95, 0.5, 0.45), "TAILOR": Color(0.95, 0.84, 0.6), "SUZU": Color(0.66, 0.78, 1.0),
 	"EDDA": Color(0.98, 0.84, 0.66), "TEN": Color(1.0, 0.45, 0.5), "NINE": Color(0.6, 0.92, 1.0), "LIFT": Color(0.8, 0.88, 0.96), "SCHOOL": Color(0.8, 0.88, 0.96),
 }

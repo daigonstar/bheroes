@@ -20,7 +20,9 @@ Finish Cinder Ward, bring Sakura back, and walk past the market to the stone sta
 
 Then it changes a little with each visit: leave soup, take the empty bowl back, and the visit after that the clip is on the bottom step.
 
-**What it hides:** the order says "under the usual arrangement". That's the only clue in Act 1 that the family deals with Archon regularly. Sakura thinks they were frightened. Don't add another.
+**What it hides:** the order says "under the usual arrangement". That's the only clue in Act 1 that the family deals with Archon regularly. Don't add another.
+
+**What Sakura believes afterwards:** the whole house was in on clearing the steps. Her mother keeps the gate shut, and nobody comes out. Nothing in Act 1 may tell her, or the player, anything else about them.
 
 ### Where things are
 
