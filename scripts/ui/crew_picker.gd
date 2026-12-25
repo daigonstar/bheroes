@@ -9,11 +9,11 @@ extends MenuPage
 signal picked(heroes: Array[StringName])
 signal cancelled
 
-const PANEL := Rect2(112, 40, 416, 296)
-const CARD := Vector2(194, 196)
-const CARDS_TOP := 84.0
+const PANEL := Rect2(112, 38, 416, 298)
+const CARD := Vector2(194, 200)
+const CARDS_TOP := 86.0
 ## Where the hero's feet are, and how big they stand, inside a card.
-const FEET := Vector2(97, 128)
+const FEET := Vector2(97, 132)
 const HERO_SCALE := 1.4
 const ROLES: Array[String] = ["LEADS", "COMES ALONG"]
 
@@ -29,6 +29,7 @@ var slot := 0
 var _sprites: Array[AnimatedSprite2D] = []
 var _notice := ""
 var _wait := 0.0
+var _using_pad := false
 
 
 func _ready() -> void:
@@ -137,48 +138,82 @@ func _show_heroes() -> void:
 			_sprites[i].play(&"idle")
 
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
+		_using_pad = true
+	elif event is InputEventKey:
+		_using_pad = false
+
+
+## Drawn like the pause menu (scripts/ui/equip_menu.gd): its frame, a steel tab
+## for the title, item-cell cards with the orange corners on the chosen one, and
+## button prompts along the bottom.
 func _draw() -> void:
 	if not is_open:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.015, 0.04, 0.72))
-	if not UiKit.nine(self, "ui_menu", "menu_frame", PANEL.grow(6), 16):
-		draw_rect(PANEL, Color(0.045, 0.035, 0.075, 0.97))
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.01, 0.05, 0.7))
+	if not nine("menu_frame", PANEL, 16):
+		draw_rect(PANEL, Color(0.07, 0.06, 0.12, 0.97))
 		draw_rect(PANEL, Color(0.36, 0.27, 0.3), false, 1.0)
-		draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), GOLD)
-	heading(PANEL.position + Vector2(12, 21), "Who goes to %s?" % place, GOLD)
-	text(PANEL.position + Vector2(12, 36), "First time through: %s leads, you pick who comes along." % Party.get_hero(Party.STORY_LEAD).display_name \
+	var x := PANEL.position.x + 12
+	var top := PANEL.position.y + 5
+	var title_text := "WHO GOES?"
+	var tab := Rect2(x, top, DISPLAY_FONT.get_string_size(title_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 20, 20)
+	var plated := plate("tab_on", tab)
+	draw_string(DISPLAY_FONT, Vector2(tab.position.x, top + 13), title_text, HORIZONTAL_ALIGNMENT_CENTER, tab.size.x, 16, ON_TAB_TEXT if plated else GOLD)
+	text(Vector2(PANEL.position.x, top + 12), place.to_upper(), GOLD, PANEL.size.x - 14, HORIZONTAL_ALIGNMENT_RIGHT)
+	draw_rect(Rect2(PANEL.position.x + 1, top + 21, PANEL.size.x - 2, 1), LINE)
+	text(Vector2(PANEL.position.x + 12, top + 36), "First time through: %s leads, you pick who comes along." % Party.get_hero(Party.STORY_LEAD).display_name \
 		if locked(0) else "You've been here before. Take any two.", BODY)
 	for i in heroes.size():
 		_draw_card(i)
-	var foot := PANEL.end.y - 8.0
 	var line := _notice if _notice != "" else quest_line()
-	text(Vector2(PANEL.position.x + 12, foot - 18), line, GOLD)
-	text(Vector2(PANEL.position.x + 12, foot), "ARROWS / STICK choose      A / ENTER go      B / ESC back", DIM)
+	text(Vector2(PANEL.position.x + 12, PANEL.end.y - 26), line, GOLD)
+	x = PANEL.position.x + 12
+	# Keys on the left of each hint, or the one pad button.
+	for hint: Array in [[["pad_dpad_up", "pad_dpad_down"], ["key_up", "key_down"], "HERO"], [["pad_dpad_h"], ["key_left", "key_right"], "CARD"],
+			[["pad_a"], ["key_enter"], "GO"], [["pad_b"], ["key_esc"], "BACK"]]:
+		for art: String in hint[0] if _using_pad else hint[1]:
+			x = _glyph(art, Vector2(x, PANEL.end.y - 20)) + 1
+		x += 3
+		text(Vector2(x, PANEL.end.y - 9), hint[2], DIM)
+		x += text_width(hint[2]) + 14
 
 
 func _draw_card(i: int) -> void:
 	var hero := Party.get_hero(heroes[i])
 	var rect := card(i)
 	var on := i == slot
-	if UiKit.nine(self, "ui_menu", "detail_panel", rect, 6, hero.accent.lightened(0.35) if on else Color(0.6, 0.6, 0.68)):
-		if on:
-			draw_rect(rect.grow(-3), Color(hero.accent, 0.1))
-	else:
+	if not nine("item_cell_selected" if on else "item_cell", rect, 10 if on else 6):
 		draw_rect(rect, Color(hero.accent, 0.1 if on else 0.04))
 		draw_rect(rect, Color(hero.accent, 0.95) if on else LINE, false, 1.0)
-	text(rect.position + Vector2(8, 14), ROLES[i], hero.accent if on else DIM)
+	var role := Rect2(rect.position + Vector2(8, 7), Vector2(CARD.x - 16, 14))
+	var plated := plate("subtab_on" if on else "subtab_off", role)
+	var ink := (ON_TAB_TEXT if plated else hero.accent) if on else DIM
+	text(role.position + Vector2(0, 10), ROLES[i], ink, role.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	if locked(i):
-		text(rect.position + Vector2(0, 14), "LOCKED", FAINT, CARD.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
-	draw_rect(Rect2(rect.position + Vector2(24, FEET.y), Vector2(CARD.x - 48, 1)), Color(hero.accent, 0.5))
+		text(role.position + Vector2(0, 10), "LOCKED  ", ink if on else FAINT, role.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
+	var stage := Rect2(rect.position + Vector2(8, 25), Vector2(CARD.x - 16, FEET.y - 25 + 8))
+	box(stage)
+	draw_rect(Rect2(stage.position.x + 1, stage.end.y - 9, stage.size.x - 2, 7), Color(hero.accent, 0.18))
 	if on:
-		var x := rect.position.x + CARD.x - 14.0
+		var ax := stage.end.x - 12.0
 		for way: float in [-1.0, 1.0]:  # up and down arrows: there's more to see
-			var y := rect.position.y + 74.0 + way * 9.0
-			var arrow := UiKit.piece("ui_menu", "scroll_up" if way < 0.0 else "scroll_down")
+			var y := stage.position.y + stage.size.y / 2.0 + way * 12.0
+			var arrow := menu_piece("scroll_up" if way < 0.0 else "scroll_down")
 			if arrow:
-				draw_texture(arrow, Vector2(x - arrow.get_width() / 2.0, y - arrow.get_height() / 2.0 + way * 3.0), hero.accent.lightened(0.3))
+				draw_texture(arrow, Vector2(ax - arrow.get_width() / 2.0, y - arrow.get_height() / 2.0))
 			else:
-				draw_colored_polygon(PackedVector2Array([Vector2(x - 5, y), Vector2(x + 5, y), Vector2(x, y + way * 6.0)]), hero.accent)
-	heading(rect.position + Vector2(8, 148), hero.display_name, hero.accent)
-	text(rect.position + Vector2(0, 147), "LV %d    HP %d" % [Party.get_level(hero.id), Party.max_hp_of(hero.id)], BODY, CARD.x - 8, HORIZONTAL_ALIGNMENT_RIGHT)
-	paragraph(hero.field_note, rect.position + Vector2(8, 164), CARD.x - 16, DIM)
+				draw_colored_polygon(PackedVector2Array([Vector2(ax - 5, y), Vector2(ax + 5, y), Vector2(ax, y + way * 6.0)]), hero.accent)
+	heading(rect.position + Vector2(10, 160), hero.display_name.to_upper(), hero.accent)
+	text(rect.position + Vector2(0, 158), "LV %d    HP %d" % [Party.get_level(hero.id), Party.max_hp_of(hero.id)], Color.WHITE if on else BODY, CARD.x - 10, HORIZONTAL_ALIGNMENT_RIGHT)
+	paragraph(hero.field_note, rect.position + Vector2(10, 174), CARD.x - 20, BODY if on else DIM)
+
+
+## A button prompt for the device in use, as the pause menu draws them. Returns the x where it ends.
+func _glyph(piece_name: String, at: Vector2) -> float:
+	var art := picture("res://assets/ui/ui_glyphs/%s.png" % piece_name)
+	if art == null:
+		return at.x
+	draw_texture(art, at)
+	return at.x + art.get_width()
