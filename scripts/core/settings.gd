@@ -13,6 +13,7 @@ const STEPS := 10
 var fullscreen := false
 var music_volume := 8  ## 0..STEPS
 var sfx_volume := 8  ## 0..STEPS
+var hints := true  ## the tutorial's button prompts (LessonGuide)
 var minimap := true  ## the small map in the HUD; the ward map turns it on and off
 ## For testing: every ward is open, whatever the story says, and the pause menu
 ## always offers the bunker. Only in the editor and debug builds, never in a
@@ -36,6 +37,7 @@ func load_settings() -> void:
 		return
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
 	minimap = cfg.get_value("game", "minimap", minimap)
+	hints = cfg.get_value("game", "hints", hints)
 	music_volume = clampi(cfg.get_value("audio", "music", music_volume), 0, STEPS)
 	all_wards_open = OS.is_debug_build() and cfg.get_value("testing", "all_wards_open", all_wards_open)
 	sfx_volume = clampi(cfg.get_value("audio", "sfx", sfx_volume), 0, STEPS)
@@ -45,6 +47,7 @@ func save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("video", "fullscreen", fullscreen)
 	cfg.set_value("game", "minimap", minimap)
+	cfg.set_value("game", "hints", hints)
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("audio", "sfx", sfx_volume)
 	if OS.is_debug_build():

@@ -207,7 +207,7 @@ The rows become `centre_crowd_01` to `centre_crowd_12`, in order. The school stu
 Robb painted all four on 23 December 2026. They are `screens_sheet.png`, `shopfronts_sheet.png`, `props_sheet.png` and `gardens_sheet.png` in `art_source/tilesets/centre/`, and `tools/slice_centre_props.py` cuts them up. What it changes on the way:
 
 - The words on the screens are added by the script, in the game's own fonts.
-- Voss's hair is darkened to charcoal streaked with silver, to match his portrait in `references/lodestone-beacon/games/portraits/voss.png`.
+- Voss's two screens are now made by `tools/make_voss_screens.py` from the finished character sheet (`references/characters/voss.png`). Painted versions: [voss_screens_prompt.md](voss_screens_prompt.md).
 - The ground line under the shopfronts is cut off, and so is the red brick behind the posters.
 - The clinic doors are saved twice: `clinic_doors`, and `glass_doors` without the crosses, for the arcade and the gardens.
 - The reception desk is one end of the painted desk and its mirror image, without the room behind it.

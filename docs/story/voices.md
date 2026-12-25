@@ -86,6 +86,10 @@ anybody in her quest**, and Renji says less than usual.
 - **Dr. Shirane**: means well. Hospital voice, calls people "the bed by the window".
 - **Glass Choir**: speaks in calls and answers, always offering to take something off you.
 - **Archon screens and staff**: friendly notices. Nothing is ever anybody's fault.
+- **Newsreader and conductor** (the intro): pleasant and practical. Trains, weather, blinds. The
+  Hollowing comes in between, in the same voice.
+- **Shopper and office worker** (the intro): kind people who don't ask. They say the worrying thing
+  by accident and then change the subject to food.
 
 ## People in the wards
 

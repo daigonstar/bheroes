@@ -88,6 +88,7 @@ pitch a little, which helps too.
 | `bell_toll` | a Glass Choir bell, somewhere ahead |
 | `overcharge` | the Escort Sergeant overcharges |
 | `comm` / `talk` | somebody speaks on the radio; a dialogue box opens |
+| `static` / `phone_ring` | a bad line between two shots of a film; a telephone nobody picks up |
 | `ui_move` / `ui_accept` / `ui_back` | moving, choosing and going back in menus |
 | `menu_open` / `menu_close` | opening and closing the equipment menu |
 | `equip` | equipping an item |

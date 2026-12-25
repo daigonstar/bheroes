@@ -37,11 +37,11 @@ const DIM := Color(0.45, 0.42, 0.55)
 
 const MENU := [&"new_game", &"continue", &"options", &"quit"]
 const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
-const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"hints": "Tutorial hints", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
 
 ## The rows on the Options screen. "All wards" is for testing, so a released
 ## game doesn't have it.
-var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"back"]
+var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"hints", &"back"]
 
 ## The save slot screen: one card per slot.
 const SLOT_CARD: Texture2D = preload("res://assets/ui/ui_shop_save/save_card.png")
@@ -317,6 +317,8 @@ func change_option(item: StringName, step: int, wrap := false) -> void:
 			Settings.fullscreen = not Settings.fullscreen
 		&"all_wards":
 			Settings.all_wards_open = not Settings.all_wards_open
+		&"hints":
+			Settings.hints = not Settings.hints
 		&"music":
 			Settings.music_volume = _step_volume(Settings.music_volume, step, wrap)
 		&"sfx":
@@ -613,6 +615,8 @@ func _draw_options(top_center: Vector2) -> void:
 			match item:
 				&"fullscreen":
 					_switch(Vector2(value_x, y), Settings.fullscreen, col)
+				&"hints":
+					_switch(Vector2(value_x, y), Settings.hints, col)
 				&"all_wards":
 					_switch(Vector2(value_x, y), Settings.all_wards_open, col)
 				&"music":
