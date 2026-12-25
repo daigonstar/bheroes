@@ -11,8 +11,8 @@ shows at once. The props are drawn four times as fine as a wall. After changing
 the size of a prop, run the Blender builds that use it again: build_dock19.py and
 the four build_dock19_*.py.
 
-This replaces the pictures from make_dock19_textures.py. Only the sky and the
-flames still come from there.
+This replaces the pictures from make_dock19_textures.py. Only the flames
+still come from there; the sky is cut by slice_skies.py.
 """
 import json
 

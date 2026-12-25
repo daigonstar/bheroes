@@ -1,12 +1,12 @@
-# Environment art still to make
+# Environment art
 
-Every place in the game that used a stand-in, in 16 pictures. **1 to 11 are painted and in the game since 25 December 2026. Left: 12 to 16.** The rest of Cinder Ward and Ward-7, the flooded metro, the city centre and the bunker are painted already.
+Every place in the game that used a stand-in, in 16 pictures. **All 16 are painted and in the game since 25 December 2026.** The prompts stay here for when one needs doing again. The rest of Cinder Ward and Ward-7, the flooded metro, the city centre and the bunker are painted already.
 
 The people of the side missions are in [hero_missions_art_prompts.md](hero_missions_art_prompts.md).
 
 ## How to run them
 
-1. Left to do: the three skies (12, 13, 14) and the two city map sheets (15, 16), in any order.
+1. Pick the picture you want to do again. Each one stands on its own.
 2. The prompts are written for Nano Banana 2.1. Set the size to 2K and the shape to 16:9, or 21:9 for the three skies. Attach the files named above each prompt **in that order**, because the prompt calls them the first, second and third picture. They are in the `attach` folder of the zip. Then paste the whole block.
 3. Check that nothing touches its neighbour, and that every piece is there and in the right order. The order is how the game knows what each piece is. If one piece is missing or wrong, ask for that alone in the same chat: "Keep everything exactly as it is, and only change ..."
 4. Banana 2.1 can't make a see-through background, so these ask for flat magenta or bright green instead. Leave that colour in and don't cut anything out yourself.
@@ -44,16 +44,16 @@ The people of the side missions are in [hero_missions_art_prompts.md](hero_missi
 
 | # | Picture | Save as | |
 |---|---|---|---|
-| 12 | Dock 19: the sky | `dock19_sky.png`  |
-| 13 | Ward-7: the sky | `ward7_sky.png`  |
-| 14 | Cinder Ward: the sky | `cinder_sky.png`  |
+| 12 | Dock 19: the sky | `dock19_sky.png`  done |
+| 13 | Ward-7: the sky | `ward7_sky.png`  done |
+| 14 | Cinder Ward: the sky | `cinder_sky.png`  done |
 
 **The city map**
 
 | # | Picture | Save as | |
 |---|---|---|---|
-| 15 | City map: a picture of every ward | `map_wards.png`  |
-| 16 | City map: markers | `map_icons.png`  |
+| 15 | City map: a picture of every ward | `map_wards.png`  done |
+| 16 | City map: markers | `map_icons.png`  done |
 
 Left out on purpose: the word signs in the city centre and the fire at Dock 19. Code draws those so the spelling and the movement stay right.
 

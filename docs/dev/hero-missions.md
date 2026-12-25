@@ -59,7 +59,7 @@ Robb painted the walls, floors, furniture and backgrounds of all three missions.
 
 White and cream things turn into plain white under a strong lamp. Give them a darker `col` rather than turning the lamp down.
 
-Dock 19's sheets are cut by `tools/slice_dock19.py`, and the alleys' by `tools/slice_alleys.py`.
+Dock 19's sheets are cut by `tools/slice_dock19.py`, the alleys' by `tools/slice_alleys.py`, and the three skies by `tools/slice_skies.py`.
 
 ## Thirty-Two
 

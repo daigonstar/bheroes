@@ -3,8 +3,8 @@
 the quarantine sheds, the lighthouse, signs, the smoky sky, and the fire.
 
 These are hand-coded pixel textures so the stage has its own look today. Robb
-has painted everything but the sky and the fire since (tools/slice_dock19.py), so
-this only draws those two now. --all draws the old ones over the painted ones.
+has painted everything but the fire since (tools/slice_dock19.py and slice_skies.py),
+so this only draws the fire now. --all draws the old ones over the painted ones.
 
     python3 tools/make_dock19_textures.py      (needs Pillow and numpy)
 
@@ -479,8 +479,8 @@ def flames():
 def main():
     w7.OUT = OUT
     OUT.mkdir(parents=True, exist_ok=True)
-    if "--all" not in sys.argv:  # Robb painted the rest: tools/slice_dock19.py
-        sky(); flames()
+    if "--all" not in sys.argv:  # Robb painted the rest: tools/slice_dock19.py, slice_skies.py
+        flames()
         return
     w7.PIECES.clear()
     quay_slab(); quay_face(); water(); timber(); loft_front(); deck_plate(); shed_wall(); shed_floor()

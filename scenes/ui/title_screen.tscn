@@ -47,6 +47,7 @@ ambient_light_energy = 0.9
 fog_enabled = true
 fog_light_color = Color(0.1, 0.085, 0.16, 1)
 fog_density = 0.012
+fog_sky_affect = 0.25
 
 [node name="TitleScreen" type="Node2D"]
 script = ExtResource("1_title")
