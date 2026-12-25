@@ -30,6 +30,8 @@ What it does, per source sheet:
      trusts that instead of measuring the torso, which wobbles as arms swing.
      tools/build_run_cycles.py makes sheets like that. "speed" beside it is how
      fast the feet move, in game pixels a second; the game keeps them in step.
+  8. "order": [0, 2, 3, 2] on an animation plays its drawn frames in that order,
+     counting from 0. Leave one out if it jumps, or use one twice.
 
 A drawn sheet can need a little help. A sheet in the manifest may also say, with
 positions in the pixels of the drawn picture (the picture itself stays as it was
@@ -624,6 +626,8 @@ def pack(manifest, args):
                         problems.append(f"{spec['name']} frame {len(cells)}: {lost} px clipped by the cell")
                     cells.append(cell)
                 i += spec["frames"]
+                if "order" in spec:
+                    cells = [cells[k].copy() for k in spec["order"]]
                 if anims and anims[-1][0] == spec["name"]:
                     anims[-1][2].extend(cells)
                 else:
