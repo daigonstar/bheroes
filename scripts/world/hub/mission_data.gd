@@ -14,11 +14,24 @@ const DIR := "res://data/missions"
 ## Heroes who turn up in the middle of this mission's story. The first time
 ## through they can't also be picked for it at the city map.
 @export var arrivals: Array[StringName] = []
+## Ordinary enemies in this mission's stage do this many times their written damage.
+## Heroes level up and find armour, so later missions need more. Bosses have their own Power.
+@export_range(0.5, 5.0, 0.05) var enemy_power := 1.0
 
 
 static func find(mission_id: StringName) -> MissionData:
 	for m in all():
 		if m.id == mission_id:
+			return m
+	return null
+
+
+## The mission played in this scene, or null.
+static func for_scene(path: String) -> MissionData:
+	if path == "":
+		return null
+	for m in all():
+		if m.scene == path:
 			return m
 	return null
 

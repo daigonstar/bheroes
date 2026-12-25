@@ -204,6 +204,16 @@ Exported fields set per instance in the level: `passive` (training dummy),
 `drop_item`, `xp_reward`. On defeat it emits `defeated`, drops its item and
 calls `Party.gain_xp`.
 
+**How much a hit hurts.** The move's damage, times the mission's `enemy_power`
+(`data/missions/*.tres`: the one number to turn to make a whole ward's ordinary
+enemies hit harder or softer), minus the hero's defence. Armour can never take
+away more than 40% of a hit (`ARMOUR_LIMIT` in `hero_controller.gd`). Bosses
+ignore `enemy_power` and use their own `power`.
+
+**Coming back.** Beaten enemies stay down until the ward is entered again. Only
+an enemy given a `respawn_time` of 0 or more gets up, like the practice trooper
+in the test room.
+
 This is the area most likely to change soon; see the note in the
 [README](README.md#whats-still-moving).
 

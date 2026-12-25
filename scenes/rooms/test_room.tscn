@@ -96,6 +96,7 @@ horizontal_alignment = 1
 
 [node name="Trooper" parent="." instance=ExtResource("5_trooper")]
 position = Vector2(1060, 320)
+respawn_time = 3.0
 drop_item = &"kindred_ring"
 
 [node name="Stormfang" parent="." instance=ExtResource("8_pickup")]

@@ -85,6 +85,7 @@ var _aegis_glow := 0.0
 var _hit_this_move: Array = []
 var _spawn := Vector2.ZERO
 var _debug_rect := Rect2()
+var _ward_power := -1.0  ## looked up on the first hit
 
 @onready var visual: Node2D = $Visual
 @onready var sprite: AnimatedSprite2D = $Visual/Sprite
@@ -519,6 +520,21 @@ func _play(anim: StringName, restart := false) -> void:
 		sprite.play(a)
 		if restart:
 			sprite.frame = 0
+
+
+## How many times its written damage this enemy's hits do here: the Enemy Power
+## of the mission whose stage it stands in (data/missions/). Bosses set their own.
+func ward_power() -> float:
+	if _ward_power < 0.0:
+		_ward_power = 1.0
+		var node := get_parent()
+		while node:
+			var mission := MissionData.for_scene(node.scene_file_path)
+			if mission:
+				_ward_power = mission.enemy_power
+				break
+			node = node.get_parent()
+	return _ward_power
 
 
 ## How tall the enemy stands, for effects and the Aegis drawing.

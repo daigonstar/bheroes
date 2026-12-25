@@ -10,3 +10,4 @@ place = "Dock 19, from the harbour gate to the barge"
 briefing = "A Syndicate barge is loading at Dock 19. Get its manifest, in one piece."
 scene = "res://scenes/levels/dock19.tscn"
 order = 40
+enemy_power = 1.75
