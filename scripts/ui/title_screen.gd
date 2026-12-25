@@ -446,8 +446,10 @@ func _draw_ui() -> void:
 		_draw_footer()
 		return
 	_draw_logo(Vector2(320, 92))
-	if state == State.MENU or state == State.OPTIONS:
+	if state == State.MENU:
 		_draw_band(206, 104)
+	elif state == State.OPTIONS:
+		_draw_band(190, options.size() * 16.0 + 10.0)
 	match state:
 		State.PRESS_START:
 			if fmod(state_time, 1.1) < 0.75:
@@ -455,7 +457,7 @@ func _draw_ui() -> void:
 		State.MENU:
 			_draw_list(MENU, MENU_TEXT, cursor, Vector2(320, 228))
 		State.OPTIONS:
-			_draw_options(Vector2(320, 220))
+			_draw_options(Vector2(320, 204))
 	_draw_footer()
 
 
