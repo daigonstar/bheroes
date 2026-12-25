@@ -117,10 +117,12 @@ func play(skip := false) -> void:
 	_level.camera.limit_right = limits[1]
 	_level.camera.snap_to_target()
 	_level.hold_light(ambient)
+	_back()
 	if music != &"":
 		Music.play(_level.side_area.music if _level.side_area and _level.side_area.music != &"" else _level.zone_music, 1.5)
 	await fade(0.0, 0.3 if _skip else 1.2)
 	await say(after_sakura if sakura and not after_sakura.is_empty() else after)
+	_done()
 	_set_bars(false)
 	hero.input = held
 	menu.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -135,6 +137,16 @@ func play(skip := false) -> void:
 ## What happens in the memory. Fill this in: add actors to the stage with
 ## actor(), then say(), wait() and fade() between the moves.
 func _play_out() -> void:
+	pass
+
+
+## Back where the hero stands, with the picture still black: put anyone on stage
+## who should be there for the After lines. _done() is when those are over.
+func _back() -> void:
+	pass
+
+
+func _done() -> void:
 	pass
 
 

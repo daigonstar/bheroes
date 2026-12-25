@@ -240,6 +240,14 @@ func _process(delta: float) -> void:
 	ambient.color = ambient.color.lerp(_ambient_target, minf(1.0, delta * 2.5))
 
 
+## No area name after all, when a scene takes over just as the hero gets there.
+## Call it every frame for as long as it should stay away.
+func hide_area_title() -> void:
+	_toast_time = 0.0
+	for part: Control in [zone_title, zone_sub, area_banner]:
+		part.modulate.a = 0.0
+
+
 func _find_boss() -> StageBoss:
 	for child in get_children():
 		if child is StageBoss:

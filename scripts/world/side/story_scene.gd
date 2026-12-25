@@ -15,6 +15,7 @@ extends Node2D
 ##   @drop NAME x [y]         @leap NAME x y seconds  @gone NAME
 ##   @fly NAME x y seconds    @clear distance (enemies that near are out of sight until the end)
 ##   @camera x y seconds      @camera hero            @fade out / in seconds
+##   @follow NAME (the camera goes along with them until the next @camera)
 ##   @hero x [left]           @hide hero              @wait seconds
 ##   @cue name (tells the fight or place that plays the scene)
 ##   @film name   a StoryFilm: shots of places far away (scenes/story/<name>.tscn)
@@ -92,6 +93,9 @@ var _cast := {}
 ## What the camera follows during the scene, while it isn't the hero.
 var _focus: Node2D
 var _camera: GameCamera
+## Who the camera goes along with (@follow), and how far from them it looks.
+var _follow: Node2D
+var _follow_from := Vector2.ZERO
 var _look_ahead := 0.0
 var _hud: CanvasItem
 var _speaker := ""
@@ -129,6 +133,8 @@ func _physics_process(_delta: float) -> void:
 func _process(_delta: float) -> void:
 	if playing and Input.is_action_just_pressed(&"pause"):
 		skipped = true
+	if _focus and is_instance_valid(_follow):
+		_focus.position = _follow.position + _follow_from
 
 
 ## Whether there is still something to show.
@@ -333,6 +339,13 @@ func _direct(entry: String) -> void:
 				_camera_back()
 			else:
 				await _join(_pan.bind(Vector2(_num(w, 1), _num(w, 2)), _num(w, 3)), meanwhile)
+		"follow":
+			_follow = _cast.get(who) as Node2D
+			if _follow and _focus == null:
+				await _pan(_follow.position - global_position, 0.0)
+				_follow = _cast.get(who) as Node2D
+			if _follow:
+				_follow_from = _focus.position - _follow.position
 		"fade":
 			await _join(_fade.bind(1.0 if who == "out" else 0.0, _num(w, 2, 0.5)), meanwhile)
 		"hide":
@@ -571,6 +584,7 @@ func _move(what: Node2D, to: Vector2, seconds: float, easing := -1) -> void:
 
 ## The camera leaves the hero for a place. 0 seconds is a cut.
 func _pan(to: Vector2, seconds: float) -> void:
+	_follow = null
 	_camera = get_tree().get_first_node_in_group(&"game_camera") as GameCamera
 	if _camera == null:
 		return
@@ -591,6 +605,7 @@ func _pan(to: Vector2, seconds: float) -> void:
 
 
 func _camera_back() -> void:
+	_follow = null
 	if _focus == null:
 		return
 	_focus.queue_free()

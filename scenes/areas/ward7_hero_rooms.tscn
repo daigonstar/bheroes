@@ -88,7 +88,7 @@ inside_building = true
 [node name="RackLook" type="Area2D" parent="Stage/Quests"]
 position = Vector2(230, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("VOLT: Reflex ware. Serial numbers removed, not very well.", "KURO: I can read them.", "VOLT: Do you want to?", "!thirty_two KURO: No.", "?thirty_two KURO: Yes. Out loud, if you will stay while I do it.", "?thirty_two VOLT: I will stay.")
+lines = PackedStringArray("VOLT: Reflex ware. Serial numbers removed, not very well.", "KURO: I can read them.", "VOLT: Do you want to?", "!thirty_two KURO: No.", "?thirty_two KURO: Yes. ...Not out loud.", "?thirty_two VOLT: I will stay.")
 prompt = "THE WORKBENCH"
 
 [node name="RackShard" type="Area2D" parent="Stage/Keepsakes"]

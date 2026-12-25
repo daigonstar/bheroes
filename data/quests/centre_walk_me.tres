@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("2")
-text = "Walk Chiyo across the crossing to the bench outside the clinic"
+text = "Sit with Chiyo on the bench outside the clinic"
 needs = Array[StringName]([&"centre_chiyo_bench"])
 
 [sub_resource type="Resource" id="step_2"]

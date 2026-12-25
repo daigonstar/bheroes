@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3]
+[gd_scene load_steps=61 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/story/astrella_glad.tscn" id="astrella_glad"]
 [ext_resource type="Script" path="res://scripts/world/centre/city_centre.gd" id="level"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
 [ext_resource type="Script" path="res://scripts/world/centre/chiyo_walk.gd" id="chiyo"]
 [ext_resource type="Script" path="res://scripts/world/centre/chiyo_memory.gd" id="memory"]
+[ext_resource type="Script" path="res://scripts/world/centre/chiyo_meeting.gd" id="meeting"]
 [ext_resource type="Script" path="res://scripts/world/centre/bench_ticket.gd" id="ticket"]
 [ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
 [ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
@@ -834,11 +835,21 @@ position = Vector2(11330, 0)
 script = ExtResource("beat")
 lines = PackedStringArray("SAKURA: This is the room he talks from. It's tiny. He looks like he's got a whole office, and it's one wall.", "RENJI: Camera works, though. We can use that.")
 
+[node name="ChiyoMeets" type="Node2D" parent="Stage/Story"]
+position = Vector2(1600, 0)
+script = ExtResource("meeting")
+chiyo = NodePath("../../Quests/Chiyo")
+memory = NodePath("../../Quests/ChiyoMemory")
+mark_id = &"centre_chiyo_walked"
+lines = PackedStringArray("SAKURA: Wait. I know that walk.", "@fade out 0.4", "@hide hero", "@clear 900", "@cue meet", "@cast RENJI renji 90", "@cast SAKURA sakura 140", "@cast CHIYO centre_chiyo 200", "@camera 210 -20 0", "@walk+ CHIYO 270 40", "@fade in 0.6", "@wait 1.2", "SAKURA: Chiyo?", "@wait 0.4", "@face CHIYO left", "@wait 0.5", "CHIYO: Oh. Look at you. You've grown into your hands, Miss Sakura.", "@walk SAKURA 216 80", "SAKURA: She looked after me. When I was small.", "CHIYO: I've an appointment, at the clinic. It's only the crossing, but there are so many lights.", "CHIYO: Would you walk with me? You might do your coat up first.", "SAKURA: Of course I will. I'll walk you right to the door.", "@cue quest", "@wait 0.4", "@follow CHIYO", "@walk+ RENJI 420 66", "@walk+ SAKURA 510 70", "@walk+ CHIYO 560 66", "SAKURA: Are you still at the house?", "CHIYO: Not for years, miss. My hands got slow. I've a room by the station. It has a... it has a...", "@face SAKURA right", "CHIYO: The glass. It looks at a tree.", "@wait 0.6", "SAKURA: A window.", "@wait 0.8", "@fade out 0.6", "@cast RENJI renji 720", "@cast SAKURA sakura 800", "@cast CHIYO centre_chiyo 850", "@camera 900 -20 0", "@follow CHIYO", "@walk+ RENJI 1950 66", "@walk+ SAKURA 2040 66", "@walk+ CHIYO 2090 66", "@fade in 0.6", "VOSS: Nobody should have to wait alone for news. If you are worried, come and see us. That is what we are for.", "CHIYO: He says that every evening. I've put a little in for him, each month. He always says thank you.", "@wait 1.0", "CHIYO: Do your friends see that you eat?", "RENJI: We try to.", "CHIYO: She won't say when she's hungry. You put it down in front of her, and then you look the other way.", "@wait 0.8", "@fade out 0.6", "@cast RENJI renji 2300", "@cast SAKURA sakura 2390", "@cast CHIYO centre_chiyo 2440", "@camera 2500 -20 0", "@follow CHIYO", "@walk+ RENJI 2950 66", "@walk+ SAKURA 3030 66", "@walk+ CHIYO 3090 66", "@fade in 0.6", "SAKURA: Chiyo, we saw the people they bring in at the back. They weren't getting better.", "CHIYO: They came too late, poor things. The young man explained it to me. That's why I'm going early.", "RENJI: Sakura.", "SAKURA: I know. I know.", "@wait 1.6", "CHIYO: Let me sit a moment, miss. These knees.", "@face CHIYO left", "@act CHIYO sit", "@wait 1.0", "CHIYO: You still tuck your thumb in when you're worried.", "SAKURA: You used to say that.", "@wait 0.8", "@fade out 0.9", "@cue bench", "@hero 2990")
+freeze = true
+after_clear = true
+
 [node name="WaveTalk" type="Node2D" parent="Stage/Story"]
-position = Vector2(3120, 0)
+position = Vector2(7800, -600)
 script = ExtResource("beat")
 y_range = 120
-lines = PackedStringArray("KURO (COMM): I am on a roof. A small child has waved at me.", "SAKURA: Did you wave back?", "!thirty_two KURO (COMM): ...It would have been suspicious not to.", "?thirty_two KURO (COMM): Yes. Twice.")
+lines = PackedStringArray("KURO (COMM): I am on a roof. A small child has waved at me.", "SAKURA: Did you wave back?", "!thirty_two KURO (COMM): ...It would have been suspicious not to.", "?thirty_two KURO (COMM): ...Once. It was a small wave.")
 
 [node name="RoofIgnis" type="Node2D" parent="Stage/Story"]
 position = Vector2(7060, -560)
@@ -852,7 +863,7 @@ position = Vector2(8240, -600)
 script = ExtResource("scene")
 mark_id = &"centre_roof_astrella"
 freeze = true
-lines = PackedStringArray("@clear 700", "@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -50", "@cast KURO kuro -102", "@camera 40 -30 0.8", "@cast ASTRELLA astrella 170 -260 idle left", "@sound heal", "@fly ASTRELLA 170 -6 2.4", "@act ASTRELLA idle", "SAKURA: How do you even get up here? Do you take the stairs?", "ASTRELLA: No.", "ASTRELLA: Everyone here is looking up at a man on a wall. Nobody has looked at the sky in three years.", "ASTRELLA: Under this roof there is a room full of people. You will not be able to carry them all out tonight.", "RENJI: We'll see.", "ASTRELLA: Yes. You will.", "@wait 0.8", "!thirty_two ASTRELLA: Kuro.", "!thirty_two KURO: No.", "!thirty_two ASTRELLA: I have not asked you anything.", "!thirty_two KURO: You were about to.", "!thirty_two ASTRELLA: I was about to say that you listen for something, every night. I hope that you go and find it. It hurts me to watch you wait.", "!thirty_two @wait 1.4", "!thirty_two KURO: Nobody is watching the street. I will watch the street.", "!thirty_two @gone KURO", "!thirty_two @wait 0.8", "!thirty_two SAKURA: He does that every time. She's nice to him and he just goes.", "!thirty_two ASTRELLA: It is all right. I have waited for slower things than him.", "!thirty_two ASTRELLA: If he ever stops to listen, on the roofs of Ward-7, be with him.", "!thirty_two RENJI: We will.", "?thirty_two @walk KURO 70 70", "?thirty_two !astrella_kuro_glad KURO: I am not going to watch the street. I have finished with that. I went and found what I was listening for.", "?thirty_two !astrella_kuro_glad ASTRELLA: I can see that you did. You are standing up straight.", "?thirty_two KURO: What is that one called? The small one, over the wall.", "?thirty_two ASTRELLA: It has no name. Nobody has looked at it for long enough.", "?thirty_two @wait 0.8", "?thirty_two KURO: My sister was called Suzu.", "?thirty_two @wait 1.2", "?thirty_two ASTRELLA: ...Then so is that. I will remember it for as long as there is a sky.", "?thirty_two @wait 1.4", "?thirty_two SAKURA: Kuro? Are you crying?", "?thirty_two KURO: Yes.", "?thirty_two SAKURA: Okay. Can I stand here?", "?thirty_two KURO: You may.", "?thirty_two @walk SAKURA 26 60", "?thirty_two @wait 1.6", "?thirty_two ASTRELLA: I am so glad that you stayed, Kuro.", "?thirty_two @mark astrella_kuro_glad", "@wait 0.6", "@sound heal", "@fly ASTRELLA 170 -320 1.4", "@hero 0", "@camera hero")
+lines = PackedStringArray("@clear 700", "@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -50", "@cast KURO kuro -102", "@camera 40 -30 0.8", "@cast ASTRELLA astrella 170 -260 idle left", "@sound heal", "@fly ASTRELLA 170 -6 2.4", "@act ASTRELLA idle", "SAKURA: How do you even get up here? Do you take the stairs?", "ASTRELLA: No.", "ASTRELLA: Everyone here is looking up at a man on a wall. Nobody has looked at the sky in three years.", "ASTRELLA: Under this roof there is a room full of people. You will not be able to carry them all out tonight.", "RENJI: We'll see.", "ASTRELLA: Yes. You will.", "@wait 0.8", "!thirty_two ASTRELLA: Kuro.", "!thirty_two KURO: No.", "!thirty_two ASTRELLA: I have not asked you anything.", "!thirty_two KURO: You were about to.", "!thirty_two ASTRELLA: I was about to say that you listen for something, every night. I hope that you go and find it. It hurts me to watch you wait.", "!thirty_two @wait 1.4", "!thirty_two KURO: Nobody is watching the street. I will watch the street.", "!thirty_two @gone KURO", "!thirty_two @wait 0.8", "!thirty_two SAKURA: He does that every time. She's nice to him and he just goes.", "!thirty_two ASTRELLA: It is all right. I have waited for slower things than him.", "!thirty_two ASTRELLA: If he ever stops to listen, on the roofs of Ward-7, be with him.", "!thirty_two RENJI: We will.", "?thirty_two @walk KURO 70 70", "?thirty_two !astrella_kuro_glad KURO: I am not going to watch the street tonight.", "?thirty_two !astrella_kuro_glad ASTRELLA: No. You found what you were listening for. You are standing up straight.", "?thirty_two KURO: What is that one called? The small one, over the wall.", "?thirty_two ASTRELLA: It has no name. Nobody has looked at it for long enough.", "?thirty_two @wait 0.8", "?thirty_two KURO: My sister was called Suzu.", "?thirty_two @wait 1.2", "?thirty_two ASTRELLA: ...Then so is that. I will remember it for as long as there is a sky.", "?thirty_two @wait 1.4", "?thirty_two SAKURA: Kuro? Are you crying?", "?thirty_two KURO: It is cold up here.", "?thirty_two SAKURA: Okay. Can I stand here?", "?thirty_two KURO: ...You may.", "?thirty_two @walk SAKURA 26 60", "?thirty_two @wait 1.6", "?thirty_two ASTRELLA: I am so glad that you stayed, Kuro.", "?thirty_two @mark astrella_kuro_glad", "@wait 0.6", "@sound heal", "@fly ASTRELLA 170 -320 1.4", "@hero 0", "@camera hero")
 
 [node name="BackDry" type="Node2D" parent="Stage/Story"]
 position = Vector2(1330, 0)
@@ -885,7 +896,7 @@ lines = PackedStringArray("SAKURA: They still haven't mended that hole in the ot
 position = Vector2(7400, -600)
 script = ExtResource("beat")
 return_visit = true
-lines = PackedStringArray("VOLT (COMM): They have doubled the patrol up here. I have decided to take it as a compliment.", "!thirty_two KURO (COMM): It is not a compliment. It is twice as many people.", "?thirty_two KURO (COMM): It is a compliment, Volt. It is also twice as many people. Be careful, please.")
+lines = PackedStringArray("VOLT (COMM): They have doubled the patrol up here. I have decided to take it as a compliment.", "!thirty_two KURO (COMM): It is not a compliment. It is twice as many people.", "?thirty_two KURO (COMM): It is twice as many people. I am on the next roof. That is all I am saying.")
 
 [node name="Quests" type="Node2D" parent="Stage"]
 
@@ -902,13 +913,6 @@ prompt = "ASK VOLT"
 position = Vector2(1760, 0)
 script = ExtResource("chiyo")
 quest_id = &"centre_walk_me"
-offer = PackedStringArray("SAKURA: Wait. I know that walk.", "SAKURA: Chiyo?", "CHIYO: Oh. Look at you. You've grown into your hands, Miss Sakura.", "SAKURA: She looked after me. When I was small.", "CHIYO: I've an appointment, at the clinic. It's only the crossing, but there are so many lights.", "CHIYO: Would you walk with me? You might do your coat up first.")
-remind = PackedStringArray()
-finish = PackedStringArray()
-after = PackedStringArray()
-first_stop = PackedStringArray("SAKURA: Are you still at the house?", "CHIYO: Not for years, miss. My hands got slow. I've a room by the station. It has a... it has a...", "CHIYO: The glass. It looks at a tree.", "SAKURA: A window.")
-second_stop = PackedStringArray("CHIYO: Do your friends see that you eat?", "RENJI: We try to.", "CHIYO: She won't say when she's hungry. You put it down in front of her, and then you look the other way.")
-third_stop = PackedStringArray("SAKURA: Chiyo, we saw the people they bring in at the back. They weren't getting better.", "CHIYO: They came too late, poor things. The young man explained it to me. That's why I'm going early.", "RENJI: Sakura.", "SAKURA: I know. I know.")
 
 [node name="ChiyoMemory" type="Area2D" parent="Stage/Quests"]
 position = Vector2(4650, 0)
@@ -920,7 +924,6 @@ place = NodePath("../../../GardenPlace")
 music = &"centre_chiyo"
 light = Color(0.98, 0.84, 0.8, 1)
 chiyo = NodePath("../Chiyo")
-before = PackedStringArray("CHIYO: Let me sit a moment, miss. These knees.", "CHIYO: You still tuck your thumb in when you're worried.", "SAKURA: You used to say that.")
 garden = PackedStringArray("CHIYO: There you are. Under the plum tree again.", "LITTLE SAKURA: I finished all of it. I'm only sitting down.", "CHIYO: Show me your hands.")
 tying = PackedStringArray("CHIYO: Hold still, now. Under, then over.")
 promise = PackedStringArray("CHIYO: When your grip slips, hold the cord. When you're frightened, hold the cord.", "LITTLE SAKURA: What if I lose it?", "CHIYO: Then you come home, and I tie you another.")

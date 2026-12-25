@@ -146,7 +146,9 @@ skips it.
 To make another memory for another place, write a script that extends
 `MemoryScene` (`scripts/world/side/memory_scene.gd`) and fill in `_play_out()`:
 put people on the stage with `actor()`, then `await say(lines)`,
-`await wait(seconds)` and `await fade(amount, seconds)`.
+`await wait(seconds)` and `await fade(amount, seconds)`. If somebody should stand
+with the hero for the lines afterwards, put them there in `_back()` and take
+them away in `_done()` (`chiyo_memory.gd` does this).
 
 **Keep these for later chapters:** what lies under the dojo, what happened to
 Takeda, and why Ignis left. The memory stops at the fire on purpose.

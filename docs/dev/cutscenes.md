@@ -84,6 +84,7 @@ down are plus, left and up are minus, and 40 is one metre.
 | `@gone KURO` | leaves in a puff of smoke |
 | `@hide hero` / `@hero 130` | the real hero disappears / comes back at x |
 | `@camera 240 0 4` / `@camera hero` | moves there in 4 seconds (0 is a cut) / goes back |
+| `@follow CHIYO` | the camera goes along with somebody until the next `@camera` |
 | `@fade out 0.5` / `@fade in 0.5` | to black and back |
 | `@wait 0.8` | a pause |
 | `@clear 900` | hides enemies that near until the scene ends |

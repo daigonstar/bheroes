@@ -36,28 +36,33 @@ plain.
 - "Is that a garden? On a roof? Who carries the water? No, wait, somebody's shooting at it."
 - "I'm calling him Gerald. The crane. Look at him, he's a Gerald."
 - "I said I'd walk her to the door."
+- **Over the story:** see [Sakura's arc](#sakura-the-doubt).
 
 ### Kuro
 Formal and touchy. States small rules and points out who broke them. Denies the thing he is
 plainly doing. Stops using contractions when he's annoyed, which is often.
 - **Never:** thanks, please, sorry, or admits he was worried.
-- **Only if "Thirty-Two" is finished, he opens up.** Until then he stays exactly this cold, however
-  far the story goes: no sitting with the others, no admitting things. Afterwards he is still formal
-  and still has no contractions, but he says what he means, asks for company, says please and thank
-  you, and can be teased. He talks about Suzu when it fits. He is never suddenly chatty.
+- **Only if "Thirty-Two" is finished, he gets a little warmer.** Until then he stays exactly this
+  cold, however far the story goes: no sitting with the others, no admitting things. Afterwards it
+  shows in what he does, and he still doesn't explain it. He stays where he used to leave. His
+  excuses get thin. He answers, late, and in one sentence more than he used to. He can say Suzu's
+  name. Still no please, no thank you, no "I would like to". That comes much later
+  ([Kuro's arc](#kuro-the-mentor)).
   Every new line of his after Ward-7 that would show it needs both versions
   ([how to write them](../dev/cutscenes.md#lines-that-depend-on-what-has-happened)).
 - "Your left boot squeaks. I have heard it for three streets."
 - "I was not waiting. I was standing here before you arrived."
-- Afterwards: "I would like to sit here, with you." / "I am upset. I am trying to say so when I am."
+- Afterwards: "There was a draught." (There wasn't. He wanted to sit with them.) / "...Keep a bowl."
 
 ### Volt
-Full sentences, no contractions, level voice. Reports, then gets caught out by something she
-can't measure. Takes sayings literally. Curious about her own reactions and files them like faults.
+Full sentences, no contractions, level voice. Cold and calculating first: she reports, and people
+are part of the sum. Now and then something she can't measure catches her out, and she files it like
+a fault. Takes sayings literally. The hint of warmth comes from her time with Lantern.
 - **Never:** slang, shouting, a number in every line. One number now and then is funnier.
 - "You said to break a leg. I have decided that you did not mean it."
 - "I have listened to that recording four times. It contained no new information. I do not know
   why I did it."
+- **Over the story:** see [Volt's arc](#volt-the-person).
 
 ### Lantern (voice on the radio)
 The night shift. Tired, exact, whole sentences, one question at a time. Bad news first, then
@@ -67,6 +72,55 @@ by accident. Dodges questions about Lantern.
 - "I don't know. I'd rather tell you that than guess."
 - "There's a patrol on the next roof. You also haven't stopped for an hour, so stop for two
   minutes first."
+
+## How the crew change
+
+Sakura, Kuro and Volt all grow with the story, and **it should be subtle**. These three arcs are
+Robb's. The middle column is where the chapters built so far have got to.
+
+| Who | At the start | Chapters 1 to 4c | Later |
+|---|---|---|---|
+| Sakura | Naive. Sure that people will help once they know. | First crack: the city sees the truth and boos. | More bitter, and doubts herself, until one event brings her back to a balance. |
+| Kuro | Cold, no feelings shown. | A little warmer, only if "Thirty-Two" is finished. | Takes Vex under his wing, and becomes a mentor. |
+| Volt | Cold, calculating, a hint of warmth from Lantern. | Notices reactions that she can't explain. | Slowly more human, with a self and a personality of her own. |
+
+Four rules for all three:
+
+1. **One small step at a time.** If a player can point at the line where somebody changed, it is too
+   big. The exception is Sakura's event, which is meant to be felt.
+2. **Show it, don't announce it.** Nobody says "I've changed" or "I used to be cold". They do
+   something they wouldn't have done two chapters ago, and at most one person notices.
+3. **The habit stays.** Sakura still names things, Kuro still states rules, Volt still reports. What
+   changes is what they use it for.
+4. **They slip back.** A bad night puts anybody back a step.
+
+### Sakura: the doubt
+- **Start:** says what she hopes as if it was a plan. "Everybody will have to... they'll have to."
+- **The crack (end of 4c):** she counts what was her idea and what it cost. "Did I? ...I'm not
+  hungry. Sorry."
+- **Bitter:** her sentences get shorter. She stops asking the third question, then the second. The
+  jokes get an edge, and she is hardest on herself. She is still kind to strangers, but expects less.
+- **Balanced, after the event:** the questions and the names come back. She still hopes, and now she
+  also asks what it will cost and who pays. She is not the girl from chapter 1 again.
+- The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the design doc.
+  Read it there before you write her past "bitter", or write a line for her parents.
+
+### Kuro: the mentor
+- **Cold:** rules, denials, leaves the room.
+- **A little warmer ("Thirty-Two"):** the same denials, but he stays. One small thing at a time.
+- **After Vex (chapter 6):** he has somebody to look after. His rules turn into lessons: "Your left
+  boot squeaks" becomes "Walk on the outside of your feet. Again."
+- **Mentor:** he teaches the way he taught Suzu, exactly and patiently, and praise is one word:
+  "Better." Now he may say thank you, rarely, and it lands.
+- If "Thirty-Two" isn't finished he stays cold, so Vex's chapter needs a cold version too.
+
+### Volt: the person
+- **Cold:** people are numbers and lines of fire. She is useful, and thinks that is all she is.
+- **Noticing (now):** she reports a reaction and has no name for it. "I do not know why I kept going."
+- **Naming:** she uses the word for the feeling, and checks whether it is the right one.
+- **Choosing:** she has likes, dislikes and opinions that nobody gave her, and disagrees with the
+  crew because she wants to.
+- **Herself:** still full sentences and no contractions. She stops comparing herself with people.
 
 ## People who come and go
 
@@ -148,6 +202,7 @@ Each one has a job, a want and a way of talking.
 | Bun stall | Generous, never admits to it. |
 | Nao (gate steps) | Picks up mid-sentence from three years ago. Quick and trusting, then very quiet. |
 | Itsuki (behind the gate) | Sakura's brother. Kind to Sakura, and only to Sakura. Short, low, through wood. |
+| Mother (behind the gate) | Sakura's mother. Perfect manners, complete sentences, nothing given away. After a pause, one small remark about coats or weather. Only heard, never seen, in Act 1. Read the design doc before you write her. |
 | The Tailor | A good shop: polite, proud of the work, chatty about sizes. Talks about people as fabric. Never raises their voice, and has no idea that any of it is cruel, not even two years of taking a girl apart. |
 | Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |

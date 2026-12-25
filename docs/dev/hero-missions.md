@@ -20,7 +20,9 @@ Finish Cinder Ward, bring Sakura back, and walk past the market to the stone sta
 
 Then it changes a little with each visit: leave soup, take the empty bowl back, and the visit after that the clip is on the bottom step.
 
-**What it hides:** the order says "under the usual arrangement". That's the only clue in Act 1 that the family deals with Archon regularly. Sakura thinks they were frightened. Don't add another.
+**What it hides:** the order says "under the usual arrangement". That's the only clue in Act 1 that the family deals with Archon regularly. Don't add another.
+
+**What Sakura believes afterwards:** the whole house was in on clearing the steps. Her mother keeps the gate shut, and nobody comes out. Nothing in Act 1 may tell her, or the player, anything else about them.
 
 ### Where things are
 
@@ -77,7 +79,7 @@ Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and l
 
 Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro talks about Suzu in the bunker (`data/hub/kuro.tres`).
 
-**What it changes:** Kuro. Until this is finished he stays cold to the crew and avoids Astrella, for the whole game. Afterwards he opens up:
+**What it changes:** Kuro. Until this is finished he stays cold to the crew and avoids Astrella, for the whole game. Afterwards he is a little warmer, and it should stay subtle ([his arc](../story/voices.md#kuro-the-mentor)):
 
 - He sits down with the others in the bunker (`Scenes/KuroSitsDown` in `scenes/hub/safehouse.tscn`), his mat moves from the wall to the sofa, and he and Sakura have new things to say (`data/hub/`).
 - His banter in the wards has a second version. Search the scenes for `?thirty_two`.

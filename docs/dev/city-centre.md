@@ -114,7 +114,7 @@ ward and the footage can be sent again.
 
 | Side quest | Who, where | What it takes | Reward |
 |---|---|---|---|
-| Walk Me to the Door | Chiyo, the crossing; starts by itself | see below | Plum Cord |
+| Walk Me to the Door | Chiyo, the crossing; starts by itself in a cutscene nobody can miss | see below | Plum Cord |
 | Returns: None | Joss Arlen, bed four, Recovery | three feed valves and his card | credits and XP |
 | Have You Seen Them | Rei, the Back Lanes | four posters around the ward | credits and XP |
 | Unlicensed | Juno, the crossing | three power boxes | Juno's Pick |
@@ -142,13 +142,19 @@ it that way if you change a line.
 
 | Step | Node | Script |
 |---|---|---|
-| She recognises Sakura and asks for company | `Stage/Quests/Chiyo` | `chiyo_walk.gd` |
-| She walks beside you and stops to talk three times (**Stops** are x positions) | the same | the same |
-| The bench, and the garden Sakura remembers | `ChiyoMemory` | `chiyo_memory.gd` |
+| She recognises Sakura, and Sakura walks her to the bench: one cutscene | `Stage/Story/ChiyoMeets` | `chiyo_meeting.gd` |
+| Chiyo in the street before and after it | `Stage/Quests/Chiyo` | `chiyo_walk.gd` |
+| The garden Sakura remembers on the bench. It follows the cutscene by itself | `ChiyoMemory` | `chiyo_memory.gd` |
 | Her cord in the pawnshop. It appears once you've sat with her | `Backstreets/Stage/Keepsakes/Cord` | `keepsake_pickup.gd` |
 | Her ticket on the empty bench | `BenchTicket` | `bench_ticket.gd` |
 | Bed twelve | `Recovery/Stage/Quests/Bed12` | `chiyo_goodbye.gd` |
 | Her name card, which ends the quest | `NameCard`, a `QuestGiver` with **Finish Only** | `quest_giver.gd` |
+
+The first part, up to Sakura's "Don't go in without me", happens to every
+player: the cutscene starts on the street or up on the footbridge, wherever the
+hero first gets to. Finding the cord and everything after it is up to them.
+Keep funny banter away from the street between the crossing and the clinic,
+because this is where people walk with her on their mind.
 
 Every line she says is in the Inspector on those nodes. The memory doesn't say
 why Sakura left home, because that belongs to an earlier chapter.

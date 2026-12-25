@@ -35,14 +35,14 @@ lines = PackedStringArray("Sakura: I'm not a kid. Do I look like a kid? It's the
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
-first = PackedStringArray("Sakura: I really thought that was it. I thought they'd see it and everyone would just... I don't know. Put their shopping down.", "Sakura: And then he talked for one minute, and this lady next to me went 'how awful'. About us.", "Sakura: Sorry. I'm not being much fun, am I.", "Renji: You did good. ...Have you eaten.")
+first = PackedStringArray("Sakura: I really thought that was it. I thought they'd see it and everyone would just... I don't know. Put their shopping down.", "Sakura: And then he talked for one minute, and this lady next to me went 'how awful'. About us.", "Sakura: The screens were my idea. I told everybody that it'd work.", "Renji: You did good. ...Have you eaten.", "Sakura: Did I? ...I'm not hungry. Sorry.")
 lines = PackedStringArray("Sakura: There was one student who kept looking at the screen after it went off. I keep thinking about them. I hope they got home all right.")
 quiet = true
 
 [sub_resource type="Resource" id="thirty_two"]
 script = ExtResource("2")
 after = &"thirty_two"
-first = PackedStringArray("Sakura: Kuro sat next to me at dinner. On purpose! He asked how my day was, and then he listened to all of it, and it was a really long one.", "Sakura: He says I argue just like she did. I said I don't argue. He just looked at me.", "Renji: You do argue.", "Sakura: I know. I'm glad I do.")
+first = PackedStringArray("Sakura: Kuro sat next to me at dinner. He didn't say why. I talked the whole time, and when I stopped, he went 'And?'. He was LISTENING!", "Sakura: He says I argue. I said I don't. And he said, 'So did she', and then he just ate his rice.", "Renji: You do argue.", "Sakura: I know. I'm glad I do.")
 
 [sub_resource type="Resource" id="centre_chiyo_gone"]
 script = ExtResource("2")
