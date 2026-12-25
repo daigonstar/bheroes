@@ -2021,7 +2021,7 @@ position = Vector2(1560, 0)
 script = ExtResource("beat")
 return_visit = true
 needs_mark = &"kuro_joined"
-lines = PackedStringArray("KURO (COMM): You have stopped at that noodle shop four times. There is no tactical reason to stop there.", "RENJI: There's soup.", "KURO (COMM): ...What kind of soup.")
+lines = PackedStringArray("!thirty_two KURO (COMM): You have stopped at that noodle shop four times. There is no tactical reason to stop there.", "?thirty_two KURO (COMM): You have stopped at the noodle shop again. ...Is it the good soup?", "!thirty_two RENJI: There's soup.", "!thirty_two KURO (COMM): ...What kind of soup.", "?thirty_two RENJI: Yeah.", "?thirty_two KURO (COMM): Then please keep a bowl for me. I would like to eat it with you.")
 
 [node name="BackCat" type="Node2D" parent="Stage/Story"]
 position = Vector2(2300, 0)
@@ -2048,7 +2048,7 @@ position = Vector2(7330, 0)
 script = ExtResource("beat")
 return_visit = true
 needs_mark = &"centre_broadcast"
-lines = PackedStringArray("SAKURA: We're on the posters now! They've got my nose wrong. Do I look like that? That's a criminal's nose.", "RENJI: We should get you a hat.", "KURO (COMM): There is no poster of me. I have checked every wall.")
+lines = PackedStringArray("SAKURA: We're on the posters now! They've got my nose wrong. Do I look like that? That's a criminal's nose.", "RENJI: We should get you a hat.", "!thirty_two KURO (COMM): There is no poster of me. I have checked every wall.", "?thirty_two KURO (COMM): There is no poster of me. Sakura, you may draw one, if you like. You may even do the nose.")
 
 [node name="BackBench" type="Node2D" parent="Stage/Story"]
 position = Vector2(15110, 0)
@@ -2061,7 +2061,7 @@ position = Vector2(17670, -560)
 script = ExtResource("beat")
 return_visit = true
 needs_mark = &"kuro_joined"
-lines = PackedStringArray("KURO (COMM): Three tiles on this roof were loose. I have fixed them.", "SAKURA: Aw, Kuro! For the neighbours? | RENJI: Good of you.", "KURO (COMM): They were noisy. I dislike noise. That is all it was.")
+lines = PackedStringArray("KURO (COMM): Three tiles on this roof were loose. I have fixed them.", "SAKURA: Aw, Kuro! For the neighbours? | RENJI: Good of you.", "!thirty_two KURO (COMM): They were noisy. I dislike noise. That is all it was.", "?thirty_two KURO (COMM): Yes. Somebody is asleep under there. I left one loose, so that they will hear if anybody comes.")
 
 [node name="BackMast" type="Node2D" parent="Stage/Story"]
 position = Vector2(18650, -560)

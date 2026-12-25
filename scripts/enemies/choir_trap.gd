@@ -369,7 +369,7 @@ func _ending() -> void:
 		if who[0] != hero.hero.id:
 			behind += 45.0
 			_join_talk(who[1], behind, side, who[2])
-	await scene.say(warning)
+	await scene.perform(warning)
 	if take != _take:
 		return
 	if is_instance_valid(astrella):

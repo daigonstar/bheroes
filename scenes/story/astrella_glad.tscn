@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
+
+[node name="AstrellaGlad" type="Node2D"]
+script = ExtResource("scene")
+mark_id = &"astrella_kuro_glad"
+freeze = true
+after_clear = true
+needs_marks = Array[StringName]([&"tw_done", &"astral_sight"])
+needs_hero = &"kuro"
+any_pair = true
+lines = PackedStringArray("@fade out 0.3", "@clear 700", "@hero 0", "@hide hero", "@cast KURO kuro 0", "@camera 80 -30 0", "@fade in 0.6", "@cast ASTRELLA astrella 170 -260 idle left", "@sound heal", "@fly ASTRELLA 170 -6 2.4", "@act ASTRELLA idle", "@wait 0.6", "ASTRELLA: You are still here.", "KURO: I am.", "ASTRELLA: You always have somewhere else to be, when I come.", "KURO: I was avoiding you.", "ASTRELLA: Yes. You were quite bad at it.", "@wait 1.0", "KURO: You could see it, that first night. I did not want to be there when you said it.", "ASTRELLA: I would not have said it. It was yours.", "@walk KURO 60 60", "@wait 0.6", "KURO: I had a sister. Her name was Suzu. I went and found out what happened to her.", "@wait 1.4", "ASTRELLA: Thank you for telling me her name.", "ASTRELLA: I have watched people walk round a thing like that until they were old. You turned and looked at it.", "KURO: It still hurts.", "ASTRELLA: It will. But you are standing up straight. You did not use to.", "@wait 1.0", "@act ASTRELLA victory", "ASTRELLA: I am happy, Kuro. I had forgotten how that goes.", "KURO: You are smiling.", "ASTRELLA: Am I? How strange. Leave it there a moment.", "@wait 1.2", "@act ASTRELLA idle", "KURO: If you are passing, come and find me. I will stand still.", "ASTRELLA: Then I will pass more often.", "@sound heal", "@fly ASTRELLA 170 -320 1.4", "@wait 0.8", "RENJI: Didn't know she could smile. || SAKURA: She SMILED! Did you see? She's got a really nice one! || VOLT: Her face changed. I believe that it was a good sign.", "KURO: I would like to walk next to you for a while. If there is room.", "RENJI: There's room. || SAKURA: There's SO much room! || VOLT: There are four metres on either side.", "@hero 60", "@camera hero")

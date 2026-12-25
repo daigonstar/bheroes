@@ -51,7 +51,7 @@ func gather(root: Node, marks := {}) -> void:
 			if key in node and node.get(key) != &"":
 				marks[node.get(key)] = marks.get(node.get(key), 0) + 1
 		if node is StoryScene:  # "@mark id" in a cutscene
-			for line: String in node.lines:
+			for line: String in Array(node.lines).map(StoryCaption.bare):
 				if line.begins_with("@mark "):
 					marks[StringName(line.get_slice(" ", 1))] = marks.get(StringName(line.get_slice(" ", 1)), 0) + 1
 

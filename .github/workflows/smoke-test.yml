@@ -33,6 +33,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/gate_steps_test.tscn
       - name: Kuro's side mission test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/thirty_two_test.tscn
+      - name: Kuro opens up test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/kuro_opens_up_test.tscn
       - name: Volt's side mission test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/good_morning_test.tscn
       - name: Run connections test

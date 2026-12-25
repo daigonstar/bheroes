@@ -9,6 +9,10 @@ const VERBS := {"cast": 3, "walk": 3, "act": 3, "face": 3, "drop": 3, "leap": 5,
 ## Everyone here is Renji alone: Cinder Ward can be walked before Sakura joins.
 const ALONE := ["res://scenes/levels/cinder_ward.tscn", "res://scenes/levels/cinder_side.tscn", "res://scenes/areas/cinder_heights.tscn"]
 
+## What lines wait for ("?mark KURO: ..."), and every mark a scene leaves.
+var waited_for := {}
+var marks := {}
+
 var failures := 0
 var lines_read := 0
 
@@ -28,6 +32,9 @@ func _ready() -> void:
 		for file in ResourceLoader.list_directory(dir):
 			if file.ends_with(".tscn"):
 				_read(dir.path_join(file))
+	for id: StringName in waited_for:
+		check(marks.has(id) or Party.get_quest(id) != null or MissionData.all().any(func(m: MissionData) -> bool: return m.id == id),
+			"%s waits for something that can happen: %s" % [waited_for[id], id])
 	check(lines_read > 1000, "there is talk to read (%d lines)" % lines_read)
 	check(not StoryCaption.fits("RENJI: " + "wide words ".repeat(18)), "a line that is too long is noticed")
 	_crew()
@@ -49,6 +56,8 @@ func _read(path: String) -> void:
 	for i in state.get_node_count():
 		for p in state.get_node_property_count(i):
 			var value: Variant = state.get_node_property_value(i, p)
+			if state.get_node_property_name(i, p) == &"mark_id":
+				marks[value] = true
 			if value is PackedStringArray:
 				var where := "%s %s.%s" % [path.get_file(), state.get_node_name(i), state.get_node_property_name(i, p)]
 				_check_lines(where, value, path in ALONE and state.get_node_property_name(i, p) == &"offer" and not _needs_a_hero(state, i))
@@ -65,6 +74,10 @@ func _needs_a_hero(state: SceneState, node: int) -> bool:
 
 func _check_lines(where: String, lines: PackedStringArray, alone: bool) -> void:
 	var talk := false
+	for line in lines:
+		for c in StoryCaption.conditions(line):
+			waited_for[StringName(c.substr(1))] = where
+	lines = PackedStringArray(Array(lines).map(StoryCaption.bare))
 	for line in lines:
 		if line.begins_with("@"):
 			_check_direction(where, line, lines)
@@ -87,6 +100,8 @@ func _check_direction(where: String, line: String, lines: PackedStringArray) -> 
 	var verb := w[0].trim_suffix("+")
 	check(VERBS.has(verb), "%s: there is a direction called @%s" % [where, verb])
 	check(w.size() >= VERBS.get(verb, 1), "%s: %s says enough" % [where, line])
+	if verb == "mark":
+		marks[StringName(w[1])] = true
 	if verb == "cast":
 		check(w.size() < 3 or StoryScene.sheet_path(w[2]) != "", "%s: there is a sheet for %s" % [where, line])
 	elif verb in ["walk", "act", "face", "drop", "leap", "fly", "gone"]:
@@ -109,6 +124,11 @@ func _crew() -> void:
 	Party.join(&"sakura")
 	Party.mark(&"kuro_joined")
 	check(StoryCaption.for_crew(lines).size() == 4, "everyone who joined talks")
+	lines = PackedStringArray(["!thirty_two KURO: No.", "?thirty_two !later KURO: Yes.", "RENJI: What? No!"])
+	check(StoryCaption.so_far(lines) == PackedStringArray(["KURO: No.", "RENJI: What? No!"]), "a line can wait for something")
+	Party.mark(&"thirty_two")
+	check(StoryCaption.so_far(lines) == PackedStringArray(["KURO: Yes.", "RENJI: What? No!"]), "...and another stops being said")
+	check(StoryCaption.speaker_of(lines[1]) == "KURO", "...and its speaker is still found")
 	Party.start_over()
 
 

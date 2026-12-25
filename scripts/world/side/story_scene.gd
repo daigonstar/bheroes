@@ -21,6 +21,7 @@ extends Node2D
 ##   @sound event   @music track   @shake strength seconds
 ##   @mark id   @join hero (they are in the party from now on)
 ## A plus means "and carry on meanwhile": "@walk+ KURO 120".
+## "?mark " or "!mark " in front: only if that has, or hasn't, happened.
 ##
 ## (For words over the action, use a StoryBeat. For a scene that goes somewhere
 ## else, use a MemoryScene.)
@@ -65,6 +66,8 @@ static var showing := false
 @export var after_clear := false
 ## Only once all of these have happened (Party.mark).
 @export var needs_marks: Array[StringName] = []
+## Only while this hero is one of the two out here.
+@export var needs_hero: StringName = &""
 ## Somebody back at the bunker says their lines on the comm, and " | " and " || "
 ## pick who speaks (see StoryCaption). For places the crew can come back to in
 ## any pair.
@@ -133,6 +136,8 @@ func _wanted() -> bool:
 	for mark in needs_marks:
 		if not Party.has_mark(mark):
 			return false
+	if needs_hero != &"" and not Party.in_pair(needs_hero):
+		return false
 	return not lines.is_empty() and not Party.has_mark(mark_id) and (after_clear or not StoryBeat.mission_over(self))
 
 
@@ -238,7 +243,7 @@ func release() -> void:
 
 ## Plays entries one after another: what is said, and @ stage directions.
 func perform(entries: PackedStringArray) -> void:
-	for entry in entries:
+	for entry in StoryCaption.so_far(entries):
 		if not playing:
 			return
 		if entry.begins_with("@"):
@@ -249,7 +254,7 @@ func perform(entries: PackedStringArray) -> void:
 
 ## Shows lines one after another and waits for them.
 func say(what: PackedStringArray) -> void:
-	for line in what:
+	for line in StoryCaption.so_far(what):
 		if skipped or not playing:
 			break
 		StoryCaption.say(get_tree(), [line])

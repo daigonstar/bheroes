@@ -35,6 +35,21 @@ RENJI: How many. || SAKURA: Kuro... how many are there? || VOLT: I have counted 
 Cinder Ward can be played before Sakura joins, so check that her talks still
 make sense without her.
 
+### Lines that depend on what has happened
+
+Put `?` and a quest, mission or mark in front to say a line only once that has
+happened, or `!` to say it only until then:
+
+```
+!thirty_two KURO: ...Lovely.
+?thirty_two KURO: ...I think that she means it kindly.
+```
+
+`thirty_two` is Kuro's side mission: Kuro stays cold until it's finished and
+opens up afterwards. It works everywhere people talk, the bunker included, and
+in front of `@` directions too. Two in a row (`?thirty_two !astrella_kuro_glad`)
+means both. `story_test` finds a name that can never happen.
+
 ## Banter: StoryBeat
 
 1. Open the stage, duplicate a node under `Stage/Story` (Ctrl+D) and drag it to
@@ -89,7 +104,7 @@ scene starts, and this way both of them are in the picture.
 
 Settings: **Mark Id** (needed, so that it plays once), **Opening** (for the spot
 where a stage begins: the picture starts black), **Freeze** (fighters stand
-still), **By Hand** (a script plays it), **Needs Marks**, **After Clear**.
+still), **By Hand** (a script plays it), **Needs Marks**, **After Clear**, **Needs Hero** (only while that hero is one of the two out there).
 
 Good ones to copy: `Opening` in Cinder Ward, `LedgeTalk` in Ward-7,
 `scenes/story/volt_joins.tscn` (played by the boss fight).

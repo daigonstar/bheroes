@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -39,6 +39,11 @@ first = PackedStringArray("Sakura: I really thought that was it. I thought they'
 lines = PackedStringArray("Sakura: There was one student who kept looking at the screen after it went off. I keep thinking about them. I hope they got home all right.")
 quiet = true
 
+[sub_resource type="Resource" id="thirty_two"]
+script = ExtResource("2")
+after = &"thirty_two"
+first = PackedStringArray("Sakura: Kuro sat next to me at dinner. On purpose! He asked how my day was, and then he listened to all of it, and it was a really long one.", "Sakura: He says I argue just like she did. I said I don't argue. He just looked at me.", "Renji: You do argue.", "Sakura: I know. I'm glad I do.")
+
 [sub_resource type="Resource" id="centre_chiyo_gone"]
 script = ExtResource("2")
 after = &"centre_chiyo_gone"
@@ -49,4 +54,4 @@ quiet = true
 
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("centre_chiyo_gone")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("thirty_two"), SubResource("centre_chiyo_gone")])

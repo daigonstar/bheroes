@@ -347,6 +347,7 @@ func _captions(area: Node) -> void:
 		for p in node.get_property_list():
 			if p["type"] == TYPE_PACKED_STRING_ARRAY and p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
 				for line: String in node.get(p["name"]):
-					if not StoryCaption.fits(line):
-						long.append(line)
+					for version in line.split(" || "):  # one for each hero who might say it
+						if not StoryCaption.fits(version):
+							long.append(version)
 	check(long.is_empty(), "every line of talk fits its caption %s" % [long if long else ""])

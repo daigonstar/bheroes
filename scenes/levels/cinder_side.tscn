@@ -533,7 +533,7 @@ lore_id = &"siding_tally"
 position = Vector2(200, 2400)
 script = ExtResource("beat")
 x_range = 600.0
-lines = PackedStringArray("SAKURA: Look at all these lanterns! Did somebody live down here? | LANTERN (COMM): I've got you on Lantern Row. I didn't think anyone lived there.", "RENJI: Whole street did.", "KURO (COMM): Eleven lanterns are hung too low. I walked into one. It was the lantern's fault.")
+lines = PackedStringArray("SAKURA: Look at all these lanterns! Did somebody live down here? | LANTERN (COMM): I've got you on Lantern Row. I didn't think anyone lived there.", "RENJI: Whole street did.", "!thirty_two KURO (COMM): Eleven lanterns are hung too low. I walked into one. It was the lantern's fault.", "?thirty_two KURO (COMM): Eleven lanterns are hung too low. I walked into one. ...You may laugh. It was quite funny.")
 
 [node name="YardBeat" type="Node2D" parent="Stage/Story"]
 position = Vector2(2170, 2400)

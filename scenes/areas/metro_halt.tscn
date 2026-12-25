@@ -268,7 +268,7 @@ script = ExtResource("switch")
 mark_id = &"metro_line_4_powered"
 prompt = "PULL THE LEVER"
 style = "whistle"
-lines = PackedStringArray("SAKURA: Look at the lamps! They just keep going!", "RENJI: All the way to the centre.", "KURO (COMM): You have told everyone in the city centre that we are here.", "SAKURA: ...With really nice lamps, though.")
+lines = PackedStringArray("SAKURA: Look at the lamps! They just keep going!", "RENJI: All the way to the centre.", "!thirty_two KURO (COMM): You have told everyone in the city centre that we are here.", "!thirty_two SAKURA: ...With really nice lamps, though.", "?thirty_two KURO (COMM): Leave them on for a while. I knew somebody who would have liked those.", "?thirty_two SAKURA: ...Yeah. Course we can.")
 needs = Array[StringName]([&"metro_breaker_1", &"metro_breaker_2"])
 not_yet = PackedStringArray("RENJI: Dead. Wants both breakers first.")
 

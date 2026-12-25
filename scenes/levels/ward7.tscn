@@ -1,5 +1,6 @@
-[gd_scene load_steps=54 format=3]
+[gd_scene load_steps=55 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/story/astrella_glad.tscn" id="astrella_glad"]
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
 [ext_resource type="PackedScene" path="res://assets/3d/ward7/ward7_set.glb" id="glb"]
@@ -835,6 +836,12 @@ lore_id = &"observer_dossier"
 
 [node name="Story" type="Node2D" parent="Stage"]
 
+[node name="AstrellaAtTheHatch" parent="Stage/Story" instance=ExtResource("astrella_glad")]
+position = Vector2(6200, -40)
+
+[node name="AstrellaGlad" parent="Stage/Story" instance=ExtResource("astrella_glad")]
+position = Vector2(420, 0)
+
 [node name="FirstBlade" type="Node2D" parent="Stage/Story"]
 position = Vector2(1090, -28)
 script = ExtResource("beat")
@@ -902,7 +909,7 @@ lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sak
 position = Vector2(1090, -28)
 script = ExtResource("beat")
 return_visit = true
-lines = PackedStringArray("KURO (COMM): Nobody is using my uncle's steps on this roof any more. It is very quiet.", "RENJI: Want a minute?", "KURO (COMM): ...One.")
+lines = PackedStringArray("KURO (COMM): Nobody is using my uncle's steps on this roof any more. It is very quiet.", "RENJI: Want a minute?", "!thirty_two KURO (COMM): ...One.", "?thirty_two KURO (COMM): Yes. And stay, if you like. I would tell you about him.")
 
 [node name="BackGerald" type="Node2D" parent="Stage/Story"]
 position = Vector2(2900, 0)
@@ -915,7 +922,7 @@ position = Vector2(4200, 0)
 script = ExtResource("beat")
 return_visit = true
 needs_mark = &"dock19_manifest"
-lines = PackedStringArray("SAKURA: There's a big scorched handprint on that vent. Is that Ignis? Is he following us?", "RENJI: He'd say he was going the same way.", "KURO (COMM): That is a perfectly good thing to say.")
+lines = PackedStringArray("SAKURA: There's a big scorched handprint on that vent. Is that Ignis? Is he following us?", "RENJI: He'd say he was going the same way.", "!thirty_two KURO (COMM): That is a perfectly good thing to say.", "?thirty_two KURO (COMM): It means that he is worried about you. I have said it often enough to know.")
 
 [node name="BackPens" type="Node2D" parent="Stage/Story"]
 position = Vector2(8560, 200)

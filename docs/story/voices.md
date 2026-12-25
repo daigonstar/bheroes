@@ -41,8 +41,15 @@ plain.
 Formal and touchy. States small rules and points out who broke them. Denies the thing he is
 plainly doing. Stops using contractions when he's annoyed, which is often.
 - **Never:** thanks, please, sorry, or admits he was worried.
+- **Only if "Thirty-Two" is finished, he opens up.** Until then he stays exactly this cold, however
+  far the story goes: no sitting with the others, no admitting things. Afterwards he is still formal
+  and still has no contractions, but he says what he means, asks for company, says please and thank
+  you, and can be teased. He talks about Suzu when it fits. He is never suddenly chatty.
+  Every new line of his after Ward-7 that would show it needs both versions
+  ([how to write them](../dev/cutscenes.md#lines-that-depend-on-what-has-happened)).
 - "Your left boot squeaks. I have heard it for three streets."
 - "I was not waiting. I was standing here before you arrived."
+- Afterwards: "I would like to sit here, with you." / "I am upset. I am trying to say so when I am."
 
 ### Volt
 Full sentences, no contractions, level voice. Reports, then gets caught out by something she
@@ -66,7 +73,15 @@ by accident. Dodges questions about Lantern.
 - **Ignis**: LOUD. Teases, brags, swears mildly ("damn"), then says one sincere thing far too fast
   and shouts over it. "You got SLOW! ...You look thin. Shut up! Fight me!"
 - **Astrella**: very old and very calm. Talks about people as if they were weather or water, and
-  asks odd, exact questions. No jokes, no comfort.
+  asks odd, exact questions. She sees straight through everybody, and says what she sees as a plain
+  fact: "You do not sleep, little spark." No jokes, no comfort.
+  - **Except with Kuro.** She can see how much he hurts, and speaks to him gently, with real
+    sympathy. She hints, and never says what it is: nothing about a sister, a name or the Tailor.
+    She lets him go when he runs.
+  - **Kuro and Astrella, before "Thirty-Two" is finished:** he avoids her. He changes the subject,
+    denies it, or finds something that needs checking, badly.
+  - **Afterwards:** he stays, and tells her Suzu's name himself. She is truly happy for him, and a bit
+    surprised by it. From then on they are at ease. She never says that she saw or heard Suzu.
 - **Voss**: courteous, tired, "we" and "us". Always sounds reasonable. Never threatens, never
   raises his voice, never says anything about Renji he couldn't have learned from a camera.
 - **Takeda** (memories): short lessons, said to somebody's hands. Warm underneath.
