@@ -105,6 +105,11 @@ func _punish_heal() -> EnemyMove:
 	return null
 
 
+## A boss's own Power already sets how hard it hits.
+func ward_power() -> float:
+	return 1.0
+
+
 func _on_heal(_item: ConsumableData, _hero_id: StringName) -> void:
 	if not frozen and state != State.DEAD:
 		_heal_seen = true

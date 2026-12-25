@@ -35,6 +35,7 @@ play out with a window; the results are printed in the Output panel.
 | `smoke_test` | test room | walk, jump, short hop, both combos and an air attack on the dummy, taking a hit, beating the trooper, picking up and equipping gear (damage and lifesteal), XP sharing, level-ups and the cap, switching heroes |
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
 | `ledge_test` | test room | for every hero: only ledges right at the hands are grabbed, the hands hang on the ledge top, and `ledge_reach` matches the hand in the `ledge_grab` art |
+| `damage_test` | every stage and side area, test room | with an hour's levels and armour every ward still hurts and the hero can die, and no enemy placed in a ward gets back up after it's beaten. Add `--fixed-fps 60` |
 | `cinder_ward_test` | Cinder Ward | the 440 m stage blocks and layout, the 3D set and lights load, every jump, rooftop chasm bridge, Flame Dash vault and Sakura Petal Jump loft on the route can be cleared, a hero fits under every platform, and no platforms cut into each other |
 | `side_areas_test` | Cinder Ward | every alley leads in and out, every climb in the side areas, coming back after a fall, Renji's memory, four side quests and nine collectables, the side quest page |
 | `boss_entrances_test` | all five stages | every boss's entrance and its timing, the second try, poise, parries, the roll, the signs before a boss. Add `--fixed-fps 60` |

@@ -10,4 +10,5 @@ place = "Ward-7 rooftops to the relay tower"
 briefing = "Climb through Red Circuit ground and take back the relay."
 scene = "res://scenes/levels/ward7.tscn"
 order = 20
+enemy_power = 1.25
 arrivals = Array[StringName]([&"kuro", &"volt"])

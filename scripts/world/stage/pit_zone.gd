@@ -92,9 +92,9 @@ func _handle_fall(hero: HeroController) -> void:
 	# Pitfalls bypass post-hit blink frames and armour so getting knocked off a
 	# roof never lets the hero fall past the rescue trigger.
 	hero._invulnerable = 0.0
-	var raw_damage := fall_damage + hero.stats.defense
 	var hit := HitInfo.new()
-	hit.damage = raw_damage
+	hit.damage = fall_damage
+	hit.bite = 1.0  # armour is no help in a fall
 	hit.knockback = Vector2.ZERO
 	hit.hitstun = 0.22
 	hit.shake = 2.0

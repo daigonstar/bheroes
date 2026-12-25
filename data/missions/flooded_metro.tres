@@ -10,3 +10,4 @@ place = "Line 3, from the station hall to the shrine"
 briefing = "Volt traced the stolen relay drive under the flooded metro. The Glass Choir lives down there. Bring the drive back."
 scene = "res://scenes/levels/flooded_metro.tscn"
 order = 30
+enemy_power = 1.5

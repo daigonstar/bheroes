@@ -43,6 +43,9 @@ const PARRY_WINDOW := 0.16
 const COUNTER_WINDOW := 0.6
 ## Share of a boss hit that gets through a guard that isn't a parry.
 const CHIP := 0.2
+## Share of any hit that armour can't take away, however good the armour is. Without
+## it, an hour's gear turned every ordinary enemy's hit into 1 damage.
+const ARMOUR_LIMIT := 0.6
 ## How long after a dash light still does the hero's dash_follow move.
 const FOLLOW_WINDOW := 0.22
 const HARD_LANDING_SPEED := 500.0
@@ -812,7 +815,7 @@ func take_hit(hit: HitInfo) -> bool:
 		return false
 	if state == State.GUARD and not hit.unblockable and (hit.facing == 0 or hit.facing == -facing):
 		return _guard_hit(hit)
-	var damage := maxi(maxi(1, ceili(hit.damage * hit.bite)), hit.damage - stats.defense)
+	var damage := _damage_from(hit)
 	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
 	if hit.ember_drain > 0.0:
@@ -838,6 +841,15 @@ func take_hit(hit: HitInfo) -> bool:
 		_enter(State.HURT)
 		_play(&"hurt" if is_on_floor() or not has_anim(&"air_hurt") else &"air_hurt", true)
 	return true
+
+
+## What a hit costs in health: stronger in later wards, softened by armour, but
+## never by more than ARMOUR_LIMIT (or the hit's own bite) allows.
+func _damage_from(hit: HitInfo) -> int:
+	var raw := hit.damage
+	if is_instance_valid(hit.source) and hit.source is Enemy:
+		raw = roundi(raw * (hit.source as Enemy).ward_power())
+	return maxi(maxi(1, ceili(raw * maxf(hit.bite, ARMOUR_LIMIT))), raw - stats.defense)
 
 
 ## A hit from the front while guarding: a parry if guard went up just before
