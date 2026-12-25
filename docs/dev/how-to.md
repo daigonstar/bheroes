@@ -26,7 +26,7 @@ Open `data/heroes/renji.tres` in the inspector.
 
 - **Stats**: `run_speed`, `ground_accel` / `ground_decel`, `air_accel`,
   `jump_velocity`, `gravity`, `fall_gravity_scale` (snappier falls),
-  `max_fall_speed`, `body_size` (collision box).
+  `max_fall_speed`, `air_speed`, `body_size` (collision box).
 - **Abilities**: `dash_speed`, `dash_time`, and the `can_*` switches.
   `ledge_reach` is how high the hands are above the feet in the last
   `ledge_grab` frame (the top of the raised hand, minus about 4 px for the
@@ -39,9 +39,12 @@ Constants shared by every hero are at the top of
 `COUNTER_WINDOW`, `HARD_LANDING_SPEED`, and the `EMBER_*` meter values. The
 short-hop strength is the `0.45` in `_state_move`.
 
+For hit pauses, shake, thrown enemies and how moves link together, see
+[combat-feel.md](combat-feel.md).
+
 Test: play the test room (F6 on `scenes/rooms/test_room.tscn`). If you change
-jump height or distance, run `tests/cinder_ward_test.tscn`: it checks that
-every jump on the Cinder Ward route can still be made.
+jump height or distance, run `tests/combat_feel_test.tscn` (what every level
+needs) and `tests/cinder_ward_test.tscn` (every jump on the Cinder Ward route).
 
 ## Add or change a move
 

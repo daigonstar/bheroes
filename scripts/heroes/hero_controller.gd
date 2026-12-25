@@ -57,7 +57,6 @@ const CROUCH_PRESS := 0.6
 const CROUCH_KEEP := 0.4
 ## How long getting back up shows.
 const STAND_TIME := 0.06
-const HARD_LANDING_SPEED := 500.0
 ## Extra damage, as a share of a hit. They add up: a critical hit from behind
 ## does 1 + 0.5 + 0.75 times its damage.
 const BACKSTAB := 0.5
@@ -67,6 +66,14 @@ const CRIT := 0.75
 const PARRY_EDGE: Array[float] = [0.0, 0.3, 0.5, 0.7]
 const PARRY_EDGE_TIME := 4.0
 const EDGE_COLOR := Color(1.0, 0.85, 0.35)
+const HARD_LANDING_SPEED := 590.0
+## An attack pressed this long before the hero is free to swing still comes out:
+## during a roll, a landing, a flinch or the end of the last attack.
+const ATTACK_BUFFER := 0.15
+## A combo carries on if the next press comes this soon after a swing ends.
+const CHAIN_WINDOW := 0.22
+## An attack that would fall just short steps in this far (px) to connect.
+const STEP_IN := 36.0
 const EMBER_MAX := 100.0
 const EMBER_PER_HIT := 4.0
 const EMBER_PER_PARRY := 25.0
@@ -133,6 +140,12 @@ var _air_jumps_used := 0
 var _air_jump_time := 0.0
 var _counter_time := 0.0
 var _follow_time := 0.0
+## The last attack button pressed and how much longer it counts.
+var _want: StringName = &""
+var _want_time := 0.0
+## The swing that just ended, and how much longer the combo can go on from it.
+var _chain: AttackData
+var _chain_time := 0.0
 var _hover_left := 0.0
 var _hovering := false
 ## Jump was pressed in the air, and is still held.
@@ -270,6 +283,12 @@ func _physics_process(delta: float) -> void:
 			edge = 0
 		queue_redraw()
 	_follow_time = maxf(_follow_time - delta, 0.0)
+	_chain_time = maxf(_chain_time - delta, 0.0)
+	_want_time = maxf(_want_time - delta, 0.0)
+	for button: StringName in [&"attack_light", &"attack_heavy"]:
+		if input.just_pressed(button):
+			_want = button
+			_want_time = ATTACK_BUFFER
 	_regrab_block = maxf(_regrab_block - delta, 0.0)
 	collision_mask = LAYER_WORLD | (0 if _drop_timer > 0.0 else LAYER_PLATFORM)
 
@@ -359,6 +378,8 @@ func _state_move(delta: float) -> void:
 	elif on_floor and absf(velocity.x) > hero.run_speed * 0.7:
 		_stop_time = 0.16
 	var target := axis * hero.run_speed * stats.speed_mult
+	if not on_floor and not _hovering:
+		target *= hero.air_speed
 	var accel := hero.ground_accel if on_floor else hero.air_accel
 	if on_floor and absf(axis) < 0.2:
 		accel = hero.ground_decel
@@ -403,20 +424,20 @@ func _state_move(delta: float) -> void:
 	_apply_gravity(delta)
 	_hover(delta, on_floor)
 
-	if input.just_pressed(&"attack_light"):
+	if _wants(&"attack_light"):
 		if _follow_time > 0.0 and hero.get_move(hero.dash_follow):
 			_start_follow()
 		elif _counter_time > 0.0 and hero.counter_move != &"":
 			_counter_time = 0.0
 			_try_attack(hero.counter_move)
 		else:
-			_try_attack(hero.ground_light if on_floor else hero.air_light)
+			_try_attack(_carry_on(&"next_light", hero.ground_light if on_floor else hero.air_light))
 		return
-	if input.just_pressed(&"attack_heavy"):
+	if _wants(&"attack_heavy"):
 		if on_floor and input.is_held(&"move_up") and hero.up_heavy != &"":
 			_try_attack(hero.up_heavy)
 		else:
-			_try_attack(hero.ground_heavy if on_floor else hero.air_heavy)
+			_try_attack(_carry_on(&"next_heavy", hero.ground_heavy if on_floor else hero.air_heavy))
 		return
 	if input.just_pressed(&"super") and _start_super():
 		return
@@ -468,9 +489,9 @@ func _state_move(delta: float) -> void:
 		pass
 	elif _hovering and has_anim(&"hover"):
 		_play(&"hover")
-	elif velocity.y < -110.0:
+	elif velocity.y < -125.0:
 		_play(&"rise")
-	elif velocity.y < 110.0:
+	elif velocity.y < 125.0:
 		_play(&"apex")
 	else:
 		_play(&"fall")
@@ -747,6 +768,30 @@ func _start_super() -> bool:
 	return true
 
 
+## An attack button was pressed just now, or a moment ago while the hero was busy.
+func _wants(button: StringName) -> bool:
+	if _want != button or _want_time <= 0.0:
+		return false
+	_want_time = 0.0
+	return true
+
+
+## The next swing of the combo, if the last one has only just ended. Otherwise
+## the button's first attack.
+func _carry_on(link: StringName, first: StringName) -> StringName:
+	if _chain_time <= 0.0 or _chain == null or _chain.airborne == is_on_floor():
+		return first
+	var next: StringName = _chain.get(link)
+	return next if next != &"" and hero.get_move(next) else first
+
+
+## A ground attack is over: back to moving, with the combo still open for a beat.
+func _end_attack() -> void:
+	_chain = current_attack
+	_chain_time = CHAIN_WINDOW
+	_enter(State.MOVE)
+
+
 func _try_attack(move_id: StringName) -> void:
 	var move := hero.get_move(move_id)
 	if move:
@@ -759,6 +804,8 @@ func _start_attack(move: AttackData, side := 0) -> void:
 	_hit_this_attack.clear()
 	_swing_fx_done = false
 	_buffered_attack = &""
+	_want_time = 0.0
+	_chain_time = 0.0
 	_enter(State.ATTACK)
 	current_attack = move
 	var axis := input.move_axis()
@@ -767,12 +814,47 @@ func _start_attack(move: AttackData, side := 0) -> void:
 	elif absf(axis) > 0.2:
 		facing = 1 if axis > 0.0 else -1
 	if move.lunge > 0.0:
-		velocity.x = move.lunge * facing
+		velocity.x = maxf(move.lunge, _step_in(move)) * facing
 	elif is_on_floor():
 		velocity.x *= 0.3
 	if move.rise != 0.0:
 		velocity.y = move.rise
 	_play(move.animation, true)
+
+
+## The speed that carries a ground attack to somebody just out of its reach, or 0
+## when there's nobody to reach (or no floor to step on).
+func _step_in(move: AttackData) -> float:
+	if move.airborne or move.until_landing or move.projectile_speed > 0.0 or not is_on_floor():
+		return 0.0
+	var rect := Combat.hitbox_rect(move.hitbox, global_position, facing)
+	for i in 4:
+		var step := STEP_IN * i / 3.0
+		if Combat.query(get_world_2d(), Rect2(rect.position + Vector2(step * facing, 0), rect.size), Combat.LAYER_ENEMY_HURTBOX).is_empty():
+			continue
+		if step == 0.0 or not test_move(global_transform.translated(Vector2((step + 8.0) * facing, -2)), Vector2(0, 12)):
+			return 0.0
+		return sqrt(2.0 * hero.ground_decel * 0.6 * (step + 4.0))
+	return 0.0
+
+
+## The follow-through of a ground attack gives way to whatever the player does
+## next, so a finished swing never holds the hero in place.
+func _cut_short(move: AttackData, frame: int) -> bool:
+	if move.airborne or move.until_landing or move.id == hero.super_move or frame <= move.active_end \
+			or _buffered_attack != &"" or not is_on_floor():
+		return false
+	if input.just_pressed(&"jump"):
+		_end_attack()
+		_jump_buffer = JUMP_BUFFER
+		return true
+	if input.just_pressed(&"dash") and _can_dash(true):
+		_start_dash()
+		return true
+	if frame > move.active_end + 1 and absf(input.move_axis()) > 0.5:
+		_end_attack()
+		return true
+	return false
 
 
 func _state_attack(delta: float) -> void:
@@ -838,6 +920,8 @@ func _state_attack(delta: float) -> void:
 		var next := hero.get_move(_buffered_attack)
 		if next:
 			_start_attack(next)
+			return
+	_cut_short(move, frame)
 
 
 func _do_hits(move: AttackData) -> void:
@@ -885,6 +969,8 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 				_set_ember(ember + EMBER_PER_HIT)
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
+			if hit.launches or hit.breaks_aegis:
+				GameFeel.kick(Vector2(direction, signf(hit.knockback.y) * 0.35 if absf(hit.knockback.y) < absf(hit.knockback.x) else -1.0), hit.shake * 1.3)
 			var at := rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5)
 			AttackFx.impact(get_parent(), at, _attack_color(), float(hit.damage), direction)
 			if stats.lifesteal > 0.0:
@@ -940,6 +1026,7 @@ func take_hit(hit: HitInfo) -> bool:
 	if hit.ember_drain > 0.0:
 		_set_ember(ember - hit.ember_drain)
 	_flash = 1.0
+	GameFeel.jolt(sprite, 2.0, hit.hitstop)
 	velocity = hit.knockback
 	if hit.facing != 0:
 		facing = -hit.facing
@@ -951,7 +1038,7 @@ func take_hit(hit: HitInfo) -> bool:
 		_fall()
 	elif hit.launches:
 		Sfx.play(&"hero_hurt", 2.0)
-		velocity.y = minf(velocity.y, -220.0)
+		velocity.y = minf(velocity.y, -220.0) * 1.14  # as high as before gravity went up
 		_enter(State.KNOCKDOWN)
 		_play(&"knockdown", true)
 	elif fury > 1.0:
@@ -1074,7 +1161,7 @@ func _on_animation_finished() -> void:
 	match state:
 		State.ATTACK:
 			if not current_attack or not current_attack.until_landing:
-				_enter(State.MOVE)
+				_end_attack()
 		State.CLIMB:
 			_finish_climb()
 		State.ACTION:
@@ -1146,8 +1233,8 @@ func _leave_tag_out() -> void:
 	ghost.create_tween().tween_property(ghost, ^"modulate:a", 0.0, 0.3)
 
 
-func _update_flash(delta: float) -> void:
-	_flash = maxf(_flash - delta * 6.0, 0.0)
+func _update_flash(_delta: float) -> void:
+	_flash = maxf(_flash - 9.0 / Engine.physics_ticks_per_second, 0.0)  # runs on through a hit-stop
 	# Longer than a few seconds means a scene is keeping them safe: no blinking.
 	var blink := _invulnerable > 0.0 and _invulnerable < 5.0 and state in [State.MOVE, State.HURT, State.KNOCKDOWN] \
 		and int(_invulnerable * 20.0) % 2 == 0

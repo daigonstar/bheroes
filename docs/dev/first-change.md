@@ -30,13 +30,13 @@ Goal: learn that most tuning lives in **resources** you edit in the Inspector.
 
 1. FileSystem → `data/heroes/renji.tres` → double-click.
 2. The Inspector now shows Renji's data. Open the **Stats** group.
-3. Change `jump_velocity` from `380` to `480`. (Up is negative in 2D, so the
+3. Change `jump_velocity` from `435` to `535`. (Up is negative in 2D, so the
    code uses `-jump_velocity` to go up; you just pick how strong.)
 4. Save with **Ctrl+S**, then **F6** on the test room.
 5. Jump. He goes much higher. Try `gravity` too: lower is floatier.
 
-Put it back to `380` when you're done (or keep a value you like better).
-Cinder Ward's jumps were designed around 380, and its test checks them.
+Put it back to `435` when you're done (or keep a value you like better).
+Cinder Ward's jumps were designed around 435, and its test checks them.
 
 ## Change 2: make a new weapon (no code)
 
