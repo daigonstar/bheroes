@@ -26,7 +26,7 @@ const RED := Color(0.96, 0.2, 0.3)
 @export var her := PackedStringArray()
 ## Instead of `her` after a defeat.
 @export var her_again := PackedStringArray()
-## When it's over. Cue: "strike".
+## When it's over. Cues: "strike", "light" (what is left of Suzu goes to the box).
 @export var after := PackedStringArray()
 @export_group("What gives them away")
 ## Kuro's hint, a few seconds into each part.
@@ -131,6 +131,33 @@ func _on_cue(what: StringName) -> void:
 				Sfx.play(&"hit_heavy")
 				Sfx.play(&"swing_heavy", -4.0)
 				GameFeel.shake(4.0, 0.2)
+		&"light":
+			if not scene.skipped:
+				_let_her_go()
+
+
+## What is left of Suzu gets up from the Tailor and goes towards the box: step,
+## step, hop. Only Kuro sees it.
+func _let_her_go() -> void:
+	scene._put("SUZU", "suzu", Vector2(tailor.global_position.x, floor_y) - scene.global_position, &"idle", false)
+	var her_light := scene._cast["SUZU"] as Node2D
+	Tailor.as_light(her_light)
+	var spr := her_light.get_node(^"Sprite") as AnimatedSprite2D
+	var t := her_light.create_tween()
+	t.tween_interval(1.6)
+	var x := her_light.position.x
+	for i in 6:
+		var big := i % 3 == 2
+		x += 40.0 if big else 28.0
+		t.tween_callback(func() -> void:
+			scene._act("SUZU", &"rise" if big else &"run")
+			if big:
+				Sfx.play(&"small_bell", -10.0))
+		t.tween_property(her_light, ^"position:x", x, 0.34)
+		if big:
+			t.parallel().tween_property(spr, ^"position:y", -13.0, 0.17).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+			t.parallel().tween_property(spr, ^"position:y", 0.0, 0.17).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD).set_delay(0.17)
+	t.parallel().tween_property(her_light, ^"modulate:a", 0.0, 0.34)
 
 
 ## Step, step, hop. The Tailor shows it off.
