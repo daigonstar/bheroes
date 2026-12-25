@@ -7,7 +7,7 @@ The people of the side missions are in [hero_missions_art_prompts.md](hero_missi
 ## How to run them
 
 1. Do 1, 8, 2, 3 and 4 first. They change the most on screen. After that, any order.
-2. The prompts are written for Nano Banana 2.1. Set the size to 4K (it starts at 1K) and the shape to 16:9, or 21:9 for the three skies. Attach the files named above each prompt **in that order**, because the prompt calls them the first, second and third picture. They are in the `attach` folder of the zip. Then paste the whole block.
+2. The prompts are written for Nano Banana 2.1. Set the size to 2K and the shape to 16:9, or 21:9 for the three skies. Attach the files named above each prompt **in that order**, because the prompt calls them the first, second and third picture. They are in the `attach` folder of the zip. Then paste the whole block.
 3. Check that nothing touches its neighbour, and that every piece is there and in the right order. The order is how the game knows what each piece is. If one piece is missing or wrong, ask for that alone in the same chat: "Keep everything exactly as it is, and only change ..."
 4. Banana 2.1 can't make a see-through background, so these ask for flat magenta or bright green instead. Leave that colour in and don't cut anything out yourself.
 5. Send the pictures back in the thread, exactly as they came out. Claude removes the background colour, cuts them up and puts them in the game.
@@ -64,7 +64,7 @@ The dummies matter most: they're standing the way Kuro's family used to stand.
 Save as `tailor_props.png`. Attach: `ward7_props.png`, `tailor_now.png`, `hall_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art PROPS for a polite old tailor's workshop hidden under a slaughterhouse, a clan's empty training hall at night, and a wet rooftop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art PROPS for a polite old tailor's workshop hidden under a slaughterhouse, a clan's empty training hall at night, and a wet rooftop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second and third attached pictures show the places as they are now, with rough stand-ins: keep the same mood and colours, and make everything richer and better drawn.
 
@@ -85,7 +85,7 @@ The gate is what the whole mission looks at, and the things on the steps are wha
 Save as `gate_props.png`. Attach: `ward7_props.png`, `gate_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art PROPS for the long stone stair and great gate of an old, rich Japanese family house at night in the rain, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art PROPS for the long stone stair and great gate of an old, rich Japanese family house at night in the rain, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second attached picture shows the place as it is now, with rough stand-ins: keep the same mood and colours, and make everything richer and better drawn.
 
@@ -106,7 +106,7 @@ The two benches are the same bench: one from Volt's first year, one from now.
 Save as `works_props.png`. Attach: `centre_props_sheet.png`, `works_now.png`, `paint_room_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art PROPS for a spotless android factory hidden under a luxury shop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people, except the one in the photograph. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art PROPS for a spotless android factory hidden under a luxury shop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people, except the one in the photograph. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second and third attached pictures show the factory and the paint room as they are now, with rough stand-ins: keep the same mood and colours, and make everything richer and better drawn.
 
@@ -127,7 +127,7 @@ Suzu always wanted to see all of Ward-7 from the top. This is what Kuro looks at
 Save as `mission_backdrops.png`. Attach: `gate_now.png`, `roof_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art BACKGROUND STRIPS for a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Seen straight on from far away, no perspective lines, no people. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette of deep blues, purples and small bright lights. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art BACKGROUND STRIPS for a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available. Seen straight on from far away, no perspective lines, no people. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette of deep blues, purples and small bright lights. No words, letters or numbers anywhere.
 
 The first and second attached pictures show the two places as they are now, with rough stand-ins: keep their colours and mood.
 
@@ -147,7 +147,7 @@ Kuro's mission. Three places, one sheet. The shop should feel cosy and wrong, th
 Save as `tailor_surfaces.png`. Attach: `ward7_surfaces.png`, `tailor_now.png`, `hall_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a polite old tailor's workshop hidden under a slaughterhouse, a clan's empty training hall at night, and a wet rooftop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a polite old tailor's workshop hidden under a slaughterhouse, a clan's empty training hall at night, and a wet rooftop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second and third attached pictures show the places as they are now, with rough stand-ins: keep the same mood and colours, and make everything richer and better drawn.
 
@@ -167,7 +167,7 @@ Sakura's mission. The stair, the garden wall and the gate borrow Cinder Ward's s
 Save as `gate_surfaces.png`. Attach: `ward7_surfaces.png`, `gate_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for the long stone stair and great gate of an old, rich Japanese family house at night in the rain, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for the long stone stair and great gate of an old, rich Japanese family house at night in the rain, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second attached picture shows the place as it is now, with rough stand-ins: keep the same mood and colours, and make everything richer and better drawn.
 
@@ -187,7 +187,7 @@ Volt's mission. The factory is cold and perfect, and Edda's paint room is the on
 Save as `works_surfaces.png`. Attach: `centre_surfaces_sheet.png`, `works_now.png`, `paint_room_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a spotless android factory hidden under a luxury shop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a spotless android factory hidden under a luxury shop, in a dark cyberpunk game (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second and third attached pictures show the factory and the paint room as they are now, with rough stand-ins: keep the same mood and colours, and make everything richer and better drawn.
 
@@ -207,7 +207,7 @@ The whole of Chapter 4 still uses rough textures drawn by code, so this sheet ch
 Save as `dock19_surfaces.png`. Attach: `ward7_surfaces.png`, `dock19_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a dark cyberpunk harbour at night, wet, rusty and salt-worn (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for a dark cyberpunk harbour at night, wet, rusty and salt-worn (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second attached picture shows the place as it is now, with rough stand-ins: keep the same mood and colours, ignore any people, words and menus in it, and make everything richer and better drawn.
 
@@ -229,7 +229,7 @@ Check the spelling on the signs before you keep it.
 Save as `dock19_props.png`. Attach: `ward7_props.png`, `dock19_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art PROPS AND SIGNS for a dark cyberpunk harbour at night, wet, rusty and salt-worn (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. The only words allowed are the ones in quotes below, spelled exactly.
+Create a 16:9 sheet of 32-bit era pixel-art PROPS AND SIGNS for a dark cyberpunk harbour at night, wet, rusty and salt-worn (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. The only words allowed are the ones in quotes below, spelled exactly.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second attached picture shows the place as it is now, with rough stand-ins: keep the same mood and colours, ignore any people, words and menus in it, and make everything richer and better drawn.
 
@@ -250,7 +250,7 @@ The dojo appears in Renji's memories, so its two floors are seen up close, befor
 Save as `alleys_surfaces.png`. Attach: `ward7_surfaces.png`, `alleys_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for old back alleys, a burned-down sword dojo and an abandoned underground train, with rooftops and a slaughterhouse next door, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art TEXTURE TILES for old back alleys, a burned-down sword dojo and an abandoned underground train, with rooftops and a slaughterhouse next door, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second attached picture shows the place as it is now, with rough stand-ins: keep the same mood and colours, ignore any people, words and menus in it, and make everything richer and better drawn.
 
@@ -270,7 +270,7 @@ The last three are the only Ward-7 props still drawn by code.
 Save as `alleys_props.png`. Attach: `ward7_props.png`, `alleys_now.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art PROPS AND SIGNS for old back alleys, a burned-down sword dojo and an abandoned underground train, with rooftops and a slaughterhouse next door, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
+Create a 16:9 sheet of 32-bit era pixel-art PROPS AND SIGNS for old back alleys, a burned-down sword dojo and an abandoned underground train, with rooftops and a slaughterhouse next door, in a dark cyberpunk city (PlayStation 1 / Sega Saturn era), at the largest resolution available. Flat, straight-on views, evenly lit, no perspective, no cast light or shadow. One consistent chunky pixel size, hard edges, no soft glow, no blur, limited palette. No people. No words, letters or numbers anywhere.
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy its pictures. The second attached picture shows the place as it is now, with rough stand-ins: keep the same mood and colours, ignore any people, words and menus in it, and make everything richer and better drawn.
 
@@ -291,7 +291,7 @@ Its clouds are the roughest thing left in the ward.
 Save as `dock19_sky.png`. Nothing to attach.
 
 ```text
-Create a very wide (21:9) 32-bit era pixel-art NIGHT SKY PANORAMA for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). The left and right edges must join seamlessly.
+Create a very wide (21:9) 32-bit era pixel-art NIGHT SKY PANORAMA for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available. The left and right edges must join seamlessly.
 
 Top half: deep blue-black with a few faint stars and long banks of harbour smoke, lit dull orange from below by a fire out of sight. The smoke thins out towards the middle line, where a thin band of dirty orange light sits. Bottom half: plain dark red-brown, fading darker, with nothing in it.
 
@@ -307,7 +307,7 @@ The high roof in Kuro's mission is nearly all sky.
 Save as `ward7_sky.png`. Nothing to attach.
 
 ```text
-Create a very wide (21:9) 32-bit era pixel-art NIGHT SKY PANORAMA for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). The left and right edges must join seamlessly.
+Create a very wide (21:9) 32-bit era pixel-art NIGHT SKY PANORAMA for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available. The left and right edges must join seamlessly.
 
 Top half: near-black violet, falling through layered purple and crimson storm clouds. A thin band of burning orange-red light sits exactly on the middle line. Bottom half: plain dark wine-purple, fading darker, with nothing in it.
 
@@ -323,7 +323,7 @@ The oldest one. It also sits behind the title screen, so skip it if you like tha
 Save as `cinder_sky.png`. Nothing to attach.
 
 ```text
-Create a very wide (21:9) 32-bit era pixel-art NIGHT SKY PANORAMA for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K). The left and right edges must join seamlessly.
+Create a very wide (21:9) 32-bit era pixel-art NIGHT SKY PANORAMA for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available. The left and right edges must join seamlessly.
 
 Top half: deep navy with many small stars, thin torn clouds in violet and one small, warm crescent moon a little left of the middle, falling to violet near the middle line. Bottom half: violet fading into dark plum with a faint red warmth, with nothing in it.
 
@@ -339,7 +339,7 @@ Shown when you pick a ward on the bunker's map. Wards that aren't built yet stay
 Save as `map_wards.png`. Attach: `street_sheet.png`
 
 ```text
-Create a 16:9 sheet of small 32-bit era pixel-art LOCATION PICTURES for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K).
+Create a 16:9 sheet of small 32-bit era pixel-art LOCATION PICTURES for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available.
 
 Match the pixel size and mood of the first attached picture. Use it ONLY for style: do not copy its pictures.
 
@@ -362,7 +362,7 @@ Tiny, so this one makes the least difference.
 Save as `map_icons.png`. Attach: `ui_icons_2.png`
 
 ```text
-Create a 16:9 sheet of 32-bit era pixel-art MAP MARKERS for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available (4K).
+Create a 16:9 sheet of 32-bit era pixel-art MAP MARKERS for a dark cyberpunk action game (PlayStation 1 / Sega Saturn era), at the largest resolution available.
 
 Match the style of the first attached picture, but do not copy its pictures.
 
