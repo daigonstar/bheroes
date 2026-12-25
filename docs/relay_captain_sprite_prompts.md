@@ -1,6 +1,6 @@
 # Relay Captain: sprite-sheet prompts
 
-Five sheets (86 frames) that replace the Ward-7 boss's stand-in with the captain from the finished reference sheet, `references/characters/captain.png`. The stand-in stays in the game until all five are ready.
+Five sheets (86 frames) that replace the Ward-7 boss's stand-in with the captain from the finished reference sheet, `references/characters/captain.png`. **All five are painted and in the game (25 December 2026).** The prompts stay here in case one ever needs redoing.
 
 **What changes from the captain in the game now:** the stand-in is a masked ninja from the first prototype. The reference sheet is a bigger, broader man with a bare face, black ponytail and stubble, a sleeveless coat, bare arms and one shoulder guard, and a sword longer than he is tall. The stand-in also has only one or two pictures for most moves.
 
@@ -24,7 +24,7 @@ Rows are short on purpose. The sword is so long that more frames in a row would 
 
 ## Packing them (for whoever puts them in the game)
 
-- `manifest.json` in that folder already matches these rows. Run `python3 tools/pack_hero_sheets.py art_source/enemies/relay_captain/manifest.json`, then add `relay_captain` to `PACKED` in `tools/build_placeholder_sprites.py`.
+- `manifest.json` in that folder matches these rows. Run `python3 tools/pack_hero_sheets.py art_source/enemies/relay_captain/manifest.json` after changing a sheet.
 - New rows, named to match the reworked boss fight: `pommel` (with its own `pommel_windup`), `cleave_stuck`, `cleave_free`, `sheathed`, `blossom_dash`, `blossom_end` and `stagger_long`. `sheathed` is used by both the last stand and the halfway move, and the last frame of `blossom_end` is held.
 - If the painted walk comes out as one step repeated, see `tools/build_run_cycles.py` ([art-pipeline.md](dev/art-pipeline.md)).
 
