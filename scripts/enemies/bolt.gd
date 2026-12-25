@@ -5,6 +5,8 @@ extends Node2D
 ## it. Guard blocks it, and a parry staggers whoever fired it.
 
 const LAYER_WORLD := 1
+## Every bolt in the air.
+const GROUP := &"bolt"
 
 var velocity := Vector2.ZERO
 var damage := 8
@@ -36,6 +38,7 @@ static func fire(parent: Node, from: Vector2, vel: Vector2, props: Dictionary = 
 	for key: String in props:
 		b.set(key, props[key])
 	b.z_index = 15
+	b.add_to_group(GROUP)
 	parent.add_child(b)
 	if b.sfx != &"":
 		Sfx.play_at(b.sfx, from)

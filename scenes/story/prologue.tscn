@@ -1,0 +1,414 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/story_film.gd" id="film"]
+[ext_resource type="Script" path="res://scripts/world/side/film_shot.gd" id="shot"]
+[ext_resource type="Sky" path="res://assets/textures/centre/centre_sky.tres" id="sky_centre"]
+[ext_resource type="Sky" path="res://assets/textures/cinder_ward/cinder_ward_sky.tres" id="sky_cinder"]
+[ext_resource type="Sky" path="res://assets/textures/dock19/dock19_sky.tres" id="sky_dock19"]
+[ext_resource type="Sky" path="res://assets/textures/ward7/ward7_sky.tres" id="sky_ward7"]
+
+[sub_resource type="Environment" id="Env_centre"]
+background_mode = 2
+sky = ExtResource("sky_centre")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.7, 0.84, 1)
+ambient_light_energy = 0.62
+fog_enabled = true
+fog_light_color = Color(0.2, 0.18, 0.38, 1)
+fog_density = 0.0065
+fog_sky_affect = 0.1
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.06
+glow_hdr_threshold = 1.05
+
+[sub_resource type="Environment" id="Env_wall"]
+background_mode = 2
+sky = ExtResource("sky_centre")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.7, 0.84, 1)
+ambient_light_energy = 0.62
+fog_enabled = true
+fog_light_color = Color(0.2, 0.18, 0.38, 1)
+fog_density = 0.004
+fog_sky_affect = 0.1
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.06
+glow_hdr_threshold = 1.05
+
+[sub_resource type="Environment" id="Env_spire"]
+background_mode = 2
+sky = ExtResource("sky_ward7")
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.5, 0.7, 1)
+ambient_light_energy = 0.45
+fog_enabled = true
+fog_light_color = Color(0.24, 0.1, 0.19, 1)
+fog_density = 0.003
+fog_sky_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.1
+glow_hdr_threshold = 1.0
+
+[sub_resource type="Environment" id="Env_ward7"]
+background_mode = 2
+sky = ExtResource("sky_ward7")
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.5, 0.7, 1)
+ambient_light_energy = 0.45
+fog_enabled = true
+fog_light_color = Color(0.24, 0.1, 0.19, 1)
+fog_density = 0.009
+fog_sky_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.1
+glow_hdr_threshold = 1.0
+
+[sub_resource type="Environment" id="Env_metro"]
+background_mode = 1
+background_color = Color(0.012, 0.012, 0.026, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.48, 0.7, 1)
+ambient_light_energy = 0.42
+fog_enabled = true
+fog_light_color = Color(0.05, 0.05, 0.1, 1)
+fog_density = 0.016
+fog_sky_affect = 0.0
+glow_enabled = true
+glow_intensity = 0.65
+glow_bloom = 0.1
+glow_hdr_threshold = 1.0
+
+[sub_resource type="Environment" id="Env_dock19"]
+background_mode = 2
+sky = ExtResource("sky_dock19")
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.52, 0.7, 1)
+ambient_light_energy = 0.45
+fog_enabled = true
+fog_light_color = Color(0.15, 0.12, 0.17, 1)
+fog_density = 0.007
+fog_sky_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.1
+glow_hdr_threshold = 1.0
+
+[sub_resource type="Environment" id="Env_foundry"]
+background_mode = 1
+background_color = Color(0.07, 0.03, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.55, 0.6, 1)
+ambient_light_energy = 0.7
+fog_enabled = true
+fog_light_color = Color(0.16, 0.07, 0.07, 1)
+fog_density = 0.012
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.08
+glow_hdr_threshold = 0.95
+
+[sub_resource type="Environment" id="Env_ward3"]
+background_mode = 1
+background_color = Color(0.075, 0.075, 0.13, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.64, 0.86, 1)
+ambient_light_energy = 0.75
+fog_enabled = true
+fog_light_color = Color(0.1, 0.1, 0.17, 1)
+fog_density = 0.011
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.08
+glow_hdr_threshold = 0.95
+
+[sub_resource type="Environment" id="Env_aqueduct"]
+background_mode = 1
+background_color = Color(0.03, 0.055, 0.075, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.72, 0.8, 1)
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_light_color = Color(0.06, 0.1, 0.13, 1)
+fog_density = 0.011
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.08
+glow_hdr_threshold = 0.95
+
+[sub_resource type="Environment" id="Env_door"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.56, 0.72, 1)
+ambient_light_energy = 0.75
+fog_enabled = true
+fog_light_color = Color(0.04, 0.04, 0.07, 1)
+fog_density = 0.012
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.08
+glow_hdr_threshold = 0.95
+
+[sub_resource type="Environment" id="Env_cinder"]
+background_mode = 2
+sky = ExtResource("sky_cinder")
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.4, 0.62, 1)
+ambient_light_energy = 1.15
+fog_enabled = true
+fog_light_color = Color(0.2, 0.17, 0.32, 1)
+fog_density = 0.011
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.15
+glow_hdr_threshold = 0.85
+
+[node name="Prologue" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("film")
+
+[node name="Crossing" type="Node" parent="."]
+script = ExtResource("shot")
+title = "CITY CENTRE"
+status = "9:00 PM   ALL SERVICES NORMAL"
+lines = PackedStringArray("NEWSREADER: Good evening. It's nine o'clock, the trains are on time, and the rain should stay on the other side of the wall.", "NEWSREADER: It's three years since the Hollowing closed the outer wards. Mr. Voss has a message for everybody who's helped.")
+place = "res://assets/3d/centre/city_centre_set.glb"
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")
+environment = SubResource("Env_centre")
+people = PackedStringArray("centre_crowd_01 walk 40 0 -2", "centre_crowd_02 phone 43 0 -4 left", "centre_crowd_03 look 46 0 -3", "centre_crowd_04 idle 47 0 -3.2 left", "centre_crowd_05 walk 50 0 -6", "centre_crowd_06 phone 53 0 -5", "centre_crowd_07 idle 36 0 -5 left", "centre_crowd_08 look 56 0 -7")
+from = Vector3(41.2, 3, 10)
+look_from = Vector3(45, 3.6, -18)
+to = Vector3(43, 3.4, 9)
+look_to = Vector3(45.6, 4.6, -18)
+field_of_view = 44.0
+seconds = 13.0
+fade_in = 1.6
+music = &"centre_crossing"
+
+[node name="Voss" type="Node" parent="."]
+script = ExtResource("shot")
+lines = PackedStringArray("VOSS: Good evening. Three years ago the outer wards fell ill. The Hollowing is a disease, and we are going to cure it.", "VOSS: We closed those wards so that nobody else would catch it. Every bed out there is paid for by somebody watching this.", "VOSS: Thank you for being so patient with us.")
+place = "res://assets/3d/centre/city_centre_set.glb"
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")
+environment = SubResource("Env_centre")
+people = PackedStringArray("centre_crowd_09 look 35.5 0 -6", "centre_crowd_10 look 37 0 -7", "centre_crowd_11 idle 39.5 0 -6.4 left", "centre_crowd_12 look 41 0 -7.4 left")
+from = Vector3(43, 8.6, 4)
+look_from = Vector3(39, 12.4, -19)
+to = Vector3(41, 10, -1)
+look_to = Vector3(38.8, 13, -19)
+field_of_view = 42.0
+seconds = 17.0
+
+[node name="Passersby" type="Node" parent="."]
+script = ExtResource("shot")
+lines = PackedStringArray("SHOPPER: He looks tired, poor man. I sent a little extra this month.", "OFFICE WORKER: My sister had a flat in Ward-7. She always said she'd move back in.", "SHOPPER: Well. They're looking after her now.", "OFFICE WORKER: ...Shall we get dumplings?")
+place = "res://assets/3d/centre/city_centre_set.glb"
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7")
+environment = SubResource("Env_centre")
+people = PackedStringArray("centre_crowd_01 look 64 0 0", "centre_crowd_02 idle 65.7 0 -0.2 left", "centre_crowd_03 phone 69 0 -2.4", "centre_crowd_08 walk 61.4 0 -3", "centre_crowd_05 idle 71 0 -3 left")
+from = Vector3(62, 1.8, 5.6)
+look_from = Vector3(65.4, 0.7, -6)
+to = Vector3(63.4, 1.8, 5.0)
+look_to = Vector3(66.4, 0.8, -6)
+field_of_view = 40.0
+seconds = 14.0
+
+[node name="Monorail" type="Node" parent="."]
+script = ExtResource("shot")
+title = "QUARANTINE WALL"
+status = "EAST MONORAIL   NO STOPS BEYOND THIS POINT"
+lines = PackedStringArray("CONDUCTOR: We're now passing over the wall. You may like to lower your blinds on the left.", "CONDUCTOR: There's no risk to passengers. There's just not a lot to see.")
+place = "res://assets/3d/prologue/wall.glb"
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/ward7")
+environment = SubResource("Env_wall")
+mover = "res://assets/3d/prologue/train.glb"
+mover_from = Vector3(-34, 7.4, -6.2)
+mover_to = Vector3(16, 7.4, -6.2)
+from = Vector3(-7, 11, 24)
+look_from = Vector3(-3, 3, -14)
+to = Vector3(3, 10.5, 24)
+look_to = Vector3(4, 3, -14)
+field_of_view = 58.0
+seconds = 13.0
+
+[node name="Spire" type="Node" parent="."]
+script = ExtResource("shot")
+lines = PackedStringArray("LANTERN (COMM): It isn't a disease.", "LANTERN (COMM): One night three years ago, that tower got a hook into everybody out here. It's been pulling ever since.", "LANTERN (COMM): They walk, and they breathe, and they say the last thing they were saying. The rest of them goes up there.", "LANTERN (COMM): We call them Hollows. There aren't any beds. There's me on the radio, once a night, going round the lines.")
+place = "res://assets/3d/prologue/spire.glb"
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro")
+environment = SubResource("Env_spire")
+from = Vector3(-2, 7, 18)
+look_from = Vector3(0, 20, -110)
+to = Vector3(0, 9, 12)
+look_to = Vector3(0, 34, -110)
+field_of_view = 56.0
+seconds = 20.0
+static_cut = true
+rain = true
+silence = true
+
+[node name="Ward7" type="Node" parent="."]
+script = ExtResource("shot")
+title = "WARD-7"
+status = "LINE 1   NO ANSWER"
+lines = PackedStringArray("LANTERN (COMM): Ward-7. The gangs have the roofs, and they charge rent for them. Nobody has the streets.")
+place = "res://assets/3d/ward7/ward7_set.glb"
+own_textures = "res://assets/textures/ward7"
+environment = SubResource("Env_ward7")
+people_tint = Color(1, 0.85, 0.9, 1)
+people = PackedStringArray("red_samurai idle 32.2 0.7 -0.4 left", "red_samurai idle 28.4 0 -1.2")
+from = Vector3(25, 3.4, 11)
+look_from = Vector3(40, 5, -22)
+to = Vector3(28, 3.2, 9)
+look_to = Vector3(43, 5, -22)
+field_of_view = 52.0
+seconds = 9.0
+static_cut = true
+street_camera = true
+music = &"centre_dead_air"
+
+[node name="Metro" type="Node" parent="."]
+script = ExtResource("shot")
+title = "THE METRO"
+status = "LINE 2   PUMPS OFF"
+lines = PackedStringArray("LANTERN (COMM): The metro. The pumps stopped, so it's flooded. There's singing down there at night, and I don't know who it is.")
+place = "res://assets/3d/metro/metro_set.glb"
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")
+environment = SubResource("Env_metro")
+from = Vector3(20, 3, 8)
+look_from = Vector3(34, 1.5, -6)
+to = Vector3(23, 3, 7.4)
+look_to = Vector3(37, 1.5, -6)
+field_of_view = 52.0
+seconds = 9.0
+static_cut = true
+street_camera = true
+
+[node name="Dock19" type="Node" parent="."]
+script = ExtResource("shot")
+title = "DOCK 19"
+status = "LINE 3   NO SHIPS DUE"
+lines = PackedStringArray("LANTERN (COMM): Dock 19. Nothing's supposed to land there any more. Some nights the lights are on anyway.")
+place = "res://assets/3d/dock19/dock19_set.glb"
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7")
+environment = SubResource("Env_dock19")
+from = Vector3(20, 6, 14)
+look_from = Vector3(50, 5, -20)
+to = Vector3(26, 6, 14)
+look_to = Vector3(56, 5, -20)
+field_of_view = 52.0
+seconds = 9.0
+static_cut = true
+street_camera = true
+
+[node name="Foundry" type="Node" parent="."]
+script = ExtResource("shot")
+title = "THE FOUNDRY"
+status = "LINE 4   SHIFT NOT ENDED"
+lines = PackedStringArray("LANTERN (COMM): The foundry. It happened in the middle of a shift. They're all still standing at their places.", "FOREMAN: —you get off home, I'll finish this one for—")
+place = "res://assets/3d/prologue/foundry.glb"
+own_textures = "res://assets/textures/dock19"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro")
+environment = SubResource("Env_foundry")
+people_tint = Color(1.5, 1.1, 1, 1)
+people = PackedStringArray("hollow idle 1.5 0 -1", "hollow idle_b -2.5 0 -2.5 left", "hollow idle_c 4 0 -3.4", "hollow idle -6 0 -2")
+from = Vector3(6, 2.4, 7)
+look_from = Vector3(-5, 2.2, -12)
+to = Vector3(3.4, 2.2, 5.6)
+look_to = Vector3(-6, 2.4, -12)
+field_of_view = 50.0
+seconds = 11.0
+static_cut = true
+street_camera = true
+
+[node name="Ward3" type="Node" parent="."]
+script = ExtResource("shot")
+title = "WARD-3"
+status = "LINE 5   RINGING"
+lines = PackedStringArray("LANTERN (COMM): Ward-3. I don't know anybody there now. I still ring.", "MAN: —I'll call you as soon as I get in, I'll—")
+place = "res://assets/3d/prologue/ward3.glb"
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/dock19", "res://assets/textures/centre")
+environment = SubResource("Env_ward3")
+people_tint = Color(1.15, 1.2, 1.4, 1)
+people = PackedStringArray("hollow idle_b 0.6 0 -9.5")
+from = Vector3(-1, 2, 7)
+look_from = Vector3(1.6, 1.6, -14)
+to = Vector3(1, 1.9, 2)
+look_to = Vector3(2.0, 1.6, -14)
+field_of_view = 46.0
+seconds = 10.0
+static_cut = true
+street_camera = true
+rain = true
+sound = &"phone_ring"
+
+[node name="Aqueduct" type="Node" parent="."]
+script = ExtResource("shot")
+title = "SECTOR-9 AQUEDUCT"
+status = "LINE 6   WATER RUNNING"
+lines = PackedStringArray("LANTERN (COMM): Sector-9. The water's still running. That's all I can tell you about Sector-9.")
+place = "res://assets/3d/prologue/aqueduct.glb"
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")
+environment = SubResource("Env_aqueduct")
+from = Vector3(-3, 2.6, 10)
+look_from = Vector3(3, 3.4, -20)
+to = Vector3(2, 2.4, 8)
+look_to = Vector3(2, 3.8, -20)
+field_of_view = 56.0
+seconds = 8.0
+static_cut = true
+street_camera = true
+
+[node name="Door" type="Node" parent="."]
+script = ExtResource("shot")
+title = "- - -"
+status = "LINE 7   NO SIGNAL"
+lines = PackedStringArray("LANTERN (COMM): Line seven just rings. I give it a minute, and then I put it down.")
+hold = 4.0
+place = "res://assets/3d/prologue/door.glb"
+own_textures = "res://assets/textures/metro"
+more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")
+environment = SubResource("Env_door")
+from = Vector3(0, 2.6, 8)
+look_from = Vector3(0, 3.4, -10)
+to = Vector3(0, 2.6, 3.5)
+look_to = Vector3(0, 3.4, -10)
+field_of_view = 52.0
+seconds = 8.0
+static_cut = true
+street_camera = true
+sound = &"phone_ring"
+
+[node name="Cinder" type="Node" parent="."]
+script = ExtResource("shot")
+title = "CINDER WARD"
+status = "LINE 8   ONE OUT TONIGHT"
+lines = PackedStringArray("LANTERN (COMM): And Cinder Ward. That's us. I've got one out tonight, and he's late.")
+place = "res://assets/3d/cinder_ward/cinder_ward_set.glb"
+light_energy_scale = 1.0
+environment = SubResource("Env_cinder")
+people_tint = Color(1.2, 1.1, 1.3, 1)
+people = PackedStringArray("hollow idle 9.5 0 -0.5", "hollow idle_b 13 0 -1.5 left")
+from = Vector3(4, 5, 13)
+look_from = Vector3(22, 3.6, -14)
+to = Vector3(9, 3, 10)
+look_to = Vector3(24, 3.2, -14)
+field_of_view = 48.0
+seconds = 9.0
+static_cut = true
+rain = true
+music = &"cinder_street"

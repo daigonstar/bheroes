@@ -41,12 +41,14 @@ const COLORS := {
 	"MR. ARISUGAWA": Color(0.9, 0.78, 0.5), "HARUTO": Color(0.95, 0.65, 0.45), "NOZOMI": Color(1.0, 0.8, 0.45), "KIT": Color(0.6, 1.0, 0.75), "JOSS": Color(1.0, 0.7, 0.42),
 	"CANTOR": Color(0.8, 0.62, 1.0), "CHOIR": Color(0.66, 0.6, 0.86), "ASTRELLA": Color(1.0, 0.88, 0.56), "OTTA": Color(0.56, 0.72, 1.0),
 	"REMY": Color(1.0, 0.72, 0.4), "IVES": Color(0.72, 0.8, 1.0), "PELL": Color(0.64, 0.9, 0.6), "MARN": Color(1.0, 0.7, 0.66), "DAVI": Color(0.7, 0.85, 0.9),
+	"NEWSREADER": Color(1.0, 0.82, 0.66), "SHOPPER": Color(1.0, 0.7, 0.72), "OFFICE WORKER": Color(0.72, 0.82, 1.0), "CONDUCTOR": Color(0.7, 0.92, 0.86),
 }
 ## Faces are cut from these sheets when there is no drawn portrait. A finished
 ## one goes in assets/ui/portraits_talk/<name>.png and is used instead.
 const SHEETS := {
 	"RENJI": "heroes/renji", "SAKURA": "heroes/sakura", "KURO": "heroes/kuro", "VOLT": "heroes/volt", "IGNIS": "heroes/ignis",
 	"ASTRELLA": "heroes/astrella", "LANTERN": "npcs/lantern", "TAKEDA": "npcs/takeda", "SUBARU": "npcs/subaru",
+	"SHOPPER": "npcs/centre_crowd_01", "OFFICE WORKER": "npcs/centre_crowd_02",
 	"CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
 	"TROOPER": "enemies/trooper", "SERGEANT": "enemies/escort_sergeant", "CAPTAIN": "enemies/relay_captain", "SAMURAI": "enemies/red_samurai",
 	"SHIRANE": "enemies/clinic_director", "CANTOR": "enemies/arch_cantor", "CHOIR": "enemies/choir_chanter",

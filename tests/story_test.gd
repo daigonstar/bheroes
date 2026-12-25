@@ -5,7 +5,7 @@ extends Node
 
 const DIRS := ["res://scenes/levels", "res://scenes/areas", "res://scenes/hub", "res://scenes/story"]
 const VERBS := {"cast": 3, "walk": 3, "act": 3, "face": 3, "drop": 3, "leap": 5, "fly": 5, "gone": 2, "clear": 1,
-	"camera": 2, "fade": 2, "hero": 2, "hide": 2, "wait": 2, "cue": 2, "sound": 2, "music": 2, "shake": 2, "mark": 2, "join": 2}
+	"camera": 2, "fade": 2, "hero": 2, "hide": 2, "wait": 2, "cue": 2, "sound": 2, "music": 2, "shake": 2, "mark": 2, "join": 2, "film": 2}
 ## Everyone here is Renji alone: Cinder Ward can be walked before Sakura joins.
 const ALONE := ["res://scenes/levels/cinder_ward.tscn", "res://scenes/levels/cinder_side.tscn", "res://scenes/areas/cinder_heights.tscn"]
 
@@ -87,6 +87,8 @@ func _check_direction(where: String, line: String, lines: PackedStringArray) -> 
 				break
 			there = there or other.begins_with("@cast %s " % w[1])
 		check(there, "%s: %s is on stage before %s" % [where, w[1], line])
+	elif verb == "film":
+		check(ResourceLoader.exists("res://scenes/story/%s.tscn" % w[1]), "%s: there is a film called %s" % [where, w[1]])
 	elif verb == "sound":
 		check(Sfx.EVENTS.has(StringName(w[1])), "%s: there is a sound called %s" % [where, w[1]])
 

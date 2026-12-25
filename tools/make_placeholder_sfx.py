@@ -471,6 +471,19 @@ def comm():
     return mix(click, at(hiss, 0.01), at(beeps, 0.05))
 
 
+def static():
+    """A line going bad: a loud crackle that stops short."""
+    crackle = highpass(lowpass(noise(0.3), 6500), 900) * (0.55 + 0.45 * np.sign(tone(0.3, 47, 31)))
+    return shaped(crackle, env(0.3, 0.002, 0.7)) * 0.42
+
+
+def phone_ring():
+    """An old telephone a long way off: two bursts of a bell."""
+    trill = (tone(0.42, 840) + tone(0.42, 1055)) * (0.6 + 0.4 * np.sign(tone(0.42, 22)))
+    burst = shaped(lowpass(trill, 2600), env(0.42, 0.01, 0.6)) * 0.22
+    return mix(burst, at(burst, 0.62), at(burst * 0.12, 0.2), at(burst * 0.12, 0.82))
+
+
 def talk():
     return shaped(tone(0.05, 520, 640, "triangle"), env(0.05, 0.004, 2.0)) * 0.5
 

@@ -107,7 +107,11 @@ func new_game() -> void:
 	check(await arrive(TITLE), "the title screen")
 	(get_tree().current_scene as TitleScreen)._start_new_game(1)
 	check(await arrive(CINDER), "leads into Cinder Ward")
-	check(await see_scene("opening", 9.0), "with the opening, and no menu or map over it")
+	check(await until(func() -> bool: return StoryScene.showing), "with the opening")
+	await frames(120)
+	await press(&"pause")  # skips the film first
+	check(await until(func() -> bool: return level.find_child("Prologue", true, false) == null), "whose film can be skipped")
+	check(await see_scene("opening", 9.0), "and Renji's part after it, with no menu or map over it")
 	check(Party.available().size() == 1 and Party.lead.id == &"renji", "Renji is alone")
 	await frames(40)
 	await snap("street")

@@ -186,7 +186,9 @@ func check_cutscene() -> void:
 	await press(&"map")
 	check(not map.is_open and not get_tree().paused, "Select doesn't open the map over it")
 	check(level.atlas.main.seen.size() == cells, "and what its camera shows isn't put on the map")
-	await press(&"pause")
+	await press(&"pause")  # the film
+	await frames(60)
+	await press(&"pause")  # Renji's part of the scene
 	for i in 300:
 		if not StoryScene.showing:
 			break
