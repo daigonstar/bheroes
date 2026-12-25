@@ -176,14 +176,36 @@ func _captain() -> void:
 	check(await until(func() -> bool: return boss.turned, 60), "so he changes")
 	check(fight.choruses.has(snappedf(cue[0] + boss.current_move.windup, 0.1)), "with the song on its way to the chorus (%.1f s)" % cue[0])
 	check(await until(func() -> bool: return boss.current_move != null and boss.current_move.id == &"blossom", 300), "and straight away the roof gets his new move")
-	var lines := [0]
-	for i in 170:
+	var most := 0
+	hero.global_position = Vector2((fight.arena_left + fight.arena_right) / 2.0, boss._floor())
+	hero._invulnerable = 0.0
+	var health := hero.hp
+	for i in 190:
 		await frames(1)
-		lines[0] = maxi(lines[0], get_tree().get_nodes_in_group(&"strike_line").size())
-	check(lines[0] >= 2 and boss._crossing == RelayCaptain.CROSSINGS - 1, "he crosses it three times and leaves lines behind")
+		most = maxi(most, _read_the_lines(boss._floor()))
+	input.held.clear()
+	check(hero.hp == health and hero._invulnerable <= 0.0, "jump, duck, jump gets through his crossing unhurt")
+	check(most >= 2 and boss._crossing == RelayCaptain.CROSSINGS - 1, "he crosses it three times and leaves lines behind")
 	check(boss.global_position.x > fight.arena_left and boss.global_position.x < fight.arena_right, "without leaving the arena")
 	boss.frozen = true
 	StrikeLine.clear(get_tree())
+
+
+## Plays the crossing as the guide says: over the low lines, under the high one,
+## a quarter of a second ahead. Returns how many lines are waiting to land.
+func _read_the_lines(ground: float) -> int:
+	var lines := get_tree().get_nodes_in_group(&"strike_line")
+	input.release(&"move_down")
+	for line: StrikeLine in lines:
+		var left := line.wait - line._age
+		var high := ground - line.position.y > 30.0
+		if high and left < 0.25:
+			input.held[&"move_down"] = true
+		elif not high and left < 0.25 and hero.is_on_floor():
+			input.press(&"jump")
+	if hero.velocity.y > 0.0:  # held to the top of the jump: a tap is only a hop
+		input.release(&"jump")
+	return lines.size()
 
 
 func _hero_bonuses() -> void:
