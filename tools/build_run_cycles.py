@@ -55,19 +55,22 @@ FAR_SHOULDER = (209, 90)
 
 # The stride. A leg's cycle runs from 0 to 1; its foot is down from 0 to DUTY.
 DUTY = 0.28
-START = 4  # begin in the air after a push from the near leg, which is how idle_to_run ends
+START = 4.3  # begin just after the near leg's push, which is how idle_to_run ends. The .3 puts
+# a frame right on the push itself, when the back leg is straightest
 FOOT_TILT = 29  # how far the toes point up in the painting, in degrees
 BALL = (24, 21)  # ball of a flat foot, measured from the ankle
-BOB = 6.0
+BOB = 9.0
+LEAN = 5.0  # degrees the body tips into the run, on top of the painted pose
+PUSH = 62  # how far the heel has come up when the toes leave the ground
 
 # While the foot is in the air: (moment, ankle x from the hip, ankle height, toes down)
 SWING = [
-    (0.36, -66, 66, 78),
-    (0.46, -52, 92, 88),
-    (0.58, -8, 92, 62),
-    (0.70, 40, 76, 28),
-    (0.82, 62, 58, 2),
-    (0.92, 50, 36, -8),
+    (0.36, -92, 60, 84),
+    (0.46, -78, 88, 96),
+    (0.58, -30, 94, 68),
+    (0.70, 18, 80, 34),
+    (0.82, 37, 54, 8),
+    (0.92, 29, 28, -4),
 ]
 
 BLADE = [(83, 147), (93, 138), (112, 159), (132, 181), (152, 200), (172, 222), (194, 240),
@@ -75,11 +78,11 @@ BLADE = [(83, 147), (93, 138), (112, 159), (132, 181), (152, 200), (172, 222), (
 
 HEROES = {
     "renji": {},
-    "kuro": {"stride": 112, "foot_front": 53},
+    "kuro": {"stride": 110, "foot_front": 34},
     "sakura": {
         "skirt": True,
-        "stride": 114,
-        "foot_front": 54,
+        "stride": 110,
+        "foot_front": 34,
         "arm": [(44, 90), (60, 88), (78, 98), (80, 70), (96, 66), (128, 64), (128, 100), (112, 112),
                 (92, 120), (97, 134), (88, 151), (72, 150), (60, 128)],
         "far_arm": [(221, 88), (262, 88), (262, 160), (216, 160), (203, 121), (206, 98), (213, 91)],
@@ -91,8 +94,8 @@ HEROES = {
     },
 }
 DEFAULT = {
-    "stride": 100,  # how far the planted foot travels back under the body
-    "foot_front": 48,  # where the ball of the foot lands, ahead of the hip
+    "stride": 106,  # how far the planted foot travels back under the body
+    "foot_front": 32,  # where the ball of the foot lands, ahead of the hip
     "skirt": False,
     "arm": [(44, 90), (60, 88), (78, 98), (80, 84), (96, 74), (122, 68), (126, 100), (112, 104),
             (92, 120), (97, 134), (88, 151), (72, 150), (60, 128)],
@@ -237,10 +240,10 @@ def planted(p: float, rig: dict):
     """Ankle x from the hip, ankle height and toe angle while the foot is down."""
     u = p / DUTY
     ball_x = rig["foot_front"] - rig["stride"] * u
-    toes = 52 * max(0.0, (u - 0.35) / 0.65) ** 1.4 if u > 0.35 else 0.0
+    toes = PUSH * max(0.0, (u - 0.35) / 0.65) ** 1.4 if u > 0.35 else 0.0
     t = math.radians(toes)
     dx = BALL[0] * math.cos(t) - BALL[1] * math.sin(t)
-    dy = BALL[0] * math.sin(t) + BALL[1] * math.cos(t)
+    dy = BALL[0] * math.sin(t) + BALL[1] * math.cos(t) + 4 * math.sin(t)  # the toe cap is thick
     return ball_x - dx, dy, toes
 
 
@@ -318,10 +321,10 @@ def build(hero: str):
     sheet.paste(painting.crop(IDLE_ROW), (0, 0))
     for f in range(FRAMES):
         p = (f + START) / FRAMES
-        # Lowest just after a foot lands, highest while both are in the air.
-        bob = BOB * math.cos(4 * math.pi * (p - DUTY * 0.5))
+        # Sinks as a foot lands, then the push drives the body up into the air.
+        bob = BOB * math.cos(4 * math.pi * (p - 0.12))
         swing = math.cos(2 * math.pi * (p - 0.02))  # 1 when the near leg reaches forward
-        lean = 1.2 * math.cos(4 * math.pi * (p - DUTY * 0.5))
+        lean = LEAN + 1.5 * math.cos(4 * math.pi * (p - 0.12))
         cell = Image.new("RGBA", CELL)
 
         def on_body(point):

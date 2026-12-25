@@ -117,6 +117,7 @@ func _ready() -> void:
 	mat.shader = FLASH_SHADER
 	sprite.material = mat
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_frame_changed)
 	if follow_party:
 		Party.lead_changed.connect(_on_lead_changed)
 		if Party.lead:
@@ -924,6 +925,19 @@ func _play(anim: StringName, restart := false) -> void:
 		if restart:
 			sprite.frame = 0
 			sprite.frame_progress = 0.0
+
+
+## The frames of a built run (tools/build_run_cycles.py) where a foot pushes off,
+## and how far behind the hero that foot is.
+const RUN_FRAMES := 12
+const RUN_PUSHES: Array[int] = [5, 11]
+const RUN_PUSH_BEHIND := 20.0
+
+func _on_frame_changed() -> void:
+	if sprite.animation != &"run" or sprite.frame not in RUN_PUSHES or not is_on_floor():
+		return
+	if sprite.sprite_frames.get_frame_count(&"run") == RUN_FRAMES and absf(velocity.x) > hero.run_speed * 0.6:
+		GameFeel.kick_dust(get_parent(), position + Vector2(-RUN_PUSH_BEHIND * facing, -1), facing)
 
 
 func _on_animation_finished() -> void:

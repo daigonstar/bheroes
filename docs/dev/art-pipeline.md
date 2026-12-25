@@ -117,7 +117,9 @@ through a 12-frame run with both legs, and writes `renji_01b_run.png` beside the
 painting (which it never changes). To adjust the run, change the numbers at the
 top of the script: `SWING` is the path of the foot in the air, `stride` and
 `foot_front` are how far a step reaches, `BOB` is how much the body rises and
-falls.
+falls, `LEAN` how far it tips forward and `PUSH` how high the heel comes up as the
+foot leaves the ground. Frames 5 and 11 are the push-offs; the game kicks up a
+little dust on them (`RUN_PUSHES` in `hero_controller.gd`).
 
 The planted foot has to move back exactly as fast as the hero moves forward, or
 the feet slide. The script prints the `fps` that does it for the hero's
