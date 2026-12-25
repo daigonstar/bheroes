@@ -45,7 +45,7 @@ Create one full-screen 16:9 painting in 32-bit era PIXEL ART (PlayStation 1 / Se
 
 Match the pixel size, outline weight and shading of the first attached picture. Use it ONLY for style: do not copy what it shows. The second attached picture is a rough 3D stand-in of this exact place: keep its camera angle and where the big things stand, and make everything richer, dirtier and better drawn.
 
-PICTURE: looking straight down the middle of a wide, wet street between old brick apartment blocks. An abandoned tram stands across the road on the left. A glass telephone box is right of centre, near the viewer, lit cold cyan, its receiver hanging in place. Hundreds of pale missing-person posters are pasted on the walls, too small to make out. One man in a white shirt stands alone in the road, further away, one hand held up near his ear as if holding a phone that is not there.
+PICTURE: looking straight down the middle of a wide, wet street between old brick apartment blocks. An empty city bus is parked at the left-hand kerb with one light still on inside, and a few parked cars stand along both kerbs. No trams, trains or rails. A glass telephone box stands on the right-hand PAVEMENT, against the buildings and not in the road, near the viewer, lit cold cyan, its receiver hanging in place. Pale missing-person posters are pasted FLAT on the house walls in small patches, following the wall's perspective, too small to make out. One man in a white shirt stands alone in the road, further away, one hand held up near his ear as if holding a phone that is not there.
 
 LIGHT AND MOOD: dark blue rain and wet reflections, a very few warm windows far up, the telephone box the brightest thing in the picture. Lonely.
 

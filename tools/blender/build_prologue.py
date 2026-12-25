@@ -82,6 +82,65 @@ def foundry(b):
         place(b, "cargo", x, 0.0, 5.0, col=(0.5, 0.46, 0.46))
 
 
+def wall_card(b, piece, side, wall, y, z, height, col):
+    """A picture flat on the house fronts beside a street, facing the road.
+    side is -1 for the left wall and 1 for the right, wall is how far out it is."""
+    pw, ph = cw.piece_size(piece)
+    w = height * pw / ph
+    x = side * (wall - 0.03)
+    b.card(x - w / 2, x + w / 2, z, z + height, y, piece, col=col)
+    bm = b._bm(x, f"cut_{piece}")
+    bm.verts.ensure_lookup_table()
+    for v in list(bm.verts)[-4:]:  # turn the card it just made a quarter round
+        v.co.x, v.co.y = x, y - side * (v.co.x - x)
+
+
+def wheels(b, x, half, ys, r):
+    for y in ys:
+        for side in (-1, 1):
+            b.cyl((x + side * (half - 0.1), y, r - 0.1), r, 0.26, "x", (0.10, 0.10, 0.12), segs=10)
+            b.cyl((x + side * (half - 0.02), y, r - 0.1), r * 0.5, 0.18, "x", (0.42, 0.42, 0.46), segs=8)
+
+
+def parked_car(b, x, y, col):
+    """A small family car, nose away from the camera. (x, y) is the middle of its back bumper."""
+    def slab(z0, z1, w0, w1, y0, y1, y2, y3, c, mat="lit"):  # bottom from y0 to y1, top from y2 to y3
+        b.hull([(x - w0, y0, z0), (x + w0, y0, z0), (x + w0, y1, z0), (x - w0, y1, z0),
+                (x - w1, y2, z1), (x + w1, y2, z1), (x + w1, y3, z1), (x - w1, y3, z1)], c, mat)
+    slab(0.12, 0.50, 0.82, 0.86, y, y + 4.1, y - 0.04, y + 4.1, tuple(v * 0.7 for v in col))
+    slab(0.50, 0.88, 0.86, 0.80, y - 0.04, y + 4.1, y + 0.1, y + 3.9, col)
+    slab(0.88, 1.36, 0.76, 0.60, y + 0.25, y + 3.0, y + 0.75, y + 2.3, C["glass_dk"])
+    slab(1.36, 1.44, 0.62, 0.58, y + 0.72, y + 2.34, y + 0.78, y + 2.28, col)
+    for side in (-1, 1):
+        b.box(x + side * 0.56, x + side * 0.78, y - 0.07, y, 0.56, 0.70, (0.40, 0.06, 0.08))
+    b.box(x - 0.24, x + 0.24, y - 0.07, y - 0.02, 0.36, 0.48, (0.62, 0.62, 0.58))
+    b.box(x - 0.84, x + 0.84, y - 0.1, y, 0.20, 0.32, C["steel_dk"])
+    wheels(b, x, 0.86, (y + 0.8, y + 3.2), 0.32)
+
+
+def bus(b, x, y):
+    """A city bus at the kerb, seen from behind. One light inside is still on."""
+    w, length, body = 1.2, 9.5, (0.34, 0.42, 0.50)
+    b.box(x - w, x + w, y, y + length, 0.25, 1.25, body, "tex_metal")
+    b.box(x - w, x + w, y, y + length, 2.35, 2.85, body, "tex_metal")
+    b.box(x - w + 0.06, x + w - 0.06, y + 0.06, y + length - 0.06, 1.25, 2.35, C["glass_dk"])
+    b.box(x - w - 0.02, x + w + 0.02, y - 0.02, y + length, 0.95, 1.10, (0.62, 0.26, 0.24))
+    for k in range(7):  # the posts between the windows
+        yy = y + k * (length - 0.16) / 6
+        for side in (-1, 1):
+            b.box(*sorted((x + side * w, x + side * (w - 0.1))), yy, yy + 0.16, 1.25, 2.35, body, "tex_metal")
+    for k in (1, 4):  # the light that stayed on
+        yy = y + k * (length - 0.16) / 6
+        b.box(x + w - 0.05, x + w - 0.02, yy + 0.22, yy + 1.45, 1.35, 2.25, dim("ffc88a", 0.55 if k == 1 else 0.25), "neon")
+    b.box(x - 0.85, x + 0.85, y - 0.02, y + 0.06, 1.35, 2.2, dim("ffc88a", 0.30), "neon")
+    b.box(x - 0.8, x + 0.8, y - 0.04, y, 2.45, 2.72, C["black"])
+    for side in (-1, 1):
+        b.box(x + side * 0.85, x + side * 1.1, y - 0.05, y, 0.55, 0.85, hexcol("d8303a"), "neon")
+    b.box(x - w, x + w, y - 0.12, y, 0.25, 0.42, C["steel_dk"])
+    b.lamp(x + 0.8, y - 0.8, 1.0, "ff4a4a", 4.0, 0.8)
+    wheels(b, x, w, (y + 2.0, y + 7.4), 0.45)
+
+
 def ward3(b):
     """A straight avenue in Ward-3. Everyone has gone in, and one phone is lit."""
     b.box(-60, 60, -14, 120, -0.4, -0.1, (0.30, 0.30, 0.36), "tex_asphalt")
@@ -105,6 +164,8 @@ def ward3(b):
                 for k in range(1, int(d / 2.4)):
                     yy = y + k * 2.4
                     lit = r.random() < 0.05
+                    if "facade" in tex and not lit:
+                        continue  # these walls have their windows painted on
                     b.box(wx - 0.06, wx + 0.06, yy - 0.5, yy + 0.5, z, z + 1.3, dim("ffc88a", 0.7) if lit else C["glass_dk"], "neon" if lit else "lit")
             b.box(wx - side * 0.9, wx, y + 0.8, y + d - 0.8, 2.9, 3.0, r.choice(((0.3, 0.16, 0.18), (0.14, 0.24, 0.28), (0.26, 0.24, 0.2))), "tex_corrugated")
             y += d + r.uniform(0.0, 1.4)
@@ -117,23 +178,29 @@ def ward3(b):
             b.box(*sorted((x - side * 0.9, x - side * 1.7)), y - 0.05, y + 0.2, 5.2, 5.3, hexcol("b6a4ff") if on else C["glass_dk"], "neon" if on else "lit")
             if on:
                 b.lamp(x - side * 1.3, y, 4.3, "a896ff", 11.0, 1.5)
-    # The phone box, in the road's own light.
-    x, y = 3.9, 5.0
-    b.box(x - 0.62, x + 0.62, y - 0.1, y + 1.1, -0.1, 0.1, C["concrete"], "tex_concrete")
-    b.box(x - 0.62, x + 0.62, y - 0.1, y + 1.1, 2.5, 2.78, (0.16, 0.42, 0.5), "tex_metal")
-    b.box(x - 0.55, x + 0.55, y - 0.14, y - 0.1, 2.54, 2.74, hexcol("7fe8ff"), "neon")
+    # The phone box, on the pavement and facing the road. g is the top of the pavement.
+    x, y, g = 8.7, 8.0, 0.12
+    b.box(x - 0.62, x + 0.62, y - 0.1, y + 1.1, g, g + 0.12, C["concrete"], "tex_concrete")
+    b.box(x - 0.62, x + 0.62, y - 0.1, y + 1.1, g + 2.5, g + 2.78, (0.16, 0.42, 0.5), "tex_metal")
+    b.box(x - 0.55, x + 0.55, y - 0.14, y - 0.1, g + 2.54, g + 2.74, hexcol("7fe8ff"), "neon")
+    b.box(x - 0.66, x - 0.62, y - 0.05, y + 1.05, g + 2.54, g + 2.74, hexcol("7fe8ff"), "neon")
     for dx in (-0.56, 0.56):
         for dy in (0.0, 1.0):
-            b.box(x + dx - 0.05, x + dx + 0.05, y + dy - 0.05, y + dy + 0.05, 0.1, 2.5, STEEL, "tex_metal")
-    b.box(x - 0.5, x + 0.5, y + 0.98, y + 1.0, 0.7, 2.45, dim("bff4ff", 0.55), "neon")
-    b.box(x - 0.22, x + 0.22, y + 0.72, y + 0.98, 1.05, 1.75, (0.2, 0.3, 0.26))
-    b.box(x - 0.18, x + 0.02, y + 0.6, y + 0.72, 1.5, 1.6, C["black"])
-    b.box(x + 0.08, x + 0.16, y + 0.66, y + 0.72, 1.55, 1.63, hexcol("ff5a48"), "neon")
-    b.lamp(x, y - 0.3, 1.9, "9fefff", 8.0, 2.2)
-    # A bus that stopped with its doors open.
-    metro.car(b, -6.4, 0.9, -0.1, 21.0, tint=(0.5, 0.52, 0.56))
-    for x, y in ((-8.6, 9.0), (8.9, 14.0), (-9.0, 30.0)):
-        place(b, "missing_posters", x, 0.7, y, col=(0.5, 0.5, 0.54))
+            b.box(x + dx - 0.05, x + dx + 0.05, y + dy - 0.05, y + dy + 0.05, g + 0.12, g + 2.5, STEEL, "tex_metal")
+    b.box(x - 0.5, x + 0.5, y + 0.98, y + 1.0, g + 0.7, g + 2.45, dim("bff4ff", 0.55), "neon")
+    b.box(x - 0.22, x + 0.22, y + 0.72, y + 0.98, g + 1.05, g + 1.75, (0.2, 0.3, 0.26))
+    b.box(x - 0.18, x + 0.02, y + 0.6, y + 0.72, g + 1.5, g + 1.6, C["black"])
+    b.box(x + 0.08, x + 0.16, y + 0.66, y + 0.72, g + 1.55, g + 1.63, hexcol("ff5a48"), "neon")
+    b.lamp(x, y - 0.3, g + 1.9, "9fefff", 8.0, 2.2)
+    # A bus that stopped with its doors open, and cars nobody came back for.
+    bus(b, -5.5, 15.0)
+    for x, y, col in ((-5.9, 5.5, (0.42, 0.20, 0.22)), (5.9, 17.0, (0.22, 0.32, 0.42)),
+                      (5.9, 24.0, (0.44, 0.42, 0.40)), (-5.9, 31.0, (0.24, 0.30, 0.28)), (5.9, 38.0, (0.36, 0.22, 0.20))):
+        parked_car(b, x, y, col)
+    # Missing-person posters, pasted flat on the walls under the windows.
+    for side, ys in ((-1, (6.5, 9.4, 13.0, 19.5, 27.0, 35.0)), (1, (7.0, 11.2, 13.8, 16.6, 23.0, 30.0, 41.0))):
+        for k, y in enumerate(ys):
+            wall_card(b, "missing_posters", side, 11.0, y, 0.3 + 0.12 * (k % 3), 1.7, col=(0.5, 0.5, 0.54))
     cw.skyline(b, -90, 90, 126.0, 150.0, 16.0, 44.0, (0.26, 0.26, 0.4), 4, uv_scale=0.15)
 
 
