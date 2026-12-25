@@ -333,6 +333,15 @@ func show_suzu() -> void:
 	sprite.create_tween().tween_property(sprite, ^"self_modulate", Color(0.55, 0.52, 0.6), 0.6)
 
 
+## Makes somebody on stage in a cutscene (StoryScene) into light, slowly.
+static func as_light(actor: Node2D) -> void:
+	var glow := CanvasItemMaterial.new()
+	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	(actor.get_node(^"Sprite") as AnimatedSprite2D).material = glow
+	actor.modulate = Color(SUZU_LIGHT, 0.0)
+	actor.create_tween().tween_property(actor, ^"modulate:a", SUZU_LIGHT.a, 1.4)
+
+
 ## One small hop, on the spot or along the floor: for the move, and for a scene.
 func hop(seconds: float) -> void:
 	Sfx.play_at(&"jump", global_position)

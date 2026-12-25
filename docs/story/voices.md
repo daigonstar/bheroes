@@ -136,7 +136,7 @@ Each one has a job, a want and a way of talking.
 | The Tailor | A good shop: polite, proud of the work, chatty about sizes. Talks about people as fabric. Never raises their voice, and has no idea that any of it is cruel, not even two years of taking a girl apart. |
 | Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
-| Suzu | Kuro's little sister, about 15 in the long hall and 17 on the night of the raid. Quick, funny, argues every point, isn't scared of Kuro at all. Only ever heard in Kuro's memory: what the Tailor did to her is told, never shown. |
+| Suzu | Kuro's little sister, about 15 in the long hall and 17 on the night of the raid. Quick, funny, argues every point, isn't scared of Kuro at all. Only ever heard in Kuro's memory: what the Tailor did to her is told, never shown. In the goodbye on the roof she is exactly the same: she still argues, and she still teases. |
 | Edda | Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
 | Ten | Volt's voice with nobody in it. Announcements, times, no contractions. Her questions come out as if by accident. |
 | The lift and the school (the works) | Bright, pleased with you, recorded years ago. |

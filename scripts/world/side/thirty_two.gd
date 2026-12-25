@@ -249,3 +249,19 @@ func _on_last_cue(what: StringName) -> void:
 		&"bell":
 			if not _last.skipped:
 				Sfx.play(&"small_bell")
+		&"light":
+			if not _last.skipped:
+				Tailor.as_light(_last._cast["SUZU"])
+		&"leave":
+			if not _last.skipped:
+				_run_the_hall()
+
+
+## Suzu's goodbye: the whole hall, past Kuro and out over the lights. No hop, and
+## not a sound.
+func _run_the_hall() -> void:
+	var suzu := _last._cast["SUZU"] as Node2D
+	_last._act("SUZU", &"run")
+	var t := suzu.create_tween()
+	t.tween_property(suzu, ^"position:x", suzu.position.x - 330.0, 2.6)
+	t.parallel().tween_property(suzu, ^"modulate:a", 0.0, 1.5).set_delay(1.1)
