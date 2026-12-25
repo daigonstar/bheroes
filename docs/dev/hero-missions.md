@@ -94,7 +94,9 @@ Her hints never say what hurts him. Test: `kuro_opens_up_test`.
 
 **Is she really there?** Nobody says, and the game mustn't answer. Only Kuro sees her, and she says nothing Kuro couldn't have imagined. She never explains where she is or how. That keeps the shock of chapter 6, where Vex turns out to have real memories in him, for chapter 6.
 
-**What it hides:** what Tam and the Tailor carry is movement, never memory. The mission says nothing about anybody from Kuro's clan being alive now. Keep it that way.
+**What it hides:** what Tam and the Tailor carry is movement, never memory. Keep it that way.
+
+**Nobody comes back.** All thirty-two are dead, Suzu included, and no later chapter may undo it (Robb). Vex, in chapter 6, is a stranger who carries some of the clan's memories. He isn't one of them.
 
 ### Where things are
 
