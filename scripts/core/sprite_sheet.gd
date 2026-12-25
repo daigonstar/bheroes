@@ -55,6 +55,8 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 		sheet.frames.add_animation(anim_name)
 		sheet.frames.set_animation_speed(anim_name, float(a["fps"]))
 		sheet.frames.set_animation_loop(anim_name, bool(a["loop"]))
+		if a.has("speed"):
+			sheet.frames.set_meta(StringName(anim_name + "_speed"), float(a["speed"]))
 		for i in int(a["frames"]):
 			var atlas := AtlasTexture.new()
 			atlas.atlas = texture
@@ -77,6 +79,25 @@ func apply_to(sprite: AnimatedSprite2D) -> void:
 	sprite.centered = false
 	sprite.offset = -anchor
 	sprite.texture_filter = filter_2d()
+
+
+## The frames of a built run (tools/build_run_cycles.py) where a foot pushes off.
+const RUN_PUSHES: Array[int] = [5, 11]
+
+## True on the frame of a run where a foot leaves the ground.
+static func pushing_off(sprite: AnimatedSprite2D) -> bool:
+	return sprite.animation == &"run" and sprite.frame in RUN_PUSHES and sprite.sprite_frames.has_meta(&"run_speed")
+
+
+## Step as fast as the character is really moving, in pixels a second, so the
+## feet don't slide. Only runs whose sheet says how fast they were drawn for;
+## anything else plays at `otherwise`. Takes an AnimatedSprite2D or 3D.
+static func keep_step(sprite: Node, speed: float, otherwise := 1.0) -> void:
+	var key := StringName(String(sprite.animation) + "_speed")
+	if sprite.sprite_frames and sprite.sprite_frames.has_meta(key):
+		sprite.speed_scale = clampf(absf(speed) / float(sprite.sprite_frames.get_meta(key)), 0.5, 2.0)
+	else:
+		sprite.speed_scale = otherwise
 
 
 ## Fine sheets are smoothed, because a window that isn't exactly `density` times

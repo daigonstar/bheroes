@@ -93,12 +93,24 @@ var _burst := EnemyMove.make(&"burst", {
 })
 
 
+func _ready() -> void:
+	super()
+	sprite.frame_changed.connect(_on_frame_changed)
+
+
+## Dust where a foot pushes off.
+func _on_frame_changed() -> void:
+	if SpriteSheet.pushing_off(sprite) and is_on_floor() and absf(velocity.x) > walk_speed * 0.5:
+		GameFeel.kick_dust(get_parent(), position + Vector2(-20 * facing, -1), facing)
+
+
 func move_color(_move: EnemyMove) -> Color:
 	return FLAME
 
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	SpriteSheet.keep_step(sprite, velocity.x)
 	if _falling and state != State.ATTACK:
 		_falling = false
 	if _since_hit > 1.4:

@@ -130,6 +130,7 @@ func _ready() -> void:
 	mat.shader = FLASH_SHADER
 	sprite.material = mat
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_frame_changed)
 	if follow_party:
 		Party.lead_changed.connect(_on_lead_changed)
 		if Party.lead:
@@ -932,11 +933,22 @@ func _enter(new_state: State) -> void:
 func _play(anim: StringName, restart := false) -> void:
 	if not has_anim(anim):
 		return
+	# The run is drawn to match run_speed. Stepping faster or slower with the
+	# hero (speeding up, a half-tilted stick, a speed bonus) stops the feet sliding.
+	sprite.speed_scale = clampf(absf(velocity.x) / hero.run_speed, 0.5, 1.6) if anim == &"run" else 1.0
 	if restart or sprite.animation != anim:
 		sprite.play(anim)
 		if restart:
 			sprite.frame = 0
 			sprite.frame_progress = 0.0
+
+
+## How far behind the hero the foot is as it pushes off in a run.
+const RUN_PUSH_BEHIND := 20.0
+
+func _on_frame_changed() -> void:
+	if SpriteSheet.pushing_off(sprite) and is_on_floor() and absf(velocity.x) > hero.run_speed * 0.6:
+		GameFeel.kick_dust(get_parent(), position + Vector2(-RUN_PUSH_BEHIND * facing, -1), facing)
 
 
 func _on_animation_finished() -> void:
