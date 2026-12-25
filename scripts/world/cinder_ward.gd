@@ -590,6 +590,7 @@ func _on_hero_died() -> void:
 	if side_area:
 		hero.respawn(_side_spawn)
 		camera.snap_to_target()
+		_play_music_here()
 		return
 	if _inside_building:  # the checkpoint is outside
 		_inside_building = false
@@ -597,6 +598,17 @@ func _on_hero_died() -> void:
 		_zone_index = -1
 	hero.respawn(spawn)
 	camera.snap_to_target()
+	_update_progress()  # the checkpoint can be in an earlier zone
+	_play_music_here()
+
+
+## The music of the place the hero is standing in. The way to a boss goes quiet
+## (BossOmen's HUSH), and so do some scenes: after a fall it has to come back.
+func _play_music_here() -> void:
+	if side_area and side_area.music != &"" and Music.has_track(side_area.music):
+		Music.play(side_area.music)
+	elif zone_music != &"":
+		Music.play(zone_music)
 
 
 func _on_relay_entered(body: Node) -> void:

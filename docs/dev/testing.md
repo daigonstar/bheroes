@@ -65,7 +65,7 @@ play out with a window; the results are printed in the Output panel.
 | `tutorial_test` | Cinder Ward | the film at the start and how it's skipped, every lesson in Noodle Street, the row of controls filling up, and the Hints option. Add `--fixed-fps 60` |
 | `story_test` | every stage | every line of dialogue fits its box, stage directions make sense, nobody talks before joining, and both mid-fight arrivals play and can be skipped |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
-| `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track |
+| `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track, and the music comes back after dying in the quiet stretch before a boss |
 | `hub_test` | the bunker hub | every room can be walked to, the climb to the hidden crawlspace, the hidden room, the drinks machine, everything that can be read, the shop, resting, who's at home, no hero switching, Lantern, the city map, picking who goes |
 | `party_test` | test room | healing items (use, stacks, shop, revive), the use key, a fallen lead handing over to the next hero, and the checkpoint only when everyone is down |
 | `kuro_volt_test` | test room | who may go on a mission, a side mission for one hero, and Kuro's and Volt's own moves: smoke, ambush, stars, beam, pulse, hover |
