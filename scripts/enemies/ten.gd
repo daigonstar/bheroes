@@ -155,6 +155,7 @@ func _move_started(move: EnemyMove) -> void:
 			braced = 1.0
 			sprite.self_modulate = Color(0.8, 0.86, 1.0)
 			GameFeel.spark(get_parent(), position + Vector2(facing * 6, -66), PALE, 8)
+			expose(move.active)
 			asked.emit(_questions)
 			_questions += 1
 
@@ -196,6 +197,8 @@ func _move_ended(move: EnemyMove) -> void:
 	if move.id == &"question":
 		braced = _was_braced
 		sprite.self_modulate = Color.WHITE
+	elif move.id == &"the_list":
+		expose(move.recovery)
 
 
 # --- Taking hits --------------------------------------------------------------

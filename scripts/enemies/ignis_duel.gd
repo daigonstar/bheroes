@@ -96,7 +96,7 @@ func _quick_entrance() -> void:
 func _open_fight() -> void:
 	bar.show_boss(boss_title, boss_subtitle, ignis.hp, ignis.max_hp)
 	bar.notch(PackedFloat32Array([ignis.locks_at, ignis.stops_at]))
-	bar.track(ignis)
+	watch(ignis)
 	ignis.frozen = false
 
 
@@ -153,6 +153,7 @@ func _on_locked() -> void:
 	hero._invulnerable = 1.0
 	phase = 2
 	phase_changed.emit(2)
+	to_chorus()
 	_light_deck()
 	ignis.angry = true
 	ignis.frozen = false

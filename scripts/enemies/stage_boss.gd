@@ -37,9 +37,15 @@ const LONGEST_WAIT := 3.0
 @export_group("Entrance")
 ## Seconds into the boss's song where the drums and guitars come in.
 @export var song_kicks_in := 14.0
+## Seconds into the song where each chorus starts. When the fight changes halfway
+## the song jumps to the next one.
+@export var choruses := PackedFloat32Array()
 ## The name on the card and on the bar, and the small line with it.
 @export var boss_title := "BOSS"
 @export var boss_subtitle := ""
+@export_group("Weak point")
+## Said once each try, if nobody has found the boss's weak point yet.
+@export var weakness_hint := PackedStringArray()
 @export_group("")
 
 var phase := 0
@@ -53,6 +59,8 @@ var introduced := false
 ## Holds the hero still while people talk (see StoryScene).
 var scene := StoryScene.new()
 var card := BossCard.new()
+## The hint, the partner and the words over the bar.
+var cues := BossCues.new()
 
 ## Goes up when the fight restarts, so a scene still waiting on a timer stops.
 var _take := 0
@@ -70,6 +78,8 @@ func _ready() -> void:
 	layer.add_child(bar)
 	bar.visible = false
 	layer.add_child(card)
+	add_child(cues)
+	cues.bar = bar
 	add_child(scene)
 	scene.by_hand = true
 
@@ -77,6 +87,7 @@ func _ready() -> void:
 ## Hook up the level's pieces. Call before the hero can reach the trigger.
 func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, _p_wreck: CollisionObject2D = null) -> void:
 	hero = p_hero
+	cues.hero = p_hero
 	camera = p_camera
 	set_root = p_set_root
 	if hero:
@@ -105,7 +116,8 @@ func start_fight() -> void:
 func _run_entrance() -> void:
 	var take := _take
 	if introduced:
-		music_cue.emit(maxf(song_kicks_in - CARD_LEAD, 0.0))
+		_song_time = maxf(song_kicks_in - CARD_LEAD, 0.0)
+		music_cue.emit(_song_time)
 		_quick_entrance()
 	else:
 		introduced = true
@@ -151,12 +163,31 @@ func _wait_for_kick() -> void:
 	await get_tree().create_timer(CARD_LEAD if not scene.skipped else 0.4, false).timeout
 
 
+## The bar follows this boss, and everything around it wakes up. Call it in
+## _open_fight() with the boss.
+func watch(boss: BossBody, hint := weakness_hint) -> void:
+	bar.track(boss)
+	cues.hint = hint
+	cues.watch(boss)
+	if not boss.turning.is_connected(to_chorus):
+		boss.turning.connect(to_chorus)
+
+
+## Jump ahead in the song so that the next chorus starts in `lead` seconds.
+func to_chorus(lead := 0.0) -> void:
+	var at := BossCues.next_chorus(choruses, _song_time, lead)
+	if at >= 0.0:
+		_song_time = at
+		music_cue.emit(at)
+
+
 ## Back to the start: everything the fight spawned gone, arena open, trigger armed.
 func reset_fight() -> void:
 	phase = 0
 	_take += 1
 	scene.release()
 	card.hide_name()
+	cues.stop()
 	if is_inside_tree():
 		StrikeLine.clear(get_tree())
 	_clear_fight()

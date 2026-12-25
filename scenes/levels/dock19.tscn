@@ -1083,6 +1083,8 @@ aegis_max = 24
 [node name="IgnisDuel" type="Node2D" parent="."]
 script = ExtResource("fight")
 song_kicks_in = 13.2
+choruses = PackedFloat32Array(71.5, 121.9, 218)
+weakness_hint = PackedStringArray("LANTERN (COMM): Ignis knows every habit you have. Try not doing anything twice.")
 boss_title = "IGNIS"
 boss_subtitle = "Old fire, same scars"
 mark_id = &"dock19_manifest"

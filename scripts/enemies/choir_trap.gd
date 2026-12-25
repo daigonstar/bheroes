@@ -120,7 +120,7 @@ func _quick_entrance() -> void:
 func _open_fight() -> void:
 	bar.show_boss(boss_title, boss_subtitle, cantor.hp, cantor.max_hp)
 	bar.notch(PackedFloat32Array([0.6, 0.3]))
-	bar.track(cantor)
+	watch(cantor)
 	cantor.frozen = false
 
 
@@ -133,7 +133,7 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if phase not in [1, 2] or scene.playing or not is_instance_valid(cantor) or cantor.alone:
 		return
-	if phase == 1 and cantor.hp <= cantor.max_hp * 0.6 and not cantor.singing:
+	if phase == 1 and cantor.hp <= cantor.max_hp * cantor.turns_at and not cantor.singing:
 		_the_choir_rises()
 	if phase == 2:
 		_call_more(delta)
@@ -179,7 +179,7 @@ func _on_struck(_bell: ChoirBell) -> void:
 	refrain_left = 0.0
 	_next_refrain = refrain_every
 	cantor.stop_singing(3.2)
-	bar.say("THE CHANT BREAKS")
+	cantor.expose(3.2)
 
 
 func _refrain_lands() -> void:
@@ -208,7 +208,9 @@ func _refrain_lands() -> void:
 
 func _the_choir_rises() -> void:
 	phase = 2
+	cantor.turned = true
 	phase_changed.emit(2)
+	to_chorus(0.6)
 	cantor.enraged = true
 	StoryCaption.say(get_tree(), rising)
 	for x: float in [arena_left + 110.0, arena_right - 110.0]:

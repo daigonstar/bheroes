@@ -1286,6 +1286,8 @@ rifle = true
 [node name="DirectorFight" type="Node2D" parent="."]
 script = ExtResource("fight")
 song_kicks_in = 19.2
+choruses = PackedFloat32Array(44.3, 89.1, 185.5)
+weakness_hint = PackedStringArray("LANTERN (COMM): With all the lines cut, nothing is holding her up for a few seconds. Save something for that.")
 boss_title = "DIRECTOR SHIRANE"
 boss_subtitle = "Cure Clinic"
 

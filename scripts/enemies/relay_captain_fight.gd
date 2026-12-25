@@ -66,6 +66,7 @@ func _begin_fight() -> void:
 	captain.position = Vector2(arena_right - 200.0, floor_y)
 	captain.facing = -1
 	captain.frozen = true
+	captain.arena = Vector2(arena_left, arena_right)
 	get_parent().add_child(captain)
 	captain.overclocked.connect(_on_overclocked)
 	captain.defeated.connect(_on_captain_defeated)
@@ -83,7 +84,7 @@ func _open_fight() -> void:
 	captain.frozen = false
 	bar.show_boss(boss_title, boss_subtitle, captain.max_hp, captain.max_hp)
 	bar.notch(PackedFloat32Array([0.55, 0.25]))
-	bar.track(captain)
+	watch(captain)
 
 
 func _on_overclocked() -> void:

@@ -54,3 +54,13 @@ func _physics_process(delta: float) -> void:
 		play(&"idle")
 		GameFeel.shake(1.5, 0.15)
 		Sfx.play_at(&"land_hard", global_position)
+
+
+## Back up and out of the picture.
+func leave() -> void:
+	play(&"rise")
+	set_physics_process(false)
+	var t := create_tween().set_parallel()
+	t.tween_property(self, ^"position", position + Vector2(-facing * 90.0, -230.0), 0.4).set_ease(Tween.EASE_OUT)
+	t.tween_property(self, ^"modulate:a", 0.0, 0.4).set_delay(0.1)
+	t.chain().tween_callback(queue_free)

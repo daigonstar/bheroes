@@ -413,6 +413,20 @@ func _caught(hit: HitInfo) -> bool:
 	return landed
 
 
+## Each of them has a way in of their own (see the top).
+func _on_weak_spot(hit: HitInfo) -> bool:
+	match style:
+		GENZO:
+			return not hit_from_front(hit)
+		ISE:
+			return is_busy() and hit.source != null and absf(hit.source.global_position.x - global_position.x) < too_close
+		HARU:
+			return state == State.STAGGER
+		SUZU:
+			return state == State.ATTACK and current_move != null and current_move.id == &"catch_up"
+	return false
+
+
 func lowest_hp() -> int:
 	return roundi(max_hp * BREAKS_AT[style])
 

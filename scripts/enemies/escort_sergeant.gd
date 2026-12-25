@@ -40,7 +40,7 @@ var _baton_3 := EnemyMove.make(&"baton_3", {
 	"launches": true, "hitstop": 0.1, "shake": 3.5,
 })
 var _bash := EnemyMove.make(&"shield_bash", {
-	"windup": 0.55, "active": 0.4, "recovery": 0.6, "cooldown": 1.2, "armour": true,
+	"windup": 0.55, "active": 0.4, "recovery": 0.6, "cooldown": 1.2, "armour": true, "stuck": 1.4,
 	"hitbox": Rect2(4, -104, 44, 100), "damage": 12, "knockback": Vector2(280, -120),
 	"lunge": 300.0, "shake": 3.0,
 })
@@ -84,7 +84,7 @@ func _physics_process(delta: float) -> void:
 	_streak_time = maxf(_streak_time - delta, 0.0)
 	if _streak_time <= 0.0:
 		_blocked_streak = 0
-	aegis_raised = state in [State.IDLE, State.CHASE, State.HURT] or (is_busy() and current_move != null and current_move.id in [&"shield_bash", &"overcharge"])
+	aegis_raised = weak_left <= 0.0 and (state in [State.IDLE, State.CHASE, State.HURT] or (is_busy() and current_move != null and current_move.id in [&"shield_bash", &"overcharge"]))
 	super._physics_process(delta)
 
 
@@ -99,8 +99,8 @@ func _think(delta: float) -> void:
 	face(target)
 	var to := target.global_position - global_position
 	var dx := absf(to.x)
-	if not overcharge and hp <= max_hp * 0.45:
-		start_move(_roar)
+	if not overcharge and hp <= max_hp * turns_at:
+		_second_half(_roar)
 		return
 	if _cooldown > 0.0:
 		state = State.CHASE

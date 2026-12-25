@@ -214,14 +214,16 @@ func take_hit(hit: HitInfo) -> bool:
 		Sfx.play_at(&"enemy_block", global_position)
 		return true
 	var landed := super(hit)
-	if not alone and hp <= lowest_hp():
+	if not alone and turned and hp <= lowest_hp():
 		hp = maxi(hp, lowest_hp())  # the shrine holds the Cantor up
 		_enough()
 	return landed
 
 
 func lowest_hp() -> int:
-	return 0 if alone else ceili(max_hp * NEVER_BELOW)
+	if alone:
+		return 0
+	return floori(max_hp * (NEVER_BELOW if turned else maxf(turns_at, NEVER_BELOW)))
 
 
 func _enough() -> void:

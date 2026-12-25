@@ -7,12 +7,15 @@ extends BossBody
 ##
 ## Moveset
 ##   sweep_1/2    two wide level cuts, the second turned back the other way
-##   cleave       overhead chop: a shockwave runs along the roof (jump it)
+##   cleave       overhead chop: a shockwave runs along the roof (jump it).
+##                WEAK POINT: if it hits nobody the blade is stuck in the roof
 ##   draw_cut     sheathes, then crosses half the arena in one slash
 ##   leap         jumps at you and lands blade first when you keep away
 ##   pommel       red flash: the hilt, straight through a guard. Roll it
 ##   overclock    at half health, once: burns stolen reflex ware, faster from then on,
 ##                and draw_cut comes two or three times in a row
+##   blossom      his second half: he crosses the whole roof three times and leaves
+##                a red line each time. Low, high, low: jump, crouch, jump
 ##   petals       last stand, below 25%: he sheathes the blade and cuts the whole
 ##                roof along the red lines. Stand between them or roll through
 
@@ -21,6 +24,16 @@ signal overclocked
 const RED := Color(1.0, 0.36, 0.3)
 
 @export var close_range := 84.0
+## The arena's left and right end, for the move that crosses it (the fight sets it).
+@export var arena := Vector2.ZERO
+
+## Rows his sheet doesn't have yet, and what plays until it does.
+const STAND_INS := {
+	&"cleave_stuck": &"cleave", &"cleave_free": &"guard", &"pommel": &"sweep_1", &"sheathed": &"guard",
+	&"blossom_dash": &"draw_cut", &"blossom_end": &"guard",
+}
+const CROSSINGS := 3
+const CROSS_EVERY := 0.6
 
 var is_overclocked := false
 var _last_pick: StringName = &""
@@ -35,7 +48,7 @@ var _sweep_2 := EnemyMove.make(&"sweep_2", {
 var _cleave := EnemyMove.make(&"cleave", {
 	"windup": 0.85, "active": 0.16, "recovery": 1.0, "cooldown": 1.1, "armour": true,
 	"hitbox": Rect2(8, -110, 92, 110), "damage": 17, "knockback": Vector2(180, -250),
-	"launches": true, "hitstop": 0.12, "shake": 5.0,
+	"launches": true, "hitstop": 0.12, "shake": 5.0, "stuck": 1.7,
 })
 var _draw_cut := EnemyMove.make(&"draw_cut", {
 	"windup": 0.75, "active": 0.42, "recovery": 0.95, "cooldown": 1.2, "armour": true,
@@ -52,13 +65,19 @@ var _draw_again := EnemyMove.make(&"draw_cut", {
 	"launches": true, "lunge": 620.0, "shake": 4.0,
 })
 var _pommel := EnemyMove.make(&"pommel", {
-	"anim": &"sweep_1", "windup": 0.6, "active": 0.2, "recovery": 0.75, "cooldown": 0.8, "armour": true,
+	"anim": &"pommel", "windup": 0.6, "active": 0.2, "recovery": 0.75, "cooldown": 0.8, "armour": true,
 	"hitbox": Rect2(0, -78, 58, 60), "damage": 19, "knockback": Vector2(300, -200),
 	"launches": true, "unblockable": true, "lunge": 260.0, "hitstop": 0.14, "shake": 4.0,
 })
 var _petals := EnemyMove.make(&"petals", {
-	"anim": &"overclock", "windup": 0.9, "active": 1.7, "recovery": 1.1, "cooldown": 0.8, "armour": true,
+	"anim": &"sheathed", "windup": 0.9, "active": 1.7, "recovery": 1.1, "cooldown": 0.8, "armour": true,
 })
+var _blossom := EnemyMove.make(&"blossom", {
+	"anim": &"sheathed", "windup": 0.7, "active": CROSS_EVERY * CROSSINGS, "recovery": 1.5, "cooldown": 0.8, "armour": true,
+})
+var _crossing := -1
+var _from_x := 0.0
+var _to_x := 0.0
 var _petal_clock := 0.0
 var _petal_rounds := 0
 var _roar := EnemyMove.make(&"overclock", {
@@ -75,8 +94,9 @@ func _think(delta: float) -> void:
 		_play(&"idle")
 		return
 	face(target)
-	if not is_overclocked and hp <= max_hp * 0.55:
-		start_move(_roar)
+	if not is_overclocked and hp <= max_hp * turns_at:
+		_second_half(_roar)
+		_queue = [_blossom]
 		return
 	var dx := absf(target.global_position.x - global_position.x)
 	if _cooldown > 0.0:
@@ -88,9 +108,11 @@ func _think(delta: float) -> void:
 	var pick: EnemyMove
 	if desperate and _last_pick != &"petals" and randf() < 0.45:
 		pick = _petals
+	elif is_overclocked and arena != Vector2.ZERO and _last_pick != &"blossom" and randf() < 0.18:
+		pick = _blossom
 	elif dx <= close_range:
 		if _last_pick == &"sweep_1":
-			pick = _pommel if randf() < 0.55 else _cleave
+			pick = _pommel if randf() < 0.4 else _cleave
 		else:
 			pick = _sweep_1
 	elif dx <= 230.0:
@@ -131,6 +153,8 @@ func _move_started(move: EnemyMove) -> void:
 			var target := find_target()
 			var dx := target.global_position.x - global_position.x if target else facing * 160.0
 			velocity = Vector2(clampf(dx / 0.7, -420.0, 420.0), -340.0)
+		&"blossom":
+			_crossing = -1
 		&"petals":
 			_petal_clock = 0.0
 			_petal_rounds = 3
@@ -149,6 +173,8 @@ func _move_started(move: EnemyMove) -> void:
 func _active_tick(move: EnemyMove, delta: float) -> void:
 	if move.id == &"draw_cut":
 		velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+	elif move.id == &"blossom":
+		_cross(delta)
 	elif move.id == &"petals":
 		_petal_clock -= delta
 		if _petal_clock <= 0.0 and _petal_rounds > 0:
@@ -159,6 +185,47 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 		velocity.x -= velocity.x * 0.1 * delta
 	elif move.id == &"leap" and _state_time > 0.15 and _state_time < move.active:
 		_state_time = move.active  # landed: straight into the recovery
+
+
+## One end of the roof to the other, faster than he can be followed. The line he
+## leaves lands a little after he has gone by.
+func _cross(_delta: float) -> void:
+	var now := mini(int(_state_time / CROSS_EVERY), CROSSINGS - 1)
+	if now != _crossing:
+		_crossing = now
+		_from_x = global_position.x
+		_to_x = arena.x + 50.0 if _from_x > (arena.x + arena.y) / 2.0 else arena.y - 50.0
+		facing = 1 if _to_x > _from_x else -1
+		_play(&"blossom_dash", true)
+		Sfx.play_at(&"swing_heavy", global_position)
+		StrikeLine.warn(get_parent(), Vector2(arena.x, _floor() - (48.0 if now % 2 else 12.0)), Vector2.RIGHT, arena.y - arena.x,
+			{"wait": 1.0, "damage": 14, "bite": bite, "color": RED, "source": self})
+	global_position.x = lerpf(_from_x, _to_x, clampf((_state_time - _crossing * CROSS_EVERY) / 0.26, 0.0, 1.0))
+
+
+func _move_ended(move: EnemyMove) -> void:
+	if move.id == &"blossom":
+		if find_target():
+			face(find_target())
+		_play(&"blossom_end", true)
+
+
+func _get_stuck(move: EnemyMove) -> void:
+	super(move)
+	_play(&"cleave_stuck", true)
+	GameFeel.spark(get_parent(), position + Vector2(facing * 70, -4), Color(0.8, 0.75, 0.7), 14)
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if state == State.RECOVER and sprite.animation == &"cleave_stuck" and weak_left <= 0.25:
+		_play(&"cleave_free", true)
+
+
+func _resolve(anim: StringName) -> StringName:
+	if STAND_INS.has(anim) and not _has_anim(anim):
+		return STAND_INS[anim]
+	return super(anim)
 
 
 ## Slanting cuts across the roof: one through the hero, one to each side.

@@ -1141,6 +1141,8 @@ anim = &"idle"
 position = Vector2(0, 0)
 script = ExtResource("fight")
 song_kicks_in = 16.6
+choruses = PackedFloat32Array(58.8, 109, 199.2)
+weakness_hint = PackedStringArray("LANTERN (COMM): That sword is longer than a person. When the big chop misses, I think it gets stuck.")
 boss_title = "RELAY CAPTAIN"
 boss_subtitle = "Red Circuit"
 

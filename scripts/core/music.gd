@@ -107,8 +107,12 @@ func play(track: StringName, fade := DEFAULT_FADE) -> void:
 ## Like play(), but from `seconds` into the song. If it's already playing it
 ## jumps there. Boss fights use it to land on the moment the band comes in.
 func play_from(track: StringName, seconds: float, fade := DEFAULT_FADE) -> void:
-	play(track, fade)
-	if is_playing() and find_stream(track) != null:
+	var stream := find_stream(track)
+	if track == current and stream != null and is_playing():
+		_fade_to(stream, fade)  # the same song, crossfaded into its other part
+	else:
+		play(track, fade)
+	if is_playing() and stream != null:
 		active_player().seek(seconds)
 
 

@@ -70,7 +70,7 @@ func _open_fight() -> void:
 	director.frozen = false
 	bar.show_boss(boss_title, boss_subtitle, director.max_hp, director.max_hp)
 	bar.notch(PackedFloat32Array([0.5, 0.25]))
-	bar.track(director)
+	watch(director)
 
 
 func whole_lines() -> int:
@@ -86,7 +86,8 @@ func _on_cut(_c: LineCoupling) -> void:
 		return
 	_reconnect = reconnect_time if phase == 1 else reconnect_time_2
 	director.set_fed(false)
-	director.stagger(3.4)
+	director.stagger(2.6)
+	director.expose(2.6)
 	bar.say("AEGIS DOWN")
 	if not _hinted:
 		_hinted = true

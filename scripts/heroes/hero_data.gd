@@ -22,6 +22,8 @@ extends Resource
 
 @export_group("Stats")
 @export var max_hp := 100
+## Chance (0 to 1) that a hit is a critical one. Supers never are.
+@export_range(0.0, 1.0, 0.01) var crit_chance := 0.1
 @export var run_speed := 150.0
 @export var ground_accel := 1400.0
 @export var ground_decel := 1800.0

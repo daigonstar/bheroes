@@ -1006,6 +1006,8 @@ position = Vector2(7220, 200)
 [node name="ChoirTrap" type="Node2D" parent="."]
 script = ExtResource("fight")
 song_kicks_in = 15.3
+choruses = PackedFloat32Array(72.8, 137.7)
+weakness_hint = PackedStringArray("LANTERN (COMM): Renji? It's the bells... it stops when you... that's when it can't...")
 boss_title = "THE ARCH-CANTOR"
 boss_subtitle = "Glass Choir"
 mark_id = &"metro_choir_broken"

@@ -74,8 +74,8 @@ func _think(delta: float) -> void:
 		_play(&"idle")
 		return
 	face(target)
-	if not on_the_line and hp <= max_hp * 0.5:
-		start_move(_last_resort)
+	if not on_the_line and hp <= max_hp * turns_at:
+		_second_half(_last_resort)
 		return
 	var dx := absf(target.global_position.x - global_position.x)
 	if _cooldown > 0.0:

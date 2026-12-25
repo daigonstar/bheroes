@@ -311,6 +311,8 @@ meeting = PackedStringArray("@camera 60 40 1.4", "SHEPHERD: Good evening. Please
 at_the_gate = PackedStringArray("@cue reach", "@camera 440 -40 1.4", "SHEPHERD: Smallest first, please.", "@cue take", "@wait 1.4", "SAKURA: That's Teo. Put him down! Put him DOWN!", "@cue run", "@camera 550 -50 0.7", "@cue hammer", "@wait 0.4", "@cue hammer", "@wait 0.5", "SAKURA: Itsuki! It's me! Open the gate!", "@cue hammer", "@wait 1.0", "ITSUKI: Sakura? Are you hurt? Go round by the garden. I can get you in. Just you.", "SAKURA: There are twenty-six people out here.", "@wait 1.4", "MOTHER: Itsuki. Come away from the gate.", "SAKURA: Mother? It's got Teo! You know Teo!", "@wait 1.8", "MOTHER: The gate stays shut, Sakura.", "@wait 1.2", "MOTHER: ...You are not dressed for this weather.", "@wait 3.0", "SAKURA: ...Okay.", "@wait 0.8", "@camera hero")
 wrecked = PackedStringArray("SHEPHERD: Thank you for your patience. Thank you for your pati—", "SAKURA: Is everybody... count them. Somebody count them, I can't.", "RENJI: Twenty-six.", "SAKURA: They could all hear us. My whole house was stood in there, listening, and not one of them came.")
 song_kicks_in = 11.7
+choruses = PackedFloat32Array(55.3, 132, 216.7)
+weakness_hint = PackedStringArray("LANTERN (COMM): It can hardly stand when the rail is empty. Get everybody down first, then hit it.")
 boss_title = "THE SHEPHERD"
 boss_subtitle = "Archon collection unit"
 

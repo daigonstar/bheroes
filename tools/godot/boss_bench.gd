@@ -255,7 +255,7 @@ func _attack(at: Vector2) -> void:
 		if hero.state == HeroController.State.ACTION and hero._counter_time > 0.0:
 			input.tap(&"attack_light")
 		return
-	if up > 78.0 and absf(dx) < 60.0:
+	if up > (78.0 if hero.is_on_floor() else 52.0) and absf(dx) < 60.0:
 		if hero.is_on_floor():
 			input.press(&"jump")
 		elif hero.velocity.y > -160.0 and _tap_clock <= 0.0:
@@ -276,8 +276,11 @@ func _attack(at: Vector2) -> void:
 	if not open or _tap_clock > 0.0:
 		return
 	_tap_clock = 0.14
-	if hero.ember >= HeroController.EMBER_MAX:
+	# The player keeps a full meter for when the boss reels or is wide open.
+	if hero.ember >= HeroController.EMBER_MAX and (masher or not foe is BossBody or foe.is_broken() or foe.weak_left > 0.0 or foe.desperate):
 		input.tap(&"super")
+	elif foe and absf(at.x - foe.global_position.x) > 1.0:  # a bell, a cable or a hook
+		input.tap(&"attack_light")
 	elif (foe and foe.aegis_up() and not masher) or randf() < 0.2:
 		input.tap(&"attack_heavy")
 	else:

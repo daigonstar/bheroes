@@ -63,7 +63,7 @@ const POD_BOTTOM := 13.0
 const BOB_HEIGHT := 0.05
 const BOB_SPEED := 3.2
 
-@export var projector_max := 240
+@export var projector_max := 180
 @export var cruise_speed := 70.0
 @export var ram_speed := 400.0
 @export var field_down_time := 3.4
@@ -78,7 +78,7 @@ var max_x := 4900.0
 var mode := Mode.OFF
 ## Front faces this way (-1: left, like the wreck in the layout).
 var dir := -1
-var projector_hp := 240
+var projector_hp := 180
 var field_up := true:
 	set(value):
 		field_up = value
@@ -693,10 +693,13 @@ func take_hit(hit: HitInfo) -> bool:
 			Sfx.play(&"enemy_block")
 			AttackFx.guard_impact(get_parent(), at, Enemy.AEGIS_COLOR, 6)
 		_flash = 1.0
-		return true
-	projector_hp = maxi(projector_hp - hit.damage, 0)
+		if not hit.is_super:
+			return true
+	# A super goes through the dome, but never takes more than a third.
+	var damage := mini(hit.damage, projector_max / 3) if hit.is_super else hit.damage
+	projector_hp = maxi(projector_hp - damage, 0)
 	_flash = 1.0
-	GameFeel.damage_number(get_parent(), at + Vector2(0, -20), hit.damage)
+	GameFeel.damage_number(get_parent(), at + Vector2(0, -20), damage)
 	Enemy.play_hit_sound(hit)
 	hp_changed.emit(projector_hp, projector_max)
 	if projector_hp <= 0:

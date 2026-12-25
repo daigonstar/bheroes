@@ -95,7 +95,7 @@ func _open_fight() -> void:
 	tailor.frozen = false
 	bar.show_boss(boss_title, boss_subtitle, tailor.max_hp, tailor.max_hp)
 	bar.notch(PackedFloat32Array(Tailor.BREAKS_AT.slice(0, 3)))
-	bar.track(tailor)
+	watch(tailor)
 	_hint(0)
 
 
@@ -204,6 +204,8 @@ func _on_style_broken(style: int) -> void:
 	hero._invulnerable = 1.0
 	tailor.wear(style + 1)
 	freeze_enemies(false)
+	if style == Tailor.ISE:  # halfway
+		to_chorus(0.5)
 	_hint(style + 1)
 
 
@@ -229,7 +231,7 @@ func _bring_her_out() -> void:
 	_heard[Tailor.SUZU] = true
 	bar.show_boss(boss_title, "Wearing Suzu", tailor.hp, tailor.max_hp)
 	bar.notch(PackedFloat32Array(Tailor.BREAKS_AT.slice(0, 3)))
-	bar.track(tailor)
+	watch(tailor)
 
 
 ## The camera's limits for the fight, after a scene has been somewhere else.

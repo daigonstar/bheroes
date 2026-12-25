@@ -23,10 +23,20 @@ var field_move: StringName = &""
 ## hit with bite also costs a little health: only a parry or a dodge is free.
 var bite := 0.0
 
+## A super: an opening or not, a boss takes all of it.
+var is_super := false
+## Landed on someone's back. A braced boss isn't braced behind.
+var backstab := false
+## A lucky, stronger hit. The number shows in gold.
+var crit := false
+## A word over the damage number ("WEAK POINT"). Empty: worked out from the rest.
+var note := ""
+
 
 func copy() -> HitInfo:
 	var hit := HitInfo.new()
 	for p in ["damage", "knockback", "hitstun", "launches", "hitstop", "shake", "facing", "source",
-			"breaks_aegis", "unblockable", "ember_drain", "bite", "field_move"]:
+			"breaks_aegis", "unblockable", "ember_drain", "bite", "field_move",
+			"is_super", "backstab", "crit", "note"]:
 		hit.set(p, get(p))
 	return hit

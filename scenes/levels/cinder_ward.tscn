@@ -1342,6 +1342,8 @@ anim = &"idle_b"
 [node name="ArchonEscort" type="Node2D" parent="."]
 script = ExtResource("24_boss")
 song_kicks_in = 10.0
+choruses = PackedFloat32Array(73.2, 145.8, 254.7)
+weakness_hint = PackedStringArray("LANTERN (COMM): When that shield rush misses, the shield takes a while to come back round. I'd go in then.")
 boss_title = "ARCHON ESCORT"
 boss_subtitle = "Mag-van, Aegis projector"
 
