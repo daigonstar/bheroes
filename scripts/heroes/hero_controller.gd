@@ -102,6 +102,7 @@ static var crits := true
 ## How many parries in a row the hero is riding (see PARRY_EDGE).
 var edge := 0
 var _edge_time := 0.0
+var _burst: SuperBurst
 
 var _coyote := 0.0
 var _jump_buffer := 0.0
@@ -742,6 +743,7 @@ func _start_super() -> bool:
 	_invulnerable = 1.4
 	GameFeel.shake(2.0)
 	_start_attack(move)
+	_burst = SuperBurst.begin(get_parent(), position, _attack_color(), move.hitbox if facing > 0 else Rect2(-move.hitbox.end.x, move.hitbox.position.y, move.hitbox.size.x, move.hitbox.size.y), move.projectile_speed <= 0.0)
 	return true
 
 
@@ -814,6 +816,9 @@ func _state_attack(delta: float) -> void:
 	if frame >= move.active_start and frame <= move.active_end:
 		if not _swing_fx_done:
 			_swing_fx_done = true
+			if move.id == hero.super_move and is_instance_valid(_burst):
+				_burst.position = position
+				_burst.strike()
 			if move.projectile_speed > 0.0:
 				_fire(move)
 			else:

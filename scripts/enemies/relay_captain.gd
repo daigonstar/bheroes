@@ -15,7 +15,8 @@ extends BossBody
 ##   overclock    at half health, once: burns stolen reflex ware, faster from then on,
 ##                and draw_cut comes two or three times in a row
 ##   blossom      his second half: he crosses the whole roof three times and leaves
-##                a red line each time. Low, high, low: jump, crouch, jump
+##                a red line each time. Low, high, low: jump, crouch, jump.
+##                He ends it next to the hero, open
 ##   petals       last stand, below 25%: he sheathes the blade and cuts the whole
 ##                roof along the red lines. Stand between them or roll through
 
@@ -195,6 +196,9 @@ func _cross(_delta: float) -> void:
 		_crossing = now
 		_from_x = global_position.x
 		_to_x = arena.x + 50.0 if _from_x > (arena.x + arena.y) / 2.0 else arena.y - 50.0
+		var target := find_target()
+		if now == CROSSINGS - 1 and target:  # the last one stops where he can be hit back
+			_to_x = clampf(target.global_position.x + signf(_to_x - _from_x) * 64.0, arena.x + 50.0, arena.y - 50.0)
 		facing = 1 if _to_x > _from_x else -1
 		_play(&"blossom_dash", true)
 		Sfx.play_at(&"swing_heavy", global_position)

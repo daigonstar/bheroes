@@ -251,7 +251,7 @@ the stage's root; the level finds it by itself. `StageBoss` owns the trigger,
 the walls, the camera lock, the boss bar and starting over. Each fight extends
 it and fills in `_begin_fight()`, `_entrance()`, `_open_fight()` and
 `_clear_fight()`: `archon_escort.gd` for Cinder Ward, `relay_captain_fight.gd`
-for Ward-7. The boss itself is a `BossBody`, an `Enemy` with poise. See
+for Ward-7. The boss itself is a `BossBody`, an `Enemy` with a stagger bar and a weak point. See
 [boss-fights.md](boss-fights.md).
 
 ### 3D behind 2D
