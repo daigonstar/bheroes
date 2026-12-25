@@ -30,8 +30,8 @@
         [
           {
             "name": "walk",
-            "frames": 8,
-            "fps": 9,
+            "frames": 6,
+            "fps": 8,
             "loop": true
           }
         ],
@@ -55,21 +55,21 @@
         [
           {
             "name": "sweep_1",
-            "frames": 6,
+            "frames": 5,
             "fps": 14
           }
         ],
         [
           {
             "name": "sweep_2",
-            "frames": 7,
-            "fps": 14
+            "frames": 5,
+            "fps": 12
           }
         ],
         [
           {
             "name": "cleave",
-            "frames": 8,
+            "frames": 6,
             "fps": 12
           }
         ]
@@ -85,18 +85,34 @@
         [
           {
             "name": "draw_cut",
-            "frames": 8,
+            "frames": 5,
             "fps": 14
           }
         ],
         [
           {
             "name": "leap",
-            "frames": 7,
+            "frames": 6,
             "fps": 12,
             "align": "row"
           }
         ],
+        [
+          {
+            "name": "pommel",
+            "frames": 5,
+            "fps": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "relay_captain_04.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
         [
           {
             "name": "overclock",
@@ -104,11 +120,26 @@
             "fps": 9,
             "loop": true
           }
+        ],
+        [
+          {
+            "name": "petals",
+            "frames": 6,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stuck",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
         ]
       ]
     },
     {
-      "file": "relay_captain_04_reactions.png",
+      "file": "relay_captain_05_reactions.png",
       "ref": [
         0,
         0
@@ -119,6 +150,13 @@
             "name": "hurt",
             "frames": 2,
             "fps": 10
+          },
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
           }
         ],
         [
@@ -131,11 +169,10 @@
         ],
         [
           {
-            "name": "launched",
-            "frames": 2,
-            "fps": 10,
-            "loop": true,
-            "align": "row"
+            "name": "kneel",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
           }
         ],
         [

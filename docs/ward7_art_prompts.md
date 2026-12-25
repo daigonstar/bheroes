@@ -6,7 +6,7 @@ What Ward-7 still needs from you. The stage is playable now with stand-ins from 
 |---|---|---|---|---|---|
 | Red Circuit samurai | `red_samurai` | 72 px | 3 | 56 | `s1_shinobi.png` |
 | Rail-lancer | `rail_lancer` | 72 px | 2 | 37 | `s1_trooper.png` |
-| Relay captain (boss) | `relay_captain` | 112 px | 4 | 73 | `s1_boss_shinobi.png` |
+| Relay captain (boss) | `relay_captain` | 112 px | 5 | 81 | `s1_boss_shinobi.png` |
 
 Kuro and Volt used to have a single "arrival" sheet each here. **Those aren't needed any more**: their full sets do that job ([Kuro](kuro_sprite_prompts.md), painted; [Volt](volt_sprite_prompts.md)).
 
@@ -111,44 +111,7 @@ Row 4 - ko (3): hits the ground, rolls onto the back, lies still.
 
 ## Relay captain (boss) (`relay_captain`, 112 px)
 
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_boss_shinobi.png`.
-
-```text
-CHARACTER: the Red Circuit captain who holds the Ward-7 relay. Big, broad and unhurried. A long charcoal coat torn at the hem over bare-armed armour, wooden sandals, bandaged forearms, a steel brow guard and a long red scarf, with crude red reflex implants bolted along the spine and temples. He carries an odachi longer than he is tall, its edge glowing dull red. Accent colour: red (blade edge, implants, scarf).
-```
-
-**Sheet 1** (`relay_captain_01.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (18 sprites), left to right:
-Row 1 - idle, looping (6): odachi resting on one shoulder, slow heavy breathing, scarf moving.
-Row 2 - walk, looping (8): heavy deliberate walk, odachi on the shoulder.
-Row 3 - guard, looping (4): odachi lowered and level in both hands, point toward the enemy.
-```
-
-**Sheet 2** (`relay_captain_02.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (21 sprites), left to right:
-Row 1 - sweep_1 (6): 1 odachi drawn far back to the left side (anticipation), 2-4 one huge level sweep with a wide red arc, 5-6 blade carried through.
-Row 2 - sweep_2 (7): 1 weight reversed, blade behind the right side (anticipation), 2-4 the return sweep, lower and wider, 5-7 long recovery with the tip in the ground.
-Row 3 - cleave (8): 1-2 odachi raised straight overhead in both hands (anticipation, very clear), 3-5 vertical chop into the ground, 6-8 wrenching the blade free.
-```
-
-**Sheet 3** (`relay_captain_03.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (21 sprites), left to right:
-Row 1 - draw_cut (8): 1-2 blade sheathed at the hip, body low, one hand on the hilt (anticipation), 3-5 a stretched forward dash with the draw cut, 6-8 standing up out of it, blade held out.
-Row 2 - leap (7): 1 deep crouch (anticipation), 2-4 airborne, odachi raised behind the head, 5 landing blade first, 6-7 rising.
-Row 3 - overclock, looping (6): back arched, head thrown back, implants flaring bright red, coat blown outward, small sparks along the spine.
-```
-
-**Sheet 4** (`relay_captain_04_reactions.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (13 sprites), left to right:
-Row 1 - hurt (2): struck in the chest, then a hunched flinch.
-Row 2 - stagger, looping (5): reeling off balance, weapon dragging low, one hand out for balance.
-Row 3 - launched, looping (2): knocked into the air, back arched, limbs loose.
-Row 4 - ko (4): drops the odachi, falls to one knee, slumps, stays down breathing. He is beaten, not dead.
-```
+All the prompts are in [relay_captain_sprite_prompts.md](relay_captain_sprite_prompts.md). They follow the finished reference sheet, `references/characters/captain.png`.
 
 ---
 
