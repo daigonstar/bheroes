@@ -77,7 +77,7 @@ Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and l
 
 Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro talks about Suzu in the bunker (`data/hub/kuro.tres`).
 
-**What it changes:** Kuro. Until this is finished he stays cold to the crew and avoids Astrella, for the whole game. Afterwards he opens up:
+**What it changes:** Kuro. Until this is finished he stays cold to the crew and avoids Astrella, for the whole game. Afterwards he is a little warmer, and it should stay subtle ([his arc](../story/voices.md#kuro-the-mentor)):
 
 - He sits down with the others in the bunker (`Scenes/KuroSitsDown` in `scenes/hub/safehouse.tscn`), his mat moves from the wall to the sofa, and he and Sakura have new things to say (`data/hub/`).
 - His banter in the wards has a second version. Search the scenes for `?thirty_two`.

@@ -909,7 +909,7 @@ lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sak
 position = Vector2(1090, -28)
 script = ExtResource("beat")
 return_visit = true
-lines = PackedStringArray("KURO (COMM): Nobody is using my uncle's steps on this roof any more. It is very quiet.", "RENJI: Want a minute?", "!thirty_two KURO (COMM): ...One.", "?thirty_two KURO (COMM): Yes. And stay, if you like. I would tell you about him.")
+lines = PackedStringArray("KURO (COMM): Nobody is using my uncle's steps on this roof any more. It is very quiet.", "RENJI: Want a minute?", "!thirty_two KURO (COMM): ...One.", "?thirty_two KURO (COMM): ...Yes. You need not go far.")
 
 [node name="BackGerald" type="Node2D" parent="Stage/Story"]
 position = Vector2(2900, 0)
@@ -922,7 +922,7 @@ position = Vector2(4200, 0)
 script = ExtResource("beat")
 return_visit = true
 needs_mark = &"dock19_manifest"
-lines = PackedStringArray("SAKURA: There's a big scorched handprint on that vent. Is that Ignis? Is he following us?", "RENJI: He'd say he was going the same way.", "!thirty_two KURO (COMM): That is a perfectly good thing to say.", "?thirty_two KURO (COMM): It means that he is worried about you. I have said it often enough to know.")
+lines = PackedStringArray("SAKURA: There's a big scorched handprint on that vent. Is that Ignis? Is he following us?", "RENJI: He'd say he was going the same way.", "!thirty_two KURO (COMM): That is a perfectly good thing to say.", "?thirty_two KURO (COMM): That is what people say when they are worried. ...I have been told.")
 
 [node name="BackPens" type="Node2D" parent="Stage/Story"]
 position = Vector2(8560, 200)
