@@ -22,6 +22,7 @@ everything is and how to change it. The words used here are in the
 | The Night Market | `scenes/areas/centre_night_market.tscn` | y 19000 |
 | Three hidden rooms: Dead Air, Flat 40-01, the watching room | `scenes/areas/centre_hidden_rooms.tscn` | y 21000 |
 | The Buried River, under the plaza | `scenes/areas/centre_buried_river.tscn` | y 23500 |
+| Polite Company and the android works (Volt's side mission) | `scenes/areas/centre_works.tscn` | y 27500 |
 
 The main street runs left to right: the intake bay (x 0), Hikari Crossing
 (1300), the plaza (4300), the clinic lobby (5200), up the staff stairs to Neon
@@ -123,6 +124,7 @@ ward and the footage can be sent again.
 | All Wards | the stamp book, the Interchange | a stamp here, in Cinder-Ward, in Ward-7 and at Dock 19 | Conductor's Cap |
 | Who Knocks | Nozomi, the Interchange, once Line 3 runs | a bun, a flower and something that lights up | Knocking Stone |
 | Somebody Put the Prices Up | the bun stall, the Night Market | beat three collectors | Lucky Ladle |
+| Good Morning, Nine | Volt, by the big screens, once the ward is finished ([hero-missions.md](hero-missions.md#good-morning-nine)) | the shop in the Silver Arcade, and what is under it | Edda's Brush |
 | Dead Air | Kit, behind the big screen | three aerials | Dead Air Headphones |
 
 Joss is the father Wick writes to in Cinder Ward's Bottle Post. If that quest

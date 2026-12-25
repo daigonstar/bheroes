@@ -1,0 +1,34 @@
+{
+  "id": "suzu",
+  "output": "assets/npcs/suzu",
+  "cell": [160, 112],
+  "anchor": [80, 108],
+  "height": 63,
+  "colours": 64,
+  "sheets": [
+    {
+      "file": "suzu_01.png",
+      "ref": [0, 0],
+      "rows": [
+        [{"name": "idle", "frames": 8, "fps": 8, "loop": true}],
+        [{"name": "idle_to_run", "frames": 3, "fps": 18}],
+        [{"name": "run", "frames": 10, "fps": 18, "loop": true}],
+        [{"name": "light1", "frames": 4, "fps": 21}],
+        [{"name": "light2", "frames": 4, "fps": 21}]
+      ]
+    },
+    {
+      "file": "suzu_02.png",
+      "ref": [0, 7],
+      "erase": [[[1284, 1508], [1458, 1508], [1458, 1545], [1284, 1545]]],
+      "rows": [
+        [{"name": "heavy", "frames": 8, "fps": 20}],
+        [{"name": "petal_step", "frames": 6, "fps": 20, "align": "row"}],
+        [{"name": "rise", "frames": 2, "fps": 14, "loop": true}, {"name": "fall", "frames": 2, "fps": 14, "loop": true}],
+        [{"name": "hurt", "frames": 3, "fps": 16}],
+        [{"name": "knockdown", "frames": 6, "fps": 15, "align": "row"}],
+        [{"name": "get_up", "frames": 5, "fps": 10}]
+      ]
+    }
+  ]
+}

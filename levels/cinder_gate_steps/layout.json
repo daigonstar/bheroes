@@ -1,0 +1,27 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"left_wall","kind":"side_wall","x":-64,"y":-1300,"w":64,"h":1500},
+    {"id":"right_wall","kind":"house_wall","x":3760,"y":-1400,"w":64,"h":1600},
+    {"id":"street","kind":"street","x":0,"y":0,"w":3760,"h":200},
+    {"id":"landing_one","kind":"gate_landing","x":1000,"y":-240,"w":2760,"h":240},
+    {"id":"landing_two","kind":"gate_landing","x":1800,"y":-480,"w":1960,"h":240},
+    {"id":"terrace","kind":"gate_terrace","x":2600,"y":-720,"w":1160,"h":240},
+    {"id":"flight_one","kind":"gate_stair","stair":"up","x":500,"y":-240,"w":500,"h":240},
+    {"id":"flight_two","kind":"gate_stair","stair":"up","x":1300,"y":-480,"w":500,"h":240},
+    {"id":"flight_three","kind":"gate_stair","stair":"up","x":2100,"y":-720,"w":500,"h":240}
+  ],
+  "checkpoints": [
+    {"x":1840,"spawn":[1880,-480]},
+    {"x":2610,"spawn":[2650,-720]}
+  ],
+  "zones": [],
+  "doors": [
+    {"id":"foot","x":110,"y":0,"style":"door","label":"BACK TO THE STREET","inside":false}
+  ],
+  "side_areas": [
+    {"id":"gate_steps","x":0,"y":-1220,"w":3760,"h":1400}
+  ]
+}

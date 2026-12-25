@@ -119,7 +119,8 @@
     {"id":"street_door_2","x":2110,"y":0,"style":"hatch","label":"DOWN TO THE STREET","inside":false},
     {"id":"yard_ladder","x":5040,"y":-80,"style":"door","label":"DOWN TO THE FREIGHT YARD","inside":false},
     {"id":"cold_stairs","x":8320,"y":200,"style":"door","label":"DOWN TO THE COLD STORE","inside":false},
-    {"id":"street_door_3","x":2880,"y":0,"style":"hatch","label":"DOWN TO THE OATH HALL","inside":false}
+    {"id":"street_door_3","x":2880,"y":0,"style":"hatch","label":"DOWN TO THE OATH HALL","inside":false},
+    {"id":"tailor_hatch","x":6340,"y":-40,"style":"hatch","label":"DOWN TO THE TAILOR'S","inside":false}
   ],
   "exits": [
     {"id":"roofs_to_cinder","x":150,"y":0,"ward":"cinder_ward"}

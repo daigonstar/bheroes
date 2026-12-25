@@ -85,6 +85,11 @@ order: jump/drop-through, light, heavy (up + heavy for the launcher), super,
 dash, dodge, guard, switch hero, ledge grab. If you add a new action, that's
 where it goes.
 
+Crouching isn't a state of its own: it's `MOVE` with `_crouching` on, while down
+is held on the ground. It only lowers the hurtbox (`crouch_height` in
+`HeroData`); the body that touches walls keeps its size. Starting anything else
+stands the hero up.
+
 Abilities quietly switch off when a hero's sheet lacks the animation
 (`has_anim`), or when `HeroData` turns them off (`can_dodge`, `can_guard`,
 `can_grab_ledges`, an empty `dash_move`). That's why Sakura, on placeholder

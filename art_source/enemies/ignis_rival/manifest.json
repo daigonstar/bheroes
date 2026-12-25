@@ -28,12 +28,7 @@
           }
         ],
         [
-          {
-            "name": "run",
-            "frames": 8,
-            "fps": 14,
-            "loop": true
-          }
+          {"skip": true, "frames": 8}
         ],
         [
           {
@@ -54,6 +49,14 @@
             "fps": 12
           }
         ]
+      ]
+    },
+    {
+      "file": "ignis_rival_01b_run.png",
+      "ref": [0, 0],
+      "rows": [
+        [{"skip": true, "frames": 1}],
+        [{"name": "run", "frames": 12, "fps": 16, "loop": true, "align": "row", "pitch": [440, 245], "speed": 120}]
       ]
     },
     {

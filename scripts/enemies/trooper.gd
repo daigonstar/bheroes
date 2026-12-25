@@ -6,6 +6,9 @@ extends Enemy
 ## answer is to bait the swing, or break the field with a heavy or Flame Dash).
 ## With passive on, it's a training dummy.
 
+## Height of the rifle's barrel in the art. Passes over a crouching hero.
+const MUZZLE_Y := -46.0
+
 @export var rifle := false
 @export var attack_range := 40.0
 @export var attack_cooldown := 1.2
@@ -92,5 +95,5 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 	if _shot_timer <= 0.0:
 		_shot_timer = 0.15
 		_shots_left -= 1
-		var muzzle := global_position + Vector2(facing * 26, -36)
+		var muzzle := global_position + Vector2(facing * 26, MUZZLE_Y)
 		Bolt.fire(get_parent(), muzzle, Vector2(facing * 230, 0), {"damage": 6, "source": self})

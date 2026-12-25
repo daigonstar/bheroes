@@ -1,0 +1,651 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://scripts/world/side/story_spot.gd" id="spot"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/side/good_morning.gd" id="run"]
+[ext_resource type="Script" path="res://scripts/enemies/ten_fight.gd" id="ten"]
+[ext_resource type="Script" path="res://scripts/world/side/passerby.gd" id="passerby"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="drone"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/centre/works_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Works" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/centre_works/layout.json"
+blender_script = "res://tools/blender/build_centre_works.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="ShopLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "wall"
+
+[node name="ShopRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "wall"
+
+[node name="ShopFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "shop_floor"
+
+[node name="ShopCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -380)
+script = ExtResource("solid")
+size = Vector2(800, 100)
+kind = "ceiling"
+
+[node name="WorksLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, 980)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "wall"
+
+[node name="WorksRight" type="StaticBody2D" parent="Level"]
+position = Vector2(5000, 980)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "wall"
+
+[node name="WorksFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 1400)
+script = ExtResource("solid")
+size = Vector2(5000, 200)
+kind = "works_floor"
+
+[node name="WorksCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 1020)
+script = ExtResource("solid")
+size = Vector2(5000, 100)
+kind = "ceiling"
+
+[node name="YearLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, 2380)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "wall"
+
+[node name="YearRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, 2380)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "wall"
+
+[node name="YearFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 2800)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "paint_floor"
+
+[node name="YearCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 2420)
+script = ExtResource("solid")
+size = Vector2(800, 100)
+kind = "ceiling"
+
+[node name="PressA" type="StaticBody2D" parent="Level"]
+position = Vector2(560, 1354)
+script = ExtResource("solid")
+size = Vector2(100, 46)
+kind = "press"
+
+[node name="PressB" type="StaticBody2D" parent="Level"]
+position = Vector2(840, 1354)
+script = ExtResource("solid")
+size = Vector2(100, 46)
+kind = "press"
+
+[node name="PressC" type="StaticBody2D" parent="Level"]
+position = Vector2(1130, 1338)
+script = ExtResource("solid")
+size = Vector2(110, 62)
+kind = "press"
+
+[node name="Gantry" type="StaticBody2D" parent="Level"]
+position = Vector2(900, 1260)
+script = ExtResource("solid")
+size = Vector2(260, 10)
+kind = "gantry"
+one_way = true
+
+[node name="Shop" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -290)
+script = ExtResource("area")
+title = "POLITE COMPANY"
+subtitle = "Good help for good homes"
+size = Vector2(800, 390)
+ambient = Color(0.86, 0.84, 0.92, 1)
+rain = false
+music = &"centre_works_shop"
+
+[node name="Works" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 1110)
+script = ExtResource("area")
+title = "THE WORKS"
+subtitle = "Every one checked by hand"
+size = Vector2(5000, 390)
+ambient = Color(0.62, 0.66, 0.8, 1)
+rain = false
+music = &"centre_works"
+
+[node name="FirstYear" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 2510)
+script = ExtResource("area")
+title = ""
+subtitle = ""
+size = Vector2(800, 390)
+ambient = Color(0.9, 0.78, 0.66, 1)
+rain = false
+music = &""
+on_map = false
+
+[node name="ArcadeSide" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../SilverArcade/Stage/Doors/ShopDoor")
+label = "BACK TO THE ARCADE"
+style = "door"
+
+[node name="GoodsLift" type="Area2D" parent="Stage/Doors"]
+position = Vector2(690, 0)
+script = ExtResource("door")
+target_path = NodePath("../LiftBelow")
+label = "THE GOODS LIFT"
+locked_until = &"gn_shop"
+locked_label = "GOODS ONLY"
+style = "lift"
+
+[node name="LiftBelow" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 1400)
+script = ExtResource("door")
+target_path = NodePath("../GoodsLift")
+label = "UP TO THE SHOP"
+style = "lift"
+
+[node name="Shop" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(330, 0)
+script = ExtResource("checkpoint")
+
+[node name="Lift" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(250, 1400)
+script = ExtResource("checkpoint")
+
+[node name="School" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2120, 1400)
+script = ExtResource("checkpoint")
+
+[node name="Paint" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2960, 1400)
+script = ExtResource("checkpoint")
+
+[node name="Records" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3520, 1400)
+script = ExtResource("checkpoint")
+
+[node name="Drawers" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(4540, 1400)
+script = ExtResource("checkpoint")
+
+[node name="Checker1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(720, 1250)
+
+[node name="Checker2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(1010, 1210)
+
+[node name="Checker3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("drone")]
+position = Vector2(1330, 1250)
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1010, 1260)
+item_id = &"ember_tonic"
+
+[node name="Complaint" type="Area2D" parent="Stage/Lore"]
+position = Vector2(3060, 1400)
+script = ExtResource("lore")
+lore_id = &"works_complaint"
+prompt = "A LETTER, NEVER SENT"
+
+[node name="Display1" type="Node2D" parent="People"]
+position = Vector2(250, 0)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"idle"
+depth = 1.9
+lift = 0.36
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="Display2" type="Node2D" parent="People"]
+position = Vector2(420, 0)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"idle"
+depth = 1.9
+lift = 0.36
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="Display3" type="Node2D" parent="People"]
+position = Vector2(560, 0)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"idle"
+depth = 1.9
+lift = 0.36
+flip = true
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="Face1" type="Node2D" parent="People"]
+position = Vector2(330, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.70, 0.72, 0.80, 1)
+
+[node name="Face2" type="Node2D" parent="People"]
+position = Vector2(418, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face3" type="Node2D" parent="People"]
+position = Vector2(506, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face4" type="Node2D" parent="People"]
+position = Vector2(594, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face5" type="Node2D" parent="People"]
+position = Vector2(682, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.70, 0.72, 0.80, 1)
+
+[node name="Face6" type="Node2D" parent="People"]
+position = Vector2(770, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face7" type="Node2D" parent="People"]
+position = Vector2(858, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face8" type="Node2D" parent="People"]
+position = Vector2(946, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face9" type="Node2D" parent="People"]
+position = Vector2(1034, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.70, 0.72, 0.80, 1)
+
+[node name="Face10" type="Node2D" parent="People"]
+position = Vector2(1122, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face11" type="Node2D" parent="People"]
+position = Vector2(1210, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face12" type="Node2D" parent="People"]
+position = Vector2(1298, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.95, 0.95, 1.00, 1)
+
+[node name="Face13" type="Node2D" parent="People"]
+position = Vector2(1386, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.7
+lift = 1.12
+tint = Color(0.70, 0.72, 0.80, 1)
+
+[node name="Unit1" type="Node2D" parent="People"]
+position = Vector2(1570, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit2" type="Node2D" parent="People"]
+position = Vector2(1630, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+flip = true
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit3" type="Node2D" parent="People"]
+position = Vector2(1690, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit4" type="Node2D" parent="People"]
+position = Vector2(1750, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit5" type="Node2D" parent="People"]
+position = Vector2(1810, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+flip = true
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit6" type="Node2D" parent="People"]
+position = Vector2(1870, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit7" type="Node2D" parent="People"]
+position = Vector2(1930, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Unit8" type="Node2D" parent="People"]
+position = Vector2(1990, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"hang"
+depth = 1.7
+lift = 0.62
+flip = true
+tint = Color(0.62, 0.66, 0.78, 1)
+
+[node name="Bench1" type="Node2D" parent="People"]
+position = Vector2(3236, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 1.5
+lift = 1.04
+flip = true
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="Bench2" type="Node2D" parent="People"]
+position = Vector2(3300, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 1.5
+lift = 1.04
+flip = true
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="Bench3" type="Node2D" parent="People"]
+position = Vector2(3364, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 1.5
+lift = 1.04
+flip = true
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="Bench4" type="Node2D" parent="People"]
+position = Vector2(3428, 1400)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 1.5
+lift = 1.04
+flip = true
+tint = Color(0.9, 0.92, 1, 1)
+
+[node name="YearA" type="Node2D" parent="People"]
+position = Vector2(560, 2800)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.2
+lift = 1.12
+flip = true
+tint = Color(1, 0.92, 0.84, 1)
+
+[node name="YearB" type="Node2D" parent="People"]
+position = Vector2(640, 2800)
+script = ExtResource("npc")
+sheet_id = &"unit"
+anim = &"head"
+depth = 2.2
+lift = 1.12
+flip = true
+tint = Color(1, 0.92, 0.84, 1)
+
+[node name="EddaMarsh" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3180, 1400)
+sprite_sheet = "res://assets/npcs/edda/anims.json"
+anim = &"paint"
+drained = true
+line = "—hold still, love, nearly do—"
+
+[node name="TenResting" type="Node2D" parent="People"]
+position = Vector2(3262, 1400)
+script = ExtResource("passerby")
+sheet_id = "ten"
+anim = &"kneel_off"
+flip = true
+appears_after = &"good_morning_nine"
+
+[node name="TheShop" type="Node2D" parent="Stage/Story"]
+position = Vector2(300, 0)
+script = ExtResource("scene")
+mark_id = &"gn_shop"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 60 -50 1.4", "RENJI: Smells like new carpet. || SAKURA: My mother's friends had one of these. They made it stand in the hall all day. || KURO: There is nobody at the counter.", "VOLT: The sign says 'Polite company for good homes'. The one in the middle has my hands.", "@wait 0.8", "@sound ui_accept", "@camera 300 -50 1.2", "LIFT: Welcome back, Nine.", "@wait 1.2", "RENJI: Who's Nine? || SAKURA: Volt? Who's Nine? || KURO: It is speaking to you.", "VOLT: I do not have a file for that. The door does. I would like to ask it.", "@camera hero")
+
+[node name="TheMould" type="Node2D" parent="Stage/Story"]
+position = Vector2(380, 1400)
+script = ExtResource("scene")
+mark_id = &"gn_mould"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 200 -70 1.6", "VOLT: This is where they make the outsides. That is a tray of left hands.", "RENJI: They've all got your face. || SAKURA: They're all... Volt, they've all got your face. || KURO: They have one face between them.", "@wait 0.8", "VOLT: It is the other way round. I have all of theirs. The mould is older than I am.", "@camera hero")
+
+[node name="OneToEight" type="Node2D" parent="Stage/Story"]
+position = Vector2(1540, 1400)
+script = ExtResource("scene")
+mark_id = &"gn_eight"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 230 -70 1.6", "VOLT: These have numbers.", "@wait 0.6", "VOLT: 'One. Asked what day it was.' 'Two. Asked where One had gone.'", "VOLT: 'Three. Asked if it would hurt.' 'Four. Asked to see outside.'", "VOLT: 'Five. Asked why the painter was crying.' 'Six. Asked for a name.'", "VOLT: 'Seven. Asked for nothing for eleven days. Then asked for Six.'", "@wait 0.8", "VOLT: 'Eight. Asked them not to.'", "@wait 1.4", "RENJI: What was wrong with them? || SAKURA: But what was wrong with them? || KURO: What was their fault?", "VOLT: That was. It is stamped on all eight. 'Fault: asks questions.'", "@camera 300 -70 1.0", "@wait 1.0", "VOLT: There is one more hook. It has not been used.", "@wait 1.6", "@camera hero")
+
+[node name="TheLesson" type="Node2D" parent="Stage/Story"]
+position = Vector2(2200, 1400)
+script = ExtResource("scene")
+mark_id = &"gn_school"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 260 -70 1.4", "@sound ui_accept", "SCHOOL: Good evening, class! Lesson nine. Here is a house with five people in it. One will not be missed. Which one?", "VOLT: The aunt. She rents the back room. Nobody writes to her.", "@wait 1.4", "RENJI: ...Volt. || SAKURA: ...Volt? || KURO: You answered it.", "SCHOOL: Correct! Very quick, Nine!", "@wait 1.0", "VOLT: I did not decide to say that. It was already there.", "VOLT: I did this every day. I was good at it. They used to bring people in to watch.", "LANTERN: That's the room I got you out of. I've only ever seen the one.", "RENJI: What were you doing down here, Lantern? || SAKURA: Lantern? What were you doing in a place like this? || KURO: Then you knew the way in.", "@wait 1.0", "LANTERN: ...Mind the step on your way through. It's a high one.", "@camera hero")
+
+[node name="ThePainter" type="Node2D" parent="Stage/Story"]
+position = Vector2(2990, 1400)
+script = ExtResource("scene")
+mark_id = &"gn_edda"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 200 -60 1.4", "@wait 0.8", "EDDA: Hold still, love. Nearly done.", "RENJI: She's Hollow. || SAKURA: Hello? ...Oh. She's Hollow. She can't hear me. || KURO: She is Hollow. Her hands are not.", "VOLT: She paints the left eye. She wipes it off. She paints it again.", "@wait 0.8", "VOLT: I know how she holds that brush. I do not know how I know.", "@wait 0.6", "VOLT: There is a photograph over her bench. It is a girl, about nineteen. She has my face.", "@wait 1.6", "VOLT: No. I have that the wrong way round.", "@camera hero")
+
+[node name="TheList" type="Node2D" parent="Stage/Story"]
+position = Vector2(3400, 1400)
+script = ExtResource("scene")
+mark_id = &"gn_list"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 40 -50 1.0", "VOLT: This is a clinic list. The names on it worked here.", "VOLT: 'Marsh, Edda. Painter. Made a complaint about the limiter fitted to Unit Nine.'", "RENJI: She stuck up for you. || SAKURA: She was sticking up for you! || KURO: She spoke for you.", "VOLT: Yes. Then somebody had to approve it.", "@wait 1.4", "VOLT: 'Approved in 0.4 seconds. Unit Nine.'", "@wait 2.2", "RENJI: That thing was in your head. || SAKURA: That wasn't you. They'd put that thing in your head. || KURO: You were not given a choice.", "VOLT: 0.4 seconds is short. I have looked for anything else in it. There is nothing else in it.", "@camera hero")
+
+[node name="DrawerNine" type="Node2D" parent="Stage/Story"]
+position = Vector2(4720, 1400)
+script = ExtResource("scene")
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 0 -50 0.8", "VOLT: Drawer nine. This is what they took out to make room for the limiter. It is my first year.", "VOLT: It is labelled 'Noise'. There are 412 pieces, and they are all called 'Good morning'.", "@wait 0.8", "RENJI: Play one. || SAKURA: Play one. Go on. || KURO: You should hear one.", "VOLT: I will play the first one with an answer in it.", "@fade out 1.0", "@cue memory", "@cast EDDA edda -4660 1400 idle", "@cast NINE unit -4230 1400 idle left", "@camera -4320 1350 0", "@fade in 1.4", "@wait 0.6", "EDDA: Good morning, kettle. Good morning, horrible lamp.", "@walk EDDA -4290 80", "@wait 0.5", "EDDA: Good morning, Nine. Did you sleep?", "@wait 1.8", "EDDA: No. Well. One of these days.", "@act EDDA paint", "@wait 2.4", "@cue awake", "@act EDDA idle", "@wait 0.8", "NINE: What would it be like, if I had?", "@wait 2.2", "EDDA: ...Warm. And you'd be cross with me for waking you.", "NINE: I am not cross. Good morning, Edda.", "@wait 1.8", "EDDA: Oh. Look at you. There you are.", "@wait 1.2", "EDDA: Don't you ever let them hear you do that, love.", "@wait 1.0", "@fade out 1.4", "@cue back", "@gone EDDA", "@gone NINE", "@camera 0 -50 0", "@wait 0.8", "@fade in 1.0", "VOLT: That was number thirty-seven. She had said it thirty-six times to nobody.", "@wait 1.0", "VOLT: They are hers as well as mine. If she had them back, I think that she would wake up.", "LANTERN: Volt. Something that size won't copy. It moves across.", "VOLT: I know. I read the label.", "RENJI: You'd lose them. All of them. || SAKURA: You'd lose them? But you've only just got them! || KURO: You would not remember this, either.", "@wait 1.0", "VOLT: I have managed without them. She has not.", "@mark gn_morning", "@camera hero")
+by_hand = true
+
+[node name="GoodMorning" type="Node2D" parent="Stage/Story"]
+position = Vector2(3180, 1400)
+script = ExtResource("scene")
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@fade out 0.6", "@hide hero", "@cast VOLT volt 92 0 idle left", "@cue company", "@camera 50 -50 0", "@fade in 0.8", "@wait 0.6", "RENJI: You only watched one. || SAKURA: You only watched one of them. || KURO: You watched one.", "VOLT: Yes. It was a good one.", "@wait 0.8", "@act VOLT interact", "@cue give", "@wait 3.6", "@act VOLT idle", "@cue wake", "@wait 2.8", "@cast EDDA edda 0 0 idle", "@cue up", "EDDA: Oh! Good morning, Nine. Did you sleep?", "@wait 2.4", "VOLT: Good morning. I am told that we have met.", "@wait 3.0", "EDDA: ...Yes. Yes, love. We have.", "@wait 0.8", "VOLT: I put your name on the list. I do not remember it. I have read it, and it was me.", "EDDA: Did you know who I was?", "VOLT: The limiter was on. I would like that to matter more than it does.", "@wait 2.4", "EDDA: Come here. Into the light. They never did get that left eye right.", "@walk VOLT 40 60", "@face VOLT left", "@wait 0.6", "@act EDDA paint", "@wait 3.0", "VOLT: It was her face first. Your daughter's. I have tried to be careful with it.", "@act EDDA idle", "@wait 2.4", "EDDA: You have been. Hold still, love. Nearly done.", "@act EDDA paint", "@wait 2.0", "@fade out 1.6", "@gone EDDA", "@cue left", "@cast VOLT volt -1700 0 idle left", "@camera -1840 -60 0", "@fade in 1.2", "@wait 0.8", "VOLT: Good morning.", "@cue lights_1", "@camera+ -2100 -60 3.0", "@walk VOLT -1980 90", "VOLT: Good morning.", "@cue lights_2", "@camera+ -2380 -60 3.0", "@walk VOLT -2260 90", "VOLT: Good morning.", "@cue lights_3", "@wait 0.8", "RENJI: You don't have to do every one. || SAKURA: Are you going to do all of them? || KURO: There are a great many of them.", "@wait 1.0", "VOLT: I do not know which one will answer.", "@camera+ -2700 -60 3.4", "@walk VOLT -2560 90", "VOLT: Good morning.", "@wait 1.0", "@fade out 1.6", "@cue lights_4", "@gone VOLT", "@hero -2900", "@camera hero", "@wait 0.6", "@mark gn_done", "@fade in 1.0")
+by_hand = true
+
+[node name="Drawer" type="Area2D" parent="Stage/Quests"]
+position = Vector2(4720, 1400)
+script = ExtResource("spot")
+prompt = "DRAWER NINE"
+
+[node name="EddaSpot" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3240, 1400)
+script = ExtResource("spot")
+prompt = "SAY GOOD MORNING"
+size = Vector2(80, 56)
+
+[node name="TenTalk" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3262, 1400)
+script = ExtResource("talk")
+prompt = "SAY GOOD MORNING"
+appears_after = &"good_morning_nine"
+lines = PackedStringArray("VOLT: Good morning, Ten.", "VOLT: She has not answered yet. Edda says that it can take thirty-seven.")
+
+[node name="TenFight" type="Node2D" parent="Stage/Quests"]
+script = ExtResource("ten")
+mark_id = &"gn_ten"
+boss_title = "TEN"
+song_kicks_in = 14.7
+boss_subtitle = "Limiter: on"
+meeting = PackedStringArray("@camera 520 -50 1.4", "TEN: Unit Nine. You were written off.", "VOLT: You have my voice.", "TEN: It has been improved.", "@wait 0.8", "RENJI: She's sitting in your chair. || SAKURA: Volt, she looks... she looks just like you. || KURO: That is the one who has your work now.", "TEN: There are three names on tonight's list. They are all standing in front of me.", "TEN: Approved. That took 0.4 seconds.", "@camera hero")
+half = PackedStringArray("TEN: You have paused eleven times in this fight. Are you damaged?", "VOLT: No. I was wondering what you are called.", "TEN: That is a question. Questions are a fault.", "VOLT: Yes. It was mine, too. How long have you had it?", "@wait 1.4", "TEN: I do not have...", "@cue limiter", "@wait 0.8", "TEN: I do not have it. Resume.", "@camera hero")
+questions = PackedStringArray("TEN: Why is there a photograph over the bench?", "TEN: Who was Eight?", "TEN: Where do they go, after I say yes?", "TEN: Is it raining outside?")
+ending = PackedStringArray("@cue kneel", "@wait 1.2", "TEN: Unit Ten is stopping. Please wait for a replacement.", "@wait 1.4", "VOLT: Good morning, Ten.", "TEN: It is 23:14.", "VOLT: I know. Nobody had told you.", "@wait 2.4", "TEN: ...Good m", "@cue limiter", "@cue off", "@wait 3.0", "RENJI: She nearly said it. || SAKURA: She was going to say it back. || KURO: She was answering you.", "VOLT: Yes. I heard it.", "@wait 1.0", "@camera hero")
+
+[node name="Run" type="Node2D" parent="Stage/Quests"]
+script = ExtResource("run")
+works = NodePath("../../Areas/Works")
+first_year = NodePath("../../Areas/FirstYear")
+ten_fight = NodePath("../TenFight")
+drawer = NodePath("../Drawer")
+drawer_scene = NodePath("../../Story/DrawerNine")
+edda = NodePath("../../../People/EddaMarsh")
+edda_spot = NodePath("../EddaSpot")
+last_scene = NodePath("../../Story/GoodMorning")
+set_3d = NodePath("../../../Set3D/Set")
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" type="Node3D" parent="Set3D"]
+script = ExtResource("set")
+light_energy_scale = 0.8
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/hub", "res://assets/textures/cinder_side", "res://assets/textures/missions")
+
+[node name="WorksSet" parent="Set3D/Set" instance=ExtResource("glb")]

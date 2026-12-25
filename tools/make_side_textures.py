@@ -233,7 +233,9 @@ CARDS = {"shoji_lit": shoji_paper, "shoji_torn": lambda: shoji_paper(True, False
 def main():
     os.makedirs(OUT, exist_ok=True)
     everything = {**SURFACES, **CARDS}
-    names = sys.argv[1:] or list(everything)
+    names = sys.argv[1:]
+    if not names:
+        raise SystemExit("Robb has painted all of these (tools/slice_alleys.py). Name the ones to draw over the painting.")
     for name in names:
         everything[name]().save(os.path.join(OUT, name + ".png"))
     print(f"side textures: {len(names)} written to {os.path.normpath(OUT)}")

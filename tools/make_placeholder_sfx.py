@@ -433,6 +433,13 @@ def bell_toll():
     return shaped(ring, env(d, 0.002, 2.6)) * 0.5
 
 
+def small_bell():
+    # A child's ankle bell: one bright, thin note that hangs on.
+    d = 1.6
+    ring = mix(tone(d, 2093), tone(d, 4210) * 0.45, tone(d, 5630) * 0.25, tone(d, 1046) * 0.15)
+    return shaped(ring, env(d, 0.001, 4.2)) * 0.3
+
+
 def ui_move():
     return shaped(tone(0.04, 1200, 1200, "square"), env(0.04, 0.001, 1.5)) * 0.2
 

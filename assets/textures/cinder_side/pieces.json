@@ -1,0 +1,121 @@
+{
+ "char_planks": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "dojo_planks": {
+  "size": [
+   80,
+   80
+  ],
+  "density": 2
+ },
+ "tatami": {
+  "size": [
+   80,
+   80
+  ],
+  "density": 2
+ },
+ "plaster_old": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "roof_tiles": {
+  "size": [
+   80,
+   80
+  ],
+  "density": 2
+ },
+ "train_panel": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "shoji_lit": {
+  "size": [
+   114,
+   256
+  ],
+  "density": 2
+ },
+ "shoji_torn": {
+  "size": [
+   126,
+   256
+  ],
+  "density": 2
+ },
+ "shoji_torn_2": {
+  "size": [
+   116,
+   256
+  ],
+  "density": 2
+ },
+ "shoji_torn_3": {
+  "size": [
+   122,
+   256
+  ],
+  "density": 2
+ },
+ "train_door": {
+  "size": [
+   214,
+   184
+  ],
+  "density": 2
+ },
+ "train_window": {
+  "size": [
+   172,
+   100
+  ],
+  "density": 2
+ },
+ "long_scroll": {
+  "size": [
+   72,
+   204
+  ],
+  "density": 2
+ },
+ "chalk_kids": {
+  "size": [
+   386,
+   100
+  ],
+  "density": 4
+ },
+ "row_sign": {
+  "size": [
+   60,
+   168
+  ],
+  "density": 2
+ },
+ "laundry_sign": {
+  "size": [
+   172,
+   48
+  ],
+  "density": 2
+ },
+ "market_sign": {
+  "size": [
+   246,
+   48
+  ],
+  "density": 2
+ }
+}

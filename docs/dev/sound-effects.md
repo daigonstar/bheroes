@@ -84,6 +84,7 @@ pitch a little, which helps too.
 | `boss_card` | a boss's name lands on the screen |
 | `poise_break` | a boss's poise runs out and it reels |
 | `horn` | the mag-van's horn, before and in its fight |
+| `small_bell` | the practice bell in Kuro's side mission |
 | `bell_toll` | a Glass Choir bell, somewhere ahead |
 | `overcharge` | the Escort Sergeant overcharges |
 | `comm` / `talk` | somebody speaks on the radio; a dialogue box opens |

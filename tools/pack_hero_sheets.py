@@ -25,6 +25,11 @@ What it does, per source sheet:
      animation, to undo something drawn in one frame only. Frames count from 0.
   6. "lift" on an animation holds it that many game pixels off the ground (Volt
      floats instead of running).
+  7. "pitch": [W, X] on an animation says its frames were laid out W source
+     pixels apart, with the body's middle X pixels into each. The packer then
+     trusts that instead of measuring the torso, which wobbles as arms swing.
+     tools/build_run_cycles.py makes sheets like that. "speed" beside it is how
+     fast the feet move, in game pixels a second; the game keeps them in step.
 
 A drawn sheet can need a little help. A sheet in the manifest may also say, with
 positions in the pixels of the drawn picture (the picture itself stays as it was
@@ -591,7 +596,11 @@ def pack(manifest, args):
                 cells = []
                 for f, s in enumerate(row[i: i + spec["frames"]], i):
                     spr = give_back(im, runs_by_y, s, given.get((r_idx, f), []))
-                    cx = torso_x(spr, effect_mode)
+                    if "pitch" in spec:
+                        width, middle = spec["pitch"]
+                        cx = (f - i) * width + middle - s["x0"]
+                    else:
+                        cx = torso_x(spr, effect_mode)
                     small = downscale(spr, scale)
                     sw, sh = small.size
                     cell = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
@@ -687,6 +696,8 @@ def pack(manifest, args):
             "loop": spec.get("loop", False),
             "boxes": boxes[row_idx],
         }
+        if "speed" in spec:
+            meta["animations"][name]["speed"] = spec["speed"]
     with open(os.path.join(out_dir, "anims.json"), "w") as fh:
         # One line per animation keeps the file readable now that it lists boxes.
         lines = [f"    {json.dumps(k)}: {json.dumps(v)}" for k, v in meta.pop("animations").items()]

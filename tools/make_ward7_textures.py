@@ -2,9 +2,11 @@
 """Draw the Ward-7 textures that aren't on Robb's two sheets: the skylights,
 paper screens, floorboards, pen bars, dish and storm sky.
 
-Everything else is cut from the sheets by slice_ward7.py.
+Everything else is cut from the sheets by slice_ward7.py. Robb has painted these
+too since (slice_alleys.py, slice_skies.py), so --all draws the old ones over the
+paintings. The other wards still use the drawing helpers in here.
 
-    python3 tools/make_ward7_textures.py      (needs Pillow and numpy)
+    python3 tools/make_ward7_textures.py --all      (needs Pillow and numpy)
 
 One texture pixel = 0.05 m in the 3D set (2 game pixels), like the Cinder set.
 Writes assets/textures/ward7/*.png and pieces.json (sizes for the Blender build).
@@ -12,6 +14,7 @@ Writes assets/textures/ward7/*.png and pieces.json (sizes for the Blender build)
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -183,8 +186,10 @@ def sky():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    sawtooth_glass(); shoji(); dark_boards(); pen_bars(); big_dish()
-    sky()
+    if "--all" not in sys.argv:
+        raise SystemExit("Robb has painted all of these since (tools/slice_alleys.py, tools/slice_skies.py). "
+                         "--all draws the old ones over the paintings.")
+    sawtooth_glass(); shoji(); dark_boards(); pen_bars(); big_dish(); sky()
     sizes = json.loads((OUT / "pieces.json").read_text())
     sizes.update(PIECES)
     (OUT / "pieces.json").write_text(json.dumps(sizes, indent=1) + "\n")

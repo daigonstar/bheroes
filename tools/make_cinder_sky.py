@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Build the low-resolution equirectangular night sky used by Cinder Ward."""
+"""Build the old night sky of Cinder Ward. Robb has painted a new one since
+(tools/slice_skies.py), so this needs --all to draw over it."""
 from pathlib import Path
 import random
+import sys
 
 from PIL import Image, ImageDraw
 
@@ -103,6 +105,8 @@ def make_sky():
 
 
 if __name__ == "__main__":
+    if "--all" not in sys.argv:
+        raise SystemExit("Cinder Ward's sky is painted: tools/slice_skies.py. --all draws the old one over it.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     make_sky().save(OUT, optimize=True)
     print(OUT)

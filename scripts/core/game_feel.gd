@@ -58,6 +58,29 @@ func spark(parent: Node, at: Vector2, color: Color, amount: int = 10) -> void:
 	p.finished.connect(p.queue_free)
 
 
+## A little dust kicked backwards off the floor. `facing` is the hero's.
+func kick_dust(parent: Node, at: Vector2, facing: int, amount: int = 5) -> void:
+	var p := CPUParticles2D.new()
+	p.one_shot = true
+	p.emitting = false
+	p.amount = amount
+	p.lifetime = 0.3
+	p.explosiveness = 0.9
+	p.direction = Vector2(-facing, -0.5)
+	p.spread = 22.0
+	p.initial_velocity_min = 25.0
+	p.initial_velocity_max = 75.0
+	p.gravity = Vector2(0, 90)
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.5
+	p.color = Color(0.72, 0.72, 0.8, 0.55)
+	p.position = at
+	p.z_index = 1
+	parent.add_child(p)
+	p.emitting = true
+	p.finished.connect(p.queue_free)
+
+
 func damage_number(parent: Node, at: Vector2, amount: int, color: Color = Color.WHITE) -> void:
 	var n := DAMAGE_NUMBER.new()
 	n.position = at

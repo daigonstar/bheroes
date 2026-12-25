@@ -1,0 +1,32 @@
+{
+  "id": "tailor",
+  "output": "assets/enemies/tailor",
+  "cell": [176, 112],
+  "anchor": [88, 108],
+  "height": 74,
+  "colours": 96,
+  "sheets": [
+    {
+      "file": "tailor_01.png",
+      "ref": [0, 0],
+      "rows": [
+        [{"name": "idle", "frames": 6, "fps": 6, "loop": true}],
+        [{"name": "walk", "frames": 8, "fps": 9, "loop": true}],
+        [{"name": "guard", "frames": 4, "fps": 8, "loop": true}],
+        [{"name": "baton_1_windup", "frames": 2, "fps": 5}, {"name": "baton_1", "frames": 4, "fps": 12}],
+        [{"name": "baton_3_windup", "frames": 2, "fps": 6}, {"name": "baton_3", "frames": 5, "fps": 14}]
+      ]
+    },
+    {
+      "file": "tailor_02.png",
+      "ref": [1, 7],
+      "rows": [
+        [{"name": "shield_bash_windup", "frames": 2, "fps": 4}, {"name": "shield_bash", "frames": 4, "fps": 6}],
+        [{"name": "shock_slam_windup", "frames": 3, "fps": 5}, {"name": "shock_slam", "frames": 5, "fps": 12}],
+        [{"name": "sidearm_windup", "frames": 2, "fps": 5}, {"name": "sidearm", "frames": 5, "fps": 14}],
+        [{"name": "hurt", "frames": 2, "fps": 12}, {"name": "stagger", "frames": 5, "fps": 8, "loop": true}],
+        [{"name": "launched", "frames": 2, "fps": 8, "loop": true}, {"name": "ko", "frames": 5, "fps": 8}]
+      ]
+    }
+  ]
+}

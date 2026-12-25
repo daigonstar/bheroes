@@ -59,6 +59,7 @@ ability that needs them switches off):
 |---|---|
 | Always | `idle`, `run`, `rise`, `apex`, `fall`, `land`, `hurt`, `knockdown` |
 | Movement polish | `idle_to_run`, `run_stop`, `turn`, `hard_land`, `drop_through` |
+| Crouch | `crouch` (last frame is held). Without one, `crouch_frames` in `data/heroes/<id>.tres` borrows frames from other animations, such as `"land:1"` |
 | Abilities | `dodge`, `block`, `block_hit`, `parry`, `ledge_grab`, `climb_up`, `get_up`, `air_hurt`, `death` |
 | One-offs | `tag_in` (switching in), `victory` (mission clear), anything passed to `play_action()` |
 | Attacks | whatever the moves' `animation` fields name |
@@ -101,6 +102,36 @@ The prompts used for Renji's sheets are in the project files
 (`renji-sheets/renji-sprite-prompts.md`), a good template for the rest of
 the crew.
 
+### Run cycles
+
+Ask an image model for a 10-frame run and it draws one step, two and a half
+times over: the same leg always leads and the loop hitches. So Renji's, Sakura's,
+Kuro's and Ignis's runs are built from one painted run frame instead:
+
+```
+python3 tools/build_run_cycles.py renji
+python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json
+```
+
+The first script cuts the frame into legs, body, arms and cloth, moves them
+through a 12-frame run with both legs, and writes `renji_01b_run.png` beside the
+painting (which it never changes). To adjust the run, change the numbers at the
+top of the script: `SWING` is the path of the foot in the air, `stride` and
+`foot_front` are how far a step reaches, `BOB` is how much the body rises and
+falls, `LEAN` how far it tips forward and `PUSH` how high the heel comes up as the
+foot leaves the ground. Frames 5 and 11 are the push-offs; the game kicks up a
+little dust on them (`RUN_PUSHES` in `sprite_sheet.gd`).
+
+The planted foot has to move back exactly as fast as the hero moves forward, or
+the feet slide. The script prints the `fps` that does it for the hero's
+`run_speed`; put that in the manifest, along with the `speed` and `pitch` it prints. If you change `run_speed` in
+`data/heroes/<id>.tres`, run both scripts again. In between speeds are handled
+for you: heroes and Ignis step faster or slower with how fast they're moving, in
+fights and in cutscenes (`SpriteSheet.keep_step`).
+
+If you'd rather paint a run by hand, put the painting in the manifest instead of
+the `01b_run` sheet.
+
 ## The Cinder Ward tile set
 
 Your four sheets (street, industrial, tunnel, rooftop) are in
@@ -142,7 +173,7 @@ blender --background --python tools/blender/build_cinder_ward.py
 (or `pip install bpy` in a Python 3.11 venv and `python tools/blender/build_cinder_ward.py`).
 Godot reimports the `.glb` when you switch back to the editor.
 
-The title screen and Cinder Ward share `assets/textures/cinder_ward/cinder_ward_sky.tres`, a panorama sky made from `assets/textures/cinder_ward/cinder_sky.png`. Regenerate the 2:1 pixel-art panorama with `python3 tools/make_cinder_sky.py`. `scripts/world/ps1_set.gd` adds extra texture repetition to distant city facades at runtime so the windows and panel seams remain visible at game distance.
+The title screen and Cinder Ward share `assets/textures/cinder_ward/cinder_ward_sky.tres`, a panorama sky made from `assets/textures/cinder_ward/cinder_sky.png`. The skies of Cinder Ward, Ward-7 and Dock 19 are painted: save a new painting (21:9) over the one in `art_source/tilesets/skies/` and run `python3 tools/slice_skies.py`. `LOOK_AT` in that script picks which part of the painting is straight ahead. `scripts/world/ps1_set.gd` adds extra texture repetition to distant city facades at runtime so the windows and panel seams remain visible at game distance.
 
 **Heads-up**: the script overwrites the `.blend` every time. Hand edits in
 that file are lost on the next build. To change the set, change the script

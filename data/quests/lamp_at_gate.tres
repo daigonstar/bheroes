@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Go up to the Kurogane gate"
+needs = Array[StringName]([&"gate_foot"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Read the notice on the second landing"
+needs = Array[StringName]([&"gate_order"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Don't let the Shepherd take anybody"
+needs = Array[StringName]([&"gate_shepherd"])
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+text = "Wake Nao"
+needs = Array[StringName]([&"gate_nao_awake"])
+
+[resource]
+script = ExtResource("1")
+id = &"lamp_at_gate"
+title = "The Lamp at the Gate"
+ward = &"cinder_ward"
+hero = &"sakura"
+giver = "Sakura"
+place = "The Quiet Block"
+summary = "The long stair off the Quiet Block goes up to Sakura's family's gate. People have been standing on it for three years. Sakura always goes round."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+reward_credits = 300
+reward_xp = 400
+ending = "Nao is awake, and staying on the steps with the others. The lamp is out. Sakura asked if soup would be all right, and nobody said no."

@@ -406,6 +406,7 @@ func _finish() -> void:
 func _walk_off(who: CrewCameo) -> void:
 	who.facing = 1
 	who.play(&"run")
+	SpriteSheet.keep_step(who.sprite, 260.0)
 	var far := arena_right + 40.0
 	var t := who.create_tween()
 	t.tween_property(who, ^"position:x", far, maxf((far - who.position.x) / 260.0, 0.1))

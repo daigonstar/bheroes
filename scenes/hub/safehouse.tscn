@@ -1,4 +1,4 @@
-[gd_scene load_steps=81 format=3]
+[gd_scene load_steps=82 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/safehouse_hub.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2"]
@@ -60,6 +60,7 @@
 [ext_resource type="Resource" path="res://data/hub/sakura.tres" id="talk_sakura"]
 [ext_resource type="Resource" path="res://data/hub/kuro.tres" id="talk_kuro"]
 [ext_resource type="Resource" path="res://data/hub/volt.tres" id="talk_volt"]
+[ext_resource type="Resource" path="res://data/hub/edda.tres" id="talk_edda"]
 [ext_resource type="Resource" path="res://data/hub/old_regular.tres" id="talk_old_regular"]
 [ext_resource type="Resource" path="res://data/hub/courier.tres" id="talk_courier"]
 [ext_resource type="Resource" path="res://data/hub/cat.tres" id="talk_cat"]
@@ -390,6 +391,17 @@ lines = PackedStringArray("Sakura: Careful, this couch has one really bad spring
 speaker = NodePath("../../People/SakuraAtHome")
 talks = ExtResource("talk_sakura")
 
+[node name="Edda" type="Area2D" parent="Stations"]
+position = Vector2(876, 0)
+script = ExtResource("13")
+action = 0
+prompt = "Edda"
+appears_after = &"good_morning_nine"
+size = Vector2(48, 60)
+prompt_height = 88.0
+speaker = NodePath("../../People/Edda")
+talks = ExtResource("talk_edda")
+
 [node name="OldRegular" type="Area2D" parent="Stations"]
 position = Vector2(496, 0)
 script = ExtResource("13")
@@ -633,6 +645,15 @@ script = ExtResource("14")
 sheet_id = &"lantern"
 routine = PackedStringArray("idle", "table", "idle", "listen")
 after_talk = &"point"
+tint = Color(1, 0.94, 0.88, 1)
+depth = 0.9
+flip = true
+
+[node name="Edda" type="Node2D" parent="People"]
+position = Vector2(876, 0)
+script = ExtResource("14")
+sheet_id = &"edda"
+appears_after = &"good_morning_nine"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
 flip = true

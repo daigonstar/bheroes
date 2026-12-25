@@ -6,7 +6,7 @@ What Lantern Row, the old dojo, Laundry Court, Market Row and the Line 3 siding 
 |---|---|---|
 | Ignis, three years ago | 1 sheet, 32 frames | Lodestone `ignis.png` |
 | Takeda | 1 sheet, 10 frames | Lodestone `takeda.png` |
-| Eight textures and signs | 1 sheet each | drawn by `tools/make_side_textures.py` |
+| Eight textures and signs | 1 sheet each | painted, cut by `tools/slice_alleys.py` |
 | Three music tracks | Suno or Google | silence, or the street's track |
 
 ## People (Nano Banana 3)
@@ -72,6 +72,8 @@ Row 2 - kneel, looping (4): down on one knee, one hand pressed to the side of hi
 `python3 tools/pack_hero_sheets.py art_source/npcs/takeda/manifest.json`
 
 ## Textures and signs
+
+> The newest version of this prompt is in [environment_art_prompts.md](environment_art_prompts.md). Use that one.
 
 Save each one over the file of the same name in `assets/textures/cinder_side/`, at the size it has now, because the 3D set is built to those sizes. For the tiling ones a picture pixel is 2 game pixels, like the tile set. For the scroll, the drawing and the train door it is 1. Then don't run `tools/make_side_textures.py` for that name again, or the stand-in comes back. Start each prompt with:
 
