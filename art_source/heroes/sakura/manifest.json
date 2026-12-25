@@ -68,7 +68,7 @@
       "ref": [0, 0],
       "rows": [
         [{"skip": true, "frames": 1}],
-        [{"name": "run", "frames": 12, "fps": 26, "loop": true, "align": "row", "pitch": [400, 235]}]
+        [{"name": "run", "frames": 12, "fps": 26, "loop": true, "align": "row", "pitch": [440, 235], "speed": 195}]
       ]
     },
     {

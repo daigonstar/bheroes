@@ -393,7 +393,7 @@ func _walk(who: String, goal: float, speed := WALK_SPEED) -> void:
 	var walks := speed <= 90.0 and _has(actor, &"walk")
 	_act(who, &"walk" if walks else &"run")
 	if not walks:
-		_sprite(who).speed_scale = clampf(speed / 170.0, 0.5, 1.2)
+		SpriteSheet.keep_step(_sprite(who), speed, clampf(speed / 170.0, 0.5, 1.2))
 	await _move(actor, Vector2(goal, actor.position.y), absf(goal - actor.position.x) / maxf(speed, 1.0))
 	if _cast.get(who) == actor:
 		_act(who, &"idle")

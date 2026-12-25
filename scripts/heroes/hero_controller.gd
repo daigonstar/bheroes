@@ -927,16 +927,11 @@ func _play(anim: StringName, restart := false) -> void:
 			sprite.frame_progress = 0.0
 
 
-## The frames of a built run (tools/build_run_cycles.py) where a foot pushes off,
-## and how far behind the hero that foot is.
-const RUN_FRAMES := 12
-const RUN_PUSHES: Array[int] = [5, 11]
+## How far behind the hero the foot is as it pushes off in a run.
 const RUN_PUSH_BEHIND := 20.0
 
 func _on_frame_changed() -> void:
-	if sprite.animation != &"run" or sprite.frame not in RUN_PUSHES or not is_on_floor():
-		return
-	if sprite.sprite_frames.get_frame_count(&"run") == RUN_FRAMES and absf(velocity.x) > hero.run_speed * 0.6:
+	if SpriteSheet.pushing_off(sprite) and is_on_floor() and absf(velocity.x) > hero.run_speed * 0.6:
 		GameFeel.kick_dust(get_parent(), position + Vector2(-RUN_PUSH_BEHIND * facing, -1), facing)
 
 

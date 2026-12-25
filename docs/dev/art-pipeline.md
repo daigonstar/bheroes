@@ -104,8 +104,8 @@ the crew.
 ### Run cycles
 
 Ask an image model for a 10-frame run and it draws one step, two and a half
-times over: the same leg always leads and the loop hitches. So Renji's, Sakura's
-and Kuro's runs are built from one painted run frame instead:
+times over: the same leg always leads and the loop hitches. So Renji's, Sakura's,
+Kuro's and Ignis's runs are built from one painted run frame instead:
 
 ```
 python3 tools/build_run_cycles.py renji
@@ -119,13 +119,14 @@ top of the script: `SWING` is the path of the foot in the air, `stride` and
 `foot_front` are how far a step reaches, `BOB` is how much the body rises and
 falls, `LEAN` how far it tips forward and `PUSH` how high the heel comes up as the
 foot leaves the ground. Frames 5 and 11 are the push-offs; the game kicks up a
-little dust on them (`RUN_PUSHES` in `hero_controller.gd`).
+little dust on them (`RUN_PUSHES` in `sprite_sheet.gd`).
 
 The planted foot has to move back exactly as fast as the hero moves forward, or
 the feet slide. The script prints the `fps` that does it for the hero's
-`run_speed`; put that in the manifest. If you change `run_speed` in
+`run_speed`; put that in the manifest, along with the `speed` and `pitch` it prints. If you change `run_speed` in
 `data/heroes/<id>.tres`, run both scripts again. In between speeds are handled
-for you: `hero_controller.gd` steps faster or slower with the hero.
+for you: heroes and Ignis step faster or slower with how fast they're moving, in
+fights and in cutscenes (`SpriteSheet.keep_step`).
 
 If you'd rather paint a run by hand, put the painting in the manifest instead of
 the `01b_run` sheet.

@@ -64,6 +64,14 @@ func _run() -> void:
 	await frames(20)
 	check(hero.sprite.animation == &"idle", "settles back to idle")
 	check(hero.sprite.speed_scale == 1.0, "idle plays at its own speed")
+	var ignis := AnimatedSprite2D.new()
+	SpriteSheet.load_sheet("res://assets/enemies/ignis_rival/anims.json").apply_to(ignis)
+	ignis.animation = &"run"
+	SpriteSheet.keep_step(ignis, -180.0)
+	check(is_equal_approx(ignis.speed_scale, 1.5), "Ignis steps faster when crossing a scene faster (%.2f)" % ignis.speed_scale)
+	ignis.frame = 5
+	check(SpriteSheet.pushing_off(ignis), "Ignis's run has a push off the floor")
+	ignis.free()
 
 	var y0 := hero.global_position.y
 	input.press(&"jump")

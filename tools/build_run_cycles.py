@@ -12,16 +12,16 @@ The painting itself is only read. The result is a new sheet beside it,
 <hero>_01b_run.png, which tools/pack_hero_sheets.py packs like any other.
 
 Usage:
-    python3 tools/build_run_cycles.py [renji sakura kuro]
+    python3 tools/build_run_cycles.py [renji sakura kuro ignis_rival]
     python3 tools/pack_hero_sheets.py art_source/heroes/renji/manifest.json   (and so on)
 
 It prints the fps that locks the feet to the ground at the hero's run_speed. Put
 that number in the manifest if you change the speed or the stride.
 Needs Pillow and numpy.
 
-Every position below is in pixels of the cut-out frame (CROP), x to the right and
-y down. The three heroes were painted on the same pose, so they share one rig and
-only differ where their clothes do.
+Every position below is in pixels of the cut-out frame ("crop"), x to the right and
+y down. The three heroes were painted on the same pose, so they share one rig
+(DEFAULT) and only differ where their clothes do. Ignis has their own.
 """
 
 import json
@@ -37,33 +37,20 @@ from pack_hero_sheets import head_height, touch_up
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FRAMES = 12
-CROP = (0, 630, 260, 920)  # where the first run frame sits on the locomotion sheet
-IDLE_ROW = (0, 0, 276, 314)  # the first idle frame, copied along so the packer can measure scale
-CELL = (400, 340)  # one frame on the finished sheet
-ORIGIN = (75, 35)  # where the crop's corner goes in that cell
-BODY_X = 160  # the body's middle; the packer puts this on the hero's position
-GROUND = 284
+CELL = (440, 400)  # one frame on the finished sheet
+ORIGIN = (75, 45)  # where the crop's corner goes in that cell
 OUTLINE = (38, 20, 28, 255)
-
-# Joints
-HIP = (150, 162)
-FAR_HIP = (157, 160)
-KNEE = (190, 203)
-ANKLE = (207, 260)
-SHOULDER = (138, 80)
-FAR_SHOULDER = (209, 90)
 
 # The stride. A leg's cycle runs from 0 to 1; its foot is down from 0 to DUTY.
 DUTY = 0.28
 START = 4.3  # begin just after the near leg's push, which is how idle_to_run ends. The .3 puts
 # a frame right on the push itself, when the back leg is straightest
-FOOT_TILT = 29  # how far the toes point up in the painting, in degrees
-BALL = (24, 21)  # ball of a flat foot, measured from the ankle
 BOB = 9.0
 LEAN = 5.0  # degrees the body tips into the run, on top of the painted pose
 PUSH = 62  # how far the heel has come up when the toes leave the ground
 
-# While the foot is in the air: (moment, ankle x from the hip, ankle height, toes down)
+# While the foot is in the air: (moment, ankle x from the hip, ankle height, toes down).
+# Heights and distances are for the three heroes; a rig's "size" stretches them.
 SWING = [
     (0.36, -92, 60, 84),
     (0.46, -78, 88, 96),
@@ -73,11 +60,32 @@ SWING = [
     (0.92, 29, 28, -4),
 ]
 
-BLADE = [(83, 147), (93, 138), (112, 159), (132, 181), (152, 200), (172, 222), (194, 240),
-         (194, 246), (174, 244), (158, 234), (138, 212), (118, 190), (98, 166)]
 
 HEROES = {
     "renji": {},
+    # Ignis was painted bigger, with bare arms and no sword.
+    "ignis_rival": {
+        "folder": "art_source/enemies/ignis_rival", "from": "ignis_rival_01.png",
+        "speed": 120.0,  # walk_speed in scenes/enemies/ignis_rival.tscn
+        "size": 1.15, "stride": 122, "foot_front": 37,
+        "crop": (20, 425, 310, 765), "idle": (0, 0, 330, 400), "body_x": 170, "ground": 326,
+        "hip": (152, 186), "far_hip": (160, 184), "knee": (200, 232), "ankle": (222, 295),
+        "shoulder": (143, 80), "far_shoulder": (228, 112), "foot_tilt": 27, "ball": (28, 24),
+        "loose_top": True, "hip_size": 30, "arm_swing": 15, "shoulder_from": 130, "scarf": False, "tail_from": 150,
+        "blade": None,
+        "arm": [(48, 170), (48, 130), (70, 62), (138, 58), (150, 62), (161, 80), (158, 98), (146, 103),
+                (105, 104), (96, 140), (96, 170)],
+        "far_arm": [(221, 122), (233, 92), (243, 98), (250, 82), (290, 78), (290, 168), (240, 168), (219, 140)],
+        "far_arm_root": [(208, 105), (233, 92), (233, 142), (208, 130)],
+        "thigh": [(118, 180), (150, 178), (182, 180), (206, 202), (217, 222), (216, 244), (196, 250), (174, 240),
+                  (150, 222), (122, 202)],
+        "shin": [(172, 236), (182, 222), (212, 212), (219, 225), (232, 250), (230, 264), (227, 272), (233, 294),
+                 (226, 304), (209, 304), (195, 279), (176, 269), (173, 248)],
+        "foot": [(209, 290), (232, 288), (250, 292), (276, 286), (276, 332), (209, 332)],
+        "leg": [(108, 187), (116, 181), (134, 187), (138, 191), (165, 183), (180, 182), (190, 190), (290, 215),
+                (290, 340), (108, 340)],
+        "rear_leg": [(0, 190), (60, 190), (108, 200), (114, 184), (124, 186), (155, 222), (125, 262), (0, 262)],
+    },
     "kuro": {"stride": 110, "foot_front": 34},
     "sakura": {
         "skirt": True,
@@ -94,31 +102,53 @@ HEROES = {
     },
 }
 DEFAULT = {
+    "crop": (0, 630, 260, 920),  # where the first run frame sits on the locomotion sheet
+    "idle": (0, 0, 276, 314),  # the first idle frame, copied along so the packer can measure scale
+    "body_x": 160,  # the body's middle; the packer puts this on the hero's position
+    "ground": 284,
+    "size": 1.0,
+    # Joints
+    "hip": (150, 162),
+    "far_hip": (157, 160),
+    "knee": (190, 203),
+    "ankle": (207, 260),
+    "shoulder": (138, 80),
+    "far_shoulder": (209, 90),
+    "foot_tilt": 29,  # how far the toes point up in the painting, in degrees
+    "ball": (24, 21),  # ball of a flat foot, measured from the ankle
+    "hip_size": 24,
+    "arm_swing": 6,  # degrees; more would wave the sword about
+    "shoulder_from": 112,  # right of this the body keeps its own copy of the shoulder, under the arm
+    "scarf": True,  # a scarf or ponytail streams behind the head
+    "tail_from": 138,  # below this the coat tail starts to stream
     "stride": 106,  # how far the planted foot travels back under the body
     "foot_front": 32,  # where the ball of the foot lands, ahead of the hip
     "skirt": False,
+    "loose_top": False,
     "arm": [(44, 90), (60, 88), (78, 98), (80, 84), (96, 74), (122, 68), (126, 100), (112, 104),
             (92, 120), (97, 134), (88, 151), (72, 150), (60, 128)],
     "far_arm": [(217, 70), (262, 90), (262, 150), (222, 146), (205, 119), (209, 95)],
     "far_arm_root": [(205, 74), (220, 74), (220, 130), (203, 118), (196, 104)],
     "thigh": [(126, 160), (150, 152), (172, 158), (186, 178), (200, 193), (201, 214), (178, 214), (150, 200), (134, 188)],
+    "shin": [(174, 204), (180, 191), (190, 188), (201, 191), (203, 210), (218, 256), (213, 266), (199, 266), (186, 246), (173, 226)],
+    "foot": [(197, 252), (216, 250), (248, 248), (248, 288), (197, 288)],
+    "blade": [(83, 147), (93, 138), (112, 159), (132, 181), (152, 200), (172, 222), (194, 240),
+              (194, 246), (174, 244), (158, 234), (138, 212), (118, 190), (98, 166)],
     # Both legs, up to the belt and the edge of the coat
     "leg": [(119, 174), (124, 162), (132, 155), (150, 152), (172, 155), (180, 172), (210, 185), (210, 290), (119, 290)],
     "rear_leg": [(30, 180), (62, 180), (108, 192), (116, 184), (124, 172), (150, 200), (125, 230), (30, 230)],
 }
-SHIN = [(174, 204), (180, 191), (190, 188), (201, 191), (203, 210), (218, 256), (213, 266), (199, 266), (186, 246), (173, 226)]
-FOOT = [(197, 252), (216, 250), (248, 248), (248, 288), (197, 288)]
 
 
-def shape(points) -> np.ndarray:
-    im = Image.new("L", (CROP[2] - CROP[0], CROP[3] - CROP[1]))
+def polygon(points, size) -> np.ndarray:
+    im = Image.new("L", size)
     ImageDraw.Draw(im).polygon(points, fill=255)
     return np.array(im) > 0
 
 
-def disc(centre, radius) -> np.ndarray:
+def circle(centre, radius, size) -> np.ndarray:
     x, y = centre
-    im = Image.new("L", (CROP[2] - CROP[0], CROP[3] - CROP[1]))
+    im = Image.new("L", size)
     ImageDraw.Draw(im).ellipse([x - radius, y - radius, x + radius, y + radius], fill=255)
     return np.array(im) > 0
 
@@ -158,10 +188,13 @@ def premultiplied(art: np.ndarray) -> Image.Image:
 
 def cut_parts(art: np.ndarray, rig: dict) -> dict:
     """Cut the frame into parts. Neighbours overlap a little, so no gap opens when they turn."""
+    size = (art.shape[1], art.shape[0])
+    shape = lambda points: polygon(points, size)
+    disc = lambda centre, radius: circle(centre, radius, size)
     solid = art[..., 3] > 128
     art = keep(art, solid)
     art[..., 3][solid] = 255
-    blade = shape(BLADE)
+    blade = shape(rig["blade"]) if rig["blade"] else np.zeros_like(solid)
     arm = shape(rig["arm"]) | blade
     # What the sword covers is guessed from what's beside it.
     dull = np.ones_like(solid)
@@ -169,7 +202,7 @@ def cut_parts(art: np.ndarray, rig: dict) -> dict:
     bare = grow_into(art, widen(blade, 3), dull)
 
     shoulder = np.zeros_like(solid)
-    shoulder[:, 112:] = True  # the body keeps its own copy of the shoulder under the arm
+    shoulder[:, rig["shoulder_from"]:] = True  # the body keeps its own copy of the shoulder under the arm
     body = (~arm | shoulder | blade) & ~shape(rig["far_arm"]) & ~shape(rig["rear_leg"]) & ~shape(rig["leg"])
     body[205:] = False
     body[85:130, :85] = False  # crumbs of outline round the sword's grip
@@ -185,7 +218,7 @@ def cut_parts(art: np.ndarray, rig: dict) -> dict:
     if rig["skirt"]:
         # Skin carries on up under the skirt, so the thigh has a top.
         skin = thigh & (bare[..., 0] > 150) & (bare[..., 1] > 90) & (bare[..., 3] > 0)
-        cap = disc(HIP, 18) | shape([(138, 172), (160, 148), (180, 172), (150, 196)])
+        cap = disc(rig["hip"], 18) | shape([(138, 172), (160, 148), (180, 172), (150, 196)])
         above_knee = np.zeros_like(solid)
         above_knee[:, :178] = True
         redo = (cap | (thigh & above_knee)) & ~skin
@@ -196,19 +229,23 @@ def cut_parts(art: np.ndarray, rig: dict) -> dict:
         thigh_art[edge] = OUTLINE
         pelvis = np.zeros_like(bare)
     else:
-        thigh |= disc(HIP, 24)
+        thigh |= disc(rig["hip"], rig["hip_size"])
         thigh_art = bare
+        if rig["loose_top"]:  # a tunic hangs over the hips: carry the trousers on up underneath it
+            legs = shape(rig["leg"]) & thigh & (bare[..., 3] > 0) & ~(bare[..., 0] > bare[..., 2] * 1.6)
+            legs &= ~widen(~shape(rig["leg"]), 3)
+            thigh_art = grow_into(bare, thigh & ~legs & (np.mgrid[0:size[1], 0:size[0]][0] < rig["hip"][1] + 14), legs)
         sash = shape(rig["leg"]) & (bare[..., 0] > 90) & (bare[..., 0] > bare[..., 2] * 1.6)
         sash[160:] = False
-        if sash.any():  # the end of Kuro's red sash would swing round with the leg
+        if not rig["loose_top"] and sash.any():  # the end of Kuro's red sash would swing round with the leg
             sash = widen(sash, 2) & shape(rig["leg"])
             thigh_art = grow_into(bare, sash, shape([(150, 158), (178, 160), (185, 180), (150, 180)]))
-        pelvis = keep(thigh_art, shape(rig["leg"]) & disc(HIP, 27))
+        pelvis = keep(thigh_art, shape(rig["leg"]) & disc(rig["hip"], rig["hip_size"] + 3))
     return {
         "arm": keep(art, arm),
         "far_arm": keep(far_arm_art, far_arm | root),
         "torso": keep(bare, body), "pelvis": pelvis,
-        "thigh": keep(thigh_art, thigh), "shin": keep(bare, shape(SHIN)), "foot": keep(bare, shape(FOOT)),
+        "thigh": keep(thigh_art, thigh), "shin": keep(bare, shape(rig["shin"])), "foot": keep(bare, shape(rig["foot"])),
     }
 
 
@@ -242,8 +279,8 @@ def planted(p: float, rig: dict):
     ball_x = rig["foot_front"] - rig["stride"] * u
     toes = PUSH * max(0.0, (u - 0.35) / 0.65) ** 1.4 if u > 0.35 else 0.0
     t = math.radians(toes)
-    dx = BALL[0] * math.cos(t) - BALL[1] * math.sin(t)
-    dy = BALL[0] * math.sin(t) + BALL[1] * math.cos(t) + 4 * math.sin(t)  # the toe cap is thick
+    dx = rig["ball"][0] * math.cos(t) - rig["ball"][1] * math.sin(t)
+    dy = rig["ball"][0] * math.sin(t) + rig["ball"][1] * math.cos(t) + 4 * math.sin(t)  # the toe cap is thick
     return ball_x - dx, dy, toes
 
 
@@ -251,8 +288,10 @@ def foot_at(p: float, rig: dict):
     p %= 1.0
     if p <= DUTY:
         return planted(p, rig)
+    k = rig["size"]
+    swing = [(when, x * k, height * k, toes) for when, x, height, toes in SWING]
     end, start = planted(DUTY, rig), planted(0.0, rig)
-    keys = [(DUTY - 0.05, *planted(DUTY - 0.05, rig)), (DUTY, *end), *SWING, (1.0, *start), (1.05, *planted(0.05, rig))]
+    keys = [(DUTY - 0.05, *planted(DUTY - 0.05, rig)), (DUTY, *end), *swing, (1.0, *start), (1.05, *planted(0.05, rig))]
     return smooth_path(keys, p)
 
 
@@ -270,14 +309,15 @@ def angle(a, b) -> float:
 
 
 def draw_leg(cell: Image.Image, parts, rig, p: float, hip, bob: float, shade: float):
+    near_hip, knee_joint, ankle_joint = rig["hip"], rig["knee"], rig["ankle"]
     x, height, toes = foot_at(p, rig)
     top = (hip[0], hip[1] + bob)
-    ankle = (HIP[0] + x + (hip[0] - HIP[0]), GROUND - height)
-    knee = bend(top, ankle, math.dist(HIP, KNEE), math.dist(KNEE, ANKLE))
+    ankle = (near_hip[0] + x + (hip[0] - near_hip[0]), rig["ground"] - height)
+    knee = bend(top, ankle, math.dist(near_hip, knee_joint), math.dist(knee_joint, ankle_joint))
     pieces = [
-        place(parts["foot"], ANKLE, ankle, toes + FOOT_TILT),
-        place(parts["thigh"], HIP, top, angle(top, knee) - angle(HIP, KNEE)),
-        place(parts["shin"], KNEE, knee, angle(knee, ankle) - angle(KNEE, ANKLE)),
+        place(parts["foot"], ankle_joint, ankle, toes + rig["foot_tilt"]),
+        place(parts["thigh"], near_hip, top, angle(top, knee) - angle(near_hip, knee_joint)),
+        place(parts["shin"], knee_joint, knee, angle(knee, ankle) - angle(knee_joint, ankle_joint)),
     ]
     for piece in pieces:
         if shade < 1.0:
@@ -294,68 +334,72 @@ def over(cell: Image.Image, piece: Image.Image):
     cell.paste(Image.fromarray(np.minimum(255, a + b * (255 - a[..., 3:]) // 255).astype(np.uint8), "RGBA"))
 
 
-def ripple(art: Image.Image, p: float) -> Image.Image:
+def ripple(art: Image.Image, rig: dict, p: float) -> Image.Image:
     """Let the scarf or hair and the coat tail stream: the further back, the more they move."""
     a = np.array(art)
     h, w = a.shape[:2]
     y, x = np.mgrid[0:h, 0:w].astype(float)
     wave = lambda length, late: np.sin(2 * math.pi * (2 * p + x / length + late))
-    scarf = np.clip((172 - x) / 90, 0, 1) * np.clip((66 - y) / 8, 0, 1) * 5.0 * wave(95, 0.0)
-    coat = np.clip((132 - x) / 100, 0, 1) * np.clip((y - 138) / 26, 0, 1) * 7.0 * wave(150, 0.35)
+    scarf = np.clip((172 - x) / 90, 0, 1) * np.clip((66 - y) / 8, 0, 1) * 5.0 * wave(95, 0.0) * rig["scarf"]
+    coat = np.clip((132 - x) / 100, 0, 1) * np.clip((y - rig["tail_from"]) / 26, 0, 1) * 7.0 * wave(150, 0.35)
     sy = np.clip(np.rint(y + scarf + coat), 0, h - 1).astype(int)
     return Image.fromarray(a[sy, x.astype(int)], "RGBA")
 
 
 def build(hero: str):
-    folder = os.path.join(ROOT, "art_source", "heroes", hero)
-    name = f"{hero}_01_locomotion.png"
+    rig = {**DEFAULT, **HEROES[hero]}
+    hip, shoulder, far_shoulder = rig["hip"], rig["shoulder"], rig["far_shoulder"]
+    folder = os.path.join(ROOT, rig.get("folder", f"art_source/heroes/{hero}"))
+    name = rig.get("from", f"{hero}_01_locomotion.png")
     painting = Image.open(os.path.join(folder, name)).convert("RGBA")
     with open(os.path.join(folder, "manifest.json")) as fh:
         man = json.load(fh)
     # The same corrections the packer makes (eye colours, Kuro's crimson blade).
     painting, _ = touch_up(painting, next(s for s in man["sheets"] if s["file"] == name))
-    rig = {**DEFAULT, **HEROES[hero]}
-    parts = {k: premultiplied(v) for k, v in cut_parts(np.array(painting.crop(CROP)), rig).items()}
+    parts = {k: premultiplied(v) for k, v in cut_parts(np.array(painting.crop(rig["crop"])), rig).items()}
 
-    sheet = Image.new("RGBA", (CELL[0] * FRAMES, 340 + CELL[1]))
-    sheet.paste(painting.crop(IDLE_ROW), (0, 0))
+    sheet = Image.new("RGBA", (CELL[0] * FRAMES, 400 + CELL[1]))
+    sheet.paste(painting.crop(rig["idle"]), (0, 0))
     for f in range(FRAMES):
         p = (f + START) / FRAMES
         # Sinks as a foot lands, then the push drives the body up into the air.
-        bob = BOB * math.cos(4 * math.pi * (p - 0.12))
+        bob = BOB * rig["size"] * math.cos(4 * math.pi * (p - 0.12))
         swing = math.cos(2 * math.pi * (p - 0.02))  # 1 when the near leg reaches forward
         lean = LEAN + 1.5 * math.cos(4 * math.pi * (p - 0.12))
         cell = Image.new("RGBA", CELL)
 
         def on_body(point):
             t = math.radians(lean)
-            dx, dy = point[0] - HIP[0], point[1] - HIP[1]
-            return HIP[0] + dx * math.cos(t) - dy * math.sin(t), HIP[1] + bob + dx * math.sin(t) + dy * math.cos(t)
+            dx, dy = point[0] - hip[0], point[1] - hip[1]
+            return hip[0] + dx * math.cos(t) - dy * math.sin(t), hip[1] + bob + dx * math.sin(t) + dy * math.cos(t)
 
-        over(cell, place(parts["far_arm"], FAR_SHOULDER, on_body(FAR_SHOULDER), lean - 4 - 17 * swing))
-        draw_leg(cell, parts, rig, p + 0.5, FAR_HIP, bob, 0.68)
-        over(cell, place(ripple(parts["pelvis"], p), HIP, on_body(HIP), lean))
-        draw_leg(cell, parts, rig, p, HIP, bob, 1.0)
-        over(cell, place(ripple(parts["torso"], p), HIP, on_body(HIP), lean))
-        over(cell, place(parts["arm"], SHOULDER, on_body(SHOULDER), lean + 1 + 6 * swing))
+        over(cell, place(parts["far_arm"], far_shoulder, on_body(far_shoulder), lean - 4 - 17 * swing))
+        draw_leg(cell, parts, rig, p + 0.5, rig["far_hip"], bob, 0.68)
+        over(cell, place(ripple(parts["pelvis"], rig, p), hip, on_body(hip), lean))
+        draw_leg(cell, parts, rig, p, hip, bob, 1.0)
+        over(cell, place(ripple(parts["torso"], rig, p), hip, on_body(hip), lean))
+        over(cell, place(parts["arm"], shoulder, on_body(shoulder), lean + 1 + rig["arm_swing"] * swing))
 
         out = np.array(cell).astype(np.uint16)
         a = np.maximum(out[..., 3:], 1)
         out[..., :3] = np.minimum(255, out[..., :3] * 255 // a)
         out[out[..., 3] <= 128] = 0
         out[..., 3][out[..., 3] > 0] = 255
-        sheet.paste(Image.fromarray(out.astype(np.uint8), "RGBA"), (f * CELL[0], 340))
+        sheet.paste(Image.fromarray(out.astype(np.uint8), "RGBA"), (f * CELL[0], 400))
     path = os.path.join(folder, f"{hero}_01b_run.png")
     sheet.save(path)
     # How fast to play it so the planted foot keeps up with the ground.
-    idle = painting.crop(IDLE_ROW)
+    idle = painting.crop(rig["idle"])
     game_px = man["height"] / head_height(idle.crop(idle.getchannel("A").point(lambda v: 255 * (v > 128)).getbbox()),
                                           man.get("effect_mode", "orange"))
-    with open(os.path.join(ROOT, "data", "heroes", f"{hero}.tres")) as fh:
-        found = [ln for ln in fh if ln.startswith("run_speed")]
-    speed = float(found[0].split("=")[1]) if found else 150.0  # HeroData's default
+    speed = rig.get("speed")
+    if speed is None:
+        with open(os.path.join(ROOT, "data", "heroes", f"{hero}.tres")) as fh:
+            found = [ln for ln in fh if ln.startswith("run_speed")]
+        speed = float(found[0].split("=")[1]) if found else 150.0  # HeroData's default
     fps = speed * DUTY * FRAMES / (rig["stride"] * game_px)
-    print(f"Wrote {os.path.relpath(path, ROOT)}: {fps:.1f} fps keeps the feet planted at run_speed {speed:.0f}")
+    print(f"Wrote {os.path.relpath(path, ROOT)}: {fps:.1f} fps keeps the feet planted at {speed:.0f} px/s. "
+          f"Manifest: \"speed\": {speed:.0f}, \"pitch\": [{CELL[0]}, {ORIGIN[0] + rig['body_x']}]")
 
 
 if __name__ == "__main__":

@@ -28,7 +28,8 @@ What it does, per source sheet:
   7. "pitch": [W, X] on an animation says its frames were laid out W source
      pixels apart, with the body's middle X pixels into each. The packer then
      trusts that instead of measuring the torso, which wobbles as arms swing.
-     tools/build_run_cycles.py makes sheets like that.
+     tools/build_run_cycles.py makes sheets like that. "speed" beside it is how
+     fast the feet move, in game pixels a second; the game keeps them in step.
 
 A drawn sheet can need a little help. A sheet in the manifest may also say, with
 positions in the pixels of the drawn picture (the picture itself stays as it was
@@ -695,6 +696,8 @@ def pack(manifest, args):
             "loop": spec.get("loop", False),
             "boxes": boxes[row_idx],
         }
+        if "speed" in spec:
+            meta["animations"][name]["speed"] = spec["speed"]
     with open(os.path.join(out_dir, "anims.json"), "w") as fh:
         # One line per animation keeps the file readable now that it lists boxes.
         lines = [f"    {json.dumps(k)}: {json.dumps(v)}" for k, v in meta.pop("animations").items()]
