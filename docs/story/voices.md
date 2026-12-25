@@ -102,7 +102,8 @@ Four rules for all three:
   jokes get an edge, and she is hardest on herself. She is still kind to strangers, but expects less.
 - **Balanced, after the event:** the questions and the names come back. She still hopes, and now she
   also asks what it will cost and who pays. She is not the girl from chapter 1 again.
-- The event isn't chosen yet. Don't write past "bitter" until it is.
+- The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the design doc.
+  Read it there before you write her past "bitter", or write a line for her parents.
 
 ### Kuro: the mentor
 - **Cold:** rules, denials, leaves the room.
