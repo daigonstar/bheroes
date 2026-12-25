@@ -257,11 +257,11 @@ func _on_last_cue(what: StringName) -> void:
 				_run_the_hall()
 
 
-## Suzu's goodbye: the whole hall, past Kuro and out over the lights. No hop, and
+## Suzu's goodbye: the whole hall, and out over the lights. No hop, and
 ## not a sound.
 func _run_the_hall() -> void:
 	var suzu := _last._cast["SUZU"] as Node2D
 	_last._act("SUZU", &"run")
 	var t := suzu.create_tween()
-	t.tween_property(suzu, ^"position:x", suzu.position.x - 330.0, 2.6)
+	t.tween_property(suzu, ^"position:x", suzu.position.x - 260.0, 2.6)
 	t.parallel().tween_property(suzu, ^"modulate:a", 0.0, 1.5).set_delay(1.1)
