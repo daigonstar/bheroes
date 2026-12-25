@@ -26,7 +26,7 @@ OUT = ROOT / "assets/textures/centre"
 
 # name: (picture, box, size in art pixels, density)
 CARDS = {
-    "tall_voss": ("tall_screens_sheet", (91, 73, 675, 1457), (54, 128), 2),
+    # tall_voss comes from tools/make_voss_screens.py.
     "tall_neon": ("tall_screens_sheet", (742, 73, 1326, 1457), (54, 128), 2),
     "tall_volt": ("tall_screens_sheet", (1394, 73, 1978, 1457), (54, 128), 2),
     "tall_music": ("tall_screens_sheet", (2046, 73, 2630, 1457), (54, 128), 2),
@@ -52,7 +52,6 @@ TILES = {
 }
 STRIPE = (2228, 2380)  # the painted stripe on the crossing: it fills the tile's left half
 WORDS = {
-    "tall_voss": (("HE", "SEES", "US ALL"), "ffffff"),
     "tall_neon": (("NIGHT", "MODE"), "0c1c40"),
     "tall_volt": (("ZAP", "NOODLE"), "5a1a3a"),
     "tall_music": (("LIVE", "TONIGHT"), "fff0ff"),

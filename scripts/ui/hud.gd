@@ -327,6 +327,10 @@ func _draw_control_legend() -> void:
 			{"glyph": "key_blank", "key": "M", "text": "MAP"},
 			{"glyph": "key_esc", "key": "", "text": "MENU"},
 		]
+	# While the tutorial runs, controls appear here as they come up.
+	var guide := get_tree().get_first_node_in_group(LessonGuide.GROUP) as LessonGuide
+	if guide:
+		items = items.filter(func(item: Dictionary) -> bool: return guide.shows_control(item.text))
 	var font := ThemeDB.fallback_font
 	var total := 0.0
 	for item in items:

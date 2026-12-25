@@ -1,11 +1,12 @@
 # Dialogue and cutscenes
 
-Two nodes do nearly all the talking, and both are edited in the Inspector:
+Three nodes do nearly all the talking, and all are edited in the Inspector:
 
 | Node | What it does |
 |---|---|
 | `StoryBeat` | People talk while you keep playing. For banter. |
 | `StoryScene` | The game stops and a cutscene plays, with film bars and actors. For big moments. |
+| `StoryFilm` | Shots of other places, in 3D or painted, inside a cutscene. The start of a new game uses one. |
 
 Before writing a line, read [how everyone talks](../story/voices.md).
 
@@ -73,6 +74,7 @@ down are plus, left and up are minus, and 40 is one metre.
 | `@clear 900` | hides enemies that near until the scene ends |
 | `@shake 3 0.4`, `@sound van_crash`, `@music hub` | what it says |
 | `@mark kuro_joined`, `@join sakura` | remembers something / adds a hero to the party |
+| `@film prologue` | plays a film from `scenes/story/` (below), then stays black until `@fade in` |
 | `@cue beam` | tells the fight that plays the scene to do its part |
 
 Add `+` to carry on without waiting: `@camera+ 240 0 6` moves the camera while
@@ -99,6 +101,48 @@ godot --path . --script res://tools/godot/capture_story.gd -- out res://scenes/l
 ```
 
 saves a picture of every line in the folder `out`.
+
+## Films: StoryFilm
+
+A film shows places the hero isn't in. The one at the start of the game is
+`scenes/story/prologue.tscn`: the city centre and what people there believe,
+then Lantern going round the wards by radio. `Opening` in Cinder Ward plays it
+with `@film prologue`, and carries on with Renji when it's over. Esc / Start
+skips the film, and pressing it again skips Renji's part too.
+
+Open that scene and you see one `FilmShot` for each shot, in order. Click one and
+the Inspector has everything about it:
+
+| Setting | What it does |
+|---|---|
+| **Title**, **Status** | the words in the corner |
+| **Lines** | who says what, as in a cutscene but without `@` directions |
+| **Hold** | how many seconds the shot lasts at least |
+| **Place** | the 3D set (`assets/3d/`), its texture folders, the sky and fog |
+| **People** | `sheet animation x y z`, and `left` to face left, such as `hollow idle 1.5 0 -1` |
+| **Mover** | a second set that moves through the picture, such as the train |
+| **Camera** | where it starts and ends, what it looks at, and how many seconds that takes |
+| **Picture** | a painting to show instead of the 3D set. Drop a 16:9 picture here and that's all |
+| **Look and sound** | static at the start, street camera lines, rain, fade, music |
+
+Places in 3D are in metres: x to the right, y up, z towards you. In a ward, a
+game position of (400, -80) is x 10, y 2, and the street is at z 0.
+
+To add a shot, duplicate one (Ctrl+D), drag it to its place in the list and
+change it. To see all of them without playing:
+
+```
+godot --path . --script res://tools/godot/capture_film.gd -- out res://scenes/story/prologue.tscn
+```
+
+saves the start, middle and end of every shot in the folder `out`. Add a shot's
+name at the end to get just that one.
+
+The wards that aren't in the game yet (the foundry, Ward-3, the aqueduct and the
+door), the wall and the Spire are small sets made by
+`tools/blender/build_prologue.py`. When one of those wards is built, point its
+shot's **Place** at the real set. Prompts for painting them instead:
+[intro_art_prompts.md](../intro_art_prompts.md).
 
 ## Faces
 

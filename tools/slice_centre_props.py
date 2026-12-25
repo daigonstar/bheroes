@@ -28,7 +28,7 @@ VIEW = 1.36  # sheet pixels per box pixel
 
 # name: (sheet, box, size in art pixels)
 PIECES = {
-    "screen_voss": ("screens", (50, 149, 632, 484), (176, 100)),
+    # screen_voss comes from tools/make_voss_screens.py.
     "screen_cure": ("screens", (709, 149, 1291, 484), (176, 100)),
     "screen_soda": ("screens", (1368, 149, 1950, 484), (176, 100)),
     "screen_fund": ("screens", (50, 641, 632, 976), (176, 100)),
@@ -127,21 +127,6 @@ def even_out(img):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def voss_hair(img):
-    """Voss's own portrait has charcoal hair streaked with silver; the sheet's is all silver."""
-    a = np.asarray(img).copy()
-    v = a[..., :3].astype(np.float32)
-    part = np.zeros(a.shape[:2], bool)
-    part[9:47, 26:84] = True
-    grey = v.max(axis=2) - v.min(axis=2) < 34
-    skin = (v[..., 0] > v[..., 2] + 10)
-    hair = part & grey & ~skin & (v.mean(axis=2) > 70)
-    hair[24:, 38:71] = False  # eyes and brows
-    t = np.clip((v.mean(axis=2) - 120) / 110, 0, 1)[..., None] ** 2.5
-    a[..., :3] = np.where(hair[..., None], np.array((38, 36, 50)) + t * np.array((150, 152, 160)), v).astype(np.uint8)
-    return Image.fromarray(a)
-
-
 def words(name, img):
     """The sheet has bars where its words go. These are the real ones."""
     d = ImageDraw.Draw(img)
@@ -149,12 +134,7 @@ def words(name, img):
     def put(x, y, line, ink, face=SMALL, middle=False):
         d.text((x - (int(d.textlength(line, font=face)) // 2 if middle else 0), y), line, fill=ink, font=face)
 
-    if name == "screen_voss":
-        d.rectangle((104, 24, 166, 69), fill=(34, 18, 72), outline=(150, 90, 220))
-        put(108, 24, "TOGETHER", "#ffffff", font(16))
-        put(108, 40, "WE CURE", "#ffffff", font(16))
-        put(108, 58, "ARCHON", "#ffe6ff")
-    elif name == "screen_cure":
+    if name == "screen_cure":
         d.rectangle((99, 33, 175, 62), fill=(58, 120, 184))
         put(104, 32, "NOBODY", "#ffffff", font(15))
         put(104, 45, "WAITS ALONE", "#ffffff", font(15))
@@ -192,8 +172,6 @@ def main():
             whole.paste(img, (0, 0))
             whole.paste(img.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (img.width, 0))
             img = whole
-        elif name == "screen_voss":
-            img = voss_hair(img)
         words(name, img)
         made[name] = img
     # The same doors without the clinic's marks on the glass, for everywhere else.

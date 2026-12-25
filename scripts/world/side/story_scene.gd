@@ -17,6 +17,7 @@ extends Node2D
 ##   @camera x y seconds      @camera hero            @fade out / in seconds
 ##   @hero x [left]           @hide hero              @wait seconds
 ##   @cue name (tells the fight or place that plays the scene)
+##   @film name   a StoryFilm: shots of places far away (scenes/story/<name>.tscn)
 ##   @sound event   @music track   @shake strength seconds
 ##   @mark id   @join hero (they are in the party from now on)
 ## A plus means "and carry on meanwhile": "@walk+ KURO 120".
@@ -335,10 +336,34 @@ func _direct(entry: String) -> void:
 			await wait(_num(w, 1, 1.0))
 		"sound":
 			Sfx.play(StringName(who))
+		"film":
+			await _film(who)
 		"shake":
 			GameFeel.shake(_num(w, 1, 2.0), _num(w, 2, 0.3))
 		_:
 			push_warning("%s: no stage direction called @%s" % [name, verb])
+
+
+## Shots of somewhere else, over the stage. Skipping it only skips the film: the
+## scene carries on from black, so follow it with "@fade in 1".
+func _film(film_name: String) -> void:
+	var path := "res://scenes/story/%s.tscn" % film_name
+	if not ResourceLoader.exists(path):
+		push_warning("%s: no film at %s" % [name, path])
+		return
+	var film := (load(path) as PackedScene).instantiate() as StoryFilm
+	var weather := _hero.get_parent().get_node_or_null(^"Rain") as CanvasLayer
+	if weather:
+		weather.visible = false  # the stage's own rain; shots bring theirs
+	_layer.add_child(film)
+	_layer.move_child(film, _black.get_index() + 1)  # under the film bars
+	await film.play(self)
+	_black.color.a = 1.0
+	film.queue_free()
+	if is_instance_valid(weather):
+		weather.visible = true
+	if playing:
+		skipped = false
 
 
 func _join(what: Callable, meanwhile: bool) -> void:

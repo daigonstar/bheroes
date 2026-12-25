@@ -96,6 +96,8 @@ const EVENTS := {
 	&"menu_close": {"volume": -5.0, "pitch": 0.0, "gap": 0.1},
 	&"equip": {"volume": -4.0, "pitch": 0.0, "gap": 0.05},
 	&"comm": {"volume": -9.0, "pitch": 0.04, "gap": 0.4},  # someone on the radio
+	&"static": {"volume": -13.0, "pitch": 0.08, "gap": 0.1},  # a bad line, between shots of a film
+	&"phone_ring": {"volume": -10.0, "gap": 0.5},  # a telephone nobody picks up
 	&"talk": {"volume": -12.0, "pitch": 0.05, "gap": 0.4},  # a caption opens
 }
 
