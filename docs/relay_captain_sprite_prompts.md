@@ -1,6 +1,6 @@
 # Relay Captain: sprite-sheet prompts
 
-Five sheets (81 frames) that replace the Ward-7 boss's stand-in with the captain from the finished reference sheet, `references/characters/captain.png`. The stand-in stays in the game until all five are ready.
+Five sheets (86 frames) that replace the Ward-7 boss's stand-in with the captain from the finished reference sheet, `references/characters/captain.png`. The stand-in stays in the game until all five are ready.
 
 **What changes from the captain in the game now:** the stand-in is a masked ninja from the first prototype. The reference sheet is a bigger, broader man with a bare face, black ponytail and stubble, a sleeveless coat, bare arms and one shoulder guard, and a sword longer than he is tall. The stand-in also has only one or two pictures for most moves.
 
@@ -19,13 +19,13 @@ Rows are short on purpose. The sword is so long that more frames in a row would 
 | 1 | `relay_captain_01.png` | everything outside the attacks, and every sheet after it | 16 |
 | 2 | `relay_captain_02.png` | the close attacks | 16 |
 | 3 | `relay_captain_03.png` | the long attacks and the red-flash hilt strike | 16 |
-| 4 | `relay_captain_04.png` | the change at half health, the last stand, and the blade getting stuck | 16 |
+| 4 | `relay_captain_04.png` | the change at half health, the new halfway move, and the blade getting stuck | 21 |
 | 5 | `relay_captain_05_reactions.png` | the reactions, the new stagger and the ending | 17 |
 
 ## Packing them (for whoever puts them in the game)
 
 - `manifest.json` in that folder already matches these rows. Run `python3 tools/pack_hero_sheets.py art_source/enemies/relay_captain/manifest.json`, then add `relay_captain` to `PACKED` in `tools/build_placeholder_sprites.py`.
-- `pommel`, `petals`, `stuck` and `kneel` are new. In `relay_captain.gd` the hilt strike borrows `sweep_1` and the last stand borrows `overclock`: point their `"anim"` at the new rows. `stuck` and `kneel` are for the blade-stuck opening and the long stagger.
+- New rows, named to match the reworked boss fight: `pommel` (with its own `pommel_windup`), `cleave_stuck`, `cleave_free`, `sheathed`, `blossom_dash`, `blossom_end` and `stagger_long`. `sheathed` is used by both the last stand and the halfway move, and the last frame of `blossom_end` is held.
 - If the painted walk comes out as one step repeated, see `tools/build_run_cycles.py` ([art-pipeline.md](dev/art-pipeline.md)).
 
 ---
@@ -132,10 +132,10 @@ CHARACTER: the Relay Captain of the Red Circuit, exactly as on the attached refe
 EXACT LAYOUT: 3 HORIZONTAL ROWS (16 sprites), left to right:
 Row 1 - draw_cut (5): 1 blade sheathed at the hip, body very low, hand on the hilt (anticipation, very clear), 2-3 a stretched forward dash with the draw cut and a thin red arc, 4-5 standing up out of it, blade held out.
 Row 2 - leap (6): 1 deep crouch (anticipation), 2-3 airborne, odachi raised behind his head, coat flying, 4 landing blade first, 5-6 rising.
-Row 3 - pommel (5): 1 sword pulled back across the chest, hilt end toward the enemy, shoulder first (anticipation, clearly different from the sweeps), 2-3 lunging forward and ramming the end of the hilt straight ahead at chest height, 4-5 stepping back to standing.
+Row 3 - pommel (5): 1-2 hilt drawn back high beside his shoulder, hilt end toward the enemy, blade pointing up and back behind him (anticipation, must look nothing like the low waist-height wind-up of a sweep), 3-4 lunging forward and driving the end of the hilt straight ahead at chest height, whole body behind it, 5 stepping back to standing.
 ```
 
-## Sheet 4: `relay_captain_04.png` (Half health and last stand)
+## Sheet 4: `relay_captain_04.png` (Half health, the halfway move and the stuck blade)
 
 Attach: your finished new `relay_captain_01.png`, `references/characters/captain.png`.
 
@@ -164,10 +164,11 @@ CHARACTER: the Relay Captain of the Red Circuit, exactly as on the attached refe
 - Legs: dark trousers, dark leg wraps, bare feet in tall wooden sandals.
 - Weapon: an odachi longer than he is tall, dark steel with a red-lit cutting edge and a long wrapped hilt; a long dark scabbard at the left hip.
 
-EXACT LAYOUT: 3 HORIZONTAL ROWS (16 sprites), left to right:
+EXACT LAYOUT: 4 HORIZONTAL ROWS (21 sprites), left to right:
 Row 1 - overclock, looping (6): back arched, head thrown back, roaring, sword held out low to one side, implants on temples and spine flaring bright red, coat and scarf blown outward, small hard-edged sparks along the spine.
-Row 2 - petals (6): 1-3 sliding the long blade slowly into the scabbard at his hip, head bowed, eyes closed, 4 perfectly still, blade fully sheathed, thumb on the guard, 5 a hand's width of glowing blade flicked open, 6 snapped shut again.
-Row 3 - stuck, looping (4): the odachi's tip is buried in the ground in front of him; both hands on the hilt, one foot braced, straining and heaving to pull it out, teeth bared, wide open to attack.
+Row 2 - cleave_stuck, looping (4) + cleave_free (2) = 6 sprites: 1-4 the odachi's tip is buried in the ground in front of him; both hands on the hilt, one foot braced, straining and heaving to pull it out, teeth bared, wide open to attack; 5 the blade wrenches free, 6 he stumbles back a step.
+Row 3 - sheathed, looping (2) + blossom_end (4) = 6 sprites: 1-2 a very low, still stance, blade fully in the scabbard at his hip, thumb on the guard, other hand open above the hilt; 3-6 standing up with his back half turned to us, sliding the long blade slowly home into the scabbard, 6 fully sheathed, head bowed, perfectly still.
+Row 4 - blossom_dash (3): crossing the whole roof in a single drawn cut, body stretched long and flat, one foot far behind, blade trailing straight out behind him with a thin red line. 1 bursting forward out of the low stance, 2 fully stretched, 3 still stretched, coat and scarf streaming. Leave a very wide gap between these three.
 ```
 
 ## Sheet 5: `relay_captain_05_reactions.png` (Getting hurt, staggered and beaten)
@@ -202,6 +203,6 @@ CHARACTER: the Relay Captain of the Red Circuit, exactly as on the attached refe
 EXACT LAYOUT: 4 HORIZONTAL ROWS (17 sprites), left to right:
 Row 1 - hurt (2) + launched, looping (2) = 4 sprites: 1 struck in the chest, 2 a hunched flinch; 3-4 knocked into the air, back arched, limbs loose, still holding the sword.
 Row 2 - stagger, looping (5): reeling off balance on his feet, weapon dragging low, one hand out for balance, implants flickering dark.
-Row 3 - kneel, looping (4): down on one knee, leaning his weight on the upright odachi, head hanging, shoulders heaving, implants gone dark.
+Row 3 - stagger_long, looping (4): down on one knee, leaning his weight on the upright odachi, head hanging, shoulders heaving, implants gone dark.
 Row 4 - ko (4): 1 the odachi slips from his hand, 2 he falls to both knees, 3 slumps forward, 4 sits slumped with his chin on his chest, breathing. He is beaten, not dead: no blood.
 ```

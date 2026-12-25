@@ -6,7 +6,7 @@ What Ward-7 still needs from you. The stage is playable now with stand-ins from 
 |---|---|---|---|---|---|
 | Red Circuit samurai | `red_samurai` | 72 px | 3 | 56 | `s1_shinobi.png` |
 | Rail-lancer | `rail_lancer` | 72 px | 2 | 37 | `s1_trooper.png` |
-| Relay captain (boss) | `relay_captain` | 112 px | 5 | 81 | `s1_boss_shinobi.png` |
+| Relay captain (boss) | `relay_captain` | 112 px | 5 | 86 | `s1_boss_shinobi.png` |
 
 Kuro and Volt used to have a single "arrival" sheet each here. **Those aren't needed any more**: their full sets do that job ([Kuro](kuro_sprite_prompts.md), painted; [Volt](volt_sprite_prompts.md)).
 

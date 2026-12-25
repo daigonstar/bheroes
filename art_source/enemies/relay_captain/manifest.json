@@ -99,9 +99,14 @@
         ],
         [
           {
+            "name": "pommel_windup",
+            "frames": 2,
+            "fps": 6
+          },
+          {
             "name": "pommel",
-            "frames": 5,
-            "fps": 14
+            "frames": 3,
+            "fps": 12
           }
         ]
       ]
@@ -123,17 +128,36 @@
         ],
         [
           {
-            "name": "petals",
-            "frames": 6,
-            "fps": 10
+            "name": "cleave_stuck",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          },
+          {
+            "name": "cleave_free",
+            "frames": 2,
+            "fps": 8
           }
         ],
         [
           {
-            "name": "stuck",
-            "frames": 4,
-            "fps": 8,
+            "name": "sheathed",
+            "frames": 2,
+            "fps": 5,
             "loop": true
+          },
+          {
+            "name": "blossom_end",
+            "frames": 4,
+            "fps": 6
+          }
+        ],
+        [
+          {
+            "name": "blossom_dash",
+            "frames": 3,
+            "fps": 14,
+            "align": "row"
           }
         ]
       ]
@@ -169,7 +193,7 @@
         ],
         [
           {
-            "name": "kneel",
+            "name": "stagger_long",
             "frames": 4,
             "fps": 6,
             "loop": true
