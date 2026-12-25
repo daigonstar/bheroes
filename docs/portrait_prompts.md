@@ -40,6 +40,8 @@ If your version can't make a transparent background, swap that rule for `Everyth
 | 17 | Vex | `portraits_vex.png` | `references/characters/vex.png` |
 | 18 | Seraphine | `portraits_seraphine.png` | `references/characters/seraphine.png` |
 
+**1 to 5 are done** (Renji, Sakura, Volt, Kuro and Ignis are in the game). Attach one of them, such as `art_source/ui/portraits_renji.png`, with every new sheet so the cast matches.
+
 Everyone except Dr. Shirane can be made now, because their reference sheets exist.
 
 ---

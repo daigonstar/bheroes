@@ -472,5 +472,5 @@ Names and heights in game pixels, in reading order: `bath_stool` (14), `bath_buc
 ## Not in this list, on purpose
 
 - **Lantern without the mask, the med-bay and Volt's lab** belong to the bunker's inner levels, behind the locked hatch, which open in Episode 7.
-- **Ignis** keeps to the docks and **Astrella** only visits, so neither has a spot here.
+- **Ignis** at the noodle bar is sheet 5 in [ignis_sprite_prompts.md](ignis_sprite_prompts.md). **Astrella** only visits, so has no spot here.
 - **Dialogue portraits, menu and shop frames** are already in `docs/ui_art_prompts.md`.

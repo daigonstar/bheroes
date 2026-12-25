@@ -557,6 +557,10 @@ def pack(manifest, args):
     for sheet in man["sheets"]:
         path = os.path.join(src_dir, sheet["file"])
         im = Image.open(path).convert("RGBA")
+        if im.getchannel("A").getextrema()[0] == 255:
+            # Painted on a flat colour because the image model can't do transparency.
+            from slice_ui import key_out  # needs numpy and scipy, which other sheets don't
+            im = key_out(im)
         im, given = touch_up(im, sheet)
         counts = [sum(a["frames"] for a in row) for row in sheet["rows"]]
         runs_by_y, rows = find_sprites(im, counts, effect_mode, sheet.get("gather", ()))

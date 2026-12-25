@@ -1,0 +1,34 @@
+{
+ "sakura_neutral": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_determined": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_angry": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_amused": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_surprised": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_pained": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_soft": {
+  "w": 99,
+  "h": 128
+ },
+ "sakura_flustered": {
+  "w": 99,
+  "h": 128
+ }
+}

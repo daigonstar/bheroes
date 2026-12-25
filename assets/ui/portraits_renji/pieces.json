@@ -1,0 +1,34 @@
+{
+ "renji_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "renji_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "renji_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "renji_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "renji_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "renji_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "renji_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "renji_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}

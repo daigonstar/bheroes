@@ -135,6 +135,8 @@ Everything else stays plain flat magenta: no lines, no boxes, no grid.
 
 ## 2. HUD faces: `portraits_hud.png`
 
+**Not needed any more.** The health bar faces are now cut from each hero's portrait sheet (see [art-pipeline.md](dev/art-pipeline.md)). The old painted sheet is kept in `art_source/ui/old/`.
+
 4:3. Grid 4 x 3. Final 160 x 120 (cells of 40 px, faces 32 x 32).
 Attach: `renji-sheets/renji_portrait_reference.png` (project files),
 `references/lodestone-beacon/games/portraits/sakura.png` and `ignis.png`,
