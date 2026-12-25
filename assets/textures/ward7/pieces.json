@@ -26,8 +26,9 @@
  "sawtooth_glass": {
   "size": [
    128,
-   80
-  ]
+   86
+  ],
+  "density": 4
  },
  "container_red": {
   "size": [
@@ -55,8 +56,8 @@
  },
  "dark_boards": {
   "size": [
-   192,
-   96
+   128,
+   128
   ]
  },
  "facade_slate": {
@@ -101,9 +102,10 @@
  },
  "pen_bars": {
   "size": [
-   128,
-   88
-  ]
+   136,
+   76
+  ],
+  "density": 4
  },
  "laundry": {
   "size": [
@@ -114,9 +116,10 @@
  },
  "big_dish": {
   "size": [
-   176,
-   176
-  ]
+   158,
+   184
+  ],
+  "density": 4
  },
  "sign_red_circuit": {
   "size": [

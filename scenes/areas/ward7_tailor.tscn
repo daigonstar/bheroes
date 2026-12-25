@@ -301,6 +301,6 @@ last_scene = NodePath("../../Story/TheForm")
 [node name="Set" type="Node3D" parent="Set3D"]
 script = ExtResource("set")
 own_textures = "res://assets/textures/ward7"
-more_textures = PackedStringArray("res://assets/textures/cinder_side", "res://assets/textures/hub")
+more_textures = PackedStringArray("res://assets/textures/cinder_side", "res://assets/textures/hub", "res://assets/textures/missions")
 
 [node name="TailorSet" parent="Set3D/Set" instance=ExtResource("glb")]

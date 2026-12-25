@@ -165,6 +165,8 @@ class Builder:
     def hull(self, corners, col, mat="lit", grime=0.08, shade=True, uv_scale=1.0):
         """Six-sided solid from 8 corners: bottom face 0-3, top face 4-7, counter-clockwise from above."""
         cx = sum(c[0] for c in corners) / 8.0
+        # A wall drawn finer than 20 pixels to a metre ("density" in pieces.json) keeps its size.
+        uv_scale *= (_PIECES or {}).get(mat[4:], {}).get("density", 1) if mat.startswith("tex_") else 1
         bm = self._bm(cx, mat)
         cl = bm.loops.layers.color["Col"]
         uv = bm.loops.layers.uv["UVMap"]

@@ -43,6 +43,24 @@ Tuned with the bots in `tools/godot/boss_bench.gd` (party at level 12, three fig
 
 `gate_asked`, `gate_foot`, `gate_order`, `gate_nao_found`, `gate_shepherd`, `gate_nao_awake`, `gate_soup`, `gate_bowl`. All are saved with everything else in `Party`.
 
+## The painted scenery
+
+Robb painted the walls, floors, furniture and backgrounds of all three missions. The sheets are in `art_source/tilesets/missions/`.
+
+- **To change a picture:** save the new sheet over the old one and run `python3 tools/slice_mission_sets.py`. It cuts the sheets up, removes the background colour and writes `assets/textures/missions/`. Nothing else is needed.
+- **To change a size:** change the number beside the piece's name in that script (metres, next to a hero of 1.8), run it, then run the Blender build of the place it's in.
+- **To move something or add another:** the builds place them with `mp.prop(b, name, x, z, y)`: along, up, and how far back. `mp.wall` covers a wall with a painting that repeats. Both are in `tools/blender/mission_props.py`.
+
+| Place | Build |
+|---|---|
+| The gate steps | `tools/blender/build_gate_steps.py` |
+| The Tailor's, the long hall, the high roof | `tools/blender/build_ward7_tailor.py` |
+| The shop, the works, the paint rooms | `tools/blender/build_centre_works.py` |
+
+White and cream things turn into plain white under a strong lamp. Give them a darker `col` rather than turning the lamp down.
+
+Dock 19's sheets are cut by `tools/slice_dock19.py`, and the alleys' by `tools/slice_alleys.py`.
+
 ## Thirty-Two
 
 Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and listens (x 270).

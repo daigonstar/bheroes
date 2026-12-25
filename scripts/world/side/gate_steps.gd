@@ -16,6 +16,9 @@ const AWAKE := &"gate_nao_awake"
 const SOUP := &"gate_soup"
 const BOWL := &"gate_bowl"
 const PAPER := Color(1.0, 0.72, 0.4)
+const LAMP := preload("res://assets/textures/missions/gate_lamp.png")
+const LAMP_DOWN := preload("res://assets/textures/missions/gate_lamp_down.png")
+const LAMP_SCALE := 0.5  # the pictures have 80 pixels to a metre, the game 40
 
 ## How high the lamp hangs, and how far a light has to be from it to stay on.
 @export var lamp_height := 176.0
@@ -234,29 +237,19 @@ func _draw() -> void:
 
 ## A paper lantern as tall as a child, with the House's flower on it.
 func _draw_lamp() -> void:
-	var swing := sin(_t * 1.1) * 0.03 if _lit else 0.0
-	var at := Vector2(0, lerpf(-lamp_height, -22.0, _fall))
-	draw_set_transform(at, swing if _fall < 1.0 else 1.35, Vector2.ONE)
+	if _fall >= 1.0:
+		var lying := LAMP_DOWN.get_size() * LAMP_SCALE
+		draw_texture_rect(LAMP_DOWN, Rect2(Vector2(-lying.x / 2.0, 2.0 - lying.y), lying), false, Color(0.62, 0.6, 0.7))
+		return
+	var swing := sin(_t * 1.1) * 0.03 if _lit else _fall * 1.2
+	draw_set_transform(Vector2(0, lerpf(-lamp_height, -22.0, _fall)), swing, Vector2.ONE)
 	if _lit:
 		var flicker := 1.0 + 0.04 * sin(_t * 9.0) + 0.03 * sin(_t * 23.0)
 		for i in 5:
 			draw_circle(Vector2.ZERO, (34.0 + i * 15.0) * flicker, Color(1.0, 0.6, 0.28, 0.055))
-	if _fall <= 0.0:
-		draw_line(Vector2(0, -30), Vector2(0, -62), Color(0.1, 0.07, 0.09), 2.0)
-	for k in 13:
-		var y := -24.0 + k * 4.0
-		var w := 9.0 + 13.0 * sqrt(maxf(1.0 - pow((y + 1.0) / 28.0, 2.0), 0.0))
-		var c := PAPER.lerp(Color(1.0, 0.93, 0.76), 1.0 - absf(y) / 26.0) if _lit else Color(0.34, 0.29, 0.31)
-		draw_rect(Rect2(-w, y, w * 2.0, 4.0), c)
-		draw_rect(Rect2(-w, y + 3.0, w * 2.0, 1.0), c.darkened(0.28))
-		draw_rect(Rect2(w * 0.55, y, w * 0.45, 4.0), Color(0.5, 0.16, 0.1, 0.22))
-	var ink := Color(0.52, 0.12, 0.14) if _lit else Color(0.2, 0.13, 0.15)
-	for i in 5:
-		draw_circle(Vector2.UP.rotated(TAU * i / 5.0) * 6.5, 4.2, ink)
-	draw_circle(Vector2.ZERO, 2.0, PAPER if _lit else Color(0.34, 0.29, 0.31))
-	for y in [-29.0, 25.0]:
-		draw_rect(Rect2(-11, y, 22, 5), Color(0.11, 0.07, 0.09))
-		draw_rect(Rect2(-11, y, 22, 1), Color(0.42, 0.28, 0.2))
+		draw_line(Vector2(0, -42), Vector2(0, -62), Color(0.1, 0.07, 0.09), 2.0)
+	var hung := LAMP.get_size() * LAMP_SCALE
+	draw_texture_rect(LAMP, Rect2(Vector2(-hung.x / 2.0, 28.0 - hung.y), hung), false, Color.WHITE if _lit else Color(0.5, 0.42, 0.42))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 

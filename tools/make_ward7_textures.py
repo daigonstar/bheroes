@@ -12,6 +12,7 @@ Writes assets/textures/ward7/*.png and pieces.json (sizes for the Blender build)
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -183,7 +184,9 @@ def sky():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    sawtooth_glass(); shoji(); dark_boards(); pen_bars(); big_dish()
+    # Robb painted the rest (tools/slice_ward7.py, tools/slice_alleys.py). --all draws the old ones over them.
+    if "--all" in sys.argv:
+        sawtooth_glass(); shoji(); dark_boards(); pen_bars(); big_dish()
     sky()
     sizes = json.loads((OUT / "pieces.json").read_text())
     sizes.update(PIECES)

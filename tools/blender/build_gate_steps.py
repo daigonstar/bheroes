@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 import build_cinder_side as side  # noqa: E402
 import build_hub as hub  # noqa: E402
+import mission_props as mp  # noqa: E402
 import bpy  # noqa: E402
 from build_cinder_ward import C, hexcol  # noqa: E402
 from build_hub import N, WOOD_DK, paper_lantern  # noqa: E402
@@ -33,6 +34,8 @@ OUT = os.path.join(cw.ROOT, "assets", "3d", "cinder_gate_steps", "gate_steps_set
 STONE, STONE_DK, STONE_LT = hexcol("6a6874"), hexcol("454350"), hexcol("85828e")
 PLASTER = (0.25, 0.24, 0.27)
 TILE = hexcol("4c4a58")
+DIM = (0.78, 0.78, 0.8)  # pale things under the lamps
+FLAGS = (0.27, 0.26, 0.29)
 FRONT, BACK = -1.5, 4.4  # how deep the stair is
 COOL, WARM = "8a9aff", "ff9a50"
 
@@ -46,10 +49,10 @@ def flight(b, x0, x1, z0, z1):
         top = z0 + (i + 0.5) * dz
         k = r.uniform(0.86, 1.04)
         x = x0 + i * dx
-        b.box(x, x + dx + 0.02, FRONT, BACK, max(top - 0.4, z0 - 0.1), top, tuple(v * k for v in STONE), "tex_slab", grime=0.05)
+        b.box(x, x + dx + 0.02, FRONT, BACK, max(top - 0.4, z0 - 0.1), top, tuple(v * k for v in STONE), "tex_gate_step", grime=0.05)
         if top - 0.4 > z0:
-            b.box(x, x + dx, FRONT + 0.04, BACK, z0, top - 0.4, STONE_DK, "tex_rock", grime=0.03)
-        b.box(x - 0.03, x + 0.05, FRONT - 0.03, BACK, top - 0.05, top, tuple(v * k for v in STONE_LT), "tex_slab", grime=0.05)
+            b.box(x, x + dx, FRONT + 0.04, BACK, z0, top - 0.4, STONE_DK, "tex_gate_rock", grime=0.03)
+        b.box(x - 0.03, x + 0.05, FRONT - 0.03, BACK, top - 0.05, top, tuple(v * k for v in STONE_LT), "tex_gate_step", grime=0.05)
     # the sloping kerb along the back, and the wall that climbs with it
     m = 5
     for i in range(m):
@@ -58,51 +61,42 @@ def flight(b, x0, x1, z0, z1):
 
 
 def garden_wall(b, x0, x1, z, h=2.7):
-    b.box(x0, x1, BACK, BACK + 0.35, z - 1.8, z + 0.5, STONE_DK, "tex_rock")
-    b.box(x0, x1, BACK + 0.04, BACK + 0.31, z + 0.5, z + h, PLASTER, "tex_plaster_old")
-    b.box(x0 - 0.04, x1 + 0.04, BACK - 0.3, BACK + 0.65, z + h, z + h + 0.2, TILE, "tex_roof_tiles")
-    b.box(x0 - 0.04, x1 + 0.04, BACK - 0.02, BACK + 0.36, z + h + 0.2, z + h + 0.34, TILE, "tex_roof_tiles")
+    b.box(x0, x1, BACK, BACK + 0.35, z - 1.8, z + 0.5, STONE_DK, "tex_gate_rock")
+    b.box(x0, x1, BACK + 0.04, BACK + 0.31, z + 0.5, z + h, PLASTER, "tex_gate_wall")
+    mp.wall(b, "gate_wall", x0, x1, z + 0.5, z + h, BACK + 0.03, high=h - 0.5, col=PLASTER)
+    b.box(x0 - 0.04, x1 + 0.04, BACK - 0.3, BACK + 0.65, z + h, z + h + 0.2, TILE, "tex_gate_roof")
+    b.box(x0 - 0.04, x1 + 0.04, BACK - 0.02, BACK + 0.36, z + h + 0.2, z + h + 0.34, TILE, "tex_gate_roof")
 
 
 def ground(b, s):
     """A landing: worn flags on top, a rough stone face in front."""
     x0, x1, z0, z1 = s["x0"], s["x1"], s["z0"], s["z1"]
-    b.box(x0, x1, FRONT, 9.0, z0, z1 - 0.12, STONE_DK, "tex_rock")
-    b.box(x0, x1, FRONT - 0.06, BACK, z1 - 0.12, z1, STONE_LT, "tex_slab", grime=0.05)
+    b.box(x0, x1, FRONT, 9.0, z0, z1 - 0.12, STONE_DK, "tex_gate_rock")
+    b.box(x0, x1, FRONT - 0.06, BACK, z1 - 0.12, z1, FLAGS, "tex_gate_flags", grime=0.05)
 
 
 def stone_lantern(b, x, y, z, lit=False):
-    b.taper(x, y, z, z + 0.24, 0.62, 0.62, 0.46, 0.46, STONE, "tex_slab")
-    b.box(x - 0.11, x + 0.11, y - 0.11, y + 0.11, z + 0.24, z + 1.15, STONE, "tex_slab")
-    b.box(x - 0.26, x + 0.26, y - 0.26, y + 0.26, z + 1.15, z + 1.62, STONE, "tex_slab")
-    b.box(x - 0.15, x + 0.15, y - 0.29, y - 0.26, z + 1.24, z + 1.52, hexcol("ffb060") if lit else C["black"], "neon" if lit else "lit")
-    b.taper(x, y, z + 1.62, z + 1.98, 0.84, 0.84, 0.16, 0.16, STONE_LT, "tex_slab")
+    w, h = mp.size("gate_lantern", mp.depth_scale(y))
+    if lit:  # a flame behind the opening
+        b.box(x - 0.17 * w, x + 0.17 * w, y + 0.03, y + 0.05, z + 0.62 * h, z + 0.72 * h, hexcol("ffb060"), "neon")
+    mp.prop(b, "gate_lantern", x, z, y, col=DIM)
 
 
 def pine(b, x, y, z, h, seed):
-    """An old garden pine, in flat clouds of needles."""
-    r = random.Random(seed)
-    trunk = hexcol("3c2e30")
-    b.taper(x, y, z, z + h * 0.92, 0.34, 0.34, 0.12, 0.12, trunk)
-    for i in range(6):
-        t = 0.42 + i * 0.11
-        w = h * (0.62 - i * 0.085)
-        ox = (0.5 if i % 2 else -0.5) * w * 0.5
-        zz = z + h * t
-        c = tuple(v * r.uniform(0.8, 1.15) for v in hexcol("24443e"))
-        b.taper(x + ox, y + r.uniform(-0.3, 0.3), zz, zz + 0.34, w, w * 0.7, w * 0.8, w * 0.5, c)
-        b.taper(x + ox * 0.8, y, zz + 0.34, zz + 0.62, w * 0.72, w * 0.5, w * 0.3, w * 0.2, c)
+    """An old garden pine, tied and propped like somebody cares about it."""
+    k = h / mp.size("gate_pine")[1] / mp.depth_scale(y)
+    mp.prop(b, "gate_pine", x, z, y, scale=k, col=(0.62, 0.62, 0.72), flip=seed % 2 == 0)
 
 
 def eave(b, x0, x1, y0, y1, z, h, over=0.7):
     """A tiled roof with its corners turned up a little."""
-    b.box(x0 - over * 0.6, x1 + over * 0.6, y0 - over * 0.6, y1, z - 0.18, z, WOOD_DK, "tex_planks_dark")
+    b.box(x0 - over * 0.6, x1 + over * 0.6, y0 - over * 0.6, y1, z - 0.18, z, (0.55, 0.5, 0.5), "tex_gate_eave")
     b.hull([(x0 - over, y0 - over, z), (x1 + over, y0 - over, z), (x1 + over, y1 + over, z), (x0 - over, y1 + over, z),
             (x0 + 0.5, (y0 + y1) / 2 - 0.12, z + h), (x1 - 0.5, (y0 + y1) / 2 - 0.12, z + h),
-            (x1 - 0.5, (y0 + y1) / 2 + 0.12, z + h), (x0 + 0.5, (y0 + y1) / 2 + 0.12, z + h)], TILE, "tex_roof_tiles")
-    b.box(x0 + 0.3, x1 - 0.3, (y0 + y1) / 2 - 0.2, (y0 + y1) / 2 + 0.2, z + h - 0.06, z + h + 0.2, STONE_DK, "tex_roof_tiles")
+            (x1 - 0.5, (y0 + y1) / 2 + 0.12, z + h), (x0 + 0.5, (y0 + y1) / 2 + 0.12, z + h)], TILE, "tex_gate_roof")
+    b.box(x0 + 0.3, x1 - 0.3, (y0 + y1) / 2 - 0.2, (y0 + y1) / 2 + 0.2, z + h - 0.06, z + h + 0.2, STONE_DK, "tex_gate_roof")
     for s, x in ((-1, x0 - over), (1, x1 + over)):
-        b.box(min(x, x - s * 0.4), max(x, x - s * 0.4), y0 - over - 0.05, y0 - over + 0.2, z - 0.02, z + 0.22, STONE_DK, "tex_roof_tiles")
+        b.box(min(x, x - s * 0.4), max(x, x - s * 0.4), y0 - over - 0.05, y0 - over + 0.2, z - 0.02, z + 0.22, STONE_DK, "tex_gate_roof")
 
 
 def great_gate(b, cx, z):
@@ -116,29 +110,17 @@ def great_gate(b, cx, z):
     b.box(cx - 5.0, cx + 5.0, y - 0.38, y + 0.38, z + 4.7, z + 5.3, N(0.7), "tex_planks_dark")
     b.box(cx - 4.7, cx + 4.7, y - 0.24, y + 0.3, z + 5.6, z + 6.0, N(0.62), "tex_planks_dark")
     for x in (cx - 3.6, cx + 3.6):  # the panels either side
-        b.box(x - 0.42, x + 0.42, y, y + 0.16, z, z + 4.7, PLASTER, "tex_plaster_old")
+        b.box(x - 0.42, x + 0.42, y, y + 0.16, z, z + 4.7, PLASTER, "tex_gate_wall")
         for zz in (1.4, 3.0):
             b.box(x - 0.42, x + 0.42, y - 0.05, y + 0.02, z + zz, z + zz + 0.16, dark, "tex_planks_dark")
-    # the two leaves
-    for s in (-1, 1):
-        xa, xb = (cx - 2.58, cx - 0.03) if s < 0 else (cx + 0.03, cx + 2.58)
-        b.box(xa, xb, y - 0.04, y + 0.14, z + 0.06, z + 4.7, N(0.86), "tex_planks")
-        for zz in (0.35, 1.75, 3.15, 4.3):
-            b.box(xa, xb, y - 0.11, y - 0.02, z + zz, z + zz + 0.24, iron, "tex_metal")
-            for i in range(6):
-                x = xa + (xb - xa) * (i + 0.5) / 6
-                b.box(x - 0.07, x + 0.07, y - 0.19, y - 0.1, z + zz + 0.05, z + zz + 0.19, hexcol("8a7a5c"))
-        rx = cx + s * 0.62  # ring handles
-        b.cyl((rx, y - 0.2, z + 2.35), 0.24, 0.06, "y", hexcol("a08a58"), 12)
-        b.cyl((rx, y - 0.24, z + 2.35), 0.15, 0.06, "y", N(0.7), 12)
-    b.box(cx - 0.03, cx + 0.03, y, y + 0.05, z, z + 4.7, C["black"])
-    # the House's flower, on a board over the doors
-    b.box(cx - 0.95, cx + 0.95, y - 0.5, y - 0.36, z + 4.62, z + 5.5, hexcol("2a1c1c"))
-    import math
-    for i in range(5):
-        a = math.pi / 2 + i * 2 * math.pi / 5
-        b.cyl((cx + math.cos(a) * 0.19, y - 0.53, z + 5.06 + math.sin(a) * 0.19), 0.14, 0.06, "y", hexcol("a83a40"), 10)
-    b.cyl((cx, y - 0.57, z + 5.06), 0.07, 0.06, "y", hexcol("d8b070"), 8)
+    # the two leaves, and planks above them up to the beam
+    k = 5.24 / mp.size("gate_doors")[0]
+    _, h = mp.size("gate_doors", k)
+    b.box(cx - 2.62, cx + 2.62, y, y + 0.14, z + h - 0.1, z + 4.75, (0.6, 0.5, 0.5), "tex_gate_wood")
+    b.card(cx - 2.62, cx + 2.62, z, z + h, y - 0.04, "gate_doors", "cut")
+    # the House's flower, over the doors
+    k = 1.7 / mp.size("gate_crest")[0]
+    b.card(cx - 0.85, cx + 0.85, z + 4.15, z + 4.15 + mp.size("gate_crest", k)[1], y - 0.5, "gate_crest", "cut")
     eave(b, cx - 4.9, cx + 4.9, y - 0.6, y + 1.2, z + 6.0, 1.7, over=0.9)
     # the arm the lamp hangs from
     b.box(cx - 0.09, cx + 0.09, -0.3, y - 0.3, z + 5.92, z + 6.08, dark, "tex_planks_dark")
@@ -149,36 +131,13 @@ def great_gate(b, cx, z):
 
 def house(b, x0, z):
     """What can be seen of Kurogane House over the wall: roofs, and a few warm windows."""
-    y = 13.0
-    for cx, w, base, h, seed in ((x0 + 6, 13.0, z + 1.0, 5.0, 1), (x0 + 19, 17.0, z + 2.0, 8.6, 2), (x0 + 31, 11.0, z + 1.0, 5.6, 3)):
-        r = random.Random(seed)
-        level = base
-        width = w
-        while level < base + h:
-            b.box(cx - width / 2, cx + width / 2, y, y + 5, level, level + 2.6, tuple(v * 0.9 for v in PLASTER), "tex_plaster_old")
-            n = int(width / 1.5)
-            for i in range(n):
-                x = cx - width / 2 + (i + 0.5) * width / n
-                on = r.random() < 0.42
-                b.box(x - 0.42, x + 0.42, y - 0.08, y, level + 0.7, level + 1.9, hexcol("c8823c") if on else hexcol("1c1a26"), "neon" if on else "lit")
-                for k in (-0.14, 0.14):
-                    b.box(x + k - 0.03, x + k + 0.03, y - 0.12, y - 0.07, level + 0.7, level + 1.9, WOOD_DK)
-            eave(b, cx - width / 2, cx + width / 2, y - 0.4, y + 5, level + 2.7, 1.5, over=1.1)
-            level += 3.6
-            width *= 0.72
+    mp.backdrop(b, "back_house", x0 - 6.0, x0 + 44.0, z - 2.2, 13.0, scale=0.86, shift=0.12)
 
 
 def notice(b, x, z):
     """Archon's notice, on a post that wasn't there yesterday."""
-    y = 1.3
-    for s in (-0.75, 0.75):
-        b.box(x + s - 0.05, x + s + 0.05, y, y + 0.1, z, z + 2.6, C["steel"], "tex_metal")
-    b.box(x - 0.95, x + 0.95, y - 0.08, y, z + 1.0, z + 2.55, hexcol("d8dce6"))
-    b.box(x - 0.95, x + 0.95, y - 0.1, y - 0.07, z + 2.27, z + 2.55, hexcol("7a4adf"), "neon")
-    for i, w in enumerate((1.5, 1.3, 1.45, 0.9)):
-        b.box(x - 0.78, x - 0.78 + w, y - 0.1, y - 0.07, z + 2.04 - i * 0.17, z + 2.1 - i * 0.17, hexcol("4a4a5c"))
-    b.cyl((x + 0.6, y - 0.1, z + 1.26), 0.17, 0.05, "y", hexcol("a83a40"), 10)
-    b.lamp(x, y - 1.6, z + 2.2, "b8a0ff", 5.0, 1.5)
+    mp.prop(b, "gate_notice", x, z, 1.3, col=(0.62, 0.62, 0.66), lit=False)
+    b.lamp(x, -0.3, z + 2.2, "b8a0ff", 5.0, 0.8)
 
 
 def dress(b, w):
@@ -194,9 +153,9 @@ def dress(b, w):
         n = max(1, round((x1 - x0) / 2.5))
         for i in range(n):
             garden_wall(b, x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n, z)
-    b.box(25.0, 94.0, BACK + 0.4, 12.0, 0.0, 5.9, STONE_DK, "tex_rock")
-    b.box(45.0, 94.0, BACK + 0.4, 12.0, 5.9, 11.9, STONE_DK, "tex_rock")
-    b.box(65.0, 94.0, BACK + 0.4, 12.0, 11.9, 17.9, STONE_DK, "tex_rock")
+    b.box(25.0, 94.0, BACK + 0.4, 12.0, 0.0, 5.9, STONE_DK, "tex_gate_rock")
+    b.box(45.0, 94.0, BACK + 0.4, 12.0, 5.9, 11.9, STONE_DK, "tex_gate_rock")
+    b.box(65.0, 94.0, BACK + 0.4, 12.0, 11.9, 17.9, STONE_DK, "tex_gate_rock")
     for x, z, h, s in ((16.5, 1.0, 9.0, 1), (22.5, 4.0, 8.0, 2), (29.0, 6.0, 7.4, 3), (36.5, 7.6, 9.0, 4), (43.0, 10.5, 7.6, 5), (49.5, 12.0, 7.2, 6),
                        (57.0, 13.8, 8.4, 7), (63.0, 16.8, 7.0, 8), (69.0, 18.0, 6.4, 9), (91.6, 18.0, 7.0, 10)):
         pine(b, x, 6.6 + (s % 3) * 0.8, z, h, s)
@@ -206,10 +165,11 @@ def dress(b, w):
         if lit:
             b.lamp(x, 1.2, z + 1.5, "ffb060", 5.5, 1.6)
     # --- things people brought with them and put down
-    for x, z, c, s in ((27.6, 6.0, "7a4a3a", 0.5), (28.3, 6.0, "4a5a7a", 0.36), (47.8, 12.0, "8a7a5a", 0.46), (67.6, 18.0, "5a3a4a", 0.4), (69.9, 18.0, "4a6a5a", 0.52), (74.4, 18.0, "8a6a4a", 0.4), (87.6, 18.0, "6a5a7a", 0.46)):
-        b.box(x, x + s * 1.5, 1.7, 1.7 + s, z, z + s, hexcol(c), "tex_quilt")
-        b.box(x + s * 0.5, x + s, 1.75 + s * 0.4, 1.75 + s * 0.6, z + s, z + s + 0.12, C["black"])
-    for i in range(18):  # umbrellas and shoes would be too much; leaves will do
+    for x, z, name, flip in ((27.9, 6.0, "gate_bundle", False), (30.0, 6.0, "gate_candles", False), (47.9, 12.0, "gate_bundle", True), (49.4, 12.0, "gate_umbrella", False),
+                             (67.7, 18.0, "gate_blanket", False), (70.4, 18.0, "gate_bowls", False), (74.6, 18.0, "gate_bundle", False), (76.6, 18.0, "gate_candles", True),
+                             (86.6, 18.0, "gate_umbrella", True), (88.4, 18.0, "gate_blanket", True)):
+        mp.prop(b, name, x, z, 1.9, flip=flip, col=DIM)
+    for i in range(18):  # leaves
         x = r.uniform(12, 93)
         z = 0.0 if x < 12.5 else 6.0 * min(1, (x - 12.5) / 12.5) if x < 32.5 else 6 + 6.0 * min(1, (x - 32.5) / 12.5) if x < 52.5 else 12 + 6.0 * min(1, (x - 52.5) / 12.5)
         b.box(x, x + 0.16, r.uniform(-1.2, 1.2), r.uniform(1.3, 1.5), z + 0.09, z + 0.1, hexcol(r.choice(("6a3a2a", "5a4a2e"))), "lit")
@@ -227,6 +187,7 @@ def dress(b, w):
 
 def main():
     side.load_pieces()
+    mp.load()
     with open(LAYOUT) as f:
         layout = json.load(f)
     cw.clear_scene()
@@ -244,8 +205,8 @@ def main():
         elif s["kind"] == "side_wall":
             side.side_wall(b, s)
         elif s["kind"] == "house_wall":
-            b.box(s["x0"], s["x0"] + 9.0, FRONT, 9.0, 0.0, 21.5, PLASTER, "tex_plaster_old")
-            b.box(s["x0"] - 0.3, s["x0"] + 9.0, FRONT - 0.3, 9.0, 21.5, 21.8, TILE, "tex_roof_tiles")
+            b.box(s["x0"], s["x0"] + 9.0, FRONT, 9.0, 0.0, 21.5, (0.4, 0.38, 0.4), "tex_gate_house")
+            b.box(s["x0"] - 0.3, s["x0"] + 9.0, FRONT - 0.3, 9.0, 21.5, 21.8, TILE, "tex_gate_roof")
         else:
             ground(b, s)
     dress(b, layout["side_areas"][0]["w"] / 40.0)

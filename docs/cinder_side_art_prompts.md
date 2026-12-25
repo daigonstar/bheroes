@@ -6,7 +6,7 @@ What Lantern Row, the old dojo, Laundry Court, Market Row and the Line 3 siding 
 |---|---|---|
 | Ignis, three years ago | 1 sheet, 32 frames | Lodestone `ignis.png` |
 | Takeda | 1 sheet, 10 frames | Lodestone `takeda.png` |
-| Eight textures and signs | 1 sheet each | drawn by `tools/make_side_textures.py` |
+| Eight textures and signs | 1 sheet each | painted, cut by `tools/slice_alleys.py` |
 | Three music tracks | Suno or Google | silence, or the street's track |
 
 ## People (Nano Banana 3)

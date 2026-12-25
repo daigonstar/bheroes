@@ -505,8 +505,8 @@ position = Vector2(560, 2800)
 script = ExtResource("npc")
 sheet_id = &"unit"
 anim = &"head"
-depth = 2.3
-lift = 1.04
+depth = 2.2
+lift = 1.12
 flip = true
 tint = Color(1, 0.92, 0.84, 1)
 
@@ -515,8 +515,8 @@ position = Vector2(640, 2800)
 script = ExtResource("npc")
 sheet_id = &"unit"
 anim = &"head"
-depth = 2.3
-lift = 1.04
+depth = 2.2
+lift = 1.12
 flip = true
 tint = Color(1, 0.92, 0.84, 1)
 
@@ -646,6 +646,6 @@ set_3d = NodePath("../../../Set3D/Set")
 script = ExtResource("set")
 light_energy_scale = 0.8
 own_textures = "res://assets/textures/centre"
-more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/hub", "res://assets/textures/cinder_side")
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/hub", "res://assets/textures/cinder_side", "res://assets/textures/missions")
 
 [node name="WorksSet" parent="Set3D/Set" instance=ExtResource("glb")]

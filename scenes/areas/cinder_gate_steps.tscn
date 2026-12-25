@@ -336,6 +336,6 @@ item_id = &"naos_clip"
 [node name="Set" type="Node3D" parent="Set3D"]
 script = ExtResource("set")
 own_textures = "res://assets/textures/cinder_side"
-more_textures = PackedStringArray("res://assets/textures/hub")
+more_textures = PackedStringArray("res://assets/textures/hub", "res://assets/textures/missions")
 
 [node name="GateStepsSet" parent="Set3D/Set" instance=ExtResource("glb")]

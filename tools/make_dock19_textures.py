@@ -2,9 +2,9 @@
 """Draw the Dock 19 texture set: quay slabs, black water, hull plate, net lofts,
 the quarantine sheds, the lighthouse, signs, the smoky sky, and the fire.
 
-These are hand-coded pixel textures so the stage has its own look today. When
-Robb's painted Dock 19 sheets exist (docs/dock19_art_prompts.md), save a PNG
-over the matching name in assets/textures/dock19/ and nothing else has to change.
+These are hand-coded pixel textures so the stage has its own look today. Robb
+has painted everything but the sky and the fire since (tools/slice_dock19.py), so
+this only draws those two now. --all draws the old ones over the painted ones.
 
     python3 tools/make_dock19_textures.py      (needs Pillow and numpy)
 
@@ -15,6 +15,7 @@ assets/textures/dock19/*.png and pieces.json (sizes for the Blender build).
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -478,6 +479,9 @@ def flames():
 def main():
     w7.OUT = OUT
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--all" not in sys.argv:  # Robb painted the rest: tools/slice_dock19.py
+        sky(); flames()
+        return
     w7.PIECES.clear()
     quay_slab(); quay_face(); water(); timber(); loft_front(); deck_plate(); shed_wall(); shed_floor()
     hull_plate("hull_black", "3e3a42", 131, 90)

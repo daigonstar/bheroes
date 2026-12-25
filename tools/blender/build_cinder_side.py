@@ -54,6 +54,8 @@ def load_pieces():
     for path in glob.glob(os.path.join(TEX_DIR, "*.png")):
         w, h = hub.png_size(path)
         cw._PIECES[os.path.basename(path)[:-4]] = {"size": [w * 2, h * 2]}
+    with open(os.path.join(TEX_DIR, "pieces.json")) as f:  # the painted ones, drawn finer
+        cw._PIECES.update(json.load(f))
 
 
 # ---------------------------------------------------------------- shared pieces
@@ -178,7 +180,7 @@ def rubble(b, x0, x1, z):
 
 
 def shoji_wall(b, x0, x1, y, torn, missing=()):
-    """Sliding screens between posts, 1.8 m each. A missing one leaves the night showing through."""
+    """Sliding screens between posts. A missing one leaves the night showing through."""
     k = cw.TEXEL_M / 2 * depth_scale(y)
     w, h = (v * k for v in cw.piece_size("shoji_lit"))
     n = int((x1 - x0) // (w + 0.02))
@@ -188,7 +190,7 @@ def shoji_wall(b, x0, x1, y, torn, missing=()):
         if i in missing:
             continue
         if torn:
-            panel(b, "shoji_torn", cx, 0.0, y, w, col=(0.8, 0.8, 0.86), mode="cut")
+            panel(b, ("shoji_torn", "shoji_torn_2", "shoji_torn_3")[i % 3], cx, 0.0, y, w, col=(0.8, 0.8, 0.86), mode="cut")
         else:
             panel(b, "shoji_lit", cx, 0.0, y, w, mode="glow", col=(0.72, 0.66, 0.56))
     wood = CHAR if torn else WOOD
@@ -489,7 +491,7 @@ def market_row(b, w):
     b.box(38.9, 44.4, y - 0.1, y, 0.0, 2.9, C["steel"], "tex_corrugated")
     b.box(38.8, 44.5, y - 0.2, y, 2.9, 3.12, C["steel_dk"])
     k = cw.TEXEL_M / 2 * depth_scale(y - 0.14)
-    panel(b, "chalk_kids", 41.9, 0.5, y - 0.14, 150 * k, mode="glow", col=(0.8, 0.78, 0.76))
+    panel(b, "chalk_kids", 41.65, 0.7, y - 0.14, cw.piece_size("chalk_kids")[0] * k, mode="glow", col=(0.8, 0.78, 0.76))
     b.lamp(41.8, -0.6, 2.4, "ffd8a0", 6.0, 1.7)
     # bunting, still up
     for x0, x1, z in ((3.0, 13.0, 5.4), (13.0, 24.0, 5.8), (24.0, 35.0, 5.5), (35.0, 46.0, 5.9)):
@@ -513,20 +515,20 @@ def train(b, x0, x1, z):
     b.box(x0 + 0.3, x1 - 0.3, y + 0.2, y + 2.4, 0.0, 0.5, C["black"], "lit", grime=0)
     for i in range(6):
         b.cyl((x0 + 1.2 + i * (x1 - x0 - 2.4) / 5, y + 0.25, 0.3), 0.3, 0.2, "y", C["steel_dk"], 12)
+    k = cw.TEXEL_M / 2 * depth_scale(y - 0.03)
     n = 5
     w = (x1 - x0) / n
     for i in range(n):
         cx = x0 + (i + 0.5) * w
         if i in (1, 3):
-            k = cw.TEXEL_M / 2 * depth_scale(y - 0.03)
-            panel(b, "train_door", cx, 0.42, y - 0.03, 56 * k)
+            dw = cw.piece_size("train_door")[0] * k
+            b.box(cx - dw * 0.1, cx + dw * 0.1, y - 0.02, y, 0.44, 2.6, C["black"], "lit", grime=0)  # dark behind the gap
+            panel(b, "train_door", cx, 0.42, y - 0.03, dw)
             if i == 3:  # the one that was pulled open
                 b.box(cx - 0.32, cx + 0.32, y - 0.06, y - 0.03, 0.44, 2.6, C["black"], "lit", grime=0)
                 b.lamp(cx, y - 0.9, 1.4, "ffb060", 4.0, 1.2)
         else:
-            k = cw.TEXEL_M / 2 * depth_scale(y - 0.03)
-            for dx in (-0.72, 0.72):
-                panel(b, "train_window", cx + dx, 1.3, y - 0.03, 52 * k)
+            panel(b, "train_window", cx, 1.3, y - 0.03, cw.piece_size("train_window")[0] * k)
     b.box(x1, x1 + 0.12, y, y + 2.6, 0.5, z - 0.3, C["steel_dk"], "tex_metal")
     b.box(x1 + 0.12, x1 + 0.16, y + 0.4, y + 0.8, 0.9, 1.1, hexcol("ff4a3a"), "neon")
 

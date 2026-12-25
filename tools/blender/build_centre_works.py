@@ -11,11 +11,11 @@ The faces and the units on hooks are sprites (People in the scene). This only
 makes what they hang from and stand on.
 """
 import os
-import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
+import mission_props as mp  # noqa: E402
 from build_cinder_ward import C, X, Z, hexcol  # noqa: E402
 from build_city_centre import (BLUE, CARD, CLEAN, CLINIC, CYAN, DUSK, FOOTING, GOLD, PALE, PINK, SHADE, VIOLET, WARM, WHITE,  # noqa: E402
                                ceiling_lights, door, door_x, floor, ledge, load_layout, place, save)
@@ -25,8 +25,9 @@ TOP = 7.0
 WORKS, YEAR = Z(1400), Z(2800)
 RED = "ff4a5c"
 STEEL = (0.30, 0.31, 0.36)
-WOOD = (0.42, 0.27, 0.19)
 PANEL = (0.33, 0.36, 0.42)
+NAVY = (0.4, 0.4, 0.45)
+PALE_CARD = (0.7, 0.7, 0.74)  # white things: the lamps in here are strong
 
 
 class Num(float):
@@ -43,23 +44,19 @@ class WorksBuilder(cw.Builder):
 
 
 def lift(b, x, z, y=3.2):
-    """The goods lift: a steel cage with a lit ceiling and a strip of floor numbers."""
-    b.box(x - 1.5, x + 1.5, y + 0.9, y + 1.0, z, z + 3.4, (0.16, 0.18, 0.24), "tex_ward_panel")
-    b.box(x - 1.2, x + 1.2, y + 0.1, y + 0.9, z + 0.02, z + 0.06, STEEL, "tex_metal")
-    b.box(x - 1.1, x + 1.1, y + 0.2, y + 0.8, z + 3.0, z + 3.06, hexcol(WHITE), "neon")
-    for sx in (x - 1.5, x + 1.2):
-        b.box(sx, sx + 0.3, y - 0.1, y + 1.0, z, z + 3.4, PALE, "tex_pale_stone")
-    b.box(x - 1.5, x + 1.5, y - 0.1, y + 1.0, z + 3.1, z + 3.6, PALE, "tex_pale_stone")
-    for i in range(5):
-        b.box(x - 0.6 + i * 0.26, x - 0.46 + i * 0.26, y - 0.14, y - 0.1, z + 3.28, z + 3.42, hexcol(GOLD if i == 1 else "38404e"), "neon" if i == 1 else "lit")
+    """The goods lift: steel doors, and a strip of floor lights."""
+    mp.prop(b, "works_lift", x, z, y, col=PALE_CARD)
     b.lamp(x, y - 0.8, z + 2.2, WHITE, 4.5, 1.1)
 
 
-def shell(b, x0, x1, z, wall, tex, dado=None, y=BACK):
-    b.box(x0, x1, y, y + 0.3, z, z + TOP, wall, tex)
+def shell(b, x0, x1, z, name, col, high=None, dado=None, y=BACK):
+    """A back wall in one of the painted walls. dado: another one for the lowest metre."""
+    b.box(x0, x1, y, y + 0.3, z, z + TOP, SHADE, "tex_ward_panel")
+    low = 1.1 if dado else 0.0
+    mp.wall(b, name, x0, x1, z + low, z + TOP, y - 0.01, high=high, col=col)
     if dado:
-        b.box(x0, x1, y - 0.06, y, z, z + 1.1, dado, "tex_pale_stone")
-        b.box(x0, x1, y - 0.1, y - 0.04, z + 1.1, z + 1.18, CLEAN, "tex_pale_stone")
+        mp.wall(b, dado, x0, x1, z, z + low, y - 0.05, high=low, col=col)
+        b.box(x0, x1, y - 0.1, y - 0.04, z + low, z + low + 0.08, (0.3, 0.2, 0.14), "tex_planks")
 
 
 def solid(b, s):
@@ -71,9 +68,9 @@ def solid(b, s):
     elif k == "shop_floor":
         floor(b, x0, x1, z0, z1, "marble", "pale_stone", BACK + 0.2, GOLD)
     elif k == "works_floor":
-        floor(b, x0, x1, z0, z1, "clinic_floor", "clinic_tile", BACK + 0.2, CYAN)
+        floor(b, x0, x1, z0, z1, "works_floor", "clinic_tile", BACK + 0.2, CYAN)
     elif k == "paint_floor":
-        floor(b, x0, x1, z0, z1, "planks", "planks_dark", BACK + 0.2, WARM)
+        floor(b, x0, x1, z0, z1, "paint_boards", "planks_dark", BACK + 0.2, WARM)
     elif k == "ceiling":
         b.box(x0, x1, -0.62, BACK + 0.4, z0, z1, SHADE, "tex_ward_panel")
     elif k == "press":  # shuts on a shoulder, a shin, a hand
@@ -90,30 +87,9 @@ def solid(b, s):
         raise SystemExit(f"no look for a '{k}' block")
 
 
-def bench(b, x0, x1, z, y, h=1.0, top=WOOD, tex="tex_planks"):
-    b.box(x0, x1, y - 0.45, y + 0.45, z + h - 0.08, z + h, top, tex)
-    for x in (x0 + 0.08, x1 - 0.2):
-        b.box(x, x + 0.12, y - 0.36, y - 0.24, z, z + h - 0.08, SHADE, "tex_metal")
-        b.box(x, x + 0.12, y + 0.24, y + 0.36, z, z + h - 0.08, SHADE, "tex_metal")
-
-
-def stand(b, x, z, y, h=1.0):
-    """What an unfinished head sits on."""
-    b.cyl((x, y, z + 0.04), 0.2, 0.06, "z", STEEL, 10)
-    b.cyl((x, y, z + h / 2), 0.035, h, "z", CLEAN, 8)
-
-
-def paint_pots(b, x, z, y, seed):
-    r = random.Random(seed)
-    for i in range(7):
-        px = x + i * 0.15
-        b.cyl((px, y, z + 0.08), 0.055, 0.16, "z", CLEAN, 8)
-        b.cyl((px, y, z + 0.165), 0.045, 0.012, "z", hexcol(r.choice(("4aa8e0", "e0a07a", "3a5a8a", "c86a5a", "f0dcc8", "4a3428"))), 8)
-
-
 def shop(b, layout):
     w = X(800)
-    shell(b, 0.0, w, 0.0, (0.46, 0.45, 0.50), "tex_marble", (0.36, 0.34, 0.40))
+    shell(b, 0.0, w, 0.0, "shop_panel", (0.36, 0.35, 0.36), high=5.0)
     b.box(4.4, 15.4, 1.3, 3.0, 0.0, 0.34, CLEAN, "tex_pale_stone")  # the display plinth
     b.box(4.36, 15.44, 1.26, 1.3, 0.12, 0.2, hexcol(GOLD), "neon")
     for x in (6.25, 10.5, 14.0):
@@ -122,6 +98,8 @@ def shop(b, layout):
         b.lamp(x, 0.4, 3.2, WHITE, 4.5, 1.2)
         b.box(x - 0.35, x + 0.35, 1.2, 1.26, 0.36, 0.56, hexcol("f4f0e4"))  # a price, turned away
     b.box(4.0, 16.0, BACK - 0.2, BACK - 0.06, 5.0, 5.16, hexcol(GOLD), "neon")
+    mp.prop(b, "shop_sign", 8.4, 2.4, BACK - 0.16)
+    mp.prop(b, "shop_plinth", 12.3, 0.34, 2.2, scale=0.9, col=PALE_CARD)  # and one stand with nothing on it yet
     place(b, "planter", 2.2, 0.0, 2.4, col=CARD)
     place(b, "planter", 19.4, 0.0, 2.4, col=CARD)
     ceiling_lights(b, 0.0, w, TOP, 0.8, 5.0, WARM, 0.9)
@@ -131,7 +109,7 @@ def shop(b, layout):
 
 
 def casting(b, z):
-    shell(b, 0.0, 37.5, z, CLINIC, "tex_clinic_tile", PANEL)
+    shell(b, 0.0, 37.5, z, "works_wall", NAVY)
     # The line: a belt of faces along the back, going nowhere tonight.
     b.box(7.4, 36.0, 2.3, 3.3, z + 0.86, z + 1.02, STEEL, "tex_metal")
     b.box(7.4, 36.0, 2.26, 2.3, z + 0.9, z + 0.96, hexcol(CYAN), "neon")
@@ -141,26 +119,20 @@ def casting(b, z):
         x += 3.4
     for i in range(13):
         b.cyl((X(330 + i * 88), 2.7, z + 1.07), 0.16, 0.1, "z", CLEAN, 10)
-    for i in range(9):  # moulds on the wall: two halves of a person each
-        cx = 9.2 + i * 3.1
-        for sx in (-0.5, 0.5):
-            b.box(cx + sx - 0.42, cx + sx + 0.42, BACK - 0.22, BACK - 0.06, z + 2.1, z + 4.6, (0.24, 0.25, 0.30), "tex_metal")
-            b.box(cx + sx - 0.12, cx + sx + 0.12, BACK - 0.25, BACK - 0.22, z + 4.0, z + 4.36, SHADE)
-            b.box(cx + sx - 0.22, cx + sx + 0.22, BACK - 0.25, BACK - 0.22, z + 2.9, z + 3.94, SHADE)
-            for lx in (-0.13, 0.13):
-                b.box(cx + sx + lx - 0.08, cx + sx + lx + 0.08, BACK - 0.25, BACK - 0.22, z + 2.2, z + 2.86, SHADE)
+    # moulds on the wall, for hands
+    b.box(8.0, 36.2, BACK - 0.16, BACK - 0.02, z + 1.9, z + 4.6, STEEL, "tex_metal")
+    mp.wall(b, "casting_wall", 8.1, 36.1, z + 2.0, z + 4.5, BACK - 0.18, high=2.5, col=(0.34, 0.34, 0.38))
     for x in (12.0, 20.0, 30.0):  # arms over the line, stopped halfway
         b.box(x - 0.12, x + 0.12, 2.6, 2.84, z + 3.4, z + TOP, STEEL, "tex_metal")
         b.box(x - 0.9, x + 0.12, 2.64, 2.8, z + 3.3, z + 3.46, CLEAN, "tex_pale_stone")
         b.box(x - 0.92, x - 0.76, 2.64, 2.8, z + 2.6, z + 3.4, STEEL, "tex_metal")
         b.box(x - 0.9, x - 0.78, 2.66, 2.78, z + 2.52, z + 2.6, hexcol(RED), "neon")
-    # A tray of left hands.
-    b.box(5.0, 7.0, 1.5, 2.2, z, z + 0.8, PANEL, "tex_ward_panel")
-    for i in range(10):
-        hx, hy = 5.2 + (i % 5) * 0.36, 1.66 + (i // 5) * 0.32
-        b.taper(hx, hy, z + 0.8, z + 0.98, 0.06, 0.03, 0.08, 0.03, CLEAN)
-        for f in range(4):
-            b.box(hx - 0.075 + f * 0.04, hx - 0.047 + f * 0.04, hy - 0.014, hy + 0.014, z + 0.98, z + 1.12, CLEAN)
+    # Hands, sorted by size. A head, waiting for a face.
+    mp.prop(b, "works_hands", 5.4, z, 2.0, col=PALE_CARD)
+    mp.prop(b, "works_head", 7.6, z + 1.02, 2.5, col=PALE_CARD)
+    for x in (16.2, 26.0):
+        mp.prop(b, "works_press", x, z, 2.2, col=PALE_CARD)
+    mp.prop(b, "works_crate", 35.4, z, 2.1, col=PALE_CARD)
     for i, x in enumerate((3.0, 9.0, 15.0, 21.0, 27.0, 33.0)):
         b.lamp(x, 0.2, z + 3.0, (WHITE, CYAN)[i % 2], 6.5, 1.1)
     ceiling_lights(b, 0.0, 37.5, z + TOP, 0.8, 6.0, WHITE, 0.6)
@@ -169,13 +141,15 @@ def casting(b, z):
 def hooks(b, z):
     """One to Eight, and one hook more."""
     x0, x1 = 37.5, 53.6
-    shell(b, x0, x1, z, SHADE, "tex_ward_panel")
+    shell(b, x0, x1, z, "works_wall", (0.3, 0.3, 0.34))
     b.box(x0, x0 + 0.4, 0.8, BACK, z, z + TOP, PANEL, "tex_ward_panel")
-    b.box(38.6, 53.0, 1.6, 1.76, z + 3.6, z + 3.74, STEEL, "tex_metal")
+    top = z + 3.76
+    h = mp.size("works_rail", mp.depth_scale(1.68))[1]
+    mp.rail(b, "works_rail", 38.6, 53.0, top - h, 1.68, col=PALE_CARD)
     for i in range(9):
         x = X(1570 + i * 60)
-        b.box(x - 0.03, x + 0.03, 1.66, 1.72, z + 2.7 if i < 8 else z + 2.5, z + 3.6, STEEL, "tex_metal")
-        b.box(x - 0.03, x + 0.13, 1.66, 1.72, z + 2.7 if i < 8 else z + 2.5, z + 2.76 if i < 8 else z + 2.56, STEEL)
+        drop = mp.size("works_hook_one", mp.depth_scale(1.6))[1]
+        mp.prop(b, "works_hook_one", x, top - drop, 1.6, col=PALE_CARD)
         b.box(x - 0.22, x + 0.22, 1.5, 1.53, z + 3.84, z + 4.12, hexcol("d8d4c4" if i < 8 else "7a7a80"))
         for k in range(min(i + 1, 5)):  # tally marks
             b.box(x - 0.16 + k * 0.07, x - 0.13 + k * 0.07, 1.48, 1.5, z + 3.89, z + 4.07, C["black"])
@@ -186,7 +160,7 @@ def hooks(b, z):
 
 def school(b, z):
     x0, x1 = 53.6, 72.2
-    shell(b, x0, x1, z, (0.34, 0.36, 0.44), "tex_clinic_tile", PANEL)
+    shell(b, x0, x1, z, "works_wall", NAVY)
     b.box(x0, x0 + 0.4, 0.8, BACK, z, z + TOP, PANEL, "tex_ward_panel")
     # The board: a house, five people, one of them circled.
     b.box(58.0, 68.0, BACK - 0.2, BACK - 0.06, z + 1.7, z + 5.3, CLEAN, "tex_pale_stone")
@@ -216,65 +190,40 @@ def school(b, z):
 
 def paint_room(b, x0, x1, z, warm):
     """Edda's room. warm: how it was in the first year."""
-    shell(b, x0, x1, z, (0.40, 0.33, 0.30) if warm else (0.33, 0.32, 0.36), "tex_plaster_old", WOOD if warm else (0.30, 0.22, 0.19))
+    shell(b, x0, x1, z, "paint_plain", (0.24, 0.23, 0.22) if warm else (0.22, 0.21, 0.24), dado="paint_dado")
     mid = (x0 + x1) / 2
-    for cx in (mid - 2.5, mid + 2.5):  # shelves of paint
-        for h in (1.9, 2.6, 3.3):
-            b.box(cx - 1.4, cx + 1.4, BACK - 0.5, BACK - 0.06, z + h - 0.05, z + h, WOOD, "tex_planks_dark")
-            paint_pots(b, cx - 1.2, z + h, BACK - 0.3, int(cx * 7 + h * 10))
-            paint_pots(b, cx + 0.1, z + h, BACK - 0.3, int(cx * 5 + h * 9))
+    for x in (mid - 6.6, mid + 6.4):  # where Edda tried colours out
+        mp.prop(b, "paint_wall", x, z + 1.5, BACK - 0.03, scale=0.62, mode="tex", col=(0.24, 0.23, 0.22) if warm else (0.22, 0.21, 0.24))
+    c = 0.62 if warm else 0.55
+    for cx in (mid - 3.8, mid + 3.8):
+        mp.prop(b, "paint_shelf", cx, z + 1.7, BACK - 0.1, col=(c, c, c))
 
 
-def edda_bench(b, x0, x1, z, y, photo, lit):
-    bench(b, x0, x1, z, y)
-    paint_pots(b, x0 + 0.2, z + 1.0, y - 0.3, 5)
-    b.box(photo - 0.3, photo + 0.3, BACK - 0.12, BACK - 0.06, z + 2.0, z + 2.8, hexcol("f0e6d2"))  # the photograph
-    b.box(photo - 0.22, photo + 0.22, BACK - 0.14, BACK - 0.12, z + 2.14, z + 2.72, hexcol("8ab4cc"))
-    b.box(photo - 0.1, photo + 0.1, BACK - 0.16, BACK - 0.14, z + 2.34, z + 2.6, hexcol("e8c0a0"))
-    b.box(photo - 0.13, photo + 0.13, BACK - 0.17, BACK - 0.14, z + 2.54, z + 2.66, hexcol("2a3a5a"))
-    b.box(photo - 0.16, photo + 0.16, BACK - 0.16, BACK - 0.14, z + 2.14, z + 2.32, hexcol("d8a03c"))
-    # the horrible lamp
-    lx = x1 - 0.3
-    b.cyl((lx, y, z + 1.03), 0.16, 0.06, "z", hexcol("5a7a3a"), 10)
-    b.box(lx - 0.02, lx + 0.02, y - 0.02, y + 0.02, z + 1.0, z + 1.7, hexcol("5a7a3a"))
-    b.taper(lx - 0.1, y, z + 1.6, z + 1.86, 0.2, 0.2, 0.09, 0.09, hexcol("8aa04a"))
-    b.box(lx - 0.22, lx + 0.02, y - 0.12, y + 0.12, z + 1.57, z + 1.6, hexcol(WARM), "neon")
-    b.lamp(lx - 0.3, y - 0.9, z + 1.6, WARM, 5.0, 1.7 if lit else 1.2)
-    # the kettle
-    b.taper(x0 + 1.6, y, z + 1.0, z + 1.22, 0.14, 0.12, 0.09, 0.08, hexcol("b04a3a"))
-    b.box(x0 + 1.5, x0 + 1.7, y - 0.02, y + 0.02, z + 1.3, z + 1.33, C["black"])
+def edda_bench(b, x0, z, y, photo, lit, bare):
+    """Her bench: bare lengths of it from x0, and the end she works at."""
+    w = mp.size("paint_bench_bare", mp.depth_scale(y))[0]
+    for i in range(bare):
+        mp.prop(b, "paint_bench_bare", x0 + (i + 0.5) * w, z, y, flip=i % 2 == 1, col=PALE_CARD)
+    x = x0 + (bare + 0.5) * w
+    mp.prop(b, "paint_bench", x, z, y - 0.02, col=(0.62, 0.6, 0.6))
+    mp.prop(b, "paint_photo", photo, z + 2.0, BACK - 0.12)
+    b.lamp(x + 0.4, y - 0.9, z + 1.6, WARM, 5.0, 1.7 if lit else 1.2)
 
 
 def records(b, z):
     x0, x1 = 88.6, 125.0
-    shell(b, x0, x1, z, (0.20, 0.21, 0.28), "tex_ward_panel")
-    r = random.Random(412)
+    shell(b, x0, x1, z, "works_wall", (0.3, 0.3, 0.34))
     y = BACK - 0.7
-    x = x0 + 1.6
-    while x < x1 - 1.6:  # drawers from floor to ceiling, one light on each
-        b.box(x, x + 1.9, y, BACK, z, z + 5.4, PANEL, "tex_metal")
-        for row in range(9):
-            for col in range(2):
-                dx = x + 0.08 + col * 0.92
-                dz = z + 0.14 + row * 0.58
-                b.box(dx, dx + 0.84, y - 0.05, y, dz, dz + 0.5, (0.36, 0.38, 0.45), "tex_pale_stone")
-                b.box(dx + 0.3, dx + 0.54, y - 0.09, y - 0.05, dz + 0.3, dz + 0.34, STEEL)
-                b.box(dx + 0.06, dx + 0.12, y - 0.07, y - 0.05, dz + 0.38, dz + 0.44, hexcol(RED if r.random() < 0.8 else CYAN), "neon")
-        x += 2.0
+    b.box(x0 + 1.6, x1 - 1.6, y, BACK, z, z + 6.0, PANEL, "tex_metal")
+    mp.wall(b, "records_wall", x0 + 1.6, x1 - 1.6, z, z + 6.0, y - 0.02, high=2.4, col=(0.34, 0.34, 0.4))  # drawers, one light on each
     # the desk Ten works at
-    b.box(103.4, 106.2, 1.9, 2.8, z, z + 0.95, (0.26, 0.28, 0.34), "tex_ward_panel")
-    b.box(103.3, 106.3, 1.8, 2.9, z + 0.95, z + 1.02, CLEAN, "tex_pale_stone")
-    for i in range(3):
-        b.box(103.5 + i * 0.94, 104.3 + i * 0.94, 2.5, 2.54, z + 1.3, z + 2.0, (0.30, 0.05, 0.08), "neon")
-        for k in range(4):
-            b.box(103.6 + i * 0.94, 104.1 + i * 0.94, 2.47, 2.5, z + 1.4 + k * 0.14, z + 1.44 + k * 0.14, hexcol(RED), "neon")
+    mp.prop(b, "works_console", 104.8, z, 2.0)
     for i, x in enumerate(range(91, 124, 5)):
         b.lamp(x, 0.6, z + 3.0, (RED, VIOLET, WHITE)[i % 3], 6.4, 1.15)
     ceiling_lights(b, x0, x1, z + TOP, 0.8, 7.0, WHITE, 0.6)
     # drawer nine, a little open
     dx = X(4720)
-    b.box(dx - 0.42, dx + 0.42, y - 0.5, y - 0.05, z + 0.72, z + 1.2, CLEAN, "tex_pale_stone")
-    b.box(dx - 0.36, dx + 0.36, y - 0.46, y - 0.08, z + 1.2, z + 1.22, hexcol("8fe8ff"), "neon")
+    mp.prop(b, "works_drawer", dx, z, y - 0.5, col=PALE_CARD)
     b.lamp(dx, y - 1.2, z + 1.5, CYAN, 4.4, 1.5)
 
 
@@ -287,8 +236,8 @@ def works(b, layout):
     b.box(x0, x0 + 0.4, 0.8, BACK, z, z + TOP, PANEL, "tex_ward_panel")
     b.box(x1 - 0.4, x1, 0.8, BACK, z, z + TOP, PANEL, "tex_ward_panel")
     paint_room(b, x0, x1, z, False)
-    edda_bench(b, 79.9, 86.6, z, 1.5, 80.4, False)
-    b.box(75.6, 77.4, 1.6, 2.2, z, z + 0.8, WOOD, "tex_planks")  # her side table, with the letter
+    edda_bench(b, 79.8, z, 1.5, 80.4, False, 2)
+    b.box(75.6, 77.4, 1.6, 2.2, z, z + 0.8, (0.42, 0.27, 0.19), "tex_planks")  # her side table, with the letter
     b.lamp(76.0, 0.4, z + 2.4, WARM, 4.6, 0.9)
     b.lamp(81.4, -0.6, z + 2.4, WARM, 5.0, 1.0)
     records(b, z)
@@ -299,12 +248,10 @@ def works(b, layout):
 def first_year(b):
     z = YEAR
     paint_room(b, 0.0, 20.0, z, True)
-    edda_bench(b, 12.6, 17.4, z, 2.3, 10.0, True)
+    edda_bench(b, 12.4, z, 2.3, 10.0, True, 1)
     # the stool Nine sat on
-    b.cyl((X(490), 0.4, z + 0.02), 0.3, 0.04, "z", WOOD, 10)
-    b.box(8.0, 11.2, BACK - 0.12, BACK - 0.06, z + 3.9, z + 5.6, (0.95, 0.78, 0.55), "neon")  # a high window, early
-    for x in (8.0, 9.55, 11.1):
-        b.box(x, x + 0.1, BACK - 0.2, BACK - 0.06, z + 3.8, z + 5.7, CLEAN, "tex_pale_stone")
+    b.cyl((X(490), 0.4, z + 0.02), 0.3, 0.04, "z", (0.42, 0.27, 0.19), 10)
+    mp.prop(b, "paint_window", 9.6, z + 3.9, BACK - 0.12, mode="glow", col=(0.85, 0.8, 0.72))  # early
     for x in (4.0, 10.0, 15.5):
         b.lamp(x, 0.2, z + 2.8, "ffd8a8", 7.0, 1.4)
     door(b, "door_service", 2.0, z, BACK - 0.12, WARM)
@@ -312,6 +259,7 @@ def first_year(b):
 
 def main():
     layout = load_layout("centre_works")
+    mp.load()
     cw.clear_scene()
     b = WorksBuilder("works")
     for s in layout["solids"]:
