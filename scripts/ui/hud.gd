@@ -229,7 +229,8 @@ func _draw() -> void:
 	if face == null:
 		face = _piece(FACE_DIR + "%s_normal.png" % lead.id)
 	if face:
-		draw_texture(face, PLATE_POS + PORTRAIT.position + (PORTRAIT.size - face.get_size()) / 2.0)
+		# Faces are painted three times this size so they stay sharp in a big window.
+		draw_texture_rect(face, Rect2(PLATE_POS + PORTRAIT.position, PORTRAIT.size).grow(-1.0), false)
 	# Health: the grey fill strip, tinted in the hero's colour and cropped to the amount left.
 	_draw_fill(_piece(UI_DIR + "hp_fill.png"), HP_TROUGH, hp_frac, lead.accent)
 	# XP toward the next level (a thin gold line).
@@ -280,7 +281,7 @@ func _draw_bench() -> void:
 		var frame := _piece(UI_DIR + ("bench_frame_down.png" if down else "bench_frame.png"))
 		if frame:
 			draw_texture(frame, Vector2(x, 116))
-		var portrait := _piece(FACE_DIR + "%s_%s.png" % [h.id, "down" if down else "normal"])
+		var portrait := _piece(FACE_DIR + "%s_%s_bench.png" % [h.id, "down" if down else "normal"])
 		if portrait:
 			draw_texture_rect(portrait, Rect2(x + 3, 118, 13, 14), false, Color(1, 1, 1, 0.5 if down else 1.0))
 		x += 21.0

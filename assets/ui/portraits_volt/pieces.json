@@ -1,0 +1,34 @@
+{
+ "volt_neutral": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_determined": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_angry": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_amused": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_surprised": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_pained": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_soft": {
+  "w": 99,
+  "h": 128
+ },
+ "volt_flustered": {
+  "w": 99,
+  "h": 128
+ }
+}

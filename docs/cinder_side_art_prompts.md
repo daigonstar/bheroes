@@ -4,7 +4,7 @@ What Lantern Row, the old dojo, Laundry Court, Market Row and the Line 3 siding 
 
 | What | Kind | Stand-in today |
 |---|---|---|
-| Ignis, three years ago | 1 sheet, 32 frames | Lodestone `ignis.png` |
+| Ignis, three years ago | 1 sheet, 32 frames | `references/characters/ignis.png` and Ignis's new sheet 1 |
 | Takeda | 1 sheet, 10 frames | Lodestone `takeda.png` |
 | Eight textures and signs | 1 sheet each | painted, cut by `tools/slice_alleys.py` |
 | Three music tracks | Suno or Google | silence, or the street's track |
@@ -39,23 +39,7 @@ BACKGROUND AND TECHNICAL RULES:
 
 ### Ignis (`art_source/heroes/ignis/ignis_00_memory.png`)
 
-Attach: `references/lodestone-beacon/games/sprites/ignis.png`.
-
-```text
-CHARACTER: Ignis three years ago, a dojo student in his early twenties. Broad, quick and restless, with wild flame-red hair and an open grin. Rust-red sleeveless training jacket hanging open, charcoal training trousers, taped forearms and fists, bare feet. He fights with his hands and his strikes trail fire. No scars, no armour, no cybernetics yet. Accent colour: orange fire on the fists only.
-
-EXACT LAYOUT: 6 HORIZONTAL ROWS (32 sprites), left to right:
-Row 1 - idle, looping (6): loose boxing stance, bouncing on his toes, impatient.
-Row 2 - light (6): a fast straight punch with a short lick of flame, fist back at his chin by the last frame.
-Row 3 - heavy (8): a big sweeping hook that drags an arc of fire behind it, over-committed, then a grinning recovery.
-Row 4 - block, looping (4): forearms crossed in front of his face, braced.
-Row 5 - hurt (4): thrown back, one arm up against heat and falling ash.
-Row 6 - crossed, looping (4): standing at ease with his arms folded, breathing, looking up, proud and trying to hide it.
-```
-
-`python3 tools/pack_hero_sheets.py art_source/heroes/ignis/manifest.json`
-
-This sheet is for the memory only. When Ignis fights beside the crew he needs the full move set, and his own chapter may change how he looks by then.
+The prompt is sheet 6 in [ignis_sprite_prompts.md](ignis_sprite_prompts.md), so that Ignis looks the same everywhere. Then run `python3 tools/pack_hero_sheets.py art_source/heroes/ignis/manifest.json`.
 
 ### Takeda (`art_source/npcs/takeda/takeda.png`)
 

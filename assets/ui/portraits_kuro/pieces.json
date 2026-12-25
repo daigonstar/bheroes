@@ -1,0 +1,34 @@
+{
+ "kuro_neutral": {
+  "w": 117,
+  "h": 128
+ },
+ "kuro_determined": {
+  "w": 117,
+  "h": 128
+ },
+ "kuro_angry": {
+  "w": 117,
+  "h": 128
+ },
+ "kuro_amused": {
+  "w": 118,
+  "h": 128
+ },
+ "kuro_surprised": {
+  "w": 117,
+  "h": 128
+ },
+ "kuro_pained": {
+  "w": 117,
+  "h": 128
+ },
+ "kuro_soft": {
+  "w": 117,
+  "h": 128
+ },
+ "kuro_flustered": {
+  "w": 117,
+  "h": 128
+ }
+}

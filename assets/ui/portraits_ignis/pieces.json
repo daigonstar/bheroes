@@ -1,0 +1,34 @@
+{
+ "ignis_neutral": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_determined": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_angry": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_amused": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_surprised": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_pained": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_soft": {
+  "w": 95,
+  "h": 128
+ },
+ "ignis_flustered": {
+  "w": 95,
+  "h": 128
+ }
+}

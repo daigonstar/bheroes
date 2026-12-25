@@ -187,7 +187,7 @@ func item_icon(item: EquipmentData, rect: Rect2) -> void:
 
 func face(hero: HeroData, rect: Rect2, faded := false) -> void:
 	var down := Party.get_hp(hero.id) <= 0
-	var art := picture(FACE_DIR + "%s_%s.png" % [hero.id, "down" if down else "normal"])
+	var art := picture(FACE_DIR + "%s_%s_menu.png" % [hero.id, "down" if down else "normal"])
 	if art:
 		draw_texture_rect(art, rect, false, Color(1, 1, 1, 0.45 if faded else 1.0))
 	else:

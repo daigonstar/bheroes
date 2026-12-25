@@ -26,6 +26,8 @@ pieces are written to assets/ui/portraits_<hero>/<hero>_<mood>.png and the
 calm one is also cropped square into assets/ui/portraits_talk/<hero>.png,
 which the dialogue box picks up. <hero> is the speaker's name in the dialogue,
 in small letters with _ for spaces and no dots (MR. OKABE is mr_okabe).
+Everyone in HUD_FACES also gets the little health bar faces in
+assets/ui/portraits_hud: normal, hurt, down and super.
 
 Ward people share sheets (portraits_cast_<n>.png): four people, calm along the
 top and a second mood along the bottom. PORTRAIT_CASTS says who is on which.
@@ -66,12 +68,6 @@ SHEETS = {
             ("save_terminal_1", 0.15), ("save_terminal_2", 0.15), ("save_terminal_3", 0.15), ("save_terminal_4", 0.15),
             ("save_spin_1", 0.12), ("save_spin_2", 0.12), ("save_spin_3", 0.12), ("save_spin_4", 0.12),
         ],
-    },
-    "portraits_hud": {
-        "dilate": 9,
-        "rows": [4, 4, 4],
-        "names": [(f"{h}_{m}", 32 / 530) for h in ("renji", "sakura", "ignis")
-                  for m in ("normal", "hurt", "down", "super")],
     },
     "ui_icons": {
         "dilate": 9,
@@ -319,13 +315,83 @@ def portrait_spec(hero):
     return {"dilate": 9, "rows": [4, 4], "names": [(f"{hero}_{m}", ("h", 128)) for m in moods]}
 
 
-def slice_portrait_talk(sheet, who):
-    """The calm bust, cropped square from the top, for the dialogue box."""
-    src = os.path.join(OUT, f"portraits_{sheet}", f"{who}_neutral.png")
-    img = Image.open(src)
-    side = min(img.width, img.height)
+# Heroes with faces beside the health bar. "head" is the square around the head on
+# their portrait: left, top and size, as parts of the portrait's width. "talk" is the
+# same for the dialogue box (left out: the whole width). "accent" lights the super face.
+HUD_FACES = {
+    "renji": {"head": (0.17, 0.02, 0.72), "accent": "ff8426"},
+    "sakura": {"head": (0.06, 0.09, 0.80), "accent": "ff7eb6"},
+    "volt": {"head": (0.11, 0.10, 0.78), "accent": "38dbff"},
+    "kuro": {"head": (0.23, 0.04, 0.62), "accent": "f5405e"},
+    "ignis": {"head": (0.21, 0.04, 0.64), "accent": "ff5a1e", "talk": (0.12, 0.0, 0.80)},
+}
+# Which painted mood each health bar face comes from.
+HUD_MOODS = {"normal": "neutral", "hurt": "pained", "down": "pained", "super": "angry"}
+# The window shows three real pixels per game pixel at 1080p, so faces are made three
+# times the size they are drawn at.
+SHARP = 3
+TALK_SIZE = 34 * SHARP  # the dialogue box
+HUD_SIZES = {"": (31, 31), "_menu": (22, 22), "_bench": (13, 14)}  # health bar, gear page, resting hero
+
+
+def portrait_busts(sheet, names):
+    """The painted portraits at full size, without the stray specks around them."""
+    img = load_sheet(os.path.join(SRC, f"portraits_{sheet}.png"))
+    solid = np.array(img)[..., 3] > 128
+    boxes = sorted(components(np.array(img)[..., 3], 9), key=lambda o: o[0].start + o[0].stop)
+    boxes = [o for i in (0, 4) for o in sorted(boxes[i:i + 4], key=lambda o: o[1].start)]
+    busts = {}
+    for name, o in zip(names, boxes):
+        rows = np.nonzero(solid[o].mean(axis=1) > 0.5)[0]
+        cols = np.nonzero(solid[o].mean(axis=0) > 0.5)[0]
+        x, y = o[1].start, o[0].start
+        # Two pixels in, so the soft edge of the rectangle is left out.
+        busts[name] = img.crop((x + cols[0] + 2, y + rows[0] + 2, x + cols[-1] - 1, y + rows[-1] - 1)).convert("RGB")
+    return busts
+
+
+def square(bust, part):
+    x, y, side = (round(v * bust.width) for v in part)
+    side = min(side, bust.width - x, bust.height - y)
+    return bust.crop((x, y, x + side, y + side))
+
+
+def light_up(face, accent):
+    """The super face: the dark backdrop glows in the hero's colour around the head."""
+    a = np.array(face).astype(np.float32)
+    dark = np.abs(a - a[4, 4]).max(axis=2) < 14
+    labels, _ = ndi.label(dark)
+    edge = np.concatenate([labels[0], labels[: a.shape[0] // 2, 0], labels[: a.shape[0] // 2, -1]])
+    back = np.isin(labels, np.unique(edge[edge > 0]))
+    glow = np.exp(-ndi.distance_transform_edt(back) / (face.width * 0.09)) * 0.85 + 0.1
+    colour = np.array([int(accent[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
+    lit = a + (colour - a) * glow[..., None]
+    a = np.where(back[..., None], lit, np.clip(a * 1.08, 0, 255))
+    return Image.fromarray(a.astype(np.uint8))
+
+
+def slice_portrait_faces(who, busts):
+    """The calm bust, cropped square for the dialogue box, and the health bar faces."""
+    look = HUD_FACES.get(who, {})
     os.makedirs(os.path.join(OUT, "portraits_talk"), exist_ok=True)
-    img.crop((0, 0, side, side)).save(os.path.join(OUT, "portraits_talk", who + ".png"))
+    talk = square(busts[f"{who}_neutral"], look.get("talk", (0, 0, 1)))
+    talk.resize((TALK_SIZE, TALK_SIZE), Image.BOX).save(os.path.join(OUT, "portraits_talk", who + ".png"))
+    if not look:
+        return
+    os.makedirs(os.path.join(OUT, "portraits_hud"), exist_ok=True)
+    for mood, painted in HUD_MOODS.items():
+        face = square(busts[f"{who}_{painted}"], look["head"])
+        if mood == "super":
+            face = light_up(face, look["accent"])
+        elif mood == "down":
+            grey = np.array(face.convert("L")).astype(np.float32)[..., None]
+            face = Image.fromarray((grey * np.array([0.52, 0.56, 0.66])).astype(np.uint8))
+        for ending, (w, h) in HUD_SIZES.items():
+            if ending and mood not in ("normal", "down"):
+                continue
+            cut = round(face.width * (1 - w / h) / 2)
+            piece = face.crop((cut, 0, face.width - cut, face.height)).resize((w * SHARP, h * SHARP), Image.BOX)
+            piece.save(os.path.join(OUT, "portraits_hud", f"{who}_{mood}{ending}.png"))
 
 
 if __name__ == "__main__":
@@ -340,9 +406,11 @@ if __name__ == "__main__":
             slice_sheet(s, SHEETS[s])
         elif s.startswith("portraits_"):
             hero = s[len("portraits_"):]
-            slice_sheet(s, portrait_spec(hero))
+            spec = portrait_spec(hero)
+            slice_sheet(s, spec)
+            busts = portrait_busts(hero, [n for n, _ in spec["names"]])
             for who in PORTRAIT_CASTS.get(hero, (hero,)):
-                slice_portrait_talk(hero, who)
+                slice_portrait_faces(who, busts)
         else:
             raise SystemExit(f"unknown sheet {s}")
     build_number_strips()

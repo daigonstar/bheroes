@@ -1,10 +1,10 @@
 # Dock 19 art prompts (Nano Banana 3)
 
-What Dock 19 still needs from you. The stage is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. **Ignis is done and in the game**; his prompts stay here in case you want to redraw a sheet.
+What Dock 19 still needs from you. The stage is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. Ignis's prompts have moved to [ignis_sprite_prompts.md](ignis_sprite_prompts.md).
 
 | Character | id | Height | Sheets | Frames | Stand-in today |
 |---|---|---|---|---|---|
-| Ignis, the rival (boss) | `ignis_rival` | 72 px | 4 | 96 | none, his own art is in |
+| Ignis, the rival (boss) | `ignis_rival` | 72 px | 6 | 152 | being redone, see [ignis_sprite_prompts.md](ignis_sprite_prompts.md) |
 | Syndicate burner | `burner` | 72 px | 2 | 38 | `stage2_magma_trooper.png` |
 | Cargo loader | `loader_mech` | 116 px | 2 | 45 | `stage1_boss_enforcer.png` |
 
@@ -44,50 +44,9 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## Ignis, the rival (boss) (`ignis_rival`, 72 px)
 
-Attach: `references/lodestone-beacon/games/sprites/ignis.png` and `references/lodestone-beacon/games/portraits/ignis.png`.
+Ignis has a painted set in the game, and is being redone to match `references/characters/ignis.png`. All the prompts are in [ignis_sprite_prompts.md](ignis_sprite_prompts.md).
 
-```text
-CHARACTER: Ignis, a hotheaded young powerhouse brawler, broader in the shoulder than the other heroes. Wild spiky flame-orange hair and a fierce grin. Torn-sleeved crimson martial-arts vest with black and gold lapels, black belt, loose charcoal gi trousers, white cloth wraps from knuckle to elbow, dark boots with shin wraps. No weapon: he fights with his fists, and small flames lick around his knuckles. He trained in the same dojo as Renji, so his stances are the same school, only louder. Accent colour: orange fire on the fists and shins only.
-```
-
-**Sheet 1** (`ignis_rival_01.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (28 sprites), left to right:
-Row 1 - idle, looping (6): loose boxing stance, bouncing on his toes, impatient, fists smoking.
-Row 2 - run, looping (8): hard forward sprint, shoulders low, chin out.
-Row 3 - light (6): 1 fist cocked at the chin (anticipation), 2-3 fast straight jab with a short lick of flame, 4-6 fist back, weight already going into the next one.
-Row 4 - heavy (8): 1 whole body wound up, fist behind the hip, flames building (anticipation, must be very clear), 2-4 huge sweeping haymaker dragging an arc of fire, 5-8 over-committed, stumbling half a step, recovering.
-```
-
-**Sheet 2** (`ignis_rival_02.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (29 sprites), left to right:
-Row 1 - sweep (6): 1 dropping low, one hand on the floor (anticipation), 2-3 long low leg sweep with a trail of flame at the heel, 4-6 back up to standing.
-Row 2 - special (8): Inferno Rush: 1-2 crouched like a sprinter, both fists alight (anticipation, held), 3-5 stretched full-length charge, shoulder first, 6-8 skidding to a stop on his heels.
-Row 3 - special2 (7): rising uppercut: 1 coiled low (anticipation), 2-4 leaping straight up behind one burning fist, 5-7 hanging, then dropping.
-Row 4 - super (8): Magma Ring: 1-3 both fists raised overhead, burning white at the core (anticipation, held for a full second), 4-5 both fists driven into the floor, 6-8 kneeling, breathing, standing up.
-```
-
-**Sheet 3** (`ignis_rival_03_reactions.png`)
-```text
-EXACT LAYOUT: 5 HORIZONTAL ROWS (20 sprites), left to right:
-Row 1 - block, looping (4): forearms crossed in front of the face, braced, grinning through the gap.
-Row 2 - hurt (3): head snapped back, then a hunched flinch, then angry.
-Row 3 - stagger, looping (5): reeling, flames gone out, one hand on his ribs.
-Row 4 - knockdown (5): feet go out from under him, lands flat on his back, sits up looking around to see who saw.
-Row 5 - rise (3): springing straight up into a high jump, one knee raised.
-```
-
-**Sheet 4** (`ignis_rival_04_scene.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (19 sprites), left to right:
-Row 1 - lock, looping (4): leaning in with one forearm pressed hard against something unseen in front of his face, teeth bared, arms shaking.
-Row 2 - flustered, looping (6): backing off with both palms up, blushing, looking anywhere but ahead, one sleeve still smouldering.
-Row 3 - throw (5): pulls a small flat slate from his belt and throws it underarm without looking.
-Row 4 - leave, looping (4): back turned, one hand lifted in half a wave, head slightly turned.
-```
-
-Sheet 4 is for the talking parts of the duel (`ignis_duel.gd` plays its rows). **All four sheets are drawn and in the game.** To change one, replace its PNG and pack again. The manifest splits the big attacks into a wind-up and a strike (`heavy_windup`, `heavy`), so the strike lands when the hit does.
+The manifest splits the big attacks into a wind-up and a strike (`heavy_windup`, `heavy`), so the strike lands when the hit does. Sheet 4 is for the talking parts of the duel (`ignis_duel.gd` plays its rows).
 
 ## Syndicate burner (`burner`, 72 px)
 

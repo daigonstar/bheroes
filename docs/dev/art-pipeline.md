@@ -271,7 +271,15 @@ have entries in the table; their sizes are first guesses, tune them once the
 art arrives. For `portraits_<hero>.png` the slicer also writes the square
 face the dialogue box uses (`assets/ui/portraits_talk/<hero>.png`).
 
-Delivered and sliced so far: `ui_hud`, `portraits_hud`, `ui_icons`,
+The same portrait sheet makes the health bar faces in `assets/ui/portraits_hud/`:
+normal (the calm portrait), hurt (pained), down (pained, greyed out) and super
+(angry, with the backdrop lit in the hero's colour), plus small `_menu` and
+`_bench` copies for the gear page and the resting hero. The `HUD_FACES` table in
+`tools/slice_ui.py` says where the head is on each hero's portrait; a new hero
+needs a line there.
+
+Delivered and sliced so far: `ui_hud`, `ui_icons`,
+`portraits_renji`, `portraits_sakura`, `portraits_volt`, `portraits_kuro`, `portraits_ignis`,
 `ui_glyphs`, `ui_numbers`, `ui_banners`, `ui_shop_save`, `ui_menu`, `ui_dialogue`, `ui_boss`, `ui_icons_2`. In the game today:
 
 - any screen can draw a piece with `UiKit` (`scripts/ui/ui_kit.gd`):
