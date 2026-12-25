@@ -3,11 +3,11 @@
   "output": "assets/enemies/relay_captain",
   "cell": [
     288,
-    160
+    168
   ],
   "anchor": [
     128,
-    150
+    158
   ],
   "height": 112,
   "colours": 32,
@@ -30,9 +30,18 @@
         [
           {
             "name": "walk",
-            "frames": 8,
-            "fps": 9,
-            "loop": true
+            "frames": 6,
+            "fps": 5.5,
+            "loop": true,
+            "speed": 74,
+            "order": [
+              3,
+              2,
+              1,
+              5,
+              4,
+              1
+            ]
           }
         ],
         [
@@ -55,25 +64,26 @@
         [
           {
             "name": "sweep_1",
-            "frames": 6,
+            "frames": 5,
             "fps": 14
           }
         ],
         [
           {
             "name": "sweep_2",
-            "frames": 7,
-            "fps": 14
+            "frames": 5,
+            "fps": 12
           }
         ],
         [
           {
             "name": "cleave",
-            "frames": 8,
+            "frames": 6,
             "fps": 12
           }
         ]
-      ]
+      ],
+      "scale_fix": 0.96
     },
     {
       "file": "relay_captain_03.png",
@@ -85,18 +95,40 @@
         [
           {
             "name": "draw_cut",
-            "frames": 8,
+            "frames": 5,
             "fps": 14
           }
         ],
         [
           {
             "name": "leap",
-            "frames": 7,
-            "fps": 12,
+            "frames": 6,
+            "fps": 6,
             "align": "row"
           }
         ],
+        [
+          {
+            "name": "pommel_windup",
+            "frames": 2,
+            "fps": 6
+          },
+          {
+            "name": "pommel",
+            "frames": 3,
+            "fps": 12
+          }
+        ]
+      ],
+      "scale_fix": 0.86
+    },
+    {
+      "file": "relay_captain_04.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
         [
           {
             "name": "overclock",
@@ -104,11 +136,45 @@
             "fps": 9,
             "loop": true
           }
+        ],
+        [
+          {
+            "name": "cleave_stuck",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          },
+          {
+            "name": "cleave_free",
+            "frames": 2,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "sheathed",
+            "frames": 2,
+            "fps": 5,
+            "loop": true
+          },
+          {
+            "name": "blossom_end",
+            "frames": 4,
+            "fps": 6
+          }
+        ],
+        [
+          {
+            "name": "blossom_dash",
+            "frames": 3,
+            "fps": 14,
+            "align": "row"
+          }
         ]
       ]
     },
     {
-      "file": "relay_captain_04_reactions.png",
+      "file": "relay_captain_05_reactions.png",
       "ref": [
         0,
         0
@@ -119,6 +185,13 @@
             "name": "hurt",
             "frames": 2,
             "fps": 10
+          },
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
           }
         ],
         [
@@ -131,11 +204,16 @@
         ],
         [
           {
-            "name": "launched",
-            "frames": 2,
-            "fps": 10,
+            "name": "stagger_long",
+            "frames": 4,
+            "fps": 4,
             "loop": true,
-            "align": "row"
+            "order": [
+              0,
+              2,
+              3,
+              2
+            ]
           }
         ],
         [
@@ -146,7 +224,8 @@
             "align": "row"
           }
         ]
-      ]
+      ],
+      "scale_fix": 0.96
     }
   ]
 }

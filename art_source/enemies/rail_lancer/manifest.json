@@ -30,16 +30,16 @@
         [
           {
             "name": "walk",
-            "frames": 8,
-            "fps": 9,
+            "frames": 6,
+            "fps": 8,
             "loop": true
           }
         ],
         [
           {
             "name": "shoot",
-            "frames": 8,
-            "fps": 10
+            "frames": 5,
+            "fps": 8
           }
         ],
         [
@@ -63,6 +63,13 @@
             "name": "hurt",
             "frames": 2,
             "fps": 10
+          },
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
           }
         ],
         [
@@ -71,15 +78,6 @@
             "frames": 5,
             "fps": 10,
             "loop": true
-          }
-        ],
-        [
-          {
-            "name": "launched",
-            "frames": 2,
-            "fps": 10,
-            "loop": true,
-            "align": "row"
           }
         ],
         [

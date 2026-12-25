@@ -4,151 +4,23 @@ What Ward-7 still needs from you. The stage is playable now with stand-ins from 
 
 | Character | id | Height | Sheets | Frames | Stand-in today |
 |---|---|---|---|---|---|
-| Red Circuit samurai | `red_samurai` | 72 px | 3 | 56 | `s1_shinobi.png` |
-| Rail-lancer | `rail_lancer` | 72 px | 2 | 37 | `s1_trooper.png` |
-| Relay captain (boss) | `relay_captain` | 112 px | 4 | 73 | `s1_boss_shinobi.png` |
+| Red Circuit samurai | `red_samurai` | 72 px | 3 | 53 | `s1_shinobi.png` |
+| Rail-lancer | `rail_lancer` | 72 px | 2 | 32 | `s1_trooper.png` |
+| Relay captain (boss) | `relay_captain` | 112 px | 5 | 86 | none, painted and in the game |
 
 Kuro and Volt used to have a single "arrival" sheet each here. **Those aren't needed any more**: their full sets do that job ([Kuro](kuro_sprite_prompts.md), painted; [Volt](volt_sprite_prompts.md)).
 
 The two environment sheets at the end are done: they are in `art_source/ward7/` and `tools/slice_ward7.py` cuts them up. Moving platforms, the rail-lance on the mast and the whole set are 3D and need nothing.
 
-## How to run them
+## Red Circuit samurai and rail-lancer (72 px)
 
-1. For each character, generate **sheet 1 first** with the reference image under it attached. For later sheets attach **your finished sheet 1** too, so scale, palette and outline stay locked.
-2. Paste the **Style block**, then the character block, then the sheet's **Layout block**.
-3. Save the PNGs next to the character's `manifest.json` (already made, in `art_source/enemies/<id>/`) with the file names given.
-4. Pack: `python3 tools/pack_hero_sheets.py art_source/enemies/<id>/manifest.json`. It writes `assets/enemies/<id>/`, and the game uses it straight away.
-5. Add the id to `PACKED` near the bottom of `tools/build_placeholder_sprites.py`, so that script can't put the stand-in back over your art.
-
-Frame 1 of every attack row is the **anticipation pose**: the game holds it during the wind-up. It is how the player knows what is coming, so keep it clear.
-
----
-
-## Style block (paste at the top of every character prompt)
-
-```text
-Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era, in the spirit of late-90s 2D action games), at the largest resolution available. If a sprite sheet of this character is attached, match its EXACT character design, sprite height, pixel size, outline weight, shading and colour palette.
-
-BACKGROUND AND TECHNICAL RULES:
-- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
-- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
-- Limited palette of about 32 colours, gritty and desaturated: charcoal and oxblood cloth, dull steel, near-black undersuits, warm red rim highlights. Glowing parts use ONE accent per character as named in the character block.
-- Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row (airborne frames sit above it).
-- Generous empty space between every sprite and every row: no weapon, limb, cable or effect touches a neighbouring frame or the canvas edge.
-- Smooth animation: each row is a continuous sequence where every frame is a small, even step from the one before (anticipation, contact, follow-through), and looping rows end one step before frame 1.
-- Frame 1 of every attack row is a clear, readable anticipation pose.
-- Body only: small sparks on a weapon are fine, but no large explosions, shockwaves, dust clouds or screen effects (the game draws those).
-- SOLO character only: never draw an opponent, target, hero or duplicate.
-- No grid lines, ground shadows, text, numbers, labels or UI.
-```
-
----
-
-## Red Circuit samurai (`red_samurai`, 72 px)
-
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_shinobi.png`.
-
-```text
-CHARACTER: a Red Circuit samurai, a rooftop gang blade running stolen reflex ware. Lean and fast. Charcoal armour plates laced with dull red cord over a black undersuit, a smooth faceplate with one thin red visor line, a tattered short waist cloth, and a single katana whose edge glows red. Thin red circuit traces run from the temples down the neck. Accent colour: red (visor, blade edge, traces).
-```
-
-**Sheet 1** (`red_samurai_01.png`)
-```text
-EXACT LAYOUT: 5 HORIZONTAL ROWS (27 sprites), left to right:
-Row 1 - idle, looping (6): low ready stance, blade held out to the side, restless little weight shifts, never quite still.
-Row 2 - walk, looping (8): quick crouched run, blade trailing behind, feet barely lifting.
-Row 3 - guard, looping (4): formal parry stance, blade upright in front of the face in both hands, a bright glint sliding up the edge from hilt to tip across the 4 frames.
-Row 4 - cut_1 (5): 1 blade drawn back over the shoulder (anticipation), 2-3 fast downward diagonal cut with a thin red arc, 4-5 blade low, ready to turn.
-Row 5 - cut_2 (4): 1 blade low behind the hip (anticipation), 2-3 rising return cut, 4 blade high.
-```
-
-**Sheet 2** (`red_samurai_02.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (17 sprites), left to right:
-Row 1 - cut_3 (7): 1 deep wind-up, body coiled (anticipation), 2-4 full spinning cut at chest height with a wide red arc, 5-7 long recovery, off balance.
-Row 2 - dash_cut (6): 1 crouched very low, hand on the hilt, blade sheathed (anticipation), 2-4 stretched long lunge with the draw cut, 5-6 skidding to a stop.
-Row 3 - riposte (4): 1 the parry, sparks on the blade (anticipation), 2-3 instant straight cut, 4 settle.
-```
-
-**Sheet 3** (`red_samurai_03_reactions.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (12 sprites), left to right:
-Row 1 - hurt (2): struck in the chest, then a hunched flinch.
-Row 2 - stagger, looping (5): reeling off balance, weapon dragging low, one hand out for balance.
-Row 3 - launched, looping (2): knocked into the air, back arched, limbs loose.
-Row 4 - ko (3): hits the ground, rolls onto the back, lies still.
-```
-
----
-
-## Rail-lancer (`rail_lancer`, 72 px)
-
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_trooper.png`.
-
-```text
-CHARACTER: a Red Circuit rail-lancer, the gang's rooftop marksman. A wiry figure in a long rain-dark coat with the hood up, a single round red lens over one eye, bandaged forearms, and a rail-lance: a long, home-made rail rifle, taller than its owner, with exposed copper coils and a red capacitor glow. Patient, still. Accent colour: red (lens, capacitor, muzzle).
-```
-
-**Sheet 1** (`rail_lancer_01.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (25 sprites), left to right:
-Row 1 - idle, looping (4): standing with the rail-lance upright like a staff, coat moving in the wind.
-Row 2 - walk, looping (8): slow careful walk, lance across the chest.
-Row 3 - shoot (8): 1 kneeling, lance levelled, coils beginning to glow (anticipation, held for a full second, must be very clear), 2-3 coils bright, 4 the shot with a small muzzle flash and hard recoil, 5-8 venting steam and lowering the lance.
-Row 4 - attack (5): 1 lance pulled back in both hands (anticipation), 2-3 a two-handed shove with the stock, 4-5 recover.
-```
-
-**Sheet 2** (`rail_lancer_02_reactions.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (12 sprites), left to right:
-Row 1 - hurt (2): struck in the chest, then a hunched flinch.
-Row 2 - stagger, looping (5): reeling off balance, weapon dragging low, one hand out for balance.
-Row 3 - launched, looping (2): knocked into the air, back arched, limbs loose.
-Row 4 - ko (3): hits the ground, rolls onto the back, lies still.
-```
+All the prompts are in [ward7_enemy_sprite_prompts.md](ward7_enemy_sprite_prompts.md).
 
 ---
 
 ## Relay captain (boss) (`relay_captain`, 112 px)
 
-Attach: `references/lodestone-beacon/games/streets/assets/enemies/s1_boss_shinobi.png`.
-
-```text
-CHARACTER: the Red Circuit captain who holds the Ward-7 relay. Big, broad and unhurried. A long charcoal coat torn at the hem over bare-armed armour, wooden sandals, bandaged forearms, a steel brow guard and a long red scarf, with crude red reflex implants bolted along the spine and temples. He carries an odachi longer than he is tall, its edge glowing dull red. Accent colour: red (blade edge, implants, scarf).
-```
-
-**Sheet 1** (`relay_captain_01.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (18 sprites), left to right:
-Row 1 - idle, looping (6): odachi resting on one shoulder, slow heavy breathing, scarf moving.
-Row 2 - walk, looping (8): heavy deliberate walk, odachi on the shoulder.
-Row 3 - guard, looping (4): odachi lowered and level in both hands, point toward the enemy.
-```
-
-**Sheet 2** (`relay_captain_02.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (21 sprites), left to right:
-Row 1 - sweep_1 (6): 1 odachi drawn far back to the left side (anticipation), 2-4 one huge level sweep with a wide red arc, 5-6 blade carried through.
-Row 2 - sweep_2 (7): 1 weight reversed, blade behind the right side (anticipation), 2-4 the return sweep, lower and wider, 5-7 long recovery with the tip in the ground.
-Row 3 - cleave (8): 1-2 odachi raised straight overhead in both hands (anticipation, very clear), 3-5 vertical chop into the ground, 6-8 wrenching the blade free.
-```
-
-**Sheet 3** (`relay_captain_03.png`)
-```text
-EXACT LAYOUT: 3 HORIZONTAL ROWS (21 sprites), left to right:
-Row 1 - draw_cut (8): 1-2 blade sheathed at the hip, body low, one hand on the hilt (anticipation), 3-5 a stretched forward dash with the draw cut, 6-8 standing up out of it, blade held out.
-Row 2 - leap (7): 1 deep crouch (anticipation), 2-4 airborne, odachi raised behind the head, 5 landing blade first, 6-7 rising.
-Row 3 - overclock, looping (6): back arched, head thrown back, implants flaring bright red, coat blown outward, small sparks along the spine.
-```
-
-**Sheet 4** (`relay_captain_04_reactions.png`)
-```text
-EXACT LAYOUT: 4 HORIZONTAL ROWS (13 sprites), left to right:
-Row 1 - hurt (2): struck in the chest, then a hunched flinch.
-Row 2 - stagger, looping (5): reeling off balance, weapon dragging low, one hand out for balance.
-Row 3 - launched, looping (2): knocked into the air, back arched, limbs loose.
-Row 4 - ko (4): drops the odachi, falls to one knee, slumps, stays down breathing. He is beaten, not dead.
-```
+All the prompts are in [relay_captain_sprite_prompts.md](relay_captain_sprite_prompts.md). He is painted and in the game; the prompts stay in case a sheet ever needs redoing.
 
 ---
 
