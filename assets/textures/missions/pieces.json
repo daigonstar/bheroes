@@ -1,0 +1,569 @@
+{
+ "form_first": {
+  "size": [
+   54,
+   64
+  ],
+  "density": 4
+ },
+ "form_first_glow": {
+  "size": [
+   54,
+   64
+  ],
+  "density": 4
+ },
+ "form_second": {
+  "size": [
+   82,
+   66
+  ],
+  "density": 4
+ },
+ "form_second_glow": {
+  "size": [
+   82,
+   66
+  ],
+  "density": 4
+ },
+ "form_guard": {
+  "size": [
+   44,
+   70
+  ],
+  "density": 4
+ },
+ "form_guard_glow": {
+  "size": [
+   44,
+   70
+  ],
+  "density": 4
+ },
+ "form_plain": {
+  "size": [
+   20,
+   58
+  ],
+  "density": 4
+ },
+ "tailor_table": {
+  "size": [
+   96,
+   56
+  ],
+  "density": 4
+ },
+ "tailor_table_glow": {
+  "size": [
+   96,
+   56
+  ],
+  "density": 4
+ },
+ "tailor_shelf": {
+  "size": [
+   118,
+   108
+  ],
+  "density": 4
+ },
+ "tailor_counter": {
+  "size": [
+   98,
+   60
+  ],
+  "density": 4
+ },
+ "tailor_mirror": {
+  "size": [
+   114,
+   124
+  ],
+  "density": 4
+ },
+ "tailor_machine": {
+  "size": [
+   52,
+   60
+  ],
+  "density": 4
+ },
+ "tailor_box": {
+  "size": [
+   38,
+   32
+  ],
+  "density": 4
+ },
+ "tailor_strand": {
+  "size": [
+   46,
+   76
+  ],
+  "density": 4
+ },
+ "tailor_strand_glow": {
+  "size": [
+   46,
+   76
+  ],
+  "density": 4
+ },
+ "tailor_strand_one": {
+  "size": [
+   14,
+   64
+  ],
+  "density": 4
+ },
+ "tailor_strand_one_glow": {
+  "size": [
+   14,
+   64
+  ],
+  "density": 4
+ },
+ "hall_shoji": {
+  "size": [
+   152,
+   148
+  ],
+  "density": 4
+ },
+ "hall_rack": {
+  "size": [
+   86,
+   68
+  ],
+  "density": 4
+ },
+ "roof_tank": {
+  "size": [
+   86,
+   136
+  ],
+  "density": 4
+ },
+ "gate_doors": {
+  "size": [
+   216,
+   160
+  ],
+  "density": 4
+ },
+ "gate_crest": {
+  "size": [
+   50,
+   50
+  ],
+  "density": 4
+ },
+ "gate_lamp": {
+  "size": [
+   48,
+   70
+  ],
+  "density": 4
+ },
+ "gate_lamp_down": {
+  "size": [
+   76,
+   42
+  ],
+  "density": 4
+ },
+ "gate_lantern": {
+  "size": [
+   40,
+   80
+  ],
+  "density": 4
+ },
+ "gate_pine": {
+  "size": [
+   374,
+   320
+  ],
+  "density": 4
+ },
+ "gate_notice": {
+  "size": [
+   76,
+   104
+  ],
+  "density": 4
+ },
+ "gate_notice_glow": {
+  "size": [
+   76,
+   104
+  ],
+  "density": 4
+ },
+ "gate_candles": {
+  "size": [
+   32,
+   24
+  ],
+  "density": 4
+ },
+ "gate_bundle": {
+  "size": [
+   54,
+   30
+  ],
+  "density": 4
+ },
+ "gate_umbrella": {
+  "size": [
+   44,
+   32
+  ],
+  "density": 4
+ },
+ "gate_bowls": {
+  "size": [
+   56,
+   16
+  ],
+  "density": 4
+ },
+ "gate_blanket": {
+  "size": [
+   42,
+   20
+  ],
+  "density": 4
+ },
+ "shop_plinth": {
+  "size": [
+   60,
+   68
+  ],
+  "density": 4
+ },
+ "shop_sign": {
+  "size": [
+   52,
+   52
+  ],
+  "density": 4
+ },
+ "works_lift": {
+  "size": [
+   120,
+   132
+  ],
+  "density": 4
+ },
+ "works_crate": {
+  "size": [
+   88,
+   100
+  ],
+  "density": 4
+ },
+ "works_hook": {
+  "size": [
+   76,
+   40
+  ],
+  "density": 4
+ },
+ "works_rail": {
+  "size": [
+   26,
+   8
+  ],
+  "density": 4
+ },
+ "works_hook_one": {
+  "size": [
+   14,
+   40
+  ],
+  "density": 4
+ },
+ "works_press": {
+  "size": [
+   118,
+   88
+  ],
+  "density": 4
+ },
+ "works_press_glow": {
+  "size": [
+   118,
+   88
+  ],
+  "density": 4
+ },
+ "works_hands": {
+  "size": [
+   78,
+   76
+  ],
+  "density": 4
+ },
+ "works_head": {
+  "size": [
+   22,
+   32
+  ],
+  "density": 4
+ },
+ "works_console": {
+  "size": [
+   108,
+   78
+  ],
+  "density": 4
+ },
+ "works_console_glow": {
+  "size": [
+   108,
+   78
+  ],
+  "density": 4
+ },
+ "works_drawer": {
+  "size": [
+   54,
+   44
+  ],
+  "density": 4
+ },
+ "works_drawer_glow": {
+  "size": [
+   54,
+   44
+  ],
+  "density": 4
+ },
+ "paint_bench": {
+  "size": [
+   92,
+   80
+  ],
+  "density": 4
+ },
+ "paint_bench_bare": {
+  "size": [
+   92,
+   52
+  ],
+  "density": 4
+ },
+ "paint_shelf": {
+  "size": [
+   104,
+   76
+  ],
+  "density": 4
+ },
+ "paint_window": {
+  "size": [
+   110,
+   76
+  ],
+  "density": 4
+ },
+ "paint_photo": {
+  "size": [
+   26,
+   32
+  ],
+  "density": 4
+ },
+ "back_house": {
+  "size": [
+   2202,
+   360
+  ],
+  "density": 2
+ },
+ "back_ward7": {
+  "size": [
+   1008,
+   360
+  ],
+  "density": 2
+ },
+ "tailor_wall": {
+  "size": [
+   144,
+   144
+  ],
+  "density": 2
+ },
+ "tailor_panel": {
+  "size": [
+   64,
+   64
+  ],
+  "density": 2
+ },
+ "tailor_boards": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "tailor_cold": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "hall_wall": {
+  "size": [
+   160,
+   160
+  ],
+  "density": 2
+ },
+ "hall_floor": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "hall_ceiling": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "roof_slab": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "gate_step": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "gate_flags": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "gate_rock": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "gate_wall": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "gate_roof": {
+  "size": [
+   80,
+   80
+  ],
+  "density": 2
+ },
+ "gate_wood": {
+  "size": [
+   80,
+   80
+  ],
+  "density": 2
+ },
+ "gate_eave": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "gate_house": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "shop_panel": {
+  "size": [
+   136,
+   136
+  ],
+  "density": 2
+ },
+ "works_wall": {
+  "size": [
+   136,
+   136
+  ],
+  "density": 2
+ },
+ "works_floor": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ },
+ "casting_wall": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "records_wall": {
+  "size": [
+   96,
+   96
+  ],
+  "density": 2
+ },
+ "paint_plain": {
+  "size": [
+   176,
+   176
+  ],
+  "density": 2
+ },
+ "paint_wall": {
+  "size": [
+   176,
+   176
+  ],
+  "density": 2
+ },
+ "paint_dado": {
+  "size": [
+   48,
+   48
+  ],
+  "density": 2
+ },
+ "paint_boards": {
+  "size": [
+   128,
+   128
+  ],
+  "density": 2
+ }
+}

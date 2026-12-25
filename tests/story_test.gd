@@ -51,7 +51,16 @@ func _read(path: String) -> void:
 			var value: Variant = state.get_node_property_value(i, p)
 			if value is PackedStringArray:
 				var where := "%s %s.%s" % [path.get_file(), state.get_node_name(i), state.get_node_property_name(i, p)]
-				_check_lines(where, value, path in ALONE and state.get_node_property_name(i, p) == &"offer")
+				_check_lines(where, value, path in ALONE and state.get_node_property_name(i, p) == &"offer" and not _needs_a_hero(state, i))
+
+
+## A side mission that is only offered to one hero: they're always there for it.
+func _needs_a_hero(state: SceneState, node: int) -> bool:
+	for p in state.get_node_property_count(node):
+		if state.get_node_property_name(node, p) == &"quest_id":
+			var quest := load("res://data/quests/%s.tres" % state.get_node_property_value(node, p)) as QuestData
+			return quest != null and quest.hero != &""
+	return false
 
 
 func _check_lines(where: String, lines: PackedStringArray, alone: bool) -> void:
@@ -65,7 +74,7 @@ func _check_lines(where: String, lines: PackedStringArray, alone: bool) -> void:
 			continue  # not talk: texture folders and the like
 		talk = true
 		lines_read += 1
-		for version in line.split(" | "):
+		for version in line.replace(" || ", " | ").split(" | "):
 			check(StoryCaption.speaker_of(version) != "", "%s: every version of a line has a name: %s" % [where, line])
 			check(StoryCaption.fits(version), "%s fits the box: %s" % [where, version])
 	if talk and alone:

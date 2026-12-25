@@ -217,10 +217,12 @@ func walk_to(x: float, speed: float, stop: Callable) -> void:
 		return
 	_face(x < position.x)
 	sprite.play(step)
+	SpriteSheet.keep_step(sprite, speed)
 	while is_inside_tree() and not stop.call() and not is_equal_approx(position.x, x):
 		position.x = move_toward(position.x, x, speed * get_process_delta_time())
 		sprite.global_position.x = global_position.x / PPM
 		await get_tree().process_frame
+	sprite.speed_scale = 1.0
 	_carry_on()
 
 

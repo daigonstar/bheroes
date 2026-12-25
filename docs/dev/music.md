@@ -100,6 +100,7 @@ Prompts for the tall Cinder Ward areas: [cinder_heights_art_prompts.md](../cinde
 Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
 Prompts for the Flooded Metro, with the words to the boss song: [metro_music_prompts.md](../metro_music_prompts.md).
 Prompts for the City Centre: [centre_music_prompts.md](../centre_music_prompts.md).
+Boss songs for the hero side missions, with their words: [hero_missions_music_prompts.md](../hero_missions_music_prompts.md).
 Prompts for the Dock 19 tracks, with the words to the Ignis song: [dock19_music_prompts.md](../dock19_music_prompts.md).
 
 ## Add a track

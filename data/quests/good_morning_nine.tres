@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find the shop in the Silver Arcade"
+needs = Array[StringName]([&"gn_shop"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Take the goods lift down"
+needs = Array[StringName]([&"gn_mould"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Find out who Nine was"
+needs = Array[StringName]([&"gn_list"])
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+text = "Get past Ten, to Records"
+needs = Array[StringName]([&"gn_ten"])
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2")
+text = "Open drawer nine"
+needs = Array[StringName]([&"gn_morning"])
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2")
+text = "Take them back to Edda"
+needs = Array[StringName]([&"gn_done"])
+
+[resource]
+script = ExtResource("1")
+id = &"good_morning_nine"
+title = "Good Morning, Nine"
+ward = &"city_centre"
+hero = &"volt"
+giver = "Volt"
+place = "Hikari Crossing"
+summary = "A shop in the Silver Arcade sells polite household androids. The one on the advert has Volt's hands. Volt would like to know how it got them."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])
+reward_credits = 350
+reward_xp = 550
+reward_item = &"eddas_brush"
+ending = "Edda is awake, and lives at the bunker. She has 412 good mornings. Volt has none of them, and has started again from one."

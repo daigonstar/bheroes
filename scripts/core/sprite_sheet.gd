@@ -11,6 +11,7 @@ extends RefCounted
 ##   density  how many picture pixels make one game pixel. Everything else in
 ##            anims.json stays in game pixels, so a finer sheet never changes a
 ##            hitbox, an offset or a size on screen.
+##   scale    how big to draw it, 1 if left out (a stand-in borrowed from somebody taller).
 ##   boxes    per animation, one [x, y, w, h, left, top] per frame: where the
 ##            trimmed frame is in the sheet, and where it sits in its cell.
 
@@ -21,6 +22,9 @@ var anchor := Vector2.ZERO
 var cell_size := Vector2i.ZERO
 ## Picture pixels per game pixel, each way. 1 for the old chunky sheets.
 var density := 1
+## How big the person is drawn, beside a full-size one. For a stand-in borrowed
+## from somebody taller.
+var scale := 1.0
 
 
 static func load_sheet(json_path: String) -> SpriteSheet:
@@ -34,6 +38,7 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 	var sheet := SpriteSheet.new()
 	var texture: Texture2D = load(json_path.get_base_dir().path_join(meta["sheet"]))
 	sheet.density = int(meta.get("density", 1))
+	sheet.scale = float(meta.get("scale", 1.0))
 	if sheet.density > 1:
 		# The picture is finer than the game's pixels. Telling Godot it is smaller
 		# than it is keeps every size, offset and shader in game pixels.
@@ -50,6 +55,8 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 		sheet.frames.add_animation(anim_name)
 		sheet.frames.set_animation_speed(anim_name, float(a["fps"]))
 		sheet.frames.set_animation_loop(anim_name, bool(a["loop"]))
+		if a.has("speed"):
+			sheet.frames.set_meta(StringName(anim_name + "_speed"), float(a["speed"]))
 		for i in int(a["frames"]):
 			var atlas := AtlasTexture.new()
 			atlas.atlas = texture
@@ -66,12 +73,51 @@ static func load_sheet(json_path: String) -> SpriteSheet:
 	return sheet
 
 
+## Make an animation out of frames the sheet already has. Each pick is
+## "animation:frame", counting from 0. Does nothing if the sheet has its own.
+func borrow(anim: StringName, picks: PackedStringArray, fps := 20.0) -> void:
+	if frames.has_animation(anim) or picks.is_empty():
+		return
+	var textures: Array[Texture2D] = []
+	for pick in picks:
+		var from := pick.get_slice(":", 0)
+		var index := pick.get_slice(":", 1).to_int()
+		if not frames.has_animation(from) or index >= frames.get_frame_count(from):
+			push_error("SpriteSheet: no frame %s to borrow for %s" % [pick, anim])
+			return
+		textures.append(frames.get_frame_texture(from, index))
+	frames.add_animation(anim)
+	frames.set_animation_speed(anim, fps)
+	frames.set_animation_loop(anim, false)
+	for texture in textures:
+		frames.add_frame(anim, texture)
+
+
 ## Point an AnimatedSprite2D at this sheet, with its feet on the node origin.
 func apply_to(sprite: AnimatedSprite2D) -> void:
 	sprite.sprite_frames = frames
 	sprite.centered = false
 	sprite.offset = -anchor
 	sprite.texture_filter = filter_2d()
+
+
+## The frames of a built run (tools/build_run_cycles.py) where a foot pushes off.
+const RUN_PUSHES: Array[int] = [5, 11]
+
+## True on the frame of a run where a foot leaves the ground.
+static func pushing_off(sprite: AnimatedSprite2D) -> bool:
+	return sprite.animation == &"run" and sprite.frame in RUN_PUSHES and sprite.sprite_frames.has_meta(&"run_speed")
+
+
+## Step as fast as the character is really moving, in pixels a second, so the
+## feet don't slide. Only runs whose sheet says how fast they were drawn for;
+## anything else plays at `otherwise`. Takes an AnimatedSprite2D or 3D.
+static func keep_step(sprite: Node, speed: float, otherwise := 1.0) -> void:
+	var key := StringName(String(sprite.animation) + "_speed")
+	if sprite.sprite_frames and sprite.sprite_frames.has_meta(key):
+		sprite.speed_scale = clampf(absf(speed) / float(sprite.sprite_frames.get_meta(key)), 0.5, 2.0)
+	else:
+		sprite.speed_scale = otherwise
 
 
 ## Fine sheets are smoothed, because a window that isn't exactly `density` times

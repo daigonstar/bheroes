@@ -1,0 +1,46 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-520,"w":64,"h":640},
+    {"id":"wall_right","kind":"wall","x":3760,"y":-520,"w":64,"h":640},
+    {"id":"floor","kind":"boards","x":0,"y":0,"w":3760,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-380,"w":3760,"h":100},
+    {"id":"shelf_1","kind":"shelf","x":816,"y":-104,"w":136,"h":10},
+    {"id":"shelf_2","kind":"shelf","x":1112,"y":-104,"w":136,"h":10},
+    {"id":"shelf_3","kind":"shelf","x":1420,"y":-104,"w":136,"h":10},
+    {"id":"shelf_4","kind":"shelf","x":1712,"y":-104,"w":136,"h":10},
+    {"id":"hall_floor","kind":"boards","x":0,"y":1400,"w":1100,"h":140},
+    {"id":"hall_left","kind":"wall","x":-64,"y":980,"w":64,"h":560},
+    {"id":"hall_right","kind":"wall","x":1100,"y":980,"w":64,"h":560},
+    {"id":"roof_a","kind":"rooftop","x":0,"y":3400,"w":1240,"h":300},
+    {"id":"roof_b","kind":"rooftop","x":1540,"y":3440,"w":460,"h":260},
+    {"id":"roof_left","kind":"none","x":-64,"y":2500,"w":64,"h":1200},
+    {"id":"roof_edge","kind":"none","x":1224,"y":2500,"w":16,"h":900}
+  ],
+  "checkpoints": [
+    {"x":520,"spawn":[560,0]},
+    {"x":1920,"spawn":[1960,0]},
+    {"x":3260,"spawn":[3300,0]}
+  ],
+  "zones": [],
+  "search_lights": [
+    {"x":964,"y":-276},
+    {"x":1286,"y":-276},
+    {"x":1586,"y":-276}
+  ],
+  "doors": [
+    {"id":"hatch","x":110,"y":0,"style":"door","label":"UP TO THE SLAUGHTERHOUSE ROOF","inside":false},
+    {"id":"lift","x":3616,"y":0,"style":"door","label":"THE LIFT, UP","inside":false},
+    {"id":"lift_head","x":132,"y":3400,"style":"door","label":"THE LIFT, DOWN","inside":false}
+  ],
+  "side_areas": [
+    {"id":"workshop","x":0,"y":-290,"w":3760,"h":390},
+    {"id":"long_hall","x":0,"y":1110,"w":1100,"h":390},
+    {"id":"high_roof","x":0,"y":2760,"w":2000,"h":760}
+  ],
+  "lore": [
+    {"id":"order_book","lore_id":"tailor_order_book","x":3500,"y":0}
+  ]
+}

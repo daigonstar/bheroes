@@ -21,7 +21,7 @@ enum When {
 }
 
 ## What it teaches. It goes away when the hero does this, wherever they do it.
-@export_enum("move", "jump", "light", "heavy", "dodge", "climb", "dash", "shield", "gate", "guard", "drop", "item", "super", "map")
+@export_enum("move", "jump", "light", "heavy", "dodge", "crouch", "climb", "dash", "shield", "gate", "guard", "drop", "item", "super", "map")
 var teaches := "move":
 	set(v):
 		teaches = v

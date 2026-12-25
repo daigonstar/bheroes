@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=54 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/ward7.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
@@ -47,6 +47,10 @@
 [ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/omens_ward7.tscn" id="omens"]
 [ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/side/passerby.gd" id="passerby"]
+[ext_resource type="PackedScene" path="res://scenes/areas/ward7_tailor.tscn" id="area_tailor"]
 
 [sub_resource type="Environment" id="Environment_ward7"]
 background_mode = 2
@@ -786,6 +790,17 @@ door_picture = ExtResource("pic_door_vault_tall")
 target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/RackDoor")
 label = "THE FITTING ROOM"
 
+[node name="TailorHatch" type="Area2D" parent="Stage/Doors"]
+position = Vector2(6340, -40)
+script = ExtResource("door")
+target_path = NodePath("../../../Areas/Tailor/Stage/Doors/Hatch")
+label = "DOWN TO THE TAILOR'S"
+style = "hatch"
+locked_until = &"tw_lio"
+locked_label = "A HATCH WITH A THIMBLE PAINTED ON IT"
+needs_hero = &"kuro"
+needs_hero_until = &"thirty_two"
+
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreCrewTag" type="Area2D" parent="Stage/Lore"]
@@ -839,6 +854,24 @@ lines = PackedStringArray("RENJI: Searchlights. Stay out of the beam.", "SAKURA:
 position = Vector2(8560, 200)
 script = ExtResource("beat")
 lines = PackedStringArray("SAKURA: There are blankets in these pens. Somebody's folded them. Renji, they folded them.", "RENJI: We shut the relay, there's no reason to bring anyone here.", "RENJI: Come on. Walk next to me.")
+
+[node name="LioAtTheTank" type="Node2D" parent="Stage/Story"]
+position = Vector2(770, 0)
+script = ExtResource("scene")
+mark_id = &"tw_lio"
+after_clear = true
+any_pair = true
+needs_marks = Array[StringName]([&"tw_asked"])
+lines = PackedStringArray("@clear 900", "@camera 70 -60 1.0", "LIO: Don't lean on that, it's wet.", "KURO: You wrote this.", "LIO: My cousin's faster than a train now. He's fifteen. He'd never been in a fight, he used to be scared of our stairs.", "LIO: I shouted at him last night. Tam, Tam, it's me. He looked right at me, and then his feet went.", "KURO: Who gave him the feet?", "LIO: Nobody. He nicked them. There's a tailor under the slaughterhouse roof, there's a hatch with a thimble on it.", "LIO: He was going to sell them so we could eat. He only put them on to see if they worked.", "KURO: How does he run? Show me.", "LIO: I can't, nobody can. It's like... there's a little hop in it. Like he's happy.", "@wait 1.4", "KURO: Go home. Leave the door open for him.", "@camera hero")
+
+[node name="TamRunsPast" type="Node2D" parent="Stage/Story"]
+position = Vector2(1080, -28)
+script = ExtResource("scene")
+mark_id = &"tw_seen"
+after_clear = true
+any_pair = true
+needs_marks = Array[StringName]([&"tw_lio"])
+lines = PackedStringArray("@clear 900", "@camera 230 -70 0.8", "@cast TAM tam 40 -200 fall", "@drop TAM 150 0", "KURO: There.", "@leap TAM 460 -100 0.55", "@leap TAM 500 -100 0.24", "@leap TAM 830 0 0.6", "@leap TAM 1240 14 0.6", "@wait 0.5", "KURO: Heel. Heel. And there, did you hear it?", "RENJI: I heard a tile go. || SAKURA: I heard a tile come off. || VOLT: I heard one loose tile.", "KURO: We spent years being taught not to do that.", "@camera hero")
 
 [node name="LedgeTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(80, 0)
@@ -956,8 +989,49 @@ position = Vector2(0, 7000)
 [node name="OathHall" parent="Areas" instance=ExtResource("area_ward7_oath_hall")]
 position = Vector2(0, 9000)
 
+[node name="Tailor" parent="Areas" instance=ExtResource("area_tailor")]
+position = Vector2(0, 13000)
+
 [node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
 position = Vector2(0, 11000)
+
+[node name="Quests" type="Node2D" parent="."]
+
+[node name="KuroListens" type="Area2D" parent="Quests"]
+position = Vector2(270, 0)
+script = ExtResource("giver")
+quest_id = &"thirty_two"
+offer = PackedStringArray("KURO: Do not talk. ...There. Over the tenements. Somebody is running.", "RENJI: Can't hear anything. || SAKURA: I can't hear anything! || VOLT: I hear rain, and a pump.", "KURO: No. You would not. That is an Ash-Veil step. There are no Ash-Veil left to run it.", "KURO: And it has a hop in it. A small one.", "RENJI: What's the hop? || SAKURA: What's the hop mean? || VOLT: What does the hop mean?", "KURO: It means that I am going to find out who it is. You may come. Walk on the outside of your feet.")
+remind = PackedStringArray("KURO: Whoever wrote on the water tank has heard it too. The paint is new.")
+talk_mark = &"tw_asked"
+prompt = "ASK KURO"
+
+[node name="Lio" type="Node2D" parent="Quests"]
+position = Vector2(868, 0)
+script = ExtResource("passerby")
+sheet_id = "lio"
+flip = true
+appears_after = &"tw_asked"
+gone_after = &"tw_bell"
+
+[node name="LioAgain" type="Node2D" parent="Quests"]
+position = Vector2(852, 0)
+script = ExtResource("passerby")
+sheet_id = "lio"
+flip = true
+appears_after = &"thirty_two"
+
+[node name="TamAgain" type="Node2D" parent="Quests"]
+position = Vector2(806, 0)
+script = ExtResource("passerby")
+sheet_id = "tam"
+appears_after = &"thirty_two"
+
+[node name="TankTalk" type="Area2D" parent="Quests"]
+position = Vector2(828, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("TAM: I fell over on the stairs. Twice! I've gone up those stairs my whole life.", "LIO: He laughed so much that he was sick.", "TAM: Is he all right? The man? He fixed my foot. Not after. Before.")
+appears_after = &"thirty_two"
 
 [node name="Enemies" type="Node2D" parent="."]
 

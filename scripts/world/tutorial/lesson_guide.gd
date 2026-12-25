@@ -195,6 +195,8 @@ func _watch(_delta: float) -> void:
 		HeroController.State.ATTACK:
 			if hero.current_attack and hero.current_attack.id == hero.hero.super_move:
 				learn("super")
+	if hero.is_crouching():
+		learn("crouch")
 	if hero._drop_timer > 0.0:
 		learn("drop")
 	if hero.input.just_pressed(&"map") or Input.is_action_just_pressed(&"map"):

@@ -146,6 +146,8 @@ Row 5 - ko (4): knees buckle, it sits down hard, the cab falls open, the lamp go
 
 ## Environment sheet 1: surfaces
 
+> The newest version of this prompt is in [environment_art_prompts.md](environment_art_prompts.md). Use that one.
+
 These become the textures on the 3D walls and floors. Send me the finished sheet and I'll slice it, or crop each piece yourself and save it over the matching PNG in `assets/textures/dock19/` (names in brackets). Keep the same pixel size as the file you replace and nothing needs rebuilding.
 
 ```text
@@ -158,6 +160,8 @@ Row 3: clean pale clinic wall panel with one thin teal stripe and water stains (
 ```
 
 ## Environment sheet 2: props and signs
+
+> The newest version of this prompt is in [environment_art_prompts.md](environment_art_prompts.md). Use that one.
 
 ```text
 Create a 16:9 sheet of 32-bit era pixel-art PROPS for a dark cyberpunk harbour level (PlayStation 1 / Sega Saturn era), straight-on side views on a fully transparent background, each prop separate with generous empty space. One consistent chunky pixel size, hard edges, limited palette, no soft glow. The only words allowed are the ones in quotes.

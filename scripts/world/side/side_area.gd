@@ -17,6 +17,8 @@ extends Node2D
 @export var rain := true
 ## The name of a track in assets/music/. Empty keeps the music that's playing.
 @export var music: StringName = &""
+## Off for a place nobody walks into, such as a memory: it isn't on the ward map.
+@export var on_map := true
 
 
 ## The district scene this area is part of, if it's in one.

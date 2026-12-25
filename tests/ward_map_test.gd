@@ -59,7 +59,7 @@ func check_ward(mission: MissionData) -> void:
 	Party.start_over()
 	var level := await open_stage(mission.scene)
 	var atlas := level.atlas
-	check(atlas.places.size() == get_tree().get_nodes_in_group(&"side_area").size() + 1 + rooms(level), "every side area and room is on it (%d places)" % atlas.places.size())
+	check(atlas.places.size() == get_tree().get_nodes_in_group(&"side_area").filter(func(a: SideArea) -> bool: return a.on_map).size() + 1 + rooms(level), "every side area and room is on it (%d places)" % atlas.places.size())
 	check(atlas.places.all(func(p: WardPlace) -> bool: return p == atlas.main or p.title != ""), "and each has a name")
 	var clash := ""
 	for a in atlas.places:

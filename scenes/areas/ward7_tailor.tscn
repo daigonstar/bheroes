@@ -1,0 +1,306 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://scripts/world/side/story_spot.gd" id="spot"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/stage/search_light.gd" id="light"]
+[ext_resource type="Script" path="res://scripts/world/side/thirty_two.gd" id="run"]
+[ext_resource type="Script" path="res://scripts/enemies/tailor_fight.gd" id="tailor"]
+[ext_resource type="Script" path="res://scripts/enemies/tam_fight.gd" id="tam"]
+[ext_resource type="PackedScene" path="res://assets/3d/ward7/tailor_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Tailor" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward7_tailor/layout.json"
+blender_script = "res://tools/blender/build_ward7_tailor.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="SearchLights" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -520)
+script = ExtResource("solid")
+size = Vector2(64, 640)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(3760, -520)
+script = ExtResource("solid")
+size = Vector2(64, 640)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3760, 200)
+kind = "boards"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -380)
+script = ExtResource("solid")
+size = Vector2(3760, 100)
+kind = "ceiling"
+
+[node name="Shelf1" type="StaticBody2D" parent="Level"]
+position = Vector2(816, -104)
+script = ExtResource("solid")
+size = Vector2(136, 10)
+kind = "shelf"
+
+[node name="Shelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1112, -104)
+script = ExtResource("solid")
+size = Vector2(136, 10)
+kind = "shelf"
+
+[node name="Shelf3" type="StaticBody2D" parent="Level"]
+position = Vector2(1420, -104)
+script = ExtResource("solid")
+size = Vector2(136, 10)
+kind = "shelf"
+
+[node name="Shelf4" type="StaticBody2D" parent="Level"]
+position = Vector2(1712, -104)
+script = ExtResource("solid")
+size = Vector2(136, 10)
+kind = "shelf"
+
+[node name="HallFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 1400)
+script = ExtResource("solid")
+size = Vector2(1100, 140)
+kind = "boards"
+
+[node name="HallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, 980)
+script = ExtResource("solid")
+size = Vector2(64, 560)
+kind = "wall"
+
+[node name="HallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(1100, 980)
+script = ExtResource("solid")
+size = Vector2(64, 560)
+kind = "wall"
+
+[node name="RoofA" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 3400)
+script = ExtResource("solid")
+size = Vector2(1240, 300)
+kind = "rooftop"
+
+[node name="RoofB" type="StaticBody2D" parent="Level"]
+position = Vector2(1540, 3440)
+script = ExtResource("solid")
+size = Vector2(460, 260)
+kind = "rooftop"
+
+[node name="RoofLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, 2500)
+script = ExtResource("solid")
+size = Vector2(64, 1200)
+kind = "none"
+
+[node name="RoofEdge" type="StaticBody2D" parent="Level"]
+position = Vector2(1224, 2500)
+script = ExtResource("solid")
+size = Vector2(16, 900)
+kind = "none"
+
+[node name="Workshop" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -290)
+script = ExtResource("area")
+title = "THE TAILOR'S"
+subtitle = "Alterations. Enquire below."
+size = Vector2(3760, 390)
+ambient = Color(0.66, 0.62, 0.64, 1)
+rain = false
+music = &"ward7_tailor"
+
+[node name="LongHall" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 1110)
+script = ExtResource("area")
+title = ""
+subtitle = ""
+size = Vector2(1100, 390)
+ambient = Color(0.66, 0.56, 0.5, 1)
+rain = false
+music = &""
+on_map = false
+
+[node name="HighRoof" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, 2760)
+script = ExtResource("area")
+title = "THE HIGH ROOF"
+subtitle = "All of Ward-7"
+size = Vector2(2000, 760)
+ambient = Color(0.66, 0.62, 0.76, 1)
+rain = true
+music = &"ward7_high_roof"
+
+[node name="Hatch" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/TailorHatch")
+label = "UP TO THE SLAUGHTERHOUSE ROOF"
+
+[node name="Lift" type="Area2D" parent="Stage/Doors"]
+position = Vector2(3616, 0)
+script = ExtResource("door")
+target_path = NodePath("../LiftHead")
+label = "THE LIFT, UP"
+locked_until = &"tw_bell"
+locked_label = "THE LIFT. THE BOXES FIRST"
+
+[node name="LiftHead" type="Area2D" parent="Stage/Doors"]
+position = Vector2(132, 3400)
+script = ExtResource("door")
+target_path = NodePath("../Lift")
+label = "THE LIFT, DOWN"
+
+[node name="Shop" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(560, 0)
+script = ExtResource("checkpoint")
+
+[node name="Racks" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1960, 0)
+script = ExtResource("checkpoint")
+
+[node name="Scrap" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(3300, 0)
+script = ExtResource("checkpoint")
+
+[node name="Lamp1" type="Node2D" parent="Stage/SearchLights"]
+position = Vector2(964, -276)
+script = ExtResource("light")
+max_calls = 1
+reach = 330.0
+swing = 30.0
+swing_time = 5.6
+phase_offset = 0.0
+
+[node name="Lamp2" type="Node2D" parent="Stage/SearchLights"]
+position = Vector2(1286, -276)
+script = ExtResource("light")
+max_calls = 1
+reach = 330.0
+swing = 30.0
+swing_time = 5.6
+phase_offset = 1.7
+
+[node name="Lamp3" type="Node2D" parent="Stage/SearchLights"]
+position = Vector2(1586, -276)
+script = ExtResource("light")
+max_calls = 1
+reach = 330.0
+swing = 30.0
+swing_time = 5.6
+phase_offset = 3.1
+
+[node name="OrderBook" type="Area2D" parent="Stage/Lore"]
+position = Vector2(3500, 0)
+script = ExtResource("lore")
+lore_id = &"tailor_order_book"
+prompt = "READ THE ORDER BOOK"
+
+[node name="TheShop" type="Node2D" parent="Stage/Story"]
+position = Vector2(290, 0)
+script = ExtResource("scene")
+mark_id = &"tw_shop"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 220 -50 1.6", "RENJI: It's a shop. || SAKURA: It's a shop! It's got a little bell on the counter! || VOLT: It is a shop.", "KURO: It is a very clean shop.", "@wait 0.6", "KURO: That dummy is standing in first position. The next one is in second.", "KURO: Nobody taught them that. Somebody is wearing my family out here.", "@wait 0.8", "KURO: There are lamps ahead that turn. Stand under the shelves until they pass. And do not squeak.", "@camera hero")
+
+[node name="TheRacks" type="Node2D" parent="Stage/Story"]
+position = Vector2(1930, 0)
+script = ExtResource("scene")
+mark_id = &"tw_racks"
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera 160 -60 1.6", "@wait 0.8", "KURO: These have labels.", "KURO: 'Shoulder, left. Patient man.' 'Wrists, a pair. Slightly bossy.'", "@wait 1.0", "KURO: He was not patient. He was slow.", "@wait 0.6", "RENJI: That's your family. || SAKURA: Kuro... that's your family. || VOLT: These are your relatives.", "KURO: It is my clan. It is not the same thing.", "@wait 0.6", "RENJI: How many. || SAKURA: How many are there? || VOLT: I have counted them. Do you want me to say the number?", "KURO: Thirty-one names. I say them every morning. I do not need to count.", "@camera hero")
+
+[node name="TheBox" type="Node2D" parent="Stage/Story"]
+position = Vector2(3416, 0)
+script = ExtResource("scene")
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@camera -20 -40 0.8", "KURO: This is my old rig. I gave it to her when I had finished with it. The feet have been taken off.", "@wait 0.6", "RENJI: There's a bell. || SAKURA: There's a bell in here. A little one. || VOLT: There is a bell.", "KURO: A practice bell. It goes on the ankle, until nobody can hear you cross the hall.", "RENJI: Somebody's folded a bit of silk up, next to it. || SAKURA: And there's a bit of silk. She's folded it up so neatly. || VOLT: And a piece of silk. It has been folded.", "@wait 0.8", "KURO: She used to wrap the bell in it, so that I would not hear. That is cheating.", "@wait 1.4", "KURO: She had taken it off.", "@wait 1.4", "KURO: She wanted it to be loud.", "@wait 2.0", "@fade out 1.2", "@cue hall", "@cue night", "@cast SUZU suzu -3230 1400 idle", "@camera -2984 1350 0", "@wait 0.6", "@fade in 1.4", "@wait 0.6", "@cue quiet_steps", "@wait 5.0", "SUZU: ...I did it.", "@wait 0.8", "@face SUZU left", "SUZU: Kuro? I did the whole hall! Did you hear? You didn't, did you!", "@wait 1.6", "SUZU: Kuro?", "@wait 1.0", "@cue raid", "@wait 1.6", "SUZU: ...Kuro? Is that you?", "@wait 1.8", "@fade out 0.8", "@gone SUZU", "@cue back", "@camera -20 -40 0", "@wait 1.0", "@fade in 1.0", "KURO: I had gone to see the lights. By myself. It was one night.", "RENJI: That's the night they came. || SAKURA: That was the night they came. || VOLT: That was the night that they came.", "KURO: That is why I was missed.", "@wait 1.4", "KURO: I slept on this roof last winter. I heard something, once, under the rain. I told myself that it was a loose tile.", "@wait 2.2", "RENJI: How old was she? || SAKURA: How old was she? || VOLT: How old was she?", "KURO: Seventeen, that night. Nineteen, by his books.", "@wait 1.2", "KURO: I say thirty-one names in the morning. There are thirty-two. I have never been able to say hers.", "@wait 1.2", "KURO: The boy has the feet. Not a copy. The ones that she ran in. They have gone on from where she stopped.", "RENJI: You can cut them out? || SAKURA: But you can get them out of him, can't you? || VOLT: Can they be removed?", "KURO: Yes.", "RENJI: What happens to them? || SAKURA: What happens to them, after? || VOLT: What happens to them afterwards?", "@wait 1.2", "KURO: Nothing. It is the last of her. That is what happens to it.", "@wait 0.8", "KURO: That lift goes to the top. She always wanted to see it from the top.", "@mark tw_bell", "@camera hero")
+by_hand = true
+
+[node name="TheForm" type="Node2D" parent="Stage/Story"]
+position = Vector2(700, 3400)
+script = ExtResource("scene")
+after_clear = true
+any_pair = true
+lines = PackedStringArray("@fade out 0.6", "@cue stage", "@cast KURO kuro 70 0 idle left", "@cast TAM tam -40 0 idle", "@camera 10 -50 0", "@fade in 0.8", "@wait 0.8", "KURO: Rest.", "@act TAM interact", "@wait 1.4", "TAM: ...Why did I bow?", "KURO: Because that is how practice ends.", "@wait 0.8", "TAM: It's stopped. It's listening to you. It never stops.", "TAM: There's a little hop in it. I thought I was doing it wrong.", "KURO: So did I. You are not doing it wrong.", "@wait 0.8", "TAM: Who was it?", "@wait 2.0", "KURO: My sister. Those were hers.", "@wait 0.6", "TAM: I nicked them. I'm sorry! I was only going to sell them, I only put them on to see...", "@wait 1.4", "KURO: You carried her out of that room. Nobody else had.", "@wait 1.4", "KURO: Once more. From the bow. All of it.", "TAM: And then you'll take it out?", "KURO: Yes.", "@wait 0.8", "@walk KURO 190 60", "@face KURO left", "@camera -10 -60 1.4", "@act TAM interact", "@wait 1.0", "@act TAM light1", "@wait 0.5", "@act TAM light2", "@wait 0.6", "@leap TAM -120 0 0.6", "@leap TAM -150 0 0.26", "@face TAM right", "@act TAM light3", "@wait 0.9", "@walk TAM -60 170", "@act TAM rising", "@wait 0.8", "@act TAM heavy", "@wait 1.0", "@leap TAM 10 0 0.6", "@leap TAM 40 0 0.26", "@act TAM light1", "@wait 0.5", "@act TAM block", "@wait 0.8", "@walk KURO 86 50", "@wait 0.8", "@act KURO interact", "@sound ui_move", "@wait 0.8", "KURO: Your left foot turns in. I tell you every day.", "@wait 0.8", "@cue see", "@cast TAM suzu 40 0 idle", "@wait 1.2", "SUZU: Is that better?", "KURO: ...Yes. That is better.", "@wait 2.2", "KURO: That was the whole hall, Suzu.", "@wait 1.0", "KURO: I heard you.", "@wait 1.4", "@act KURO ambush", "@wait 0.16", "@cue cut", "@cast TAM tam 40 0 knockdown", "@act TAM knockdown", "@wait 2.6", "@act KURO idle", "@wait 1.4", "@act TAM get_up", "@wait 0.7", "@act TAM idle", "TAM: Lio?", "@cast LIO lio -420 0 idle", "@walk LIO -40 190", "LIO: Say it again. Tam! Say my name again.", "TAM: Lio. My feet are really heavy.", "LIO: That's just feet! That's what they're like!", "@wait 0.8", "@gone KURO", "@wait 0.8", "TAM: There was... he was right there.", "@wait 0.8", "@fade out 1.0", "@gone TAM", "@gone LIO", "@cast KURO kuro 1040 40 idle left", "@camera 1040 -30 0", "@fade in 1.4", "@wait 1.6", "@act KURO interact", "@wait 1.8", "@cue bell", "@wait 3.2", "@fade out 1.6", "@hero 60", "@camera hero", "@wait 0.6", "@fade in 1.0", "RENJI: There's rice. When you want it. || SAKURA: We're downstairs. When you want. We're not going anywhere. || VOLT: We are at the bottom of the stairs. There is no hurry.", "KURO: ...In a while.", "@mark tw_done")
+by_hand = true
+
+[node name="Box" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3416, 0)
+script = ExtResource("spot")
+prompt = "OPEN THE BOX"
+
+[node name="TailorFight" type="Node2D" parent="Stage/Quests"]
+script = ExtResource("tailor")
+mark_id = &"tw_tailor"
+boss_title = "THE TAILOR"
+song_kicks_in = 14.8
+boss_subtitle = "Wearing somebody else"
+meeting = PackedStringArray("@camera 480 -40 1.4", "TAILOR: Do wipe your feet. Oh. No, don't. You haven't left a mark.", "TAILOR: Ash-Veil! I'd know that cut anywhere. I've unpicked thirty-two of them.", "KURO: Thirty-one.", "TAILOR: Thirty-two. I keep very good books.", "@wait 1.0", "RENJI: Kuro. || SAKURA: Kuro, don't listen. || VOLT: Kuro. Your breathing has changed.", "KURO: It has not. Let them put one on.", "TAILOR: This one was a big fellow. Nobody has the knees for him. Shall we?", "@camera hero")
+uncle = PackedStringArray("@cue snap", "@wait 0.8", "KURO: Genzo. My uncle. He broke my arm to teach me how to fall.", "TAILOR: And? Nothing? People usually sit down, at this point.", "KURO: Next.", "@camera hero")
+aunt = PackedStringArray("@cue snap", "@wait 0.8", "KURO: Ise. My aunt. If she could hear us breathing, we did not eat.", "TAILOR: You don't mind at all, do you? They're only coats to you.", "KURO: You are wearing them badly. That is all that I mind.", "@camera hero")
+grandmother = PackedStringArray("@cue snap", "@wait 1.0", "KURO: Haru. My grandmother. She said that a child who cries is a child who can be found.", "KURO: Is that everybody?", "TAILOR: Not a flicker! I'm quite hurt. ...There's one more. I don't show people her.", "TAILOR: She isn't for sale. Some boy broke in and stole her feet last week, so you'll have to excuse the copy.")
+hints = PackedStringArray("KURO: He never could turn round quickly. Get behind him.", "KURO: She cannot throw what is standing next to her.", "KURO: The left. She always came from the left.", "KURO: When you hop, you are in the air.")
+her = PackedStringArray("@camera 455 -40 0", "@wait 0.5", "@fade in 0.6", "@wait 0.4", "@cue wear", "@wait 1.6", "@cue hop", "@wait 3.4", "@wait 0.8", "KURO: Do that again.", "TAILOR: The little hop? That's the fault in her. I never could get it out.", "@wait 0.8", "@fade out 1.0", "@cue hall", "@cast LITTLE_KURO kuro -1678 1400 idle left", "@cast SUZU suzu -2088 1400 idle", "@camera -1928 1350 0", "@fade in 1.2", "@wait 0.5", "SUZU: It's horrible! It still thinks that I'm you!", "KURO: It is a good rig. I wore it for six years.", "SUZU: It goes before I do! It just goes, and then I've got to go with it!", "KURO: Then be earlier. From the bow.", "@cue try", "@wait 2.9", "SUZU: ...Ow.", "@wait 0.5", "KURO: You hopped.", "@act SUZU get_up", "@wait 0.6", "@act SUZU idle", "SUZU: I was catching up!", "KURO: When you hop, you are in the air. Anybody can hit you there. And I can hear it.", "SUZU: You can always hear it.", "KURO: Yes. Again.", "@wait 0.4", "@walk SUZU -1908 60", "@walk LITTLE_KURO -1858 50", "@act LITTLE_KURO interact", "@wait 0.9", "KURO: Your left foot turns in. I tell you every day.", "SUZU: Is that better?", "KURO: No.", "@act LITTLE_KURO idle", "@wait 0.9", "KURO: ...Yes. That is better.", "SUZU: You smiled!", "KURO: I did not.", "SUZU: When I can do the whole hall, you've got to take me to see the lights. All of Ward-7, from the top.", "KURO: When you can do it and I do not hear you.", "@wait 0.8", "@fade out 1.2", "@gone SUZU", "@gone LITTLE_KURO", "@cue back", "@camera 400 -40 0", "@wait 0.8", "@fade in 0.8", "@wait 0.6", "KURO: That is Suzu.", "TAILOR: Is that how you say it? She'd stopped telling me by the end.", "@wait 0.6", "KURO: She died at the temple. With all of them. There was a fire. I buried her coat.", "TAILOR: Oh! Oh, no. The others came in on a cart. She walked in.", "@wait 1.4", "TAILOR: The rest only wore the thing. She'd learned to ride it! You can't unpick that. It only shows when she's moving.", "TAILOR: So I had her run. This floor, up and down. Two winters.", "TAILOR: When she slowed, I turned it up. And she would hop! I begged her. It spoiled every copy.", "TAILOR: She said that her brother could always hear it.", "@wait 2.4", "TAILOR: It went on running for five days after she'd stopped. Lovely work. I didn't like to switch it off.", "@wait 2.6", "RENJI: Kuro. || SAKURA: Kuro... || VOLT: Kuro.", "KURO: Go outside.", "RENJI: We're not leaving you with... || SAKURA: We're not going to leave you here with... || VOLT: I do not think that we should...", "KURO: Go outside!", "@wait 0.6", "@cue rage", "@wait 0.9", "@camera hero")
+her_again = PackedStringArray("@camera 455 -40 0", "@cue wear", "@fade in 0.4", "@wait 0.8", "KURO: Go outside!", "@cue rage", "@wait 0.6", "@camera hero")
+after = PackedStringArray("@wait 0.5", "@cue strike", "@wait 0.5", "@cue strike", "@wait 0.42", "@cue strike", "@wait 0.34", "@cue strike", "@wait 0.3", "@cue strike", "RENJI: Kuro. || SAKURA: Kuro! Kuro, stop! || VOLT: Kuro.", "@cue strike", "@wait 0.3", "@cue strike", "@wait 0.3", "@cue strike", "RENJI: Kuro. He stopped moving a while ago. || SAKURA: He's not moving! He hasn't been moving for ages! Kuro, please! || VOLT: Kuro. He stopped moving some time ago.", "@cue quiet", "@wait 2.0", "@fade in 1.8", "@wait 1.6", "KURO: ...I did not hear you.", "RENJI: I know. || SAKURA: I know. It's all right. I know. || VOLT: I know. I said it six times.", "@wait 1.4", "RENJI: There's a box by the lift. It's got her name on it. || SAKURA: There's... there's a box by the lift. It's got her name on it. || VOLT: There is a box by the lift. It has her name on it.", "@wait 1.0")
+
+[node name="TamFight" type="Node2D" parent="Stage/Quests"]
+script = ExtResource("tam")
+boss_title = "TAM"
+boss_subtitle = "Running on somebody else"
+song_kicks_in = 11.2
+meeting = PackedStringArray("@camera 560 -60 1.8", "TAM: Don't come near me! It goes for people! I can't, it won't let me stop!", "KURO: I know. I taught it.", "@wait 0.8", "KURO: Stay back, all of you. Nobody is to hit him.", "KURO: I have finished hitting people tonight.", "@wait 0.4", "KURO: From the bow, then. I am listening.", "@camera hero")
+no_use = PackedStringArray("KURO: No. He is not the one who is fighting.")
+on_the_way = PackedStringArray("KURO: Your weight is late. Again.", "TAM: I'm not doing this! It's doing it! / KURO: I know. Let it run.", "KURO: Good. Again. / TAM: How do you know what it's going to do?", "TAM: My arms hurt. / KURO: Good. Those are yours.")
+
+[node name="Run" type="Node2D" parent="Stage/Quests"]
+script = ExtResource("run")
+workshop = NodePath("../../Areas/Workshop")
+hall = NodePath("../../Areas/LongHall")
+roof = NodePath("../../Areas/HighRoof")
+tailor_fight = NodePath("../TailorFight")
+tam_fight = NodePath("../TamFight")
+box = NodePath("../Box")
+box_scene = NodePath("../../Story/TheBox")
+last_scene = NodePath("../../Story/TheForm")
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" type="Node3D" parent="Set3D"]
+script = ExtResource("set")
+own_textures = "res://assets/textures/ward7"
+more_textures = PackedStringArray("res://assets/textures/cinder_side", "res://assets/textures/hub", "res://assets/textures/missions")
+
+[node name="TailorSet" parent="Set3D/Set" instance=ExtResource("glb")]

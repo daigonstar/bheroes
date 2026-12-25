@@ -165,6 +165,14 @@ func _lessons() -> void:
 	await did("dodge")
 	await frames(4)
 	check(await until(func() -> bool: return is_equal_approx(Engine.time_scale, 1.0)), "and speeds up again")
+	check(await until(func() -> bool: return guide.current != null and guide.current.teaches == "crouch", 12.0), "the next rifle shot (crouch)")
+	var hp := hero.hp
+	input.press(&"move_down")
+	await did("crouch")
+	await frames(50)
+	check(hero.hp == hp, "...and the shot goes over")
+	input.release(&"move_down")
+	check(await until(func() -> bool: return is_equal_approx(Engine.time_scale, 1.0)), "time is back to normal again")
 
 	only("MarketTrooper1")
 	hero._invulnerable = 999.0

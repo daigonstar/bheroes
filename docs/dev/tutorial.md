@@ -13,6 +13,7 @@ useful, and goes away for good once you've pressed it. Nothing stops the game.
 | Light attack | at the first trooper. It takes three hits, so you see the combo |
 | Heavy attack | at the first drone |
 | Dodge | when the first rifle shot is about to hit. Time slows down once, so you can react |
+| Crouch | when the next rifle shot is about to hit. Hold down and it goes over your head |
 | Drop down | on the skybridge |
 | Flame Dash | next to the first trooper in the market, while its shield is up |
 | Guard | when the riot trooper swings. Time slows down here too |

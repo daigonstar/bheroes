@@ -1,27 +1,31 @@
 {
  "berth": {
   "size": [
-   112,
+   108,
    112
-  ]
+  ],
+  "density": 4
  },
  "boat": {
   "size": [
-   240,
-   96
-  ]
+   274,
+   88
+  ],
+  "density": 4
  },
  "bollard": {
   "size": [
    40,
    40
-  ]
+  ],
+  "density": 4
  },
  "cargo": {
   "size": [
-   112,
-   72
-  ]
+   100,
+   84
+  ],
+  "density": 4
  },
  "container_blue": {
   "size": [
@@ -45,7 +49,8 @@
   "size": [
    104,
    88
-  ]
+  ],
+  "density": 4
  },
  "deck_plate": {
   "size": [
@@ -55,15 +60,17 @@
  },
  "fish_rack": {
   "size": [
-   120,
+   124,
    80
-  ]
+  ],
+  "density": 4
  },
  "flood_head": {
   "size": [
-   80,
-   48
-  ]
+   84,
+   40
+  ],
+  "density": 4
  },
  "hull_black": {
   "size": [
@@ -87,37 +94,40 @@
   "size": [
    40,
    40
-  ]
+  ],
+  "density": 4
  },
  "light_red": {
   "size": [
-   192,
+   256,
    96
   ]
  },
  "light_white": {
   "size": [
-   192,
+   256,
    96
   ]
  },
  "loft_front": {
   "size": [
    192,
-   160
+   192
   ]
  },
  "nets": {
   "size": [
-   192,
-   104
-  ]
+   208,
+   84
+  ],
+  "density": 4
  },
  "porthole": {
   "size": [
    32,
    32
-  ]
+  ],
+  "density": 4
  },
  "quay_face": {
   "size": [
@@ -139,7 +149,7 @@
  },
  "shed_wall": {
   "size": [
-   128,
+   160,
    160
   ]
  },
@@ -147,49 +157,56 @@
   "size": [
    88,
    88
-  ]
+  ],
+  "density": 4
  },
  "sign_cure": {
   "size": [
-   112,
-   144
-  ]
+   66,
+   92
+  ],
+  "density": 4
  },
  "sign_dock19": {
   "size": [
-   240,
-   64
-  ]
+   220,
+   88
+  ],
+  "density": 4
  },
  "sign_hold1": {
   "size": [
-   158,
-   50
-  ]
+   144,
+   68
+  ],
+  "density": 4
  },
  "sign_hold2": {
   "size": [
-   158,
-   50
-  ]
+   144,
+   68
+  ],
+  "density": 4
  },
  "sign_meridian": {
   "size": [
-   210,
-   54
-  ]
+   198,
+   64
+  ],
+  "density": 4
  },
  "timber": {
   "size": [
-   192,
+   256,
    96
   ]
  },
  "tyre": {
   "size": [
-   44,
-   52
-  ]
+   34,
+   60
+  ],
+  "density": 4
  },
  "water": {
   "size": [

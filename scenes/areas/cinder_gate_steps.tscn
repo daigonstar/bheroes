@@ -1,0 +1,341 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/stair_block.gd" id="stair"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" path="res://scripts/world/side/story_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://scripts/world/side/story_spot.gd" id="spot"]
+[ext_resource type="Script" path="res://scripts/world/side/gate_steps.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/enemies/shepherd_fight.gd" id="fight"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow.tscn" id="hollow"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_gate_steps/gate_steps_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="CinderGateSteps" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/cinder_gate_steps/layout.json"
+blender_script = "res://tools/blender/build_gate_steps.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="LeftWall" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -1300)
+script = ExtResource("solid")
+size = Vector2(64, 1500)
+kind = "side_wall"
+
+[node name="RightWall" type="StaticBody2D" parent="Level"]
+position = Vector2(3760, -1400)
+script = ExtResource("solid")
+size = Vector2(64, 1600)
+kind = "house_wall"
+
+[node name="Street" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(3760, 200)
+kind = "street"
+
+[node name="LandingOne" type="StaticBody2D" parent="Level"]
+position = Vector2(1000, -240)
+script = ExtResource("solid")
+size = Vector2(2760, 240)
+kind = "gate_landing"
+
+[node name="LandingTwo" type="StaticBody2D" parent="Level"]
+position = Vector2(1800, -480)
+script = ExtResource("solid")
+size = Vector2(1960, 240)
+kind = "gate_landing"
+
+[node name="Terrace" type="StaticBody2D" parent="Level"]
+position = Vector2(2600, -720)
+script = ExtResource("solid")
+size = Vector2(1160, 240)
+kind = "gate_terrace"
+
+[node name="FlightOne" type="StaticBody2D" parent="Level"]
+position = Vector2(500, -240)
+script = ExtResource("stair")
+size = Vector2(500, 240)
+kind = "gate_stair"
+
+[node name="FlightTwo" type="StaticBody2D" parent="Level"]
+position = Vector2(1300, -480)
+script = ExtResource("stair")
+size = Vector2(500, 240)
+kind = "gate_stair"
+
+[node name="FlightThree" type="StaticBody2D" parent="Level"]
+position = Vector2(2100, -720)
+script = ExtResource("stair")
+size = Vector2(500, 240)
+kind = "gate_stair"
+
+[node name="GateSteps" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -1220)
+script = ExtResource("area")
+title = "THE GATE STEPS"
+subtitle = "Kurogane House"
+size = Vector2(3760, 1400)
+ambient = Color(0.54, 0.54, 0.68, 1)
+music = &"cinder_gate_steps"
+
+[node name="Foot" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/GateStair")
+label = "BACK TO THE STREET"
+
+[node name="LandingTwoPoint" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1880, -480)
+script = ExtResource("checkpoint")
+
+[node name="TerracePoint" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2650, -720)
+script = ExtResource("checkpoint")
+
+[node name="Person01" parent="People" instance=ExtResource("hollow")]
+position = Vector2(262, 0)
+line = "—after you, I'm in no rush, my knees are—"
+sprite_sheet = "res://assets/npcs/centre_crowd_06/anims.json"
+drained = true
+
+[node name="Person02" parent="People" instance=ExtResource("hollow")]
+position = Vector2(372, 0)
+line = "—is there room for one more on the—"
+
+[node name="Person03" parent="People" instance=ExtResource("hollow")]
+position = Vector2(452, 0)
+line = "—here, share mine, it's a big umbrella—"
+sprite_sheet = "res://assets/npcs/centre_crowd_01/anims.json"
+drained = true
+
+[node name="Person04" parent="People" instance=ExtResource("hollow")]
+position = Vector2(566, -31.7)
+line = "—mind that step, it's the wet one—"
+anim = &"idle_b"
+
+[node name="Person05" parent="People" instance=ExtResource("hollow")]
+position = Vector2(690, -91.2)
+line = "—I brought oranges, does anyone want an—"
+sprite_sheet = "res://assets/npcs/centre_crowd_09/anims.json"
+drained = true
+
+[node name="Person06" parent="People" instance=ExtResource("hollow")]
+position = Vector2(816, -151.7)
+line = "—lean on me, go on, I don't mind—"
+anim = &"idle_c"
+
+[node name="Person07" parent="People" instance=ExtResource("hollow")]
+position = Vector2(934, -208.3)
+line = "—you have the scarf, I'm boiling, hones—"
+sprite_sheet = "res://assets/npcs/centre_crowd_03/anims.json"
+drained = true
+
+[node name="Person08" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1090, -240)
+line = "—no, sit down, sit on my case, it's—"
+sprite_sheet = "res://assets/npcs/centre_crowd_02/anims.json"
+drained = true
+
+[node name="Person09" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1206, -240)
+line = "—she'll be asleep by now, bless her—"
+
+[node name="Person10" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1364, -270.7)
+line = "—let me see that hand, it's only a gra—"
+sprite_sheet = "res://assets/npcs/centre_crowd_08/anims.json"
+drained = true
+
+[node name="Person11" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1490, -331.2)
+line = "—budge up, let the lady through—"
+anim = &"idle_b"
+
+[node name="Person12" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1606, -386.9)
+line = "—take my shoes, they're flat, I can go—"
+sprite_sheet = "res://assets/npcs/centre_crowd_10/anims.json"
+drained = true
+
+[node name="Person13" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1734, -448.3)
+line = "—saved you the dry bit, by the wall—"
+anim = &"idle_c"
+
+[node name="Person14" parent="People" instance=ExtResource("hollow")]
+position = Vector2(1884, -480)
+line = "—you're not in the way, you're all ri—"
+sprite_sheet = "res://assets/npcs/centre_crowd_11/anims.json"
+drained = true
+
+[node name="Person15" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2064, -480)
+line = "—I've got sweets somewhere, hang on, I've—"
+
+[node name="Person16" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2186, -521.3)
+line = "—want to hear the one about the duck—"
+sprite_sheet = "res://assets/npcs/centre_crowd_04/anims.json"
+drained = true
+
+[node name="Person17" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2330, -590.4)
+line = "—that's it, big breaths, same as me—"
+anim = &"idle_b"
+
+[node name="Person18" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2486, -665.3)
+line = "—tuck your hands in my sleeves, there—"
+sprite_sheet = "res://assets/npcs/centre_crowd_01/anims.json"
+drained = true
+
+[node name="Person19" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2790, -720)
+line = "—I'll go last, I like the rain, me—"
+anim = &"idle_c"
+
+[node name="Person20" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2868, -720)
+line = "—hold my place, I'll fetch your bag—"
+sprite_sheet = "res://assets/npcs/centre_crowd_09/anims.json"
+drained = true
+
+[node name="Person21" parent="People" instance=ExtResource("hollow")]
+position = Vector2(2958, -720)
+line = "—there now, there now, I've got you—"
+
+[node name="Person22" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3046, -720)
+line = "—after this we'll all have tea, I'll put—"
+sprite_sheet = "res://assets/npcs/centre_crowd_02/anims.json"
+drained = true
+
+[node name="Person23" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3392, -720)
+line = "—give her here, your arms must be—"
+sprite_sheet = "res://assets/npcs/centre_crowd_03/anims.json"
+drained = true
+face_left = true
+
+[node name="Person24" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3484, -720)
+line = "—I've known worse nights, and better com—"
+sprite_sheet = "res://assets/npcs/centre_crowd_06/anims.json"
+drained = true
+face_left = true
+
+[node name="Teo" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3146, -720)
+scale = Vector2(0.7, 0.7)
+sprite_sheet = "res://assets/npcs/gate_teo/anims.json"
+drained = true
+line = "—is it nearly us, Nao, is it nearly—"
+
+[node name="Nao" parent="People" instance=ExtResource("hollow")]
+position = Vector2(3180, -720)
+sprite_sheet = "res://assets/npcs/gate_nao/anims.json"
+drained = true
+line = "—you have my coat, Teo, I'm not even co—"
+
+[node name="AtTheFoot" type="Node2D" parent="Stage/Story"]
+position = Vector2(200, 0)
+script = ExtResource("scene")
+mark_id = &"gate_foot"
+lines = PackedStringArray("@camera 420 -60 1.6", "SAKURA: They're all facing the same way.", "RENJI: How many.", "SAKURA: Twenty-six. I used to count them from my window. I stopped, because it was always twenty-six.", "@camera 3050 -800 4.5", "@wait 0.6", "SAKURA: The lamp's on. They still light it. Every evening, somebody comes out and lights it, and goes back in.", "@wait 0.6", "@camera hero")
+after_clear = true
+
+[node name="TheNotice" type="Node2D" parent="Stage/Story"]
+position = Vector2(1960, -480)
+script = ExtResource("scene")
+mark_id = &"gate_order"
+lines = PackedStringArray("@camera 70 -30 0.8", "NOTICE: These steps will be cleared tonight at eleven. Persons found here will be collected, for their comfort.", "RENJI: There's a seal on it.", "NOTICE: Requested by Kurogane House, under the usual arrangement. Archon thanks the House for its patience.", "SAKURA: That's ours. That's the real one, it's got the chip in it. I chipped it. I was six.", "@wait 0.6", "SAKURA: Somebody sat down at the good table and asked for this.", "RENJI: Sakura. What time is it.", "SAKURA: ...Ten to. It's ten to eleven.", "@camera hero")
+after_clear = true
+
+[node name="FindingNao" type="Node2D" parent="Stage/Story"]
+position = Vector2(2690, -720)
+script = ExtResource("scene")
+mark_id = &"gate_nao_found"
+lines = PackedStringArray("@camera 470 -20 1.8", "@wait 0.8", "SAKURA: Nao.", "@wait 1.0", "SAKURA: That's Nao. We had a den under the laundry. That's Teo, holding on. He's eight. He was eight.", "SAKURA: I used to say it all the time. If anything bad ever happens, come to our gate, and I'll let you in.", "RENJI: They came.", "SAKURA: Yes.", "@wait 0.6", "@camera hero")
+after_clear = true
+
+[node name="NaoWakes" type="Node2D" parent="Stage/Story"]
+position = Vector2(3180, -720)
+script = ExtResource("scene")
+lines = PackedStringArray("@fade out 0.4", "@cue stage", "@camera 30 -58 0", "@fade in 0.6", "@wait 0.8", "SAKURA: I've got something of yours. You lent it to me for the lantern fair, and I never gave it back.", "SAKURA: I've worn it every day. When people said it was nice, I said thank you.", "@wait 0.4", "@cue wake", "@sound heal", "@wait 2.8", "NAO: —cold. I'm not even cold. I'm...", "@cue look", "@wait 0.6", "NAO: Sakura! You came down!", "NAO: You lit it! I told them that was you. I said, look, she's lit the lamp, she's coming down.", "SAKURA: Nao. It's been three years.", "NAO: What has?", "@wait 1.0", "@cue teo", "NAO: Teo? Teo, look who it is. ...Why's he doing that? Why won't he look at me?", "SAKURA: I only had one thing that was yours. I haven't got anything of his.", "@wait 1.2", "NAO: Teo wanted to go by the drains. There was a way out. I said no, wait, she's lit it.", "@cue look", "SAKURA: I had the bar in my hands. They told me to put it down. I lit the lamp so you'd know somebody heard.", "@wait 1.6", "NAO: ...We'd have gone. If it was dark, we'd have gone.", "SAKURA: I know. I'm...", "NAO: Don't. If you say it, I'll say it's all right. It isn't.", "@wait 1.2", "NAO: Turn it off.", "@wait 0.8", "@camera 60 -86 1.0", "@cue lamp", "@wait 3.0", "@camera 0 -30 1.6", "@cue teo", "@wait 2.4", "@fade out 1.2", "@cue unstage", "@mark gate_nao_awake", "@hero 150 left", "@wait 0.8", "@camera hero", "@fade in 1.2", "RENJI: Ticket office has blankets. I'll carry.", "SAKURA: ...Twenty-five. Teo gets the thick one.")
+by_hand = true
+after_clear = true
+
+[node name="ClipSpot" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3200, -720)
+script = ExtResource("spot")
+prompt = "GIVE THE CLIP BACK"
+
+[node name="SoupSpot" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3110, -720)
+script = ExtResource("spot")
+prompt = "LEAVE SOUP"
+
+[node name="BowlSpot" type="Area2D" parent="Stage/Quests"]
+position = Vector2(3110, -720)
+script = ExtResource("spot")
+prompt = "TAKE THE BOWL"
+
+[node name="Shepherd" type="Node2D" parent="Stage/Quests"]
+script = ExtResource("fight")
+mark_id = &"gate_shepherd"
+music = &"boss_shepherd"
+meeting = PackedStringArray("@camera 60 40 1.4", "SHEPHERD: Good evening. Please stay where you are. You don't need to bring anything.", "@cue climb", "@wait 3.2", "SHEPHERD: One step at a time. There is room for everybody.", "@camera 260 -20 0.8", "SAKURA: No. No, they're staying here. They've waited, they've done nothing but wait!", "RENJI: Then it doesn't get past us.")
+at_the_gate = PackedStringArray("@cue reach", "@camera 440 -40 1.4", "SHEPHERD: Smallest first, please.", "@cue take", "@wait 1.4", "SAKURA: That's Teo. Put him down! Put him DOWN!", "@cue run", "@camera 550 -50 0.7", "@cue hammer", "@wait 0.4", "@cue hammer", "@wait 0.5", "SAKURA: Itsuki! It's me! Open the gate!", "@cue hammer", "@wait 1.0", "ITSUKI: Sakura? Are you hurt? Go round by the garden. I can get you in. Just you.", "SAKURA: There are twenty-six people out here.", "@wait 3.0", "SAKURA: ...Okay.", "@wait 0.8", "@camera hero")
+wrecked = PackedStringArray("SHEPHERD: Thank you for your patience. Thank you for your pati—", "SAKURA: Is everybody... count them. Somebody count them, I can't.", "RENJI: Twenty-six.")
+song_kicks_in = 11.7
+boss_title = "THE SHEPHERD"
+boss_subtitle = "Archon collection unit"
+
+[node name="Gate" type="Node2D" parent="Stage/Quests"]
+position = Vector2(3250, -720)
+script = ExtResource("gate")
+people = NodePath("../../../People")
+nao = NodePath("../../../People/Nao")
+teo = NodePath("../../../People/Teo")
+fight = NodePath("../Shepherd")
+waking = NodePath("../../Story/NaoWakes")
+clip_spot = NodePath("../ClipSpot")
+soup_spot = NodePath("../SoupSpot")
+bowl_spot = NodePath("../BowlSpot")
+clip_item = NodePath("../../../Items/NaosClip")
+
+[node name="NaosClip" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(480, 0)
+item_id = &"naos_clip"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" type="Node3D" parent="Set3D"]
+script = ExtResource("set")
+own_textures = "res://assets/textures/cinder_side"
+more_textures = PackedStringArray("res://assets/textures/hub", "res://assets/textures/missions")
+
+[node name="GateStepsSet" parent="Set3D/Set" instance=ExtResource("glb")]

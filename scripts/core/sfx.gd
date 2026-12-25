@@ -85,6 +85,7 @@ const EVENTS := {
 	&"boss_card": {"volume": 0.0, "pitch": 0.0, "gap": 0.5},
 	&"poise_break": {"volume": -1.0, "pitch": 0.03, "gap": 0.3},
 	&"horn": {"volume": -3.0, "pitch": 0.02, "gap": 1.0},
+	&"small_bell": {"volume": -4.0, "pitch": 0.0, "gap": 0.1},
 	&"bell_toll": {"volume": -3.0, "pitch": 0.02, "gap": 0.8},
 	&"overcharge": {"volume": -2.0, "pitch": 0.0, "gap": 0.5},
 	# Menus

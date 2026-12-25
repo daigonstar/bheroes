@@ -1,6 +1,7 @@
 [gd_scene load_steps=53 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/stage/ward_door.gd" id="wdoor"]
+[ext_resource type="PackedScene" path="res://scenes/areas/cinder_gate_steps.tscn" id="area_gate_steps"]
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
 [ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
@@ -61,6 +62,7 @@ ambient_light_energy = 1.15
 fog_enabled = true
 fog_light_color = Color(0.2, 0.17, 0.32, 1)
 fog_density = 0.011
+fog_sky_affect = 0.25
 glow_enabled = true
 glow_intensity = 0.9
 glow_bloom = 0.15
@@ -1643,6 +1645,16 @@ target_path = NodePath("../../../Heights/Stage/Doors/KilnRoofDoor")
 label = "KILN HEIGHTS ROOF"
 opens_from_other_side = &"kiln_roof_open"
 
+[node name="GateStair" type="Area2D" parent="Stage/Doors"]
+position = Vector2(16340, 0)
+script = ExtResource("30_door")
+target_path = NodePath("../../../Areas/GateSteps/Stage/Doors/Foot")
+label = "THE GATE STEPS"
+locked_until = &"gate_asked"
+locked_label = "THE GATE STEPS, ROPED OFF"
+needs_hero = &"sakura"
+needs_hero_until = &"lamp_at_gate"
+
 [node name="LoftGate" type="Area2D" parent="Stage/Doors"]
 position = Vector2(15210, 0)
 script = ExtResource("hero_door")
@@ -1771,6 +1783,17 @@ buttons = Array[StringName]([&"dodge"])
 when = 2
 length = 900.0
 height = 220.0
+slow_down = true
+
+[node name="Crouch" type="Node2D" parent="Stage/Lessons"]
+position = Vector2(1040, 0)
+script = ExtResource("lesson")
+teaches = "crouch"
+text = "Or hold down to duck under it"
+buttons = Array[StringName]([&"move_down"])
+when = 2
+length = 900.0
+height = 60.0
 slow_down = true
 
 [node name="Guard" type="Node2D" parent="Stage/Lessons"]
@@ -2056,6 +2079,9 @@ lines = PackedStringArray("VOLT (COMM): That mast has been silent since you took
 [node name="HeroRooms" parent="Areas" instance=ExtResource("area_hero_rooms")]
 position = Vector2(0, 21000)
 
+[node name="GateSteps" parent="Areas" instance=ExtResource("area_gate_steps")]
+position = Vector2(0, 26000)
+
 [node name="Quests" type="Node2D" parent="."]
 
 [node name="MrOkabe" type="Area2D" parent="Quests"]
@@ -2069,6 +2095,15 @@ after = PackedStringArray("MR. OKABE: I won't order yet. It'd go cold. Emi likes
 hollow = NodePath("../../Hollows/NoodleHollow2")
 awake_line = "Emi. Her name's Emi."
 prompt = "LISTEN"
+
+[node name="GateStairSakura" type="Area2D" parent="Quests"]
+position = Vector2(16296, 0)
+script = ExtResource("36_giver")
+quest_id = &"lamp_at_gate"
+offer = PackedStringArray("SAKURA: That's our stair. It goes right up to the gate. I always go round, there's a way past the baker's, it's much nicer.", "RENJI: Baker's is shut.", "SAKURA: It's been shut three years. I still go round.", "SAKURA: There are people on it. You can see them from the roofs. I told you those were railings.", "SAKURA: I'd like to go up. I mean, I don't want to at all. But I'd like to, please.")
+remind = PackedStringArray("SAKURA: It's just stairs. It's a lot of stairs, but it's just stairs.")
+talk_mark = &"gate_asked"
+prompt = "ASK SAKURA"
 
 [node name="Finds" type="Node2D" parent="."]
 

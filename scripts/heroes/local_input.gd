@@ -6,6 +6,9 @@ extends HeroInput
 func move_axis() -> float:
 	return Input.get_axis(&"move_left", &"move_right")
 
+func down_strength() -> float:
+	return Input.get_action_strength(&"move_down")
+
 func is_held(action: StringName) -> bool:
 	return Input.is_action_pressed(action)
 

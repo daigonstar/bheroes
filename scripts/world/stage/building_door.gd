@@ -29,6 +29,10 @@ signal entered(door: BuildingDoor, target: BuildingDoor)
 ## crew the key). Empty: no lock.
 @export var locked_until: StringName = &""
 @export var locked_label := "LOCKED"
+## Locked unless this hero is one of the two on the mission. Empty: anybody can go in.
+@export var needs_hero: StringName = &""
+## This mark or finished quest does away with Needs Hero.
+@export var needs_hero_until: StringName = &""
 
 var _hero_inside := false
 var _hero: HeroController
@@ -84,7 +88,11 @@ func bolted() -> bool:
 
 
 func locked() -> bool:
-	return locked_until != &"" and not Engine.is_editor_hint() and not Party.has_mark(locked_until) and not Party.quests_done.has(locked_until)
+	if Engine.is_editor_hint():
+		return false
+	if needs_hero != &"" and not Party.in_pair(needs_hero) and not (needs_hero_until != &"" and Party.happened(needs_hero_until)):
+		return true
+	return locked_until != &"" and not Party.has_mark(locked_until) and not Party.quests_done.has(locked_until)
 
 
 func target_door() -> BuildingDoor:
