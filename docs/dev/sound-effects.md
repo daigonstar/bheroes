@@ -70,6 +70,7 @@ pitch a little, which helps too.
 | `pickup` | picking up an item |
 | `level_up` | any hero levels up |
 | `hit_light` / `hit_heavy` | your attack hits an enemy (the weapon's smack) |
+| `hit_thump` | the low thud under every heavy hit, played on top of `hit_heavy` |
 | `enemy_hit` | the enemy's body taking it, layered under the hit |
 | `enemy_block` | the Aegis shield absorbs a hit |
 | `aegis_break` | the Aegis shield breaks |

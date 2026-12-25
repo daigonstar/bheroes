@@ -66,6 +66,7 @@ const EVENTS := {
 	# Hits landing on enemies
 	&"hit_light": {"volume": -3.0, "pitch": 0.12, "gap": 0.03},
 	&"hit_heavy": {"volume": -1.0, "pitch": 0.08, "gap": 0.04},
+	&"hit_thump": {"volume": -1.0, "pitch": 0.06, "gap": 0.06},  # the low end under a heavy hit
 	&"enemy_hit": {"volume": -4.0, "pitch": 0.12, "gap": 0.03},
 	&"enemy_block": {"volume": -4.0, "pitch": 0.08, "gap": 0.04},
 	&"aegis_break": {"volume": -1.0, "pitch": 0.04, "gap": 0.1},
