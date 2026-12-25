@@ -20,6 +20,9 @@ const KURO_RIM := Color(0.78, 0.66, 1.0)
 const PX_PER_M := 40.0
 const AIM_TIME := 1.3
 const LOCK_TIME := 0.35
+## The captain can't be beaten past this share of health before Volt has come. If
+## he gets there first, Volt comes at once.
+const VOLT_BY := 0.25
 
 ## Shots the rail-lance gets before Volt ends it.
 @export var lance_shots := 3
@@ -67,6 +70,7 @@ func _begin_fight() -> void:
 	captain.facing = -1
 	captain.frozen = true
 	captain.arena = Vector2(arena_left, arena_right)
+	captain.waits_at = VOLT_BY
 	get_parent().add_child(captain)
 	captain.overclocked.connect(_on_overclocked)
 	captain.defeated.connect(_on_captain_defeated)
@@ -149,8 +153,15 @@ func _physics_process(delta: float) -> void:
 			if phase == 3 and Party.has_mark(&"ward7_relay_talk"):
 				who.queue_free()
 	if phase == 2 and lance_alive:
-		_run_lance(delta)
+		if captain.hp <= captain.lowest_hp() and _kuro_is_here():
+			_volt_arrives()
+		else:
+			_run_lance(delta)
 	queue_redraw()
+
+
+func _kuro_is_here() -> bool:
+	return Party.in_pair(&"kuro") or (is_instance_valid(kuro) and kuro.has_landed())
 
 
 func _run_lance(delta: float) -> void:
@@ -173,6 +184,7 @@ func _run_lance(delta: float) -> void:
 func _volt_arrives() -> void:
 	lance_alive = false
 	shots_fired = lance_shots
+	captain.waits_at = 0.0
 	var take := _take
 	if Party.in_pair(&"volt"):  # back here with Volt along
 		StoryCaption.say(get_tree(), ["VOLT: I remember this lance."])

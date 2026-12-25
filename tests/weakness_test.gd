@@ -179,6 +179,10 @@ func _captain() -> void:
 	var most := 0
 	hero.global_position = Vector2((fight.arena_left + fight.arena_right) / 2.0, boss._floor())
 	hero._invulnerable = 0.0
+	for blade in (fight as RelayCaptainFight)._blades:  # the crossing on its own
+		blade.frozen = true
+		blade.global_position.y -= 4000.0
+	(fight as RelayCaptainFight)._lance_clock = -99.0
 	var health := hero.hp
 	for i in 190:
 		await frames(1)

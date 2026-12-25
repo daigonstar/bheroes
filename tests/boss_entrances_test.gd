@@ -69,6 +69,7 @@ func _run() -> void:
 		await _stage(stage)
 	await _sakura_arrives()
 	await _volt_arrives()
+	await _volt_comes_early()
 	print("%d failure(s)" % failures.size())
 	Sfx.stop_all()
 	await frames(5)
@@ -185,6 +186,32 @@ func _volt_arrives() -> void:
 	check(await until(func() -> bool: return hero.input == input and is_instance_valid(ward7.volt), 600), "skipped, the fight goes on with Volt there")
 	check(Party.has_mark(&"volt_joined") and not ward7.lance_alive and not ward7._lance_model.visible, "and the rail-lance gone")
 	check(ward7.captain.visible and ward7.captain.can_process() and ward7.captain.state == Enemy.State.STAGGER, "and the captain on his knees for a moment")
+	fight.reset_fight()
+	level.queue_free()
+	await frames(5)
+
+
+## A captain who falls too fast doesn't take Volt's scene down with him.
+func _volt_comes_early() -> void:
+	Party.reset()
+	Party.keepsakes.erase(&"volt_joined")
+	Party.join(&"sakura")
+	await _open_fight("ward7")
+	var ward7: RelayCaptainFight = fight
+	hero._invulnerable = 999.0
+	ward7.captain.hp = int(ward7.captain.max_hp * 0.5)
+	check(await until(func() -> bool: return fight.phase == 2, 600), "halfway through the captain's fight")
+	ward7.captain.take_hit(hit(99999))
+	check(fight.phase == 2 and ward7.captain.hp > 0, "nobody beats him before Volt has come")
+	check(await until(func() -> bool: return _arrival() != null, 1500) and ward7.shots_fired == ward7.lance_shots, "so Volt comes early")
+	var scene := _arrival()
+	if scene:
+		await frames(60)
+		scene.skipped = true
+		await until(func() -> bool: return hero.input == input and is_instance_valid(ward7.volt), 600)
+	await frames(2)
+	ward7.captain.take_hit(hit(99999))
+	check(is_instance_valid(ward7.volt) and ward7.captain.hp < ward7.captain.max_hp * RelayCaptainFight.VOLT_BY, "and then he can be beaten")
 	fight.reset_fight()
 	level.queue_free()
 	await frames(5)

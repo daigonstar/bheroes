@@ -97,6 +97,9 @@ var poise := 280.0
 ## Seconds left of being wide open.
 var weak_left := 0.0
 var desperate := false
+## Share of health the boss is held at until the fight sets this back to 0 (a
+## scene still has to come).
+var waits_at := 0.0
 ## The second half has begun.
 var turned := false
 ## Added to every hit (a boss that powers up raises it).
@@ -304,7 +307,7 @@ func _finish_off() -> void:
 
 ## Health this boss can't be taken below for now (a scene has to come first).
 func lowest_hp() -> int:
-	return floori(max_hp * turns_at) if turns_at > 0.0 and not turned else 0
+	return floori(max_hp * maxf(waits_at, turns_at if not turned else 0.0))
 
 
 ## Below last_stand_at for the first time.

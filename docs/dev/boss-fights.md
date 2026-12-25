@@ -81,7 +81,7 @@ The Tailor's hints are Kuro's. To give a new boss one, put `"stuck": 1.5` on a b
 
 | Boss | At | What changes |
 |---|---|---|
-| Relay Captain | 55% | he overclocks and crosses the roof three times: jump (hold it, a tap is too low), crouch, jump. Then the samurai and the rail-lance |
+| Relay Captain | 55% | he overclocks and crosses the roof three times: jump (hold it, a tap is too low), crouch, jump. Then the samurai and the rail-lance. He's held at 25% (`VOLT_BY`) until Volt has come, and getting him there brings Volt early |
 | Escort Sergeant | 45% | overcharge, the arc sweep and more troopers |
 | Arch-Cantor | 60% | the choir rises and both bells ring |
 | Ignis | 65% | blades lock, then fire comes up through the deck |
