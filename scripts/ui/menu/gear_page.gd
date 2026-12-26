@@ -20,6 +20,8 @@ var slot_index := 0
 ## True while the cursor is in the list on the right.
 var choosing := false
 var option_index := 0
+## The new item the menu opened on. It stops being new when the menu closes.
+var opened_on: EquipmentData
 ## What fits the slot; null stands for "take it off".
 var options: Array[EquipmentData] = []
 var _notice := ""
@@ -167,6 +169,7 @@ func _draw() -> void:
 	_draw_slots()
 	_draw_options()
 	_draw_details(item)
+	_draw_help()
 
 
 func _draw_hero(item: EquipmentData) -> void:
@@ -226,6 +229,26 @@ func _draw_slots() -> void:
 			text(at + Vector2(42, 29), "Empty", FAINT)
 
 
+## What to do next, in plain words. Goes away with Tutorial hints.
+func help_line() -> String:
+	if not Settings.hints:
+		return ""
+	if choosing:
+		var item := options[option_index]
+		if item and Party.equipped(hero.id, SLOTS[slot_index]) == item:
+			return "%s is wearing this. Pick another one, or go back." % hero.display_name
+		return "Choose EQUIP to put it on. The numbers on the left show what changes." if item else "Choose EQUIP to take it off."
+	if options.is_empty():
+		return "Nothing for this slot yet. Beaten enemies and hidden corners have gear."
+	return "Pick a slot, then CHOOSE to see what fits it."
+
+
+func _draw_help() -> void:
+	var line := help_line()
+	if line != "":
+		paragraph(line, Vector2(SLOT_X + 2, TOP + SLOTS.size() * (SLOT_H + 5) + 10), SLOT_W - 4, GOLD)
+
+
 func _draw_options() -> void:
 	var found := Party.options_for(hero.id, SLOTS[slot_index]).size()
 	text(Vector2(LIST_X, 54), "FITS THIS SLOT", DIM)
@@ -245,7 +268,9 @@ func _draw_options() -> void:
 		item_icon(item, Rect2(at + Vector2(7, 1), Vector2(16, 16)))
 		var wearer := Party.wearer_of(item.id)
 		text(at + Vector2(28, 12), item.display_name, Color.WHITE, LIST_W - 90)
-		if wearer:
+		if Party.fresh.has(item.id):
+			text(at + Vector2(0, 12), "NEW", GOLD, LIST_W - 14, HORIZONTAL_ALIGNMENT_RIGHT)
+		elif wearer:
 			text(at + Vector2(0, 12), wearer.display_name, wearer.accent.lightened(0.2), LIST_W - 14, HORIZONTAL_ALIGNMENT_RIGHT)
 	scroll_bar(Vector2(LIST_X + LIST_W - 4, TOP + 2), ROWS * ROW_H, first, ROWS, options.size())
 

@@ -50,8 +50,9 @@ func _ready() -> void:
 	Party.item_received.connect(_on_item_received)
 	Party.leveled_up.connect(_on_leveled_up)
 	Party.consumables_changed.connect(queue_redraw)
-	Party.supply_found.connect(func(c: ConsumableData) -> void: _toast("Picked up %s" % c.display_name, c.icon_color.lightened(0.3), 2.0))
-	Party.material_found.connect(func(m: MaterialData, n: int) -> void: _toast(m.display_name + (" x%d" % n if n > 1 else ""), m.icon_color.lightened(0.3), 2.0))
+	Party.supply_found.connect(func(c: ConsumableData) -> void: _toast("%s.  %s" % [c.display_name, c.effect_line()], c.icon_color.lightened(0.3), 2.5))
+	Party.supply_full.connect(func(c: ConsumableData) -> void: _toast("You can't carry any more %ss" % c.display_name, Color(1, 0.75, 0.5), 2.0))
+	Party.material_found.connect(func(m: MaterialData, n: int) -> void: _toast("%s.  Crafting material" % (m.display_name + (" x%d" % n if n > 1 else "")), m.icon_color.lightened(0.3), 2.0))
 	Party.hero_fell.connect(_on_hero_fell)
 	Party.hero_joined.connect(func(_h: HeroData) -> void: _refresh())
 	Party.equipment_changed.connect(queue_redraw)
@@ -151,7 +152,7 @@ func _on_hp_changed(hero_id: StringName, hp: int, maximum: int) -> void:
 
 
 func _on_item_received(item: EquipmentData) -> void:
-	toast_label.text = "Found %s.  Equip it from the pause menu (Esc / Start)" % item.display_name
+	toast_label.text = "Found %s.  Press %s to put it on" % [item.display_name, "Start" if _using_pad else "Esc"]
 	toast_label.add_theme_color_override(&"font_color", item.icon_color.lightened(0.3))
 	toast_label.visible = true
 	_toast_timer = 3.5

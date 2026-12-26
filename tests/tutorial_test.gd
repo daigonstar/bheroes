@@ -207,12 +207,34 @@ func _lessons() -> void:
 		Party.add_supply(&"ember_tonic", 1)
 	await at(2200, 0, "item", "hurt, with something to eat")
 	guide.learn("item")
+	await _gear()
 	await at(2700, 0, "map", "a quiet corner")
 	guide.learn("map")
 	await at(3080, 0, "gate", "the gate")
 	hero.facing = 1
 	input.tap(&"dash")
 	await did("gate")
+
+
+## Pick something up, open the menu, put it on with one press.
+func _gear() -> void:
+	hero.global_position = Vector2(2200, 0)
+	var visor := preload("res://scenes/items/item_pickup.tscn").instantiate() as ItemPickup
+	visor.item_id = &"runner_visor"
+	visor.position = Vector2(2200, 0)
+	level.add_child(visor)
+	check(await until(func() -> bool: return Party.owned.has(&"runner_visor")), "touching gear picks it up")
+	await at(2200, 0, "gear", "gear waiting in the bag")
+	await press_pause()
+	var menu := level.find_children("*", "PauseMenu", true, false)[0] as PauseMenu
+	check(menu.is_open and menu.gear.visible and menu.gear.choosing and menu.gear.options[menu.gear.option_index].id == &"runner_visor", "the menu opens on what was found")
+	check(menu.gear.help_line() != "", "and says what to do")
+	menu.gear.choose()
+	check(Party.equipped(&"renji", &"head") == Party.get_item(&"runner_visor") and Party.fresh.is_empty(), "one press puts it on")
+	menu.close()
+	await until(func() -> bool: return not get_tree().paused)
+	await did("gear")
+	await until(func() -> bool: return hero.state == HeroController.State.MOVE)  # done bending down
 
 
 func _legend_and_hints() -> void:

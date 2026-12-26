@@ -1354,7 +1354,7 @@ position = Vector2(1480, -258)
 item_id = &"stormfang"
 
 [node name="RunnerVisor" parent="Items" groups=["cinder_item"] instance=ExtResource("8_pickup")]
-position = Vector2(3340, 0)
+position = Vector2(3420, 0)
 item_id = &"runner_visor"
 
 [node name="WardCoat" parent="Items" groups=["cinder_item"] instance=ExtResource("8_pickup")]
@@ -1824,11 +1824,21 @@ height = 700.0
 position = Vector2(200, 0)
 script = ExtResource("lesson")
 teaches = "item"
-text = "Eat something"
+text = "You're hurt. Drink a tonic"
 buttons = Array[StringName]([&"use_item"])
 when = 7
 length = 4000.0
 height = 700.0
+
+[node name="Gear" type="Node2D" parent="Stage/Lessons"]
+position = Vector2(200, 0)
+script = ExtResource("lesson")
+teaches = "gear"
+text = "New gear. Open the menu to put it on"
+buttons = Array[StringName]([&"pause"])
+when = 9
+length = 20000.0
+height = 900.0
 
 [node name="Super" type="Node2D" parent="Stage/Lessons"]
 position = Vector2(200, 0)

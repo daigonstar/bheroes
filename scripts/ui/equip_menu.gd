@@ -67,14 +67,21 @@ func _process(_delta: float) -> void:
 		close()
 
 
-## Opens on the page it was last on, with whoever is leading.
+## Opens on the page it was last on, with whoever is leading. If they have found
+## gear nobody has looked at, it opens on that instead, one press from wearing it.
 func open() -> void:
 	is_open = true
 	visible = true
 	get_tree().paused = true
 	get_tree().set_group(COVERED, &"visible", false)
 	gear.hero = Party.lead
-	show_page(pages[page_index])
+	var found := Party.fresh_for(Party.lead.id) if Party.lead else null
+	if found:
+		show_page(gear)
+		gear.show_item(found)
+		gear.opened_on = found
+	else:
+		show_page(pages[page_index])
 	Sfx.play(&"menu_open")
 	opened.emit()
 
@@ -82,6 +89,9 @@ func open() -> void:
 func close() -> void:
 	is_open = false
 	visible = false
+	if gear.opened_on:
+		Party.fresh.erase(gear.opened_on.id)
+		gear.opened_on = null
 	Sfx.play(&"menu_close")
 	closed.emit()
 	# B closes the menu and is also the dodge button. Stay paused until the
