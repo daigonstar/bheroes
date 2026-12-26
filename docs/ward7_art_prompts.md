@@ -1,11 +1,11 @@
 # Ward-7 art prompts (Nano Banana 3)
 
-What Ward-7 still needs from you. The stage is playable now with stand-ins from the Lodestone references, so you can do these in any order, and each one drops in on its own.
+Ward-7's gang is all painted and in the game (26 December 2026). This page stays as the list of what was made and where its prompts are.
 
 | Character | id | Height | Sheets | Frames | Stand-in today |
 |---|---|---|---|---|---|
-| Red Circuit samurai | `red_samurai` | 72 px | 3 | 53 | `s1_shinobi.png` |
-| Rail-lancer | `rail_lancer` | 72 px | 2 | 32 | `s1_trooper.png` |
+| Red Circuit samurai | `red_samurai` | 72 px | 3 | 53 | none, painted and in the game |
+| Rail-lancer | `rail_lancer` | 72 px | 2 | 32 | none, painted and in the game |
 | Relay captain (boss) | `relay_captain` | 112 px | 5 | 86 | none, painted and in the game |
 
 Kuro and Volt used to have a single "arrival" sheet each here. **Those aren't needed any more**: their full sets do that job ([Kuro](kuro_sprite_prompts.md), painted; [Volt](volt_sprite_prompts.md)).
