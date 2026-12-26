@@ -47,7 +47,7 @@ var _was_braced := 0.5
 
 var _strike := EnemyMove.make(&"strike", {
 	"anim": &"light1", "windup": 0.42, "active": 0.12, "recovery": 0.08, "cooldown": 0.0, "lunge": 110.0,
-	"hitbox": Rect2(4, -66, 52, 44), "damage": 9, "knockback": Vector2(110, -40),
+	"hitbox": Rect2(4, -62, 52, 24), "damage": 9, "knockback": Vector2(110, -40),
 })
 var _cross := EnemyMove.make(&"cross", {
 	"anim": &"light2", "windup": 0.3, "active": 0.12, "recovery": 0.08, "cooldown": 0.0, "lunge": 110.0,
@@ -131,6 +131,14 @@ func _begin(move: EnemyMove) -> void:
 
 func _punish_heal() -> EnemyMove:
 	return _beam
+
+
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _kick
+		BossRead.GUARDING: return _pulse
+		BossRead.JUMPING: return _kick
+	return null
 
 
 func _windup_tick(move: EnemyMove, delta: float) -> void:

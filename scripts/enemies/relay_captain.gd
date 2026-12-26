@@ -24,7 +24,7 @@ signal overclocked
 
 const RED := Color(1.0, 0.36, 0.3)
 
-@export var close_range := 84.0
+@export var close_range := 58.0
 ## The arena's left and right end, for the move that crosses it (the fight sets it).
 @export var arena := Vector2.ZERO
 
@@ -40,34 +40,34 @@ var is_overclocked := false
 var _last_pick: StringName = &""
 var _sweep_1 := EnemyMove.make(&"sweep_1", {
 	"windup": 0.52, "active": 0.16, "recovery": 0.16, "cooldown": 0.0,
-	"hitbox": Rect2(0, -74, 104, 48), "damage": 11, "knockback": Vector2(170, -70),
+	"hitbox": Rect2(0, -56, 68, 18), "damage": 11, "knockback": Vector2(170, -70),
 })
 var _sweep_2 := EnemyMove.make(&"sweep_2", {
 	"windup": 0.36, "active": 0.16, "recovery": 0.8, "cooldown": 1.0,
-	"hitbox": Rect2(-30, -60, 134, 44), "damage": 12, "knockback": Vector2(230, -110), "shake": 3.0,
+	"hitbox": Rect2(-20, -34, 88, 30), "damage": 12, "knockback": Vector2(230, -110), "shake": 3.0,
 })
 var _cleave := EnemyMove.make(&"cleave", {
 	"windup": 0.85, "active": 0.16, "recovery": 1.0, "cooldown": 1.1, "armour": true,
-	"hitbox": Rect2(8, -110, 92, 110), "damage": 17, "knockback": Vector2(180, -250),
+	"hitbox": Rect2(6, -72, 60, 72), "damage": 17, "knockback": Vector2(180, -250),
 	"launches": true, "hitstop": 0.12, "shake": 5.0, "stuck": 1.7,
 })
 var _draw_cut := EnemyMove.make(&"draw_cut", {
 	"windup": 0.75, "active": 0.42, "recovery": 0.95, "cooldown": 1.2, "armour": true,
-	"hitbox": Rect2(-20, -66, 100, 58), "damage": 15, "knockback": Vector2(260, -160),
+	"hitbox": Rect2(-12, -46, 66, 38), "damage": 15, "knockback": Vector2(260, -160),
 	"launches": true, "lunge": 620.0, "shake": 4.0,
 })
 var _leap := EnemyMove.make(&"leap", {
 	"windup": 0.45, "active": 0.75, "recovery": 0.7, "cooldown": 1.0, "armour": true,
-	"hitbox": Rect2(-24, -56, 78, 62), "damage": 13, "knockback": Vector2(200, -170), "shake": 3.5,
+	"hitbox": Rect2(-16, -38, 52, 42), "damage": 13, "knockback": Vector2(200, -170), "shake": 3.5,
 })
 var _draw_again := EnemyMove.make(&"draw_cut", {
 	"windup": 0.44, "active": 0.42, "recovery": 0.2, "cooldown": 0.0, "armour": true,
-	"hitbox": Rect2(-20, -66, 100, 58), "damage": 14, "knockback": Vector2(260, -160),
+	"hitbox": Rect2(-12, -46, 66, 38), "damage": 14, "knockback": Vector2(260, -160),
 	"launches": true, "lunge": 620.0, "shake": 4.0,
 })
 var _pommel := EnemyMove.make(&"pommel", {
 	"anim": &"pommel", "windup": 0.6, "active": 0.2, "recovery": 0.75, "cooldown": 0.8, "armour": true,
-	"hitbox": Rect2(0, -78, 58, 60), "damage": 19, "knockback": Vector2(300, -200),
+	"hitbox": Rect2(0, -56, 42, 42), "damage": 19, "knockback": Vector2(300, -200),
 	"launches": true, "unblockable": true, "lunge": 260.0, "hitstop": 0.14, "shake": 4.0,
 })
 var _petals := EnemyMove.make(&"petals", {
@@ -137,6 +137,14 @@ func _punish_heal() -> EnemyMove:
 	return _draw_cut
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _sweep_2
+		BossRead.GUARDING: return _pommel
+		BossRead.JUMPING: return _cleave
+	return null
+
+
 func _windup_tick(move: EnemyMove, _delta: float) -> void:
 	if move.id == &"overclock":
 		_flash_color = RED
@@ -146,7 +154,7 @@ func _windup_tick(move: EnemyMove, _delta: float) -> void:
 func _move_started(move: EnemyMove) -> void:
 	match move.id:
 		&"cleave":
-			Bolt.fire(get_parent(), global_position + Vector2(facing * 70, 0), Vector2(facing * 250, 0), {
+			Bolt.fire(get_parent(), global_position + Vector2(facing * 46, 0), Vector2(facing * 250, 0), {
 				"ground": true, "size": Vector2(24, 32), "damage": 11, "life": 1.7, "color": RED,
 				"knockback": Vector2(160, -220), "launches": true, "source": self, "sfx": &"shock_slam",
 			})
@@ -166,7 +174,7 @@ func _move_started(move: EnemyMove) -> void:
 			walk_speed *= 1.35
 			Sfx.play(&"overcharge")
 			GameFeel.shake(4.0, 0.4)
-			AttackFx.impact(get_parent(), global_position + Vector2(0, -60), RED, 40)
+			AttackFx.impact(get_parent(), global_position + Vector2(0, -40), RED, 40)
 			sprite.self_modulate = Color(1.35, 0.85, 0.8)
 			overclocked.emit()
 
@@ -217,7 +225,7 @@ func _move_ended(move: EnemyMove) -> void:
 func _get_stuck(move: EnemyMove) -> void:
 	super(move)
 	_play(&"cleave_stuck", true)
-	GameFeel.spark(get_parent(), position + Vector2(facing * 70, -4), Color(0.8, 0.75, 0.7), 14)
+	GameFeel.spark(get_parent(), position + Vector2(facing * 46, -4), Color(0.8, 0.75, 0.7), 14)
 
 
 func _physics_process(delta: float) -> void:

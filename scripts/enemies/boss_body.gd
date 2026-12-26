@@ -21,6 +21,8 @@ extends Enemy
 ##   bite        good armour softens the hits but never shrugs them off.
 ##   late swing  now and then a wind-up is held a beat longer, so swinging the
 ##               guard on the first twitch doesn't always work.
+##   reading     it watches how the player fights and has an answer to mashing,
+##               guarding, jumping or rolling all the time (BossRead, _answer_to).
 ##   healing     drinking something in front of a boss invites a rush.
 ##   last stand  below last_stand_at health everything comes faster.
 ##
@@ -36,6 +38,8 @@ signal finished
 ## The fight is about to change: the new move lands in this many seconds. The
 ## song jumps so that its chorus comes in right then (StageBoss.to_chorus).
 signal turning(lead: float)
+## It has an answer to something the player keeps doing (see BossRead).
+signal read_habit(habit: StringName)
 
 const POISE_HIT := 8.0
 const POISE_LAUNCHER := 16.0
@@ -52,6 +56,16 @@ const WEAK_COLOR := Color(1.0, 0.8, 0.3)
 ## A parry from further away than this (px) was a shot, not the blade.
 const PARRY_REACH := 170.0
 const LATE_SWING := 1.45
+## The id of the blow after a hit is turned aside, whatever move it is.
+const COUNTER := &"counter"
+const COUNTER_WINDUP := 0.46
+## How long the hero is thrown off by a hit that was turned aside.
+const THROWN_OFF := 0.24
+## The answer hits this much harder for every time in a row the player fell for it.
+const LESSON := 0.2
+## What the stagger bar gives back when a hit is turned aside.
+const POISE_BACK := 40.0
+const STEEL := Color(0.95, 0.97, 1.0)
 
 @export_group("Boss")
 ## Every hit this boss lands (shots and strike lines too) does this many times its
@@ -84,6 +98,15 @@ const LATE_SWING := 1.45
 ## below it until it has: a hit that gets there ends the reeling. 0: no such move.
 @export_range(0.0, 1.0, 0.05) var turns_at := 0.0
 
+@export_group("Reading the player")
+## Hits in a row from the front it takes before it turns one aside and strikes
+## back. 0: it never does.
+@export_range(0.0, 12.0, 0.5) var patience := 4.0
+## The same in the second half.
+@export_range(0.0, 12.0, 0.5) var patience_late := 3.0
+## How long parrying that blow leaves it wide open.
+@export var counter_opening := 1.5
+
 @export_group("Weak point")
 ## Times the damage of a hit on the weak point.
 @export var weak_bonus := 1.5
@@ -111,18 +134,22 @@ var _heal_seen := false
 ## Reeling because the stagger bar is full, not from a parry or the fight.
 var _broken_poise := false
 var _checked_miss := false
+var reads: BossRead
 
 
 func _ready() -> void:
 	super()
 	heavy = true
 	poise = poise_max
+	reads = BossRead.new(self)
 	add_to_group(&"boss_body")
 	Party.consumable_used.connect(_on_heal)
 
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	if not frozen:
+		reads.watch(delta)
 	if weak_left > 0.0:
 		weak_left = maxf(weak_left - delta, 0.0)
 		queue_redraw()
@@ -152,7 +179,61 @@ func _carry_on() -> bool:
 			face(find_target())
 			start_move(rush)
 			return true
+	if patience > 0.0 and find_target():
+		var habit := reads.habit()
+		var reply := _answer_to(habit) if habit != &"" else null
+		if reply:
+			face(find_target())
+			start_move(reply)
+			read_habit.emit(habit)
+			return true
 	return false
+
+
+## The move for something the player keeps doing (BossRead's habits). For MASHING
+## it has to be one that can be parried. Null: no answer to that.
+func _answer_to(_habit: StringName) -> EnemyMove:
+	return null
+
+
+## Whether this hit is one too many, or lands on a guard that is already up.
+func _turns_aside(hit: HitInfo) -> bool:
+	if patience <= 0.0 or frozen or hit.is_super or not hit.source is HeroController:
+		return false
+	if state == State.STAGGER or _on_weak_spot(hit) or not hit_from_front(hit):
+		return false
+	if absf(hit.source.global_position.x - global_position.x) > BossRead.NEAR:
+		return false
+	if current_move and current_move.id == COUNTER and state == State.WINDUP:
+		return true
+	reads.patience = patience_late if turned or desperate else patience
+	return reads.too_much(state == State.RECOVER)
+
+
+## Knocks the hero's blade away. If the boss isn't in the middle of a move of its
+## own, the answer comes right behind it.
+func _turn_aside(hit: HitInfo) -> void:
+	_since_hit = 0.0
+	poise = minf(poise + POISE_BACK, poise_max)
+	Sfx.play_at(&"parry", global_position)
+	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -_top_y() * 0.6), STEEL, float(hit.damage))
+	GameFeel.hitstop(0.08)
+	GameFeel.shake(2.0)
+	(hit.source as HeroController).thrown_off(THROWN_OFF, signf(hit.source.global_position.x - global_position.x))
+	if state in [State.WINDUP, State.ATTACK]:
+		return
+	var reply := _answer_to(BossRead.MASHING)
+	if reply == null:
+		return
+	_queue.clear()
+	face(hit.source)
+	reply = reply.copy()
+	reply.id = COUNTER
+	reply.damage = roundi(reply.damage * (1.0 + LESSON * mini(reads.fooled, 5)))
+	reply.windup = COUNTER_WINDUP / maxf(pace, 0.1)  # start_move() takes pace off again
+	reply.armour = true
+	start_move(reply)
+	read_habit.emit(BossRead.MASHING)
 
 
 ## A big swing hit nobody: the boss can't get back out of it for a while.
@@ -222,7 +303,7 @@ func start_move(move: EnemyMove) -> void:
 	m.cooldown *= speed
 	if m.hitbox.has_area():
 		m.damage = roundi((m.damage + extra_damage) * power)
-		if not m.unblockable and randf() < late_swings:
+		if not m.unblockable and m.id != COUNTER and (reads.waits_for_roll() or randf() < late_swings):
 			m.windup *= LATE_SWING
 	m.bite = bite
 	super(m)
@@ -245,6 +326,9 @@ func take_hit(hit: HitInfo) -> bool:
 			else:
 				_cracks = 0
 		return super(soft)
+	if _turns_aside(hit):
+		_turn_aside(hit)
+		return false
 	var reeling := state == State.STAGGER
 	var weak := _on_weak_spot(hit)
 	var finisher := hit.is_super and (weak or (reeling and _broken_poise))
@@ -280,6 +364,8 @@ func take_hit(hit: HitInfo) -> bool:
 	if turns_at > 0.0 and not turned and hp <= lowest_hp():
 		_shake_it_off()
 		return landed
+	if weak or hit.backstab:
+		reads.outplayed()
 	if weak and hit.source is HeroController:
 		(hit.source as HeroController).charge(EMBER_WEAK)
 	if not reeling and state != State.STAGGER:
@@ -333,8 +419,14 @@ func wear_poise(amount: float) -> void:
 func was_parried(by: Node2D) -> void:
 	if state == State.DEAD or frozen or absf(by.global_position.x - global_position.x) > PARRY_REACH:
 		return
+	var answered := current_move != null and current_move.id == COUNTER
 	wear_poise(POISE_PARRY)
 	if state == State.STAGGER:
+		return
+	reads.outplayed()
+	if answered:  # it thought it had the player worked out
+		stagger(counter_opening)
+		expose(counter_opening)
 		return
 	velocity.x = -facing * 90.0
 	if _queue.is_empty():
@@ -347,6 +439,7 @@ func was_parried(by: Node2D) -> void:
 func stagger(time: float) -> void:
 	_queue.clear()
 	_broken_poise = false
+	reads.forget()
 	super(time)
 
 

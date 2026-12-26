@@ -2,15 +2,14 @@
   "id": "escort_sergeant",
   "output": "assets/enemies/escort_sergeant",
   "cell": [
-    224,
-    160
+    140,
+    100
   ],
   "anchor": [
-    112,
-    156
+    69,
+    96
   ],
-  "height": 120,
-  "density": 2,
+  "height": 72,
   "colours": 32,
   "sheets": [
     {

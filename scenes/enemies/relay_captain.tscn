@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(30, 96)
+size = Vector2(22, 62)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(40, 102)
+size = Vector2(28, 68)
 
 [node name="RelayCaptain" type="CharacterBody2D"]
 collision_layer = 4
@@ -30,7 +30,7 @@ heavy = true
 drop_item = &"circuit_breaker"
 
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0, -48)
+position = Vector2(0, -31)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -45,5 +45,5 @@ monitoring = false
 script = ExtResource("2_hurt")
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -51)
+position = Vector2(0, -34)
 shape = SubResource("hurt")

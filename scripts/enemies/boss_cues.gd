@@ -1,7 +1,8 @@
 class_name BossCues
 extends Node
 ## What happens around a boss while the hero fights it: Lantern's hint about the
-## weak point if it hasn't been found yet, the words over the health bar, and the
+## weak point if it hasn't been found yet, what to do about a boss that has read
+## the player, the words over the health bar, and the
 ## other hero of the pair jumping in when the boss reels. StageBoss and AmbushBoss
 ## each have one. Call watch() when the boss starts to fight.
 
@@ -10,6 +11,15 @@ const HINT_AFTER := 14.0
 ## The partner's hit: this many times (PARTNER_BASE + their attack).
 const PARTNER_HIT := 2.0
 const PARTNER_BASE := 24
+## Over the bar when the boss answers a habit, and what Lantern says the first time.
+const READ_WORDS := {
+	BossRead.MASHING: "TOO PREDICTABLE", BossRead.GUARDING: "THAT WON'T HOLD", BossRead.JUMPING: "COME DOWN",
+}
+const READ_HELP := {
+	BossRead.MASHING: "LANTERN: It's reading you. A few hits, then stop, and parry what comes back.",
+	BossRead.GUARDING: "LANTERN: Don't hide behind that guard. When it flashes red, roll.",
+	BossRead.JUMPING: "LANTERN: It's waiting for you to jump. Stay low for a bit.",
+}
 const SHEET := "res://assets/heroes/%s/anims.json"
 
 var bar: BossBar
@@ -23,6 +33,7 @@ var partner: CrewCameo
 
 var _clock := 0.0
 var _hinted := false
+var _helped := {}
 
 
 func watch(who: BossBody) -> void:
@@ -33,6 +44,7 @@ func watch(who: BossBody) -> void:
 		return
 	who.poise_broken.connect(_on_broken)
 	who.exposed.connect(_on_exposed)
+	who.read_habit.connect(_on_read)
 
 
 func stop() -> void:
@@ -54,6 +66,14 @@ func _on_exposed() -> void:
 	_hinted = true  # found without help
 	if bar and boss.weak_words != "":
 		bar.say(boss.weak_words)
+
+
+func _on_read(habit: StringName) -> void:
+	if bar:
+		bar.say(READ_WORDS[habit])
+	if not _helped.has(habit) and not hint.is_empty() and not StoryScene.showing:
+		_helped[habit] = true
+		StoryCaption.say(get_tree(), StoryCaption.for_crew(PackedStringArray([READ_HELP[habit]])))
 
 
 func _on_broken() -> void:

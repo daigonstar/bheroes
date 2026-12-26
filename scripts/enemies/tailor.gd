@@ -64,7 +64,7 @@ var _stamp := EnemyMove.make(&"stamp", {
 })
 var _swat := EnemyMove.make(&"swat", {
 	"anim": &"baton_1", "windup": 0.5, "active": 0.14, "recovery": 0.5, "cooldown": 0.7, "armour": true,
-	"hitbox": Rect2(4, -62, 66, 44), "damage": 11, "knockback": Vector2(200, -90),
+	"hitbox": Rect2(4, -60, 66, 22), "damage": 11, "knockback": Vector2(200, -90),
 })
 # --- Ise
 var _needles := EnemyMove.make(&"needles", {
@@ -314,6 +314,12 @@ func _puff() -> void:
 
 func _punish_heal() -> EnemyMove:
 	return [_shoulder, _needles, null, _across][style]
+
+
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return [_swat, _again, _again, _late][style]
+	return null
 
 
 # --- Suzu, over him -----------------------------------------------------------

@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(22, 72)
+size = Vector2(22, 68)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(28, 78)
+size = Vector2(28, 74)
 
 [node name="ClinicDirector" type="CharacterBody2D"]
 collision_layer = 4
@@ -33,7 +33,7 @@ aegis_break_stagger = 3.4
 drop_item = &"directors_coat"
 
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0, -36)
+position = Vector2(0, -34)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -48,5 +48,5 @@ monitoring = false
 script = ExtResource("2_hurt")
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -39)
+position = Vector2(0, -37)
 shape = SubResource("hurt")

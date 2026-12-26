@@ -38,7 +38,7 @@ var _last: StringName = &""
 var _gather_clock := 3.0
 var _crook := EnemyMove.make(&"swing", {
 	"windup": 0.58, "active": 0.18, "recovery": 0.16, "cooldown": 0.0, "armour": true,
-	"hitbox": Rect2(4, -96, 88, 80), "damage": 12, "knockback": Vector2(170, -70), "shake": 3.0,
+	"hitbox": Rect2(4, -96, 88, 58), "damage": 12, "knockback": Vector2(170, -70), "shake": 3.0,
 })
 var _crook_back := EnemyMove.make(&"swing", {
 	"windup": 0.42, "active": 0.18, "recovery": 0.8, "cooldown": 1.0, "armour": true, "lunge": 110.0,
@@ -111,6 +111,13 @@ func _think(delta: float) -> void:
 
 func _punish_heal() -> EnemyMove:
 	return _herd
+
+
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _crook_back
+		BossRead.JUMPING: return _crook_back
+	return null
 
 
 func _move_started(move: EnemyMove) -> void:

@@ -20,7 +20,7 @@ extends BossBody
 signal called_reinforcements(at: Vector2)
 signal overcharged
 
-@export var close_range := 52.0
+@export var close_range := 42.0
 
 var overcharge := false
 var _blocked_streak := 0
@@ -28,25 +28,25 @@ var _streak_time := 0.0
 
 var _baton_1 := EnemyMove.make(&"baton_1", {
 	"windup": 0.4, "active": 0.14, "recovery": 0.12, "cooldown": 0.0,
-	"hitbox": Rect2(8, -100, 56, 60), "damage": 9, "knockback": Vector2(120, -40),
+	"hitbox": Rect2(6, -56, 42, 18), "damage": 9, "knockback": Vector2(120, -40),
 })
 var _baton_2 := EnemyMove.make(&"baton_2", {
 	"windup": 0.22, "active": 0.14, "recovery": 0.12, "cooldown": 0.0,
-	"hitbox": Rect2(8, -96, 60, 60), "damage": 9, "knockback": Vector2(130, -40),
+	"hitbox": Rect2(6, -50, 42, 44), "damage": 9, "knockback": Vector2(130, -40),
 })
 var _baton_3 := EnemyMove.make(&"baton_3", {
 	"windup": 0.38, "active": 0.18, "recovery": 0.7, "cooldown": 1.0,
-	"hitbox": Rect2(6, -110, 66, 80), "damage": 14, "knockback": Vector2(220, -260),
+	"hitbox": Rect2(4, -66, 44, 50), "damage": 14, "knockback": Vector2(220, -260),
 	"launches": true, "hitstop": 0.1, "shake": 3.5,
 })
 var _bash := EnemyMove.make(&"shield_bash", {
 	"windup": 0.55, "active": 0.4, "recovery": 0.6, "cooldown": 1.2, "armour": true, "stuck": 1.4,
-	"hitbox": Rect2(4, -104, 44, 100), "damage": 12, "knockback": Vector2(280, -120),
+	"hitbox": Rect2(3, -62, 30, 60), "damage": 12, "knockback": Vector2(280, -120),
 	"lunge": 300.0, "shake": 3.0,
 })
 var _slam := EnemyMove.make(&"shock_slam", {
 	"windup": 0.8, "active": 0.15, "recovery": 0.9, "cooldown": 1.4, "armour": true,
-	"hitbox": Rect2(10, -60, 70, 60), "damage": 16, "knockback": Vector2(180, -240),
+	"hitbox": Rect2(6, -38, 46, 38), "damage": 16, "knockback": Vector2(180, -240),
 	"launches": true, "hitstop": 0.12, "shake": 5.0,
 })
 var _sidearm := EnemyMove.make(&"sidearm", {
@@ -54,22 +54,22 @@ var _sidearm := EnemyMove.make(&"sidearm", {
 })
 var _riposte := EnemyMove.make(&"riposte", {
 	"windup": 0.12, "active": 0.14, "recovery": 0.5, "cooldown": 0.8, "armour": true,
-	"hitbox": Rect2(6, -100, 60, 90), "damage": 12, "knockback": Vector2(240, -140),
+	"hitbox": Rect2(4, -62, 42, 24), "damage": 12, "knockback": Vector2(240, -140),
 	"shake": 3.0,
 })
 var _sweep := EnemyMove.make(&"arc_sweep", {
 	"windup": 0.6, "active": 0.35, "recovery": 0.8, "cooldown": 1.3, "armour": true,
-	"hitbox": Rect2(-10, -70, 80, 66), "damage": 15, "knockback": Vector2(260, -200),
+	"hitbox": Rect2(-6, -42, 54, 40), "damage": 15, "knockback": Vector2(260, -200),
 	"launches": true, "lunge": 380.0, "shake": 4.0,
 })
 var _grab := EnemyMove.make(&"grab", {
 	"anim": &"shield_bash", "windup": 0.62, "active": 0.3, "recovery": 0.8, "cooldown": 1.0, "armour": true,
-	"hitbox": Rect2(4, -100, 42, 96), "damage": 20, "knockback": Vector2(-240, -260),
+	"hitbox": Rect2(3, -60, 30, 58), "damage": 20, "knockback": Vector2(-240, -260),
 	"launches": true, "unblockable": true, "lunge": 230.0, "hitstop": 0.14, "shake": 4.0,
 })
 var _slam_again := EnemyMove.make(&"shock_slam", {
 	"windup": 0.42, "active": 0.15, "recovery": 0.16, "cooldown": 0.0, "armour": true,
-	"hitbox": Rect2(10, -60, 70, 60), "damage": 14, "knockback": Vector2(180, -240),
+	"hitbox": Rect2(6, -38, 46, 38), "damage": 14, "knockback": Vector2(180, -240),
 	"launches": true, "hitstop": 0.1, "shake": 5.0,
 })
 var _roar := EnemyMove.make(&"overcharge", {
@@ -145,6 +145,14 @@ func _punish_heal() -> EnemyMove:
 	return _sweep if overcharge else _bash
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _riposte
+		BossRead.GUARDING: return _grab
+		BossRead.JUMPING: return _baton_3
+	return null
+
+
 func _windup_tick(move: EnemyMove, _delta: float) -> void:
 	if move.id == &"overcharge":
 		_flash_color = Color(0.5, 0.9, 1.0)
@@ -154,12 +162,12 @@ func _windup_tick(move: EnemyMove, _delta: float) -> void:
 func _move_started(move: EnemyMove) -> void:
 	match move.id:
 		&"shock_slam":
-			Bolt.fire(get_parent(), global_position + Vector2(facing * 40, 0), Vector2(facing * 240, 0), {
+			Bolt.fire(get_parent(), global_position + Vector2(facing * 26, 0), Vector2(facing * 240, 0), {
 				"ground": true, "size": Vector2(24, 30), "damage": 12, "life": 1.6,
 				"color": Color(0.45, 0.9, 1.0), "knockback": Vector2(160, -220), "launches": true,
 				"source": self, "sfx": &"shock_slam",
 			})
-			AttackFx.impact(get_parent(), global_position + Vector2(facing * 40, -4), Color(0.5, 0.9, 1), 30)
+			AttackFx.impact(get_parent(), global_position + Vector2(facing * 26, -4), Color(0.5, 0.9, 1), 30)
 		&"sidearm":
 			_shots_left = 3
 			_shot_timer = 0.0
@@ -171,7 +179,7 @@ func _move_started(move: EnemyMove) -> void:
 			aegis_hp = aegis_max
 			walk_speed *= 1.2
 			GameFeel.shake(4.0, 0.4)
-			AttackFx.impact(get_parent(), global_position + Vector2(0, -70), Color(0.5, 0.9, 1), 40)
+			AttackFx.impact(get_parent(), global_position + Vector2(0, -44), Color(0.5, 0.9, 1), 40)
 			tint = Color(0.75, 0.95, 1.3)
 			sprite.self_modulate = tint
 			overcharged.emit()
@@ -184,7 +192,7 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 		if _shot_timer <= 0.0:
 			_shot_timer = 0.17
 			_shots_left -= 1
-			var muzzle := global_position + Vector2(facing * 34, -70)
+			var muzzle := global_position + Vector2(facing * 22, -43)
 			var t := find_target()
 			var aim := Vector2(facing, 0)
 			if t:

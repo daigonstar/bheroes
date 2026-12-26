@@ -20,6 +20,7 @@ heavy = true
 display_name = "Tam"
 max_hp = 270
 power = 0.95
+patience = 0.0
 walk_speed = 150.0
 xp_reward = 0
 credit_reward = 0

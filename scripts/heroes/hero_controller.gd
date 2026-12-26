@@ -65,6 +65,8 @@ const CRIT := 0.75
 ## next parry moves one step up and starts the clock again. Being hurt ends it.
 const PARRY_EDGE: Array[float] = [0.0, 0.3, 0.5, 0.7]
 const PARRY_EDGE_TIME := 4.0
+## A boss's blow that catches the hero in the middle of a swing does this much more.
+const CAUGHT := 1.5
 const EDGE_COLOR := Color(1.0, 0.85, 0.35)
 const HARD_LANDING_SPEED := 590.0
 ## An attack pressed this long before the hero is free to swing still comes out:
@@ -1021,6 +1023,9 @@ func take_hit(hit: HitInfo) -> bool:
 	edge = 0
 	queue_redraw()
 	var damage := _damage_from(hit)
+	var caught := state == State.ATTACK and hit.source is BossBody
+	if caught:
+		damage = roundi(damage * CAUGHT)
 	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
 	if hit.ember_drain > 0.0:
@@ -1030,7 +1035,7 @@ func take_hit(hit: HitInfo) -> bool:
 	velocity = hit.knockback
 	if hit.facing != 0:
 		facing = -hit.facing
-	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35))
+	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35), "", "CAUGHT SWINGING" if caught else "")
 	if hp <= 0:
 		Sfx.play(&"hero_death")
 		_enter(State.DEAD)
@@ -1050,6 +1055,16 @@ func take_hit(hit: HitInfo) -> bool:
 		_enter(State.HURT)
 		_play(&"hurt" if is_on_floor() or not has_anim(&"air_hurt") else &"air_hurt", true)
 	return true
+
+
+## A boss turned this hero's blow aside: no harm done, but the hands are busy.
+func thrown_off(time: float, direction: float) -> void:
+	if state in [State.DEAD, State.HURT, State.KNOCKDOWN]:
+		return
+	velocity = Vector2(direction * 190.0, minf(velocity.y, 0.0))
+	_hurt_time = time
+	_enter(State.HURT)
+	_play(&"hurt" if is_on_floor() or not has_anim(&"air_hurt") else &"air_hurt", true)
 
 
 ## What a hit costs in health: stronger in later wards, softened by armour, but

@@ -19,7 +19,7 @@ const PULSE_Y := -46.0
 var _rise := 1.0
 var _thrust := EnemyMove.make(&"thrust", {
 	"windup": 0.5, "active": 0.14, "recovery": 0.6, "cooldown": 1.0,
-	"hitbox": Rect2(14, -54, 78, 26), "damage": 11, "knockback": Vector2(190, -80), "ember_drain": 10.0,
+	"hitbox": Rect2(14, -54, 78, 16), "damage": 11, "knockback": Vector2(190, -80), "ember_drain": 10.0,
 })
 var _pulse := EnemyMove.make(&"pulse", {
 	"windup": 0.75, "active": 0.2, "recovery": 0.7, "cooldown": 1.8,

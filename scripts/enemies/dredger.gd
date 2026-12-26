@@ -24,7 +24,7 @@ var _geysers := EnemyMove.make(&"geysers", {
 })
 var _haymaker := EnemyMove.make(&"haymaker", {
 	"windup": 0.5, "active": 0.18, "recovery": 0.14, "cooldown": 0.0, "armour": true,
-	"hitbox": Rect2(8, -84, 58, 58), "damage": 11, "knockback": Vector2(150, -60), "shake": 3.0,
+	"hitbox": Rect2(8, -84, 58, 46), "damage": 11, "knockback": Vector2(150, -60), "shake": 3.0,
 })
 var _haymaker_2 := EnemyMove.make(&"haymaker", {
 	"windup": 0.42, "active": 0.18, "recovery": 0.7, "cooldown": 0.9, "armour": true, "lunge": 120.0,
@@ -97,6 +97,14 @@ func _think(delta: float) -> void:
 
 func _punish_heal() -> EnemyMove:
 	return _charge
+
+
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _haymaker_2
+		BossRead.GUARDING: return _grab
+		BossRead.JUMPING: return _haymaker_2
+	return null
 
 
 func _move_started(move: EnemyMove) -> void:

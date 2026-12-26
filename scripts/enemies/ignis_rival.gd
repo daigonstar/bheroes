@@ -49,7 +49,7 @@ var _locked := false
 var _trail := 0.0
 var _jab := EnemyMove.make(&"jab", {
 	"anim": &"light", "windup": 0.34, "active": 0.14, "recovery": 0.1, "cooldown": 0.0,
-	"hitbox": Rect2(0, -62, 56, 34), "damage": 8, "knockback": Vector2(110, -40),
+	"hitbox": Rect2(0, -62, 56, 24), "damage": 8, "knockback": Vector2(110, -40),
 })
 var _haymaker := EnemyMove.make(&"haymaker", {
 	"anim": &"heavy", "windup": 0.52, "active": 0.18, "recovery": 0.75, "cooldown": 0.8, "armour": true,
@@ -184,6 +184,13 @@ func start_move(move: EnemyMove) -> void:
 
 func _punish_heal() -> EnemyMove:
 	return _rush
+
+
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _answer
+		BossRead.GUARDING: return _collar
+	return null
 
 
 ## Shakes Renji off in a burst of fire.
