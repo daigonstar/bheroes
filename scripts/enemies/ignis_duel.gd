@@ -5,7 +5,8 @@ extends StageBoss
 ## Phase 1: just the two of them. At 65% health they lock and have it out.
 ## Phase 2: Ignis is angry and the deck starts to burn through (FireJets).
 ## At 30% Sakura has had enough of both of them. Nobody wins. Ignis leaves
-## without the manifest, and the crew has it. If Renji falls it starts over.
+## without the manifest, and the crew has it. If Renji falls it starts
+## over, or from phase 2 once it has got there.
 
 const IGNIS_SCENE := preload("res://scenes/enemies/ignis_rival.tscn")
 const SAKURA := "res://assets/heroes/sakura/anims.json"
@@ -52,6 +53,15 @@ func _begin_fight() -> void:
 	ignis.locked_blades.connect(_on_locked)
 	ignis.had_enough.connect(_on_had_enough)
 	ignis.read_you.connect(_on_read)
+
+
+## They've had it out already: Ignis is angry and the deck is burning.
+func _pick_up() -> void:
+	phase = 2
+	ignis.hp = ceili(ignis.max_hp * part_health)
+	ignis._locked = true
+	ignis.angry = true
+	_light_deck()
 
 
 ## Renji leads and fights alone until it's over.
@@ -157,6 +167,7 @@ func _on_locked() -> void:
 	_light_deck()
 	ignis.angry = true
 	ignis.frozen = false
+	reach(1, ignis.locks_at)
 
 
 ## The fire under the deck comes through in three places, one after another.

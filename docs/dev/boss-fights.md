@@ -40,7 +40,7 @@ lead the player up to it.
 - **Being caught** in the middle of a swing by a boss's blow hurts nearly twice as much (`CAUGHT` on the hero).
 - **Size.** A human boss stands as tall as the heroes: `"height": 72` in its sheet's `manifest.json`.
   Machines and brutes can be bigger.
-- **Drinking** something in front of a boss invites a rush.
+- **Drinking** once is free. A second drink within 12 seconds invites a rush (`HEAL_GRACE`).
 - **The last stand.** Below 25% health most bosses speed up and bring out something new.
 
 The roll covers about 135 px (Sakura's a little more), nothing can hit you during it, and you can
@@ -186,7 +186,8 @@ Sakura (at half the van's health) and Volt (as the rail-lance locks on for the l
 a scene of their own: `scenes/story/sakura_joins.tscn` and `volt_joins.tscn`. The fight stops,
 the scene plays, and it goes on from where everybody ended up. Change the lines in the scene.
 An `@cue` in it tells the fight to do its part, such as cutting the turret. Each plays once
-per save; on a second try they do it quickly, with one line.
+per save; on a second try they do it quickly, with one line. Volt and Kuro leave again when they've
+done their part, and come back once the captain is beaten.
 
 ## Signs along the way
 
@@ -195,14 +196,40 @@ happen and pick a **Kind** (rumble, headlights, watcher, lance, bell, fire, puls
 **Strength**. Make each one stronger than the last and end with a `HUSH` just before the
 arena, so the music dies away. They happen once, and not at all after the boss is beaten.
 
-## The Archon Escort's checkpoints
+## Starting again from the middle
 
-If you fall, the first boss starts again at the last part you reached: the van, the van after
-Sakura arrives, or the sergeant. The wreck slides back against the wall and is never in the way
-(`wreck_depth` on the van). The `VanWreck` block in the level only marks the spot.
+If the party falls after the fight has got past its middle, it starts again there, with the boss's
+health as it was. This is saved, so it still counts after leaving the game. Winning clears it.
+
+| Boss | Where it can start again |
+|---|---|
+| Archon Escort | the van after Sakura arrives, then the sergeant |
+| Relay Captain | after Volt burns out the lance (the samurai are gone too) |
+| Arch-Cantor | when the Choir rises, then after Astrella breaks the shrine |
+| Ignis | after the two of them lock |
+| Director Shirane | when she hooks herself to the line |
+| The Shepherd | once it has taken Teo |
+| The Tailor | each of the four |
+| Ten | after the scene halfway |
+
+Tam's fight is short and has no middle. To add this to a fight of your own, call `reach(1, share_of_health)` where
+its second part begins, and write `_pick_up()`: it runs just after `_begin_fight()` and puts the
+boss and the arena the way they were. `ten_fight.gd` is a short example.
+
+The Escort's wreck slides back against the wall and is never in the way (`wreck_depth` on the
+van). The `VanWreck` block in the level only marks the spot.
+
+## Healing
+
+- Every try starts with the healing items you walked in with the first time, also when it starts from
+  the middle: what you drank in a fight you lost comes back (`_fill_bag()` in `stage_boss.gd`).
+- Nobody starts with fewer than two Ember Tonics (`TONICS`).
+- The helpers a boss calls in drop healing two or three times as often (`supply_drop_mult`).
+- A tonic gives 30 HP plus 15% of full health: `data/consumables/ember_tonic.tres`.
 
 ## Tests
 
 `boss_entrances_test` checks the entrances, the timing, the retry and the basic rules.
+`boss_progress_test` checks starting again from the middle, and the tonics.
 `weakness_test` checks the bonuses, the weak points, finishers, the partner and the chorus. Each
 fight's own test plays it to the end.
