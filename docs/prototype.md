@@ -64,7 +64,7 @@ Three items are hidden in the test room: **Stormfang**, a lightning katana for R
 
 Consumables are shared by the whole crew and live in `data/consumables/` as `ConsumableData` resources (every file there is picked up automatically). The HUD shows the quick-use item under the bars; **E** uses it on the lead hero, **C** moves to the next item you carry. Using one at full health does nothing and costs nothing.
 
-- **Ember Tonic**: heals 40 HP. You start with two; common enemy drop.
+- **Ember Tonic**: heals 30 HP plus 15% of the hero's full health. You start with two; common enemy drop.
 - **Phase Draught**: heals 50% of max HP. Rare drop.
 - **Phoenix Ampoule**: revives a fallen hero at 30% HP. Shop only for now.
 

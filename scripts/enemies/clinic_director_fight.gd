@@ -4,8 +4,8 @@ extends StageBoss
 ## fed by three lines over the cradles. Cut all three and she staggers; after a
 ## while her orderlies hook them up again. At half health she hooks herself to
 ## the line: two orderlies come in, and strikes start coming down from the
-## ceiling where a violet thread shows first. If the party falls it all starts
-## over. The patients in the cradles can't be hit.
+## ceiling where a violet thread shows first. If the party falls after that, it
+## starts again from there. The patients in the cradles can't be hit.
 
 const DIRECTOR_SCENE := preload("res://scenes/enemies/clinic_director.tscn")
 const ORDERLY_SCENE := preload("res://scenes/enemies/trooper.tscn")
@@ -58,6 +58,11 @@ func _begin_fight() -> void:
 	director.set_fed(true)
 
 
+## At half health hooking herself up is the first thing she does.
+func _pick_up() -> void:
+	director.hp = floori(director.max_hp * part_health)
+
+
 func _entrance() -> void:
 	await scene.perform(meeting)
 
@@ -104,6 +109,7 @@ func _hook_up_lines() -> void:
 
 func _on_hooked_up() -> void:
 	phase = 2
+	reach(1, director.turns_at)
 	phase_changed.emit(2)
 	_hook_up_lines()
 	_strike_clock = 0.0
@@ -114,6 +120,7 @@ func _on_hooked_up() -> void:
 		o.sight_range = 900.0
 		o.xp_reward = 10
 		o.credit_reward = 0
+		o.supply_drop_mult = 3.0
 		o.tint = Color(1.15, 1.2, 1.3)
 		get_parent().add_child(o)
 		_orderlies.append(o)

@@ -110,6 +110,11 @@ var quests := {}
 var collectables := {}
 ## Every mark left so far: things found, places reached, lamps lit, groups beaten.
 var keepsakes: Array[StringName] = []
+## Boss fights begun but not won: {fight: [part, the boss's share of health]}.
+## StageBoss keeps it.
+var boss_progress := {}
+## The healing items somebody walked into each of those fights with: {fight: {item: how many}}.
+var boss_bags := {}
 var quests_active: Array[StringName] = []
 var quests_done: Array[StringName] = []
 
@@ -180,6 +185,8 @@ func reset() -> void:
 	salvage.clear()
 	lore_found.clear()
 	keepsakes.clear()
+	boss_progress.clear()
+	boss_bags.clear()
 	quests_active.clear()
 	quests_done.clear()
 	cleared_missions.clear()
@@ -407,6 +414,8 @@ func save_state() -> Dictionary:
 		"salvage": salvage.duplicate(),
 		"lore_found": lore_found + _set_aside("lore_found"),
 		"keepsakes": keepsakes.duplicate(),
+		"boss_progress": boss_progress.duplicate(true),
+		"boss_bags": boss_bags.duplicate(true),
 		"quests_active": quests_active + _set_aside("quests_active"),
 		"quests_done": quests_done + _set_aside("quests_done"),
 		"cleared_missions": cleared_missions.duplicate(),
@@ -429,6 +438,15 @@ func load_state(data: Dictionary) -> void:
 			owned.append(id)
 	lore_found = _known(data, "lore_found", lore_items)
 	keepsakes = _ids(data, "keepsakes")
+	if data.get("boss_progress") is Dictionary:
+		for fight: String in data["boss_progress"]:
+			var at: Variant = data["boss_progress"][fight]
+			if at is Array and at.size() == 2:
+				boss_progress[fight] = [_whole(at[0], 0), clampf(float(at[1]), 0.05, 1.0)]
+	if data.get("boss_bags") is Dictionary:
+		for fight: String in data["boss_bags"]:
+			boss_bags[fight] = {}
+			_load_numbers(data["boss_bags"], fight, boss_bags[fight])
 	quests_active = _known(data, "quests_active", quests)
 	quests_done = _known(data, "quests_done", quests)
 	cleared_missions = _ids(data, "cleared_missions")

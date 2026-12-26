@@ -23,7 +23,7 @@ extends Enemy
 ##               guard on the first twitch doesn't always work.
 ##   reading     it watches how the player fights and has an answer to mashing,
 ##               guarding, jumping or rolling all the time (BossRead, _answer_to).
-##   healing     drinking something in front of a boss invites a rush.
+##   healing     one drink is free. Another within HEAL_GRACE seconds invites a rush.
 ##   last stand  below last_stand_at health everything comes faster.
 ##
 ## A boss extends this, fills in _think() and calls start_move(). Put the rest
@@ -57,6 +57,8 @@ const WEAK_COLOR := Color(1.0, 0.8, 0.3)
 const PARRY_REACH := 170.0
 const LATE_SWING := 1.45
 ## The id of the blow after a hit is turned aside, whatever move it is.
+## Seconds after a drink in which the boss comes for the next one.
+const HEAL_GRACE := 12.0
 const COUNTER := &"counter"
 const COUNTER_WINDUP := 0.46
 ## How long the hero is thrown off by a hit that was turned aside.
@@ -64,7 +66,7 @@ const THROWN_OFF := 0.24
 ## The answer steps in at least this fast (px/s), so being thrown off isn't an escape.
 const COUNTER_LUNGE := 260.0
 ## The answer hits this much harder for every time in a row the player fell for it.
-const LESSON := 0.4
+const LESSON := 0.7
 ## What the stagger bar gives back when a hit is turned aside.
 const POISE_BACK := 40.0
 const STEEL := Color(0.95, 0.97, 1.0)
@@ -133,6 +135,7 @@ var extra_damage := 0
 var _queue: Array[EnemyMove] = []
 var _cracks := 0
 var _heal_seen := false
+var _since_drink := HEAL_GRACE
 ## Reeling because the stagger bar is full, not from a parry or the fight.
 var _broken_poise := false
 var _checked_miss := false
@@ -150,6 +153,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	_since_drink += delta
 	if not frozen:
 		reads.watch(delta)
 	if weak_left > 0.0:
@@ -295,7 +299,8 @@ func ward_power() -> float:
 
 func _on_heal(_item: ConsumableData, _hero_id: StringName) -> void:
 	if not frozen and state != State.DEAD:
-		_heal_seen = true
+		_heal_seen = _since_drink < HEAL_GRACE
+		_since_drink = 0.0
 
 
 func start_move(move: EnemyMove) -> void:

@@ -9,7 +9,9 @@ extends Node2D
 ## The first time, crossing the line plays the entrance: the hero stands still,
 ## the song's intro runs under the boss's arrival, the name card lands, and the
 ## fight opens as the song kicks in (song_kicks_in). After a defeat there's no
-## entrance: the boss is ready and the song starts at the kick. Docs:
+## entrance: the boss is ready and the song starts at the kick. A fight with a
+## scene or a turn in the middle calls reach() there, and from then on it starts
+## again from that point (_pick_up()), even after leaving the game. Docs:
 ## docs/dev/boss-fights.md.
 ##
 ## phase: 0 waiting at the trigger, 1 and 2 fighting, 3 beaten.
@@ -29,6 +31,9 @@ const BOSS_BAR := preload("res://scripts/ui/boss_bar.gd")
 const CARD_LEAD := 1.1
 ## If the talk ends with more than this left of the intro, the song jumps ahead.
 const LONGEST_WAIT := 3.0
+## Nobody starts a boss with fewer of these than TONICS.
+const TONIC: StringName = &"ember_tonic"
+const TONICS := 2
 
 @export var arena_left := 3740.0
 @export var arena_right := 5000.0
@@ -49,6 +54,11 @@ const LONGEST_WAIT := 3.0
 @export_group("")
 
 var phase := 0
+## How far the fight has got, for starting again after a defeat: 0 is the
+## beginning. Each fight counts its own parts.
+var part := 0
+## The boss's share of health when it got there.
+var part_health := 1.0
 var hero: HeroController
 var camera: Camera2D
 var set_root: Node3D
@@ -96,6 +106,8 @@ func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, _p_wr
 
 func _physics_process(delta: float) -> void:
 	_song_time += delta
+	if phase == 3 and (part > 0 or Party.boss_bags.has(_key())):
+		_forget()
 	if phase == 0 and hero and hero.state != HeroController.State.DEAD \
 			and hero.global_position.x >= trigger_x and hero.global_position.x < arena_right \
 			and absf(hero.global_position.y - floor_y) < 120.0:
@@ -107,7 +119,11 @@ func start_fight() -> void:
 	_take += 1
 	scene.global_position = Vector2(arena_left, floor_y)
 	_close_arena()
+	_recall()
+	_fill_bag()
 	_begin_fight()
+	if part > 0:
+		_pick_up()
 	started.emit()
 	phase_changed.emit(phase)
 	_run_entrance()
@@ -116,7 +132,8 @@ func start_fight() -> void:
 func _run_entrance() -> void:
 	var take := _take
 	if introduced:
-		_song_time = maxf(song_kicks_in - CARD_LEAD, 0.0)
+		var from := choruses[0] if part > 0 and not choruses.is_empty() else song_kicks_in
+		_song_time = maxf(from - CARD_LEAD, 0.0)
 		music_cue.emit(_song_time)
 		_quick_entrance()
 	else:
@@ -196,6 +213,49 @@ func reset_fight() -> void:
 	fight_reset.emit()
 
 
+# --- How far it got -------------------------------------------------------
+
+## The fight has got to its next part: a defeat comes back here from now on.
+## health: the boss's share of it.
+func reach(next: int, health: float) -> void:
+	if next <= part:
+		return
+	part = next
+	part_health = health
+	Party.boss_progress[_key()] = [part, part_health]
+	Saves.request()
+
+
+## Every try starts with the healing items the first one did: what was used up in
+## a fight that was lost comes back. Whatever has been added since stays.
+func _fill_bag() -> void:
+	var bag: Dictionary = Party.boss_bags.get(_key(), {TONIC: TONICS})
+	for id: StringName in bag:
+		Party.add_supply(id, maxi(int(bag[id]) - Party.count_of(id), 0))
+	Party.boss_bags[_key()] = Party.supplies.duplicate()
+
+
+func _recall() -> void:
+	var saved: Array = Party.boss_progress.get(_key(), [0, 1.0])
+	part = int(saved[0])
+	part_health = float(saved[1])
+	if part > 0:
+		introduced = true
+
+
+func _forget() -> void:
+	part = 0
+	part_health = 1.0
+	Party.boss_progress.erase(_key())
+	Party.boss_bags.erase(_key())
+	Saves.request()
+
+
+## What this fight is called in a save: its class name.
+func _key() -> String:
+	return (get_script() as Script).get_global_name()
+
+
 ## Skip the fight: the arena open and the boss gone. For a save where it's
 ## already done, and for tests. A fight that leaves something behind (Cinder
 ## Ward's van) adds it in its own version.
@@ -208,6 +268,12 @@ func mark_beaten() -> void:
 
 ## The hero crossed the line: bring in the boss.
 func _begin_fight() -> void:
+	pass
+
+
+## Straight after _begin_fight(), when starting again from a later part: put the
+## boss and the arena the way they were at `part`, with part_health.
+func _pick_up() -> void:
 	pass
 
 
@@ -305,3 +371,5 @@ func _on_hero_died() -> void:
 	# The boss can go down in the same moment as the hero: that's a win.
 	if phase in [1, 2]:
 		reset_fight()
+		_fill_bag()
+		Saves.request()

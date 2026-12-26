@@ -4,7 +4,8 @@ extends StageBoss
 ## Phase 1: the captain alone. Phase 2, at half health: he overclocks, two
 ## samurai come over the edge and the rail-lance on the mast starts taking
 ## shots. Kuro drops one samurai; Volt burns out the lance, which staggers the
-## captain and opens him up. If the party falls it all starts over.
+## captain and opens him up. Both leave again until it's over. If the party falls
+## before Volt has come it starts over; after that, from there.
 
 const CAPTAIN_SCENE := preload("res://scenes/enemies/relay_captain.tscn")
 const SAMURAI_SCENE := preload("res://scenes/enemies/red_samurai.tscn")
@@ -23,6 +24,8 @@ const LOCK_TIME := 0.35
 ## The captain can't be beaten past this share of health before Volt has come. If
 ## he gets there first, Volt comes at once.
 const VOLT_BY := 0.25
+## How long Kuro and Volt stay once they've done their part.
+const LINGER := 1.4
 
 ## Shots the rail-lance gets before Volt ends it.
 @export var lance_shots := 3
@@ -45,6 +48,7 @@ var _blades: Array[RedSamurai] = []
 var _lance_clock := 0.0
 var _aim := Vector2.LEFT
 var _lance_model: Node3D
+var _kuro_came := false
 
 
 func setup(p_hero: HeroController, p_camera: Camera2D, p_set_root: Node3D, p_wreck: CollisionObject2D = null) -> void:
@@ -76,6 +80,18 @@ func _begin_fight() -> void:
 	captain.defeated.connect(_on_captain_defeated)
 
 
+## Volt has been: no lance, no samurai, and the captain burning.
+func _pick_up() -> void:
+	phase = 2
+	captain.hp = ceili(captain.max_hp * part_health)
+	captain.waits_at = 0.0
+	captain.turned = true
+	captain.burn_reflexes()
+	shots_fired = lance_shots
+	if _lance_model:
+		_lance_model.visible = false
+
+
 func _entrance() -> void:
 	await scene.perform(meeting)
 
@@ -100,6 +116,7 @@ func _on_overclocked() -> void:
 		s.sight_range = 900.0
 		s.xp_reward = 15
 		s.credit_reward = 0
+		s.supply_drop_mult = 3.0
 		get_parent().add_child(s)
 		_blades.append(s)
 	phase_changed.emit(2)
@@ -141,7 +158,21 @@ func _kuro_arrives() -> void:
 		mark.take_hit(hit)
 	await get_tree().create_timer(0.7, false).timeout
 	if take == _take and is_instance_valid(kuro):
+		_kuro_came = true
 		kuro.play(&"idle")
+		_send_off(kuro)
+
+
+## Back over the edge, unless the fight ends first: then they stay to talk.
+func _send_off(who: CrewCameo) -> void:
+	await get_tree().create_timer(LINGER, false).timeout
+	if phase != 2 or not is_instance_valid(who) or who.is_queued_for_deletion():
+		return
+	if who == kuro:
+		kuro = null
+	elif who == volt:
+		volt = null
+	who.leave()
 
 
 func _physics_process(delta: float) -> void:
@@ -161,7 +192,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _kuro_is_here() -> bool:
-	return Party.in_pair(&"kuro") or (is_instance_valid(kuro) and kuro.has_landed())
+	return Party.in_pair(&"kuro") or _kuro_came
 
 
 func _run_lance(delta: float) -> void:
@@ -189,6 +220,7 @@ func _volt_arrives() -> void:
 	if Party.in_pair(&"volt"):  # back here with Volt along
 		StoryCaption.say(get_tree(), ["VOLT: I remember this lance."])
 		_burn_lance(hero.global_position + Vector2(0, -40))
+		_volt_has_come()
 		return
 	if Party.has_mark(&"volt_joined") or not ResourceLoader.exists(JOINS):
 		var again := Party.has_mark(&"volt_joined")
@@ -228,8 +260,16 @@ func _volt_arrives() -> void:
 		volt.position.y = floor_y
 		if is_instance_valid(kuro):
 			kuro.position = Vector2(arena_left + 590.0, floor_y)
-	if take == _take and is_instance_valid(volt):
-		volt.play(&"idle")
+	if take == _take:
+		_volt_has_come()
+		if is_instance_valid(volt):
+			volt.play(&"idle")
+			_send_off(volt)
+
+
+func _volt_has_come() -> void:
+	if phase == 2 and is_instance_valid(captain):
+		reach(1, float(captain.hp) / captain.max_hp)
 
 
 ## The Plasma Beam: the lance is gone, and the captain has to look.
@@ -276,6 +316,7 @@ func _on_captain_defeated(_e: Node) -> void:
 
 func _clear_fight() -> void:
 	lance_alive = false
+	_kuro_came = false
 	for node in [captain, kuro, volt] + _blades:
 		if is_instance_valid(node):
 			node.queue_free()

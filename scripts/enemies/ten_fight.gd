@@ -33,6 +33,13 @@ func _begin_fight() -> void:
 	ten.asked.connect(_on_asked)
 
 
+## She has begun to wonder.
+func _pick_up() -> void:
+	ten.hp = ceili(ten.max_hp * part_health)
+	ten.wonder()
+	ten.frozen = true
+
+
 func _entrance() -> void:
 	await scene.perform(StoryCaption.for_crew(meeting))
 
@@ -68,6 +75,7 @@ func _on_halfway() -> void:
 	hero._invulnerable = 1.0
 	freeze_enemies(false)
 	ten.wonder()
+	reach(1, 0.5)
 	to_chorus(0.5)
 
 

@@ -4,7 +4,7 @@ extends StageBoss
 ## The Tailor wears four of the family, one after another. Three of them are
 ## only people Kuro was trained by. The fourth is Suzu, and that is where Kuro
 ## finds out how she died, sends the others back, and doesn't stop.
-## ThirtyTwo sets this up, and plays the memory in the middle.
+## A defeat comes back to the one it got to. ThirtyTwo sets this up, and plays the memory in the middle.
 
 const TAILOR_SCENE := preload("res://scenes/enemies/tailor.tscn")
 const RED := Color(0.96, 0.2, 0.3)
@@ -83,6 +83,30 @@ func _begin_fight() -> void:
 	tailor.defeated.connect(_on_defeated)
 
 
+## part: how many of them have been said goodbye to.
+func _pick_up() -> void:
+	for style in part:
+		_heard[style] = true
+	tailor.hp = roundi(tailor.max_hp * part_health)
+	if part == Tailor.SUZU:
+		_heard[Tailor.SUZU] = true
+	else:
+		tailor.wear(part)
+
+
+## Back at the last one: Kuro goes in alone, and the song is Suzu's.
+func _back_to_her() -> void:
+	var take := _take
+	scene.hold(hero)
+	await _bring_her_out()
+	if take != _take:
+		return
+	scene.release()
+	hero._invulnerable = 1.0
+	tailor.wear(Tailor.SUZU)
+	tailor.frozen = false
+
+
 func _entrance() -> void:
 	await scene.perform(StoryCaption.for_crew(meeting))
 
@@ -92,11 +116,14 @@ func _entrance_seconds() -> float:
 
 
 func _open_fight() -> void:
+	if part == Tailor.SUZU:
+		_back_to_her()
+		return
 	tailor.frozen = false
 	bar.show_boss(boss_title, boss_subtitle, tailor.max_hp, tailor.max_hp)
 	bar.notch(PackedFloat32Array(Tailor.BREAKS_AT.slice(0, 3)))
 	watch(tailor)
-	_hint(0)
+	_hint(part)
 
 
 func _hint(style: int) -> void:
@@ -203,6 +230,7 @@ func _on_style_broken(style: int) -> void:
 	scene.release()
 	hero._invulnerable = 1.0
 	tailor.wear(style + 1)
+	reach(style + 1, Tailor.BREAKS_AT[style])
 	freeze_enemies(false)
 	if style == Tailor.ISE:  # halfway
 		to_chorus(0.5)
