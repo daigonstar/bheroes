@@ -6,6 +6,7 @@ extends Area2D
 
 ## Gear that a beaten enemy dropped is in this group.
 const DROPPED := &"dropped_item"
+const ALL := &"item_pickup"
 
 @export var item_id: StringName = &""
 ## How many, for consumables and materials.
@@ -20,11 +21,23 @@ const FLOOR_MASK := 1 | (1 << 5)
 const FALL_CHECK := 600.0
 const FALL_GRAVITY := 900.0
 
+## How close the hero has to be for the name to show, and how big the picture is.
+const NEAR := 110.0
+const ICON := 18.0
+const FONT := preload("res://assets/fonts/BarlowCondensed-Medium.ttf")
+
 var _t := 0.0
 var _color := Color.WHITE
+var _art: Texture2D
+var _name := ""
+var _kind := ""
+var _gear := false
 
 
 func _ready() -> void:
+	add_to_group(ALL)
+	material = CanvasItemMaterial.new()  # as bright in a dark alley as under a lamp
+	(material as CanvasItemMaterial).light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	collision_layer = 0
 	collision_mask = 2
 	monitorable = false
@@ -40,17 +53,28 @@ func _ready() -> void:
 		return
 	var cons := Party.get_consumable(item_id)
 	if cons:
-		_color = cons.icon_color
+		_look(cons.icon_color, cons.display_name, cons.effect_line())
 		return
 	var stuff := Party.get_material(item_id)
 	if stuff:
-		_color = stuff.icon_color
+		_look(stuff.icon_color, stuff.display_name, "Crafting material")
 		return
 	var item := Party.get_item(item_id)
 	if item == null or Party.owned.has(item_id):
 		queue_free()
 		return
-	_color = item.icon_color
+	_gear = true
+	_look(item.icon_color, item.display_name, item.stat_line(), MenuPage.SLOT_ICONS[item.slot])
+
+
+## What it looks like and what it says when the hero comes close.
+func _look(color: Color, label: String, kind: String, fallback := "") -> void:
+	_color = color
+	_name = label
+	_kind = kind
+	_art = MenuPage.icon_art(item_id)
+	if _art == null and fallback != "":
+		_art = MenuPage.icon_art(fallback)
 
 
 func _process(delta: float) -> void:
@@ -63,9 +87,37 @@ func _draw() -> void:
 	var glow := _color
 	glow.a = 0.25 + 0.15 * sin(_t * 6.0)
 	draw_circle(Vector2(0, y), 9.0, glow)
+	if _gear:  # a beam, so gear is never mistaken for a tonic
+		for i in 3:
+			var half := 5.0 - i * 1.5
+			draw_rect(Rect2(-half, -64, half * 2.0, 64), Color(_color, 0.07 + 0.03 * sin(_t * 3.0)))
+	if _art:
+		draw_circle(Vector2(0, y), ICON * 0.62, Color(0.03, 0.02, 0.07, 0.75))
+		draw_arc(Vector2(0, y), ICON * 0.62, 0.0, TAU, 24, _color.lightened(0.3), 1.0)
+		draw_texture_rect(_art, Rect2(-ICON * 0.5, y - ICON * 0.5, ICON, ICON), false)
+		_draw_name()
+		return
 	var pts := PackedVector2Array([Vector2(0, y - 6), Vector2(5, y), Vector2(0, y + 6), Vector2(-5, y)])
 	draw_colored_polygon(pts, _color)
 	draw_polyline(pts + PackedVector2Array([pts[0]]), _color.lightened(0.6), 1.0)
+
+
+func _draw_name() -> void:
+	var hero := get_tree().get_first_node_in_group(&"hero") as Node2D
+	if hero == null:
+		return
+	var gap := hero.global_position.distance_to(global_position)
+	if gap > NEAR:
+		return
+	for other: Node2D in get_tree().get_nodes_in_group(ALL):  # only the nearest, so names don't pile up
+		if other != self and other.global_position.distance_to(hero.global_position) < gap:
+			return
+	var y := -48.0
+	for line: Array in [[_name, 13, Color.WHITE], [_kind, 11, _color.lightened(0.4)]]:
+		var at := Vector2(-90, y)
+		draw_string_outline(FONT, at, line[0], HORIZONTAL_ALIGNMENT_CENTER, 180, line[1], 4, Color(0.03, 0.02, 0.07, 0.9))
+		draw_string(FONT, at, line[0], HORIZONTAL_ALIGNMENT_CENTER, 180, line[1], line[2])
+		y += 12.0
 
 
 ## Fall to the ground below. Used for drops, since drones die in mid-air.
@@ -91,6 +143,8 @@ func _on_body_entered(body: Node) -> void:
 			GameFeel.spark(get_parent(), global_position + Vector2(0, -14), _color, 14)
 			Party.supply_found.emit(cons)
 			queue_free()
+		else:
+			Party.supply_full.emit(cons)
 		return
 	if Party.add_material(item_id, amount):
 		Party.mark(mark_id)

@@ -19,7 +19,13 @@ useful, and goes away for good once you've pressed it. Nothing stops the game.
 | Guard | when the riot trooper swings. Time slows down here too |
 | Map | in a quiet moment after that |
 | Flame Dash again | at the locked gate, which only heat opens. That's the last lesson |
+| Gear | the first time you find something to wear, once the fighting stops. It goes away when you put something on |
 | Climb, heal, super | the first time you hang from a ledge, are hurt, or have a full Ember bar |
+
+Things on the ground show their own picture. Gear also has a beam of light. Come close
+and the name and what it does appear over it. The pause menu opens on gear you haven't
+looked at yet, marked NEW, and a gold line on that page says what to do next
+(`help_line()` in `scripts/ui/menu/gear_page.gd`).
 
 If you do something before its lesson, the lesson never shows. The row of controls at
 the bottom of the screen starts with Move and Menu, and grows as you learn. Past the
