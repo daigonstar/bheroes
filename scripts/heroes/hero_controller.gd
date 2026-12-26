@@ -66,7 +66,7 @@ const CRIT := 0.75
 const PARRY_EDGE: Array[float] = [0.0, 0.3, 0.5, 0.7]
 const PARRY_EDGE_TIME := 4.0
 ## A boss's blow that catches the hero in the middle of a swing does this much more.
-const CAUGHT := 1.5
+const CAUGHT := 1.9
 const EDGE_COLOR := Color(1.0, 0.85, 0.35)
 const HARD_LANDING_SPEED := 590.0
 ## An attack pressed this long before the hero is free to swing still comes out:
@@ -1023,7 +1023,7 @@ func take_hit(hit: HitInfo) -> bool:
 	edge = 0
 	queue_redraw()
 	var damage := _damage_from(hit)
-	var caught := state == State.ATTACK and hit.source is BossBody
+	var caught := state == State.ATTACK and is_instance_valid(hit.source) and hit.source.has_method(&"was_parried")
 	if caught:
 		damage = roundi(damage * CAUGHT)
 	hp = maxi(hp - damage, 0)

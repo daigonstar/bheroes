@@ -61,6 +61,8 @@ const COUNTER := &"counter"
 const COUNTER_WINDUP := 0.46
 ## How long the hero is thrown off by a hit that was turned aside.
 const THROWN_OFF := 0.24
+## The answer steps in at least this fast (px/s), so being thrown off isn't an escape.
+const COUNTER_LUNGE := 260.0
 ## The answer hits this much harder for every time in a row the player fell for it.
 const LESSON := 0.2
 ## What the stagger bar gives back when a hit is turned aside.
@@ -232,6 +234,7 @@ func _turn_aside(hit: HitInfo) -> void:
 	reply.damage = roundi(reply.damage * (1.0 + LESSON * mini(reads.fooled, 5)))
 	reply.windup = COUNTER_WINDUP / maxf(pace, 0.1)  # start_move() takes pace off again
 	reply.armour = true
+	reply.lunge = maxf(reply.lunge, COUNTER_LUNGE)
 	start_move(reply)
 	read_habit.emit(BossRead.MASHING)
 

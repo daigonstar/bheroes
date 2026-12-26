@@ -45,6 +45,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/moves_test.tscn
       - name: Combat feel test (jumps, hit pauses, thrown enemies, linking attacks)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/combat_feel_test.tscn
+      - name: Bosses that react (mashing, guarding, high swings, sizes)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_read_test.tscn
       - name: Run crouch test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/crouch_test.tscn
       - name: Run enemies test

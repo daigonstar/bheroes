@@ -12,7 +12,8 @@ extends BossBody
 ##   shock_slam    overhead slam, a shockwave runs along the floor (jump it)
 ##   sidearm       three pulse-pistol shots when the hero keeps away
 ##   grab          red flash: goes through a guard. Roll or jump
-##   riposte       instant counter-swing after three blocked hits in a row
+##   riposte       throws the hero off and swings back after three blocked hits in a
+##                 row, or too many in a row once the Aegis is down. Duck or parry it
 ##   overcharge    below 45% HP, once: roars, calls a trooper, gets faster,
 ##                 and adds arc_sweep (a long electrified dash slash)
 ##   last stand    below 25%: three shock slams in a row
@@ -212,6 +213,6 @@ func take_hit(hit: HitInfo) -> bool:
 		_streak_time = 1.2
 		if _blocked_streak >= 3 and not is_busy():
 			_blocked_streak = 0
-			_queue.clear()
-			start_move(_riposte)
+			reads.fooled += 1
+			_turn_aside(hit)
 	return result
