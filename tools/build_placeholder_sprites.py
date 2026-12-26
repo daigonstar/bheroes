@@ -388,7 +388,7 @@ def build_drone():
 
 # Enemies with final sheets packed from art_source/enemies/ (pack_hero_sheets.py).
 # Their placeholders are kept above for reference but not rebuilt.
-PACKED = {"sakura", "kuro", "volt", "trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone"}
+PACKED = {"sakura", "kuro", "volt", "trooper", "riot_trooper", "bruiser", "hollow", "escort_sergeant", "combat_drone", "relay_captain", "red_samurai", "rail_lancer"}
 
 
 def has_final_art(kind, char_id):

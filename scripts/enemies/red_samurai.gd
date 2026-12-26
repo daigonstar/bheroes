@@ -119,10 +119,8 @@ func move_color(_move: EnemyMove) -> Color:
 
 func _draw() -> void:
 	super._draw()
-	if in_stance:  # the glint along the blade
-		var x := facing * 14.0
+	if in_stance:  # a glint slides up the painted blade
 		var t := fposmod(_state_time * 1.8, 1.0)
-		draw_line(Vector2(x, -16), Vector2(x + facing * 6, -50), Color(RED, 0.5), 1.0)
-		var p := Vector2(x, -16).lerp(Vector2(x + facing * 6, -50), t)
+		var p := Vector2(facing * 12.0, -44).lerp(Vector2(facing * 19.0, -78), t)
 		draw_line(p + Vector2(-4, 0), p + Vector2(4, 0), Color(1, 0.95, 0.9), 1.0)
 		draw_line(p + Vector2(0, -4), p + Vector2(0, 4), Color(1, 0.95, 0.9), 1.0)

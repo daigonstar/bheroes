@@ -1,48 +1,20 @@
 {
   "id": "rail_lancer",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/s1_trooper.png (placeholder art)",
+  "source": "art_source/enemies/rail_lancer/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "density": 2,
-  "cell_w": 87,
-  "cell_h": 74,
-  "anchor_x": 43,
-  "anchor_y": 72,
+  "density": 3,
+  "cell_w": 176,
+  "cell_h": 96,
+  "anchor_x": 72,
+  "anchor_y": 90,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 1,
-      "fps": 6,
-      "loop": true
-    },
-    "shoot": {
-      "row": 1,
-      "frames": 1,
-      "fps": 10,
-      "loop": false
-    },
-    "attack": {
-      "row": 2,
-      "frames": 4,
-      "fps": 10,
-      "loop": false
-    },
-    "hurt": {
-      "row": 3,
-      "frames": 1,
-      "fps": 10,
-      "loop": false
-    },
-    "launched": {
-      "row": 4,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "ko": {
-      "row": 5,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 4, "fps": 5, "loop": true, "boxes": [[0, 0, 74, 77, 51, 14], [74, 0, 74, 77, 51, 14], [148, 0, 74, 77, 51, 14], [222, 0, 74, 77, 51, 14]]},
+    "walk": {"row": 1, "frames": 6, "fps": 8, "loop": true, "boxes": [[296, 0, 72, 75, 52, 16], [368, 0, 72, 75, 52, 16], [440, 0, 74, 75, 51, 16], [514, 0, 82, 75, 47, 16], [596, 0, 82, 75, 47, 16], [678, 0, 80, 74, 48, 17]]},
+    "shoot": {"row": 2, "frames": 5, "fps": 8, "loop": false, "boxes": [[758, 0, 96, 56, 40, 35], [854, 0, 98, 57, 39, 34], [952, 0, 82, 67, 47, 24], [1034, 0, 82, 64, 47, 27], [1116, 0, 82, 55, 47, 36]]},
+    "attack": {"row": 3, "frames": 5, "fps": 12, "loop": false, "boxes": [[1198, 0, 86, 69, 45, 22], [0, 77, 114, 66, 31, 25], [114, 77, 116, 65, 30, 26], [230, 77, 80, 70, 48, 21], [310, 77, 86, 69, 45, 22]]},
+    "hurt": {"row": 4, "frames": 2, "fps": 10, "loop": false, "boxes": [[396, 77, 86, 74, 45, 17], [482, 77, 78, 68, 49, 23]]},
+    "launched": {"row": 5, "frames": 2, "fps": 10, "loop": true, "boxes": [[560, 77, 92, 75, 42, 14], [652, 77, 106, 68, 35, 14]]},
+    "stagger": {"row": 6, "frames": 5, "fps": 10, "loop": true, "boxes": [[758, 77, 78, 75, 49, 16], [836, 77, 88, 65, 44, 26], [924, 77, 80, 70, 48, 21], [1004, 77, 80, 72, 48, 19], [1084, 77, 78, 64, 49, 27]]},
+    "ko": {"row": 7, "frames": 3, "fps": 8, "loop": false, "boxes": [[1162, 77, 88, 69, 44, 22], [1250, 77, 112, 54, 32, 40], [0, 152, 120, 39, 28, 54]]}
   }
 }

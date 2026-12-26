@@ -30,9 +30,15 @@
         [
           {
             "name": "walk",
-            "frames": 8,
-            "fps": 13,
-            "loop": true
+            "frames": 6,
+            "fps": 7,
+            "loop": true,
+            "order": [
+              0,
+              1,
+              5,
+              2
+            ]
           }
         ],
         [
@@ -40,7 +46,10 @@
             "name": "guard",
             "frames": 4,
             "fps": 8,
-            "loop": true
+            "loop": true,
+            "order": [
+              0
+            ]
           }
         ],
         [
@@ -69,7 +78,7 @@
         [
           {
             "name": "cut_3",
-            "frames": 7,
+            "frames": 6,
             "fps": 14
           }
         ],
@@ -77,7 +86,14 @@
           {
             "name": "dash_cut",
             "frames": 6,
-            "fps": 14
+            "fps": 14,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
           }
         ],
         [
@@ -87,7 +103,8 @@
             "fps": 18
           }
         ]
-      ]
+      ],
+      "scale_fix": 0.93
     },
     {
       "file": "red_samurai_03_reactions.png",
@@ -101,6 +118,13 @@
             "name": "hurt",
             "frames": 2,
             "fps": 10
+          },
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 10,
+            "loop": true,
+            "align": "row"
           }
         ],
         [
@@ -113,19 +137,11 @@
         ],
         [
           {
-            "name": "launched",
-            "frames": 2,
-            "fps": 10,
-            "loop": true,
-            "align": "row"
-          }
-        ],
-        [
-          {
             "name": "ko",
             "frames": 3,
             "fps": 8,
-            "align": "row"
+            "align": "row",
+            "lift": -4
           }
         ]
       ]
