@@ -161,7 +161,8 @@ func _run() -> void:
 	for child in room.get_children():
 		if child is ItemPickup and child.item_id == &"kindred_ring":
 			ring_pickup = child
-	check(ring_pickup != null, "trooper drops the Kindred Ring")
+	# It can land right on the hero, who then has it already.
+	check(ring_pickup != null or party.owned.has(&"kindred_ring"), "trooper drops the Kindred Ring")
 	if ring_pickup:
 		hero.global_position = ring_pickup.global_position
 		await frames(5)
@@ -185,10 +186,7 @@ func _run() -> void:
 	var menu = room.get_node("UI/EquipMenu")
 	await press_ui(&"pause")
 	check(menu.is_open and get_tree().paused, "Start / Esc opens the equip menu and pauses")
-	await press_ui(&"ui_accept")      # Weapon slot
-	var choice: int = menu.gear.options.find(party.get_item(&"stormfang"))
-	for i in choice - menu.gear.option_index:
-		await press_ui(&"ui_down")
+	check(menu.gear.choosing and menu.gear.options[menu.gear.option_index].id == &"stormfang", "it opens on the newest gear, Stormfang")
 	await press_ui(&"ui_accept")
 	check(party.equipped(&"renji", &"weapon").id == &"stormfang", "menu equips Stormfang")
 	await press_ui(&"ui_down")        # Body

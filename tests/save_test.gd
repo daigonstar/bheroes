@@ -16,6 +16,7 @@ const OLD_SAVES := "res://tests/saves"
 const NOT_SAVED: Array[String] = [
 	"roster", "items", "consumables", "lore_items", "quests", "collectables", "materials",  # loaded from data/
 	"_hp",  # everyone is healed on loading
+	"fresh",  # only marks gear as NEW until the game is closed
 	"_unknown",  # goes back into the lists it came from
 ]
 

@@ -199,6 +199,8 @@ func _draw_cell(i: int, at: Vector2) -> void:
 	if entry.count > 1:
 		draw_string_outline(get_theme_default_font(), at + Vector2(0, 30), str(entry.count), HORIZONTAL_ALIGNMENT_RIGHT, 31, 8, 3, Color(0.03, 0.02, 0.06))
 		text(at + Vector2(0, 30), str(entry.count), Color.WHITE, 31, HORIZONTAL_ALIGNMENT_RIGHT)
+	if Party.fresh.has(entry.id):
+		text(at + Vector2(3, 10), "NEW", GOLD)
 	var wearer := Party.wearer_of(entry.id) if entry.has("item") else null
 	if wearer:
 		var corner := Rect2(at + Vector2(20, 20), Vector2(12, 12))

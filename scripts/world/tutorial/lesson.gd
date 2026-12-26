@@ -18,10 +18,11 @@ enum When {
 	ON_PLATFORM,  ## standing on something thin
 	HURT,  ## under 60% health, with something to heal with
 	SUPER_READY,  ## the Ember bar is full
+	NEW_GEAR,  ## found gear is waiting in the bag, and nobody is fighting
 }
 
 ## What it teaches. It goes away when the hero does this, wherever they do it.
-@export_enum("move", "jump", "light", "heavy", "dodge", "crouch", "climb", "dash", "shield", "gate", "guard", "drop", "item", "super", "map")
+@export_enum("move", "jump", "light", "heavy", "dodge", "crouch", "climb", "dash", "shield", "gate", "guard", "drop", "item", "gear", "super", "map")
 var teaches := "move":
 	set(v):
 		teaches = v

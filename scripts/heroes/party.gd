@@ -10,6 +10,8 @@ signal item_received(item: EquipmentData)
 signal consumables_changed
 signal supply_found(item: ConsumableData)
 ## Crafting materials were picked up (see add_material).
+## Touched a healing item with no room left for it.
+signal supply_full(item: ConsumableData)
 signal material_found(material: MaterialData, amount: int)
 signal consumable_used(item: ConsumableData, hero_id: StringName)
 signal hero_fell(hero: HeroData, replacement: HeroData)
@@ -68,6 +70,9 @@ const ITEMS_DIR := "res://data/items"
 ## putting it on somebody takes it off whoever had it.
 const GEAR_SLOTS: Array[StringName] = [&"body", &"head", &"acc1", &"acc2"]
 const STARTING_ITEMS: Array[StringName] = [&"ember_katana"]
+## Gear found since the game was started that nobody has looked at in the menu,
+## oldest first. The menu marks it NEW and opens on it.
+var fresh: Array[StringName] = []
 var items := {}
 var owned: Array[StringName] = []
 ## Weapon id by hero: {&"renji": &"stormfang"}.
@@ -173,6 +178,7 @@ func start_over() -> void:
 ## Back to a fresh party with the chosen main in the lead and starting gear.
 func reset() -> void:
 	owned.clear()
+	fresh.clear()
 	weapons.clear()
 	gear.clear()
 	for hero in roster:
@@ -755,9 +761,19 @@ func give(item_id: StringName, announce := true) -> bool:
 	if item.slot == EquipmentData.Slot.WEAPON and not weapons.has(item.hero_id):
 		weapons[item.hero_id] = item_id
 	if announce:
+		fresh.append(item_id)
 		item_received.emit(item)
 	equipment_changed.emit()
 	return true
+
+
+## The newest piece of gear this hero could put on and hasn't looked at yet, or null.
+func fresh_for(hero_id: StringName) -> EquipmentData:
+	for i in range(fresh.size() - 1, -1, -1):
+		var item := get_item(fresh[i])
+		if item and (item.slot != EquipmentData.Slot.WEAPON or item.hero_id == hero_id):
+			return item
+	return null
 
 
 ## What a hero has in a slot: &"weapon" or one of GEAR_SLOTS. Null if it's empty.
@@ -811,6 +827,7 @@ func equip(hero_id: StringName, slot_key: StringName, item_id: StringName) -> bo
 			if not gear.has(hero_id):
 				gear[hero_id] = {}
 			gear[hero_id][slot_key] = item_id
+	fresh.erase(item_id)
 	for hero in roster:
 		_hp[hero.id] = mini(_hp.get(hero.id, 0), max_hp_of(hero.id))
 	equipment_changed.emit()

@@ -29,6 +29,7 @@ const GLYPHS := {
 	&"jump": ["pad_a", "key_space", ""], &"attack_light": ["pad_x", "key_blank", "J"], &"attack_heavy": ["pad_y", "key_blank", "L"],
 	&"dash": ["pad_rt", "key_shift", ""], &"dodge": ["pad_b", "key_blank", "O"], &"guard": ["pad_lb", "key_blank", "U"],
 	&"super": ["pad_lt", "key_blank", "H"], &"use_item": ["pad_r3", "key_blank", "E"], &"map": ["pad_back", "key_blank", "M"],
+	&"pause": ["pad_start", "key_esc", ""],
 }
 ## Which lessons put which controls in the row at the bottom of the screen.
 const CONTROLS := {
@@ -197,12 +198,23 @@ func _watch(_delta: float) -> void:
 				learn("super")
 	if hero.is_crouching():
 		learn("crouch")
+	if _wears_found_gear():
+		learn("gear")
 	if hero._drop_timer > 0.0:
 		learn("drop")
 	if hero.input.just_pressed(&"map") or Input.is_action_just_pressed(&"map"):
 		learn("map")
 	if at.x > ends_at and absf(at.y - global_position.y) < 500.0:
 		learn("done")
+
+
+## Has anyone put on something they found?
+func _wears_found_gear() -> bool:
+	for slot in GearPage.SLOTS:
+		var item := Party.equipped(hero.hero.id, slot)
+		if item and not Party.STARTING_ITEMS.has(item.id) and not Party.JOINING_ITEMS.values().has(item.id):
+			return true
+	return false
 
 
 # ------------------------------------------------------------------ which lesson is useful
@@ -240,6 +252,8 @@ func _useful(lesson: Lesson) -> bool:
 			return hero.hp < Party.max_hp_of(hero.hero.id) * HURT_BELOW and Party.count_of(Party.quick_item) > 0
 		Lesson.When.SUPER_READY:
 			return hero.ember >= HeroController.EMBER_MAX and StoryCaption.fighting(get_tree())
+		Lesson.When.NEW_GEAR:
+			return Party.fresh_for(hero.hero.id) != null and not StoryCaption.fighting(get_tree())
 	return true
 
 
