@@ -2,7 +2,7 @@
 
 Ward-7's roster is in [ward7_art_prompts.md](ward7_art_prompts.md).
 
-Final art for the Cinder Ward roster: 6 characters, 13 sheets, about 250 frames. The mag-van (boss phase 1) is 3D (`assets/3d/cinder_ward/kit/mag_van.glb`) and needs no sheet.
+Final art for the Cinder Ward roster: 6 characters, 13 sheets, about 250 frames. The mag-van (boss phase 1) is 3D (`assets/3d/cinder_ward/kit/mag_van.glb`) and needs no sheet; its paint has a prompt of its own, [mag_van_art_prompt.md](mag_van_art_prompt.md).
 
 Every row name below is the animation name the game plays, so a packed sheet drops straight in. Robb's sheets for all six are in `art_source/enemies/` and packed into the game (Dec 18). To redo one, regenerate it and run the packer again. An animation a sheet lacks falls back to a similar one.
 

@@ -203,6 +203,16 @@ that hex colour.
 textures with nearest filtering (0.05 m per texel). The shaders add the vertex
 wobble.
 
+**New textures for 3D sets**: click the picture in the FileSystem dock, open the
+**Import** tab, tick **Mipmaps > Generate** and press **Reimport**. Mipmaps are
+smaller copies of a picture for when it is far away. Films need them, or walls in
+the distance sparkle as the camera moves (`steady` in `ps1_set.gd`).
+`tests/tutorial_test` tells you if you forget one.
+
+**The mag-van** wears one picture, thrown onto it from the side, front, back and
+above: `assets/textures/cinder_ward/mag_van.png`. To repaint it, see
+[mag_van_art_prompt.md](../mag_van_art_prompt.md).
+
 **Keep one scale**: heroes are 72 px (1.8 m) tall and one tile-set pixel is 2
 game pixels. In `build_cinder_ward.py`:
 

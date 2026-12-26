@@ -45,6 +45,7 @@ func _ready() -> void:
 	flat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_view = SubViewport.new()
 	_view.own_world_3d = true
+	_view.msaa_3d = Viewport.MSAA_4X  # thin things far away don't break up
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_view.size = Vector2i(get_viewport().get_screen_transform().get_scale() * FRAME)
 	add_child(_view)
@@ -165,6 +166,7 @@ func _make_set(path: String, by: FilmShot) -> Ps1Set:
 	var made := Ps1Set.new()
 	made.own_textures = by.own_textures
 	made.more_textures = by.more_textures
+	made.steady = true
 	made.light_energy_scale = by.light_energy_scale
 	made.add_child((_fetch(path) as PackedScene).instantiate())
 	_world.add_child(made)

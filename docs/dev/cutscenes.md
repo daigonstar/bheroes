@@ -154,6 +154,10 @@ godot --path . --script res://tools/godot/capture_film.gd -- out res://scenes/st
 saves the start, middle and end of every shot in the folder `out`. Add a shot's
 name at the end to get just that one.
 
+A film's 3D sets don't wobble the way the wards do in play, and their textures are
+smoothed in the distance, because a slow camera makes both look like flicker. This
+is `steady` on the film's `Ps1Set`s, and you don't have to set it.
+
 The wards that aren't in the game yet (the foundry, Ward-3, the aqueduct and the
 door), the wall and the Spire are small sets made by
 `tools/blender/build_prologue.py`. When one of those wards is built, point its

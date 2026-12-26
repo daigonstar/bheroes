@@ -28,7 +28,7 @@ Passing the trigger in the rail tunnel closes the arena and locks the camera. Th
 
 ![The mag-van arrives](images/cinder_ward/boss_van.png)
 
-**Phase 1, the mag-van** (3D, the Blender kit's `mag_van.glb`, driven in real time). It's a grav truck: no wheels, it floats on four grav pods with a gap under the body, bobs as it cruises, throws a cyan lift field onto the floor, and its rear thrusters flare when it revs and rams. When it crashes the body swaps to `mag_van_wreck.glb` (dead, grounded pods). Its weak point is the Aegis projector on the roof, under a Phase-Weave dome.
+**Phase 1, the mag-van** (3D, the Blender kit's `mag_van.glb`, driven in real time). It's a grav truck: no wheels, it floats on four grav pods with a gap under the body, bobs as it cruises, throws a cyan lift field onto the floor, and its rear thrusters flare when it revs and rams. When it crashes the body swaps to `mag_van_wreck.glb` (dead, grounded pods, burnt paint). Its picture is `assets/textures/cinder_ward/mag_van.png` ([how to repaint it](mag_van_art_prompt.md)). Its weak point is the Aegis projector on the roof, under a Phase-Weave dome.
 
 - **Arrive:** grinds in from the dark and drops two troopers out the back.
 - **Cruise:** rolls along the rail while the roof turret fires 3-shot bursts. The turret is its own 3D piece (`kit/mag_van_turret.glb` + `kit/mag_van_barrel.glb`): the housing swivels to track the hero, the barrel tilts, a red eye marks it, and each shot flashes at the muzzle.
