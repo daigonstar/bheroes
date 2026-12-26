@@ -178,7 +178,7 @@ func _run() -> void:
 	# Destroy the projector: phase 2.
 	van.take_hit(hit(999))
 	check(boss.phase == 2, "destroying the projector ends phase 1")
-	check(boss.reached == ArchonEscort.Part.SERGEANT, "from here a defeat comes back to the sergeant")
+	check(boss.part == ArchonEscort.Part.SERGEANT, "from here a defeat comes back to the sergeant")
 	var bodies := 0
 	for i in 150:
 		keep_hero_safe()
@@ -230,8 +230,11 @@ func _run() -> void:
 	await frames(200)
 	check(boss._walls.is_empty() and not boss.bar.visible, "the arena opens again")
 
+	check(boss.part == ArchonEscort.Part.VAN, "and the next time it starts from the beginning")
+
 	# After a defeat it picks up at the sergeant; the van is already a wreck.
 	boss.reset_fight()
+	boss.reach(ArchonEscort.Part.SERGEANT, 1.0)
 	hero.global_position = Vector2(boss.arena_left - 40.0, boss.floor_y)
 	await frames(5)
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)
@@ -240,7 +243,7 @@ func _run() -> void:
 
 	# A second run where the hero falls mid-fight resets it.
 	boss.reset_fight()
-	boss.reached = ArchonEscort.Part.VAN
+	boss._forget()
 	hero.global_position = Vector2(boss.arena_left - 40.0, boss.floor_y)
 	await frames(10)
 	hero.global_position = Vector2(boss.trigger_x + 20.0, boss.floor_y)

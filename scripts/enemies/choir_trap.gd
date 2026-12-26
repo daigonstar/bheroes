@@ -10,7 +10,7 @@ extends StageBoss
 ##   in, and the Refrain takes both bells to break.
 ## At 30% the shrine takes hold of the hero, and everything goes quiet. Astrella
 ## breaks the bells and the shrine. The Cantor has to be finished without them.
-## If the party falls it all starts over.
+## If the party falls it starts again from the last of these it got to.
 
 const CANTOR_SCENE := preload("res://scenes/enemies/arch_cantor.tscn")
 const ZEALOT_SCENE := preload("res://scenes/enemies/choir_zealot.tscn")
@@ -90,6 +90,20 @@ func _begin_fight() -> void:
 		bell.struck.connect(_on_struck)
 		get_parent().add_child(bell)
 		bells.append(bell)
+
+
+## Part 1 starts by itself, with the health it starts at. In part 2 the bells and
+## the shrine are broken already.
+func _pick_up() -> void:
+	cantor.hp = floori(cantor.max_hp * part_health)
+	if part < 2:
+		return
+	phase = 2
+	cantor.turned = true
+	cantor.alone = true
+	for bell in bells:
+		bell.queue_free()
+	bells.clear()
 
 
 func _entrance() -> void:
@@ -208,6 +222,7 @@ func _refrain_lands() -> void:
 
 func _the_choir_rises() -> void:
 	phase = 2
+	reach(1, cantor.turns_at)
 	cantor.turned = true
 	phase_changed.emit(2)
 	to_chorus(0.6)
@@ -246,6 +261,7 @@ func _join(e: Enemy) -> void:
 	e.sight_range = 900.0
 	e.xp_reward = 15
 	e.credit_reward = 0
+	e.supply_drop_mult = 2.0
 	get_parent().add_child(e)
 	_allies.append(e)
 
@@ -328,6 +344,7 @@ func _descent() -> void:
 		return
 	scene.release()
 	hero._invulnerable = 0.8
+	reach(2, ArchCantor.NEVER_BELOW)
 	cantor.stagger(2.4)
 	bar.say("THE SHRINE IS SILENT")
 

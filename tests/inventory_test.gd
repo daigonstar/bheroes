@@ -147,7 +147,7 @@ func check_menu() -> void:
 	menu.inventory.show_tab(InventoryPage.Tab.CONSUMABLES)
 	Party.set_hp(Party.lead.id, 10)
 	await press(&"ui_accept")
-	check(Party.get_hp(Party.lead.id) == 50, "A drinks a tonic")
+	check(Party.get_hp(Party.lead.id) == 40 + roundi(Party.max_hp_of(Party.lead.id) * 0.15), "A drinks a tonic")
 	Party.unlocked.erase(&"sakura")
 	menu.inventory.show_tab(InventoryPage.Tab.WEAPONS)
 	check(menu.inventory.entries.all(func(e: Dictionary) -> bool: return e.id != &"kurogane_blade"), "the blade of a hero who hasn't joined isn't shown")

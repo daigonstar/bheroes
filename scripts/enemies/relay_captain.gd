@@ -168,15 +168,20 @@ func _move_started(move: EnemyMove) -> void:
 			_petal_clock = 0.0
 			_petal_rounds = 3
 		&"overclock":
-			is_overclocked = true
-			pace = 0.78
-			extra_damage = 3
-			walk_speed *= 1.35
+			burn_reflexes()
 			Sfx.play(&"overcharge")
 			GameFeel.shake(4.0, 0.4)
 			AttackFx.impact(get_parent(), global_position + Vector2(0, -40), RED, 40)
-			sprite.self_modulate = Color(1.35, 0.85, 0.8)
 			overclocked.emit()
+
+
+## Faster and harder from here on.
+func burn_reflexes() -> void:
+	is_overclocked = true
+	pace = 0.78
+	extra_damage = 3
+	walk_speed *= 1.35
+	sprite.self_modulate = Color(1.35, 0.85, 0.8)
 
 
 func _active_tick(move: EnemyMove, delta: float) -> void:

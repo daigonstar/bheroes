@@ -125,6 +125,8 @@ func _one(who: String, round_no: int) -> void:
 		last_hp[id] = hp
 	Party.hp_changed.connect(count)
 	hero.died.connect(func() -> void: _lost = true)
+	for i in 3:  # the fight tops the tonics up as it starts
+		await get_tree().physics_frame
 	var start := Party.supplies.duplicate()
 	while not _lost and _fight.phase != 3 and _clock < TIME_LIMIT:
 		await get_tree().physics_frame

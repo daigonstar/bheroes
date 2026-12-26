@@ -7,7 +7,8 @@ extends StageBoss
 ##
 ## At half health it takes Teo, and the fight stops for a scene: Sakura hammers
 ## on her own gate, and it stays shut. Nobody is ever lost: whoever is on the
-## rail when the party falls is put back. GateSteps sets this up.
+## rail when the party falls is put back, and once Teo has been taken a defeat
+## comes back to there. GateSteps sets this up.
 
 const SHEPHERD_SCENE := preload("res://scenes/enemies/shepherd.tscn")
 ## The rail over the machine: how high, and how far back each hook sits.
@@ -52,6 +53,16 @@ func _begin_fight() -> void:
 	_rail.z_index = 2
 	_rail.draw.connect(_draw_rail)
 	shepherd.add_child(_rail)
+
+
+## It already has Teo.
+func _pick_up() -> void:
+	phase = 2
+	shepherd._past_half = true
+	shepherd.hp = ceili(shepherd.max_hp * part_health)
+	shepherd._gather_clock = 7.0
+	if is_instance_valid(teo):
+		_take_person(teo)
 
 
 func _entrance() -> void:
@@ -239,6 +250,7 @@ func _on_half() -> void:
 	hero._invulnerable = 1.0
 	shepherd._gather_clock = 7.0
 	freeze_enemies(false)
+	reach(1, 0.5)
 	to_chorus(0.5)
 
 

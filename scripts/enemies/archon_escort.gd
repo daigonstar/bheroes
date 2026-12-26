@@ -32,7 +32,6 @@ var sergeant: EscortSergeant
 var wreck_solid: CollisionObject2D
 
 var _troopers: Array[Node] = []
-var reached := Part.VAN
 var _cut_done := false
 var _floor_3d: StaticBody3D
 
@@ -62,7 +61,7 @@ func _physics_process(delta: float) -> void:
 
 func _begin_fight() -> void:
 	_add_floor_3d()
-	if reached == Part.SERGEANT:
+	if part == Part.SERGEANT:
 		phase = 2
 		_park_wreck()
 		_sergeant_steps_out()
@@ -74,14 +73,14 @@ func _begin_fight() -> void:
 	van.max_x = arena_right - 110.0
 	add_child(van)
 	van.held = not introduced
-	if reached == Part.WITH_SAKURA:
+	if part == Part.WITH_SAKURA:
 		_cut_done = true
 		van.projector_hp = van.projector_max / 2
 	van.start(arena_right + 140.0, arena_right - 230.0, floor_y)
 	van.deploy_trooper.connect(_deploy_trooper)
 	van.hp_changed.connect(func(v: int, m: int) -> void: bar.set_value(v, m))
 	van.projector_destroyed.connect(_on_van_destroyed)
-	if reached == Part.WITH_SAKURA:
+	if part == Part.WITH_SAKURA:
 		van.start_without_turret()
 
 
@@ -109,6 +108,7 @@ func _deploy_trooper(at: Vector2) -> void:
 	t.respawn_time = -1.0
 	t.rifle = _troopers.size() % 2 == 1
 	t.aegis_max = 20
+	t.supply_drop_mult = 2.0
 	t.sight_range = 600.0
 	t.xp_reward = 10
 	t.add_to_group(&"boss_trooper")
@@ -121,7 +121,7 @@ func _deploy_trooper(at: Vector2) -> void:
 ## Half the van's health: Sakura is on the catwalk. The first time it's a scene
 ## of its own; once she's in the crew she just does it again.
 func _sakura_joins() -> void:
-	reached = Part.WITH_SAKURA
+	reach(Part.WITH_SAKURA, 0.5)
 	if Party.unlocked.has(&"sakura") or not ResourceLoader.exists(JOINS):
 		_sakura_wave("SAKURA: Same turret, second try!" if Party.unlocked.has(&"sakura") else "SAKURA: Heads up, rain-coat!")
 		Party.join(&"sakura")
@@ -156,7 +156,7 @@ func _sakura_wave(line: String, from := Vector2(40, -140)) -> void:
 
 func _on_van_destroyed() -> void:
 	phase = 2
-	reached = Part.SERGEANT
+	reach(Part.SERGEANT, 1.0)
 	phase_changed.emit(2)
 	var take := _take
 	clear_shots()

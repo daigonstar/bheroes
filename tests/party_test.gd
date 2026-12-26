@@ -39,7 +39,8 @@ func _run() -> void:
 	check(Party.count_of(&"ember_tonic") == 2, "...and none is spent")
 	Party.set_hp(&"renji", 10)
 	check(Party.use_consumable(), "tonic heals the lead")
-	check(Party.get_hp(&"renji") == 50, "Renji 10 -> 50 HP (got %d)" % Party.get_hp(&"renji"))
+	var healed := 10 + 30 + roundi(Party.max_hp_of(&"renji") * 0.15)
+	check(Party.get_hp(&"renji") == healed, "Renji 10 -> %d HP (got %d)" % [healed, Party.get_hp(&"renji")])
 	check(Party.count_of(&"ember_tonic") == 1, "one tonic spent")
 	Party.set_hp(&"renji", Party.max_hp_of(&"renji") - 5)
 	Party.use_consumable()
@@ -102,7 +103,7 @@ func _run() -> void:
 	await frames(2)
 	input.tap(&"use_item")
 	await frames(3)
-	check(Party.get_hp(&"sakura") == 60 and hero.hp == 60, "use key heals the lead and syncs (%d)" % hero.hp)
+	check(Party.get_hp(&"sakura") == 50 + roundi(Party.max_hp_of(&"sakura") * 0.15) and hero.hp == Party.get_hp(&"sakura"), "use key heals the lead and syncs (%d)" % hero.hp)
 	await frames(100)  # let the invulnerability end
 	hit(hero, 9999)
 	await frames(90)
