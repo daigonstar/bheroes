@@ -430,6 +430,61 @@ def grate(b, x0, x1, z_top, thick=0.2, y0=-0.9, y1=0.9, back_to=None, col="steel
                     (x + 0.04, back_to, z_top - thick - 0.92), (x - 0.04, back_to, z_top - thick - 0.92)], C["steel_dk"])
 
 
+# Where each side of the mag-van is on its picture, mag_van.png (800 x 450; tools/make_mag_van_texture.py
+# draws it). name: left, top, pixels to a metre, then the metre at the left edge and at the top edge.
+VAN_VIEWS = {
+    "side": (16, 16, 80.0, -0.30, 2.25), "top": (16, 222, 80.0, -0.30, 1.10),
+    "front": (450, 16, 80.0, -1.10, 2.25), "rear": (450, 222, 80.0, -1.10, 2.25),
+    "turret_side": (640, 20, 140.0, -0.50, 0.55), "turret_front": (640, 118, 140.0, -0.36, 0.55),
+    "turret_top": (640, 216, 140.0, -0.50, 0.36), "barrel": (640, 340, 140.0, -1.08, 0.09),
+}
+
+
+def van_uv(co, n, part="body"):
+    """Texture pixel for a point of the van: the picture is thrown straight onto it from
+    the side its surface faces, so what is painted lines up from one piece to the next."""
+    if part == "barrel":
+        view, across, up = "barrel", co.x, co.z if abs(n.z) < 0.5 else co.y
+    elif n.x < -0.4 or n.x > 0.9:
+        view, across, up = ("front", -co.y, co.z) if n.x < 0 else ("rear", co.y, co.z)
+    elif abs(n.z) > abs(n.y):
+        view, across, up = "top", co.x, co.y
+    else:
+        view, across, up = "side", co.x, co.z
+    if part == "turret":
+        view = {"rear": "turret_front"}.get(view, f"turret_{view}")
+    left, top, scale, first, highest = VAN_VIEWS[view]
+    return left + (across - first) * scale, top + (highest - up) * scale
+
+
+def paint_van(b, part="body", picture="mag_van"):
+    """Swap every plain surface in b for the van's own picture. Lights stay lights, and so
+    does anything too high for the picture (the aerial). Only for a van standing at 0, 0."""
+    done = b._bm(0.0, f"cut_{picture}")
+    for key, bm in list(b.meshes.items()):
+        if is_glow(key[1]) or bm is done:
+            continue
+        uv, cl = done.loops.layers.uv["UVMap"], done.loops.layers.color["Col"]
+        painted = [f for f in bm.faces if max(v.co.z for v in f.verts) < 2.3]
+        for face in painted:
+            face.normal_update()
+            n = face.normal
+            k = 1.0 if n.z > 0.5 else (0.45 if n.z < -0.5 else 0.92)
+            new = done.faces.new([done.verts.new(v.co) for v in face.verts])
+            for loop in new.loops:
+                loop[uv].uv = van_uv(loop.vert.co, n, part)
+                loop[cl] = (k, k, k, 1.0)
+        bmesh.ops.delete(bm, geom=painted, context="FACES")
+        if not bm.faces:
+            bm.free()
+            del b.meshes[key]
+
+
+def painted_van(b, wrecked):
+    mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=wrecked, turret=False)
+    paint_van(b, picture="mag_van_wreck" if wrecked else "mag_van")
+
+
 def mag_van(b, x0, x1, z0, z1, wrecked=True, turret=True):
     """Archon armoured grav truck (the "mag-van"). No wheels: it floats on four grav pods, with a
     clear gap under the body, a ram plough at the nose and thrusters at the back. The body fills the
@@ -448,7 +503,8 @@ def mag_van(b, x0, x1, z0, z1, wrecked=True, turret=True):
             b.box(px - 0.5, px + 0.5, ya - 0.02, yb + 0.02, zb - 0.06, zb + 0.08, C["black"])  # pod collar
             glow, gmat = (C["n_cyan"], "neon") if live else (C["black"], "lit")
             b.cyl((px, (ya + yb) / 2, pz0 - 0.01), 0.3, 0.04, "z", glow, 8, gmat)  # emitter disc
-            b.box(px - 0.36, px + 0.36, ya - 0.04, ya - 0.02, pz0 + 0.03, pz0 + 0.1, glow, gmat)  # emitter ring
+            for y in (ya - 0.04, yb + 0.02):  # emitter ring, seen from either side
+                b.box(px - 0.36, px + 0.36, y, y + 0.02, pz0 + 0.03, pz0 + 0.1, glow, gmat)
             for vx in (px - 0.2, px, px + 0.2):  # coil fins
                 b.box(vx - 0.03, vx + 0.03, ya - 0.05, ya - 0.02, pz0 + 0.14, zb - 0.08, C["steel_dk"])
         if live:
@@ -466,7 +522,8 @@ def mag_van(b, x0, x1, z0, z1, wrecked=True, turret=True):
         b.hull([(bx, -1.06, zb + 0.35), (bx + 0.14, -1.06, zb + 0.35), (bx + 0.14, 1.06, zb + 0.35), (bx, 1.06, zb + 0.35),
                 (bx, -0.92, z1 + 0.03), (bx + 0.14, -0.92, z1 + 0.03), (bx + 0.14, 0.92, z1 + 0.03), (bx, 0.92, z1 + 0.03)],
                C["steel_dk"], "tex_plate")
-    b.box(cx0 + 0.1, x1 - 0.25, -1.03, -1.0, zb + 0.5, zb + 0.58, C["n_violet"], "neon")  # Archon trim
+    for y in (-1.03, 1.0):  # Archon trim
+        b.box(cx0 + 0.1, x1 - 0.25, y, y + 0.03, zb + 0.5, zb + 0.58, C["n_violet"] if live else C["black"], "neon" if live else "lit")
     for vx in (x1 - 1.1, x1 - 0.8):  # cooling vents
         b.box(vx, vx + 0.18, -1.03, -1.0, z1 - 0.45, z1 - 0.2, C["black"])
     # --- cab: a wedge prow under a raked windscreen
@@ -478,14 +535,12 @@ def mag_van(b, x0, x1, z0, z1, wrecked=True, turret=True):
     b.hull([(x0 + 0.12, -0.97, zb + 0.6), (x0 + 1.3, -0.99, zb + 0.6), (x0 + 1.3, -0.97, zb + 0.6), (x0 + 0.12, -0.95, zb + 0.6),
             (x0 + 0.72, -0.9, z1 - 0.12), (x0 + 1.3, -0.92, z1 - 0.12), (x0 + 1.3, -0.9, z1 - 0.12), (x0 + 0.72, -0.88, z1 - 0.12)],
            C["glass_dk"], "lit", grime=0)  # side window, raked to match
-    b.box(x0 + 0.3, x0 + 1.3, -1.02, -0.99, zb + 0.55, zb + 0.6, C["n_cyan"] if live else C["steel_dk"], "neon" if live else "lit")
-    # ram plough with hazard stripes, headlights above it
+    for y in (-1.02, 0.99):
+        b.box(x0 + 0.3, x0 + 1.3, y, y + 0.03, zb + 0.55, zb + 0.6, C["n_cyan"] if live else C["steel_dk"], "neon" if live else "lit")
+    # ram plough (its hazard stripes are painted on), headlights above it
     b.hull([(x0 + 0.05, -1.0, zb - 0.12), (x0 + 0.3, -1.0, zb - 0.12), (x0 + 0.3, 1.0, zb - 0.12), (x0 + 0.05, 1.0, zb - 0.12),
             (x0 - 0.2, -1.0, zb + 0.32), (x0 + 0.1, -1.0, zb + 0.32), (x0 + 0.1, 1.0, zb + 0.32), (x0 - 0.2, 1.0, zb + 0.32)],
            C["hazard_k"], "lit")
-    for i in range(4):
-        sz = zb - 0.08 + i * 0.11
-        b.box(x0 - 0.18 + i * 0.06, x0 + 0.05 + i * 0.06, -1.03, -1.0, sz, sz + 0.05, C["hazard_y"], grime=0)
     b.box(x0 - 0.06, x0 + 0.06, -0.85, -0.45, zb + 0.38, zb + 0.5, C["n_white"], "neon")
     if live:
         b.box(x0 - 0.06, x0 + 0.06, 0.45, 0.85, zb + 0.38, zb + 0.5, C["n_white"], "neon")
@@ -520,14 +575,17 @@ def mag_van_turret(b):
     (-0.45, 0, 0.25) and points along -x, the van's front."""
     b.box(-0.45, 0.45, -0.35, 0.35, 0.0, 0.45, C["steel"])
     b.box(-0.5, -0.45, -0.2, 0.2, 0.12, 0.38, C["steel_dk"])  # mantlet
-    b.box(-0.1, 0.3, -0.36, -0.34, 0.15, 0.3, C["n_red"], "neon")  # sensor strip
+    for y in (-0.36, 0.34):
+        b.box(-0.1, 0.3, y, y + 0.02, 0.18, 0.26, C["n_red"], "neon")  # sensor strip
     b.box(0.2, 0.45, -0.3, 0.3, 0.45, 0.55, C["steel_dk"])  # ammo hump
+    paint_van(b, "turret")
 
 
 def mag_van_barrel(b):
     """Boss van turret barrel, from the origin out along -x."""
     b.box(-1.0, 0.0, -0.06, 0.06, -0.06, 0.06, C["black"])
     b.box(-1.08, -0.98, -0.09, 0.09, -0.09, 0.09, C["steel_dk"])  # muzzle brake
+    paint_van(b, "barrel")
 
 
 def relay_mast(b, x, z, y=1.4):
@@ -1953,8 +2011,8 @@ KIT = {
     "dumpster": lambda b: dumpster(b, 0.0, 1.5, 0.0, 1.0),
     "catwalk_3m": lambda b: grate(b, 0.0, 3.0, 0.0, 0.15, back_to=1.5),
     "fire_escape_3m": lambda b: grate(b, 0.0, 3.5, 0.0, 0.12, back_to=1.0, col="rust"),
-    "mag_van": lambda b: mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=False, turret=False),
-    "mag_van_wreck": lambda b: mag_van(b, 0.0, 4.5, 0.0, 1.75, wrecked=True, turret=False),
+    "mag_van": lambda b: painted_van(b, wrecked=False),
+    "mag_van_wreck": lambda b: painted_van(b, wrecked=True),
     "mag_van_turret": mag_van_turret,
     "mag_van_barrel": mag_van_barrel,
     "relay_mast": lambda b: relay_mast(b, 0.0, 0.0, 0.0),

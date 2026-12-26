@@ -82,6 +82,16 @@ func _prologue() -> void:
 	for shot in film.shots:
 		await film.still(shot, 1.0)
 	check(film._extras.size() > 0, "the last shot has people in it")
+	check(film._set.steady, "its sets hold still for the slow camera")
+	var bare := PackedStringArray()
+	for folder in DirAccess.get_directories_at("res://assets/textures"):
+		for file in DirAccess.get_files_at("res://assets/textures/" + folder):
+			if file.ends_with(".png.import"):
+				var how := ConfigFile.new()
+				how.load("res://assets/textures/%s/%s" % [folder, file])
+				if not how.get_value("params", "mipmaps/generate", false):
+					bare.append(file.trim_suffix(".import"))
+	check(bare.is_empty(), "every 3D texture has mipmaps, so nothing sparkles %s" % bare)
 	await press_pause()
 	check(await until(func() -> bool: return not opening.find_child("Prologue", true, false)), "Esc skips the film")
 	check(opening.playing and not opening.skipped, "and only the film: Renji's scene carries on")

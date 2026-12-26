@@ -16,6 +16,11 @@ const NEON_SHADER := preload("res://shaders/ps1_neon.gdshader")
 const TEXTURE_DIR := "res://assets/textures/cinder_ward/"
 ## Tiling textures sit on the set's dark vertex colours; cards are drawn white.
 const CARD_GAIN := 2.3
+## Which surface wins where two lie in the same place (only when steady). Tiling
+## textures count up from 0; painted details, cards and lights go on top of them.
+const LAYER_LIT := 40.0
+const LAYER_CARD := 44.0
+const LAYER_NEON := 48.0
 
 ## This set's own texture folder. Anything missing there comes from Cinder Ward's.
 @export_dir var own_textures := ""
@@ -23,6 +28,8 @@ const CARD_GAIN := 2.3
 @export var more_textures: PackedStringArray = []
 @export var snap_lines := 180.0
 @export var light_energy_scale := 1.0
+## No wobble and no sparkling textures, for a slow camera with time to look (StoryFilm).
+@export var steady := false
 
 ## Every lamp made from a marker, so 2D layers can light the heroes to match.
 var lamps: Array[OmniLight3D] = []
@@ -37,6 +44,10 @@ func _ready() -> void:
 	_neon.shader = NEON_SHADER
 	_lit.set_shader_parameter(&"snap_lines", snap_lines)
 	_neon.set_shader_parameter(&"snap_lines", snap_lines)
+	_lit.set_shader_parameter(&"steady", steady)
+	_neon.set_shader_parameter(&"steady", steady)
+	_lit.set_shader_parameter(&"layer", LAYER_LIT)
+	_neon.set_shader_parameter(&"layer", LAYER_NEON)
 	_dress(self)
 
 
@@ -81,6 +92,8 @@ func _material_for(name: String) -> Material:
 		var mat := ShaderMaterial.new()
 		mat.shader = NEON_SHADER if mode == "glow" else LIT_SHADER
 		mat.set_shader_parameter(&"snap_lines", snap_lines)
+		mat.set_shader_parameter(&"steady", steady)
+		mat.set_shader_parameter(&"layer", LAYER_CARD if mode != "tex" else minf(_textured.size(), LAYER_LIT - 1.0))
 		mat.set_shader_parameter(&"use_texture", true)
 		mat.set_shader_parameter(&"tex", load(path))
 		if key.begins_with("tex_city_"):
