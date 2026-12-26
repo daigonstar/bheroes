@@ -113,9 +113,9 @@ Vex as a playable hero once unlocked.
 
 ## Seasons
 
-Five seasons, one game, one save. Season 2 onward ships as an expansion to the
-same game: new wards and story join the city map, and levels, gear and
-fracture progress carry over. The recommended way to play is one run through
+Five seasons, one game, one save. All five are built as parts of the same
+game, not as expansions: new wards and story join the city map, and levels,
+gear and fracture progress carry over. The recommended way to play is one run through
 all five seasons. The save format, level scaling and fracture tiers are built
 to extend.
 
