@@ -47,7 +47,7 @@ var _was_braced := 0.5
 
 var _strike := EnemyMove.make(&"strike", {
 	"anim": &"light1", "windup": 0.42, "active": 0.12, "recovery": 0.08, "cooldown": 0.0, "lunge": 110.0,
-	"hitbox": Rect2(4, -66, 52, 44), "damage": 9, "knockback": Vector2(110, -40),
+	"hitbox": Rect2(4, -62, 52, 24), "damage": 9, "knockback": Vector2(110, -40),
 })
 var _cross := EnemyMove.make(&"cross", {
 	"anim": &"light2", "windup": 0.3, "active": 0.12, "recovery": 0.08, "cooldown": 0.0, "lunge": 110.0,
@@ -133,6 +133,14 @@ func _punish_heal() -> EnemyMove:
 	return _beam
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _kick
+		BossRead.GUARDING: return _pulse
+		BossRead.JUMPING: return _kick
+	return null
+
+
 func _windup_tick(move: EnemyMove, delta: float) -> void:
 	if move.id == &"the_list":
 		_float_to(reading_height, delta)
@@ -155,6 +163,7 @@ func _move_started(move: EnemyMove) -> void:
 			braced = 1.0
 			sprite.self_modulate = Color(0.8, 0.86, 1.0)
 			GameFeel.spark(get_parent(), position + Vector2(facing * 6, -66), PALE, 8)
+			expose(move.active)
 			asked.emit(_questions)
 			_questions += 1
 
@@ -196,6 +205,8 @@ func _move_ended(move: EnemyMove) -> void:
 	if move.id == &"question":
 		braced = _was_braced
 		sprite.self_modulate = Color.WHITE
+	elif move.id == &"the_list":
+		expose(move.recovery)
 
 
 # --- Taking hits --------------------------------------------------------------

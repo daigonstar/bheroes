@@ -266,6 +266,7 @@ script = ExtResource("tailor")
 mark_id = &"tw_tailor"
 boss_title = "THE TAILOR"
 song_kicks_in = 14.8
+choruses = PackedFloat32Array(55.3, 111.9, 195.3)
 boss_subtitle = "Wearing somebody else"
 meeting = PackedStringArray("@camera 480 -40 1.4", "TAILOR: Do wipe your feet. Oh. No, don't. You haven't left a mark.", "TAILOR: Ash-Veil! I'd know that cut anywhere. I've unpicked thirty-two of them.", "KURO: Thirty-one.", "TAILOR: Thirty-two. I keep very good books.", "KURO: Who paid you?", "TAILOR: Mr. Voss's office. Your people had done some very discreet work for them, I gather. Rivals. A councillor or two.", "TAILOR: Then they wanted the loose ends seen to. And I do hate a loose end.", "@wait 0.8", "KURO: We never asked who was paying us.", "@wait 1.0", "RENJI: Kuro. || SAKURA: Kuro, don't listen. || VOLT: Kuro. Your breathing has changed.", "KURO: It has not. Let them put one on.", "TAILOR: This one was a big fellow. Nobody has the knees for him. Shall we?", "@camera hero")
 uncle = PackedStringArray("@cue snap", "@wait 0.8", "KURO: Genzo. My uncle. He broke my arm to teach me how to fall.", "TAILOR: Eleven days, he was awake for it. Wouldn't so much as grunt. And? Nothing? People usually sit down, at this point.", "KURO: He would have been pleased with eleven. Next.", "@camera hero")

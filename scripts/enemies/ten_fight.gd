@@ -45,7 +45,7 @@ func _open_fight() -> void:
 	ten.frozen = false
 	bar.show_boss(boss_title, boss_subtitle, ten.max_hp, ten.max_hp)
 	bar.notch(PackedFloat32Array([0.5]))
-	bar.track(ten)
+	watch(ten)
 
 
 func _on_asked(which: int) -> void:
@@ -68,6 +68,7 @@ func _on_halfway() -> void:
 	hero._invulnerable = 1.0
 	freeze_enemies(false)
 	ten.wonder()
+	to_chorus(0.5)
 
 
 func _on_stopped() -> void:

@@ -26,6 +26,9 @@ signal locked_blades
 
 const FLAME := Color(1.0, 0.45, 0.18)
 const REMEMBERS := 6
+## This many different attacks in a row catch him out, and for how long.
+const VARIETY := 5
+const OFF_GUARD := 1.6
 
 @export var close_range := 62.0
 ## Health he won't go below, and the health at which the two of them lock.
@@ -46,7 +49,7 @@ var _locked := false
 var _trail := 0.0
 var _jab := EnemyMove.make(&"jab", {
 	"anim": &"light", "windup": 0.34, "active": 0.14, "recovery": 0.1, "cooldown": 0.0,
-	"hitbox": Rect2(0, -62, 56, 34), "damage": 8, "knockback": Vector2(110, -40),
+	"hitbox": Rect2(0, -62, 56, 24), "damage": 8, "knockback": Vector2(110, -40),
 })
 var _haymaker := EnemyMove.make(&"haymaker", {
 	"anim": &"heavy", "windup": 0.52, "active": 0.18, "recovery": 0.75, "cooldown": 0.8, "armour": true,
@@ -183,6 +186,13 @@ func _punish_heal() -> EnemyMove:
 	return _rush
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _answer
+		BossRead.GUARDING: return _collar
+	return null
+
+
 ## Shakes Renji off in a burst of fire.
 func _break_out() -> void:
 	_queue.clear()
@@ -271,6 +281,14 @@ func _reads(id: StringName) -> bool:
 	return id != &"" and _seen.count(id) >= 2
 
 
+## Different attacks one after another, and he has nothing to go on.
+func _cant_read() -> bool:
+	if _seen.size() < VARIETY:
+		return false
+	var last := _seen.slice(-VARIETY)
+	return last.all(func(id: StringName) -> bool: return last.count(id) == 1)
+
+
 static func move_of(hit: HitInfo) -> StringName:
 	var who := hit.source as HeroController if is_instance_valid(hit.source) else null
 	return who.current_attack.id if who and who.current_attack else &""
@@ -280,13 +298,17 @@ func take_hit(hit: HitInfo) -> bool:
 	if _done or frozen or state == State.DEAD:
 		return false
 	var id := move_of(hit)
-	if _reads(id) and state in [State.IDLE, State.CHASE, State.HURT, State.RECOVER]:
+	if _reads(id) and not hit.is_super and state in [State.IDLE, State.CHASE, State.HURT, State.RECOVER]:
 		_block(hit)
 		return true
 	if id != &"":
 		_seen.append(id)
 		if _seen.size() > REMEMBERS:
 			_seen.pop_front()
+		if _cant_read():
+			_seen.clear()
+			stagger(OFF_GUARD)
+			expose(OFF_GUARD)
 	var floor_hp := lowest_hp()
 	super(hit)
 	hp = maxi(hp, floor_hp)

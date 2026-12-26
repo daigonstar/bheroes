@@ -11,7 +11,7 @@ extends Enemy
 
 var _haymaker := EnemyMove.make(&"haymaker", {
 	"windup": 0.55, "active": 0.18, "recovery": 0.55, "cooldown": 1.1, "armour": true,
-	"hitbox": Rect2(8, -84, 54, 56), "damage": 16, "knockback": Vector2(260, -170),
+	"hitbox": Rect2(8, -84, 54, 46), "damage": 16, "knockback": Vector2(260, -170),
 	"launches": true, "hitstop": 0.1, "shake": 3.5,
 })
 var _slam := EnemyMove.make(&"slam", {

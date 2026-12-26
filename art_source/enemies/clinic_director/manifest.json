@@ -2,14 +2,14 @@
   "id": "clinic_director",
   "output": "assets/enemies/clinic_director",
   "cell": [
-    176,
+    172,
     112
   ],
   "anchor": [
-    88,
-    108
+    85,
+    107
   ],
-  "height": 76,
+  "height": 72,
   "colours": 96,
   "effect_mode": "magenta",
   "effect_palette_weight": 3,

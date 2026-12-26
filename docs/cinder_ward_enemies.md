@@ -47,7 +47,7 @@ Passing the trigger in the rail tunnel closes the arena and locks the camera. Th
 | Move | What it does |
 |---|---|
 | Baton string | Three hits; the third launches. |
-| Shield bash | Armoured lunge behind the Aegis. |
+| Shield bash | Armoured lunge behind the Aegis. **His weak point:** if it hits nobody, the shield is out of the way for a moment. |
 | Shock slam | Overhead slam; a shockwave runs along the floor (jump it). |
 | Sidearm | Three pulse-pistol shots when you keep your distance. |
 | Grab | Red flash: goes straight through a guard. Roll it. |

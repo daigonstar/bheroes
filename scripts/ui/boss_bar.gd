@@ -2,7 +2,8 @@ class_name BossBar
 extends Control
 ## Bottom-centre boss name and HP bar, shown only in boss fights. Follows an
 ## Enemy's hp when track() is given one; otherwise set_value() drives it.
-## For a BossBody a thin yellow line under it shows poise.
+## For a BossBody the yellow bar under it is the stagger bar: it fills with every
+## hit, and when it's full the boss reels while the bar runs down again.
 ## say() shows one line of dialogue or a status over the bar (under it are the
 ## control hints).
 
@@ -105,11 +106,17 @@ func _draw_art(pos: Vector2, a: float, frac: float) -> bool:
 			draw_texture_rect(notch, Rect2(at + Vector2(TROUGH.x * n - 1, 0), Vector2(3, TROUGH.y)), false, Color(1, 1, 1, a))
 	if is_instance_valid(_tracked) and _tracked is BossBody:
 		var boss := _tracked as BossBody
-		var reeling := boss.state == Enemy.State.STAGGER
-		var left := 1.0 if reeling else boss.poise / maxf(boss.poise_max, 1.0)
+		var reeling := boss.is_broken()
+		var left := boss.reel_left() if reeling else 1.0 - boss.poise / maxf(boss.poise_max, 1.0)
+		var line := Rect2(at + Vector2(0, TROUGH.y + 5), Vector2(TROUGH.x, 5))
+		draw_rect(line.grow(1), Color(0.03, 0.02, 0.06, a))
 		var bar := _art("poise_flash" if reeling and int(_blink * 10.0) % 2 == 0 else "poise_fill")
 		if bar:
-			draw_texture_rect_region(bar, Rect2(at + Vector2(0, TROUGH.y + 6), Vector2(TROUGH.x * left, 3)), Rect2(0, 0, bar.get_width() * left, bar.get_height()), Color(1, 1, 1, a))
+			draw_texture_rect_region(bar, Rect2(line.position, Vector2(TROUGH.x * left, line.size.y)), Rect2(0, 0, bar.get_width() * left, bar.get_height()), Color(1, 1, 1, a))
+		var font := get_theme_default_font()
+		var name_at := line.end + Vector2(26, 1)
+		draw_string_outline(font, name_at, "STAGGER", HORIZONTAL_ALIGNMENT_LEFT, 42, 8, 3, Color(0.03, 0.02, 0.06, a))
+		draw_string(font, name_at, "STAGGER", HORIZONTAL_ALIGNMENT_LEFT, 42, 8, Color(POISE_COLOR, a))
 	var emblem := _art("boss_emblem")
 	if emblem:
 		draw_texture(emblem, top + Vector2(-emblem.get_width() - 3, 1), Color(1, 1, 1, a))
@@ -138,8 +145,8 @@ func _draw() -> void:
 	if not drawn and is_instance_valid(_tracked) and _tracked is BossBody:
 		# Poise: how close the boss is to reeling. Blinks while it does.
 		var boss := _tracked as BossBody
-		var reeling := boss.state == Enemy.State.STAGGER
-		var left := 0.0 if reeling else boss.poise / maxf(boss.poise_max, 1.0)
+		var reeling := boss.is_broken()
+		var left := boss.reel_left() if reeling else 1.0 - boss.poise / maxf(boss.poise_max, 1.0)
 		var p := pos + Vector2(0, BAR_SIZE.y + 3)
 		draw_rect(Rect2(p, Vector2(BAR_SIZE.x, 2)), Color(POISE_COLOR, 0.9 * a) if reeling and int(_blink * 10.0) % 2 == 0 else Color(0.03, 0.02, 0.06, 0.85 * a))
 		draw_rect(Rect2(p, Vector2(BAR_SIZE.x * left, 2)), Color(POISE_COLOR, 0.85 * a))

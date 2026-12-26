@@ -2,14 +2,14 @@
   "id": "relay_captain",
   "output": "assets/enemies/relay_captain",
   "cell": [
-    288,
-    168
+    192,
+    116
   ],
   "anchor": [
-    128,
-    158
+    84,
+    108
   ],
-  "height": 112,
+  "height": 72,
   "colours": 32,
   "sheets": [
     {
@@ -33,7 +33,7 @@
             "frames": 6,
             "fps": 5.5,
             "loop": true,
-            "speed": 74,
+            "speed": 48,
             "order": [
               3,
               2,

@@ -64,7 +64,7 @@ var _stamp := EnemyMove.make(&"stamp", {
 })
 var _swat := EnemyMove.make(&"swat", {
 	"anim": &"baton_1", "windup": 0.5, "active": 0.14, "recovery": 0.5, "cooldown": 0.7, "armour": true,
-	"hitbox": Rect2(4, -62, 66, 44), "damage": 11, "knockback": Vector2(200, -90),
+	"hitbox": Rect2(4, -60, 66, 22), "damage": 11, "knockback": Vector2(200, -90),
 })
 # --- Ise
 var _needles := EnemyMove.make(&"needles", {
@@ -316,6 +316,12 @@ func _punish_heal() -> EnemyMove:
 	return [_shoulder, _needles, null, _across][style]
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return [_swat, _again, _again, _late][style]
+	return null
+
+
 # --- Suzu, over him -----------------------------------------------------------
 
 func show_suzu() -> void:
@@ -411,6 +417,20 @@ func _caught(hit: HitInfo) -> bool:
 	visual.position.y = 0.0
 	stagger(caught_for)
 	return landed
+
+
+## Each of them has a way in of their own (see the top).
+func _on_weak_spot(hit: HitInfo) -> bool:
+	match style:
+		GENZO:
+			return not hit_from_front(hit)
+		ISE:
+			return is_busy() and hit.source != null and absf(hit.source.global_position.x - global_position.x) < too_close
+		HARU:
+			return state == State.STAGGER
+		SUZU:
+			return state == State.ATTACK and current_move != null and current_move.id == &"catch_up"
+	return false
 
 
 func lowest_hp() -> int:

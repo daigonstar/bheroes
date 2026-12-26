@@ -167,8 +167,8 @@ func kick_dust(parent: Node, at: Vector2, facing: int, amount: int = 5) -> void:
 	p.finished.connect(p.queue_free)
 
 
-func damage_number(parent: Node, at: Vector2, amount: int, color: Color = Color.WHITE) -> void:
+func damage_number(parent: Node, at: Vector2, amount: int, color: Color = Color.WHITE, style := "", note := "") -> void:
 	var n := DAMAGE_NUMBER.new()
 	n.position = at
 	parent.add_child(n)
-	n.setup(amount, color)
+	n.setup(amount, color, style, note)

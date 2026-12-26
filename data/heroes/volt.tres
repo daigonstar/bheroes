@@ -202,6 +202,7 @@ script = ExtResource("1")
 id = &"overclock_railbeam"
 animation = &"super"
 damage = 38
+power = 4.0
 hitbox = Rect2(26, -60, 80, 40)
 active_start = 9
 active_end = 12

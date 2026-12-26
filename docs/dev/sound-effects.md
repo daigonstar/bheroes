@@ -83,7 +83,7 @@ pitch a little, which helps too.
 | `van_rev` / `van_impact` | the van revs before a ram; it slams into a wall or lands |
 | `van_destroyed` / `van_crash` | the projector is destroyed; the van grinds down to a wreck |
 | `boss_card` | a boss's name lands on the screen |
-| `poise_break` | a boss's poise runs out and it reels |
+| `poise_break` | a boss's stagger bar is full and it reels, or its weak point opens |
 | `horn` | the mag-van's horn, before and in its fight |
 | `small_bell` | the practice bell in Kuro's side mission |
 | `bell_toll` | a Glass Choir bell, somewhere ahead |

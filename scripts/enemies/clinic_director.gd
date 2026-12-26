@@ -19,8 +19,8 @@ const VIOLET := Color(0.72, 0.42, 1.0)
 
 ## Where the painted cable leaves the top of each overcharge frame, from her feet.
 ## The rest of it, up to the ceiling, is drawn here. The last frame has let go.
-const CABLE_TOP := -86.0
-const CABLE_X := {&"overcharge_windup": [12.0, 4.5, -11.0, -12.0], &"overcharge": [-13.0, -12.5, -11.5]}
+const CABLE_TOP := -81.5
+const CABLE_X := {&"overcharge_windup": [11.4, 4.3, -10.4, -11.4], &"overcharge": [-12.3, -11.8, -10.9]}
 
 @export var close_range := 44.0
 ## How high the ceiling is over the arena, for the cable she hooks herself to.
@@ -36,25 +36,25 @@ var _shot_timer := 0.0
 
 var _round_1 := EnemyMove.make(&"round_1", {
 	"anim": &"baton_1", "windup": 0.46, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
-	"hitbox": Rect2(5, -72, 54, 46), "damage": 10, "knockback": Vector2(120, -40),
+	"hitbox": Rect2(5, -60, 52, 22), "damage": 10, "knockback": Vector2(120, -40),
 })
 var _round_2 := EnemyMove.make(&"round_2", {
 	"anim": &"baton_3", "windup": 0.4, "active": 0.18, "recovery": 0.75, "cooldown": 1.0,
-	"hitbox": Rect2(4, -80, 52, 64), "damage": 14, "knockback": Vector2(210, -230),
+	"hitbox": Rect2(4, -76, 50, 60), "damage": 14, "knockback": Vector2(210, -230),
 	"launches": true, "hitstop": 0.1, "shake": 3.0,
 })
 var _restrain := EnemyMove.make(&"restrain", {
 	"anim": &"shield_bash", "windup": 0.62, "active": 0.42, "recovery": 0.7, "cooldown": 1.2, "armour": true,
-	"hitbox": Rect2(3, -72, 34, 70), "damage": 17, "knockback": Vector2(300, -160),
+	"hitbox": Rect2(3, -68, 32, 66), "damage": 17, "knockback": Vector2(300, -160),
 	"lunge": 340.0, "shake": 3.0, "unblockable": true, "launches": true,
 })
 var _round_3 := EnemyMove.make(&"round_3", {
 	"anim": &"baton_1", "windup": 0.3, "active": 0.14, "recovery": 0.12, "cooldown": 0.0,
-	"hitbox": Rect2(5, -72, 58, 46), "damage": 10, "knockback": Vector2(120, -40), "lunge": 90.0,
+	"hitbox": Rect2(5, -60, 55, 22), "damage": 10, "knockback": Vector2(120, -40), "lunge": 90.0,
 })
 var _flatline := EnemyMove.make(&"flatline", {
 	"anim": &"shock_slam", "windup": 0.85, "active": 0.15, "recovery": 0.95, "cooldown": 1.3, "armour": true,
-	"hitbox": Rect2(6, -46, 54, 46), "damage": 16, "knockback": Vector2(170, -240),
+	"hitbox": Rect2(6, -44, 51, 44), "damage": 16, "knockback": Vector2(170, -240),
 	"launches": true, "hitstop": 0.12, "shake": 5.0,
 })
 var _sedate := EnemyMove.make(&"sedate", {
@@ -74,8 +74,8 @@ func _think(delta: float) -> void:
 		_play(&"idle")
 		return
 	face(target)
-	if not on_the_line and hp <= max_hp * 0.5:
-		start_move(_last_resort)
+	if not on_the_line and hp <= max_hp * turns_at:
+		_second_half(_last_resort)
 		return
 	var dx := absf(target.global_position.x - global_position.x)
 	if _cooldown > 0.0:
@@ -103,6 +103,14 @@ func _think(delta: float) -> void:
 
 func _punish_heal() -> EnemyMove:
 	return _restrain
+
+
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _round_2
+		BossRead.GUARDING: return _restrain
+		BossRead.JUMPING: return _round_2
+	return null
 
 
 func _windup_tick(move: EnemyMove, _delta: float) -> void:
@@ -138,7 +146,7 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 		if _shot_timer <= 0.0:
 			_shot_timer = 0.2
 			_shots_left -= 1
-			var muzzle := global_position + Vector2(facing * 29, -56)
+			var muzzle := global_position + Vector2(facing * 27, -53)
 			var target := find_target()
 			var aim := Vector2(facing, 0)
 			if target:

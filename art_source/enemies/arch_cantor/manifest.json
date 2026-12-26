@@ -2,14 +2,14 @@
   "id": "arch_cantor",
   "output": "assets/enemies/arch_cantor",
   "cell": [
-    260,
-    176
+    172,
+    120
   ],
   "anchor": [
-    110,
-    166
+    73,
+    112
   ],
-  "height": 112,
+  "height": 72,
   "colours": 64,
   "effect_mode": "magenta",
   "effect_palette_weight": 3,

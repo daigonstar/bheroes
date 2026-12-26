@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(30, 110)
+size = Vector2(26, 64)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(40, 116)
+size = Vector2(34, 70)
 
 [node name="EscortSergeant" type="CharacterBody2D"]
 collision_layer = 4
@@ -17,8 +17,13 @@ sprite_sheet = "res://assets/enemies/escort_sergeant/anims.json"
 display_name = "Escort Sergeant"
 aegis_breakers = 2
 poise_max = 180.0
-power = 1.4
-max_hp = 1200
+power = 1.5
+patience = 3.0
+patience_late = 2.0
+stagger_damage_scale = 1.4
+turns_at = 0.45
+weak_words = "SHIELD OUT OF THE WAY"
+max_hp = 900
 walk_speed = 55.0
 sight_range = 900.0
 xp_reward = 300
@@ -29,7 +34,7 @@ aegis_break_stagger = 2.0
 drop_item = &"aegis_shard"
 
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0, -55)
+position = Vector2(0, -32)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -44,5 +49,5 @@ monitoring = false
 script = ExtResource("2_hurt")
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -58)
+position = Vector2(0, -35)
 shape = SubResource("hurt")

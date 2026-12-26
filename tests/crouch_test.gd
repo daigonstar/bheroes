@@ -108,6 +108,9 @@ func _test_hero(id: String) -> void:
 	check(not await _shot_hits("trooper", &"_burst", true), "a trooper's shots pass over a crouch")
 	check(await _shot_hits("choir_zealot", &"_pulse", false), "a zealot's pulse hits a standing hero")
 	check(not await _shot_hits("choir_zealot", &"_pulse", true), "a zealot's pulse passes over a crouch")
+	check(await _beam_hits(48.0, false), "a beam at chest height hits a standing hero")
+	check(not await _beam_hits(48.0, true), "a beam at chest height passes over a crouch")
+	check(await _beam_hits(12.0, true), "a beam along the floor hits a crouch")
 	await settle()
 	input.down = 1.0
 	await frames(6)
@@ -126,6 +129,16 @@ func _test_hero(id: String) -> void:
 		var tall := (hero.hurt_shape.shape as RectangleShape2D).size.y > hero.hero.crouch_height
 		var began := not hero.is_on_floor() if action == &"jump" else hero.state != HeroController.State.MOVE
 		check(began and not hero.is_crouching() and tall, "%s works from a crouch" % action)
+
+
+## Fires a level beam this far above the floor; true if it did damage.
+func _beam_hits(height: float, crouch: bool) -> bool:
+	await settle()
+	input.down = 1.0 if crouch else 0.0
+	await frames(12)
+	var hp := hero.hp
+	RailBeam.fire(room, start + Vector2(-40, -height), Vector2.RIGHT, 80.0, null, 1)
+	return hero.hp < hp
 
 
 ## Has a real enemy fire its move at the hero; true if it did damage.

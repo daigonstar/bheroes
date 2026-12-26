@@ -57,6 +57,17 @@ const CROUCH_PRESS := 0.6
 const CROUCH_KEEP := 0.4
 ## How long getting back up shows.
 const STAND_TIME := 0.06
+## Extra damage, as a share of a hit. They add up: a critical hit from behind
+## does 1 + 0.5 + 0.75 times its damage.
+const BACKSTAB := 0.5
+const CRIT := 0.75
+## After a parry every hit does this much more, for PARRY_EDGE_TIME seconds. The
+## next parry moves one step up and starts the clock again. Being hurt ends it.
+const PARRY_EDGE: Array[float] = [0.0, 0.3, 0.5, 0.7]
+const PARRY_EDGE_TIME := 4.0
+## A boss's blow that catches the hero in the middle of a swing does this much more.
+const CAUGHT := 1.9
+const EDGE_COLOR := Color(1.0, 0.85, 0.35)
 const HARD_LANDING_SPEED := 590.0
 ## An attack pressed this long before the hero is free to swing still comes out:
 ## during a roll, a landing, a flinch or the end of the last attack.
@@ -66,8 +77,8 @@ const CHAIN_WINDOW := 0.22
 ## An attack that would fall just short steps in this far (px) to connect.
 const STEP_IN := 36.0
 const EMBER_MAX := 100.0
-const EMBER_PER_HIT := 5.0
-const EMBER_PER_PARRY := 20.0
+const EMBER_PER_HIT := 4.0
+const EMBER_PER_PARRY := 25.0
 
 @export var hero: HeroData
 ## Follow Party.lead and switch when it changes.
@@ -95,6 +106,12 @@ var hp := 100
 var current_attack: AttackData
 ## Super meter, filled by landing hits and parries.
 var ember := 0.0
+## Off in tests that count damage to the point.
+static var crits := true
+## How many parries in a row the hero is riding (see PARRY_EDGE).
+var edge := 0
+var _edge_time := 0.0
+var _burst: SuperBurst
 
 var _coyote := 0.0
 var _jump_buffer := 0.0
@@ -262,6 +279,11 @@ func _physics_process(delta: float) -> void:
 	_dodge_cooldown = maxf(_dodge_cooldown - delta, 0.0)
 	_air_jump_time = maxf(_air_jump_time - delta, 0.0)
 	_counter_time = maxf(_counter_time - delta, 0.0)
+	if edge > 0:
+		_edge_time -= delta
+		if _edge_time <= 0.0:
+			edge = 0
+		queue_redraw()
 	_follow_time = maxf(_follow_time - delta, 0.0)
 	_chain_time = maxf(_chain_time - delta, 0.0)
 	_want_time = maxf(_want_time - delta, 0.0)
@@ -419,15 +441,8 @@ func _state_move(delta: float) -> void:
 		else:
 			_try_attack(_carry_on(&"next_heavy", hero.ground_heavy if on_floor else hero.air_heavy))
 		return
-	if input.just_pressed(&"super") and ember >= EMBER_MAX and hero.super_move != &"":
-		var move := hero.get_move(hero.super_move)
-		if move:
-			_set_ember(0.0)
-			Sfx.play(&"swing_super")
-			_invulnerable = 1.4
-			GameFeel.shake(2.0)
-			_start_attack(move)
-			return
+	if input.just_pressed(&"super") and _start_super():
+		return
 	if input.just_pressed(&"dash") and _can_dash(on_floor):
 		_start_dash()
 		return
@@ -741,6 +756,20 @@ func _finish_climb() -> void:
 
 # --- Attacks ------------------------------------------------------------
 
+## Spends a full meter. Also cuts any swing short, so it fits into a combo.
+func _start_super() -> bool:
+	var move := hero.get_move(hero.super_move) if hero.super_move != &"" else null
+	if move == null or ember < EMBER_MAX:
+		return false
+	_set_ember(0.0)
+	Sfx.play(&"swing_super")
+	_invulnerable = 1.4
+	GameFeel.shake(2.0)
+	_start_attack(move)
+	_burst = SuperBurst.begin(get_parent(), position, _attack_color(), move.hitbox if facing > 0 else Rect2(-move.hitbox.end.x, move.hitbox.position.y, move.hitbox.size.x, move.hitbox.size.y), move.projectile_speed <= 0.0)
+	return true
+
+
 ## An attack button was pressed just now, or a moment ago while the hero was busy.
 func _wants(button: StringName) -> bool:
 	if _want != button or _want_time <= 0.0:
@@ -855,6 +884,8 @@ func _state_attack(delta: float) -> void:
 		_apply_gravity(delta)
 		velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * 0.6 * delta)
 
+	if input.just_pressed(&"super") and move.id != hero.super_move and _start_super():
+		return
 	# A roll gets out of any ground attack except the super.
 	if input.just_pressed(&"dodge") and not move.airborne and move.id != hero.super_move and _can_dodge():
 		_start_dodge(input.move_axis())
@@ -869,6 +900,9 @@ func _state_attack(delta: float) -> void:
 	if frame >= move.active_start and frame <= move.active_end:
 		if not _swing_fx_done:
 			_swing_fx_done = true
+			if move.id == hero.super_move and is_instance_valid(_burst):
+				_burst.position = position
+				_burst.strike()
 			if move.projectile_speed > 0.0:
 				_fire(move)
 			else:
@@ -919,10 +953,16 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 	for box in Combat.query(get_world_2d(), rect, Combat.LAYER_ENEMY_HURTBOX, exclude):
 		exclude.append(box)
 		var hit := move.make_hit(direction, self)
-		hit.damage = roundi((hit.damage + stats.attack) * fury)
 		var target := box.get_parent()
-		if move.from_behind > 0.0 and target and target.get("facing") == direction:
-			hit.damage = roundi(hit.damage * (1.0 + move.from_behind))
+		hit.is_super = move.id == hero.super_move
+		hit.backstab = _is_behind(target, hit)
+		hit.crit = crits and not hit.is_super and target is Enemy and randf() < hero.crit_chance
+		var more := PARRY_EDGE[edge]
+		if hit.backstab:
+			more += BACKSTAB + move.from_behind
+		if hit.crit:
+			more += CRIT
+		hit.damage = roundi((hit.damage + stats.attack) * move.power * fury * (1.0 + more))
 		if target and target.has_signal("aegis_broken") and not target.is_connected("aegis_broken", _on_target_aegis_broken):
 			target.connect("aegis_broken", _on_target_aegis_broken, CONNECT_ONE_SHOT)
 		if box.receive(hit):
@@ -941,11 +981,24 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 				Party.set_hp(hero.id, hp)
 
 
+## Whether this hit comes from behind its target: the hero stands at its back and
+## swings the way it is looking.
+func _is_behind(target: Node, hit: HitInfo) -> bool:
+	if target is Enemy:
+		return target.facing == hit.facing and not target.hit_from_front(hit)
+	return target != null and target.get("facing") == hit.facing
+
+
 ## The colour of this hero's attacks: the weapon's element if it has one.
 func _attack_color() -> Color:
 	if stats and stats.element_color.a > 0.0:
 		return stats.element_color
 	return hero.accent
+
+
+## Fills some of the super meter (a hit on a boss's weak point).
+func charge(amount: float) -> void:
+	_set_ember(ember + amount)
 
 
 func _set_ember(value: float) -> void:
@@ -967,7 +1020,12 @@ func take_hit(hit: HitInfo) -> bool:
 		return false
 	if state == State.GUARD and not hit.unblockable and (hit.facing == 0 or hit.facing == -facing):
 		return _guard_hit(hit)
+	edge = 0
+	queue_redraw()
 	var damage := _damage_from(hit)
+	var caught := state == State.ATTACK and is_instance_valid(hit.source) and hit.source.has_method(&"was_parried")
+	if caught:
+		damage = roundi(damage * CAUGHT)
 	hp = maxi(hp - damage, 0)
 	Party.set_hp(hero.id, hp)
 	if hit.ember_drain > 0.0:
@@ -977,7 +1035,7 @@ func take_hit(hit: HitInfo) -> bool:
 	velocity = hit.knockback
 	if hit.facing != 0:
 		facing = -hit.facing
-	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35))
+	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35), "", "CAUGHT SWINGING" if caught else "")
 	if hp <= 0:
 		Sfx.play(&"hero_death")
 		_enter(State.DEAD)
@@ -999,6 +1057,16 @@ func take_hit(hit: HitInfo) -> bool:
 	return true
 
 
+## A boss turned this hero's blow aside: no harm done, but the hands are busy.
+func thrown_off(time: float, direction: float) -> void:
+	if state in [State.DEAD, State.HURT, State.KNOCKDOWN]:
+		return
+	velocity = Vector2(direction * 190.0, minf(velocity.y, 0.0))
+	_hurt_time = time
+	_enter(State.HURT)
+	_play(&"hurt" if is_on_floor() or not has_anim(&"air_hurt") else &"air_hurt", true)
+
+
 ## What a hit costs in health: stronger in later wards, softened by armour, but
 ## never by more than ARMOUR_LIMIT (or the hit's own bite) allows.
 func _damage_from(hit: HitInfo) -> int:
@@ -1015,6 +1083,8 @@ func _guard_hit(hit: HitInfo) -> bool:
 		_play(&"parry", true)
 		Sfx.play(&"parry")
 		_counter_time = COUNTER_WINDOW
+		edge = mini(edge + 1, PARRY_EDGE.size() - 1)
+		_edge_time = PARRY_EDGE_TIME
 		parried.emit()
 		_invulnerable = 0.25
 		_set_ember(ember + EMBER_PER_PARRY)
@@ -1190,6 +1260,8 @@ func _update_flash(_delta: float) -> void:
 
 
 func _draw() -> void:
+	if edge > 0:
+		_draw_edge()
 	if Combat.debug_draw:
 		draw_rect(Rect2(body_shape.position - hero.body_size / 2.0, hero.body_size), Color(0.3, 0.6, 1.0, 0.5), false)
 		if _crouching:
@@ -1197,3 +1269,15 @@ func _draw() -> void:
 			draw_rect(Rect2(hurt_shape.position - hurt / 2.0, hurt), Color(0.4, 1.0, 0.5, 0.6), false)
 		if _debug_rect.has_area():
 			draw_rect(Rect2(_debug_rect.position - global_position, _debug_rect.size), Color(1, 0.2, 0.2, 0.5))
+
+
+## Over the hero's head while a parry's bonus lasts: how much, and for how long.
+func _draw_edge() -> void:
+	var font := ThemeDB.get_project_theme().default_font if ThemeDB.get_project_theme() else ThemeDB.fallback_font
+	var top := -hero.body_size.y - 16.0
+	var words := "x%s" % String.num(1.0 + PARRY_EDGE[edge], 2)
+	draw_string_outline(font, Vector2(-20, top), words, HORIZONTAL_ALIGNMENT_CENTER, 40, 8, 3, Color(0.05, 0.03, 0.08))
+	draw_string(font, Vector2(-20, top), words, HORIZONTAL_ALIGNMENT_CENTER, 40, 8, EDGE_COLOR)
+	var left := 24.0 * _edge_time / PARRY_EDGE_TIME
+	draw_rect(Rect2(-13, top + 2, 26, 3), Color(0.05, 0.03, 0.08))
+	draw_rect(Rect2(-left / 2.0, top + 3, left, 1), EDGE_COLOR)

@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(30, 96)
+size = Vector2(22, 62)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(40, 102)
+size = Vector2(28, 68)
 
 [node name="RelayCaptain" type="CharacterBody2D"]
 collision_layer = 4
@@ -15,9 +15,15 @@ collision_mask = 33
 script = ExtResource("1_s")
 sprite_sheet = "res://assets/enemies/relay_captain/anims.json"
 display_name = "Relay captain"
-stagger_damage_scale = 1.15
-power = 1.7
-max_hp = 3700
+power = 1.8
+patience = 3.5
+patience_late = 2.5
+stagger_damage_scale = 1.2
+super_most = 0.12
+finisher_most = 0.22
+turns_at = 0.55
+weak_words = "THE BLADE IS STUCK"
+max_hp = 2775
 walk_speed = 74.0
 sight_range = 1200.0
 xp_reward = 400
@@ -26,7 +32,7 @@ heavy = true
 drop_item = &"circuit_breaker"
 
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0, -48)
+position = Vector2(0, -31)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -41,5 +47,5 @@ monitoring = false
 script = ExtResource("2_hurt")
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -51)
+position = Vector2(0, -34)
 shape = SubResource("hurt")

@@ -124,7 +124,7 @@ func _open_fight() -> void:
 	shepherd.frozen = false
 	bar.show_boss(boss_title, boss_subtitle, shepherd.max_hp, shepherd.max_hp)
 	bar.notch(PackedFloat32Array([0.5, 0.25]))
-	bar.track(shepherd)
+	watch(shepherd)
 
 
 func held() -> int:
@@ -163,9 +163,11 @@ func _on_cut(hook: ShepherdHook) -> void:
 	if held() > 0:
 		bar.say("%d ON THE RAIL" % held())
 		return
-	bar.say("RAIL EMPTY")
 	if not shepherd.frozen:
-		shepherd.stagger(1.8)
+		shepherd.stagger(2.2)
+		shepherd.expose(2.2)
+	else:
+		bar.say("RAIL EMPTY")
 
 
 func _count() -> void:
@@ -237,6 +239,7 @@ func _on_half() -> void:
 	hero._invulnerable = 1.0
 	shepherd._gather_clock = 7.0
 	freeze_enemies(false)
+	to_chorus(0.5)
 
 
 func _on_defeated(_e: Node) -> void:

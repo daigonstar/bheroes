@@ -98,6 +98,8 @@ var _stagger_time := 1.0
 var _aegis_down := 0.0
 var _aegis_glow := 0.0
 var _hit_this_move: Array = []
+## The swing going on now has hit (or been blocked by) somebody.
+var _landed := false
 var _spawn := Vector2.ZERO
 var _debug_rect := Rect2()
 var _fly_speed := 0.0  ## sideways, while thrown: last tick's
@@ -176,6 +178,7 @@ func _run_state(delta: float) -> void:
 				_flash = 0.0
 				_enter(State.ATTACK)
 				_hit_this_move.clear()
+				_landed = false
 				_play(current_move.anim, true)
 				if sprite.sprite_frames and sprite.sprite_frames.get_frame_count(sprite.animation) > 1 \
 						and not _has_anim(StringName(String(current_move.anim) + "_windup")):
@@ -306,6 +309,7 @@ func _do_hits(move: EnemyMove) -> void:
 		_hit_this_move.append(box)
 		var hit := move.make_hit(facing, self)
 		if box.receive(hit):
+			_landed = true
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
 			AttackFx.impact(get_parent(), rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5), move_color(move), float(hit.damage), facing)
@@ -376,7 +380,8 @@ func take_hit(hit: HitInfo) -> bool:
 	hp = maxi(hp - damage, 0)
 	_flash = 1.0
 	_flash_color = Color.WHITE
-	GameFeel.damage_number(get_parent(), global_position + Vector2(randf_range(-6, 6), -_top_y() - 8), damage)
+	GameFeel.damage_number(get_parent(), global_position + Vector2(randf_range(-6, 6), -_top_y() - 8), damage, Color.WHITE,
+		"crit" if hit.crit or hit.is_super or hit.note != "" else "", _hit_note(hit))
 	play_hit_sound(hit)
 	GameFeel.jolt(sprite, 3.0 if hit.launches or hit.breaks_aegis else 2.0, _kill_stop(hit) if hp <= 0 else hit.hitstop)
 	if hp <= 0:
@@ -400,6 +405,17 @@ func take_hit(hit: HitInfo) -> bool:
 		_enter(State.HURT)
 		_play(&"hurt", true)
 	return true
+
+
+## The word that goes over a damage number.
+func _hit_note(hit: HitInfo) -> String:
+	if hit.note != "":
+		return hit.note
+	if hit.is_super:
+		return "SUPER"
+	if hit.backstab:
+		return "BACKSTAB"
+	return "CRITICAL" if hit.crit else ""
 
 
 ## The smack of a hit that got through: the weapon's impact, then the body.

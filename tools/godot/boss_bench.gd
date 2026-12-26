@@ -50,6 +50,7 @@ var _dealt := {}
 var _blows := {}
 var _spent := {}
 var _boss_hp := -1
+var _holds_back := -1
 
 
 func _ready() -> void:
@@ -255,7 +256,7 @@ func _attack(at: Vector2) -> void:
 		if hero.state == HeroController.State.ACTION and hero._counter_time > 0.0:
 			input.tap(&"attack_light")
 		return
-	if up > 78.0 and absf(dx) < 60.0:
+	if up > (78.0 if hero.is_on_floor() else 52.0) and absf(dx) < 60.0:
 		if hero.is_on_floor():
 			input.press(&"jump")
 		elif hero.velocity.y > -160.0 and _tap_clock <= 0.0:
@@ -275,9 +276,20 @@ func _attack(at: Vector2) -> void:
 		or foe.current_move == null
 	if not open or _tap_clock > 0.0:
 		return
+	# Somebody who has learned the boss stops before it has had enough.
+	if not masher and foe is BossBody and foe.reads.strain() >= 0.6 and foe.state != Enemy.State.STAGGER and foe.weak_left <= 0.0:
+		if _holds_back < 0:
+			_holds_back = 1 if randf() < skill else 0
+		if _holds_back == 1:
+			return
+	else:
+		_holds_back = -1
 	_tap_clock = 0.14
-	if hero.ember >= HeroController.EMBER_MAX:
+	# The player keeps a full meter for when the boss reels or is wide open.
+	if hero.ember >= HeroController.EMBER_MAX and (masher or not foe is BossBody or foe.is_broken() or foe.weak_left > 0.0 or foe.desperate):
 		input.tap(&"super")
+	elif foe and absf(at.x - foe.global_position.x) > 1.0:  # a bell, a cable or a hook
+		input.tap(&"attack_light")
 	elif (foe and foe.aegis_up() and not masher) or randf() < 0.2:
 		input.tap(&"attack_heavy")
 	else:

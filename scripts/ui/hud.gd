@@ -107,6 +107,8 @@ func _on_ember_changed(value: float) -> void:
 	var ready := value >= HeroController.EMBER_MAX
 	if ready and not _super_was_ready:
 		show_banner("super_ready", 2.0)
+	elif not ready and _banner_name == "super_ready":
+		_banner_timer = 0.0  # spent: out of the way of the blow
 	_super_was_ready = ready
 	queue_redraw()
 

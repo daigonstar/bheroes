@@ -35,16 +35,16 @@ var _said_enough := false
 
 var _toll_1 := EnemyMove.make(&"toll_1", {
 	"windup": 0.5, "active": 0.14, "recovery": 0.16, "cooldown": 0.0,
-	"hitbox": Rect2(8, -84, 82, 54), "damage": 11, "knockback": Vector2(110, -40),
+	"hitbox": Rect2(6, -58, 56, 20), "damage": 11, "knockback": Vector2(110, -40),
 })
 var _toll_2 := EnemyMove.make(&"toll_2", {
 	"windup": 0.42, "active": 0.16, "recovery": 0.8, "cooldown": 1.0,
-	"hitbox": Rect2(8, -104, 88, 100), "damage": 15, "knockback": Vector2(190, -240), "launches": true,
+	"hitbox": Rect2(6, -68, 58, 64), "damage": 15, "knockback": Vector2(190, -240), "launches": true,
 	"hitstop": 0.1, "shake": 3.0,
 })
 var _procession := EnemyMove.make(&"procession", {
 	"windup": 0.65, "active": 0.6, "recovery": 0.75, "cooldown": 1.1, "armour": true, "lunge": 360.0,
-	"hitbox": Rect2(10, -56, 86, 28), "damage": 14, "knockback": Vector2(260, -120), "ember_drain": 15.0, "shake": 3.0,
+	"hitbox": Rect2(8, -54, 56, 16), "damage": 14, "knockback": Vector2(260, -120), "ember_drain": 15.0, "shake": 3.0,
 })
 var _shards := EnemyMove.make(&"shards", {"windup": 0.6, "active": 0.75, "recovery": 0.5, "cooldown": 1.3})
 var _sink := EnemyMove.make(&"sink", {"windup": 0.45, "active": 1.05, "recovery": 0.1, "cooldown": 0.0, "armour": true})
@@ -53,13 +53,13 @@ var _grasp := EnemyMove.make(&"grasp", {
 })
 var _toll_3 := EnemyMove.make(&"toll_1", {
 	"windup": 0.3, "active": 0.14, "recovery": 0.16, "cooldown": 0.0,
-	"hitbox": Rect2(8, -84, 82, 54), "damage": 11, "knockback": Vector2(110, -40),
+	"hitbox": Rect2(6, -58, 56, 20), "damage": 11, "knockback": Vector2(110, -40),
 })
 var _hands := 0
 var _hand_clock := 0.0
 var _rise := EnemyMove.make(&"rise", {
 	"windup": 0.32, "active": 0.18, "recovery": 0.85, "cooldown": 1.0,
-	"hitbox": Rect2(-46, -118, 92, 118), "damage": 14, "knockback": Vector2(120, -280), "launches": true, "shake": 3.0,
+	"hitbox": Rect2(-34, -76, 68, 76), "damage": 14, "knockback": Vector2(120, -280), "launches": true, "shake": 3.0,
 })
 
 
@@ -89,12 +89,12 @@ func _think(delta: float) -> void:
 	state = State.CHASE
 	var dx := absf(target.global_position.x - global_position.x)
 	if _cooldown > 0.0:
-		var near := dx < 74.0
+		var near := dx < 50.0
 		velocity.x = move_toward(velocity.x, 0.0 if near else walk_speed * facing, 600.0 * delta)
 		_play(&"idle" if near else &"walk")
 		return
 	var pick: EnemyMove
-	if dx < 84.0:
+	if dx < 60.0:
 		if _last != &"toll_1" or (alone and randf() < 0.6):
 			pick = _toll_1
 		else:
@@ -124,6 +124,14 @@ func _punish_heal() -> EnemyMove:
 	return _procession
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _toll_2
+		BossRead.GUARDING: return _grasp
+		BossRead.JUMPING: return _toll_2
+	return null
+
+
 func _move_started(move: EnemyMove) -> void:
 	match move.id:
 		&"grasp":
@@ -147,7 +155,7 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 			_shot_clock = 0.22 if not enraged else 0.14
 			var low := _shots % 2 == 1
 			_shots -= 1
-			Bolt.fire(get_parent(), global_position + Vector2(facing * 40, -14 if low else -62), Vector2(facing * 270, 0), {
+			Bolt.fire(get_parent(), global_position + Vector2(facing * 28, -14 if low else -46), Vector2(facing * 270, 0), {
 				"size": Vector2(18, 6), "damage": 8, "color": Color(0.88, 0.84, 1.0), "ember_drain": 6.0,
 				"knockback": Vector2(110, -60), "source": self, "life": 3.5,
 			})
@@ -210,18 +218,20 @@ func take_hit(hit: HitInfo) -> bool:
 	if under_water():
 		return false
 	if singing:
-		AttackFx.guard_impact(get_parent(), global_position + Vector2(-hit.facing * 20, -50), SIPHON, float(hit.damage))
+		AttackFx.guard_impact(get_parent(), global_position + Vector2(-hit.facing * 14, -34), SIPHON, float(hit.damage))
 		Sfx.play_at(&"enemy_block", global_position)
 		return true
 	var landed := super(hit)
-	if not alone and hp <= lowest_hp():
+	if not alone and turned and hp <= lowest_hp():
 		hp = maxi(hp, lowest_hp())  # the shrine holds the Cantor up
 		_enough()
 	return landed
 
 
 func lowest_hp() -> int:
-	return 0 if alone else ceili(max_hp * NEVER_BELOW)
+	if alone:
+		return 0
+	return floori(max_hp * (NEVER_BELOW if turned else maxf(turns_at, NEVER_BELOW)))
 
 
 func _enough() -> void:
@@ -245,4 +255,4 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)
 	if singing:
 		var t := Time.get_ticks_msec() / 1000.0
-		draw_arc(Vector2(0, -56), 62.0 + 3.0 * sin(t * 5.0), 0.0, TAU, 40, Color(SIPHON, 0.55), 2.0)
+		draw_arc(Vector2(0, -38), 46.0 + 3.0 * sin(t * 5.0), 0.0, TAU, 40, Color(SIPHON, 0.55), 2.0)

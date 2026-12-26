@@ -22,6 +22,8 @@ extends Resource
 @export var field_move: StringName = &""
 ## Extra damage from behind, as a share of the damage: 0.8 is 80% more (Kuro).
 @export var from_behind := 0.0
+## Times the damage, weapon included. Supers use it to be worth a full meter.
+@export var power := 1.0
 ## Goes off all around the hero: draws rings of light as it lands (EMP Pulse).
 @export var pulse := false
 @export var hitstop := 0.06

@@ -815,6 +815,8 @@ title = "THE DREDGER"
 subtitle = "Archon drainage unit"
 music = &"boss_escort"
 song_kicks_in = 10.0
+choruses = PackedFloat32Array(73.2, 145.8, 254.7)
+weakness_hint = PackedStringArray("LANTERN (COMM): It can't steer once it's charging. I'd want a wall behind me, and then I'd want to be somewhere else.")
 
 [node name="Hazards" type="Node2D" parent="Stage"]
 

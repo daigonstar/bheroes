@@ -14,7 +14,7 @@ const SPARK := Color(1.0, 0.72, 0.3)
 var _last: StringName = &""
 var _swing := EnemyMove.make(&"swing", {
 	"windup": 0.6, "active": 0.18, "recovery": 0.7, "cooldown": 1.1, "armour": true,
-	"hitbox": Rect2(4, -86, 72, 62), "damage": 16, "knockback": Vector2(250, -170),
+	"hitbox": Rect2(4, -86, 72, 48), "damage": 16, "knockback": Vector2(250, -170),
 	"launches": true, "hitstop": 0.1, "shake": 3.5,
 })
 var _stomp := EnemyMove.make(&"stomp", {

@@ -28,11 +28,14 @@ var armour := false
 var hitstop := 0.07
 var shake := 2.0
 var cooldown := 1.0
+## Bosses: if the swing hits nobody, the boss is stuck in it this long, wide open
+## (see BossBody.expose). 0: a miss costs nothing extra.
+var stuck := 0.0
 ## Share of the damage armour can't take away (see HitInfo). BossBody sets it.
 var bite := 0.0
 
 const FIELDS := ["id", "anim", "windup", "active", "recovery", "hitbox", "damage", "knockback", "hitstun",
-	"launches", "unblockable", "ember_drain", "lunge", "armour", "hitstop", "shake", "cooldown", "bite"]
+	"launches", "unblockable", "ember_drain", "lunge", "armour", "hitstop", "shake", "cooldown", "stuck", "bite"]
 
 
 static func make(move_id: StringName, props: Dictionary = {}) -> EnemyMove:

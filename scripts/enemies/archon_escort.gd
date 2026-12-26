@@ -186,7 +186,7 @@ func _sergeant_steps_out() -> void:
 		_deploy_trooper(Vector2(wreck_center_x - 100.0, floor_y)))
 	bar.show_boss("ESCORT SERGEANT", "Archon Escort", sergeant.max_hp, sergeant.max_hp)
 	bar.notch(PackedFloat32Array([0.45]))
-	bar.track(sergeant)
+	watch(sergeant)
 	sergeant.frozen = true
 	Sfx.play(&"van_impact")
 	card.show_name("ESCORT SERGEANT", "Archon Escort")

@@ -3,7 +3,7 @@ extends Node2D
 ## One rail-lance shot: a straight beam that lands the instant it is fired,
 ## stops at the first wall and fades. RailBeam.end_point() gives the same line
 ## for the aiming laser, so what you see is what gets hit. Guard blocks it; a
-## dodge or stepping off the line avoids it.
+## dodge, ducking under it or stepping off the line avoids it.
 
 const LAYER_WORLD := 1
 const THICKNESS := 14.0
@@ -47,9 +47,11 @@ func _hit(source: Node2D, damage: int) -> void:
 	for hero: Node in get_tree().get_nodes_in_group(&"hero"):
 		if not hero is HeroController:
 			continue
-		var chest: Vector2 = hero.global_position + Vector2(0, -28)
+		# From 2 px over the floor to 54, or only as high as the hero is ducking.
+		var top := minf(54.0, (hero as HeroController).hero.crouch_height) if (hero as HeroController).is_crouching() else 54.0
+		var chest: Vector2 = hero.global_position + Vector2(0, -(top + 2.0) / 2.0)
 		var near := Geometry2D.get_closest_point_to_segment(chest, global_position, global_position + to)
-		if absf(near.x - chest.x) > THICKNESS or absf(near.y - chest.y) > 26.0 + THICKNESS / 2.0:
+		if absf(near.x - chest.x) > THICKNESS or absf(near.y - chest.y) > (top - 2.0) / 2.0 + THICKNESS / 2.0:
 			continue
 		var hit := HitInfo.new()
 		hit.damage = damage

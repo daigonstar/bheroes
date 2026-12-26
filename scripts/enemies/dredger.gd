@@ -5,9 +5,12 @@ extends BossBody
 ##
 ## Moveset
 ##   haymaker    a piston punch, then a second one. Parry both
-##   charge      head down across the sump when you keep away. Jump or roll it
+##   charge      head down across the sump when you keep away. Jump or roll it.
+##               WEAK POINT: into a wall, and it has to pull itself out
 ##   slam        shockwaves both ways. Jump them
 ##   grab        red flash: goes through a guard. Roll it
+##   geysers     its second half: oil bursts out of the floor, further out each time.
+##               Stand between two of them
 ##   last stand  below 30%: three slams in a row, and the roof starts coming down
 
 const OIL := Color(1.0, 0.6, 0.2)
@@ -15,9 +18,13 @@ const OIL := Color(1.0, 0.6, 0.2)
 @export var close_range := 60.0
 
 var _last: StringName = &""
+var _bursts := 0
+var _geysers := EnemyMove.make(&"geysers", {
+	"anim": &"slam", "windup": 0.9, "active": 1.3, "recovery": 0.9, "cooldown": 0.9, "armour": true,
+})
 var _haymaker := EnemyMove.make(&"haymaker", {
 	"windup": 0.5, "active": 0.18, "recovery": 0.14, "cooldown": 0.0, "armour": true,
-	"hitbox": Rect2(8, -84, 58, 58), "damage": 11, "knockback": Vector2(150, -60), "shake": 3.0,
+	"hitbox": Rect2(8, -84, 58, 46), "damage": 11, "knockback": Vector2(150, -60), "shake": 3.0,
 })
 var _haymaker_2 := EnemyMove.make(&"haymaker", {
 	"windup": 0.42, "active": 0.18, "recovery": 0.7, "cooldown": 0.9, "armour": true, "lunge": 120.0,
@@ -66,9 +73,14 @@ func _think(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, walk_speed * facing if dx > close_range else 0.0, 600.0 * delta)
 		_play(&"walk" if dx > close_range else &"idle")
 		return
+	if not turned and hp <= max_hp * turns_at:
+		_second_half(_geysers)
+		return
 	var pick := _charge
 	if desperate and _last != &"slam":
 		pick = _slam_again
+	elif turned and _last != &"geysers" and randf() < 0.3:
+		pick = _geysers
 	elif dx <= close_range:
 		pick = _haymaker if _last != &"haymaker" else (_grab if randf() < 0.6 else _slam)
 	elif dx <= 200.0:
@@ -87,7 +99,17 @@ func _punish_heal() -> EnemyMove:
 	return _charge
 
 
+func _answer_to(habit: StringName) -> EnemyMove:
+	match habit:
+		BossRead.MASHING: return _haymaker_2
+		BossRead.GUARDING: return _grab
+		BossRead.JUMPING: return _haymaker_2
+	return null
+
+
 func _move_started(move: EnemyMove) -> void:
+	if move.id == &"geysers":
+		_bursts = 0
 	if move.id != &"slam":
 		return
 	for dir in [-1, 1]:
@@ -106,4 +128,13 @@ func _active_tick(move: EnemyMove, delta: float) -> void:
 	if move.id == &"grab":
 		velocity.x = move_toward(velocity.x, 0.0, 500.0 * delta)
 	elif move.id == &"charge" and is_on_wall():
-		_state_time = move.active  # into the wall: a long recovery
+		_state_time = move.active
+		move.recovery = maxf(move.recovery, 2.0)
+		expose(2.0)
+		Sfx.play_at(&"van_impact", global_position)
+		GameFeel.shake(5.0, 0.3)
+	elif move.id == &"geysers" and _bursts < 6 and _state_time >= _bursts * 0.2:
+		_bursts += 1
+		for dir: float in [-1.0, 1.0]:
+			StrikeLine.warn(get_parent(), position + Vector2(dir * (10.0 + _bursts * 64.0), -2), Vector2.UP, 130.0,
+				{"wait": 0.7, "damage": 12, "bite": bite, "color": OIL, "source": self})

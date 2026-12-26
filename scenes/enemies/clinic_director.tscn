@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(22, 72)
+size = Vector2(22, 68)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(28, 78)
+size = Vector2(28, 74)
 
 [node name="ClinicDirector" type="CharacterBody2D"]
 collision_layer = 4
@@ -15,9 +15,14 @@ collision_mask = 33
 script = ExtResource("1_s")
 sprite_sheet = "res://assets/enemies/clinic_director/anims.json"
 display_name = "Director Shirane"
+power = 1.7
+patience_late = 2.5
 stagger_damage_scale = 1.15
-power = 1.5
-max_hp = 2200
+super_most = 0.12
+finisher_most = 0.2
+turns_at = 0.5
+weak_words = "AEGIS DOWN"
+max_hp = 1650
 walk_speed = 58.0
 sight_range = 1200.0
 xp_reward = 520
@@ -29,7 +34,7 @@ aegis_break_stagger = 3.4
 drop_item = &"directors_coat"
 
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0, -36)
+position = Vector2(0, -34)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -44,5 +49,5 @@ monitoring = false
 script = ExtResource("2_hurt")
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -39)
+position = Vector2(0, -37)
 shape = SubResource("hurt")
