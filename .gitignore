@@ -6,3 +6,6 @@ export_presets.cfg
 export/
 *.blend1
 __pycache__/
+
+# Private notes with story spoilers. The repository is public.
+/private/

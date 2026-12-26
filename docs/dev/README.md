@@ -24,6 +24,7 @@ that step needs.
 
 | Page | What's in it |
 |---|---|
+| [HANDOFF.md](HANDOFF.md) | Where the game stands today and the to-do list |
 | [learn-godot.md](learn-godot.md) | Godot basics, taught through this project |
 | [first-change.md](first-change.md) | A step-by-step first session: four small changes, tests and git |
 | [glossary.md](glossary.md) | Godot, project and git terms; learning resources |
@@ -153,24 +154,5 @@ to ignore.
 
 ## What's still moving
 
-The prototype is young and some areas are expected to change. Check `git log`
-and the open pull requests before building on these:
-
-- **Hero switching.** A fix for a lock-up when switching back to Renji is
-  waiting in a pull request (it changes `hero_controller.gd` and adds
-  `tests/switch_test`). Pull `main` once it lands.
-- **Enemies and the first boss.** There is one enemy script today
-  (`trooper.gd`); the escort sergeant is a tinted trooper. New enemy types and
-  the Archon Escort boss are being worked on, and are likely to bring a shared
-  enemy base class. Until then, [how-to](how-to.md#add-an-enemy) explains the
-  current way.
-- **Stage editing** moved from hand-edited `layout.json` to dragging nodes
-  in the Godot editor (Stage Tools plugin, [stage-editing.md](stage-editing.md)).
-  That arrives in its own pull request; until it's merged, `stage-editing.md`
-  won't exist on `main` and levels still use the old JSON workflow
-  described in [cinder_ward_blockout.md](../cinder_ward_blockout.md#change-the-level).
-- **Physics engine.** Jolt was approved but isn't switched on in
-  `project.godot` yet. Godot's Jolt only covers 3D physics; the gameplay is all
-  2D, so expect little to change for you.
-- **Sprite sheets for the other heroes** will be rebuilt with the expanded
-  moveset. The sheet format ([art-pipeline](art-pipeline.md)) is stable.
+[HANDOFF.md](HANDOFF.md) says what's finished, what still uses a stand-in and what
+comes next. Check it and the open pull requests before you start something new.
