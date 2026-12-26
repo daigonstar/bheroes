@@ -64,7 +64,7 @@ const THROWN_OFF := 0.24
 ## The answer steps in at least this fast (px/s), so being thrown off isn't an escape.
 const COUNTER_LUNGE := 260.0
 ## The answer hits this much harder for every time in a row the player fell for it.
-const LESSON := 0.2
+const LESSON := 0.4
 ## What the stagger bar gives back when a hit is turned aside.
 const POISE_BACK := 40.0
 const STEEL := Color(0.95, 0.97, 1.0)

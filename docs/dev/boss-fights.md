@@ -10,6 +10,7 @@ lead the player up to it.
 | The fight | `scripts/enemies/stage_boss.gd`, one script per fight on top | trigger, walls, entrance, music, phases, starting again |
 | The boss | `scripts/enemies/boss_body.gd`, one script per boss on top | the stagger bar, weak point, parries, moves |
 | What happens around the boss | `scripts/enemies/boss_cues.gd` | Lantern's hint, the partner, the words over the bar |
+| What it has noticed about the player | `scripts/enemies/boss_read.gd` | mashing, guarding, jumping and rolling too much |
 | Lines that show where a hit will land | `scripts/enemies/strike_line.gd` | a thin line, then a beam or cut along it |
 | The name on the screen | `scripts/ui/boss_card.gd` | shown as the song kicks in |
 | Signs along the way | `scripts/world/stage/boss_omen.gd`, `scenes/bosses/omens_<ward>.tscn` | the build-up |
@@ -18,7 +19,7 @@ lead the player up to it.
 ## The rules every boss follows
 
 - **Openings.** Hits do more while a boss recovers from a move, and more again while it reels. The
-  rest of the time it's *braced*: hits do about a third and never interrupt it. Mashing is the slow way.
+  rest of the time it's *braced*: hits do about a third and never interrupt it. Mashing gets answered (see below).
 - **The stagger bar** is the yellow bar under the health bar. Every hit fills it; heavies, launchers,
   parries and hits on the weak point fill it most. When it's full the boss reels for about three
   seconds, and the other hero of your pair jumps in for a hit.
@@ -33,6 +34,12 @@ lead the player up to it.
 - **A red flash** can't be guarded or parried. Roll through it or jump.
 - **Guarding** a boss without parrying lets a fifth of the hit through (never the last bit of health).
 - **Armour** softens a boss's hits but never removes them (`bite`).
+- **Crouching** passes under any swing that ends 38 px or more above the floor. The first swing of most
+  strings is high like that; the next one comes in low. For a swing to go over a crouch, keep
+  `y + height` of its `hitbox` at -38 or less.
+- **Being caught** in the middle of a swing by a boss's blow hurts nearly twice as much (`CAUGHT` on the hero).
+- **Size.** A human boss stands as tall as the heroes: `"height": 72` in its sheet's `manifest.json`.
+  Machines and brutes can be bigger.
 - **Drinking** something in front of a boss invites a rush.
 - **The last stand.** Below 25% health most bosses speed up and bring out something new.
 
@@ -41,6 +48,22 @@ roll out of any ground attack except a super. Roll at the last moment and time s
 super meter gains a little and your counter is ready, as if you had parried. Its numbers are
 at the top of `scripts/heroes/hero_controller.gd`, the distance is `dodge_speed` on each
 hero in `data/heroes/`.
+
+## Bosses that read the player
+
+Keep doing one thing near a boss and it has an answer. `boss_read.gd` does the noticing, and
+`_answer_to()` in each boss's script says which move it uses.
+
+| Habit | What the boss does | The way out |
+|---|---|---|
+| Too many hits in a row from the front | turns the next one aside, throws you off and strikes back | stop after two or three hits, or parry the answer: that leaves it wide open |
+| A guard held for over a second | a move with a red flash that goes through it | roll |
+| Three jumps close together | a swing that reaches up | stay on the ground |
+| Three rolls close together | holds its next swing until the roll is over | wait for the swing |
+
+Every time you fall for the first one again, the boss waits for fewer hits and its answer hits harder.
+Parrying it, hitting the weak point or getting behind the boss starts it over. Hits on a reeling
+boss, on its weak point or on its back never count. Lantern explains each one the first time.
 
 ## What the hero gets for playing well
 
@@ -105,6 +128,8 @@ Open its scene in `scenes/enemies/` and look at the **Boss** group in the Inspec
 | `poise_max`, `poise_stagger` | how much the stagger bar takes: how often you get the big opening, and how long it lasts |
 | `pace` | how long wind-ups last. Lower is faster |
 | `late_swings` | how often a swing is held a beat longer |
+| `patience`, `patience_late` | hits in a row before it turns one aside, and the same in the second half. 0: never |
+| `counter_opening` | how long parrying its answer leaves it wide open |
 | `parry_opening` | the gap after a parry |
 | `braced` | how much hits do outside an opening |
 | `opening`, `stagger_damage_scale` | how much more they do in one |
@@ -114,7 +139,7 @@ Open its scene in `scenes/enemies/` and look at the **Boss** group in the Inspec
 
 The mag-van isn't a `BossBody`: its numbers are at the top of `scripts/enemies/mag_van.gd`.
 
-Then let two bots play it. The *masher* never defends and should lose, or only just survive. The *player* parries about
+Then let two bots play it. The *masher* never defends and should lose most of the time. The *player* parries about
 as many hits as the last number says and should win, with some damage taken:
 
 ```
