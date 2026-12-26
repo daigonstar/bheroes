@@ -37,11 +37,11 @@ const DIM := Color(0.45, 0.42, 0.55)
 
 const MENU := [&"new_game", &"continue", &"options", &"quit"]
 const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
-const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"hints": "Tutorial hints", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"hints": "Tutorial hints", &"screen_shake": "Screen shake", &"rumble": "Rumble", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
 
 ## The rows on the Options screen. "All wards" is for testing, so a released
 ## game doesn't have it.
-var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"hints", &"back"]
+var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"screen_shake", &"rumble", &"hints", &"back"]
 
 ## The save slot screen: one card per slot.
 const SLOT_CARD: Texture2D = preload("res://assets/ui/ui_shop_save/save_card.png")
@@ -319,6 +319,10 @@ func change_option(item: StringName, step: int, wrap := false) -> void:
 			Settings.all_wards_open = not Settings.all_wards_open
 		&"hints":
 			Settings.hints = not Settings.hints
+		&"screen_shake":
+			Settings.screen_shake = not Settings.screen_shake
+		&"rumble":
+			Settings.rumble = not Settings.rumble
 		&"music":
 			Settings.music_volume = _step_volume(Settings.music_volume, step, wrap)
 		&"sfx":
@@ -442,8 +446,10 @@ func _draw_ui() -> void:
 		_draw_footer()
 		return
 	_draw_logo(Vector2(320, 92))
-	if state == State.MENU or state == State.OPTIONS:
+	if state == State.MENU:
 		_draw_band(206, 104)
+	elif state == State.OPTIONS:
+		_draw_band(190, options.size() * 16.0 + 10.0)
 	match state:
 		State.PRESS_START:
 			if fmod(state_time, 1.1) < 0.75:
@@ -451,7 +457,7 @@ func _draw_ui() -> void:
 		State.MENU:
 			_draw_list(MENU, MENU_TEXT, cursor, Vector2(320, 228))
 		State.OPTIONS:
-			_draw_options(Vector2(320, 220))
+			_draw_options(Vector2(320, 204))
 	_draw_footer()
 
 
@@ -617,6 +623,10 @@ func _draw_options(top_center: Vector2) -> void:
 					_switch(Vector2(value_x, y), Settings.fullscreen, col)
 				&"hints":
 					_switch(Vector2(value_x, y), Settings.hints, col)
+				&"screen_shake":
+					_switch(Vector2(value_x, y), Settings.screen_shake, col)
+				&"rumble":
+					_switch(Vector2(value_x, y), Settings.rumble, col)
 				&"all_wards":
 					_switch(Vector2(value_x, y), Settings.all_wards_open, col)
 				&"music":

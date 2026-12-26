@@ -17,6 +17,21 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, HURT, STAGGER, LAUNCHED, DOWN
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
 const GRAVITY := 1000.0
+## A body that has been hit drops faster than one that jumps, so it's thrown and
+## slammed instead of drifting. THROW speeds up the launch to match: it goes as
+## high and as far as the attack's knockback says, in four fifths of the time.
+const BODY_GRAVITY := 1600.0
+const BODY_FALL := 700.0
+const THROW := 1.265  # square root of BODY_GRAVITY / GRAVITY
+## A hit on the ground shoves hard and stops short, over the same distance as a
+## push of the attack's knockback that slows down at 600.
+const SHOVE_STOP := 1700.0
+const SHOVE := 1.683  # square root of SHOVE_STOP / 600
+## A thrown body moving at least this fast sideways splats on walls and bowls
+## others over.
+const SPLAT_SPEED := 130.0
+## The least a killing blow freezes the action.
+const KILL_STOP := 0.12
 const AEGIS_COLOR := Color(0.35, 0.95, 1.0)
 const UNBLOCKABLE_COLOR := Color(1.0, 0.25, 0.2)
 ## With Astral Sight, a hit while an enemy is winding up does this much more.
@@ -85,6 +100,9 @@ var _aegis_glow := 0.0
 var _hit_this_move: Array = []
 var _spawn := Vector2.ZERO
 var _debug_rect := Rect2()
+var _fly_speed := 0.0  ## sideways, while thrown: last tick's
+var _by_hero := false  ## thrown by a hero, so splats and pile-ups may stop time
+var _bowled: Array[Enemy] = []  ## who this body has knocked over on this flight
 var _ward_power := -1.0  ## looked up on the first hit
 
 @onready var visual: Node2D = $Visual
@@ -119,7 +137,10 @@ func _physics_process(delta: float) -> void:
 			aegis_hp = aegis_max
 			_aegis_glow = 1.0
 	if uses_gravity and not is_on_floor():
-		velocity.y = minf(velocity.y + GRAVITY * delta, 520.0)
+		if state in [State.HURT, State.LAUNCHED, State.DEAD]:
+			velocity.y = minf(velocity.y + BODY_GRAVITY * delta, BODY_FALL)
+		else:
+			velocity.y = minf(velocity.y + GRAVITY * delta, 520.0)
 
 	if frozen:
 		velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
@@ -133,7 +154,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	visual.scale.x = facing
 	if state != State.WINDUP:
-		_flash = maxf(_flash - delta * 5.0, 0.0)
+		# By the tick, not by delta, which is next to nothing in a hit-stop: a blink of
+		# white, then the freeze shows who was hit.
+		_flash = maxf(_flash - 9.0 / Engine.physics_ticks_per_second, 0.0)
 	var mat := sprite.material as ShaderMaterial
 	mat.set_shader_parameter(&"flash", _flash)
 	mat.set_shader_parameter(&"flash_color", _flash_color)
@@ -182,7 +205,7 @@ func _run_state(delta: float) -> void:
 				current_move = null
 				_enter(State.IDLE)
 		State.HURT:
-			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+			velocity.x = move_toward(velocity.x, 0.0, SHOVE_STOP * delta)
 			if _state_time >= _hurt_time:
 				_enter(State.IDLE)
 				_recovered()
@@ -196,9 +219,10 @@ func _run_state(delta: float) -> void:
 				_recovered()
 		State.LAUNCHED:
 			_play(&"launched")
+			_fly_through()
 			if is_on_floor() and _state_time > 0.1:
 				_enter(State.DOWN)
-				GameFeel.shake(1.0)
+				_hit_the_floor()
 		State.DOWN:
 			_play(&"ko")
 			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
@@ -207,7 +231,13 @@ func _run_state(delta: float) -> void:
 				_recovered()
 		State.DEAD:
 			_play(&"ko")
-			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+			if is_on_floor():
+				if absf(_fly_speed) > 0.0 and _state_time > 0.1:
+					_fly_speed = 0.0
+					_hit_the_floor()
+				velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+			else:
+				_fly_through()
 			_dead_tick(delta)
 
 
@@ -348,6 +378,7 @@ func take_hit(hit: HitInfo) -> bool:
 	_flash_color = Color.WHITE
 	GameFeel.damage_number(get_parent(), global_position + Vector2(randf_range(-6, 6), -_top_y() - 8), damage)
 	play_hit_sound(hit)
+	GameFeel.jolt(sprite, 3.0 if hit.launches or hit.breaks_aegis else 2.0, _kill_stop(hit) if hp <= 0 else hit.hitstop)
 	if hp <= 0:
 		_die(hit)
 		return true
@@ -362,7 +393,7 @@ func take_hit(hit: HitInfo) -> bool:
 		_launch(hit)
 	else:
 		facing = -hit.facing if hit.facing != 0 else facing
-		velocity = hit.knockback * (0.4 if heavy else 1.0)
+		velocity = hit.knockback * (0.4 if heavy else 1.0) * Vector2(SHOVE, THROW)
 		_hurt_time = hit.hitstun * (0.6 if heavy else 1.0)
 		current_move = null
 		_debug_rect = Rect2()
@@ -377,9 +408,13 @@ static func play_hit_sound(hit: HitInfo, at := Vector2.INF) -> void:
 	if at == Vector2.INF:
 		Sfx.play(&"hit_heavy" if heavy else &"hit_light")
 		Sfx.play(&"enemy_hit", -2.0)
+		if heavy:
+			Sfx.play(&"hit_thump")
 	else:
 		Sfx.play_at(&"hit_heavy" if heavy else &"hit_light", at)
 		Sfx.play_at(&"enemy_hit", at, -2.0)
+		if heavy:
+			Sfx.play_at(&"hit_thump", at)
 
 
 ## Hit landed (not blocked) and the enemy is still standing.
@@ -416,19 +451,94 @@ func stagger(time: float) -> void:
 
 func _launch(hit: HitInfo) -> void:
 	facing = -hit.facing if hit.facing != 0 else facing
-	velocity = hit.knockback
-	velocity.y = minf(velocity.y, -200.0)
+	_send_flying(hit)
 	current_move = null
 	_debug_rect = Rect2()
 	_enter(State.LAUNCHED)
 
 
+## How long a killing blow holds. Only a hero's: when a scene or a trap finishes
+## an enemy off, time runs on.
+func _kill_stop(hit: HitInfo) -> float:
+	return maxf(hit.hitstop, KILL_STOP) if is_instance_valid(hit.source) and hit.source is HeroController else 0.0
+
+
+## Send the body flying the way the blow went.
+func _send_flying(hit: HitInfo) -> void:
+	velocity = Vector2(hit.knockback.x, minf(hit.knockback.y, -200.0)) * THROW
+	_by_hero = is_instance_valid(hit.source) and hit.source is HeroController
+	_fly_speed = 0.0
+	_bowled.clear()
+
+
+## In the air after a throw: a wall stops the body with a crack, and anyone
+## light enough who's in the way goes down with it.
+func _fly_through() -> void:
+	if is_on_wall() and absf(_fly_speed) >= SPLAT_SPEED:
+		var side := signf(_fly_speed)
+		_fly_speed = 0.0
+		velocity.x = -side * 45.0
+		_flash = 0.7
+		_flash_color = Color.WHITE
+		Sfx.play_at(&"slam", global_position)
+		if _by_hero:
+			GameFeel.hitstop(0.06)
+		GameFeel.shake(2.4)
+		GameFeel.jolt(sprite, 3.0, 0.06)
+		AttackFx.impact(get_parent(), global_position + Vector2(side * 10.0, -_top_y() * 0.5), Color(0.85, 0.85, 0.95), 18.0, -int(side))
+		return
+	_fly_speed = velocity.x
+	if absf(velocity.x) < SPLAT_SPEED:
+		return
+	for node in get_tree().get_nodes_in_group(&"enemy"):
+		var other := node as Enemy
+		if other == null or other == self or _bowled.has(other) or not other.can_be_bowled():
+			continue
+		var gap := other.global_position - global_position
+		if absf(gap.x) < 22.0 and absf(gap.y) < 40.0:
+			_bowled.append(other)
+			other.bowled_over(signf(velocity.x))
+			if _by_hero:
+				GameFeel.hitstop(0.05)
+			velocity.x *= 0.7
+
+
+## Landing on your back: dust both ways and a thud.
+func _hit_the_floor() -> void:
+	Sfx.play_at(&"land_hard", global_position)
+	GameFeel.shake(1.2)
+	GameFeel.kick_dust(get_parent(), position + Vector2(-6, -1), 1, 6)
+	GameFeel.kick_dust(get_parent(), position + Vector2(6, -1), -1, 6)
+
+
+## Whether somebody thrown into this enemy knocks it off its feet.
+func can_be_bowled() -> bool:
+	return not heavy and not passive and not frozen and can_process() and not aegis_up() \
+		and state in [State.IDLE, State.CHASE, State.WINDUP, State.ATTACK, State.RECOVER] \
+		and not (is_busy() and current_move != null and current_move.armour)
+
+
+## Hit by a flying body: no damage, but whatever it was doing is over.
+func bowled_over(direction: float) -> void:
+	facing = -int(direction)
+	velocity = Vector2(direction * 120.0 * SHOVE, -90.0 * THROW)
+	_hurt_time = 0.45
+	current_move = null
+	_flash = 0.7
+	_flash_color = Color.WHITE
+	_enter(State.HURT)
+	_play(&"hurt", true)
+	Sfx.play_at(&"enemy_hit", global_position)
+	GameFeel.jolt(sprite, 2.0, 0.05)
+	AttackFx.impact(get_parent(), global_position + Vector2(-direction * 8.0, -_top_y() * 0.55), Color(0.9, 0.9, 1.0), 10.0, int(direction))
+
+
 func _die(hit: HitInfo) -> void:
-	velocity = hit.knockback
-	velocity.y = minf(velocity.y, -200.0)
+	_send_flying(hit)
 	current_move = null
 	_debug_rect = Rect2()
 	_enter(State.DEAD)
+	GameFeel.hitstop(_kill_stop(hit))
 	Sfx.play_at(&"enemy_death", global_position)
 	defeated.emit(self)
 	_drop()

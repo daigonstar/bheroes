@@ -5,7 +5,9 @@ shader_type canvas_item;
 //   key_hue (Renji's orange blade and slash glow), so weapon variants can
 //   reuse the same animations. Off while blade_tint's alpha is 0.
 // - rim_color: a lit edge on the outline (set by night levels).
+// - jolt: pushes the picture sideways, in pixels, while a hit lands (GameFeel.jolt).
 
+uniform float jolt = 0.0;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform vec4 blade_tint : source_color = vec4(0.0);
@@ -31,6 +33,10 @@ vec3 rgb2hsv(vec3 c) {
 vec3 hsv2rgb(vec3 c) {
 	vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
 	return c.z * clamp(p - 1.0, 0.0, 1.0);
+}
+
+void vertex() {
+	VERTEX.x += jolt;
 }
 
 void fragment() {

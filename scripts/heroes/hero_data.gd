@@ -25,12 +25,17 @@ extends Resource
 @export var run_speed := 150.0
 @export var ground_accel := 1400.0
 @export var ground_decel := 1800.0
-@export var air_accel := 900.0
-@export var jump_velocity := 380.0
-@export var gravity := 1000.0
+@export var air_accel := 1170.0
+@export var jump_velocity := 435.0
+@export var gravity := 1300.0
 ## Extra gravity while falling, for a snappier arc.
-@export var fall_gravity_scale := 1.5
-@export var max_fall_speed := 520.0
+@export var fall_gravity_scale := 1.7
+## Keep this at 600 or less: any faster and a hero can drop past a ledge between
+## two frames without grabbing it.
+@export var max_fall_speed := 600.0
+## How much faster than running a hero moves through the air. It makes up for the
+## short, sharp jump, so jumps still reach as far as the levels need.
+@export var air_speed := 1.2
 @export var body_size := Vector2(16, 46)
 ## How tall the hero is to an attack while crouching. 35 is under a trooper's
 ## rifle shots, but not under a shot aimed at them.
@@ -70,7 +75,7 @@ extends Resource
 @export var dash_smoke := false
 ## Extra mid-air jumps after leaving the ground (Sakura's Petal Jump = 1).
 @export var air_jumps := 0
-@export var air_jump_velocity := 365.0
+@export var air_jump_velocity := 418.0
 @export var air_jump_anim: StringName = &"petal_jump"
 ## Seconds the hero can hover per jump: press jump again in the air and hold it (Volt).
 @export var hover_time := 0.0

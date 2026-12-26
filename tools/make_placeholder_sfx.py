@@ -207,6 +207,14 @@ def hit_heavy():
     return crush(mix(crack, thud), 2)
 
 
+def hit_thump():
+    """The weight under a heavy hit: felt more than heard."""
+    d = 0.24
+    punch = shaped(tone(d, 120, 38), env(d, 0.001, 2.2))
+    knock = shaped(lowpass(noise(0.05), 900, 150), env(0.05, 0.001, 3.0)) * 0.6
+    return mix(punch, knock)
+
+
 def slam():
     d = 0.4
     boom = shaped(tone(d, 90, 35), env(d, 0.002, 2.0))

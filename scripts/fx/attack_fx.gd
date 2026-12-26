@@ -192,6 +192,7 @@ static func impact(parent: Node, at: Vector2, color: Color, strength := 10.0, fa
 	embers.color_ramp = _fade(color)
 	embers.emitting = true
 	_ring(parent, at, color, 10.0 + big * 14.0, 0.16 + big * 0.08)
+	_burst(parent, at, color, 15.0 + big * 25.0, facing)
 
 
 ## A blocked or parried hit, or a hit glancing off an Aegis: cooler, sharper.
@@ -256,6 +257,19 @@ static func pulse(parent: Node, at: Vector2, color: Color, radius: float) -> voi
 		_ring(parent, at, color, radius * (0.55 + 0.22 * i), 0.28 + 0.06 * i)
 
 
+## The white-hot star where a blow lands. It stands still through the hit-stop, so
+## it's what the eye catches while everything is frozen.
+static func _burst(parent: Node, at: Vector2, color: Color, size: float, facing: int) -> void:
+	var burst := _Burst.new()
+	burst.position = at.round()
+	burst.color = color.lightened(0.25)
+	burst.size = size
+	burst.lean = float(facing)
+	burst.z_index = 22
+	burst.material = _additive()
+	parent.add_child(burst)
+
+
 ## An expanding ring of light at the point of impact.
 static func _ring(parent: Node, at: Vector2, color: Color, radius: float, duration: float) -> void:
 	var ring := _Ring.new()
@@ -281,6 +295,38 @@ class _Follow3D extends Node2D:
 	func _exit_tree() -> void:
 		if is_instance_valid(target):
 			target.queue_free()
+
+
+class _Burst extends Node2D:
+	const DURATION := 0.07
+	const SPIKES := 6
+	var color := Color.WHITE
+	var size := 14.0
+	## 1 or -1: the spikes on that side are longer, the way the blow went.
+	var lean := 0.0
+	var _t := 0.0
+	var _turn := randf_range(-0.35, 0.35)
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= DURATION:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := 1.0 - _t / DURATION
+		_star(size, 3.5 * k, Color(color, 0.9 * k))
+		_star(size * 0.6, 2.2 * k, Color(1, 1, 1, k))
+
+	func _star(length: float, width: float, col: Color) -> void:
+		if width < 0.2:
+			return
+		for i in SPIKES:
+			var dir := Vector2.from_angle(_turn + TAU * i / SPIKES)
+			var reach := length * (0.75 + (0.5 * dir.x * lean)) * (1.0 if i % 2 == 0 else 0.7)
+			var side := dir.orthogonal() * width
+			draw_colored_polygon(PackedVector2Array([side, dir * maxf(reach, 3.0), -side, -dir * width]), col)
 
 
 class _Ring extends Node2D:
