@@ -34,27 +34,8 @@ const PLAY_ONCE: Array[StringName] = [&"mission_clear", &"game_over"]
 ## with the track's own name always wins, so there's nothing to change here when
 ## you add one; you can delete its line whenever you like.
 const BORROWED := {
-	&"cinder_lantern_row": &"ward7_street",
-	&"cinder_dojo": &"ward7_oath_hall",
-	&"cinder_dojo_memory": &"ward7_oath_hall",
-	&"cinder_stack": &"ward7_tower",
-	&"cinder_downworks": &"dock19_hold",
-	&"cinder_kiln_heights": &"ward7_rooftops",
-	&"cinder_gate_steps": &"ward7_oath_hall",
-	&"ward7_tailor": &"dock19_hold",
 	&"ward7_high_roof": &"ward7_rooftops",
-	&"boss_suzu": &"boss_clinic_director",
-	&"metro_hall": &"centre_underpass",
-	&"metro_tunnel": &"cinder_tunnel",
-	&"metro_nave": &"centre_ward_zero",
-	&"metro_concourse": &"dock19_row",
-	&"metro_pumps": &"dock19_drydock",
-	&"metro_robing": &"dock19_sheds",
-	&"metro_halt": &"centre_crossing",
 	&"dock19_light": &"centre_gardens",
-	&"centre_arcade": &"centre_heights",
-	&"centre_works_shop": &"centre_clinic",
-	&"centre_works": &"centre_ward_zero",
 }
 
 ## The track asked for last (empty when stopped). Set even when its file is

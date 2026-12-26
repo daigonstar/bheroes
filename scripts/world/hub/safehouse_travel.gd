@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _time < DELAY:
 		return
-	if _layer == null:
+	if _layer == null and get_parent().get("next_stage") != HUB_SCENE:
 		_show_prompt()
 	if Input.is_action_just_pressed(&"move_up"):
 		set_process(false)

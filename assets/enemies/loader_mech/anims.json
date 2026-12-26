@@ -1,66 +1,21 @@
 {
   "id": "loader_mech",
-  "source": "references/lodestone-beacon/games/streets/assets/enemies/stage1_boss_enforcer.png (placeholder art)",
+  "source": "art_source/enemies/loader_mech/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
   "density": 2,
-  "cell_w": 173,
-  "cell_h": 108,
-  "anchor_x": 78,
-  "anchor_y": 106,
+  "cell_w": 280,
+  "cell_h": 168,
+  "anchor_x": 128,
+  "anchor_y": 158,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 1,
-      "fps": 6,
-      "loop": true
-    },
-    "walk": {
-      "row": 1,
-      "frames": 4,
-      "fps": 6,
-      "loop": true
-    },
-    "swing": {
-      "row": 2,
-      "frames": 3,
-      "fps": 10,
-      "loop": false
-    },
-    "stomp": {
-      "row": 3,
-      "frames": 3,
-      "fps": 8,
-      "loop": false
-    },
-    "haul_windup": {
-      "row": 4,
-      "frames": 1,
-      "fps": 8,
-      "loop": true
-    },
-    "haul": {
-      "row": 5,
-      "frames": 2,
-      "fps": 12,
-      "loop": true
-    },
-    "hurt": {
-      "row": 6,
-      "frames": 1,
-      "fps": 10,
-      "loop": false
-    },
-    "stagger": {
-      "row": 7,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "ko": {
-      "row": 8,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 4, "fps": 5, "loop": true, "boxes": [[0, 0, 128, 132, 76, 27], [128, 0, 128, 131, 76, 28], [256, 0, 128, 131, 76, 28], [384, 0, 130, 132, 75, 27]]},
+    "walk": {"row": 1, "frames": 8, "fps": 8, "loop": true, "boxes": [[514, 0, 130, 132, 75, 27], [644, 0, 130, 133, 75, 26], [774, 0, 128, 128, 76, 31], [902, 0, 130, 129, 75, 30], [1032, 0, 130, 132, 75, 27], [1162, 0, 132, 133, 74, 26], [1294, 0, 130, 129, 75, 30], [1424, 0, 130, 132, 75, 27]]},
+    "swing": {"row": 2, "frames": 7, "fps": 12, "loop": false, "boxes": [[1554, 0, 186, 130, 47, 29], [1740, 0, 190, 132, 45, 27], [0, 133, 144, 132, 68, 27], [144, 133, 144, 130, 68, 29], [288, 133, 132, 130, 74, 29], [420, 133, 148, 129, 66, 30], [568, 133, 134, 130, 73, 29]]},
+    "stomp": {"row": 3, "frames": 6, "fps": 10, "loop": false, "boxes": [[702, 133, 158, 128, 61, 31], [860, 133, 156, 128, 62, 31], [1016, 133, 144, 128, 68, 31], [1160, 133, 132, 117, 74, 42], [1292, 133, 136, 117, 72, 42], [1428, 133, 134, 118, 73, 41]]},
+    "haul_windup": {"row": 4, "frames": 4, "fps": 8, "loop": true, "boxes": [[1562, 133, 178, 123, 51, 36], [1740, 133, 180, 123, 50, 36], [0, 265, 180, 123, 50, 36], [180, 265, 178, 123, 51, 36]]},
+    "haul": {"row": 5, "frames": 6, "fps": 14, "loop": true, "boxes": [[358, 265, 182, 126, 49, 33], [540, 265, 184, 126, 48, 33], [724, 265, 182, 124, 49, 35], [906, 265, 184, 131, 48, 28], [1090, 265, 184, 131, 48, 28], [1274, 265, 182, 129, 49, 30]]},
+    "hurt": {"row": 6, "frames": 2, "fps": 10, "loop": false, "boxes": [[1456, 265, 184, 123, 48, 36], [1640, 265, 178, 126, 51, 33]]},
+    "stagger": {"row": 7, "frames": 4, "fps": 8, "loop": true, "boxes": [[1818, 265, 158, 124, 61, 35], [0, 396, 154, 130, 63, 29], [154, 396, 152, 126, 64, 33], [306, 396, 154, 129, 63, 30]]},
+    "ko": {"row": 8, "frames": 4, "fps": 7, "loop": false, "boxes": [[460, 396, 158, 123, 61, 36], [618, 396, 172, 105, 54, 54], [790, 396, 174, 96, 53, 63], [964, 396, 188, 95, 46, 64]]}
   }
 }

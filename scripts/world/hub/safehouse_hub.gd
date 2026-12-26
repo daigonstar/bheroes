@@ -70,6 +70,9 @@ func _ready() -> void:
 		npc.build($Set3D)
 	for prop: HubProp in $Props.get_children():
 		prop.build($Set3D)
+	var hub_sheet := SpriteSheet.load_sheet("res://assets/npcs/renji_hub/anims.json")
+	if hub_sheet:
+		hub_sheet.apply_to(hero.sprite)
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
 	panel.closed.connect(_on_panel_closed)

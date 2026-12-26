@@ -49,7 +49,41 @@ Row 2 - talk, looping (6): one arm sweeping round at the plants, then hands on h
 Draw no plants, planter, wall or floor.
 ```
 
-Mags and Mr. Lund use the Hollow sheet, like the ward's other Hollows. The Dredger is a tinted bruiser.
+Mags and Mr. Lund use the Hollow sheet, like the ward's other Hollows.
+
+## The Dredger (`dredger`, 96 px, optional boss)
+
+The Archon sump-clearing machine under Cinder Ward (currently using a green-tinted bruiser stand-in). Save the two sheets in `art_source/enemies/dredger/` and pack with:
+
+```
+python3 tools/pack_hero_sheets.py art_source/enemies/dredger/manifest.json
+```
+
+* **Sheet 1 attach**: `art_source/enemies/bruiser/bruiser_01.png` (for pixel size, scale and gritty Cinder Ward shading only).
+* **Sheet 2 attach**: your finished `dredger_01.png`.
+
+```text
+CHARACTER: The Dredger, a heavy Archon sump-clearing utility machine sent to clear the drains under Cinder Ward. Broad, hunched, industrial and oil-slicked (96 px scale, about a third taller than a human). Squat armoured chassis in wet dark steel with chipped Archon white-and-teal markings, a bulky cylindrical sump-pump tank strapped to its back with black hoses, heavy stomping legs with flat mud-caked feet, a caged single amber floodlight visor set deep into the chest/head, one massive hydraulic piston ram arm (front/right arm) and one wide three-pronged dredging claw arm (rear/left arm). Accent colour: warm amber-orange (caged visor light and hot hydraulic vents only).
+```
+
+**Sheet 1** (`dredger_01.png`)
+```text
+EXACT LAYOUT: 4 HORIZONTAL ROWS (29 sprites), left to right:
+Row 1 - idle, looping (6): heavy hydraulic breathing, sump tank chugging, piston arm ticking slightly, amber visor steady.
+Row 2 - walk, looping (8): slow, heavy, ground-shaking trudge, shoulders rolling, oil dripping from the claw.
+Row 3 - haymaker (7): 1-2 massive piston arm cocked far back, hydraulics compressed (clear anticipation), 3-4 violent straight-ahead piston punch at full extension, 5-7 piston recoiling back to guard.
+Row 4 - slam (8): 1-3 both heavy arms hoisted high overhead, body leaning back (clear anticipation), 4-5 slammed straight down into the floor, 6-8 pushing back upright. Draw no shockwaves or oil geysers: the game draws them.
+```
+
+**Sheet 2** (`dredger_02.png`)
+```text
+EXACT LAYOUT: 5 HORIZONTAL ROWS (23 sprites), left to right:
+Row 1 - charge (6): 1-2 crouched low like a battering ram, piston arm locked forward, head tucked (clear anticipation), 3-5 flat-out bull charge forward, 6 skidding halt with body jarred forward.
+Row 2 - grab (7): 1-2 wide dredging claw drawn back open and ready (clear anticipation), 3-4 lunging forward with the claw snapping wide then shut, 5-7 dragging back to standing.
+Row 3 - hurt (2): rocked back by a heavy impact, small sparks at the shoulder joint.
+Row 4 - stagger, looping (4): hunched forward, piston arm jammed down and smoking slightly, visor flickering, struggling to pull free.
+Row 5 - ko (4): knees buckle, piston arm drops into the mud, sump tank vents a puff of steam, chassis slumps forward and the amber visor goes dark.
+```
 
 ## Textures
 

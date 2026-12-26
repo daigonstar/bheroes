@@ -72,8 +72,6 @@ blender_script = "res://tools/blender/build_metro.py"
 clear_title = "DRIVE RECOVERED"
 boss_label = "The Arch-Cantor"
 boss_result = "silenced"
-next_stage = "res://scenes/levels/dock19.tscn"
-next_stage_name = "Dock 19"
 
 [node name="Set3D" type="Node3D" parent="."]
 

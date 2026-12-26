@@ -187,9 +187,10 @@ look_from = Vector3(45, 3.6, -18)
 to = Vector3(43, 3.4, 9)
 look_to = Vector3(45.6, 4.6, -18)
 field_of_view = 44.0
-seconds = 13.0
+hold = 17.5
+seconds = 17.5
 fade_in = 1.6
-music = &"centre_crossing"
+music = &"prologue_centre"
 
 [node name="Voss" type="Node" parent="."]
 script = ExtResource("shot")
@@ -204,7 +205,8 @@ look_from = Vector3(39, 12.4, -19)
 to = Vector3(41, 10, -1)
 look_to = Vector3(38.8, 13, -19)
 field_of_view = 42.0
-seconds = 17.0
+hold = 21.5
+seconds = 21.5
 
 [node name="Passersby" type="Node" parent="."]
 script = ExtResource("shot")
@@ -219,7 +221,8 @@ look_from = Vector3(65.4, 0.7, -6)
 to = Vector3(63.4, 1.8, 5.0)
 look_to = Vector3(66.4, 0.8, -6)
 field_of_view = 40.0
-seconds = 14.0
+hold = 19.0
+seconds = 19.0
 
 [node name="Monorail" type="Node" parent="."]
 script = ExtResource("shot")
@@ -238,7 +241,8 @@ look_from = Vector3(-3, 3, -14)
 to = Vector3(3, 10.5, 24)
 look_to = Vector3(4, 3, -14)
 field_of_view = 58.0
-seconds = 13.0
+hold = 14.5
+seconds = 14.5
 
 [node name="Spire" type="Node" parent="."]
 script = ExtResource("shot")
@@ -272,10 +276,11 @@ look_from = Vector3(40, 5, -22)
 to = Vector3(28, 3.2, 9)
 look_to = Vector3(43, 5, -22)
 field_of_view = 52.0
-seconds = 9.0
+hold = 12.5
+seconds = 12.5
 static_cut = true
 street_camera = true
-music = &"centre_dead_air"
+music = &"prologue_lines"
 
 [node name="Metro" type="Node" parent="."]
 script = ExtResource("shot")
@@ -291,7 +296,8 @@ look_from = Vector3(34, 1.5, -6)
 to = Vector3(23, 3, 7.4)
 look_to = Vector3(37, 1.5, -6)
 field_of_view = 52.0
-seconds = 9.0
+hold = 13.5
+seconds = 13.5
 static_cut = true
 street_camera = true
 
@@ -309,7 +315,8 @@ look_from = Vector3(50, 5, -20)
 to = Vector3(26, 6, 14)
 look_to = Vector3(56, 5, -20)
 field_of_view = 52.0
-seconds = 9.0
+hold = 13.0
+seconds = 13.0
 static_cut = true
 street_camera = true
 
@@ -329,7 +336,8 @@ look_from = Vector3(-5, 2.2, -12)
 to = Vector3(3.4, 2.2, 5.6)
 look_to = Vector3(-6, 2.4, -12)
 field_of_view = 50.0
-seconds = 11.0
+hold = 16.0
+seconds = 16.0
 static_cut = true
 street_camera = true
 
@@ -349,7 +357,8 @@ look_from = Vector3(4.6, 1.7, -14)
 to = Vector3(3.6, 1.9, 0)
 look_to = Vector3(5.2, 1.7, -14)
 field_of_view = 46.0
-seconds = 10.0
+hold = 15.0
+seconds = 15.0
 static_cut = true
 street_camera = true
 rain = true
@@ -369,7 +378,8 @@ look_from = Vector3(3, 3.4, -20)
 to = Vector3(2, 2.4, 8)
 look_to = Vector3(2, 3.8, -20)
 field_of_view = 56.0
-seconds = 8.0
+hold = 12.5
+seconds = 12.5
 static_cut = true
 street_camera = true
 
@@ -378,7 +388,7 @@ script = ExtResource("shot")
 title = "- - -"
 status = "LINE 7   NO SIGNAL"
 lines = PackedStringArray("LANTERN (COMM): Line seven just rings. I give it a minute, and then I put it down.")
-hold = 4.0
+hold = 16.0
 place = "res://assets/3d/prologue/door.glb"
 own_textures = "res://assets/textures/metro"
 more_textures = PackedStringArray("res://assets/textures/dock19", "res://assets/textures/ward7")
@@ -388,7 +398,7 @@ look_from = Vector3(0, 3.4, -10)
 to = Vector3(0, 2.6, 3.5)
 look_to = Vector3(0, 3.4, -10)
 field_of_view = 52.0
-seconds = 8.0
+seconds = 16.0
 static_cut = true
 street_camera = true
 sound = &"phone_ring"

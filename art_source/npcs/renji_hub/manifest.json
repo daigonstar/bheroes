@@ -60,6 +60,65 @@
           }
         ]
       ]
+    },
+    {
+      "file": "renji_hub_locomotion.png",
+      "ref": [
+        2,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "run",
+            "frames": 12,
+            "fps": 18,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "rise",
+            "frames": 2,
+            "fps": 10
+          },
+          {
+            "name": "apex",
+            "frames": 2,
+            "fps": 10
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "name": "land",
+            "frames": 3,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "turn",
+            "frames": 2,
+            "fps": 14
+          },
+          {
+            "name": "crouch",
+            "frames": 2,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "interact",
+            "frames": 4,
+            "fps": 10
+          }
+        ]
+      ]
     }
   ]
 }

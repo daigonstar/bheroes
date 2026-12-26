@@ -89,7 +89,7 @@ func play(scene: StoryScene) -> void:
 		await _show_shot(shots[i])
 		if i + 1 < shots.size():
 			_load_ahead(shots[i + 1])
-		await scene.say(shots[i].lines)
+		await scene.say(shots[i].lines, false)
 		await scene.wait(shots[i].hold - _age)
 	_noise = 0.0
 	await _fade(1.0, 0.25 if scene.skipped else 0.9)

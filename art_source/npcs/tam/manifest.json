@@ -1,0 +1,154 @@
+{
+  "id": "tam",
+  "output": "assets/npcs/tam",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    106
+  ],
+  "height": 60,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "tam_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 10,
+            "fps": 14,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "rise",
+            "frames": 2,
+            "fps": 10
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 10,
+            "loop": true
+          },
+          {
+            "name": "land",
+            "frames": 3,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "block",
+            "frames": 2,
+            "fps": 10
+          },
+          {
+            "name": "hurt",
+            "frames": 3,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "tam_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "light1",
+            "frames": 5,
+            "fps": 13
+          }
+        ],
+        [
+          {
+            "name": "light2",
+            "frames": 5,
+            "fps": 13
+          }
+        ],
+        [
+          {
+            "name": "light3",
+            "frames": 7,
+            "fps": 13
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 8,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "rising",
+            "frames": 7,
+            "fps": 13,
+            "align": "row"
+          }
+        ]
+      ]
+    },
+    {
+      "file": "tam_03.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "ambush",
+            "frames": 6,
+            "fps": 13
+          }
+        ],
+        [
+          {
+            "name": "bow",
+            "frames": 6,
+            "fps": 7
+          }
+        ],
+        [
+          {
+            "name": "knockdown",
+            "frames": 6,
+            "fps": 10,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "get_up",
+            "frames": 5,
+            "fps": 9
+          }
+        ]
+      ]
+    }
+  ]
+}
