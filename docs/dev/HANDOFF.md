@@ -42,9 +42,10 @@ Top of the list first. This order is a suggestion, so change it freely.
 
 ### 2. Give the demo to a tester
 
-- [ ] **Make a Linux build.** This was started but there is no finished build. `export_presets.cfg` is not in
-      the repository, so make the export preset in Godot. Use a release build, which turns off the
-      "All wards (test)" option. Don't publish it anywhere public.
+- [ ] **Make a fresh Linux build from the latest `main`.** Robb's laptop has an exported `bheroes.x86_64` and
+      `bheroes.zip` in the project folder, from a version before the newest combat and boss work. Use a release
+      build, which turns off the "All wards (test)" option. Don't publish it anywhere public. The export settings
+      (`export_presets.cfg`) are only on the laptop, because git ignores them.
 - [ ] **Keep a save from that version** first, so later updates can be tested against it: [saving.md](saving.md).
 
 ### 3. Put in art as Robb paints it
