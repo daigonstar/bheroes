@@ -32,7 +32,7 @@ var _haymaker_2 := EnemyMove.make(&"haymaker", {
 	"launches": true, "hitstop": 0.1, "shake": 3.5,
 })
 var _charge := EnemyMove.make(&"charge", {
-	"anim": &"haymaker", "windup": 0.7, "active": 0.7, "recovery": 0.9, "cooldown": 1.0, "armour": true, "lunge": 430.0,
+	"anim": &"charge", "windup": 0.7, "active": 0.7, "recovery": 0.9, "cooldown": 1.0, "armour": true, "lunge": 430.0,
 	"hitbox": Rect2(0, -84, 52, 80), "damage": 16, "knockback": Vector2(280, -200), "launches": true, "shake": 4.0,
 })
 var _slam := EnemyMove.make(&"slam", {

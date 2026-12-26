@@ -35,11 +35,10 @@ const PLATFORM_2D := preload("res://scripts/world/platform_2d.gd")
 @export var boss_result := "down"
 ## Gear the boss drops, counted in "Gear found". 0 if it drops nothing.
 @export var boss_drops := 1
-## The stage that follows. The panel then offers to carry on with the party as
-## it is (levels, gear and health). Empty: only "run it again".
-@export_file("*.tscn") var next_stage := ""
-## The next stage's name on the panel.
-@export var next_stage_name := ""
+## Where the relay sends the party once the stage is clear (the bunker by default).
+@export_file("*.tscn") var next_stage := SafehouseTravel.HUB_SCENE
+## The destination's name on the clear panel.
+@export var next_stage_name := "the bunker"
 @export_group("")
 
 ## The stage as layout.json describes it, read from the scene's nodes.
@@ -652,7 +651,8 @@ func _on_relay_entered(body: Node) -> void:
 		clear_panel.offset_bottom += 10.0
 	lines.append("")
 	if _can_go_on():
-		lines.append("Enter / A  on to %s" % next_stage_name)
+		var verb := "back to" if next_stage == SafehouseTravel.HUB_SCENE else "on to"
+		lines.append("Enter / A  %s %s" % [verb, next_stage_name])
 	lines.append("R / Y  run it again")
 	clear_label.text = "\n".join(lines)
 	clear_panel.visible = true

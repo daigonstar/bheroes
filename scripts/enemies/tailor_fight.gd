@@ -14,7 +14,7 @@ const RED := Color(0.96, 0.2, 0.3)
 ## The song for the last part, and how many seconds in it starts. 0 once it has
 ## its own (it opens at full volume); a borrowed one starts at its drums.
 @export var her_music: StringName = &"boss_suzu"
-@export var her_music_from := 19.2
+@export var her_music_from := 0.0
 @export var meeting := PackedStringArray()
 ## Said when the first, second and third one break ("@cue snap" is the thread
 ## going).

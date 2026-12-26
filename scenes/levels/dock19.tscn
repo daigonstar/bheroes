@@ -78,8 +78,6 @@ blender_script = "res://tools/blender/build_dock19.py"
 clear_title = "MANIFEST IN HAND"
 boss_label = "Duel with Ignis"
 boss_result = "broken up"
-next_stage = "res://scenes/levels/city_centre.tscn"
-next_stage_name = "the city centre"
 
 [node name="Set3D" type="Node3D" parent="."]
 

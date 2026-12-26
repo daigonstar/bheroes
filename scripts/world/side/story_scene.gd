@@ -259,7 +259,7 @@ func perform(entries: PackedStringArray) -> void:
 
 
 ## Shows lines one after another and waits for them.
-func say(what: PackedStringArray) -> void:
+func say(what: PackedStringArray, can_advance := true) -> void:
 	for line in StoryCaption.so_far(what):
 		if skipped or not playing:
 			break
@@ -268,7 +268,7 @@ func say(what: PackedStringArray) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		while playing and not skipped and StoryCaption.talking(get_tree()):
-			if Input.is_action_just_pressed(&"ui_accept"):
+			if can_advance and Input.is_action_just_pressed(&"ui_accept"):
 				StoryCaption.next(get_tree())
 			await get_tree().process_frame
 	_speak("")
@@ -375,7 +375,11 @@ func _film(film_name: String) -> void:
 		weather.visible = false  # the stage's own rain; shots bring theirs
 	_layer.add_child(film)
 	_layer.move_child(film, _black.get_index() + 1)  # under the film bars
+	if is_instance_valid(_hint):
+		_hint.text = "ESC / START  skip"
 	await film.play(self)
+	if is_instance_valid(_hint):
+		_hint.text = "ENTER / A  next     ESC / START  skip"
 	_black.color.a = 1.0
 	film.queue_free()
 	if is_instance_valid(weather):

@@ -1,0 +1,90 @@
+{
+  "id": "shepherd",
+  "output": "assets/enemies/shepherd",
+  "cell": [
+    320,
+    200
+  ],
+  "anchor": [
+    140,
+    192
+  ],
+  "height": 150,
+  "density": 2,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "shepherd_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 4,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "haul",
+            "frames": 5,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "shepherd_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "swing",
+            "frames": 6,
+            "fps": 11
+          }
+        ],
+        [
+          {
+            "name": "stomp",
+            "frames": 6,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          },
+          {
+            "name": "stagger",
+            "frames": 2,
+            "fps": 6,
+            "loop": true
+          },
+          {
+            "name": "ko",
+            "frames": 2,
+            "fps": 6
+          }
+        ]
+      ]
+    }
+  ]
+}

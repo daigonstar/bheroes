@@ -1,0 +1,102 @@
+{
+  "id": "dredger",
+  "output": "assets/enemies/dredger",
+  "cell": [
+    192,
+    136
+  ],
+  "anchor": [
+    96,
+    132
+  ],
+  "height": 96,
+  "density": 2,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "dredger_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "haymaker",
+            "frames": 7,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "slam",
+            "frames": 8,
+            "fps": 11
+          }
+        ]
+      ]
+    },
+    {
+      "file": "dredger_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "charge",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "grab",
+            "frames": 7,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 4,
+            "fps": 8,
+            "align": "row"
+          }
+        ]
+      ]
+    }
+  ]
+}

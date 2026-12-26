@@ -38,16 +38,14 @@
         [
           {
             "name": "chant_windup",
-            "frames": 6,
+            "frames": 4,
             "fps": 6,
             "loop": true
-          }
-        ],
-        [
+          },
           {
             "name": "chant",
-            "frames": 4,
-            "fps": 8
+            "frames": 2,
+            "fps": 6
           }
         ],
         [

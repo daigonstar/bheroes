@@ -62,7 +62,6 @@ var _gather := EnemyMove.make(&"gather", {
 
 func _ready() -> void:
 	super()
-	sprite.scale *= 1.3  # the cargo loader's sheet, until the Shepherd has its own
 
 
 func move_color(_move: EnemyMove) -> Color:

@@ -34,11 +34,11 @@ The walls, floors and props of the new places are in [environment_art_prompts.md
 | 14 | Ten 3: beam and pulse | `ten_03.png` |
 | 15 | Ten 4: hurt and defeat | `ten_04.png` |
 | 16 | Ten 5: the list, the question, stopping | `ten_05.png` |
-| 17 | The Shepherd 1: standing, walking, herding | `shepherd_01.png` |
-| 18 | The Shepherd 2: swing, slam, defeat | `shepherd_02.png` |
-| 19 | Tam 1: standing, running, jumping | `tam_01.png` |
-| 20 | Tam 2: attacks | `tam_02.png` |
-| 21 | Tam 3: the dash cut, the bow, sitting down | `tam_03.png` |
+| 17 ✓ | The Shepherd 1: standing, walking, herding | `shepherd_01.png` |
+| 18 ✓ | The Shepherd 2: swing, slam, defeat | `shepherd_02.png` |
+| 19 ✓ | Tam 1: standing, running, jumping | `tam_01.png` |
+| 20 ✓ | Tam 2: attacks | `tam_02.png` |
+| 21 ✓ | Tam 3: the dash cut, the bow, sitting down | `tam_03.png` |
 | 22 | Nao and Teo | `nao_teo.png` |
 | 23 | Edda | `edda_01.png` |
 | 24 | Faces for Kuro's mission | `portraits_thirty_two.png` |
