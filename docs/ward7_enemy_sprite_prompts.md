@@ -1,6 +1,6 @@
 # Ward-7's other enemies: sprite-sheet prompts
 
-The last Ward-7 enemies still using stand-in art, now that the Relay Captain is painted.
+**The samurai and rail-lancer are painted and in the game (26 December 2026).** Their prompts stay here in case a sheet ever needs redoing. Tam is the only one left.
 
 | Order | Enemy | Sheets | Frames | Where they turn up |
 |---|---|---|---|---|

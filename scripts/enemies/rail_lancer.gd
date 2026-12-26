@@ -37,8 +37,10 @@ func _think(delta: float) -> void:
 		start_move(_shot)
 
 
+## The end of the barrel, pulled back if a wall is in the way.
 func muzzle() -> Vector2:
-	return global_position + Vector2(facing * 24, -38)
+	var grip := global_position + Vector2(0, -40)
+	return RailBeam.end_point(self, grip, Vector2(facing, 0), 52.0)
 
 
 func is_locked() -> bool:
