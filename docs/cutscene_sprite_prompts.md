@@ -6,6 +6,7 @@ Extra acting sheets for the four playable heroes (plus Lantern and Volt's unarme
 - **Set 2 (Done ✅)**: `kneel`, `offer`, `shout`, `comm`, `point`, `back` — packed into `assets/npcs/<hero>_hub/`.
 - **Set 3 (Done ✅)**: `exhausted`, `collapse`, `get_up`, `relieved`, `lean_wall` — packed into `assets/npcs/<hero>_hub/`.
 - **Lantern acting (Done ✅)**: `shock`, `quiet`, `kneel`, `nod`, `look_up`, `back` — packed into `assets/npcs/lantern/`. *(Volt keeps her signature floating movement instead of an unarmed walk.)*
+- **Set 4 (Done ✅)**: dedicated 8-frame `draw` + 7–10-frame `sheathe` for Renji, Sakura, Kuro, and Volt (replaces the old 3-frame `draw`).
 
 ## The list
 
@@ -41,6 +42,15 @@ Extra acting sheets for the four playable heroes (plus Lantern and Volt's unarme
 | # | Character | Height | Frames | Save as | Attach |
 |---|---|---|---|---|---|
 | 13 | Lantern | 72 px | 25 | `art_source/npcs/lantern/lantern_cutscene.png` | `art_source/npcs/lantern/lantern.png`, `references/characters/lantern.png` |
+
+### Set 4 — Dedicated Draw & Sheathe (Done ✅)
+
+| # | Hero | Height | Frames | Save as | Attach |
+|---|---|---|---|---|---|
+| 14 | Renji (Done ✅) | 72 px | 20 | `art_source/npcs/renji_hub/renji_draw.png` | `art_source/npcs/renji_hub/renji_hub.png`, `art_source/heroes/renji/renji_01_locomotion.png` |
+| 15 | Sakura | 68 px | 16 | `art_source/npcs/sakura_hub/sakura_draw.png` | `art_source/npcs/sakura_hub/sakura_hub.png`, `art_source/heroes/sakura/sakura_01_locomotion.png` |
+| 16 | Kuro | 70 px | 16 | `art_source/npcs/kuro_hub/kuro_draw.png` | `art_source/npcs/kuro_hub/kuro_hub.png`, `art_source/heroes/kuro/kuro_01_locomotion.png` |
+| 17 | Volt | 68 px | 16 | `art_source/npcs/volt_hub/volt_draw.png` | `art_source/npcs/volt_hub/volt_hub.png`, `art_source/heroes/volt/volt_01_locomotion.png` |
 
 ## How to run them
 
@@ -429,6 +439,186 @@ BACKGROUND AND TECHNICAL RULES:
 - Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge.
 - Every sprite faces RIGHT (except frames 7-9 of Row 4 turning to a 3/4 back view), keeps the exact same height and proportions, and stands on one shared horizontal baseline per row.
 - Smooth, understated acting.
+- SOLO character only: never draw another person, floor, walls, shadows, text, grid lines or UI.
+```
+
+---
+
+# Set 4 — Dedicated Weapon Draw & Sheathe (12 frames each)
+
+## 14. Renji — Draw & Sheathe (`renji_draw.png`, 12 frames)
+
+Attach: `art_source/npcs/renji_hub/renji_hub.png`, `references/characters/renji.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached `renji_hub.png` and `renji.png`.
+
+CHARACTER: Renji, exactly as in `renji_hub.png`: spiky black hair, dark scarf, long black armoured coat with subtle red trim, dark boots, katana in its black scabbard at his hip. Personality: stoic, grounded, controlled — heavy, deliberate swordsmanship.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (12 sprites total, 6 per row), left to right:
+Row 1 - draw (6):
+  1: plain relaxed upright standing pose, katana fully sheathed at his hip.
+  2: weight settling, right hand gripping the hilt, thumb nudging the guard (tsuba) open.
+  3: knees bending slightly, drawing the katana halfway out of the black scabbard.
+  4: blade clearing the scabbard in a clean low sweep, coat hem stirring.
+  5: bringing the katana smoothly forward into a controlled low-ready guard, blade steel crisp with a subtle hard-edged amber glint on the edge (no soft bloom).
+  6: locked, balanced combat-ready stance holding the drawn katana steadily.
+Row 2 - sheathe (6):
+  1: combat-ready stance with katana drawn.
+  2: crisp single flick of the blade (chiburi) to clear it, left hand finding the mouth of the scabbard.
+  3: guiding the spine of the blade cleanly to the scabbard mouth.
+  4: sliding the katana smoothly halfway back into the scabbard.
+  5: thumb clicking the guard home against the scabbard, posture rising.
+  6: plain relaxed upright standing pose, katana fully sheathed at his hip (matching Row 1 Frame 1).
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, matching `renji_hub.png` exactly.
+- Generous empty space between every sprite and both rows: nothing touches a neighbour or the canvas edge.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row.
+- Silky, readable 6-frame swordsmanship.
+- SOLO character only: never draw another person, floor, walls, shadows, text, grid lines or UI.
+```
+
+---
+
+## 15. Sakura — Draw & Sheathe (`sakura_draw.png`, 16 frames)
+
+Attach: `art_source/npcs/sakura_hub/sakura_hub.png`, `art_source/heroes/sakura/sakura_01_locomotion.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached `sakura_hub.png` (true warm RED haori #b13437, never pink) and `sakura_01_locomotion.png`.
+
+ENDPOINT TARGETS (CRITICAL):
+- START POSE (unarmed): Row 1 Frame 1 of `sakura_hub.png` (relaxed upright standing, katana sheathed in her single black scabbard at her hip).
+- END POSE (combat ready): Row 1 Frame 1 of `sakura_01_locomotion.png` (exact combat idle stance, grip, and blade colour/design from `sakura_01_locomotion.png`).
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (16 sprites total, 8 per row), left to right:
+Row 1 - draw (8): smoothly animate Sakura transitioning from the EXACT unarmed pose in `sakura_hub.png` (Frame 1) to the EXACT combat idle pose in `sakura_01_locomotion.png` (Frame 8):
+  1: exact unarmed standing pose from `sakura_hub.png`, katana fully sheathed at her hip.
+  2: dropping smoothly into a poised iaido stance, left hand bracing her single hip scabbard, right hand gripping the hilt.
+  3: thumb nudging the guard open, beginning to pull the steel katana forward out of the hip scabbard.
+  4: drawing the katana halfway forward-right out of the scabbard, ponytail swinging.
+  5: blade clearing the scabbard in a clean upward-forward arc, red haori flaring slightly (single empty scabbard stays at her hip).
+  6: bringing both hands cleanly onto the hilt as the blade settles into her combat angle.
+  7: locking her feet and grip into combat stance, blade matching `sakura_01_locomotion.png` exactly.
+  8: exact combat-ready idle pose from Row 1 Frame 1 of `sakura_01_locomotion.png`.
+Row 2 - sheathe (8): smoothly animate Sakura transitioning from the EXACT combat idle pose in `sakura_01_locomotion.png` (Frame 1) back to the EXACT unarmed pose in `sakura_hub.png` (Frame 8):
+  1: exact combat-ready idle pose from Row 1 Frame 1 of `sakura_01_locomotion.png`.
+  2: lowering the blade in a crisp, formal iaido flourish while her left hand finds the mouth of her single hip scabbard.
+  3: laying the spine of the blade cleanly onto the scabbard mouth at her hip (noto).
+  4: sliding the blade halfway back-left into the hip scabbard.
+  5: sliding the blade almost fully home into the scabbard.
+  6: clicking the guard cleanly shut against the scabbard, rising out of her stance.
+  7: releasing the hilt as her haori and ponytail settle cleanly.
+  8: exact unarmed standing pose from Row 1 Frame 1 of `sakura_hub.png`.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, matching `sakura_hub.png` exactly (true warm red haori, never pink).
+- ONLY ONE katana and ONE black scabbard at her hip in every frame (never duplicate hilts or scabbards).
+- Generous empty space between every sprite and both rows: nothing touches a neighbour or the canvas edge.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row.
+- SOLO character only: never draw another person, floor, walls, shadows, text, grid lines or UI.
+```
+
+---
+
+## 16. Kuro — Draw & Sheathe (`kuro_draw.png`, 16 frames)
+
+Attach: `art_source/npcs/kuro_hub/kuro_hub.png`, `art_source/heroes/kuro/kuro_01_locomotion.png`, `references/characters/kuro.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached `kuro_hub.png`, `kuro_01_locomotion.png`, and `kuro.png`.
+
+IMPORTANT WEAPON RULE:
+- Kuro carries ONLY ONE SINGLE SWORD: a straight/slightly curved matte-black NINJATO with a deep CRIMSON-RED cutting edge (matching the NINJATO diagram in `kuro.png` — NEVER orange or gold like Renji's sword!), worn in ONE single diagonal black scabbard on his back.
+- NEVER draw two swords, twin blades, or two scabbards!
+- Once drawn, subtle crisp pixel-art SHADOW WISPS (dark charcoal / deep shadowy purple-black hard-edged pixels, NO soft blur or bloom) emanate quietly off the crimson-edged black blade.
+
+ENDPOINT TARGETS (CRITICAL):
+- START POSE (unarmed): Row 1 Frame 1 of `kuro_hub.png` (relaxed upright standing, arms folded, his SINGLE ninjato sheathed in the single scabbard on his back).
+- END POSE (combat ready): Row 1 Frame 1 of `kuro_01_locomotion.png` stance, but holding his canonical MATTE-BLACK ninjato with DEEP CRIMSON-RED cutting edge and subtle crisp dark shadow wisps rising off the blade (with the single empty scabbard on his back).
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (16 sprites total, 8 per row), left to right:
+Row 1 - draw (8): smoothly animate Kuro transitioning from the EXACT unarmed pose in `kuro_hub.png` (Frame 1) to his single-sword combat stance (Frame 8):
+  1: exact unarmed standing pose from `kuro_hub.png`, arms folded, SINGLE sword sheathed in his single back scabbard.
+  2: arms uncrossing, knees sinking silently, right gloved hand reaching crisply up over his shoulder onto the single sword hilt (left hand balanced low).
+  3: pulling the SINGLE matte-black blade halfway free upward and forward out of his single back scabbard.
+  4: blade clearing the back scabbard cleanly in a sharp overhead-forward arc, crimson scarf whipping back (only the single empty scabbard remains on his back).
+  5: sweeping the SINGLE blade smoothly downward and forward; deep crimson-red edge glinting cleanly as tiny crisp dark shadow wisps begin peeling off the blade.
+  6: snapping into his low combat stance holding the SINGLE matte-black, crimson-edged ninjato cleanly.
+  7: locking his weight and grip as subtle crisp dark shadow wisps drift off the blade.
+  8: combat-ready idle stance (matching `kuro_01_locomotion.png` pose) with his matte-black, crimson-edged ninjato and subtle dark shadow wisps (ONE sword only).
+Row 2 - sheathe (8): smoothly animate Kuro transitioning from his single-sword combat stance (Frame 1) back to the EXACT unarmed pose in `kuro_hub.png` (Frame 8):
+  1: combat-ready idle stance with his SINGLE matte-black, crimson-edged ninjato and subtle dark shadow wisps.
+  2: crisp, economical flick of the SINGLE blade as the dark shadow wisps disperse cleanly, reversing his grip.
+  3: lifting the SINGLE blade smoothly up toward his shoulder (shadow wisps gone).
+  4: aligning the blade tip cleanly into the mouth of his single back scabbard.
+  5: sliding the SINGLE blade halfway home into the back scabbard.
+  6: sliding the blade completely home into the back scabbard as he rises upright.
+  7: releasing the hilt and folding his arms cleanly across his chest as his crimson scarf settles.
+  8: exact unarmed standing pose from Row 1 Frame 1 of `kuro_hub.png` (arms folded, single sword sheathed on back).
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, matching `kuro_hub.png` and `kuro.png` exactly (matte black, dark graphite, deep crimson red, dark shadow wisps — NO orange or yellow on the blade).
+- STRICTLY ONE SWORD AND ONE SCABBARD in every single frame (never two swords or two hilts).
+- Generous empty space between every sprite and both rows: nothing touches a neighbour or the canvas edge.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row.
+- SOLO character only: never draw another person, floor, walls, shadows, text, grid lines or UI.
+```
+
+---
+
+## 17. Volt — Draw & Sheathe (`volt_draw.png`, 16 frames)
+
+Attach: `art_source/npcs/volt_hub/volt_hub.png`, `art_source/heroes/volt/volt_01_locomotion.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached `volt_hub.png` and `volt_01_locomotion.png`.
+
+ENDPOINT TARGETS (CRITICAL):
+- START POSE (unarmed): Row 1 Frame 1 of `volt_hub.png` (relaxed upright standing on the ground, thrusters off, gauntlets at her sides).
+- END POSE (combat ready): Row 1 Frame 1 of `volt_01_locomotion.png` (exact hovering combat idle stance, thruster glow, and emitter gauntlets from `volt_01_locomotion.png`).
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS (16 sprites total, 8 per row), left to right:
+Row 1 - draw (8): smoothly animate Volt transitioning from the EXACT unarmed pose in `volt_hub.png` (Frame 1) to the EXACT combat idle pose in `volt_01_locomotion.png` (Frame 8):
+  1: exact relaxed standing pose from `volt_hub.png`, feet on ground, thrusters off.
+  2: posture snapping to tactical alert, cyan visor brightening slightly, gauntlets lifting from her sides.
+  3: gauntlets rising to chest height as crisp cyan ignition sparks appear under her thruster boots.
+  4: lifting smoothly off the ground into a hover, thruster flames crisp pixel cyan.
+  5: emitter gauntlets rotating and locking forward with crisp hard-edged cyan charge pixels at her wrists/palms.
+  6: settling into full combat hover altitude, visor steady bright cyan.
+  7: locking her exact combat hover posture matching `volt_01_locomotion.png`.
+  8: exact combat-ready idle pose from Row 1 Frame 1 of `volt_01_locomotion.png`.
+Row 2 - sheathe (8): smoothly animate Volt transitioning from the EXACT combat idle pose in `volt_01_locomotion.png` (Frame 1) back to the EXACT unarmed pose in `volt_hub.png` (Frame 8):
+  1: exact combat-ready idle pose from Row 1 Frame 1 of `volt_01_locomotion.png`.
+  2: emitter gauntlet charge pixels snapping off cleanly, gauntlets unlocking.
+  3: gauntlets lowering smoothly as boot thrusters dim.
+  4: descending smoothly toward the baseline, thruster glow fading to small cyan pixels.
+  5: feet touching down cleanly onto the baseline, knees absorbing neatly.
+  6: thrusters completely off, posture straightening.
+  7: gauntlets resting neatly at her sides, visor softening back to calm cyan.
+  8: exact relaxed standing pose from Row 1 Frame 1 of `volt_hub.png`.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, matching `volt_hub.png` and `volt_01_locomotion.png` exactly (crisp white, steel blue, dark undersuit, cyan accent).
+- Generous empty space between every sprite and both rows: nothing touches a neighbour or the canvas edge.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and stands on one shared horizontal baseline per row (hover frames sit cleanly above it).
 - SOLO character only: never draw another person, floor, walls, shadows, text, grid lines or UI.
 ```
 
