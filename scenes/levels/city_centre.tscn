@@ -1306,7 +1306,7 @@ position = Vector2(6400, -560)
 item_id = &"ember_tonic"
 
 [node name="DraughtHeights" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(8200, -600)
+position = Vector2(8500, -600)
 item_id = &"phase_draught"
 
 [node name="TonicZero" parent="Items" instance=ExtResource("pickup")]

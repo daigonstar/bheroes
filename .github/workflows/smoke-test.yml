@@ -49,6 +49,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_read_test.tscn
       - name: Boss progress test (a defeat comes back to the middle of the fight, tonics)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_progress_test.tscn
+      - name: Cutscene staging test (nobody stands in a crate, a wall or thin air)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/staging_test.tscn
       - name: Run crouch test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/crouch_test.tscn
       - name: Run enemies test

@@ -103,6 +103,10 @@ happen.
 and end with `@hero 0` and `@camera hero`. The player may be Sakura when the
 scene starts, and this way both of them are in the picture.
 
+**Look at what is already standing there.** Actors go straight through crates
+and tables, so leave room, or have them `@leap` over. `staging_test` finds
+anybody who ends up inside something.
+
 Settings: **Mark Id** (needed, so that it plays once), **Opening** (for the spot
 where a stage begins: the picture starts black), **Freeze** (fighters stand
 still), **By Hand** (a script plays it), **Needs Marks**, **After Clear**, **Needs Hero** (only while that hero is one of the two out there).
