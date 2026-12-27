@@ -563,7 +563,8 @@ func _die(hit: HitInfo) -> void:
 	defeated.emit(self)
 	_drop()
 	if not passive:
-		Party.gain_xp(xp_reward)
+		var mission := MissionData.around(get_parent())
+		Party.gain_kill_xp(xp_reward, mission.hero_level if mission else 0)
 		Party.add_credits(credit_reward)
 		_drop_supply()
 		_drop_salvage()
@@ -658,14 +659,8 @@ func _play(anim: StringName, restart := false) -> void:
 ## of the mission whose stage it stands in (data/missions/). Bosses set their own.
 func ward_power() -> float:
 	if _ward_power < 0.0:
-		_ward_power = 1.0
-		var node := get_parent()
-		while node:
-			var mission := MissionData.for_scene(node.scene_file_path)
-			if mission:
-				_ward_power = mission.enemy_power
-				break
-			node = node.get_parent()
+		var mission := MissionData.around(get_parent())
+		_ward_power = mission.enemy_power if mission else 1.0
 	return _ward_power
 
 

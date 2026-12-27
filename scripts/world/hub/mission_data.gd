@@ -17,6 +17,19 @@ const DIR := "res://data/missions"
 ## Ordinary enemies in this mission's stage do this many times their written damage.
 ## Heroes level up and find armour, so later missions need more. Bosses have their own Power.
 @export_range(0.5, 5.0, 0.05) var enemy_power := 1.0
+## The level a hero should be at by the end of this mission. It sets what beaten
+## enemies are worth here, and heroes above it get less from them (Party.gain_kill_xp).
+@export_range(1, 99) var hero_level := 4
+
+
+## The mission whose stage this node stands in, or null.
+static func around(node: Node) -> MissionData:
+	while node:
+		var mission := for_scene(node.scene_file_path)
+		if mission:
+			return mission
+		node = node.get_parent()
+	return null
 
 
 static func find(mission_id: StringName) -> MissionData:

@@ -20,15 +20,15 @@ const STAGES := {
 const ELSEWHERE := {"shepherd": ^"Shepherd", "tailor": ^"TailorFight", "tam": ^"TamFight", "ten": ^"TenFight"}
 ## The level and gear someone who looks around a bit has by then.
 const KIT := {
-	"escort": [7, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
-	"captain": [9, &"redline_katana", &"ward_coat", &"watcher_lens", &"aegis_shard", &"cedar_tag"],
-	"cantor": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
-	"ignis": [13, &"stillwater_katana", &"stevedore_coat", &"mirror_mask", &"circuit_breaker", &"cedar_tag"],
-	"shepherd": [12, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
-	"tailor": [13, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
-	"tam": [13, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
-	"ten": [15, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
-	"shirane": [15, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
+	"escort": [4, &"gale_katana", &"ward_coat", &"runner_visor", &"surge_coil", &""],
+	"captain": [6, &"redline_katana", &"ward_coat", &"watcher_lens", &"aegis_shard", &"cedar_tag"],
+	"cantor": [8, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"ignis": [10, &"stillwater_katana", &"stevedore_coat", &"mirror_mask", &"circuit_breaker", &"cedar_tag"],
+	"shepherd": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"tailor": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"tam": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
+	"ten": [12, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
+	"shirane": [12, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 }
 const REACTION := 0.24
 const TIME_LIMIT := 420.0

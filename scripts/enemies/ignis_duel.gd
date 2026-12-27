@@ -319,7 +319,8 @@ func _finish() -> void:
 		if is_instance_valid(c):
 			_walk_off(c)
 	if Party.mark(mark_id):
-		Party.gain_xp(xp_reward)
+		var mission := MissionData.around(self)
+		Party.gain_kill_xp(xp_reward, mission.hero_level if mission else 0)
 		Party.add_credits(credit_reward)
 		if drop_item != &"":
 			Party.give(drop_item)
