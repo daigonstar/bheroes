@@ -151,7 +151,8 @@ a foot. `stride` is how far a planted foot travels; leave it out and it's worked
 out from the length of the leg.
 
 **If a walk looks odd**, check three things first. The legs should hang under the
-middle of the body: `near_hip` and `far_hip` move them left and right. The steps
+middle of the body: `near_hip` and `far_hip` move them left and right. Keep the two within a
+pixel or so of each other, or the thighs cross. The steps
 may be too long: lower `stride`. And on someone who half faces us, a hand must
 never cross the belly: keep `by` around 9 and use `rest` to turn the arm out.
 
@@ -159,7 +160,7 @@ never cross the belly: keep `by` around 9 and use `rest` to turn the arm out.
 the other, each with its shoulder. `by` is how many degrees it swings (small for
 someone carrying a bag or a baton), `elbow` and `wrist` let it bend as it comes
 forward, and `under` outlines the body behind the arm, which is painted in from
-the colours beside it. When the far arm can't be seen in the painting, `copy_arm`
+the colours beside it (or in one flat colour picked with `from`). When the far arm can't be seen in the painting, `copy_arm`
 hangs a darker copy of the near one there. Arms that are crossed, in a pocket or
 hold something in front (Kuro, the shield, the lance) stay as they were painted.
 

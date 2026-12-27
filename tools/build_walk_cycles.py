@@ -129,8 +129,12 @@ def cut(art, rig):
     front &= solid
     leg_shape = shape(rig["leg"])
     leg = leg_shape & solid
-    source = leg & ~widen(front, 2)
-    whole = grow_into(keep(art, source), leg_shape & widen(front, 2), source) if front.any() else keep(art, leg)
+    covered = front.copy()
+    for name in ("far_arm", "arm"):
+        if rig[name]:
+            covered |= shape(rig[name][0]) & solid
+    source = leg & ~widen(covered, 2)
+    whole = grow_into(keep(art, source), leg_shape & widen(covered, 2), source) if covered.any() else keep(art, leg)
 
     hip, knee, ankle = (np.array(rig[k], float) for k in ("hip", "knee", "ankle"))
     parts = {}
@@ -202,14 +206,16 @@ def cut(art, rig):
             parts[name] = keep(art, limb)
         # What the arm was hiding is painted in from what's beside it, with a dark edge.
         hidden = np.zeros_like(solid)
-        for hole in more.get("under", []):
-            hidden |= shape(hole)
-        hidden &= limb
+        rim = widen(limb, 3) & solid & ~limb  # the arm's own outline is no colour to copy
+        for n, hole in enumerate(more.get("under", [])):
+            hole = shape(hole) & limb & ~hidden
+            if n < len(more.get("from", [])):
+                px, py = more["from"][n]
+                body[hole] = np.median(art[py - 2:py + 3, px - 2:px + 3].reshape(-1, 4), axis=0)
+            else:
+                body[hole] = grow_into(body, hole | rim, solid & ~limb & ~rim)[hole]
+            hidden |= hole
         if hidden.any():
-            # Not from the arm's own outline, so the fill starts a little way off.
-            rim = widen(limb, 3) & solid & ~limb
-            filled = grow_into(body, hidden | rim, solid & ~limb & ~rim)
-            body[hidden] = filled[hidden]
             empty = widen(~solid | limb & ~hidden, 1)
             body[..., :3][hidden & empty] = body[..., :3][hidden & empty] * 0.35
         hem = hem & ~(limb & ~circle(shoulder, root, size) & ~hidden)

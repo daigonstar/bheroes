@@ -80,12 +80,12 @@
           {
             "name": "walk",
             "frames": 12,
-            "fps": 11.7,
+            "fps": 12.3,
             "loop": true,
             "align": "row",
             "pitch": [
-              285,
-              142
+              276,
+              136
             ],
             "speed": 36
           }
