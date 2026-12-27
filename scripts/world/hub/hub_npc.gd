@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 		_refresh()
 	if _on_the_way:
 		return
-	if _strolls() and sprite.animation == &"walk":
+	if _strolls() and not _talking and sprite.animation == &"walk":
 		if strolls != 0.0:
 			_errand_step(delta)
 		else:
@@ -212,7 +212,7 @@ func build(set_3d: Node3D) -> void:
 
 func _on_looped() -> void:
 	_loops += 1
-	var strolling := walks > 0.0 and sprite.animation == &"walk"
+	var strolling := _strolls() and sprite.animation == &"walk"
 	if routine.is_empty() or _talking or _on_the_way or strolling or _loops < routine_loops:
 		return
 	_next()

@@ -157,6 +157,11 @@ func use(s: HubStation) -> void:
 	_speaker = s.get_node_or_null(s.speaker) as HubNpc
 	if _speaker:
 		_speaker.talk(true)
+		if _speaker.sheet_id == &"stray_cat" and hero.has_anim(&"pet_cat"):
+			var dir := -1 if _speaker.global_position.x < hero.global_position.x else 1
+			hero.facing = dir
+			hero.global_position.x = _speaker.global_position.x - dir * 18.0
+			hero.play_action(&"pet_cat")
 	match s.action:
 		HubStation.Action.TALK:
 			_talk_at(s)

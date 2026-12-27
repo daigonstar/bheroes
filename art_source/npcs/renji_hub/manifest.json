@@ -67,6 +67,7 @@
         2,
         0
       ],
+      "scale_fix": 1.285,
       "rows": [
         [
           {
@@ -76,6 +77,39 @@
             "loop": true,
             "align": "row",
             "speed": 150
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 9
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 4
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 4
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_hub_locomotion.png",
+      "ref": [
+        2,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 12
           }
         ],
         [
@@ -118,6 +152,162 @@
             "name": "interact",
             "frames": 4,
             "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_hub_pet.png",
+      "ref": [
+        0,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "pet_cat",
+            "frames": 6,
+            "fps": 7
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_cutscene.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "talk_stand",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "shock",
+            "frames": 5,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "quiet",
+            "frames": 6,
+            "fps": 6
+          }
+        ],
+        [
+          {
+            "name": "nod",
+            "frames": 3,
+            "fps": 7
+          },
+          {
+            "name": "look_up",
+            "frames": 3,
+            "fps": 6
+          },
+          {
+            "name": "draw",
+            "frames": 3,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_cutscene_2.png",
+      "ref": [
+        3,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "kneel",
+            "frames": 5,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "offer",
+            "frames": 5,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "shout",
+            "frames": 6,
+            "fps": 9,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "comm",
+            "frames": 3,
+            "fps": 7
+          },
+          {
+            "name": "point",
+            "frames": 3,
+            "fps": 8
+          },
+          {
+            "name": "back",
+            "frames": 3,
+            "fps": 6
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_cutscene_3.png",
+      "ref": [
+        3,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "exhausted",
+            "frames": 5,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "collapse",
+            "frames": 5,
+            "fps": 9
+          }
+        ],
+        [
+          {
+            "name": "get_up",
+            "frames": 5,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "relieved",
+            "frames": 5,
+            "fps": 6
+          },
+          {
+            "name": "lean_wall",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
           }
         ]
       ]

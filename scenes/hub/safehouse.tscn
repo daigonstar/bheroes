@@ -369,7 +369,7 @@ prompt_height = 88.0
 lines = PackedStringArray()
 
 [node name="Lantern" type="Area2D" parent="Stations"]
-position = Vector2(1144, 0)
+position = Vector2(1110, 0)
 script = ExtResource("13")
 action = 0
 prompt = "Lantern"
@@ -643,12 +643,12 @@ depth = 2.2
 tint = Color(1.0, 0.88, 0.76, 1)
 
 [node name="Lantern" type="Node2D" parent="People"]
-position = Vector2(1144, 0)
+position = Vector2(1110, 0)
 script = ExtResource("14")
 sheet_id = &"lantern"
 routine = PackedStringArray("table", "idle", "walk", "listen", "walk")
 walk_speed = 30.0
-strolls = 60.0
+strolls = 45.0
 after_talk = &"point"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
@@ -700,7 +700,7 @@ sheet_id = &"sakura_hub"
 anim = &"sit"
 routine = PackedStringArray("sit", "polish", "walk", "idle", "walk")
 walk_speed = 36.0
-strolls = 105.0
+strolls = -72.0
 after_talk = &"laugh"
 depth = 1.6
 flip = true
@@ -725,7 +725,7 @@ stand_in_anim = &"idle"
 position = Vector2(996, 0)
 script = ExtResource("14")
 sheet_id = &"volt_hub"
-routine = PackedStringArray("idle", "sit")
+routine = PackedStringArray("work", "idle", "sit", "work")
 depth = 0.9
 flip = false
 tint = Color(1, 0.94, 0.9, 1)
@@ -1148,6 +1148,7 @@ friend_station = NodePath("../Stations/Sakura")
 [node name="Hero" parent="." instance=ExtResource("5")]
 position = Vector2(110, 0)
 can_switch = false
+can_attack = false
 
 [node name="Decor" type="Node2D" parent="."]
 

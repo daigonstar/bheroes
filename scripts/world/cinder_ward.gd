@@ -577,7 +577,7 @@ func _update_progress() -> void:
 		for i in zi + 1:
 			if String(_zones[i].get("music", "")) != "":
 				zone_music = StringName(_zones[i]["music"])
-		if boss == null or boss.phase not in [1, 2]:
+		if (boss == null or boss.phase not in [1, 2]) and not StoryScene.showing:
 			Music.play(zone_music)
 		if String(z.get("name", "")) != "":
 			zone_title.text = z["name"]

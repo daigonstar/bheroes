@@ -93,7 +93,8 @@ func play(scene: StoryScene) -> void:
 		await scene.wait(shots[i].hold - _age)
 	_noise = 0.0
 	await _fade(1.0, 0.25 if scene.skipped else 0.9)
-	Music.play(before, 1.5)
+	var after := shots[-1].music if not shots.is_empty() and shots[-1].music != &"" else before
+	Music.play(after, 1.5)
 
 
 ## One shot on its own, held at `age` seconds: for pictures of it.

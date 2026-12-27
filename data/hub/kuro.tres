@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -8,6 +8,7 @@ script = ExtResource("2")
 after = &"kuro_joined"
 first = PackedStringArray("Kuro: I am not a guest here. A guest is invited, and then stays. I was invited. That is all.")
 lines = PackedStringArray("Kuro: I am waiting for the rain to stop. I do not care that we are underground.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: Your left boot squeaks. I have heard it from the far end of the room."), PackedStringArray("Kuro: The noodle woman put an egg in my broth without asking. I did not ask for an egg. I will not be discussing it further."), PackedStringArray("Kuro: There are four exits to this bunker. You only lock two of them. That is sloppy.")])
 move_to = 1790.0
 
 [sub_resource type="Resource" id="ward7"]
@@ -15,6 +16,7 @@ script = ExtResource("2")
 after = &"ward7"
 first = PackedStringArray("Kuro: Those samurai used my clan's techniques. Badly. The third one had his thumb in the wrong place.", "Kuro: I will be taking them back, every one. You happen to be walking the same way. Do not make it into something.", "Renji: There's rice.")
 lines = PackedStringArray("Kuro: You are standing on my mat. It is not my mat. You are still standing on it.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: The loud one—Sakura—telegraphs her second cut with her shoulder. I told her. She thanked me. That was unnecessary."), PackedStringArray("Kuro: The android walks too quietly for something made of steel. I respect it. I do not trust it."), PackedStringArray("Kuro: I am sharpening a throwing star. It is not for anyone in this room. Mostly."), PackedStringArray("Kuro: Lantern left a clean blanket near the wall. I have not touched it. It was folded unevenly, so I fixed the corner.")])
 move_to = 1790.0
 
 [sub_resource type="Resource" id="flooded_metro"]
@@ -22,28 +24,38 @@ script = ExtResource("2")
 after = &"flooded_metro"
 first = PackedStringArray("!thirty_two Kuro: My clan did not enter that station for two hundred years. Nobody explained why. I will not be guessing.", "?thirty_two Kuro: My clan did not enter that station for two hundred years. My grandmother never explained why. I never asked her.", "?thirty_two Renji: What was she like?", "?thirty_two Kuro: Small. She frightened everybody. ...That is enough for one night.", "Kuro: The cat has decided to sleep on my coat. I have told it that this is temporary.")
 lines = PackedStringArray("Kuro: I am not feeding it. I dropped some fish. Near it. On a plate.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: The Choir's singing is a trick of the tunnels. Acoustics. Nothing more. ...I am still glad it stopped."), PackedStringArray("!thirty_two Kuro: You froze down there. Do not do that again. I am not carrying you back up four flights.", "?thirty_two Kuro: You froze down there. If it happens again, say so earlier. ...You are too heavy to drag up four flights."), PackedStringArray("Kuro: My scarf still smells of metro water. I have washed it twice. It is a matter of discipline.")])
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
 first = PackedStringArray("!thirty_two Kuro: When my clan was killed, there was no list. I keep it in my head. Thirty-one names. I say them in the morning.", "!thirty_two Renji: Want company?", "!thirty_two Kuro: No. I told you so that you would stop walking past at that hour.", "?thirty_two Kuro: When my clan was killed, there was no list. I keep it in my head. Thirty-two names. I say them in the morning.", "?thirty_two Renji: Want company?", "?thirty_two Kuro: ...You walk past at that hour already. You may as well stop.")
 lines = PackedStringArray("Kuro: Your friend Ignis bowed to me. Wrong depth, wrong hand, and he nearly fell over. I returned it. It would have been rude not to.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: The fire one has no footwork at all. He simply walks forward until something moves out of his way. It is infuriating that it works."), PackedStringArray("Kuro: Two hundred and twelve people on a barge. Archon does not even hide the paperwork. They are arrogant. Arrogant people make mistakes."), PackedStringArray("!thirty_two Kuro: I was not watching the door for you. I was checking the hinges.", "?thirty_two Kuro: ...The soup is still hot. Subaru left a bowl for you. I only noticed because I walked past.")])
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
 first = PackedStringArray("Kuro: They have drawn my scarf on the wrong side. On every screen in the city. I have written a letter. I will not send it.", "!thirty_two Kuro: Sakura has asked me to come and sit with everyone. I can hear all of you perfectly well from the wall.", "?thirty_two Kuro: Sakura has drawn the scarf on it for them. On the right side. She says that I should send it. I have not decided.")
 lines = PackedStringArray("Kuro: I am comfortable here. You do not need to keep checking.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: The upper city is very clean. Clean places are always hiding a cellar."), PackedStringArray("!thirty_two Kuro: Being wanted changes nothing. I was already not using the front door.", "?thirty_two Kuro: Being wanted changes nothing. ...Tell Sakura her plan was not stupid. She will not listen if I say it."), PackedStringArray("Kuro: The old man at the bar told me a story about an eel for forty minutes. I did not leave. It would have broken his rhythm.")])
+
+[sub_resource type="Resource" id="lamp_at_gate"]
+script = ExtResource("2")
+after = &"lamp_at_gate"
+first = PackedStringArray("!thirty_two Kuro: A great House that locks its gate when its own people are outside is no House at all. Sakura is better off down here.", "?thirty_two Kuro: Her mother kept the gate shut. I know what a closed door looks like. ...Make sure Sakura eats tonight.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: Kurogane steel is good. Kurogane manners are selective.")])
 
 [sub_resource type="Resource" id="thirty_two"]
 script = ExtResource("2")
 after = &"thirty_two"
 first = PackedStringArray("Kuro: Thirty-two. I had been leaving one out.", "Renji: Your sister.", "Kuro: The others taught me not to feel anything. She was the only one I was bad at it with.", "Kuro: Suzu. I say it first now.", "Renji: Suzu.", "Kuro: Yes. Like that.")
 lines = PackedStringArray("!dock19 Kuro: There is a bell on the nail by my mat. Nobody is to move it. The cat may ring it.", "?dock19 !city_centre Kuro: Your friend Ignis bowed to me again. He fell over. I may have laughed. It was a short one.", "?city_centre Kuro: Sit, if you are going to sit. ...You do not need a reason.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: There was a draught by the far wall. That is the only reason I moved my mat closer to the sofa.", "Renji: Sure."), PackedStringArray("Kuro: Tam had the right stance. He just did not want it. That is not a fault. ...Keep an eye on the boy if we pass Ward-7."), PackedStringArray("Kuro: Suzu used to steal my whetstone and hide it in my boots. I found myself checking my boots this morning. Out of habit."), PackedStringArray("Kuro: ...Keep a bowl for me. When you go to Subaru's. No egg. ...One egg is acceptable.")])
 move_to = 1350.0
-strolls = 120.0
+strolls = 75.0
 quiet = true
 
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("thirty_two")])
+talks = Array[ExtResource("2")]([SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("thirty_two")])

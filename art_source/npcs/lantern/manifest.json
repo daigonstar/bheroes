@@ -88,6 +88,53 @@
           }
         ]
       ]
+    },
+    {
+      "file": "lantern_cutscene.png",
+      "ref": [
+        1,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "shock",
+            "frames": 5,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "quiet",
+            "frames": 6,
+            "fps": 6
+          }
+        ],
+        [
+          {
+            "name": "kneel",
+            "frames": 5,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "nod",
+            "frames": 3,
+            "fps": 7
+          },
+          {
+            "name": "look_up",
+            "frames": 3,
+            "fps": 6
+          },
+          {
+            "name": "back",
+            "frames": 3,
+            "fps": 6
+          }
+        ]
+      ]
     }
   ],
   "effect_palette_weight": 6

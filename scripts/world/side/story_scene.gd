@@ -413,9 +413,15 @@ func _put(who: String, sheet_name: String, at: Vector2, anim: StringName, left: 
 	var actor := Node2D.new()
 	var spr := AnimatedSprite2D.new()
 	spr.name = "Sprite"
-	var sheet := SpriteSheet.load_sheet(path)
-	sheet.apply_to(spr)
-	actor.scale = Vector2.ONE * sheet.scale
+	var base_sheet := SpriteSheet.load_sheet(path)
+	var relaxed_path := sheet_path(sheet_name + "_hub")
+	var relaxed_sheet := SpriteSheet.load_sheet(relaxed_path) if relaxed_path != "" else null
+	var start_sheet := relaxed_sheet if relaxed_sheet else base_sheet
+	start_sheet.apply_to(spr)
+	actor.set_meta(&"base_sheet", base_sheet)
+	if relaxed_sheet:
+		actor.set_meta(&"relaxed_sheet", relaxed_sheet)
+	actor.scale = Vector2.ONE * start_sheet.scale
 	var mat := ShaderMaterial.new()
 	mat.shader = FLASH_SHADER
 	mat.set_shader_parameter(&"rim_color", RIM)
@@ -528,9 +534,22 @@ func _gone(who: String, smoke := true) -> void:
 
 
 func _act(who: String, anim: StringName) -> void:
+	var actor := _cast.get(who) as Node2D
 	var spr := _sprite(who)
-	if spr == null:
+	if actor == null or spr == null:
 		return
+	var relaxed := actor.get_meta(&"relaxed_sheet", null) as SpriteSheet
+	var base := actor.get_meta(&"base_sheet", null) as SpriteSheet
+	var target: SpriteSheet = null
+	if relaxed and relaxed.frames.has_animation(anim):
+		target = relaxed
+	elif base and base.frames.has_animation(anim):
+		target = base
+	if target and spr.sprite_frames != target.frames:
+		var flipped := spr.scale.x < 0.0
+		target.apply_to(spr)
+		spr.scale.x = -1.0 if flipped else 1.0
+		actor.scale = Vector2.ONE * target.scale
 	if not spr.sprite_frames.has_animation(anim):
 		anim = &"idle" if spr.sprite_frames.has_animation(&"idle") else StringName(spr.sprite_frames.get_animation_names()[0])
 	spr.speed_scale = 1.0
@@ -545,14 +564,17 @@ func _face(who: String, left: bool) -> void:
 
 
 ## Called with a name when that person starts a line, and with "" at the end.
-## Anyone on stage with a talk animation uses it while they speak.
+## Anyone on stage with a standing talk animation (or talk) uses it while they speak.
 func _speaking(who: String) -> void:
 	for other: String in _cast:
 		var spr := _sprite(other)
-		if spr and spr.sprite_frames.has_animation(&"talk"):
+		if spr == null:
+			continue
+		var talk := &"talk_stand" if spr.sprite_frames.has_animation(&"talk_stand") else &"talk"
+		if spr.sprite_frames.has_animation(talk):
 			if other == who and spr.animation == &"idle":
-				spr.play(&"talk")
-			elif other != who and spr.animation == &"talk":
+				spr.play(talk)
+			elif other != who and spr.animation == talk:
 				spr.play(&"idle")
 
 

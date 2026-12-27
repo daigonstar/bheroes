@@ -197,9 +197,14 @@ you stop talking: Lantern points at the map. **Walks** lets someone with a
 `walk` row stroll that many pixels either way when `walk` comes up in their
 routine, like the cat. **Strolls** is for someone with a place of their own: the
 first `walk` in their routine takes them that many pixels away (minus is left),
-the next one brings them home. Sakura goes to look at the jukebox and comes back
-to the sofa. Write `walk` in pairs, with what they do there in between. Tick
+the next one brings them home. Sakura goes to see what's on the map table and
+comes back to the sofa. Write `walk` in pairs, with what they do there in between. Tick
 **Follows** on their station either way, so you can talk to them wherever they are.
+
+The bunker walks for Sakura, Kuro and Lantern are the built `_01b_walk.png` sheets
+([art-pipeline.md](art-pipeline.md), "Walk cycles"). The painted ones
+(`kuro_hub_walk.png` and so on) sit beside them. To use a painted one, put its
+file name and row back in that person's `manifest.json` and pack again.
 
 When a cutscene starts, whoever is out walks home. In a cutscene, `@walk KURO 200 75`
 walks, and anything faster than 120 runs, if they have a hero sheet as **Stand In**.

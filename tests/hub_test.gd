@@ -292,7 +292,7 @@ func _run() -> void:
 	hub.equip_menu.close()
 	await frames(5)
 	# --- Lantern --------------------------------------------------------------
-	await stand_at(Vector2(1144, 0))
+	await stand_at(station("Lantern").position)
 	check(hub.station == station("Lantern"), "you can talk to Lantern")
 	await press(&"move_up")
 	var lantern: HubNpc = hub.get_node("People/Lantern")
