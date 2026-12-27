@@ -5,16 +5,13 @@ extends Node
 ## its health bar shows and its song plays. If the party falls it's back at full
 ## health. The arena still decides when it's won.
 ##
-## Give it a Contract and the boss only turns up once that Courier Board contract
-## has been taken. Until then the arena is an ordinary ambush with whoever else
-## is in it.
+## A boss that a Courier Board contract is about (the contract needs its Mark Id)
+## only turns up once that contract has been taken. Until then the arena is an
+## ordinary ambush with whoever else is in it.
 
 const BOSS_BAR := preload("res://scripts/ui/boss_bar.gd")
 
 @export var boss: NodePath
-## The id of the Courier Board contract this boss belongs to (data/quests/).
-## Empty: the boss is always there.
-@export var contract: StringName = &""
 ## A mark left when the boss is beaten, for the contract's step. Keep it apart
 ## from the arena's own mark, which is also left while the boss isn't there.
 @export var mark_id: StringName = &""
@@ -52,7 +49,7 @@ func _ready() -> void:
 	if body == null or arena == null:
 		push_warning("%s: needs an AmbushArena above it and a boss to point at." % name)
 		return
-	if contract != &"" and not Party.quest_taken(contract):
+	if not Party.objective_open(mark_id):
 		# Taken out before the arena counts who's inside. Contracts are taken in the
 		# bunker, so the boss is here the next time the ward loads.
 		body.get_parent().remove_child(body)

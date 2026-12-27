@@ -82,6 +82,26 @@ hero can open. Every ward has some: see [hero-secrets.md](hero-secrets.md).
    giver does nothing until every step is done.
 5. Play the stage. The quest shows in the pause menu under **Side quests**.
 
+## Courier Board contracts
+
+A contract is a quest with **Board** ticked. Nothing it counts can be met or done
+until somebody has asked for it: either the contract has been taken, or a side
+quest that needs the same mark has. You don't set this up; the game works it out
+from the marks in the contract's steps (`Party.objective_open()`).
+
+| Node | Until it's asked for |
+|---|---|
+| `AmbushArena`, `QuestFight` | its enemies aren't in the ward and no walls close. They fade in when a side quest opens it on the spot |
+| `AmbushBoss` | the boss isn't there |
+| `QuestSwitch` | no prompt, and it does nothing |
+
+Two extras: list a prize behind an arena in its **Also Held**, so it can't be
+picked up early, and set **About Job** on a `StoryBeat` that talks about the fight.
+
+Other nodes that leave marks (`QuestLamp`, `QuestPlace`, pickups) don't wait yet, so
+don't use them for a contract. `contracts_test` checks every contract, and fails if
+you do.
+
 ## Add a collectable
 
 1. Create a `CollectableData` in `data/collectables/`, named after its id.

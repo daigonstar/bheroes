@@ -29,8 +29,8 @@ drains come out there. Keep signs and dialogue in line with that.
 
 | Way | One end | The other end | Opens when |
 |---|---|---|---|
-| Line 3 | Interchange | the Line 3 siding, Cinder-Ward | the power is on at the siding (`line3_power`) |
-| Line 7 | High Platform | the monorail platform, Oath Hall, Ward-7 | the power is on there (`line7_power`) |
+| Line 3 | Interchange | the Line 3 siding, Cinder-Ward | the power is on at the siding (`line3_power`), which waits for the contract Open Lines |
+| Line 7 | High Platform | the monorail platform, Oath Hall, Ward-7 | the power is on there (`line7_power`), which waits for the contract Open Lines |
 | Truck road | intake bay, city centre | Harbour Gate, Dock 19 | Dock 19 is cleared |
 | Over the roofs | Kiln Heights roof, Cinder-Ward | the first roof, Ward-7 | Cinder-Ward is cleared |
 | Freight gate | Freight Canyon, Ward-7 | Harbour Gate, Dock 19 | the weld is cut on the harbour side (`dock19_freight_gate`) |

@@ -112,7 +112,7 @@ func check_stage(mission: MissionData) -> void:
 	for boss: AmbushBoss in level.find_children("*", "AmbushBoss", true, false):
 		for quest: QuestData in Party.quests.values():
 			if quest.board and quest.steps.any(func(s: QuestStep) -> bool: return s.needs.has(boss.mark_id) or s.needs.has((boss.get_parent() as AmbushArena).mark_id)):
-				check(boss.contract == quest.id and boss.body == null, "%s stays away until \"%s\" is taken" % [boss.title, quest.title])
+				check(boss.body == null, "%s stays away until \"%s\" is taken" % [boss.title, quest.title])
 	var givers := {}
 	for giver: QuestGiver in get_tree().get_nodes_in_group(&"quest_giver"):
 		givers[giver.quest_id] = giver
