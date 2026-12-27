@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Restore Line 3 power in Cinder-Ward"
+needs = Array[StringName]([&"line3_power"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Restore Line 7 power in Ward-7"
+needs = Array[StringName]([&"line7_power"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Power up Line 4 in the Flooded Metro"
+needs = Array[StringName]([&"metro_line_4_powered"])
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2")
+text = "Light the Harbour Light at Dock 19"
+needs = Array[StringName]([&"dock19_great_light"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_heavy_iron"
+title = "Contract: Open Lines"
+ward = &""
+giver = "the Courier"
+place = "Four Outer Wards"
+summary = "Every runner route across the outer wards depends on four old beacons: Line 3 in Cinder-Ward, Line 7 in Ward-7, Line 4 in the Metro, and the Harbour Light at Dock 19."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+reward_credits = 750
+reward_xp = 550
+ending = "All four outer lines are lit and humming. The Courier called it the biggest run of the year."
+board = true
+unlock_after = Array[StringName]([&"board_metro_and_drydock", &"city_centre"])

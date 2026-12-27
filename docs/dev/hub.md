@@ -77,7 +77,7 @@ newer chapters come first. To add one, give it an **Id** of its own.
 
 Click a node under `Stations` and look at the inspector.
 
-- **Action**: Talk, Shop, Map, Rest or Travel (go to another scene).
+- **Action**: Talk, Shop, Map, Rest, Travel, Save, Jukebox or Soak.
 - **Prompt**: the word next to "UP".
 - **Lines**: one entry per page of talk. `Sakura: Hello` puts her name on the box.
 - **Size**: how close the hero has to be.
@@ -179,8 +179,22 @@ The face, and the lab where gear gets upgraded, are kept for Episode 7.
 
 ## The shop
 
-It sells every healing item in `data/consumables/` at that item's **Price**.
-Credits come from enemies. Weapons and armour aren't sold yet.
+Subaru sells every healing item in `data/consumables/` at that item's **Price**,
+three **Hot Noodle Specials** (one active at a time, giving a stat boost until
+the next mission is cleared), and ward-unlocked gear from `data/items/` (any
+`EquipmentData` with **Shop Price** > 0 once **Shop After** has been reached).
+Credits come from enemies.
+
+## The jukebox, bunks and soak tub
+
+- **Jukebox**: plays the bunker theme, title theme, and ward/boss tracks from
+  `assets/music/` unlocked as each ward is cleared. A chosen track stays on
+  across hub rooms until you pick **Bunker (Default)** or leave.
+- **Bunks**: heals the crew and re-rolls drop-in visitors (such as Ignis, once
+  unlocked after Dock 19).
+- **Soak tub**: shows the sign-up sheet, heals the crew, and adds a light
+  defence and speed bonus until the next mission finishes (stacks with Subaru's
+  noodle specials).
 
 ## Add a person
 

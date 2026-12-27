@@ -407,7 +407,7 @@ needs = Array[StringName]([&"dock19_kettle_asked"])
 prompt = "RUY"
 style = "none"
 not_yet = PackedStringArray("RUY: Can't stop! Can't talk! If this pump stops she floods and Sefa kills me! How are you? No, don't tell me!")
-lines = PackedStringArray("RUY: Marek's soup? Put it down there. Closer. No, closer, I've only got the one foot free! Is it the fish? Don't tell me! It's the fish!")
+lines = PackedStringArray("RUY: Marek's soup? Put it there. Closer, I've only got the one foot free! Is it the fish? Don't tell me! It's the fish!")
 
 [node name="Ship" type="Node2D" parent="Stage/Story"]
 position = Vector2(120, -620)

@@ -186,14 +186,19 @@ func _run() -> void:
 		if hub.panel.rows.is_empty():
 			await frames(10)
 			await press(&"ui_accept")
-	check(hub.panel.rows.size() == Party.consumables.size(), "the shop lists every healing item")
+	check(hub.panel.rows.size() == Party.consumables.size(),
+		"the shop opens on the Items tab with all consumables")
+	check(hub._shop_rows(1).size() == Party.MEAL_ORDER.size(),
+		"the Noodles tab lists all noodle specials")
+	check(hub._shop_rows(2).size() == Party.shop_gear().size(),
+		"the Gear tab lists unlocked bunker gear")
 	await frames(12)
 	var before := Party.supplies.duplicate()
 	await press(&"ui_accept")
 	check(Party.credits < 1000 and Party.supplies != before, "buying takes credits and gives the item")
 	Party.credits = 0
 	await press(&"ui_down")
-	hub.panel.pick("Noodles and sundries", hub._shop_rows)
+	hub.open_shop()
 	await frames(12)
 	check(hub.panel.rows.all(func(r: Dictionary) -> bool: return not r["enabled"]), "nothing is for sale without credits")
 	await press(&"ui_cancel")

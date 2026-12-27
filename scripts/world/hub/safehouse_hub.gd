@@ -175,6 +175,14 @@ func use(s: HubStation) -> void:
 			travel(s.scene)
 		HubStation.Action.SAVE:
 			save_game()
+		HubStation.Action.JUKEBOX:
+			open_jukebox()
+		HubStation.Action.SOAK:
+			_say_then(s.words(), soak)
+		HubStation.Action.BOARD:
+			open_board()
+		HubStation.Action.COURIER:
+			open_courier(s)
 
 
 ## Where a save made in here puts the player back.
@@ -241,23 +249,133 @@ func _say_then(lines: PackedStringArray, then: Callable) -> void:
 
 func open_shop() -> void:
 	_open_panel()
-	panel.pick("Noodles and sundries", _shop_rows)
+	panel.pick("Noodles and sundries", _shop_rows, true, ["ITEMS", "NOODLES", "GEAR"])
 
 
-func _shop_rows() -> Array[Dictionary]:
+func _shop_rows(tab := 0) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var ids := Party.consumables.keys()
-	ids.sort_custom(func(a: StringName, b: StringName) -> bool:
-		return Party.get_consumable(a).price < Party.get_consumable(b).price)
-	for id: StringName in ids:
-		var item := Party.get_consumable(id)
-		var full := Party.count_of(id) >= item.max_stack
-		var poor := Party.credits < item.price
-		out.append({"text": "%s  x%d" % [item.display_name, Party.count_of(id)], "note": item.effect_line(),
-			"right": "FULL" if full else "%d cr" % item.price, "icon": id, "enabled": not full and not poor,
-			"why": "You can't carry any more." if full else "Not enough credits. You have %d." % Party.credits,
-			"action": buy.bind(id)})
+	if tab == 0:
+		var ids := Party.consumables.keys()
+		ids.sort_custom(func(a: StringName, b: StringName) -> bool:
+			return Party.get_consumable(a).price < Party.get_consumable(b).price)
+		for id: StringName in ids:
+			var item := Party.get_consumable(id)
+			var full := Party.count_of(id) >= item.max_stack
+			var poor := Party.credits < item.price
+			out.append({"text": "%s  x%d" % [item.display_name, Party.count_of(id)], "note": item.effect_line(),
+				"right": "FULL" if full else "%d cr" % item.price, "icon": id, "enabled": not full and not poor,
+				"why": "You can't carry any more." if full else "Not enough credits. You have %d." % Party.credits,
+				"action": buy.bind(id)})
+	elif tab == 1:
+		for meal_id: StringName in Party.MEAL_ORDER:
+			var meal: Dictionary = Party.MEALS[meal_id]
+			var price: int = meal["price"]
+			var active := Party.meal_buff == meal_id
+			var poor := Party.credits < price
+			out.append({"text": meal["name"], "note": meal["note"],
+				"right": "ACTIVE" if active else "%d cr" % price, "enabled": not active and not poor,
+				"why": "Already had a bowl of that." if active else "Not enough credits. You have %d." % Party.credits,
+				"action": buy_meal.bind(meal_id)})
+	else:
+		for gear: EquipmentData in Party.shop_gear():
+			var have := Party.owned.has(gear.id)
+			var poor := Party.credits < gear.shop_price
+			out.append({"text": gear.display_name, "note": gear.stat_line(),
+				"right": "OWNED" if have else "%d cr" % gear.shop_price, "enabled": not have and not poor,
+				"why": "Already in your kit." if have else "Not enough credits. You have %d." % Party.credits,
+				"action": buy_equipment.bind(gear.id)})
 	return out
+
+
+# ------------------------------------------------------------------ courier board
+
+func open_board() -> void:
+	_open_panel()
+	panel.pick("Courier board", _board_rows, false, ["CONTRACTS", "READY TO TURN IN"])
+
+
+func _board_rows(tab := 0) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if tab == 0:
+		for q: QuestData in Party.board_quests():
+			var done := Party.quests_done.has(q.id)
+			var active := Party.quests_active.has(q.id)
+			var ready := active and Party.quest_ready(q.id)
+			var tag := "DONE" if done else ("READY" if ready else ("ACTIVE" if active else "NEW"))
+			out.append({
+				"text": q.title,
+				"note": "Reward: %s" % q.reward_text(),
+				"right": tag,
+				"enabled": not done,
+				"why": "Contract already completed and paid out.",
+				"action": _inspect_contract.bind(q),
+			})
+	else:
+		for q: QuestData in Party.ready_to_turn_in():
+			out.append({
+				"text": q.title,
+				"note": "%s  ·  Reward: %s" % [q.place if q.place != "" else "Multi-ward", q.reward_text()],
+				"right": "TURN IN",
+				"action": _confirm_turn_in.bind(q, open_board),
+			})
+	return out
+
+
+func _inspect_contract(q: QuestData) -> void:
+	var body := "%s\nReward: %s" % [q.summary, q.reward_text()]
+	if Party.quests_active.has(q.id):
+		if Party.quest_ready(q.id):
+			_confirm_turn_in(q, open_board)
+		else:
+			panel.talk(HubPanel.split_pages(body + " Track progress on the Quests page, then turn it in to the Courier."), open_board, q.title)
+		return
+	panel.confirm(q.title, body, "Yes — take this contract", "No — leave it on the board",
+		func() -> void:
+			Party.start_quest(q.id)
+			Sfx.play(&"pickup")
+			Saves.request()
+			open_board()
+			panel.notice("Pinned '%s'. Report to the Courier when done." % q.title),
+		open_board)
+
+
+func open_courier(s: HubStation) -> void:
+	var ready := Party.ready_to_turn_in()
+	if ready.is_empty():
+		_talk_at(s)
+		return
+	_open_panel()
+	panel.pick("Courier — Turn in quests", func() -> Array[Dictionary]:
+		var out: Array[Dictionary] = []
+		for q: QuestData in Party.ready_to_turn_in():
+			out.append({
+				"text": q.title,
+				"note": "Reward: %s" % q.reward_text(),
+				"right": "READY",
+				"action": _confirm_turn_in.bind(q, open_courier.bind(s)),
+			})
+		out.append({
+			"text": "Just chat",
+			"note": "Hear the latest from the streets.",
+			"right": "",
+			"action": _talk_at.bind(s),
+		})
+		return out, false)
+
+
+func _confirm_turn_in(q: QuestData, on_back: Callable) -> void:
+	var body := "%s\nReward: %s" % [q.summary, q.reward_text()]
+	panel.confirm("Turn in: " + q.title, body, "Yes — turn it in", "No — keep it for now",
+		func() -> void:
+			if Party.finish_quest(q.id):
+				Sfx.play(&"pickup")
+				Saves.request()
+				var payout := q.reward_text()
+				panel.talk(["Courier: Right, so — '%s' is stamped, logged, and squared away! Here's your cut: %s." % [q.title, payout]],
+					Callable(), "Courier")
+			else:
+				on_back.call(),
+		on_back)
 
 
 func buy(id: StringName) -> void:

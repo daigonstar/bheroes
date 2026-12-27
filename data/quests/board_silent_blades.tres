@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear the upper-floor hostiles in City Centre's Silver Arcade"
+needs = Array[StringName]([&"centre_arcade_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Disable the signal mast on the High Platform (City Centre)"
+needs = Array[StringName]([&"centre_mast_1"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Disable the signal mast in the Buried River (City Centre)"
+needs = Array[StringName]([&"centre_mast_3"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_silent_blades"
+title = "Contract: Arcade & Masts"
+ward = &""
+giver = "the Courier"
+place = "City Centre"
+summary = "Archon security has fortified the upper Silver Arcade and kept two jammer masts live on the High Platform and Buried River. Sweep the arcade and kill both masts."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_credits = 550
+reward_xp = 400
+ending = "The arcade is clear and the jammers are dead. The Courier slid the envelope across the counter with a grin."
+board = true
+unlock_after = Array[StringName]([&"board_gate_and_oath", &"city_centre"])

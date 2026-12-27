@@ -28,6 +28,11 @@ enum Slot { WEAPON, BODY, HEAD, ACCESSORY }
 @export_group("Effects")
 ## Fraction of damage dealt returned as HP.
 @export_range(0.0, 1.0) var lifesteal := 0.0
+@export_group("Shop")
+## Credits to buy at Subaru's shop. 0: not sold.
+@export var shop_price := 0
+## Point in the story when Subaru starts stocking it. Empty: from the start.
+@export var shop_after: StringName = &""
 
 
 func stat_line() -> String:

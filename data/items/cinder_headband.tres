@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cinder_headband"
+display_name = "Soot-Dyed Headband"
+description = "Coarse cotton knotted tight. Keeps sweat and ash out of your eyes in a long fight."
+slot = 2
+icon_color = Color(0.86, 0.44, 0.3, 1)
+attack = 2
+speed_mult = 1.04
+shop_price = 180
+shop_after = &"ward7"

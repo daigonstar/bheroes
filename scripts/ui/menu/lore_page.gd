@@ -48,7 +48,8 @@ func _draw() -> void:
 	var page := Rect2(at.x + LIST_W + 14, at.y, AREA.size.x - LIST_W - 14, AREA.size.y)
 	box(page)
 	var x := page.position.x + 12
-	text(Vector2(x, at.y + 18), entry.title, entry.accent.lightened(0.25))
-	text(Vector2(x, at.y + 32), "%s  -  %s" % [entry.category.to_upper(), entry.location], DIM)
-	draw_rect(Rect2(x, at.y + 40, page.size.x - 24, 1), LINE)
-	paragraph(entry.body, Vector2(x, at.y + 58), page.size.x - 24)
+	var w := page.size.x - 24
+	text(Vector2(x, at.y + 18), entry.title, entry.accent.lightened(0.25), w)
+	text(Vector2(x, at.y + 32), "%s  -  %s" % [entry.category.to_upper(), entry.location], DIM, w)
+	draw_rect(Rect2(x, at.y + 40, w, 1), LINE)
+	paragraph(entry.body, Vector2(x, at.y + 58), w)

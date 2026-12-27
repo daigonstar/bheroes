@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"metro_gaiters"
+display_name = "Line-Crew Gaiters"
+description = "Waterproofed canvas gaiters traded up from the metro crews. Good footing on wet stone."
+slot = 3
+icon_color = Color(0.45, 0.72, 0.78, 1)
+defense = 3
+speed_mult = 1.06
+shop_price = 260
+shop_after = &"flooded_metro"

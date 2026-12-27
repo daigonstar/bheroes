@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear the Glass Choir out of the Flooded Metro Pump Rooms"
+needs = Array[StringName]([&"metro_pump_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Clear the Syndicate hold in Dock 19's Drydock"
+needs = Array[StringName]([&"dock19_drydock_clear"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Secure the Quarantine Sheds at Dock 19"
+needs = Array[StringName]([&"dock19_sheds_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_metro_and_drydock"
+title = "Contract: Deep Water Clearance"
+ward = &""
+giver = "the Courier"
+place = "Flooded Metro & Dock 19"
+summary = "Runners can't cross between the lower lines and the harbour while the Choir holds the Metro pumps and Syndicate muscle sits on Dock 19's Drydock and Sheds."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_credits = 420
+reward_xp = 300
+ending = "The lower tunnel and harbour routes are back in runner hands. The Courier hasn't stopped grinning."
+board = true
+unlock_after = Array[StringName]([&"flooded_metro", &"dock19"])
