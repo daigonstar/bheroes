@@ -35,7 +35,7 @@ mark, don't rename it ([saving.md](saving.md)).
 | Count to Nine | Miss Imai, Market Row | the drawings in Market Row and her register in the Line 3 siding | credits and XP |
 | The Name Board | the board in the old dojo | six cedar name tags | Cedar Tag |
 | Six O'Clock | Mags, the Cinder Stack | three valves, then the whistle at the top | Stoker's Gloves |
-| Bottle Post | Wick, the Downworks | four bottles on the way down, then the fight in the sump | Harbour Glass |
+| Bottle Post | Wick, the Downworks | four bottles on the way down, then the fight in the sump (two drones; the Dredger joins them once its contract is taken) | Harbour Glass |
 | The Last Round | Mr. Lund, Kiln Heights | his bag, then letters to doors 12, 23 and 31 | Postman's Strap |
 | Mind the Tomatoes | Nadia, the roof of Kiln Heights | clear the patrol off the roof | credits and XP |
 
@@ -81,6 +81,26 @@ hero can open. Every ward has some: see [hero-secrets.md](hero-secrets.md).
    Only** is for a quest that starts in one place and ends in another: that
    giver does nothing until every step is done.
 5. Play the stage. The quest shows in the pause menu under **Side quests**.
+
+## Courier Board contracts
+
+A contract is a quest with **Board** ticked. Nothing it counts can be met or done
+until somebody has asked for it: either the contract has been taken, or a side
+quest that needs the same mark has. You don't set this up; the game works it out
+from the marks in the contract's steps (`Party.objective_open()`).
+
+| Node | Until it's asked for |
+|---|---|
+| `AmbushArena`, `QuestFight` | its enemies aren't in the ward and no walls close. They fade in when a side quest opens it on the spot |
+| `AmbushBoss` | the boss isn't there |
+| `QuestSwitch` | no prompt, and it does nothing |
+
+Two extras: list a prize behind an arena in its **Also Held**, so it can't be
+picked up early, and set **About Job** on a `StoryBeat` that talks about the fight.
+
+Other nodes that leave marks (`QuestLamp`, `QuestPlace`, pickups) don't wait yet, so
+don't use them for a contract. `contracts_test` checks every contract, and fails if
+you do.
 
 ## Add a collectable
 

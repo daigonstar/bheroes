@@ -1087,6 +1087,26 @@ func start_quest(quest_id: StringName) -> bool:
 	return true
 
 
+## Has this quest been taken on, finished or not?
+func quest_taken(quest_id: StringName) -> bool:
+	return quests_active.has(quest_id) or quests_done.has(quest_id)
+
+
+## Can this job be done yet? Anything a Courier Board contract counts waits until
+## somebody has asked for it: the contract has been taken, or a side quest that
+## needs the same mark. Everything else, and what's done already, is always open.
+func objective_open(id: StringName) -> bool:
+	if id == &"" or has_mark(id):
+		return true
+	var on_the_board := false
+	for quest: QuestData in quests.values():
+		if quest.steps.any(func(s: QuestStep) -> bool: return s.needs.has(id)):
+			if quest_taken(quest.id):
+				return true
+			on_the_board = on_the_board or quest.board
+	return not on_the_board
+
+
 ## How many of a step's marks the party has: (done, needed).
 func step_progress(step: QuestStep) -> Vector2i:
 	return Vector2i(step.needs.filter(has_mark).size(), step.needs.size())

@@ -3,7 +3,8 @@ class_name QuestSwitch
 extends Interactable
 ## Something in the world to use once with Up, for a side quest step: a steam
 ## valve to turn, a letterbox to post through, a whistle to pull. Leaves its
-## mark, and can wait until other marks have been left first.
+## mark, and can wait until other marks have been left first. One that a Courier
+## Board contract counts does nothing until it has been asked for.
 
 @export var mark_id: StringName = &""
 ## Marks the party needs before this does anything.
@@ -33,10 +34,12 @@ func used() -> bool:
 
 
 func usable() -> bool:
-	return not used()
+	return not used() and Party.objective_open(mark_id)
 
 
 func _use() -> void:
+	if not Party.objective_open(mark_id):
+		return
 	StoryCaption.hush(get_tree(), true)
 	if not needs.all(Party.has_mark):
 		Sfx.play(&"ui_back")

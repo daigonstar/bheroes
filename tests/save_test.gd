@@ -175,6 +175,14 @@ func check_files() -> void:
 	Saves.load_game(2)
 	check(Party.equipped(&"sakura", &"body").id == &"ward_coat" and Party.material_count(&"boss_core") == 2, "and it stays that way after saving again")
 
+	print("The Dredger from before it waited for its contract")
+	write(2, JSON.stringify({"version": 2, "party": {"keepsakes": ["sump_clear"]}}))
+	Saves.load_game(2)
+	check(Party.has_mark(&"dredger_beaten"), "an old save that beat it keeps that")
+	write(2, JSON.stringify({"version": Saves.VERSION, "party": {"keepsakes": ["sump_clear"]}}))
+	Saves.load_game(2)
+	check(not Party.has_mark(&"dredger_beaten"), "a new save with only the drones beaten doesn't")
+
 	print("Old saves")
 	for file in DirAccess.get_files_at(OLD_SAVES):
 		write(3, FileAccess.get_file_as_string(OLD_SAVES.path_join(file)))

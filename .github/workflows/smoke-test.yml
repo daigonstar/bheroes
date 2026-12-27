@@ -39,6 +39,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/good_morning_test.tscn
       - name: Run connections test
         run: timeout 300 ./godot --headless --path . res://tests/connections_test.tscn
+      - name: Contracts test (nothing on the Courier Board can be done before it's asked for)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/contracts_test.tscn
       - name: Run title screen test
         run: timeout 300 ./godot --headless --path . res://tests/title_screen_test.tscn
       - name: Run moveset test

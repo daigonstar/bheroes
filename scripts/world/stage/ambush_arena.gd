@@ -6,6 +6,9 @@ extends Node2D
 ## and right edges and the camera clamps to the arena until every captured
 ## enemy inside is defeated. If the party wipes mid-ambush, the barriers open
 ## again so the hero can walk back in from the checkpoint.
+##
+## If a Courier Board contract counts its mark, the arena stays empty and open
+## until the job has been asked for (Party.objective_open).
 
 signal started
 signal cleared
@@ -13,6 +16,9 @@ signal reset
 
 ## A mark to leave when the fight is won, for a side quest step (optional).
 @export var mark_id: StringName = &""
+## Other things that wait with the enemies while the job isn't open, such as the
+## prize behind them.
+@export var also_held: Array[NodePath] = []
 @export var width := 560.0:
 	set(v):
 		width = maxf(v, 64.0)
@@ -36,6 +42,7 @@ var _walls: Array[StaticBody2D] = []
 var _locked := false
 var _cleared := false
 var _await_reentry := false
+var _hold: ObjectiveHold  # while the job hasn't been asked for
 var _saved_limits := Vector2i.ZERO
 var _t := 0.0
 
@@ -63,6 +70,8 @@ func setup(p_hero: HeroController, p_camera: Camera2D, wave: Array = []) -> void
 			if node is Enemy and node.global_position.x >= left and node.global_position.x <= right \
 					and absf(node.global_position.y - global_position.y) < REACH_Y:
 				_enemies.append(node as Enemy)
+	if not is_instance_valid(_hold):
+		_hold = ObjectiveHold.place(self, mark_id, _enemies + also_held.map(get_node))
 	if hero and not hero.died.is_connected(_on_hero_died):
 		hero.died.connect(_on_hero_died)
 
@@ -80,7 +89,7 @@ func trigger_x() -> float:
 
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint() or _cleared or hero == null:
+	if Engine.is_editor_hint() or _cleared or hero == null or is_instance_valid(_hold):
 		return
 	_t += delta
 	if not _locked:

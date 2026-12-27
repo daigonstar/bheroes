@@ -142,8 +142,37 @@ func beat(enemy: Enemy) -> void:
 		await frames(1)
 
 
-func _run() -> void:
+## Without the contract the Dredger isn't there, but Wick's quest still works.
+func _before_the_contract() -> void:
 	Party.reset()
+	level = load("res://scenes/levels/cinder_ward.tscn").instantiate()
+	add_child(level)
+	await frames(3)
+	hero = level.hero
+	hero.input = input
+	side = level.get_node("Heights")
+	for enemy in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		enemy.process_mode = Node.PROCESS_MODE_DISABLED
+	var arena: AmbushArena = side.get_node("Stage/Ambushes/SumpAmbush")
+	check(get_tree().get_nodes_in_group(&"cinder_enemy").all(func(e: Node) -> bool: return not e is Dredger), "no contract, no Dredger")
+	check(arena._enemies.size() == 2, "only the two drones wait in the sump (%d)" % arena._enemies.size())
+	await put(1510, 14100)
+	check(not side.get_node("Stage/Story/SumpBeat").done, "nobody talks about something big down there")
+	await put(700, 14100)
+	check(arena.is_locked() and not arena.get_node("Boss").bar.visible, "the drones' fight starts without a boss bar")
+	for enemy in arena._enemies:
+		await beat(enemy)
+	await frames(10)
+	check(arena.is_cleared() and Party.has_mark(&"sump_clear"), "beating the drones clears the sump for Wick")
+	check(not Party.has_mark(&"dredger_beaten"), "...but doesn't count for the contract")
+	level.queue_free()
+	await frames(3)
+
+
+func _run() -> void:
+	await _before_the_contract()
+	Party.reset()
+	Party.start_quest(&"board_sump_dredger")
 	level = load("res://scenes/levels/cinder_ward.tscn").instantiate()
 	add_child(level)
 	await frames(3)
@@ -200,6 +229,7 @@ func _run() -> void:
 		await beat(enemy)
 	await frames(10)
 	check(arena.is_cleared() and Party.has_mark(&"sump_clear"), "beating the Dredger clears the sump")
+	check(Party.has_mark(&"dredger_beaten"), "...and counts for the contract")
 
 	# Quests.
 	await put(1000, 9284)

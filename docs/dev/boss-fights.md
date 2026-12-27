@@ -16,6 +16,16 @@ lead the player up to it.
 | Signs along the way | `scripts/world/stage/boss_omen.gd`, `scenes/bosses/omens_<ward>.tscn` | the build-up |
 | A boss inside an ambush | `scripts/world/stage/ambush_boss.gd` | the Dredger |
 
+### A boss for a Courier Board contract
+
+A contract's boss isn't there before the contract is taken. Give the `AmbushBoss`
+a **Mark Id** of its own (the Dredger's is `dredger_beaten`) and let the
+contract's step need that mark; the lock follows from that. Until then the arena is
+an ordinary ambush with its other enemies. Keep at least one in it if a side quest
+needs the arena's own mark: Wick's Bottle Post only needs `sump_clear`, which the
+two drones give too. How the lock works for everything else on the board:
+[side-quests.md](side-quests.md#courier-board-contracts).
+
 ## The rules every boss follows
 
 - **Openings.** Hits do more while a boss recovers from a move, and more again while it reels. The
