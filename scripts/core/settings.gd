@@ -9,6 +9,9 @@ signal changed
 const PATH := "user://settings.cfg"
 const BUSES: Array[StringName] = [&"Music", &"SFX"]
 const STEPS := 10
+## Browsers skip the SFX bus's compressor and limiter, so loud moments would
+## crackle. Turning the sounds down there leaves room for several at once.
+const WEB_SFX_DB := -7.0
 
 var fullscreen := false
 var music_volume := 8  ## 0..STEPS
@@ -107,4 +110,5 @@ func _set_bus(bus: StringName, steps: int) -> void:
 	if i == -1:
 		return
 	AudioServer.set_bus_mute(i, steps <= 0)
-	AudioServer.set_bus_volume_db(i, linear_to_db(float(steps) / STEPS))
+	var quieter := WEB_SFX_DB if bus == &"SFX" and OS.has_feature("web") else 0.0
+	AudioServer.set_bus_volume_db(i, linear_to_db(float(steps) / STEPS) + quieter)
