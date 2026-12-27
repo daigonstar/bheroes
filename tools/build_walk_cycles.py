@@ -46,7 +46,7 @@ TOES_UP = 14  # degrees, as the heel lands
 
 # While the foot is in the air: (moment, how far through the step, height, heel up).
 # Steps are in strides from the middle, heights in leg lengths.
-SWING = [(0.68, -0.40, 0.13, 46), (0.80, 0.08, 0.09, 14), (0.92, 0.46, 0.05, -12)]
+SWING = [(0.68, -0.40, 0.13, 46), (0.80, 0.08, 0.07, 14), (0.92, 0.46, 0.03, -12)]
 
 
 def turned(point, degrees):
@@ -206,7 +206,10 @@ def cut(art, rig):
             hidden |= shape(hole)
         hidden &= limb
         if hidden.any():
-            body = grow_into(body, hidden, solid & ~widen(limb, 2))
+            # Not from the arm's own outline, so the fill starts a little way off.
+            rim = widen(limb, 3) & solid & ~limb
+            filled = grow_into(body, hidden | rim, solid & ~limb & ~rim)
+            body[hidden] = filled[hidden]
             empty = widen(~solid | limb & ~hidden, 1)
             body[..., :3][hidden & empty] = body[..., :3][hidden & empty] * 0.35
         hem = hem & ~(limb & ~circle(shoulder, root, size) & ~hidden)
@@ -270,7 +273,7 @@ def shaded(piece, by):
 
 def load(name):
     rig = {"gait": "walk", "robe": False, "front": [], "glow": [], "back": [], "other_leg": None, "patch": [], "arm": None, "far_arm": None, "copy_arm": None, "drop": [],
-           "sway": 0, "stream": None, "thigh": None, "shank": 9, "lift": 1.0, "lean": 0.0, "arms": 9, "far_hip": 4,
+           "sway": 0, "stream": None, "thigh": None, "shank": 9, "lift": 1.0, "lean": 0.0, "arms": 9, "near_hip": 0, "far_hip": 4,
            "knee": (0, 0), **RIGS[name]}
     folder = os.path.join(ROOT, "art_source", rig["folder"])
     with open(os.path.join(folder, "manifest.json")) as fh:
@@ -345,15 +348,15 @@ def build(name, into_manifest=False):
             for piece in pieces:
                 over(cell, shaded(piece, by) if by < 1 else piece)
 
-        def arm(name, at, back, by):
+        def arm(name, at, back, by, rest=None):
             """Swing an arm from the shoulder: back is 1 when it's furthest behind, -1 in front."""
             _, shoulder, _, more = arm_of(rig, name)
-            turn = lean + more.get("rest", 0) + more.get("by", rig["arms"]) * back
+            turn = lean + (more.get("rest", 0) if rest is None else rest) + more.get("by", rig["arms"]) * back
             joint = on_body(at)
             pieces = [place(parts[name], shoulder, joint, turn)]
             if "elbow" in more:  # it bends as it comes forward
                 dx, dy = turned((more["elbow"][0] - shoulder[0], more["elbow"][1] - shoulder[1]), turn)
-                fold = more.get("fold", 0) - more.get("by", rig["arms"]) * 0.5 * (1 - back)
+                fold = more.get("fold", 0) - more.get("by", rig["arms"]) * 0.35 * (1 - back)
                 pieces.append(place(parts[name + "_lower"], more["elbow"], (joint[0] + dx, joint[1] + dy), turn + fold))
             for piece in pieces:
                 over(cell, shaded(piece, by) if by < 1 else piece)
@@ -363,9 +366,10 @@ def build(name, into_manifest=False):
         if "far_arm" in parts:
             arm("far_arm", rig["far_arm"][1], -swing, 1.0)
         elif rig["copy_arm"]:
-            arm("arm", rig["copy_arm"], -swing, 0.7)
+            at, rest = rig["copy_arm"]
+            arm("arm", at, -swing, 0.7, rest)
         leg(p + 0.5, rig["far_hip"], 0.7)
-        leg(p, 0, 1.0)
+        leg(p, rig["near_hip"], 1.0)
         over(cell, place(sway(parts["body"], rig, p), hip, on_body(hip), lean))
         if "arm" in parts:
             arm("arm", rig["arm"][1], swing, 1.0)

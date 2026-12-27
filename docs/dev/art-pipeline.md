@@ -150,6 +150,11 @@ body, `front` is anything that hangs in front of the legs (a baton, a shield), a
 a foot. `stride` is how far a planted foot travels; leave it out and it's worked
 out from the length of the leg.
 
+**If a walk looks odd**, check three things first. The legs should hang under the
+middle of the body: `near_hip` and `far_hip` move them left and right. The steps
+may be too long: lower `stride`. And on someone who half faces us, a hand must
+never cross the belly: keep `by` around 9 and use `rest` to turn the arm out.
+
 **Arms** swing against the legs. `arm` goes round the near arm and `far_arm` round
 the other, each with its shoulder. `by` is how many degrees it swings (small for
 someone carrying a bag or a baton), `elbow` and `wrist` let it bend as it comes
