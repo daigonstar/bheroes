@@ -5,7 +5,7 @@ extends Area2D
 ## does with Action, then fill in the matching fields. Drag it anywhere in the
 ## 2D view; Size is the area the hero has to stand in.
 
-enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE }
+enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER }
 
 @export var action := Action.TALK
 ## The word shown next to the Up prompt, e.g. "Talk".
@@ -79,9 +79,18 @@ func _process(delta: float) -> void:
 		var who := get_node_or_null(speaker) as Node2D
 		if who:
 			global_position.x = who.global_position.x
-	if not Engine.is_editor_hint() and (unread() or news()):
+	if not Engine.is_editor_hint() and (unread() or news() or has_alert()):
 		_t += delta
 		queue_redraw()
+
+
+func has_alert() -> bool:
+	if action == Action.COURIER:
+		return not Party.ready_to_turn_in().is_empty()
+	if action == Action.BOARD:
+		return Party.board_quests().any(func(q: QuestData) -> bool:
+			return not Party.quests_active.has(q.id) and not Party.quests_done.has(q.id))
+	return false
 
 
 func unread() -> bool:
@@ -162,7 +171,7 @@ func _draw() -> void:
 		var s := 2.0 + roundf(1.5 + 1.5 * sin(_t * 4.0))
 		draw_line(glint - Vector2(s, 0), glint + Vector2(s + 1, 0), Color(0.6, 0.95, 1.0, 0.9), 1.0)
 		draw_line(glint - Vector2(0, s), glint + Vector2(0, s + 1), Color(0.6, 0.95, 1.0, 0.9), 1.0)
-	if news() and not active:
+	if (news() or has_alert()) and not active:
 		var y := -prompt_height + 6.0 + roundf(sin(_t * 3.0))
 		draw_colored_polygon(PackedVector2Array([Vector2(-3, y), Vector2(0, y - 3), Vector2(3, y), Vector2(0, y + 3)]), Color(c, 0.95))
 	if not active:

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Break the Red Circuit hold in Ward-7's Oath Hall"
+needs = Array[StringName]([&"ward7_oath_broken"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Drive off the collectors in Ward-7 Tenement Row"
+needs = Array[StringName]([&"ward7_collectors"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Clear the remaining holdouts out of Ward-7 Block 9"
+needs = Array[StringName]([&"ward7_block9_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_gate_and_oath"
+title = "Contract: Red Circuit Sweep"
+ward = &""
+giver = "the Courier"
+place = "Ward-7"
+summary = "Red Circuit enforcers have locked down Oath Hall, Tenement Row and Block 9. Break their grip on all three so runners can move through Ward-7 again."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_credits = 320
+reward_xp = 220
+ending = "Ward-7's side streets can breathe again without paying a toll at every corner. The Courier paid out in full."
+board = true
+unlock_after = Array[StringName]([&"ward7"])

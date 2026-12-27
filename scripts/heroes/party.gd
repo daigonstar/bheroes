@@ -91,6 +91,18 @@ var quick_item: StringName = &""
 ## Money for the hub shop, earned from enemies.
 var credits := 0
 
+## Hot noodle specials sold at Subaru's: one active for the next mission.
+const MEALS := {
+	&"charred_miso": {"name": "Charred Miso Bowl", "price": 40, "max_hp": 15, "note": "Next run: +15 Max HP"},
+	&"pepper_broth": {"name": "Pepper Broth", "price": 50, "attack": 3, "note": "Next run: +3 ATK"},
+	&"iron_tonkotsu": {"name": "Iron Tonkotsu", "price": 50, "defense": 3, "note": "Next run: +3 DEF"},
+}
+const MEAL_ORDER: Array[StringName] = [&"charred_miso", &"pepper_broth", &"iron_tonkotsu"]
+## Active noodle special for the next mission, or empty.
+var meal_buff: StringName = &""
+## True after soaking in the washroom tub; lasts until the next mission ends.
+var soaked := false
+
 ## Crafting materials, shared by the crew. Every file in data/materials/ is
 ## known; salvage is how many of each you have.
 const MATERIALS_DIR := "res://data/materials"
@@ -188,6 +200,8 @@ func reset() -> void:
 		give(item_id, false)
 	supplies = STARTING_SUPPLIES.duplicate()
 	credits = 0
+	meal_buff = &""
+	soaked = false
 	salvage.clear()
 	lore_found.clear()
 	keepsakes.clear()
@@ -353,6 +367,18 @@ func clear_mission(scene_path: String) -> void:
 			reach(m.id)
 			add_material(BOSS_CORE)
 			mission_finished.emit(m.id)
+	clear_hub_buffs()
+
+
+## Clears temporary bunker buffs (noodle special and bath soak).
+func clear_hub_buffs() -> void:
+	if meal_buff == &"" and not soaked:
+		return
+	meal_buff = &""
+	soaked = false
+	for hero in roster:
+		set_hp(hero.id, get_hp(hero.id))
+	equipment_changed.emit()
 
 
 ## Whether the crew can go to this mission's ward yet, by the city map or by a
@@ -417,6 +443,8 @@ func save_state() -> Dictionary:
 		"supplies": supplies.duplicate(),
 		"quick_item": quick_item,
 		"credits": credits,
+		"meal_buff": meal_buff,
+		"soaked": soaked,
 		"salvage": salvage.duplicate(),
 		"lore_found": lore_found + _set_aside("lore_found"),
 		"keepsakes": keepsakes.duplicate(),
@@ -476,6 +504,9 @@ func load_state(data: Dictionary) -> void:
 		supplies.clear()
 		_load_numbers(data, "supplies", supplies)
 	credits = _whole(data.get("credits"), credits)
+	var saved_meal := StringName(str(data.get("meal_buff", "")))
+	meal_buff = saved_meal if MEALS.has(saved_meal) else &""
+	soaked = bool(data.get("soaked", false))
 	_load_numbers(data, "salvage", salvage)
 	if not data.has("salvage") and not cleared_missions.is_empty():  # from before there were materials
 		salvage[BOSS_CORE] = cleared_missions.size()
@@ -669,6 +700,50 @@ func buy(item_id: StringName) -> bool:
 	return true
 
 
+## Order a hot noodle special at Subaru's. Replaces any active bowl.
+func buy_meal(meal_id: StringName) -> bool:
+	if not MEALS.has(meal_id) or meal_buff == meal_id:
+		return false
+	var price: int = MEALS[meal_id]["price"]
+	if credits < price:
+		return false
+	credits -= price
+	meal_buff = meal_id
+	restore_hp()
+	equipment_changed.emit()
+	consumables_changed.emit()
+	return true
+
+
+## Buy a piece of gear from Subaru's shop. False if locked, owned or too dear.
+func buy_equipment(item_id: StringName) -> bool:
+	var item := get_item(item_id)
+	if item == null or item.shop_price <= 0 or not happened(item.shop_after) or owned.has(item_id) or credits < item.shop_price:
+		return false
+	credits -= item.shop_price
+	give(item_id)
+	consumables_changed.emit()
+	return true
+
+
+## Gear stocked at Subaru's by this point in the story, cheapest first.
+func shop_gear() -> Array[EquipmentData]:
+	var out: Array[EquipmentData] = []
+	for item: EquipmentData in items.values():
+		if item.shop_price > 0 and happened(item.shop_after):
+			out.append(item)
+	out.sort_custom(func(a: EquipmentData, b: EquipmentData) -> bool:
+		return a.shop_price < b.shop_price if a.shop_price != b.shop_price else String(a.id) < String(b.id))
+	return out
+
+
+## A hot soak in the washroom tub: heals everyone and adds a light morale buff.
+func soak() -> void:
+	soaked = true
+	restore_hp()
+	equipment_changed.emit()
+
+
 func add_credits(amount: int) -> void:
 	credits += maxi(amount, 0)
 	consumables_changed.emit()
@@ -851,6 +926,7 @@ func stats_for(hero_id: StringName) -> EquipStats:
 	stats.add(equipped(hero_id, &"weapon"))
 	for slot_key in GEAR_SLOTS:
 		stats.add(equipped(hero_id, slot_key))
+	_apply_hub_buffs(stats)
 	return stats
 
 
@@ -863,7 +939,19 @@ func stats_with(hero_id: StringName, slot_key: StringName, item: EquipmentData) 
 			stats.add(item)
 		elif worn != item:  # it can't be in two slots at once
 			stats.add(worn)
+	_apply_hub_buffs(stats)
 	return stats
+
+
+func _apply_hub_buffs(stats: EquipStats) -> void:
+	if MEALS.has(meal_buff):
+		var m: Dictionary = MEALS[meal_buff]
+		stats.attack += int(m.get("attack", 0))
+		stats.defense += int(m.get("defense", 0))
+		stats.max_hp += int(m.get("max_hp", 0))
+	if soaked:
+		stats.defense += 1
+		stats.speed_mult *= 1.05
 
 
 func _fits(item: EquipmentData, hero_id: StringName, slot_key: StringName) -> bool:
@@ -1032,6 +1120,31 @@ func finish_quest(quest_id: StringName) -> bool:
 	add_credits(quest.reward_credits)
 	gain_xp(quest.reward_xp)
 	return true
+
+
+## Contracts currently unlocked on the Courier Board (available, active, or done).
+func board_quests() -> Array[QuestData]:
+	var out: Array[QuestData] = []
+	for q: QuestData in quests.values():
+		if not q.board:
+			continue
+		if q.unlock_after.all(func(req: StringName) -> bool: return happened(req)):
+			out.append(q)
+	out.sort_custom(func(a: QuestData, b: QuestData) -> bool:
+		var ra := 2 if quests_done.has(a.id) else (0 if quest_ready(a.id) else 1)
+		var rb := 2 if quests_done.has(b.id) else (0 if quest_ready(b.id) else 1)
+		return ra < rb if ra != rb else String(a.id) < String(b.id))
+	return out
+
+
+## Active quests (both Courier Board contracts and ward-picked side quests) ready to turn in.
+func ready_to_turn_in() -> Array[QuestData]:
+	var out: Array[QuestData] = []
+	for id: StringName in quests_active:
+		var q := get_quest(id)
+		if q and quest_ready(id):
+			out.append(q)
+	return out
 
 
 ## Quests of a ward: (finished, all of them).

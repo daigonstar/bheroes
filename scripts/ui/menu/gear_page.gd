@@ -202,8 +202,9 @@ func _draw_hero(item: EquipmentData) -> void:
 			line = "%d > %d%s" % [row[1], row[2], row[3]]
 			color = GOOD if row[2] > row[1] else BAD
 			var arrow := menu_piece("stat_up" if row[2] > row[1] else "stat_down")
-			if arrow:
-				draw_texture(arrow, Vector2(AREA.position.x + 132 - 8 - text_width(line) - 12, y - 8))
+			var arrow_x := AREA.position.x + 132 - text_width(line) - 12
+			if arrow and arrow_x >= AREA.position.x + text_width(row[0]) + 4:
+				draw_texture(arrow, Vector2(arrow_x, y - 8))
 		text(Vector2(26, y), line, color, 132, HORIZONTAL_ALIGNMENT_RIGHT)
 		draw_rect(Rect2(26, y + 4, 132, 1), Color(1, 1, 1, 0.06))
 		y += 16.0
@@ -279,9 +280,9 @@ func _draw_details(item: EquipmentData) -> void:
 	var at := Vector2(LIST_X, TOP + ROWS * ROW_H + 12)
 	box(Rect2(at, Vector2(LIST_W, AREA.end.y - at.y)))
 	if _notice_time > 0.0:
-		text(at + Vector2(10, 14), _notice, GOOD)
+		text(at + Vector2(10, 14), _notice, GOOD, LIST_W - 20)
 	elif item:
-		text(at + Vector2(10, 14), item.display_name, item.icon_color.lightened(0.3))
+		text(at + Vector2(10, 14), item.display_name, item.icon_color.lightened(0.3), LIST_W - 20)
 	if item:
 		var y := paragraph(item.stat_line(), at + Vector2(10, 29), LIST_W - 20, GOLD)
 		paragraph(item.description, Vector2(at.x + 10, y + 5), LIST_W - 20)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"harbour_grease_coat"
+display_name = "Harbour Oilskin"
+description = "Heavy dock coat stitched with salvaged Aegis lining. Warm, stubborn, and smells faintly of salt."
+slot = 1
+icon_color = Color(0.36, 0.48, 0.56, 1)
+defense = 5
+max_hp = 30
+lifesteal = 0.02
+shop_price = 360
+shop_after = &"dock19"

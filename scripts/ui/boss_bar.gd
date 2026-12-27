@@ -114,9 +114,9 @@ func _draw_art(pos: Vector2, a: float, frac: float) -> bool:
 		if bar:
 			draw_texture_rect_region(bar, Rect2(line.position, Vector2(TROUGH.x * left, line.size.y)), Rect2(0, 0, bar.get_width() * left, bar.get_height()), Color(1, 1, 1, a))
 		var font := get_theme_default_font()
-		var name_at := line.end + Vector2(26, 1)
-		draw_string_outline(font, name_at, "STAGGER", HORIZONTAL_ALIGNMENT_LEFT, 42, 8, 3, Color(0.03, 0.02, 0.06, a))
-		draw_string(font, name_at, "STAGGER", HORIZONTAL_ALIGNMENT_LEFT, 42, 8, Color(POISE_COLOR, a))
+		var name_at := line.end + Vector2(6, 1)
+		draw_string_outline(font, name_at, "STAGGER", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 3, Color(0.03, 0.02, 0.06, a))
+		draw_string(font, name_at, "STAGGER", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(POISE_COLOR, a))
 	var emblem := _art("boss_emblem")
 	if emblem:
 		draw_texture(emblem, top + Vector2(-emblem.get_width() - 3, 1), Color(1, 1, 1, a))

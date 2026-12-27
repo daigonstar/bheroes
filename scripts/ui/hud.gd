@@ -251,7 +251,7 @@ func _draw() -> void:
 	var level_badge := _piece(UI_DIR + "level_badge.png")
 	if level_badge:
 		draw_texture(level_badge, PLATE_POS + Vector2(145, 5))
-		draw_string(ThemeDB.fallback_font, PLATE_POS + Vector2(151, 12), str(level), HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color(0.85, 0.88, 0.94))
+		draw_string(ThemeDB.fallback_font, PLATE_POS + Vector2(145, 12), str(level), HORIZONTAL_ALIGNMENT_CENTER, level_badge.get_width(), 6, Color(0.85, 0.88, 0.94))
 	# Ember meter: the full strip pulses when the super is ready.
 	if has_ember:
 		var full := ember_frac >= 1.0
@@ -270,7 +270,11 @@ func _draw() -> void:
 	if toast_label.visible:
 		var ribbon := _piece(UI_DIR + "toast_ribbon.png")
 		if ribbon:
-			draw_texture(ribbon, Vector2((size.x - ribbon.get_width()) * 0.5, 54))
+			var tw := toast_label.get_theme_default_font().get_string_size(toast_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 36.0
+			var rw := clampf(tw, float(ribbon.get_width()), size.x - 40.0)
+			var r := Rect2((size.x - rw) * 0.5, 54.0, rw, float(ribbon.get_height()))
+			if not UiKit.nine(self, "ui_hud", "toast_ribbon", r, 16):
+				draw_texture(ribbon, Vector2((size.x - ribbon.get_width()) * 0.5, 54))
 	if _banner_name != "":
 		_draw_banner()
 

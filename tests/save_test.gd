@@ -87,6 +87,8 @@ func fill_party() -> void:
 	Party.add_supply(&"phoenix_ampoule", 2)
 	Party.gain_xp(500)
 	Party.credits = 1234
+	Party.meal_buff = &"pepper_broth"
+	Party.soaked = true
 	Party.equip(&"renji", &"weapon", &"stormfang")
 	Party.equip(&"renji", &"body", &"ward_coat")
 	Party.equip(&"sakura", &"acc2", &"lucky_egg")

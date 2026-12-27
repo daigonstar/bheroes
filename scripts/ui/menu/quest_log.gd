@@ -96,7 +96,8 @@ func _draw_row(row: Dictionary, at: Vector2, chosen: bool) -> void:
 		name = row.set
 		note = "%d / %d" % [n.x, n.y]
 		done = n.x == n.y
-	text(at + Vector2(8, 10), name, Color(0.62, 0.85, 0.68) if done else Color.WHITE)
+	var name_w := LIST_W - 14.0 - (text_width(note) + 6.0 if note != "" else 0.0)
+	text(at + Vector2(8, 10), name, Color(0.62, 0.85, 0.68) if done else Color.WHITE, name_w)
 	text(at + Vector2(LIST_W - 4 - text_width(note), 10), note, Color(0.6, 1.0, 0.7) if done else GOLD)
 
 
@@ -105,43 +106,42 @@ func _draw_details(row: Dictionary, at: Vector2, width: float) -> void:
 	if row.has("quest"):
 		var quest: QuestData = row.quest
 		var done := Party.quests_done.has(quest.id)
-		text(Vector2(at.x, y), quest.title, GOLD)
-		text(Vector2(at.x, y + 12), "%s  -  %s" % [quest.giver, quest.place], DIM)
+		text(Vector2(at.x, y), quest.title, GOLD, width)
+		text(Vector2(at.x, y + 12), "%s  -  %s" % [quest.giver, quest.place], DIM, width)
 		draw_rect(Rect2(at.x, y + 18, width, 1), Color(1, 1, 1, 0.12))
 		y = paragraph(quest.ending if done and quest.ending != "" else quest.summary, Vector2(at.x, y + 32), width) + 8.0
 		for step in quest.steps:
 			var p := Party.step_progress(step)
 			var ok := done or p.x == p.y
 			draw_rect(Rect2(at.x, y - 7, 7, 7), Color(0.6, 1.0, 0.7) if ok else DIM, ok)
-			text(Vector2(at.x + 13, y), step.text + ("  %d / %d" % [p.x, p.y] if p.y > 1 and not ok else ""), DIM if ok else BODY)
-			y += 13.0
+			var line := step.text + ("  %d / %d" % [p.x, p.y] if p.y > 1 and not ok else "")
+			y = paragraph(line, Vector2(at.x + 13, y), width - 13, DIM if ok else BODY) + 4.0
 		if not done and Party.quest_ready(quest.id):
-			text(Vector2(at.x, y + 4), "Go back to %s." % quest.giver, GOLD)
+			text(Vector2(at.x, y + 4), "Go back to %s." % quest.giver, GOLD, width)
 	elif row.has("gates"):
-		text(Vector2(at.x, y), "Ways in", GOLD)
-		text(Vector2(at.x, y + 12), row.place, DIM)
+		text(Vector2(at.x, y), "Ways in", GOLD, width)
+		text(Vector2(at.x, y + 12), row.place, DIM, width)
 		draw_rect(Rect2(at.x, y + 18, width, 1), Color(1, 1, 1, 0.12))
 		y += 32.0
 		for g: HeroGateData in row.gates:
 			var open := Party.has_mark(HeroGateData.open_mark(g.id))
 			var hero := HeroGateData.opener(g.needs)
-			text(Vector2(at.x, y), "%s  -  %s" % [g.title, g.place], DIM if open else Color.WHITE)
-			y += 12.0
+			y = paragraph("%s  -  %s" % [g.title, g.place], Vector2(at.x, y), width, DIM if open else Color.WHITE) + 2.0
 			if open:
 				text(Vector2(at.x, y), "Open.", Color(0.6, 1.0, 0.7))
-				y += 17.0
+				y += 15.0
 				continue
 			y = paragraph(g.hint, Vector2(at.x, y), width)
-			text(Vector2(at.x, y), "%s can open this now." % hero.display_name if hero else "Nobody in the crew can open this yet.", hero.accent if hero else DIM)
-			y += 18.0
+			text(Vector2(at.x, y), "%s can open this now." % hero.display_name if hero else "Nobody in the crew can open this yet.", hero.accent if hero else DIM, width)
+			y += 16.0
 	else:
-		text(Vector2(at.x, y), row.set, GOLD)
-		text(Vector2(at.x, y + 12), row.place, DIM)
+		text(Vector2(at.x, y), row.set, GOLD, width)
+		text(Vector2(at.x, y + 12), row.place, DIM, width)
 		draw_rect(Rect2(at.x, y + 18, width, 1), Color(1, 1, 1, 0.12))
 		y += 32.0
 		for c: CollectableData in Party.collectables.values():
 			if c.set_name != row.set or c.ward != row.ward or c.kind == CollectableData.Kind.MEMORY:
 				continue
 			var found := Party.has_mark(c.id)
-			text(Vector2(at.x, y), c.title if found else "?  ?  ?", c.color.lightened(0.2) if found else DIM)
+			text(Vector2(at.x, y), c.title if found else "?  ?  ?", c.color.lightened(0.2) if found else DIM, width)
 			y = paragraph(c.body, Vector2(at.x, y + 11), width) + 5.0 if found else y + 14.0

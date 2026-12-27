@@ -324,19 +324,22 @@ func _draw_info() -> void:
 			draw_rect(Rect2(frame.position + Vector2(0, floorf(y)), Vector2(PICTURE.x, 1)), Color(c, 0.12))
 	draw_rect(frame, Color(c, 0.6), false, 1.0)
 	var x := frame.end.x + 12.0
+	var text_w := INFO.end.x - x - 12.0
 	var top := INFO.position.y
 	_say(Vector2(x, top + 18), name_of(selected), PAPER, 16, DISPLAY_FONT)
 	_say(Vector2(INFO.position.x, top + 16), "%s   %s" % [WardData.LAYER_NAMES[selected.layer], STATE_NAMES[state]], c, 8, null,
 		HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
 	var m := mission_of(selected)
 	if m and state != State.DARK:
-		_say(Vector2(x, top + 33), m.title, AMBER)
-		_say(Vector2(x, top + 46), m.briefing, PAPER)
+		_say(Vector2(x, top + 31), m.title, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
+		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 43), m.briefing, HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
 	else:
-		_say(Vector2(x, top + 33), "The line is dead. Take more relays to reach it.", DIM)
-	_say(Vector2(x, top + 62), _notice, AMBER)
+		_say(Vector2(x, top + 33), "The line is dead. Take more relays to reach it.", DIM, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
 	var go: String = ["", "A / ENTER go   ", "A / ENTER go back   "][state]
-	_say(Vector2(INFO.position.x, top + 62), go + "B / ESC leave", DIM, 8, null, HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
+	var hint := go + "B / ESC leave"
+	var hint_w := get_theme_default_font().get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	_say(Vector2(x, top + 64), _notice, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, maxf(text_w - hint_w - 10.0, 40.0))
+	_say(Vector2(INFO.position.x, top + 64), hint, DIM, 8, null, HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
 
 
 func _diamond(at: Vector2, r: float) -> PackedVector2Array:

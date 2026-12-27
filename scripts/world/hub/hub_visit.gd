@@ -76,6 +76,14 @@ func end() -> void:
 	_sit(_friend_was)
 
 
+## Re-rolls whether the visitor drops in (called while the screen is dark on rest).
+## Respects the first-visit cutscene: Ignis never visits until after Dock 19.
+func reroll() -> void:
+	if on:
+		end()
+	decide()
+
+
 func _sit(how: Dictionary) -> void:
 	var who := get_node(friend) as HubNpc
 	who.depth = how["depth"]

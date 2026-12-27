@@ -23,3 +23,26 @@ extends Resource
 @export var reward_xp := 0
 ## Shown on the quest page once it's finished: how it ended.
 @export_multiline var ending := ""
+
+@export_group("Courier Board")
+## Pinned on the Courier Board in the bunker (multi-ward & optional boss contracts).
+@export var board := false
+## Missions, quests or marks required before this contract appears on the board.
+@export var unlock_after: Array[StringName] = []
+## Optional custom reward summary for the Courier Board.
+@export var reward_note := ""
+
+
+## One-line reward summary for the Courier Board and turn-in prompt.
+func reward_text() -> String:
+	if reward_note != "":
+		return reward_note
+	var parts: Array[String] = []
+	if reward_item != &"":
+		var item := Party.get_item(reward_item)
+		parts.append(item.display_name if item else String(reward_item))
+	if reward_credits > 0:
+		parts.append("%d cr" % reward_credits)
+	if reward_xp > 0:
+		parts.append("%d XP" % reward_xp)
+	return " · ".join(parts) if not parts.is_empty() else "Gratitude"

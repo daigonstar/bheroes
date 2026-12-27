@@ -415,11 +415,19 @@ lines = PackedStringArray("Old regular: Forty years on the docks, son, and I nev
 speaker = NodePath("../../People/OldRegular")
 talks = ExtResource("talk_old_regular")
 
+[node name="CourierBoard" type="Area2D" parent="Stations"]
+position = Vector2(216, 0)
+script = ExtResource("13")
+action = 8
+prompt = "Courier board"
+size = Vector2(52, 60)
+prompt_height = 92.0
+
 [node name="Courier" type="Area2D" parent="Stations"]
 position = Vector2(284, 0)
 script = ExtResource("13")
-action = 0
-prompt = "Talk"
+action = 9
+prompt = "Courier"
 size = Vector2(56, 60)
 prompt_height = 92.0
 lines = PackedStringArray("Courier: Right, so, three streets are shut and there's a bridge just GONE, and I still got here in nine minutes. Nine! Feel that, it's hot. Feel it.", "Courier: Oh, and the bike's not here. If Subaru asks. That's not a bike.")

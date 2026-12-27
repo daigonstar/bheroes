@@ -38,7 +38,7 @@ func _draw() -> void:
 		return
 	# From the bottom up, until the page is full.
 	var width := AREA.size.x - NAME_W
-	var y := AREA.end.y
+	var y := AREA.end.y - (12.0 if back > 0 else 0.0)
 	var i := log.size() - 1 - back
 	while i >= 0:
 		var line := log[i]
@@ -57,4 +57,4 @@ func _draw() -> void:
 	if i >= 0:
 		text(Vector2(at.x, at.y + 8), "^ more", accent, AREA.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
 	if back > 0:
-		text(Vector2(at.x, AREA.end.y + 8), "v newer", accent, AREA.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
+		text(Vector2(at.x, AREA.end.y - 2), "v newer", accent, AREA.size.x, HORIZONTAL_ALIGNMENT_RIGHT)

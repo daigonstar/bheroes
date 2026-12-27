@@ -213,24 +213,28 @@ func _draw_details(entry: Dictionary) -> void:
 	var width := DETAILS.size.x - 24
 	_draw_entry_icon(entry, Rect2(at, Vector2(48, 48)))
 	var x := at.x + 58
-	paragraph(entry.name, Vector2(x, at.y + 10), width - 58, entry.color.lightened(0.3))
+	var meta_w := width - 58
+	var name_end := paragraph(entry.name, Vector2(x, at.y + 10), meta_w, entry.color.lightened(0.3))
+	var kind_y := maxf(at.y + 34, name_end + 4)
+	var sub_y := kind_y + 13
 	if entry.has("item"):
 		var item: EquipmentData = entry.item
 		var kind: String = GearPage.SLOT_NAMES[item.slot]
 		if item.hero_id != &"":
 			var who := Party.get_hero(item.hero_id)
 			kind = "%s's weapon" % who.display_name if who and Party.unlocked.has(who.id) else "Someone else's weapon"
-		text(Vector2(x, at.y + 34), kind, DIM)
+		text(Vector2(x, kind_y), kind, DIM, meta_w)
 		var wearer := Party.wearer_of(item.id)
-		text(Vector2(x, at.y + 47), "Worn by " + wearer.display_name if wearer else "In the bag", wearer.accent.lightened(0.2) if wearer else FAINT)
+		text(Vector2(x, sub_y), "Worn by " + wearer.display_name if wearer else "In the bag", wearer.accent.lightened(0.2) if wearer else FAINT, meta_w)
 	elif entry.has("supply"):
-		text(Vector2(x, at.y + 34), "Carrying %d of %d" % [entry.count, entry.supply.max_stack], DIM)
+		text(Vector2(x, kind_y), "Carrying %d of %d" % [entry.count, entry.supply.max_stack], DIM, meta_w)
 		if Party.quick_item == entry.id:
-			text(Vector2(x, at.y + 47), "On the quick slot", GOLD)
+			text(Vector2(x, sub_y), "On the quick slot", GOLD, meta_w)
 	elif tab == Tab.MATERIALS:
-		text(Vector2(x, at.y + 34), "You have %d" % entry.count, DIM)
-	draw_rect(Rect2(at.x, at.y + 58, width, 1), LINE)
-	var y := at.y + 74
+		text(Vector2(x, kind_y), "You have %d" % entry.count, DIM, meta_w)
+	var line_y := maxf(at.y + 58, sub_y + 8)
+	draw_rect(Rect2(at.x, line_y, width, 1), LINE)
+	var y := line_y + 16
 	if entry.note != "":
 		y = paragraph(entry.note, Vector2(at.x, y), width, GOLD) + 6
 	y = paragraph(entry.body, Vector2(at.x, y), width) + 8

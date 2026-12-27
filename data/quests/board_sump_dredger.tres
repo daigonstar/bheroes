@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Bring down the Sump Dredger in Cinder Heights"
+needs = Array[StringName]([&"sump_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Clear the roof squad above Cinder Heights"
+needs = Array[StringName]([&"roof_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_sump_dredger"
+title = "Bounty: The Sump Dredger"
+ward = &""
+giver = "the Courier"
+place = "Cinder Heights"
+summary = "Something heavy is chewing through the drainage pumps under Cinder Heights, and troopers have locked down the roofs above it. Clear both and report back to the Courier."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_credits = 220
+reward_xp = 150
+ending = "The sump is quiet again and the upper roofs are open. The Courier pinned a fresh green stamp across the notice."
+board = true
+unlock_after = Array[StringName]([&"cinder_ward"])
