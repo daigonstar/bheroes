@@ -52,6 +52,35 @@
           }
         ]
       ]
+    },
+    {
+      "file": "kuro_hub_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 14.0,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              236,
+              134
+            ],
+            "speed": 50
+          }
+        ]
+      ]
     }
   ]
 }

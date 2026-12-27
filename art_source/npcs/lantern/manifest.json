@@ -59,6 +59,35 @@
           }
         ]
       ]
+    },
+    {
+      "file": "lantern_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 12.6,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              240,
+              125
+            ],
+            "speed": 45
+          }
+        ]
+      ]
     }
   ],
   "effect_palette_weight": 6

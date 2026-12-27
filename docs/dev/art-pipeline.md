@@ -150,6 +150,14 @@ body, `front` is anything that hangs in front of the legs (a baton, a shield), a
 a foot. `stride` is how far a planted foot travels; leave it out and it's worked
 out from the length of the leg.
 
+**Arms** swing against the legs. `arm` goes round the near arm and `far_arm` round
+the other, each with its shoulder. `by` is how many degrees it swings (small for
+someone carrying a bag or a baton), `elbow` and `wrist` let it bend as it comes
+forward, and `under` outlines the body behind the arm, which is painted in from
+the colours beside it. When the far arm can't be seen in the painting, `copy_arm`
+hangs a darker copy of the near one there. Arms that are crossed, in a pocket or
+hold something in front (Kuro, the shield, the lance) stay as they were painted.
+
 **To add someone new**: open their sheet in an image editor, pick a walk frame
 where one leg is easy to see, copy a similar person's entry in `walk_rigs.py` and
 move the points. Then run the first script with `--manifest`, which also swaps the

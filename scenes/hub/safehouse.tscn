@@ -377,6 +377,7 @@ size = Vector2(60, 60)
 prompt_height = 92.0
 lines = PackedStringArray("Lantern: You found us. Are you hurt anywhere? You can tell me. ...All right. Then sit down for a minute and get warm.", "Lantern: The map shows every relay in the city. Archon uses them to listen to people, and to hold on to the ones it took. I'd like to turn them off.", "Lantern: I can't do that from here, and I'm no use in a fight. I'll be on the radio the whole time, though. I promise.")
 speaker = NodePath("../../People/Lantern")
+follows = true
 talks = ExtResource("talk_lantern")
 
 [node name="Sakura" type="Area2D" parent="Stations"]
@@ -389,6 +390,7 @@ size = Vector2(56, 60)
 prompt_height = 88.0
 lines = PackedStringArray("Sakura: Careful, this couch has one really bad spring. I've named him Gerald. Sit on the left.")
 speaker = NodePath("../../People/SakuraAtHome")
+follows = true
 talks = ExtResource("talk_sakura")
 
 [node name="Edda" type="Area2D" parent="Stations"]
@@ -447,6 +449,7 @@ lines = PackedStringArray()
 talks = ExtResource("talk_kuro")
 appears_after = &"kuro_joined"
 speaker = NodePath("../../People/Kuro")
+follows = true
 
 [node name="Volt" type="Area2D" parent="Stations"]
 position = Vector2(996, 0)
@@ -643,7 +646,9 @@ tint = Color(1.0, 0.88, 0.76, 1)
 position = Vector2(1144, 0)
 script = ExtResource("14")
 sheet_id = &"lantern"
-routine = PackedStringArray("idle", "table", "idle", "listen")
+routine = PackedStringArray("table", "idle", "walk", "listen", "walk")
+walk_speed = 30.0
+strolls = 60.0
 after_talk = &"point"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
@@ -693,7 +698,9 @@ position = Vector2(1290, 0)
 script = ExtResource("14")
 sheet_id = &"sakura_hub"
 anim = &"sit"
-routine = PackedStringArray("sit", "polish")
+routine = PackedStringArray("sit", "polish", "walk", "idle", "walk")
+walk_speed = 36.0
+strolls = 105.0
 after_talk = &"laugh"
 depth = 1.6
 flip = true
@@ -704,7 +711,9 @@ stand_in = "res://assets/heroes/sakura/anims.json"
 position = Vector2(1790, 0)
 script = ExtResource("14")
 sheet_id = &"kuro_hub"
-routine = PackedStringArray("idle", "sit")
+routine = PackedStringArray("idle", "whittle", "walk", "lean", "walk")
+walk_speed = 32.0
+strolls = -110.0
 depth = 0.5
 flip = true
 tint = Color(1, 0.94, 0.9, 1)
@@ -1125,7 +1134,7 @@ script = ExtResource("scene")
 after = &"thirty_two"
 starts = {"KURO": 1640.0}
 mark_id = &"hub_scene_kuro_sits"
-lines = PackedStringArray("@hero 60", "@camera 130 66 1.2", "@walk KURO 200 90", "@face KURO left", "SAKURA: Kuro? You've moved your mat!", "KURO: There was a draught.", "VOLT: There is no draught by that wall. I have measured it.", "KURO: ...Then I was mistaken.", "@wait 1.0", "SAKURA: ...Yeah. Draughts are awful. Sit! Not on that end, that's Gerald.", "@wait 1.2", "KURO: My sister used to argue about where everybody sat. At every meal.", "@wait 0.8", "SAKURA: Will you tell us about her? You don't have to.", "KURO: Not tonight.", "SAKURA: Okay.", "@wait 1.0", "RENJI: There's rice.", "KURO: ...I will have some rice.", "@wait 0.8", "VOLT: You have always said no to the rice.", "KURO: Do not keep a count.", "VOLT: It is one.")
+lines = PackedStringArray("@hero 60", "@camera 130 66 1.2", "@walk KURO 200 75", "@face KURO left", "SAKURA: Kuro? You've moved your mat!", "KURO: There was a draught.", "VOLT: There is no draught by that wall. I have measured it.", "KURO: ...Then I was mistaken.", "@wait 1.0", "SAKURA: ...Yeah. Draughts are awful. Sit! Not on that end, that's Gerald.", "@wait 1.2", "KURO: My sister used to argue about where everybody sat. At every meal.", "@wait 0.8", "SAKURA: Will you tell us about her? You don't have to.", "KURO: Not tonight.", "SAKURA: Okay.", "@wait 1.0", "RENJI: There's rice.", "KURO: ...I will have some rice.", "@wait 0.8", "VOLT: You have always said no to the rice.", "KURO: Do not keep a count.", "VOLT: It is one.")
 
 [node name="IgnisVisits" type="Node" parent="."]
 script = ExtResource("visit")

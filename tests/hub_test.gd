@@ -12,6 +12,7 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	HubNpc.stay_home = true
 	StoryScene.openings = false
 	HubVisit.forced = 0
 	_run.call_deferred()
@@ -257,7 +258,7 @@ func _run() -> void:
 		await press(&"ui_cancel")
 		await frames(15)
 	var cat: HubNpc = hub.get_node("People/Cat")
-	var cat_home := cat._home_x
+	var cat_home := cat.home_x
 	cat.position.x = cat_home
 	cat._heading = 1.0
 	cat.act(&"walk")
@@ -564,6 +565,52 @@ func _story() -> void:
 	check(not _shown("Props/PlumCandle"), "no candle for Chiyo yet")
 	Party.mark(&"centre_chiyo_gone")
 	check(station("Sakura").news().after == &"centre_chiyo_gone" and station("Sakura").news() != null, "Sakura has news after Chiyo")
+
+	print("Walks")
+	HubNpc.stay_home = false
+	await _visit(3, true)
+	for who: String in ["Lantern", "SakuraAtHome", "Kuro"]:
+		var npc: HubNpc = hub.get_node("People/" + who)
+		var place := station(who.trim_suffix("AtHome"))
+		var home := npc.home_x
+		npc.place(home)
+		npc._step = npc.routine.find("walk")
+		npc._carry_on()
+		await frames(30)
+		check(npc.sprite.animation == &"walk" and npc.position.x != home, "%s goes for a walk" % who)
+		check(npc.sprite.flip_h == (npc.strolls < 0.0) and absf(place.position.x - npc.position.x) < 2.0, "...facing the way they go, and you can talk to them on the way")
+		await frames(int(absf(npc.strolls) / npc.walk_speed * 60.0))
+		check(npc.sprite.animation != &"walk" and is_equal_approx(npc.position.x, home + npc.strolls), "...stops at the other end")
+		npc._next()
+		await frames(int(absf(npc.strolls) / npc.walk_speed * 60.0) + 30)
+		check(npc.sprite.animation != &"walk" and is_equal_approx(npc.position.x, home) and npc.sprite.flip_h == npc.flip, "...and comes home again")
+	var walker: HubNpc = hub.get_node("People/Kuro")
+	var at := walker.position.x
+	walker.walk_to(at - 100.0, 60.0, func() -> bool: return false)
+	await frames(30)
+	check(walker.sprite.animation == &"walk" and walker.position.x < at - 20.0, "a cutscene can send Kuro across the room")
+	walker.walk_to(at, 170.0, func() -> bool: return false)
+	await frames(10)
+	check(walker.sprite.animation == &"run", "...and hurry them")
+	walker.place(at)
+	walker._step = walker.routine.find("walk")
+	walker._carry_on()
+	await frames(60)
+	walker.busy = true
+	await frames(90)
+	check(walker.position.x == at and walker.sprite.animation != &"walk", "...whoever is out comes home when one starts")
+	for i in walker.routine.size():
+		walker._next()
+		check(walker.sprite.animation != &"walk" and walker.sprite.animation != &"lean", "...and stays (%s)" % walker.sprite.animation)
+	walker.busy = false
+	HubVisit.forced = 1
+	await _visit(4, true)
+	HubVisit.forced = 0
+	var guest: HubNpc = hub.get_node("People/SakuraAtHome")
+	for i in guest.routine.size():
+		guest._next()
+		check(guest.sprite.animation in [&"sit", &"polish"], "Sakura stays on the stool while Ignis is here (%s)" % guest.sprite.animation)
+	HubNpc.stay_home = true
 
 	print("Cutscenes")
 	for n in range(1, 6):

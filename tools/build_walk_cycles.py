@@ -179,19 +179,54 @@ def cut(art, rig):
     for hole, source in rig["patch"]:
         body = grow_into(body, shape(hole), shape(source) & solid)
     for name in ("far_arm", "arm"):
-        if rig[name]:
-            limb = shape(rig[name][0]) & solid
+        if not rig[name]:
+            continue
+        outline, shoulder, root, more = arm_of(rig, name)
+        limb = shape(outline) & solid
+        # The arm's own dark edge goes with it, even where the outline just misses it.
+        for _ in range(3):
+            rest = solid & ~limb
+            limb |= rest & widen(limb, 2) & (neighbours(rest) < 12)
+        hips = circle(rig["hip"], 12, size)
+        rest = solid & ~limb
+        loose = joined_to(hips, solid) & rest & ~joined_to(hips, rest)
+        limb |= loose & ~joined_to(neighbours(loose) == 25, loose)  # slivers, not a scabbard behind the hand
+        if "elbow" in more:
+            elbow, wrist = np.array(more["elbow"], float), np.array(more["wrist"], float)
+            along = (wrist - elbow) / math.dist(elbow, wrist)
+            past = (x - elbow[0]) * along[0] + (y - elbow[1]) * along[1]
+            joint = circle(more["elbow"], more.get("thick", 10), size)
+            parts[name] = keep(art, limb & ((past < 1) | joint))
+            parts[name + "_lower"] = keep(art, limb & ((past > -1) | joint))
+        else:
             parts[name] = keep(art, limb)
-            root = circle(rig[name][1], rig[name][2], size)
-            hem = hem & ~(limb & ~root)
-            front &= ~limb
+        # What the arm was hiding is painted in from what's beside it, with a dark edge.
+        hidden = np.zeros_like(solid)
+        for hole in more.get("under", []):
+            hidden |= shape(hole)
+        hidden &= limb
+        if hidden.any():
+            body = grow_into(body, hidden, solid & ~widen(limb, 2))
+            empty = widen(~solid | limb & ~hidden, 1)
+            body[..., :3][hidden & empty] = body[..., :3][hidden & empty] * 0.35
+        hem = hem & ~(limb & ~circle(shoulder, root, size) & ~hidden)
+        front &= ~limb
+    for spot in rig["drop"]:
+        hem = hem & ~shape(spot)
     back = np.zeros_like(solid)
     for part in rig["back"]:
         back |= shape(part)
     if back.any():
-        parts["back"] = grow_into(keep(art, back), back & leg, back & solid & ~widen(leg, 2))
+        legs = leg | shape(rig["other_leg"]) if rig["other_leg"] else leg
+        parts["back"] = grow_into(keep(art, back), back & widen(legs, 2), back & solid & ~widen(legs, 2))
     parts["body"] = keep(body, (hem | front) & (body[..., 3] > 0))
     return parts
+
+
+def arm_of(rig, name):
+    """An arm's outline, shoulder, how much of the shoulder stays, and the rest."""
+    outline, shoulder, root, *more = rig[name]
+    return outline, shoulder, root, more[0] if more else {}
 
 
 def sway(art, rig, p):
@@ -209,10 +244,24 @@ def sway(art, rig, p):
     return Image.fromarray(a[np.clip(np.rint(y), 0, h - 1).astype(int), np.clip(np.rint(x), 0, w - 1).astype(int)], "RGBA")
 
 
+def neighbours(solid):
+    """How many of the 25 pixels round each one are filled."""
+    return sum(np.roll(solid, (dy, dx), (0, 1)).astype(int) for dy in range(-2, 3) for dx in range(-2, 3))
+
+
+def joined_to(start, solid):
+    """Everything in `solid` you can reach from `start` without crossing a gap."""
+    found = start & solid
+    while True:
+        more = widen(found, 1) & solid
+        if more.sum() == found.sum():
+            return found
+        found = more
+
+
 def crumbs(solid):
     """Loose specks along a cut: pixels with hardly any others round them."""
-    near = sum(np.roll(solid, (dy, dx), (0, 1)).astype(int) for dy in range(-2, 3) for dx in range(-2, 3))
-    return solid & (near < 9)
+    return solid & (neighbours(solid) < 9)
 
 
 def shaded(piece, by):
@@ -220,7 +269,7 @@ def shaded(piece, by):
 
 
 def load(name):
-    rig = {"gait": "walk", "robe": False, "front": [], "glow": [], "back": [], "patch": [], "arm": None, "far_arm": None,
+    rig = {"gait": "walk", "robe": False, "front": [], "glow": [], "back": [], "other_leg": None, "patch": [], "arm": None, "far_arm": None, "copy_arm": None, "drop": [],
            "sway": 0, "stream": None, "thigh": None, "shank": 9, "lift": 1.0, "lean": 0.0, "arms": 9, "far_hip": 4,
            "knee": (0, 0), **RIGS[name]}
     folder = os.path.join(ROOT, "art_source", rig["folder"])
@@ -296,17 +345,30 @@ def build(name, into_manifest=False):
             for piece in pieces:
                 over(cell, shaded(piece, by) if by < 1 else piece)
 
+        def arm(name, at, back, by):
+            """Swing an arm from the shoulder: back is 1 when it's furthest behind, -1 in front."""
+            _, shoulder, _, more = arm_of(rig, name)
+            turn = lean + more.get("rest", 0) + more.get("by", rig["arms"]) * back
+            joint = on_body(at)
+            pieces = [place(parts[name], shoulder, joint, turn)]
+            if "elbow" in more:  # it bends as it comes forward
+                dx, dy = turned((more["elbow"][0] - shoulder[0], more["elbow"][1] - shoulder[1]), turn)
+                fold = more.get("fold", 0) - more.get("by", rig["arms"]) * 0.5 * (1 - back)
+                pieces.append(place(parts[name + "_lower"], more["elbow"], (joint[0] + dx, joint[1] + dy), turn + fold))
+            for piece in pieces:
+                over(cell, shaded(piece, by) if by < 1 else piece)
+
         if "back" in parts:
             over(cell, place(sway(parts["back"], rig, p), hip, on_body(hip), lean))
         if "far_arm" in parts:
-            joint = rig["far_arm"][1]
-            over(cell, place(parts["far_arm"], joint, on_body(joint), lean - rig["arms"] * swing))
+            arm("far_arm", rig["far_arm"][1], -swing, 1.0)
+        elif rig["copy_arm"]:
+            arm("arm", rig["copy_arm"], -swing, 0.7)
         leg(p + 0.5, rig["far_hip"], 0.7)
         leg(p, 0, 1.0)
         over(cell, place(sway(parts["body"], rig, p), hip, on_body(hip), lean))
         if "arm" in parts:
-            joint = rig["arm"][1]
-            over(cell, place(parts["arm"], joint, on_body(joint), lean + rig["arms"] * swing))
+            arm("arm", rig["arm"][1], swing, 1.0)
 
         a = np.array(cell).astype(np.uint16)
         a[..., :3] = np.minimum(255, a[..., :3] * 255 // np.maximum(a[..., 3:], 1))

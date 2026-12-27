@@ -59,6 +59,35 @@
           }
         ]
       ]
+    },
+    {
+      "file": "sakura_hub_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 14.2,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              250,
+              138
+            ],
+            "speed": 50
+          }
+        ]
+      ]
     }
   ]
 }

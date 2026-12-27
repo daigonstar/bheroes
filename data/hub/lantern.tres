@@ -25,21 +25,21 @@ script = ExtResource("2")
 after = &"flooded_metro"
 first = PackedStringArray("Lantern: I lost you for eleven minutes down there. I kept calling. I expect I sounded a bit foolish.", "Lantern: Whatever it was, you can tell me when you're ready. I won't bring it up over supper.", "Renji: ...Okay.", "Lantern: Now, the drive. Nine trucks a night go to Dock 19 with their headlights off. Would you find out what's in them?")
 lines = PackedStringArray("Lantern: There's a barge at berth four, and it will have a manifest. That's the list of what's on board. Bring me that, and bring yourselves back.")
-routine = PackedStringArray("listen", "idle", "table")
+routine = PackedStringArray("listen", "idle", "table", "walk", "idle", "walk")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
 first = PackedStringArray("Lantern: I've read that list all the way through, twice. Two hundred and twelve people. I wanted somebody to have read it properly.", "Lantern: They're being sent to a Cure Clinic in the city centre. The form has a space for how many come home again. Somebody typed 'none'.")
 lines = PackedStringArray("Lantern: The next transport leaves at eleven tonight. You can ride in behind it. Take pictures of everything, and eat before you go, please.")
-routine = PackedStringArray("table", "idle")
+routine = PackedStringArray("table", "idle", "walk", "listen", "walk")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
 first = PackedStringArray("Lantern: I need to say something, and I'd like you to listen. You did that right. All of it.", "Lantern: Voss had that speech written before we ever sent a picture. I should have thought of that, and I didn't. That part is mine.")
 lines = PackedStringArray("Lantern: The clinic's vans are going to Ward-3 next, and I don't know anybody inside. I'm working on it. Will you please go to bed?")
-routine = PackedStringArray("listen", "table")
+routine = PackedStringArray("listen", "table", "walk", "listen", "walk")
 
 [resource]
 script = ExtResource("1")
