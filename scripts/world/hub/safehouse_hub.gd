@@ -23,7 +23,7 @@ const JUKEBOX_TRACKS: Array[Dictionary] = [
 	{"id": &"cinder_street", "title": "Cinder-Ward Streets", "after": &"cinder_ward"},
 	{"id": &"cinder_dojo", "title": "Old Dojo", "after": &"cinder_ward"},
 	{"id": &"boss_escort", "title": "Embers of Cinder Ward", "after": &"cinder_ward"},
-	{"id": &"boss_dredger", "title": "Wake the Drowned", "after": &"sump_clear"},
+	{"id": &"boss_dredger", "title": "Wake the Drowned", "after": &"dredger_beaten"},
 	{"id": &"boss_shepherd", "title": "Twenty-Six on the Stair", "after": &"gate_shepherd"},
 	{"id": &"ward7_street", "title": "Ward-7 Backways", "after": &"ward7"},
 	{"id": &"boss_relay_captain", "title": "Blossoms in the Ash", "after": &"ward7"},

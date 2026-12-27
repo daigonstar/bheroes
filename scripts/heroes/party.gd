@@ -1087,6 +1087,11 @@ func start_quest(quest_id: StringName) -> bool:
 	return true
 
 
+## Has this quest been taken on, finished or not?
+func quest_taken(quest_id: StringName) -> bool:
+	return quests_active.has(quest_id) or quests_done.has(quest_id)
+
+
 ## How many of a step's marks the party has: (done, needed).
 func step_progress(step: QuestStep) -> Vector2i:
 	return Vector2i(step.needs.filter(has_mark).size(), step.needs.size())

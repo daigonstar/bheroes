@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("2")
 text = "Bring down the Sump Dredger in Cinder Heights"
-needs = Array[StringName]([&"sump_clear"])
+needs = Array[StringName]([&"dredger_beaten"])
 
 [sub_resource type="Resource" id="step_2"]
 script = ExtResource("2")

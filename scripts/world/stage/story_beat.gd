@@ -22,6 +22,8 @@ extends Node2D
 ## Only once this mark is there / only while this one isn't (Party.mark).
 @export var needs_mark: StringName = &""
 @export var until_mark: StringName = &""
+## Only once this quest or contract has been taken (its id in data/quests/).
+@export var needs_quest: StringName = &""
 ## Only on a return visit, once the stage's mission is finished.
 @export var return_visit := false
 ## Talk on a stage's main route stops once its mission is finished: nobody
@@ -42,6 +44,8 @@ func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or done:
 		return
 	if (needs_mark != &"" and not Party.has_mark(needs_mark)) or (until_mark != &"" and Party.has_mark(until_mark)):
+		return
+	if needs_quest != &"" and not Party.quest_taken(needs_quest):
 		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as Node2D
 	if hero and reached_from(hero.global_position):

@@ -35,7 +35,7 @@ mark, don't rename it ([saving.md](saving.md)).
 | Count to Nine | Miss Imai, Market Row | the drawings in Market Row and her register in the Line 3 siding | credits and XP |
 | The Name Board | the board in the old dojo | six cedar name tags | Cedar Tag |
 | Six O'Clock | Mags, the Cinder Stack | three valves, then the whistle at the top | Stoker's Gloves |
-| Bottle Post | Wick, the Downworks | four bottles on the way down, then the fight in the sump | Harbour Glass |
+| Bottle Post | Wick, the Downworks | four bottles on the way down, then the fight in the sump (two drones; the Dredger joins them once its contract is taken) | Harbour Glass |
 | The Last Round | Mr. Lund, Kiln Heights | his bag, then letters to doors 12, 23 and 31 | Postman's Strap |
 | Mind the Tomatoes | Nadia, the roof of Kiln Heights | clear the patrol off the roof | credits and XP |
 

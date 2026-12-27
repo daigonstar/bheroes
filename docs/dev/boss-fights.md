@@ -16,6 +16,17 @@ lead the player up to it.
 | Signs along the way | `scripts/world/stage/boss_omen.gd`, `scenes/bosses/omens_<ward>.tscn` | the build-up |
 | A boss inside an ambush | `scripts/world/stage/ambush_boss.gd` | the Dredger |
 
+### A boss for a Courier Board contract
+
+A contract's boss must not be there before the contract is taken. On the
+`AmbushBoss`, set **Contract** to the contract's id and **Mark Id** to a mark of
+its own (the Dredger's is `dredger_beaten`), and let the contract's step need that
+mark. Until the contract is taken the boss is left out of the ward, and the arena
+is an ordinary ambush with its other enemies. Keep at least one other enemy in it
+if a side quest needs the arena's own mark: Wick's Bottle Post only needs
+`sump_clear`, which the two drones give too. Lines that point at the boss go in a
+`StoryBeat` with **Needs Quest** set to the contract.
+
 ## The rules every boss follows
 
 - **Openings.** Hits do more while a boss recovers from a move, and more again while it reels. The

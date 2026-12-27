@@ -811,6 +811,8 @@ mark_id = &"sump_clear"
 [node name="Boss" type="Node" parent="Stage/Ambushes/SumpAmbush"]
 script = ExtResource("ambush_boss")
 boss = NodePath("../../../../Enemies/Dredger")
+contract = &"board_sump_dredger"
+mark_id = &"dredger_beaten"
 title = "THE DREDGER"
 subtitle = "Archon drainage unit"
 music = &"boss_dredger"
@@ -953,6 +955,7 @@ script = ExtResource("beat")
 x_range = 500.0
 y_range = 120.0
 lines = PackedStringArray("SAKURA: Something's moving down there. Something big. Tell me that's a pump. | LANTERN (COMM): Something large just moved in front of you. It's not a pump.", "RENJI: Not a pump.")
+needs_quest = &"board_sump_dredger"
 
 [node name="KilnBeat" type="Node2D" parent="Stage/Story"]
 position = Vector2(160, 17000)

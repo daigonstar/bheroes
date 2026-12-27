@@ -77,6 +77,8 @@ What happens in the odd cases:
   and all the ones before it.
 - **A save from before each hero had their own gear** (version 1) puts all of it
   on the main hero. It also gets a Boss Core for each chapter already finished.
+- **A save from before the Dredger waited for its contract** (version 2) that had
+  cleared the sump counts the Dredger as beaten.
 - **An update that adds a chapter between two others** doesn't shut any ward
   that was open.
 - **An id the game doesn't know** is set aside and written back into the next
