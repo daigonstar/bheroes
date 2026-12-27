@@ -183,7 +183,9 @@ section headers; it's the game's state in one place.
 - Crafting materials: every `.tres` in `data/materials/`. `add_material(id, n)`,
   `material_count(id)`.
 - XP: `gain_xp(amount)` gives the lead all of it and the bench 75%. Level cap
-  `LEVEL_CAP` (40 in Season 1). `xp_to_next(level)` is the curve.
+  `LEVEL_CAP` (40 in Season 1). `xp_to_next(level)` is the curve: 200 XP times
+  the level you're leaving. Kills go through `gain_kill_xp`; see "How fast
+  heroes level" below.
 - Signals the UI and hero listen to: `lead_changed`, `hp_changed`,
   `equipment_changed`, `item_received`, `xp_changed`, `leveled_up`.
 
@@ -202,13 +204,27 @@ machine: `IDLE` → `CHASE` → `WINDUP` (flashes) → `ATTACK` → back, plus `
 Exported fields set per instance in the level: `passive` (training dummy),
 `max_hp`, speeds and ranges, `respawn_time` (negative = stays dead), `tint`,
 `drop_item`, `xp_reward`. On defeat it emits `defeated`, drops its item and
-calls `Party.gain_xp`.
+calls `Party.gain_kill_xp`.
 
 **How much a hit hurts.** The move's damage, times the mission's `enemy_power`
 (`data/missions/*.tres`: the one number to turn to make a whole ward's ordinary
 enemies hit harder or softer), minus the hero's defence. Armour can never take
 away more than 40% of a hit (`ARMOUR_LIMIT` in `hero_controller.gd`). Bosses
 ignore `enemy_power` and use their own `power`.
+
+**How fast heroes level.** Each mission has a `hero_level` (`data/missions/*.tres`):
+the level a hero should be at by its end. Now it's 4, 6, 8, 10 and 12, so two
+levels a chapter, which reaches about 30 by the end of Act 1. It does two things:
+
+- An enemy's `xp_reward` is multiplied by `hero_level / 4`, so the same trooper
+  pays 25 XP in Cinder Ward and 75 in the city centre.
+- A hero above that level gets 25% less from kills there for each level they're
+  ahead, down to 10%. Replaying a ward stops being worth it by itself. Quest XP
+  is always paid in full.
+
+A new mission needs its own `hero_level`: usually two more than the one before.
+Then run `tests/leveling_test`, which prints the level each ward ends at for the
+main path alone and for doing everything.
 
 **Coming back.** Beaten enemies stay down until the ward is entered again. Only
 an enemy given a `respawn_time` of 0 or more gets up, like the practice trooper

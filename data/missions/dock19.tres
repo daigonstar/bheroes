@@ -11,3 +11,4 @@ briefing = "A Syndicate barge is loading at Dock 19. Get its manifest, in one pi
 scene = "res://scenes/levels/dock19.tscn"
 order = 40
 enemy_power = 1.75
+hero_level = 10

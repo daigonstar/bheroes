@@ -33,6 +33,16 @@ signal pair_changed
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
 const LEVEL_CAP := 40
 const BENCH_XP_SHARE := 0.75
+## Each level costs this much XP times the level you're leaving: 200, 400, 600...
+const XP_PER_LEVEL := 200
+## A kill pays its written XP in a ward made for this level (MissionData.hero_level),
+## and more in later wards: one made for level 8 pays double.
+const KILL_XP_LEVEL := 4.0
+## Heroes above the ward's level get this much less from its kills for each level
+## they're ahead, so replaying a ward doesn't run away with the levels...
+const AHEAD_XP_LOSS := 0.25
+## ...but never less than this share.
+const AHEAD_XP_LEAST := 0.1
 var levels := {}
 var xp := {}
 
@@ -981,18 +991,35 @@ func get_xp(hero_id: StringName) -> int:
 
 ## XP needed to go from this level to the next.
 static func xp_to_next(level: int) -> int:
-	return int(30.0 * pow(level, 1.5))
+	return XP_PER_LEVEL * level
 
 
-## Award XP from a kill: full to the lead, a share to everyone on the bench.
-func gain_xp(amount: int) -> void:
+## Award XP from a beaten enemy. ward_level is the hero_level of the mission it
+## stood in; 0 (no mission) pays what's written.
+func gain_kill_xp(amount: int, ward_level: int) -> void:
+	if ward_level <= 0:
+		gain_xp(amount)
+	else:
+		gain_xp(roundi(amount * ward_level / KILL_XP_LEVEL), ward_level)
+
+
+## The share of a ward's kill XP a hero of this level still gets.
+static func kill_xp_share(level: int, ward_level: int) -> float:
+	return clampf(1.0 - AHEAD_XP_LOSS * (level - ward_level), AHEAD_XP_LEAST, 1.0)
+
+
+## Award XP: full to the lead, a share to everyone on the bench. With a
+## ward_level, heroes who are ahead of that ward get less (kill_xp_share).
+func gain_xp(amount: int, ward_level := 0) -> void:
 	if amount <= 0:
 		return
 	for hero in roster:
 		if not unlocked.has(hero.id):
 			continue
-		var share := amount if hero == lead else int(amount * BENCH_XP_SHARE)
-		_add_xp(hero.id, share)
+		var share := 1.0 if hero == lead else BENCH_XP_SHARE
+		if ward_level > 0:
+			share *= kill_xp_share(get_level(hero.id), ward_level)
+		_add_xp(hero.id, maxi(int(amount * share), 1))
 
 
 func _add_xp(hero_id: StringName, amount: int) -> void:

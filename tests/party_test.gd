@@ -68,7 +68,7 @@ func _run() -> void:
 	print("Levelling while down")
 	Party.reset()
 	Party.set_hp(&"sakura", 0)
-	Party.gain_xp(60)
+	Party.gain_xp(300)
 	check(Party.get_level(&"sakura") == 2, "a fallen hero still earns the bench share")
 	check(Party.get_hp(&"sakura") == 0 and Party.available().size() == 1, "levelling up doesn't revive them")
 

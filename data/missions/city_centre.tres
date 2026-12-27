@@ -11,3 +11,4 @@ briefing = "Follow the patients from Dock 19 to the clinic, and show the city wh
 scene = "res://scenes/levels/city_centre.tscn"
 order = 45
 enemy_power = 2.0
+hero_level = 12

@@ -11,3 +11,4 @@ briefing = "Volt traced the stolen relay drive under the flooded metro. The Glas
 scene = "res://scenes/levels/flooded_metro.tscn"
 order = 30
 enemy_power = 1.5
+hero_level = 8

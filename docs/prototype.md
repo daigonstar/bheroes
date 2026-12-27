@@ -76,7 +76,7 @@ When the lead's HP hits 0, they drop and, after a short beat, the next living he
 
 ## Levelling
 
-Beating the trooper gives 25 XP. The lead gets it all and benched heroes get 75%, so switching never leaves anyone behind. Fallen heroes still earn it, but levelling up doesn't revive them. Each level raises attack, defence and max HP using the growth rates on the hero's `HeroData`, and tops up HP by the new max. Season 1 caps at level 40 (`Party.LEVEL_CAP`). The HUD shows the level and an XP bar under the health bar. The plan for levels and gear across all five seasons is in [design/systems.md](design/systems.md).
+Beating the trooper gives 25 XP in Cinder Ward, and more in later wards ([how fast heroes level](dev/architecture.md)). The lead gets it all and benched heroes get 75%, so switching never leaves anyone behind. Fallen heroes still earn it, but levelling up doesn't revive them. Each level raises attack, defence and max HP using the growth rates on the hero's `HeroData`, and tops up HP by the new max. Season 1 caps at level 40 (`Party.LEVEL_CAP`). The HUD shows the level and an XP bar under the health bar. The plan for levels and gear across all five seasons is in [design/systems.md](design/systems.md).
 
 ## Look
 

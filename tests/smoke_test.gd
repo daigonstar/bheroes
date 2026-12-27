@@ -229,10 +229,10 @@ func _run() -> void:
 	var atk_before: int = party.stats_for(&"renji").attack
 	var max_before: int = party.max_hp_of(&"renji")
 	var hp_before: int = party.get_hp(&"renji")
-	party.gain_xp(400)
+	party.gain_xp(1200)
 	await frames(2)
 	var lvl: int = party.get_level(&"renji")
-	check(lvl >= 4, "XP levels Renji up (Lv %d)" % lvl)
+	check(lvl == 4, "XP levels Renji up (Lv %d)" % lvl)
 	check(party.get_level(&"sakura") >= 3 and party.get_level(&"sakura") <= lvl, "Sakura levels from the bench share (Lv %d)" % party.get_level(&"sakura"))
 	check(party.stats_for(&"renji").attack > atk_before and party.max_hp_of(&"renji") > max_before, "levels raise attack and max HP")
 	check(party.get_hp(&"renji") - hp_before == party.max_hp_of(&"renji") - max_before, "levelling adds the new max HP")
