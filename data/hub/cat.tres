@@ -8,18 +8,21 @@ script = ExtResource("2")
 after = &"ward7"
 first = PackedStringArray("There is black fluff all over Kuro's coat. Nobody has mentioned it.")
 lines = PackedStringArray("It allows this.")
+more = Array[PackedStringArray]([PackedStringArray("It leans into your hand for exactly two seconds, then pretends it didn't."), PackedStringArray("A low, rusty purr starts up somewhere inside it. Like a bad generator."), PackedStringArray("It sniffs your boot, decides you have been somewhere wet, and looks disappointed.")])
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
 first = PackedStringArray("It smells strongly of fish, and won't discuss it.")
 lines = PackedStringArray("It allows this.")
+more = Array[PackedStringArray]([PackedStringArray("It bats once at the end of your coat, misses on purpose, and goes back to looking dignified."), PackedStringArray("It headbutts your shin. Subaru says that means you owe it broth."), PackedStringArray("It blinks very slowly at you. You have been forgiven for being out late.")])
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
 first = PackedStringArray("It has been asleep on the wanted sheet all day. Nobody has the heart.")
 lines = PackedStringArray("It allows this.")
+more = Array[PackedStringArray]([PackedStringArray("It settles on your boots so you cannot leave again. This is a deliberate tactic."), PackedStringArray("It purrs loudly enough to rattle the loose bolt on the map table."), PackedStringArray("It looks up at you, then at Subaru's counter, then back at you. Clear enough.")])
 
 [resource]
 script = ExtResource("1")

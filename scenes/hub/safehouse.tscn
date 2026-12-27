@@ -369,7 +369,7 @@ prompt_height = 88.0
 lines = PackedStringArray()
 
 [node name="Lantern" type="Area2D" parent="Stations"]
-position = Vector2(1144, 0)
+position = Vector2(1110, 0)
 script = ExtResource("13")
 action = 0
 prompt = "Lantern"
@@ -377,6 +377,7 @@ size = Vector2(60, 60)
 prompt_height = 92.0
 lines = PackedStringArray("Lantern: You found us. Are you hurt anywhere? You can tell me. ...All right. Then sit down for a minute and get warm.", "Lantern: The map shows every relay in the city. Archon uses them to listen to people, and to hold on to the ones it took. I'd like to turn them off.", "Lantern: I can't do that from here, and I'm no use in a fight. I'll be on the radio the whole time, though. I promise.")
 speaker = NodePath("../../People/Lantern")
+follows = true
 talks = ExtResource("talk_lantern")
 
 [node name="Sakura" type="Area2D" parent="Stations"]
@@ -389,6 +390,7 @@ size = Vector2(56, 60)
 prompt_height = 88.0
 lines = PackedStringArray("Sakura: Careful, this couch has one really bad spring. I've named him Gerald. Sit on the left.")
 speaker = NodePath("../../People/SakuraAtHome")
+follows = true
 talks = ExtResource("talk_sakura")
 
 [node name="Edda" type="Area2D" parent="Stations"]
@@ -447,6 +449,7 @@ lines = PackedStringArray()
 talks = ExtResource("talk_kuro")
 appears_after = &"kuro_joined"
 speaker = NodePath("../../People/Kuro")
+follows = true
 
 [node name="Volt" type="Area2D" parent="Stations"]
 position = Vector2(996, 0)
@@ -482,11 +485,11 @@ speaker = NodePath("../../People/Ignis")
 [node name="Jukebox" type="Area2D" parent="Stations"]
 position = Vector2(1396, 0)
 script = ExtResource("13")
-action = 0
+action = 6
 prompt = "Jukebox"
 size = Vector2(44, 60)
 prompt_height = 88.0
-lines = PackedStringArray("It takes music discs. The slot is empty for now.")
+lines = PackedStringArray()
 
 [node name="SaveTerminal" type="Area2D" parent="Stations"]
 position = Vector2(1456, 0)
@@ -599,8 +602,8 @@ glint = Vector2(0, -44)
 [node name="Tub" type="Area2D" parent="Stations"]
 position = Vector2(2640, 0)
 script = ExtResource("13")
-action = 0
-prompt = "Look"
+action = 7
+prompt = "Soak"
 size = Vector2(70, 60)
 prompt_height = 88.0
 lines = PackedStringArray("Cedar, steam, and a rubber duck nobody will claim.", "There's a sign-up sheet. Subaru has every night this week.")
@@ -640,11 +643,14 @@ depth = 2.2
 tint = Color(1.0, 0.88, 0.76, 1)
 
 [node name="Lantern" type="Node2D" parent="People"]
-position = Vector2(1144, 0)
+position = Vector2(1110, 0)
 script = ExtResource("14")
 sheet_id = &"lantern"
-routine = PackedStringArray("idle", "table", "idle", "listen")
+routine = PackedStringArray("table", "idle", "listen", "walk", "idle", "walk")
 after_talk = &"point"
+walks = 48.0
+walk_speed = 20.0
+stroll_back = true
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
 flip = true
@@ -693,8 +699,11 @@ position = Vector2(1290, 0)
 script = ExtResource("14")
 sheet_id = &"sakura_hub"
 anim = &"sit"
-routine = PackedStringArray("sit", "polish")
+routine = PackedStringArray("sit", "polish", "sit", "walk", "idle", "walk")
 after_talk = &"laugh"
+walks = 72.0
+walk_speed = 28.0
+stroll_back = true
 depth = 1.6
 flip = true
 appears_after = &"sakura_joined"
@@ -704,7 +713,10 @@ stand_in = "res://assets/heroes/sakura/anims.json"
 position = Vector2(1790, 0)
 script = ExtResource("14")
 sheet_id = &"kuro_hub"
-routine = PackedStringArray("idle", "sit")
+routine = PackedStringArray("lean", "whittle", "walk", "idle", "walk")
+walks = 84.0
+walk_speed = 26.0
+stroll_back = true
 depth = 0.5
 flip = true
 tint = Color(1, 0.94, 0.9, 1)
@@ -716,7 +728,7 @@ stand_in_anim = &"idle"
 position = Vector2(996, 0)
 script = ExtResource("14")
 sheet_id = &"volt_hub"
-routine = PackedStringArray("idle", "sit")
+routine = PackedStringArray("work", "idle", "sit", "work")
 depth = 0.9
 flip = false
 tint = Color(1, 0.94, 0.9, 1)
@@ -1139,6 +1151,7 @@ friend_station = NodePath("../Stations/Sakura")
 [node name="Hero" parent="." instance=ExtResource("5")]
 position = Vector2(110, 0)
 can_switch = false
+can_attack = false
 
 [node name="Decor" type="Node2D" parent="."]
 

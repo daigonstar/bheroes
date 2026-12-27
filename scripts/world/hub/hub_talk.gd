@@ -14,6 +14,9 @@ extends Resource
 @export var first: PackedStringArray = []
 ## Said every time after that. Empty: what they said before this point.
 @export var lines: PackedStringArray = []
+## Extra conversations to rotate through after `lines`, so nobody repeats the
+## same remark every time you stop by.
+@export var more: Array[PackedStringArray] = []
 
 @export_group("Where they are and what they do")
 ## They stand here from now on, in pixels from the left. 0: stay put.

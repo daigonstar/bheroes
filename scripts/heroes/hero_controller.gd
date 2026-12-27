@@ -85,6 +85,8 @@ const EMBER_PER_PARRY := 25.0
 @export var follow_party := true
 ## Off in the hub: Tab / RB does nothing and the HUD hides the bench.
 @export var can_switch := true
+## Off in the hub: attacks, supers, dashes, dodges and guard do nothing.
+@export var can_attack := true
 ## On in a duel: if this hero falls, nobody tags in for them.
 var fights_alone := false
 ## Past caring (Kuro against the last of the Tailor's styles, TailorFight): hits
@@ -426,34 +428,35 @@ func _state_move(delta: float) -> void:
 	_apply_gravity(delta)
 	_hover(delta, on_floor)
 
-	if _wants(&"attack_light"):
-		if _follow_time > 0.0 and hero.get_move(hero.dash_follow):
-			_start_follow()
-		elif _counter_time > 0.0 and hero.counter_move != &"":
-			_counter_time = 0.0
-			_try_attack(hero.counter_move)
-		else:
-			_try_attack(_carry_on(&"next_light", hero.ground_light if on_floor else hero.air_light))
-		return
-	if _wants(&"attack_heavy"):
-		if on_floor and input.is_held(&"move_up") and hero.up_heavy != &"":
-			_try_attack(hero.up_heavy)
-		else:
-			_try_attack(_carry_on(&"next_heavy", hero.ground_heavy if on_floor else hero.air_heavy))
-		return
-	if input.just_pressed(&"super") and _start_super():
-		return
-	if input.just_pressed(&"dash") and _can_dash(on_floor):
-		_start_dash()
-		return
-	if input.just_pressed(&"dodge") and _can_dodge():
-		_start_dodge(axis)
-		return
-	if input.is_held(&"guard") and on_floor and hero.can_guard and has_anim(&"block"):
-		_enter(State.GUARD)
-		velocity.x = 0.0
-		_play(&"block", true)
-		return
+	if can_attack:
+		if _wants(&"attack_light"):
+			if _follow_time > 0.0 and hero.get_move(hero.dash_follow):
+				_start_follow()
+			elif _counter_time > 0.0 and hero.counter_move != &"":
+				_counter_time = 0.0
+				_try_attack(hero.counter_move)
+			else:
+				_try_attack(_carry_on(&"next_light", hero.ground_light if on_floor else hero.air_light))
+			return
+		if _wants(&"attack_heavy"):
+			if on_floor and input.is_held(&"move_up") and hero.up_heavy != &"":
+				_try_attack(hero.up_heavy)
+			else:
+				_try_attack(_carry_on(&"next_heavy", hero.ground_heavy if on_floor else hero.air_heavy))
+			return
+		if input.just_pressed(&"super") and _start_super():
+			return
+		if input.just_pressed(&"dash") and _can_dash(on_floor):
+			_start_dash()
+			return
+		if input.just_pressed(&"dodge") and _can_dodge():
+			_start_dodge(axis)
+			return
+		if input.is_held(&"guard") and on_floor and hero.can_guard and has_anim(&"block"):
+			_enter(State.GUARD)
+			velocity.x = 0.0
+			_play(&"block", true)
+			return
 	if input.just_pressed(&"cycle_item") and follow_party:
 		Party.cycle_quick_item()
 	if input.just_pressed(&"use_item") and follow_party and Party.use_consumable():

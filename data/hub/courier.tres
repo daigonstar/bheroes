@@ -8,29 +8,34 @@ script = ExtResource("2")
 after = &"cinder_ward"
 first = PackedStringArray("Courier: Right, so, there's NO drones. On Noodle Street. None! So I did the corner no-handed, and then I did it again so somebody would see, and...", "Courier: ...and I dropped a soup. Don't tell Subaru about the soup.")
 lines = PackedStringArray("Courier: I'm not hiding, I'm on a break. It's a long break. Is Subaru looking?")
+more = Array[PackedStringArray]([PackedStringArray("Courier: Honestly, Cinder-Ward feels twice as big without searchlights on your neck. I delivered three orders early! Nobody knew what to do!"), PackedStringArray("Courier: Your coat's cool, by the way. Doesn't it catch in your chain? Oh, right, you don't ride. You just jump off roofs like a lunatic."), PackedStringArray("Courier: Tell Lantern I'll run messages to Ward-7 for half price. Actually, free. Don't tell my boss I said free.")])
 
 [sub_resource type="Resource" id="ward7"]
 script = ExtResource("2")
 after = &"ward7"
 first = PackedStringArray("Courier: Did YOU fix my bike? Somebody fixed my bike. It's got these blue bolts, and it does sixty now. I mean, it could. If I tried. Which I haven't.")
 lines = PackedStringArray("Courier: So the metal lady said 'wear a helmet', and I said 'I'm fine', and she just looked at me. Anyway, this is my helmet.")
+more = Array[PackedStringArray]([PackedStringArray("Courier: I tried to ask the ninja guy for a shortcut through Ward-7 and he just pointed at a sheer brick wall. I think he was serious."), PackedStringArray("Courier: Sixty miles an hour on wet cobbles! Well, forty. Thirty-five. Look, it felt like sixty, all right?")])
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
 first = PackedStringArray("Courier: You know that bell sound? Under the road? You don't? I thought everybody... I've been hearing it for a YEAR. I thought it was my ears.", "Courier: It's stopped. Was that you? That was you! I'm not scared of it. I wasn't. I just went the long way round.")
+more = Array[PackedStringArray]([PackedStringArray("Courier: People are actually using the dry overpass near the metro again. Saved me ten minutes on the evening run!")])
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
 first = PackedStringArray("Courier: Right, so, there's this massive guy on a crane, yeah, and he goes 'is that noodles', and his hand's on FIRE, and I go 'yep'.", "Courier: He gave me a hundred! For a six! I'm basically his mate now.")
 lines = PackedStringArray("Courier: He asked if the quiet one's eating all right. I said who? And he went 'nobody, forget it', and ate the box. The actual box.")
+more = Array[PackedStringArray]([PackedStringArray("Courier: If your fire mate ever wants a regular delivery, I'll bring him two boxes. One for the noodles, one to chew on."), PackedStringArray("Courier: Dock 19's quieter since you went down there. Still smells like wet rope, though. Nothing fixes wet rope.")])
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
 first = PackedStringArray("Courier: You're famous! I mean, bad famous. You're on my delivery box. I put a prawn sticker over your face, no offence, it's the only sticker I had.")
 lines = PackedStringArray("Courier: They stopped me at the bridge and I went, 'It's just noodles', and my voice did this thing, this squeak. But they let me through!")
+more = Array[PackedStringArray]([PackedStringArray("Courier: Half the riders on the night shift have your footage on their phones. Nobody's deleting it, neither."), PackedStringArray("Courier: If you need anything smuggled past the centre checkpoints, I've got a false bottom in my soup crate. Don't tell Subaru.")])
 
 [resource]
 script = ExtResource("1")

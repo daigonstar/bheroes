@@ -26,6 +26,9 @@ extends Node2D
 ## "walk" comes up in their Routine. 0: they stay put.
 @export var walks := 0.0
 @export var walk_speed := 22.0
+## On for someone with a seat or station at home: first "walk" goes out into the
+## room, the next "walk" comes back to their home spot and faces Flip again.
+@export var stroll_back := false
 ## Metres behind the play plane. 0 is level with the hero.
 @export var depth := 0.6
 ## Lifts the feet off the floor (metres), for someone sitting on a stool.
@@ -61,6 +64,7 @@ var _loops := 0
 var _talking := false
 var _home_x := 0.0
 var _heading := 1.0
+var _away := false
 var _anchor := Vector2.ZERO
 var _cell := Vector2.ZERO
 
@@ -79,7 +83,7 @@ func _process(delta: float) -> void:
 		return
 	if appears_after != &"":
 		_refresh()
-	if walks > 0.0 and sprite.animation == &"walk":
+	if walks > 0.0 and not _talking and sprite.animation == &"walk":
 		_stroll(delta)
 	elif walks <= 0.0:
 		set_process(not sprite.visible)
@@ -87,6 +91,17 @@ func _process(delta: float) -> void:
 
 ## Walks to one end of the beat, then turns round and does the next thing.
 func _stroll(delta: float) -> void:
+	if stroll_back:
+		var target := _home_x if _away else _home_x + walks * _heading
+		_face(target < position.x)
+		position.x = move_toward(position.x, target, walk_speed * delta)
+		if is_equal_approx(position.x, target):
+			_away = not _away
+			if not _away:
+				_face(flip)
+			_next()
+		sprite.global_position.x = global_position.x / PPM
+		return
 	position.x += _heading * walk_speed * delta
 	if (position.x - _home_x) * _heading >= walks:
 		position.x = _home_x + walks * _heading
