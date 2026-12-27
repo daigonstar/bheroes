@@ -123,9 +123,34 @@
             "fps": 6
           },
           {
+            "skip": true,
+            "frames": 3
+          }
+        ]
+      ]
+    },
+    {
+      "file": "kuro_draw.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
             "name": "draw",
-            "frames": 3,
-            "fps": 10
+            "frames": 8,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "sheathe",
+            "frames": 8,
+            "drop": [
+              5
+            ],
+            "fps": 11
           }
         ]
       ]

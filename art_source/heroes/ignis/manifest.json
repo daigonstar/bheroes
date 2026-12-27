@@ -37,19 +37,17 @@
         [
           {
             "name": "heavy",
-            "frames": 8,
-            "fps": 12
+            "frames": 9,
+            "fps": 13
           }
         ],
         [
           {
             "name": "block",
-            "frames": 4,
-            "fps": 8,
+            "frames": 1,
+            "fps": 6,
             "loop": true
-          }
-        ],
-        [
+          },
           {
             "name": "hurt",
             "frames": 4,

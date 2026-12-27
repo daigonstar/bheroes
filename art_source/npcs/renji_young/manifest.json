@@ -1,0 +1,67 @@
+{
+  "id": "renji_young",
+  "output": "assets/npcs/renji_young",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    108
+  ],
+  "height": 68,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "renji_00_memory.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "light1",
+            "frames": 6,
+            "fps": 14
+          }
+        ],
+        [
+          {
+            "name": "light2",
+            "frames": 4,
+            "fps": 14
+          },
+          {
+            "name": "heavy",
+            "frames": 5,
+            "fps": 11
+          }
+        ],
+        [
+          {
+            "name": "block",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "hurt",
+            "frames": 4,
+            "fps": 10
+          }
+        ]
+      ]
+    }
+  ]
+}

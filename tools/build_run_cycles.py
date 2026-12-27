@@ -68,23 +68,25 @@ HEROES = {
         "folder": "art_source/enemies/ignis_rival", "from": "ignis_rival_01.png",
         "speed": 120.0,  # walk_speed in scenes/enemies/ignis_rival.tscn
         "size": 1.15, "stride": 122, "foot_front": 37,
-        "crop": (20, 425, 310, 765), "idle": (0, 0, 330, 400), "body_x": 170, "ground": 326,
+        "zoom": 1.265, "crop": (10, 373, 300, 713), "idle": (0, 0, 245, 358), "body_x": 170, "ground": 326,
         "hip": (152, 186), "far_hip": (160, 184), "knee": (200, 232), "ankle": (222, 295),
         "shoulder": (143, 80), "far_shoulder": (228, 112), "foot_tilt": 27, "ball": (28, 24),
         "loose_top": True, "hip_size": 30, "arm_swing": 15, "shoulder_from": 130, "scarf": False, "tail_from": 150,
         "blade": None,
-        "arm": [(48, 170), (48, 130), (70, 62), (138, 58), (150, 62), (161, 80), (158, 98), (146, 103),
-                (105, 104), (96, 140), (96, 170)],
-        "far_arm": [(221, 122), (233, 92), (243, 98), (250, 82), (290, 78), (290, 168), (240, 168), (219, 140)],
-        "far_arm_root": [(208, 105), (233, 92), (233, 142), (208, 130)],
-        "thigh": [(118, 180), (150, 178), (182, 180), (206, 202), (217, 222), (216, 244), (196, 250), (174, 240),
-                  (150, 222), (122, 202)],
-        "shin": [(172, 236), (182, 222), (212, 212), (219, 225), (232, 250), (230, 264), (227, 272), (233, 294),
-                 (226, 304), (209, 304), (195, 279), (176, 269), (173, 248)],
-        "foot": [(209, 290), (232, 288), (250, 292), (276, 286), (276, 332), (209, 332)],
-        "leg": [(108, 187), (116, 181), (134, 187), (138, 191), (165, 183), (180, 182), (190, 190), (290, 215),
-                (290, 340), (108, 340)],
-        "rear_leg": [(0, 190), (60, 190), (108, 200), (114, 184), (124, 186), (155, 222), (125, 262), (0, 262)],
+        "arm": [(36, 170), (36, 125), (66, 70), (80, 60), (138, 56), (150, 62), (158, 80), (156, 97), (146, 102), (104,
+                104), (92, 108), (83, 136), (83, 170)],
+        "far_arm": [(234, 100), (241, 97), (250, 92), (290, 88), (290, 170), (240, 170), (220, 146), (221, 132), (229,
+                    118)],
+        "far_arm_root": [(212, 108), (236, 98), (236, 146), (212, 134)],
+        "thigh": [(116, 180), (150, 178), (172, 181), (184, 193), (194, 201), (205, 210), (212, 220), (214, 232), (210,
+                  243), (194, 248), (172, 242), (150, 226), (119, 203)],
+        "shin": [(166, 238), (180, 222), (212, 212), (219, 225), (235, 250), (233, 263), (226, 271), (237, 292), (226,
+                 306), (212, 304), (200, 289), (184, 289), (173, 276), (167, 250)],
+        "foot": [(207, 294), (222, 284), (238, 291), (254, 292), (270, 284), (282, 288), (282, 332), (207, 332)],
+        "leg": [(108, 184), (108, 172), (122, 169), (123, 190), (131, 192), (143, 201), (153, 197), (165, 186), (181,
+                189), (188, 197), (194, 200), (290, 215), (290, 340), (108, 340)],
+        "rear_leg": [(0, 190), (60, 190), (104, 200), (108, 184), (108, 172), (122, 169), (123, 190), (155, 228), (125,
+                     262), (0, 262)],
     },
     "kuro": {"stride": 110, "foot_front": 34},
     "sakura": {
@@ -107,6 +109,7 @@ DEFAULT = {
     "body_x": 160,  # the body's middle; the packer puts this on the hero's position
     "ground": 284,
     "size": 1.0,
+    "zoom": 1.0,  # enlarge the painting this much first
     # Joints
     "hip": (150, 162),
     "far_hip": (157, 160),
@@ -256,10 +259,10 @@ def place(part: Image.Image, pivot, to, degrees: float) -> Image.Image:
     tx, ty = to[0] + ORIGIN[0], to[1] + ORIGIN[1]
     # PIL wants the way back: from the finished picture to the part.
     m = (c, s, pivot[0] - c * tx - s * ty, -s, c, pivot[1] + s * tx - c * ty)
-    out = np.array(part.transform(CELL, Image.Transform.AFFINE, m, Image.Resampling.BICUBIC))
-    # Bicubic overshoots at cut edges, which would show up as bright specks.
-    out[..., :3] = np.minimum(out[..., :3], out[..., 3:])
-    return Image.fromarray(out, "RGBA")
+    out = np.array(part.transform(CELL, Image.Transform.AFFINE, m, Image.Resampling.BICUBIC), np.uint16)
+    # PIL hands back plain colours, and over() wants them multiplied, or cut edges show up as bright lines.
+    out[..., :3] = out[..., :3] * out[..., 3:] // 255
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
 
 
 def smooth_path(keys, p: float):
@@ -356,6 +359,8 @@ def build(hero: str):
         man = json.load(fh)
     # The same corrections the packer makes (eye colours, Kuro's crimson blade).
     painting, _ = touch_up(painting, next(s for s in man["sheets"] if s["file"] == name))
+    if rig["zoom"] != 1.0:  # painted smaller than the rig's points were measured on
+        painting = painting.resize([round(v * rig["zoom"]) for v in painting.size], Image.Resampling.BICUBIC)
     parts = {k: premultiplied(v) for k, v in cut_parts(np.array(painting.crop(rig["crop"])), rig).items()}
 
     sheet = Image.new("RGBA", (CELL[0] * FRAMES, 400 + CELL[1]))

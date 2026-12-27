@@ -28,7 +28,10 @@
           }
         ],
         [
-          {"skip": true, "frames": 8}
+          {
+            "skip": true,
+            "frames": 8
+          }
         ],
         [
           {
@@ -53,10 +56,31 @@
     },
     {
       "file": "ignis_rival_01b_run.png",
-      "ref": [0, 0],
+      "ref": [
+        0,
+        0
+      ],
       "rows": [
-        [{"skip": true, "frames": 1}],
-        [{"name": "run", "frames": 12, "fps": 16, "loop": true, "align": "row", "pitch": [440, 245], "speed": 120}]
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 12,
+            "fps": 15,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              440,
+              245
+            ],
+            "speed": 120
+          }
+        ]
       ]
     },
     {
@@ -152,8 +176,7 @@
             "fps": 10
           }
         ]
-      ],
-      "scale_fix": 0.95
+      ]
     },
     {
       "file": "ignis_rival_04_scene.png",
@@ -194,8 +217,65 @@
             "fps": 5
           }
         ]
+      ]
+    },
+    {
+      "file": "ignis_rival_05_story.png",
+      "ref": [
+        0,
+        0
       ],
-      "scale_fix": 0.94
+      "rows": [
+        [
+          {
+            "name": "crossed",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "jump_squat",
+            "frames": 2,
+            "fps": 10
+          },
+          {
+            "name": "apex",
+            "frames": 2,
+            "fps": 8,
+            "align": "row"
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 8,
+            "align": "row",
+            "loop": true
+          },
+          {
+            "name": "land",
+            "frames": 2,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "sit",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
     }
   ]
 }
