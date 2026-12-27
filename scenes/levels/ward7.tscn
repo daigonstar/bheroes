@@ -838,7 +838,7 @@ lore_id = &"observer_dossier"
 position = Vector2(6200, -40)
 
 [node name="AstrellaGlad" parent="Stage/Story" instance=ExtResource("astrella_glad")]
-position = Vector2(420, 0)
+position = Vector2(130, 0)
 
 [node name="FirstBlade" type="Node2D" parent="Stage/Story"]
 position = Vector2(1090, -28)
@@ -876,7 +876,7 @@ mark_id = &"tw_seen"
 after_clear = true
 any_pair = true
 needs_marks = Array[StringName]([&"tw_lio"])
-lines = PackedStringArray("@clear 900", "@camera 230 -70 0.8", "@cast TAM tam 40 -200 fall", "@drop TAM 150 0", "KURO: There.", "@leap TAM 460 -100 0.55", "@leap TAM 500 -100 0.24", "@leap TAM 830 0 0.6", "@leap TAM 1240 14 0.6", "@wait 0.5", "KURO: Heel. Heel. And there, did you hear it?", "RENJI: I heard a tile go. || SAKURA: I heard a tile come off. || VOLT: I heard one loose tile.", "KURO: We spent years being taught not to do that.", "@camera hero")
+lines = PackedStringArray("@clear 900", "@camera 230 -70 0.8", "@cast TAM tam 40 -200 fall", "@drop TAM 150 0", "KURO: There.", "@leap TAM 460 -100 0.55", "@leap TAM 500 -100 0.24", "@leap TAM 800 0 0.6", "@leap TAM 1240 14 0.6", "@wait 0.5", "KURO: Heel. Heel. And there, did you hear it?", "RENJI: I heard a tile go. || SAKURA: I heard a tile come off. || VOLT: I heard one loose tile.", "KURO: We spent years being taught not to do that.", "@camera hero")
 
 [node name="LedgeTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(80, 0)

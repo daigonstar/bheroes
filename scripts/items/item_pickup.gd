@@ -104,7 +104,7 @@ func _draw() -> void:
 
 func _draw_name() -> void:
 	var hero := get_tree().get_first_node_in_group(&"hero") as Node2D
-	if hero == null:
+	if hero == null or StoryScene.showing:  # no names over a cutscene
 		return
 	var gap := hero.global_position.distance_to(global_position)
 	if gap > NEAR:
