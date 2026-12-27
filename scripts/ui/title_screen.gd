@@ -189,6 +189,8 @@ func _move_cursor(step: int) -> void:
 
 
 func is_enabled(item: StringName) -> bool:
+	if item == &"quit":
+		return not OS.has_feature("web")  # a browser tab can't close itself
 	return item != &"continue" or has_save
 
 

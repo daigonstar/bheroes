@@ -116,6 +116,30 @@ func _run() -> void:
 	check(Music.active_player() == shared and shared.playing, "two names sharing a song don't restart it")
 	Music.stop(0.0)
 
+	# --- Songs fetched in the browser version ---------------------------------
+	Music._web_songs = {"far_song": 3.5}
+	Music._fetching[&"far_song"] = null  # pretend it's on its way
+	check(Music.has_track(&"far_song"), "a song on the website counts as a track")
+	Music.play(&"ward7_rooftops", 0.0)
+	Music.play_from(&"far_song", 20.0, 0.0)
+	check(Music.current == &"far_song" and not Music.is_playing(), "it's silent until the song arrives")
+	await get_tree().create_timer(0.3).timeout
+	var bytes := FileAccess.get_file_as_bytes("res://assets/music/hub.ogg")
+	Music._arrived(&"far_song", AudioStreamOggVorbis.load_from_buffer(bytes))
+	var far := Music.active_player()
+	check(far.playing and far.stream.loop and far.stream.loop_offset == 3.5, "then it plays, with its loop")
+	await get_tree().create_timer(0.2).timeout
+	check(far.get_playback_position() > 20.2, "...from where it would have been by now (%.2f)" % far.get_playback_position())
+	Music.stop(0.0)
+	Music._fetched.clear()
+	Music._fetching[&"far_song"] = null
+	Music.play(&"far_song", 0.0)
+	Music.stop(0.0)
+	Music._arrived(&"far_song", AudioStreamOggVorbis.load_from_buffer(bytes))
+	check(not Music.is_playing(), "a song that arrives after it's been stopped stays quiet")
+	Music._web_songs = {}
+	Music._fetched.clear()
+
 	# --- Looping ----------------------------------------------------------
 	var mp3 := AudioStreamMP3.new()
 	Music._set_looping(mp3, true)

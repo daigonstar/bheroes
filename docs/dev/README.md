@@ -42,6 +42,7 @@ that step needs.
 | [ward-connections.md](ward-connections.md) | How the wards join up, and how to add a way from one to another |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |
 | [saving.md](saving.md) | What the game saves, what to do when you add something, and keeping old saves working after an update |
+| [web-build.md](web-build.md) | Making the browser version and putting it on itch.io |
 | [how-to.md](how-to.md) | Step-by-step recipes: add a hero, a move, an enemy, an item, an input action, change the level, add a test |
 | [sound-effects.md](sound-effects.md) | Every sound effect, how to replace one with your own file, and how to add new ones |
 | [combat-feel.md](combat-feel.md) | Why hits feel heavy or light, how jumps and thrown enemies are tuned, and which number to turn |
