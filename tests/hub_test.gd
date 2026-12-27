@@ -568,7 +568,7 @@ func _ignis() -> void:
 			check(_shown("People/Ignis") and hub.station == station("Ignis"), "another day he's back, and you can talk to him")
 			await press(&"move_up")
 			var ignis: HubNpc = hub.get_node("People/Ignis")
-			check(hub.panel.is_open and ignis.sprite.animation == &"flustered", "...and he answers")
+			check(hub.panel.is_open and ignis.sprite.animation == ignis.talk_anim and ignis.talk_anim == &"talk", "...and he answers with his mouth full")
 			heard[hub.panel._pages[0] if "_pages" in hub.panel else ""] = true
 			await frames(12)
 			await press(&"ui_cancel")
