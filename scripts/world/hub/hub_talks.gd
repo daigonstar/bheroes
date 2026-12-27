@@ -6,6 +6,8 @@ extends Resource
 
 @export var talks: Array[HubTalk] = []
 
+var _turn := 0
+
 
 func reached() -> Array[HubTalk]:
 	return talks.filter(func(t: HubTalk) -> bool: return t.happened())
@@ -31,15 +33,27 @@ func hear(who: StringName, news_said: HubTalk) -> void:
 			return
 
 
-## What they say when there's no news. Empty: the station's own Lines.
+## What they say when there's no news. Cycles through `lines` and `more` so
+## nobody repeats the same remark every time. Empty: the station's own Lines.
 func usual() -> PackedStringArray:
+	var pool: Array[PackedStringArray] = []
 	var all := reached()
 	all.reverse()
 	for t in all:
-		var now := StoryCaption.so_far(t.lines)
-		if not now.is_empty():
-			return now
-	return PackedStringArray()
+		var base := StoryCaption.so_far(t.lines)
+		if not base.is_empty():
+			pool.append(base)
+		for extra in t.more:
+			var now := StoryCaption.so_far(extra)
+			if not now.is_empty():
+				pool.append(now)
+		if not t.lines.is_empty() and not pool.is_empty():
+			break
+	if pool.is_empty():
+		return PackedStringArray()
+	var pick := pool[_turn % pool.size()]
+	_turn += 1
+	return pick
 
 
 static func heard_mark(who: StringName, t: HubTalk) -> StringName:

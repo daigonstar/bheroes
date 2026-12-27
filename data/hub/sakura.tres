@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -8,6 +8,7 @@ script = ExtResource("2")
 after = &"cinder_ward"
 first = PackedStringArray("Sakura: Okay so there's a BED, with my name on it, on actual tape, and there's a drawer, and the drawer has nothing in it, it's just for me?", "Sakura: I had a whole room at Kurogane House and I never once cared about a drawer. Is that weird? That's weird. Which bunk's yours?", "Renji: Top one. It leaks. Take the bottom.")
 lines = PackedStringArray("Sakura: Okay, important. This couch has one bad spring, and I've named him Gerald. Sit on the left.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: Subaru tried to give me a second egg and I said no out of politeness and then she put two in anyway. I think I live here now."), PackedStringArray("Sakura: Do you ever look at Lantern's visor and try to guess if they're smiling? I think the flame gets a bit wider. Maybe that's just a draught."), PackedStringArray("Sakura: I tried to polish the floor by the bunks and Renji, it's not dirty, that's just the colour of the concrete. I scrubbed for twenty minutes.", "Renji: Good arm workout."), PackedStringArray("Sakura: The cat sat on my scabbard for an hour so I couldn't get up. I've named him Boss. Don't tell Lantern."), PackedStringArray("Sakura: You left your boots by the pipe again. I moved the left one so it'd actually dry. Don't look at me like that, I was walking past.")])
 
 [sub_resource type="Resource" id="kuro_joined"]
 script = ExtResource("2")
@@ -19,39 +20,52 @@ script = ExtResource("2")
 after = &"ward7"
 first = PackedStringArray("Sakura: Do you think Kuro likes me? He said four whole words at dinner. One of them was 'no', but he said it to me, so.", "Sakura: And Volt asked me what a blanket's for, and I started explaining and then I didn't actually know? Warm? Feelings? I gave her mine.", "Renji: He asked where you were. Earlier.")
 lines = PackedStringArray("Sakura: Don't look now. Kuro's asleep sitting up and the cat's on him. I said don't LOOK, he'll hear you looking.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: Volt asked why I tie my hair up before a fight and I said 'so I can see', and she wrote it down. In a real notebook!"), PackedStringArray("Sakura: I asked Kuro if he ever gets tired of black and he looked at my haori like I'd insulted his ancestors. It's a good red!"), PackedStringArray("Sakura: Subaru's rice cooker told me my posture was 'acceptable'. I don't know if I should bow to it or unplug it.", "Renji: Unplug it."), PackedStringArray("Sakura: Four of us down here now. It actually sounds like a house when everybody's moving about. Even if Kuro doesn't make a sound."), PackedStringArray("Sakura: I caught Volt trying to pet the cat with one finger, like she was testing a hot stove. The cat bit her. She seemed pleased.")])
 
 [sub_resource type="Resource" id="flooded_metro"]
 script = ExtResource("2")
 after = &"flooded_metro"
 first = PackedStringArray("Sakura: Can I say something, and you don't have to say anything back? When it was singing at you, you just... stopped. Your eyes were open.", "Sakura: I kept shouting your name. I didn't know if I was allowed to hit you. I nearly hit you.", "Sakura: Anyway. You're here. Do you want half of this? It's mostly crust.", "Renji: I heard you. Down there. Couldn't hear anything else.")
 lines = PackedStringArray("Sakura: I keep checking you're still in there. Sorry. I'll stop. ...Are you, though? Okay. Good. Stopping.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: My boots are still squelching. Every time I take a step it sounds like I'm apologising to the floor."), PackedStringArray("Sakura: Do you think those people in the metro knew what they were giving up? I keep thinking about the mirrors. I hated the mirrors."), PackedStringArray("Sakura: Lantern made us all drink that ginger stuff Subaru brewed. Even Kuro drank his. Well, he stood behind a pillar and it disappeared."), PackedStringArray("Sakura: Hey. If I ever stop moving like that in a fight, you ARE allowed to hit me. Just, you know, with the flat of the blade.", "Renji: Deal.")])
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
 after = &"dock19"
 first = PackedStringArray("Sakura: You had a whole brother-person? Who's on FIRE? And you were just never going to mention it?", "Sakura: He called me 'kid', which, rude, but then he asked if I'd eaten, so now I don't know what to do with him. Is he always like that?", "Renji: He asks that when he means something else.")
 lines = PackedStringArray("Sakura: I'm not a kid. Do I look like a kid? It's the hair clips, isn't it. I'm not taking them out.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: Ignis eats like somebody's about to take the bowl away. Wait—you do that too. Did Takeda just never give you enough lunch?"), PackedStringArray("Sakura: I smell like harbour water and burnt coat. Subaru gave me the good soap and told me not to tell the boys. Don't tell them."), PackedStringArray("Sakura: Two hundred and twelve names on that manifest. I tried to read them all before bed and got to forty before I had to stop.", "Renji: We're going after them."), PackedStringArray("Sakura: Volt's been matching the names to the posters on the wall. I brought her tea and she actually drank—wait, she just held it to be polite.")])
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
 after = &"city_centre"
 first = PackedStringArray("Sakura: I really thought that was it. I thought they'd see it and everyone would just... I don't know. Put their shopping down.", "Sakura: And then he talked for one minute, and this lady next to me went 'how awful'. About us.", "Sakura: The screens were my idea. I told everybody that it'd work.", "Renji: You did good. ...Have you eaten.", "Sakura: Did I? ...I'm not hungry. Sorry.")
 lines = PackedStringArray("Sakura: There was one student who kept looking at the screen after it went off. I keep thinking about them. I hope they got home all right.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: I'm not giving up. Just so you know. I'm just... quieter today. That's allowed, isn't it?"), PackedStringArray("Sakura: Subaru made dumplings without asking. She always knows when nobody wants to talk about it."), PackedStringArray("Sakura: My face is on a wanted poster and they got my ribbon wrong. Honestly, the disrespect. ...Sorry. Trying to joke.", "Renji: It was a bad drawing."), PackedStringArray("Sakura: If one person up there saw what we showed them and didn't believe Voss, then it wasn't for nothing. Right?")])
 quiet = true
+
+[sub_resource type="Resource" id="lamp_at_gate"]
+script = ExtResource("2")
+after = &"lamp_at_gate"
+first = PackedStringArray("Sakura: She heard us. Behind the gate. I know she did—the latch moved, and then it didn't.", "Sakura: I grew up thinking that wall was there to keep people safe. It's only there to keep them quiet.", "Sakura: Nao's awake, though. She knew her own name. That's something the gate didn't get to keep.", "Renji: You lit the lamp. That was you.", "Sakura: Yeah. ...Thanks for coming up the steps with me.")
+lines = PackedStringArray("Sakura: I keep wondering if I should go back and check the steps. Nao's stubborn, she won't leave Teo alone up there.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: That machine—the Shepherd—it was built to look gentle. Like a hospital van. That's the part that makes my skin crawl."), PackedStringArray("Sakura: My mother used to tell me Kurogane House always opens its doors in a storm. Funny what counts as a storm."), PackedStringArray("Sakura: I'm not going back through that gate. Even if she opens it later. My drawer's down here now.", "Renji: Bottom bunk's still yours."), PackedStringArray("Sakura: Do you think Nao liked the soup? I know it wasn't fancy. Subaru said fancy soup is for people who aren't cold.")])
 
 [sub_resource type="Resource" id="thirty_two"]
 script = ExtResource("2")
 after = &"thirty_two"
 first = PackedStringArray("Sakura: Kuro sat next to me at dinner. He didn't say why. I talked the whole time, and when I stopped, he went 'And?'. He was LISTENING!", "Sakura: He says I argue. I said I don't. And he said, 'So did she', and then he just ate his rice.", "Renji: You do argue.", "Sakura: I know. I'm glad I do.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: Kuro moved his mat closer to the sofa. He said there was a draught by the wall. There's no draught, we're underground!")])
 
 [sub_resource type="Resource" id="centre_chiyo_gone"]
 script = ExtResource("2")
 after = &"centre_chiyo_gone"
 first = PackedStringArray("Sakura: She used to cut my toast into stars. I was fourteen. I told her to stop, and she did.", "Sakura: I wish I hadn't told her to stop.", "Sakura: You can stay if you want. You don't need to say anything.", "Renji: There's tea. It's plum.")
 lines = PackedStringArray("Sakura: Hi. I'm okay. I'm not, but I'm okay. Sit with me a bit?")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: Subaru found out how Chiyo made the plum tea. She pretended she just happened to have it. I'm not going to tell her I know."), PackedStringArray("Sakura: I keep remembering small things. Like how she always checked my collar before I went out. Stupid things. Good things."), PackedStringArray("Sakura: Thanks for not giving me a speech, Renji. Everybody at Kurogane House would have given me a speech.", "Renji: Bad at speeches.")])
 routine = PackedStringArray("sit")
 quiet = true
 
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("thirty_two"), SubResource("centre_chiyo_gone")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("thirty_two"), SubResource("centre_chiyo_gone")])
