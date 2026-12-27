@@ -9,6 +9,9 @@ const VERBS := {"cast": 3, "walk": 3, "act": 3, "face": 3, "drop": 3, "leap": 5,
 ## Everyone here is Renji alone: Cinder Ward can be walked before Sakura joins.
 const ALONE := ["res://scenes/levels/cinder_ward.tscn", "res://scenes/levels/cinder_side.tscn", "res://scenes/areas/cinder_heights.tscn"]
 
+## Wards that open after the pier (Dock 19), where Ignis first turns up.
+const AFTER_THE_PIER := ["dock19", "city_centre", "centre_"]
+
 ## What lines wait for ("?mark KURO: ..."), and every mark a scene leaves.
 var waited_for := {}
 var marks := {}
@@ -54,6 +57,7 @@ func _read(path: String) -> void:
 			var played: Variant = HubScene.NODES.find_key(NodePath(who))
 			in_the_room.append(played if played else who.to_upper())
 	for i in state.get_node_count():
+		_ignis_waits(path, state, i)
 		for p in state.get_node_property_count(i):
 			var value: Variant = state.get_node_property_value(i, p)
 			if state.get_node_property_name(i, p) == &"mark_id":
@@ -61,6 +65,22 @@ func _read(path: String) -> void:
 			if value is PackedStringArray:
 				var where := "%s %s.%s" % [path.get_file(), state.get_node_name(i), state.get_node_property_name(i, p)]
 				_check_lines(where, value, path in ALONE and state.get_node_property_name(i, p) == &"offer" and not _needs_a_hero(state, i))
+
+
+## In the wards that open before the pier, a scene with Ignis in it has to wait
+## until the duel there is over.
+func _ignis_waits(path: String, state: SceneState, node: int) -> void:
+	if AFTER_THE_PIER.any(func(ward: String) -> bool: return path.get_file().begins_with(ward)):
+		return
+	var there := false
+	var waits := false
+	for p in state.get_node_property_count(node):
+		var value: Variant = state.get_node_property_value(node, p)
+		if value is PackedStringArray:
+			there = there or Array(value).any(func(line: String) -> bool: return line.begins_with("@cast IGNIS "))
+		elif state.get_node_property_name(node, p) == &"needs_marks":
+			waits = (value as Array).has(&"dock19_manifest")
+	check(waits or not there, "%s %s: Ignis isn't seen before the pier" % [path.get_file(), state.get_node_name(node)])
 
 
 ## A side mission that is only offered to one hero: they're always there for it.
