@@ -29,19 +29,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 6,
-            "fps": 5.5,
-            "loop": true,
-            "speed": 48,
-            "order": [
-              3,
-              2,
-              1,
-              5,
-              4,
-              1
-            ]
+            "skip": true,
+            "frames": 6
           }
         ],
         [
@@ -50,6 +39,35 @@
             "frames": 4,
             "fps": 6,
             "loop": true
+          }
+        ]
+      ]
+    },
+    {
+      "file": "relay_captain_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 21.3,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              524,
+              265
+            ],
+            "speed": 74
           }
         ]
       ]

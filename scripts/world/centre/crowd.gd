@@ -128,6 +128,7 @@ func _process(delta: float) -> void:
 			_next(who)
 		var spr: AnimatedSprite3D = who["sprite"]
 		if spr.animation == &"walk":
+			SpriteSheet.keep_step(spr, who["speed"])
 			who["x"] += who["dir"] * who["speed"] * delta
 			if who["x"] < 0.0 or who["x"] > width:
 				who["dir"] = -who["dir"]
@@ -156,6 +157,7 @@ func _next(who: Dictionary) -> void:
 				who["dir"] = -who["dir"]
 	var spr: AnimatedSprite3D = who["sprite"]
 	if spr.animation != anim or not spr.is_playing():
+		spr.speed_scale = 1.0
 		spr.play(anim)
 		spr.frame = _rng.randi() % spr.sprite_frames.get_frame_count(anim)
 

@@ -132,6 +132,50 @@ fights and in cutscenes (`SpriteSheet.keep_step`).
 If you'd rather paint a run by hand, put the painting in the manifest instead of
 the `01b_run` sheet.
 
+### Walk cycles
+
+Everyone else has the same problem, so enemies, bosses, townspeople, Suzu and Tam
+get their steps from a second script:
+
+```
+python3 tools/build_walk_cycles.py trooper
+python3 tools/pack_hero_sheets.py art_source/enemies/trooper/manifest.json
+```
+
+It cuts one painted frame into a body and one leg, and walks twelve frames with
+that leg and a darker copy behind it. Where each person is cut is in
+`tools/walk_rigs.py`: `leg` goes round one leg, `hem` is the lower edge of the
+body, `front` is anything that hangs in front of the legs (a baton, a shield), and
+`hip`, `knee`, `ankle`, `heel` and `toe` are the joints. People in robes only have
+a foot. `stride` is how far a planted foot travels; leave it out and it's worked
+out from the length of the leg.
+
+**If a walk looks odd**, check three things first. The legs should hang under the
+middle of the body: `near_hip` and `far_hip` move them left and right. Keep the two within a
+pixel or so of each other, or the thighs cross. The steps
+may be too long: lower `stride`. And on someone who half faces us, a hand must
+never cross the belly: keep `by` around 9 and use `rest` to turn the arm out.
+
+**Arms** swing against the legs. `arm` goes round the near arm and `far_arm` round
+the other, each with its shoulder. `by` is how many degrees it swings (small for
+someone carrying a bag or a baton), `elbow` and `wrist` let it bend as it comes
+forward, and `under` outlines the body behind the arm, which is painted in from
+the colours beside it (or in one flat colour picked with `from`). When the far arm can't be seen in the painting, `copy_arm`
+hangs a darker copy of the near one there. Arms that are crossed, in a pocket or
+hold something in front (Kuro, the shield, the lance) stay as they were painted.
+
+**To add someone new**: open their sheet in an image editor, pick a walk frame
+where one leg is easy to see, copy a similar person's entry in `walk_rigs.py` and
+move the points. Then run the first script with `--manifest`, which also swaps the
+painted walk for the built one in their manifest. After changing `walk_speed`,
+change `speed` in the rig too and run it the same way.
+
+Every enemy steps as fast as it's moving by itself (`enemy.gd`). In a cutscene,
+call `SpriteSheet.keep_step(sprite, speed)` after `play(&"walk")`, and set
+`speed_scale` back to 1 when they stop.
+
+Volt and Ten float, so they have no steps. The stray cat's painted walk is fine.
+
 ## The Cinder Ward tile set
 
 Your four sheets (street, industrial, tunnel, rooftop) are in

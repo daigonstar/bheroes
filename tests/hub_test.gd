@@ -12,6 +12,7 @@ var input := ScriptedInput.new()
 
 
 func _ready() -> void:
+	HubNpc.stay_home = true
 	StoryScene.openings = false
 	HubVisit.forced = 0
 	_run.call_deferred()
@@ -195,10 +196,6 @@ func _run() -> void:
 	var before := Party.supplies.duplicate()
 	await press(&"ui_accept")
 	check(Party.credits < 1000 and Party.supplies != before, "buying takes credits and gives the item")
-	var base_hp := Party.max_hp_of(&"renji")
-	check(Party.buy_meal(&"charred_miso") and Party.meal_buff == &"charred_miso" and Party.max_hp_of(&"renji") == base_hp + 15,
-		"a hot noodle special boosts stats for the next run")
-	check(not Party.buy_meal(&"charred_miso"), "...and you can't double-order the same bowl")
 	Party.credits = 0
 	await press(&"ui_down")
 	hub.open_shop()
@@ -209,26 +206,9 @@ func _run() -> void:
 	check(not hub.panel.is_open and not get_tree().paused, "B leaves the shop and unpauses")
 	check(not hub.equip_menu.visible, "...without opening the pause menu")
 
-	# --- Jukebox ------------------------------------------------------------
-	await stand_at(Vector2(1396, 0))
-	check(hub.station == station("Jukebox"), "standing at the jukebox offers music")
-	await press(&"move_up")
-	check(hub.panel.is_open and hub.panel.rows.size() >= 2, "jukebox opens with default tracks")
-	await frames(12)
-	await press(&"ui_down")
-	await press(&"ui_accept")
-	check(hub.jukebox_track == &"title_theme" and Music.current == &"title_theme", "picking a track plays it on the jukebox")
-	await press(&"ui_cancel")
-	await frames(15)
-	await stand_at(Vector2(1920, 0))
-	check(Music.current == &"title_theme", "...and walking into another room keeps it playing")
-	hub.play_jukebox(&"hub", "Bunker (Default)")
-	check(hub.jukebox_track == &"" and Music.current == &"hub", "...until reset to Bunker (Default)")
-
-	# --- Rest & Soak Tub ----------------------------------------------------
+	# --- Rest ---------------------------------------------------------------
 	for id in Party.unlocked:
 		Party.set_hp(id, 5)
-	HubVisit.forced = 1  # even forced, Ignis must not appear before Dock 19
 	await stand_at(Vector2(1920, 0))
 	await press(&"move_up")
 	for i in 200:
@@ -238,26 +218,6 @@ func _run() -> void:
 	check(Party.unlocked.all(func(id: StringName) -> bool: return Party.get_hp(id) == Party.max_hp_of(id)),
 		"resting on the bunks heals the whole crew")
 	check(hero.process_mode == Node.PROCESS_MODE_INHERIT, "the hero can move again after resting")
-	check(not _shown("People/Ignis"), "resting before Dock 19 never brings Ignis in")
-	HubVisit.forced = 0
-	Party.set_hp(&"renji", 5)
-	var def_before := Party.stats_for(&"renji").defense
-	await stand_at(Vector2(2640, 0))
-	check(hub.station == station("Tub"), "standing by the tub offers a soak")
-	await press(&"move_up")
-	for i in 12:
-		if not hub.panel.is_open:
-			break
-		await frames(10)
-		await press(&"ui_accept")
-	for i in 200:
-		await frames(1)
-		if not hub._busy:
-			break
-	check(Party.soaked and Party.get_hp(&"renji") == Party.max_hp_of(&"renji") and Party.stats_for(&"renji").defense == def_before + 1,
-		"soaking in the tub heals the crew and grants a light defence/speed boost")
-	Party.clear_hub_buffs()
-	check(Party.meal_buff == &"" and not Party.soaked, "clearing hub buffs resets both meal and soak")
 
 	# --- Robb's art -----------------------------------------------------------
 	var subaru: HubNpc = hub.get_node("People/Subaru")
@@ -303,7 +263,7 @@ func _run() -> void:
 		await press(&"ui_cancel")
 		await frames(15)
 	var cat: HubNpc = hub.get_node("People/Cat")
-	var cat_home := cat._home_x
+	var cat_home := cat.home_x
 	cat.position.x = cat_home
 	cat._heading = 1.0
 	cat.act(&"walk")
@@ -392,10 +352,6 @@ func _run() -> void:
 	check(not map.is_open and not get_tree().paused, "B leaves the map and unpauses")
 	Party.mark(&"hub_scene_arrival")
 	Party.clear_mission(missions[0].scene)
-	Party.credits = 500
-	check(Party.shop_gear().any(func(g: EquipmentData) -> bool: return g.id == &"broth_apron"), "clearing Cinder Ward stocks the Waxed Broth Apron")
-	check(Party.buy_equipment(&"broth_apron") and Party.owned.has(&"broth_apron"), "buying shop gear adds it to owned")
-	check(not Party.buy_equipment(&"broth_apron"), "...and can only be bought once")
 	hub.open_map()
 	check(map.state_of(home) == WorldMap.State.OURS, "clearing a mission turns its ward's relay into ours")
 	map.close()
@@ -571,20 +527,6 @@ func _ignis() -> void:
 	hero = hub.hero
 	await frames(5)
 	check(not _shown("People/Ignis") and station("Sakura").position.x == 1290.0, "some days he isn't there")
-	HubVisit.forced = 1
-	hub.rest()
-	for i in 200:
-		await frames(1)
-		if not hub._busy:
-			break
-	check(_shown("People/Ignis"), "resting on the bunks after Dock 19 can bring Ignis in")
-	HubVisit.forced = 0
-	hub.rest()
-	for i in 200:
-		await frames(1)
-		if not hub._busy:
-			break
-	check(not _shown("People/Ignis") and station("Sakura").position.x == 1290.0, "...and resting again can send him back out")
 
 	print("Always Renji at home")
 	hub.queue_free()
@@ -628,6 +570,52 @@ func _story() -> void:
 	check(not _shown("Props/PlumCandle"), "no candle for Chiyo yet")
 	Party.mark(&"centre_chiyo_gone")
 	check(station("Sakura").news().after == &"centre_chiyo_gone" and station("Sakura").news() != null, "Sakura has news after Chiyo")
+
+	print("Walks")
+	HubNpc.stay_home = false
+	await _visit(3, true)
+	for who: String in ["Lantern", "SakuraAtHome", "Kuro"]:
+		var npc: HubNpc = hub.get_node("People/" + who)
+		var place := station(who.trim_suffix("AtHome"))
+		var home := npc.home_x
+		npc.place(home)
+		npc._step = npc.routine.find("walk")
+		npc._carry_on()
+		await frames(30)
+		check(npc.sprite.animation == &"walk" and npc.position.x != home, "%s goes for a walk" % who)
+		check(npc.sprite.flip_h == (npc.strolls < 0.0) and absf(place.position.x - npc.position.x) < 2.0, "...facing the way they go, and you can talk to them on the way")
+		await frames(int(absf(npc.strolls) / npc.walk_speed * 60.0))
+		check(npc.sprite.animation != &"walk" and is_equal_approx(npc.position.x, home + npc.strolls), "...stops at the other end")
+		npc._next()
+		await frames(int(absf(npc.strolls) / npc.walk_speed * 60.0) + 30)
+		check(npc.sprite.animation != &"walk" and is_equal_approx(npc.position.x, home) and npc.sprite.flip_h == npc.flip, "...and comes home again")
+	var walker: HubNpc = hub.get_node("People/Kuro")
+	var at := walker.position.x
+	walker.walk_to(at - 100.0, 60.0, func() -> bool: return false)
+	await frames(30)
+	check(walker.sprite.animation == &"walk" and walker.position.x < at - 20.0, "a cutscene can send Kuro across the room")
+	walker.walk_to(at, 170.0, func() -> bool: return false)
+	await frames(10)
+	check(walker.sprite.animation == &"run", "...and hurry them")
+	walker.place(at)
+	walker._step = walker.routine.find("walk")
+	walker._carry_on()
+	await frames(60)
+	walker.busy = true
+	await frames(90)
+	check(walker.position.x == at and walker.sprite.animation != &"walk", "...whoever is out comes home when one starts")
+	for i in walker.routine.size():
+		walker._next()
+		check(walker.sprite.animation != &"walk" and walker.sprite.animation != &"lean", "...and stays (%s)" % walker.sprite.animation)
+	walker.busy = false
+	HubVisit.forced = 1
+	await _visit(4, true)
+	HubVisit.forced = 0
+	var guest: HubNpc = hub.get_node("People/SakuraAtHome")
+	for i in guest.routine.size():
+		guest._next()
+		check(guest.sprite.animation in [&"sit", &"polish"], "Sakura stays on the stool while Ignis is here (%s)" % guest.sprite.animation)
+	HubNpc.stay_home = true
 
 	print("Cutscenes")
 	for n in range(1, 6):

@@ -44,7 +44,8 @@ func play(who: HeroController) -> void:
 			Party.mark(older.mark_id)
 	for npc: HubNpc in _hub().get_node(^"People").get_children():
 		if npc.walks <= 0.0:
-			_homes[npc] = npc.position.x
+			_homes[npc] = npc.home_x
+			npc.busy = true
 	var camera := _hub().camera
 	_floor = camera.limit_bottom
 	camera.limit_bottom = _floor + ROOM_FOR_WORDS
@@ -59,6 +60,7 @@ func release() -> void:
 	for npc: HubNpc in _homes:
 		npc.speak(false)
 		npc.place(_homes[npc])
+		npc.busy = false
 	_homes.clear()
 	if playing:
 		var visit := get_node_or_null(ends_visit) as HubVisit

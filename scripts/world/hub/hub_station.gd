@@ -124,10 +124,12 @@ func catch_up() -> void:
 		if t.move_to > 0.0:
 			position.x = t.move_to
 			if who:
-				who.position.x = t.move_to
+				who.place(t.move_to)
 		if who:
 			if not t.routine.is_empty():
 				who.routine = t.routine
+			if t.strolls != 0.0:
+				who.strolls = t.strolls
 			who.quiet = t.quiet
 
 

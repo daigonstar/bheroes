@@ -61,7 +61,7 @@
       ]
     },
     {
-      "file": "sakura_hub_walk.png",
+      "file": "sakura_hub_01b_walk.png",
       "ref": [
         0,
         0
@@ -69,10 +69,22 @@
       "rows": [
         [
           {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
             "name": "walk",
-            "frames": 8,
-            "fps": 8,
-            "loop": true
+            "frames": 12,
+            "fps": 15.9,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              250,
+              138
+            ],
+            "speed": 50
           }
         ]
       ]

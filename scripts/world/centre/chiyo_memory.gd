@@ -78,9 +78,11 @@ func _play_out() -> void:
 	_petals()
 	await fade(0.0, 1.4)
 	await wait(0.8)
+	SpriteSheet.keep_step(woman, 242.0 / 3.6)
 	var walk := create_tween()
-	walk.tween_property(woman, ^"position:x", -8.0, 0.1 if _skip else 2.6)
+	walk.tween_property(woman, ^"position:x", -8.0, 0.1 if _skip else 3.6)
 	await walk.finished
+	woman.speed_scale = 1.0
 	woman.play(&"idle")
 	await say(garden)
 	woman.play(&"talk")

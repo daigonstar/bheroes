@@ -78,9 +78,7 @@ func _think(delta: float) -> void:
 		var speed := walk_speed * lerpf(0.5, 1.0, breath()) if gap > 56.0 else 0.0
 		velocity.x = move_toward(velocity.x, speed * facing, 900.0 * delta)
 		_play(&"run" if speed > 0.0 else &"idle")
-		sprite.speed_scale = 0.7 if speed > 0.0 else 1.0
 		return
-	sprite.speed_scale = 1.0
 	# The form, a piece at a time: it goes round in order, the way it was taught.
 	_last = (_last + 1) % 3
 	if gap > 130.0:

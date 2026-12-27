@@ -31,10 +31,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 8,
-            "fps": 8,
-            "loop": true
+            "skip": true,
+            "frames": 8
           }
         ],
         [
@@ -49,6 +47,35 @@
             "name": "toll_2",
             "frames": 7,
             "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "arch_cantor_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 22.7,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              384,
+              160
+            ],
+            "speed": 64
           }
         ]
       ]

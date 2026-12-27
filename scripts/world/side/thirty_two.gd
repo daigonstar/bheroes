@@ -262,6 +262,7 @@ func _on_last_cue(what: StringName) -> void:
 func _run_the_hall() -> void:
 	var suzu := _last._cast["SUZU"] as Node2D
 	_last._act("SUZU", &"run")
+	SpriteSheet.keep_step(_last._sprite("SUZU"), 100.0)
 	var t := suzu.create_tween()
 	t.tween_property(suzu, ^"position:x", suzu.position.x - 260.0, 2.6)
 	t.parallel().tween_property(suzu, ^"modulate:a", 0.0, 1.5).set_delay(1.1)
