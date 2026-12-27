@@ -35,9 +35,11 @@ func _play_out() -> void:
 	var renji := actor(RENJI, -262, &"idle")
 	renji.modulate = Color(0.8, 0.8, 0.88)
 	await fade(0.0, 1.4)
+	SpriteSheet.keep_step(sakura, 248.0 / 1.5)
 	var walk := create_tween()
 	walk.tween_property(sakura, ^"position:x", 38.0, 0.1 if _skip else 1.5)
 	await walk.finished
+	sakura.speed_scale = 1.0
 	sakura.play(&"idle")
 	await say(found)
 	sakura.play(&"interact")

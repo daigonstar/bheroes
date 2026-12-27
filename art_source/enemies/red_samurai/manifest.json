@@ -29,16 +29,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 6,
-            "fps": 7,
-            "loop": true,
-            "order": [
-              0,
-              1,
-              5,
-              2
-            ]
+            "skip": true,
+            "frames": 6
           }
         ],
         [
@@ -64,6 +56,35 @@
             "name": "cut_2",
             "frames": 4,
             "fps": 16
+          }
+        ]
+      ]
+    },
+    {
+      "file": "red_samurai_01b_run.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 12.9,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              370,
+              215
+            ],
+            "speed": 85
           }
         ]
       ]

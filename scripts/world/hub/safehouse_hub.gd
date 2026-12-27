@@ -16,29 +16,6 @@ extends Node2D
 
 const CAMERA_DISTANCE := 12.0
 const RIM := Color(1.0, 0.8, 0.58, 0.55)
-## Tracks the jukebox can play, unlocked as each ward or boss is cleared.
-const JUKEBOX_TRACKS: Array[Dictionary] = [
-	{"id": &"hub", "title": "Bunker (Default)", "after": &""},
-	{"id": &"title_theme", "title": "Beacon Heroes", "after": &""},
-	{"id": &"cinder_street", "title": "Cinder-Ward Streets", "after": &"cinder_ward"},
-	{"id": &"cinder_dojo", "title": "Old Dojo", "after": &"cinder_ward"},
-	{"id": &"boss_escort", "title": "Embers of Cinder Ward", "after": &"cinder_ward"},
-	{"id": &"boss_dredger", "title": "Wake the Drowned", "after": &"sump_clear"},
-	{"id": &"boss_shepherd", "title": "Twenty-Six on the Stair", "after": &"gate_shepherd"},
-	{"id": &"ward7_street", "title": "Ward-7 Backways", "after": &"ward7"},
-	{"id": &"boss_relay_captain", "title": "Blossoms in the Ash", "after": &"ward7"},
-	{"id": &"boss_tailor", "title": "Thirty-Two", "after": &"tw_tailor"},
-	{"id": &"boss_suzu", "title": "Two Winters", "after": &"tw_tailor"},
-	{"id": &"boss_tam", "title": "Once More, From the Bow", "after": &"tw_done"},
-	{"id": &"metro_concourse", "title": "Flooded Concourse", "after": &"flooded_metro"},
-	{"id": &"boss_glass_choir", "title": "Keep the Shell", "after": &"flooded_metro"},
-	{"id": &"dock19_quay", "title": "Dock 19 Quay", "after": &"dock19"},
-	{"id": &"boss_ignis", "title": "Old Fire, Same Scars", "after": &"dock19"},
-	{"id": &"centre_night_market", "title": "Night Market", "after": &"city_centre"},
-	{"id": &"centre_chiyo", "title": "Chiyo's Theme", "after": &"city_centre"},
-	{"id": &"boss_clinic_director", "title": "Do No Harm", "after": &"city_centre"},
-	{"id": &"boss_ten", "title": "Good Morning, Ten", "after": &"gn_ten"},
-]
 
 @export_file("*.json") var layout_path := "res://levels/hub_safehouse/layout.json"
 @export_file("*.py") var blender_script := "res://tools/blender/build_hub.py"
@@ -47,8 +24,6 @@ const JUKEBOX_TRACKS: Array[Dictionary] = [
 var layout: Dictionary
 ## The station the hero can use right now, or null.
 var station: HubStation
-## Track picked on the jukebox, or empty for the bunker's own music.
-var jukebox_track: StringName = &""
 
 var _zones: Array = []
 var _zone_index := -1
@@ -97,6 +72,8 @@ func _ready() -> void:
 		prop.build($Set3D)
 	var hub_sheet := SpriteSheet.load_sheet("res://assets/npcs/renji_hub/anims.json")
 	if hub_sheet:
+		# Without these two he can't grab a ledge, and misses the way into the crawlspace.
+		hub_sheet.fill_from(SpriteSheet.load_sheet("res://assets/heroes/renji/anims.json"), [&"ledge_grab", &"climb_up"])
 		hub_sheet.apply_to(hero.sprite)
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
@@ -198,10 +175,6 @@ func use(s: HubStation) -> void:
 			travel(s.scene)
 		HubStation.Action.SAVE:
 			save_game()
-		HubStation.Action.JUKEBOX:
-			open_jukebox()
-		HubStation.Action.SOAK:
-			_say_then(s.words(), soak)
 
 
 ## Where a save made in here puts the player back.
@@ -284,22 +257,6 @@ func _shop_rows() -> Array[Dictionary]:
 			"right": "FULL" if full else "%d cr" % item.price, "icon": id, "enabled": not full and not poor,
 			"why": "You can't carry any more." if full else "Not enough credits. You have %d." % Party.credits,
 			"action": buy.bind(id)})
-	for meal_id: StringName in Party.MEAL_ORDER:
-		var meal: Dictionary = Party.MEALS[meal_id]
-		var price: int = meal["price"]
-		var active := Party.meal_buff == meal_id
-		var poor := Party.credits < price
-		out.append({"text": meal["name"], "note": meal["note"],
-			"right": "ACTIVE" if active else "%d cr" % price, "enabled": not active and not poor,
-			"why": "Already had a bowl of that." if active else "Not enough credits. You have %d." % Party.credits,
-			"action": buy_meal.bind(meal_id)})
-	for gear: EquipmentData in Party.shop_gear():
-		var have := Party.owned.has(gear.id)
-		var poor := Party.credits < gear.shop_price
-		out.append({"text": gear.display_name, "note": gear.stat_line(),
-			"right": "OWNED" if have else "%d cr" % gear.shop_price, "enabled": not have and not poor,
-			"why": "Already in your kit." if have else "Not enough credits. You have %d." % Party.credits,
-			"action": buy_equipment.bind(gear.id)})
 	return out
 
 
@@ -308,47 +265,6 @@ func buy(id: StringName) -> void:
 		($People/Subaru as HubNpc).act(&"serve")
 		panel.notice("Sold. %d credits left." % Party.credits)
 		Saves.request()
-
-
-func buy_meal(id: StringName) -> void:
-	if Party.buy_meal(id):
-		($People/Subaru as HubNpc).act(&"serve")
-		Sfx.play(&"heal")
-		panel.notice("Hot bowl served. %d credits left." % Party.credits)
-		Saves.request()
-
-
-func buy_equipment(id: StringName) -> void:
-	if Party.buy_equipment(id):
-		($People/Subaru as HubNpc).act(&"serve")
-		Sfx.play(&"pickup")
-		panel.notice("Packed into your kit. %d credits left." % Party.credits)
-		Saves.request()
-
-
-func open_jukebox() -> void:
-	_open_panel()
-	panel.pick("Jukebox", _jukebox_rows, false)
-
-
-func _jukebox_rows() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	var active := jukebox_track if jukebox_track != &"" else &"hub"
-	for entry in JUKEBOX_TRACKS:
-		var id: StringName = entry["id"]
-		if not Party.happened(entry["after"]) or not Music.has_track(id):
-			continue
-		var playing := id == active
-		out.append({"text": entry["title"], "note": "Now playing" if playing else "Press A to play",
-			"right": "PLAYING" if playing else "", "enabled": true,
-			"action": play_jukebox.bind(id, entry["title"])})
-	return out
-
-
-func play_jukebox(id: StringName, title: String) -> void:
-	jukebox_track = &"" if id == &"hub" else id
-	Music.play(id, 0.5)
-	panel.notice("Playing: %s" % title)
 
 
 func open_map() -> void:
@@ -362,7 +278,7 @@ func _on_ward_chosen(ward: WardData, heroes: Array[StringName]) -> void:
 	travel(world_map.mission_of(ward).scene, heroes)
 
 
-## Lights down, everyone healed, lights up. Resting also refreshes drop-in visits.
+## Lights down, everyone healed, lights up.
 func rest() -> void:
 	if _busy:
 		return
@@ -372,30 +288,6 @@ func rest() -> void:
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.5)
 	t.tween_callback(func() -> void:
 		Party.restore_hp()
-		($IgnisVisits as HubVisit).reroll()
-		Saves.request()
-		Sfx.play(&"heal"))
-	t.tween_interval(0.5)
-	t.tween_property(fade, ^"modulate:a", 0.0, 0.6)
-	t.tween_callback(func() -> void:
-		hero.process_mode = Node.PROCESS_MODE_INHERIT
-		_busy = false)
-
-
-## A hot soak in the washroom tub: heals everyone and grants a light morale buff.
-func soak() -> void:
-	if _busy:
-		return
-	panel.visible = false
-	panel.is_open = false
-	get_tree().paused = false
-	equip_menu.process_mode = Node.PROCESS_MODE_ALWAYS
-	_busy = true
-	hero.process_mode = Node.PROCESS_MODE_DISABLED
-	var t := create_tween()
-	t.tween_property(fade, ^"modulate:a", 1.0, 0.5)
-	t.tween_callback(func() -> void:
-		Party.soak()
 		Saves.request()
 		Sfx.play(&"heal"))
 	t.tween_interval(0.5)
@@ -475,11 +367,10 @@ func _update_zone() -> void:
 	_zone_index = index
 	var z: Dictionary = _zones[index]
 	_ambient_target = Color.html(z["ambient"])
-	if jukebox_track == &"":
-		for i in index + 1:
-			if _zones[i]["music"] != "":
-				Music.play(StringName(_zones[i]["music"]))
-				break
+	for i in index + 1:
+		if _zones[i]["music"] != "":
+			Music.play(StringName(_zones[i]["music"]))
+			break
 	if z["name"] != "":
 		zone_title.text = z["name"]
 		zone_sub.text = z["sub"]

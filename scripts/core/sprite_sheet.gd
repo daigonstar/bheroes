@@ -93,6 +93,21 @@ func borrow(anim: StringName, picks: PackedStringArray, fps := 20.0) -> void:
 		frames.add_frame(anim, texture)
 
 
+## Take animations this sheet lacks from another sheet of the same person, so
+## they still have them when they wear these clothes.
+func fill_from(other: SpriteSheet, names: Array[StringName]) -> void:
+	for anim in names:
+		if frames.has_animation(anim) or not other.frames.has_animation(anim):
+			continue
+		frames.add_animation(anim)
+		frames.set_animation_speed(anim, other.frames.get_animation_speed(anim))
+		frames.set_animation_loop(anim, other.frames.get_animation_loop(anim))
+		for i in other.frames.get_frame_count(anim):
+			var atlas := other.frames.get_frame_texture(anim, i).duplicate() as AtlasTexture
+			atlas.margin.position += anchor - other.anchor  # the feet stay where they were
+			frames.add_frame(anim, atlas)
+
+
 ## Point an AnimatedSprite2D at this sheet, with its feet on the node origin.
 func apply_to(sprite: AnimatedSprite2D) -> void:
 	sprite.sprite_frames = frames

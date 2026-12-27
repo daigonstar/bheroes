@@ -73,9 +73,11 @@ func _play_out() -> void:
 		var c := actor(TROOPER, x + 150, &"walk", true)
 		c.modulate = Color(0.1, 0.06, 0.12)
 		collectors.append(c)
+		SpriteSheet.keep_step(c, 190.0 / 1.8)
 		create_tween().tween_property(c, ^"position:x", x - 40, 0.1 if _skip else 1.8)
 	await wait(1.8)
 	for c in collectors:
+		c.speed_scale = 1.0
 		c.play(&"idle")
 	await say(taken)
 	renji.play(&"hurt")

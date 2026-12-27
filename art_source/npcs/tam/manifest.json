@@ -29,10 +29,8 @@
         ],
         [
           {
-            "name": "run",
-            "frames": 10,
-            "fps": 14,
-            "loop": true
+            "skip": true,
+            "frames": 10
           }
         ],
         [
@@ -63,6 +61,35 @@
             "name": "hurt",
             "frames": 3,
             "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "tam_01b_run.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 12,
+            "fps": 25.4,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              274,
+              145
+            ],
+            "speed": 150
           }
         ]
       ]

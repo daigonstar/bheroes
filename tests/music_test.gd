@@ -110,9 +110,9 @@ func _run() -> void:
 	Music.add_track(&"metro_hall", real)
 	check(Music.find_stream(&"metro_hall") == real, "a track of its own wins over the borrowed one")
 	Music.add_track(&"metro_hall", null)
-	Music.play(&"cinder_dojo", 0.0)
+	Music.play(&"ward7_rooftops", 0.0)
 	var shared := Music.active_player()
-	Music.play(&"cinder_dojo_memory", 0.0)
+	Music.play(&"ward7_high_roof", 0.0)
 	check(Music.active_player() == shared and shared.playing, "two names sharing a song don't restart it")
 	Music.stop(0.0)
 

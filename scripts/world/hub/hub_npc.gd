@@ -26,9 +26,10 @@ extends Node2D
 ## "walk" comes up in their Routine. 0: they stay put.
 @export var walks := 0.0
 @export var walk_speed := 22.0
-## On for someone with a seat or station at home: first "walk" goes out into the
-## room, the next "walk" comes back to their home spot and faces Flip again.
-@export var stroll_back := false
+## How far they go from where you put them, in pixels, when "walk" comes up in
+## their Routine: minus is left. The next "walk" brings them home, so write it
+## in pairs, with what they do there in between.
+@export var strolls := 0.0
 ## Metres behind the play plane. 0 is level with the hero.
 @export var depth := 0.6
 ## Lifts the feet off the floor (metres), for someone sitting on a stool.
@@ -47,8 +48,13 @@ extends Node2D
 ## The row they use while they're speaking.
 @export var talk_anim: StringName = &"talk"
 
+## Nobody strolls off while this is on: tests need to find people at home.
+static var stay_home := false
+
 const PPM := 40.0
 const CAMERA_DISTANCE := 12.0
+## A cutscene that sends them faster than this makes them run (pixels a second).
+const RUNS_FROM := 120.0
 
 ## Not in the bunker today (HubVisit sets this).
 var away := false:
@@ -62,9 +68,21 @@ var _borrowed := false
 var _step := 0
 var _loops := 0
 var _talking := false
-var _home_x := 0.0
+## Where they belong. Strolls start and end here.
+var home_x := 0.0
+## In a cutscene (HubScene sets this): no strolling off.
+var busy := false:
+	set(v):
+		if busy == v:
+			return
+		busy = v
+		if busy and strolls != 0.0:
+			_settle()
+var _out := false
+var _on_the_way := false
+## Counts the walks they've been sent on, so a new one ends the last.
+var _errand := 0
 var _heading := 1.0
-var _away := false
 var _anchor := Vector2.ZERO
 var _cell := Vector2.ZERO
 
@@ -73,9 +91,14 @@ func _ready() -> void:
 	queue_redraw()
 	if Engine.is_editor_hint():
 		return
-	_home_x = position.x
+	home_x = position.x
 	_heading = -1.0 if flip else 1.0
-	set_process(appears_after != &"" or walks > 0.0)
+	set_process(appears_after != &"" or _strolls())
+
+
+## Whether they ever leave their spot by themselves.
+func _strolls() -> bool:
+	return walks > 0.0 or strolls != 0.0
 
 
 func _process(delta: float) -> void:
@@ -83,33 +106,59 @@ func _process(delta: float) -> void:
 		return
 	if appears_after != &"":
 		_refresh()
-	if walks > 0.0 and not _talking and sprite.animation == &"walk":
-		_stroll(delta)
-	elif walks <= 0.0:
+	if _on_the_way:
+		return
+	if _strolls() and not _talking and sprite.animation == &"walk":
+		if strolls != 0.0:
+			_errand_step(delta)
+		else:
+			_stroll(delta)
+	elif not _strolls():
 		set_process(not sprite.visible)
 
 
 ## Walks to one end of the beat, then turns round and does the next thing.
 func _stroll(delta: float) -> void:
-	if stroll_back:
-		var target := _home_x if _away else _home_x + walks * _heading
-		_face(target < position.x)
-		position.x = move_toward(position.x, target, walk_speed * delta)
-		if is_equal_approx(position.x, target):
-			_away = not _away
-			if not _away:
-				_face(flip)
-			_next()
-		sprite.global_position.x = global_position.x / PPM
-		return
+	SpriteSheet.keep_step(sprite, walk_speed)
 	position.x += _heading * walk_speed * delta
-	if (position.x - _home_x) * _heading >= walks:
-		position.x = _home_x + walks * _heading
+	if (position.x - home_x) * _heading >= walks:
+		position.x = home_x + walks * _heading
 		_heading = -_heading
 		_next()
 	else:
 		_face(_heading < 0.0)
 	sprite.global_position.x = global_position.x / PPM
+
+
+## Out to the other end of their stroll, or home again.
+func _errand_step(delta: float) -> void:
+	var goal := home_x if _out else home_x + strolls
+	SpriteSheet.keep_step(sprite, walk_speed)
+	if position.x != goal:
+		_face(goal < position.x)
+	position.x = move_toward(position.x, goal, walk_speed * delta)
+	sprite.global_position.x = global_position.x / PPM
+	if position.x == goal:
+		_out = not _out
+		if not _out:
+			_face(flip)
+		_next()
+
+
+## A cutscene is starting: whoever's out walks home, and stays there.
+func _settle() -> void:
+	var walking := routine[_step] == "walk"
+	if _out and walking:  # already on the way home
+		_step = (_step + 1) % routine.size()
+	elif _out or walking:
+		_skip_outing()
+	if sprite:
+		_carry_on()
+	_out = false
+	if sprite and position.x != home_x:
+		await walk_to(home_x, walk_speed * 2.0, func() -> bool: return not busy)
+		if position.x == home_x:
+			_face(flip)
 
 
 func _face(left: bool) -> void:
@@ -138,6 +187,9 @@ func build(set_3d: Node3D) -> void:
 		var sheet := SpriteSheet.load_sheet(path)
 		sprite.sprite_frames = sheet.frames
 		sprite.texture_filter = sheet.filter_3d()
+		if not _borrowed and FileAccess.file_exists(stand_in):
+			# Only the hero's own sheet has a run, for when a scene hurries them.
+			sheet.fill_from(SpriteSheet.load_sheet(stand_in), [&"run"])
 		anchor = sheet.anchor
 		cell = Vector2(sheet.cell_size)
 	else:
@@ -160,20 +212,32 @@ func build(set_3d: Node3D) -> void:
 
 func _on_looped() -> void:
 	_loops += 1
-	var strolling := walks > 0.0 and sprite.animation == &"walk"
-	if routine.is_empty() or _talking or strolling or _loops < routine_loops:
+	var strolling := _strolls() and sprite.animation == &"walk"
+	if routine.is_empty() or _talking or _on_the_way or strolling or _loops < routine_loops:
 		return
 	_next()
 
 
 func _next() -> void:
 	_step = (_step + 1) % routine.size()
+	if routine[_step] == "walk" and walks <= 0.0 and (strolls == 0.0 or busy or stay_home):
+		_skip_outing()
 	_carry_on()
+
+
+## Past everything they'd do while they're out, to the first thing back home.
+func _skip_outing() -> void:
+	for i in routine.size():
+		_step = (_step + 1) % routine.size()
+		if routine[_step] == "walk":
+			break
+	_step = (_step + 1) % routine.size()
 
 
 ## Back to what they were doing.
 func _carry_on() -> void:
 	_loops = 0
+	sprite.speed_scale = 1.0
 	var next := StringName(routine[_step]) if not routine.is_empty() else anim
 	if _borrowed:
 		next = stand_in_anim
@@ -194,6 +258,7 @@ func act(what: StringName) -> void:
 	if sprite and sprite.sprite_frames.has_animation(what):
 		_loops = 0
 		sprite.stop()
+		sprite.speed_scale = 1.0
 		sprite.play(what)
 
 
@@ -225,11 +290,18 @@ func look(left: bool) -> void:
 
 
 ## In a cutscene: crosses the room to x, in pixels from the left, and stops
-## there. Stop is asked on the way whether to give up. People whose sheet has no steps in it stay where they are.
+## there. Stop is asked on the way whether to give up. Fast ones run, if they can.
+## People whose sheet has no steps in it stay where they are.
 func walk_to(x: float, speed: float, stop: Callable) -> void:
-	var step := &"walk" if sprite.sprite_frames.has_animation(&"walk") else &"run"
+	var steps: Array[StringName] = [&"walk", &"run"]
+	if speed > RUNS_FROM:
+		steps.reverse()
+	var step := steps[0] if sprite.sprite_frames.has_animation(steps[0]) else steps[1]
 	if not sprite.sprite_frames.has_animation(step):
 		return
+	_errand += 1
+	var errand := _errand
+	_on_the_way = true
 	_face(x < position.x)
 	sprite.play(step)
 	SpriteSheet.keep_step(sprite, speed)
@@ -237,13 +309,21 @@ func walk_to(x: float, speed: float, stop: Callable) -> void:
 		position.x = move_toward(position.x, x, speed * get_process_delta_time())
 		sprite.global_position.x = global_position.x / PPM
 		await get_tree().process_frame
+		if errand != _errand:
+			return
+	_on_the_way = false
 	sprite.speed_scale = 1.0
 	_carry_on()
 
 
-## Puts them somewhere at once, facing the way they usually do there.
+## Puts them somewhere at once, facing the way they usually do there. That's
+## home from now on.
 func place(x: float) -> void:
+	_errand += 1
+	_on_the_way = false
+	_out = false
 	position.x = x
+	home_x = x
 	if sprite:
 		sprite.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM
 		sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
