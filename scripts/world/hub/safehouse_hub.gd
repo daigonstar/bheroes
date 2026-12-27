@@ -72,6 +72,8 @@ func _ready() -> void:
 		prop.build($Set3D)
 	var hub_sheet := SpriteSheet.load_sheet("res://assets/npcs/renji_hub/anims.json")
 	if hub_sheet:
+		# Without these two he can't grab a ledge, and misses the way into the crawlspace.
+		hub_sheet.fill_from(SpriteSheet.load_sheet("res://assets/heroes/renji/anims.json"), [&"ledge_grab", &"climb_up"])
 		hub_sheet.apply_to(hero.sprite)
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)

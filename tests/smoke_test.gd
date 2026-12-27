@@ -211,6 +211,7 @@ func _run() -> void:
 	check(mat.get_shader_parameter(&"blade_tint").a > 0.0, "Stormfang recolours the blade")
 
 	# Stronger hits, and the ring drains life.
+	HeroController.crits = false  # a lucky critical would change the numbers
 	party.set_hp(&"renji", 50)
 	hero.hp = 50
 	hero.global_position = dummy.global_position + Vector2(-34, 0)
