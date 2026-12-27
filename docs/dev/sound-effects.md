@@ -6,19 +6,35 @@ engine) goes through one autoload called **`Sfx`**
 `jump` or `flame_dash`. Code says *which event happened*; the files decide
 *what it sounds like*. So you can swap any sound without touching code.
 
-Right now every event plays a **placeholder**: a simple synthesised sound
-made by `tools/make_placeholder_sfx.py`. They're there so the game has
-feedback while real sounds are made. Replace them whenever you like.
+Right now every event plays a 44.1 kHz layered synth sound in `assets/sfx/`
+(built by `tools/upgrade_sfx.py`, with 3 variations for high-frequency combat
+and movement events), and `assets/sfx/placeholder/` remains as a fallback
+(built by `tools/make_placeholder_sfx.py`). Replace any event whenever you like.
 
 ## Replace a sound (no code)
 
+### Option 1: Drop raw files & auto-master (recommended)
+1. Put raw foley or AI-generated files (`.wav`, `.ogg`, `.mp3`, `.flac`) into
+   **`art_source/sfx_raw/`** named after the event (e.g. `parry.mp3`,
+   `hit_light.wav`, `hit_light_2.wav`). See [`docs/sfx_prompts.md`](../sfx_prompts.md)
+   for prompts and target lengths for all 59 events.
+2. Run:
+   ```bash
+   python3 tools/master_sfx.py
+   ```
+   This trims leading silence (so hits never feel laggy), removes sub-30 Hz
+   rumble, normalizes peak loudness consistently, soft-limits peaks, and writes
+   44.1 kHz 16-bit WAVs into `assets/sfx/`.
+3. Switch back to the Godot editor so it imports the new files, then run the game.
+
+### Option 2: Drop finished WAVs directly
 1. Make or find your sound. `.wav` is best for short effects; `.ogg` and
    `.mp3` work too.
 2. Name it after the event, for example `flame_dash.wav`.
 3. Put it in **`assets/sfx/`** (not in `placeholder/`).
 4. Switch back to the Godot editor so it imports the file, then run the game.
 
-The game always prefers a file in `assets/sfx/` over the placeholder, so you
+The game always prefers a file in `assets/sfx/` over `placeholder/`, so you
 never have to delete the placeholder. Delete your file and the placeholder
 comes back.
 
@@ -164,12 +180,18 @@ Dash, blocking, getting hurt, respawning and the equipment menu.
 
 ## How it works (if you're curious)
 
-`Sfx` creates 16 `AudioStreamPlayer` nodes when the game starts, all on the
-`SFX` bus. `Sfx.play()` picks one that's free, loads the event's sound into
-it and plays it. Sixteen means sixteen sounds can overlap; if all are busy,
-the next sound cuts one off. It keeps running while the game is paused, so
-the pause menu has sounds. It also emits a `played(event)` signal each time,
-which the test listens to.
+`Sfx` creates 16 `AudioStreamPlayer` voices for non-positional sounds and 8
+`AudioStreamPlayer2D` voices for stereo-panned `play_at()` world sounds, all
+routed to the `SFX` bus. When an event has multiple variants (`_2`, `_3`, ...),
+`Sfx` avoids picking the same variant twice in a row. High-impact stingers
+(`parry`, `boss_card`, `poise_break`, `aegis_break`, `van_destroyed`,
+`swing_super`, `hero_death`, `level_up`) are marked `"priority": true` so voice
+stealing won't cut them off, and can briefly duck the `Music` bus via a
+dedicated `AudioEffectAmplify` gain stage. `Settings` also adds a gentle
+compressor + limiter to the `SFX` bus and a safety limiter to `Master` so
+stacked combat hits stay punchy without clipping. `Sfx` keeps running while the
+game is paused, so the pause menu has sounds, and emits `played(event)` each
+time for tests.
 
 Godot docs: [Audio streams](https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html),
 [Audio buses](https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html),

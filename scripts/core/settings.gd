@@ -9,6 +9,9 @@ signal changed
 const PATH := "user://settings.cfg"
 const BUSES: Array[StringName] = [&"Music", &"SFX"]
 const STEPS := 10
+## Browsers skip the SFX bus's compressor and limiter, so loud moments would
+## crackle. Turning the sounds down there leaves room for several at once.
+const WEB_SFX_DB := -7.0
 
 var fullscreen := false
 var music_volume := 8  ## 0..STEPS
@@ -29,8 +32,39 @@ func _ready() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
+	_setup_bus_effects()
 	load_settings()
 	apply()
+
+
+func _setup_bus_effects() -> void:
+	var sfx_idx := AudioServer.get_bus_index(&"SFX")
+	if sfx_idx != -1 and AudioServer.get_bus_effect_count(sfx_idx) == 0:
+		var comp := AudioEffectCompressor.new()
+		comp.threshold = -12.0
+		comp.ratio = 3.0
+		comp.attack_us = 2000.0
+		comp.release_ms = 80.0
+		comp.gain = 1.5
+		AudioServer.add_bus_effect(sfx_idx, comp)
+		var lim := AudioEffectLimiter.new()
+		lim.ceiling_db = -0.5
+		lim.threshold_db = -1.5
+		AudioServer.add_bus_effect(sfx_idx, lim)
+
+	var music_idx := AudioServer.get_bus_index(&"Music")
+	if music_idx != -1 and AudioServer.get_bus_effect_count(music_idx) == 0:
+		# Dedicated gain stage for transient SFX ducking (keeps bus volume clean).
+		var duck := AudioEffectAmplify.new()
+		duck.volume_db = 0.0
+		AudioServer.add_bus_effect(music_idx, duck)
+
+	var master_idx := AudioServer.get_bus_index(&"Master")
+	if master_idx != -1 and AudioServer.get_bus_effect_count(master_idx) == 0:
+		var master_lim := AudioEffectLimiter.new()
+		master_lim.ceiling_db = -0.3
+		master_lim.threshold_db = -1.0
+		AudioServer.add_bus_effect(master_idx, master_lim)
 
 
 func load_settings() -> void:
@@ -76,4 +110,5 @@ func _set_bus(bus: StringName, steps: int) -> void:
 	if i == -1:
 		return
 	AudioServer.set_bus_mute(i, steps <= 0)
-	AudioServer.set_bus_volume_db(i, linear_to_db(float(steps) / STEPS))
+	var quieter := WEB_SFX_DB if bus == &"SFX" and OS.has_feature("web") else 0.0
+	AudioServer.set_bus_volume_db(i, linear_to_db(float(steps) / STEPS) + quieter)
