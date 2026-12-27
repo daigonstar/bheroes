@@ -600,7 +600,10 @@ def pack(manifest, args):
                     i += spec["frames"]
                     continue
                 cells = []
+                drop = set(spec.get("drop", ()))
                 for f, s in enumerate(row[i: i + spec["frames"]], i):
+                    if (f - i) in drop:
+                        continue
                     spr = give_back(im, runs_by_y, s, given.get((r_idx, f), []))
                     if "pitch" in spec:
                         width, middle = spec["pitch"]

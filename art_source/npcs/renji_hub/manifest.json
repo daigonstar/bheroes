@@ -213,9 +213,35 @@
             "fps": 6
           },
           {
+            "skip": true,
+            "frames": 3
+          }
+        ]
+      ]
+    },
+    {
+      "file": "renji_draw.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
             "name": "draw",
-            "frames": 3,
-            "fps": 10
+            "frames": 10,
+            "drop": [
+              2,
+              3
+            ],
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "sheathe",
+            "frames": 10,
+            "fps": 12
           }
         ]
       ]

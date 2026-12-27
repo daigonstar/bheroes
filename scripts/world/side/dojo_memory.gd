@@ -11,7 +11,7 @@ extends MemoryScene
 @export var night := PackedStringArray()
 @export var taken := PackedStringArray()
 
-const RENJI := "res://assets/heroes/renji/anims.json"
+const RENJI := "res://assets/npcs/renji_young/anims.json"
 const IGNIS := "res://assets/heroes/ignis/anims.json"
 const TAKEDA := "res://assets/npcs/takeda/anims.json"
 const TROOPER := "res://assets/enemies/trooper/anims.json"

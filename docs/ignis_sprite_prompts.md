@@ -232,8 +232,8 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No furniture, ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Ignis three years ago, a dojo student in his early twenties, clearly the same person as on the attached reference sheet `ignis.png` but younger and a little leaner. Take only the character from that sheet, not its background, notes or drawing style.
-- Hair and face: the same wild bright flame-orange spikes, thick eyebrows and amber eyes, with an open, easy grin.
+CHARACTER: Ignis three years ago at 17 years old — a lean, energetic teenage dojo student, clearly the same person as on the attached reference sheet `ignis.png` (where he is 20) but MUCH less muscular (slim, wiry athletic build, narrower shoulders, thinner arms) and with a softer, younger, more innocent-looking face. Take only the character likeness from that sheet, not his 20-year-old bulk, background, notes or drawing style.
+- Hair and face: the same wild bright flame-orange spikes, but a softer, rounder, more innocent teenage face with bright amber eyes and an eager, open, good-natured grin (never hardened or cocky).
 - Clothes: a plain rust-red sleeveless training jacket hanging open, clean and not torn, with no gold and no pattern; a plain black belt; charcoal training trousers gathered at the calves.
 - Off-white cloth tape on his fists and forearms, bare feet with nothing on them.
 - No weapon, scars or armour. Fire only on the fists, only when he strikes.
@@ -245,4 +245,38 @@ Row 3 - heavy (8): a big sweeping hook that drags an arc of fire behind it, over
 Row 4 - block, looping (4): forearms crossed in front of his face, braced.
 Row 5 - hurt (4): thrown back, one arm up against heat and falling ash.
 Row 6 - crossed, looping (4): standing at ease with his arms folded, breathing, looking up, proud and trying to hide it.
+```
+
+---
+
+## Sheet 7: `renji_00_memory.png` (16-year-old Renji in the dojo — wooden bokken)
+
+Save as: `art_source/npcs/renji_young/renji_00_memory.png`.
+Attach: `art_source/heroes/renji/renji_01_locomotion.png`, `references/characters/renji.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet, at the largest resolution available, for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era). Match the pixel size, crisp dark outlines and shading contrast of the attached Renji sprite sheet `renji_01_locomotion.png`. He is 3 years younger here (16 years old), slightly shorter and slimmer, in plain dojo training clothes with a wooden practice sword.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, or anti-aliased halos bleeding into the background.
+- Limited palette of about 32 colours. NO fire, NO glowing blade, NO red ember effects anywhere on this sheet.
+- Every sprite faces RIGHT, keeps the exact same height, build and proportions, and stands on one shared horizontal baseline per row.
+- Generous empty space between every sprite horizontally and between every row vertically: no sword tip, foot or arm touches a neighbouring frame or the canvas edge.
+- Smooth animation: each row is a continuous sequence where every frame is a clear step from the one before, and looping rows end one step before frame 1.
+- SOLO character only: never draw an opponent, target or duplicate.
+- No furniture, ground shadows, text, numbers, labels or UI.
+
+CHARACTER: Renji three years ago at 16 years old — a lean teenage dojo student, clearly the same boy as in `renji.png` (where he is 19) but younger, slightly slimmer, and with a softer, earnest, less haunted face.
+- Hair and face: spiky black hair (matching `renji.png`), dark focused eyes, youthful 16-year-old features — serious and determined in training, not yet worn down.
+- Clothes: a plain dark charcoal/slate-navy cotton martial-arts training gi jacket tied with a simple worn cloth belt, sleeves pushed/rolled up slightly, loose dark training trousers, simple cloth wraps on his ankles / bare dojo feet (or plain dark tabi). NO long armoured coat, NO dark scarf, NO metal armour plates.
+- Weapon: a plain warm-brown WOODEN practice sword (bokken) — solid wood, no scabbard, no steel, no fire or glow.
+
+EXACT LAYOUT: 6 HORIZONTAL ROWS (32 sprites), left to right:
+Row 1 - idle, looping (6): disciplined two-handed dojo stance holding the wooden bokken angled forward, knees bent, calm breathing.
+Row 2 - light1 (6): quick diagonal downward wooden bokken slash, crisp wood motion arc (no fire), recovering cleanly.
+Row 3 - light2 (6): swift horizontal-upward return slash with the wooden bokken, stepping slightly into it, recovering cleanly.
+Row 4 - heavy (6): raising the wooden bokken high overhead with both hands (anticipation), then driving a strong two-handed vertical strike straight down, recovering cleanly.
+Row 5 - block, looping (4): holding the wooden bokken braced diagonally across his chest/front with both hands, knees set, absorbing an impact.
+Row 6 - hurt (4): knocked backward off balance, one arm shielding his face against heat and falling ash, still gripping the wooden bokken.
 ```
