@@ -12,9 +12,17 @@
       "rows": [
         [{"name": "idle", "frames": 8, "fps": 8, "loop": true}],
         [{"name": "idle_to_run", "frames": 3, "fps": 18}],
-        [{"name": "run", "frames": 10, "fps": 18, "loop": true}],
+        [{"skip": true, "frames": 10}],
         [{"name": "light1", "frames": 4, "fps": 21}],
         [{"name": "light2", "frames": 4, "fps": 21}]
+      ]
+    },
+    {
+      "file": "suzu_01b_run.png",
+      "ref": [0, 0],
+      "rows": [
+        [{"skip": true, "frames": 1}],
+        [{"name": "run", "frames": 12, "fps": 22.5, "loop": true, "align": "row", "pitch": [335, 185], "speed": 150}]
       ]
     },
     {

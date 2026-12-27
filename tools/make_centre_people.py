@@ -247,6 +247,8 @@ def main():
                 sheet.paste(person(look, pose, i), (i * W, r * H))
         sheet.save(os.path.join(out, "sheet.png"))
         anims = {name: {"row": r, "frames": FRAMES, "fps": fps, "loop": True} for r, (name, fps) in enumerate(rows)}
+        if "walk" in anims:
+            anims["walk"]["speed"] = 50  # px/s its feet go back at, so SpriteSheet.keep_step can match it
         with open(os.path.join(out, "anims.json"), "w") as f:
             json.dump({"id": pid, "source": "stand-in (tools/make_centre_people.py)", "sheet": "sheet.png",
                        "cell_w": W, "cell_h": H, "anchor_x": CX, "anchor_y": FEET, "animations": anims}, f, indent=2)

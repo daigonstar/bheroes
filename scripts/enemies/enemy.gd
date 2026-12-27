@@ -38,6 +38,8 @@ const UNBLOCKABLE_COLOR := Color(1.0, 0.25, 0.2)
 const STAR_DAMAGE := 1.3
 ## Attackers closer than this (px, sideways) count as straight above.
 const AEGIS_DEAD_ZONE := 6.0
+## Animations whose feet keep pace with the ground (SpriteSheet.keep_step).
+const STEPS: Array[StringName] = [&"walk", &"run"]
 ## Animations a placeholder sheet may lack, and what to play instead.
 const FALLBACK := {
 	&"stagger": &"hurt", &"guard": &"block", &"run": &"walk", &"shoot": &"attack",
@@ -154,6 +156,8 @@ func _physics_process(delta: float) -> void:
 	if passive and state == State.IDLE and _since_hit > 1.5 and hp < max_hp:
 		hp = max_hp
 	move_and_slide()
+	if sprite.animation in STEPS:
+		SpriteSheet.keep_step(sprite, velocity.x, sprite.speed_scale)
 	visual.scale.x = facing
 	if state != State.WINDUP:
 		# By the tick, not by delta, which is next to nothing in a hit-stop: a blink of
@@ -643,6 +647,8 @@ func _play(anim: StringName, restart := false) -> void:
 			and not frames.get_animation_loop(a) and sprite.frame == frames.get_frame_count(a) - 1:
 		return  # played through once: hold the last frame
 	if restart or sprite.animation != a or not sprite.is_playing():
+		if sprite.animation in STEPS and sprite.animation != a:
+			sprite.speed_scale = 1.0  # it was going at the pace of their feet
 		sprite.play(a)
 		if restart:
 			sprite.frame = 0

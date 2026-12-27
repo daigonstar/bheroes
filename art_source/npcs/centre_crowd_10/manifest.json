@@ -45,22 +45,49 @@
             "loop": true
           },
           {
+            "skip": true,
+            "frames": 4
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ]
+      ]
+    },
+    {
+      "file": "centre_crowd_10_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
             "name": "walk",
-            "frames": 4,
-            "fps": 5,
-            "loop": true
-          }
-        ],
-        [
-          {
-            "skip": true,
-            "frames": 8
-          }
-        ],
-        [
-          {
-            "skip": true,
-            "frames": 8
+            "frames": 12,
+            "fps": 13.1,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              272,
+              135
+            ],
+            "speed": 36
           }
         ]
       ]

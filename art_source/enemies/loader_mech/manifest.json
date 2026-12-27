@@ -30,10 +30,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 8,
-            "fps": 8,
-            "loop": true
+            "skip": true,
+            "frames": 8
           }
         ],
         [
@@ -48,6 +46,35 @@
             "name": "stomp",
             "frames": 6,
             "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "loader_mech_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 11.5,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              330,
+              158
+            ],
+            "speed": 46
           }
         ]
       ]

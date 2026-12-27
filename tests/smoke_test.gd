@@ -72,6 +72,14 @@ func _run() -> void:
 	ignis.frame = 5
 	check(SpriteSheet.pushing_off(ignis), "Ignis's run has a push off the floor")
 	ignis.free()
+	var walker := AnimatedSprite2D.new()
+	for who in ["enemies/trooper", "enemies/relay_captain", "npcs/centre_crowd_04", "npcs/gate_nao", "npcs/centre_guard"]:
+		SpriteSheet.load_sheet("res://assets/%s/anims.json" % who).apply_to(walker)
+		walker.animation = &"walk"
+		walker.speed_scale = 0.0
+		SpriteSheet.keep_step(walker, 50.0, 0.0)
+		check(walker.speed_scale > 0.0, "%s's steps follow how fast they walk (%.2f)" % [who, walker.speed_scale])
+	walker.free()
 
 	var y0 := hero.global_position.y
 	input.press(&"jump")

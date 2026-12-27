@@ -29,10 +29,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 8,
-            "fps": 10,
-            "loop": true
+            "skip": true,
+            "frames": 8
           }
         ],
         [
@@ -55,6 +53,35 @@
             "name": "shield_charge",
             "frames": 6,
             "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "riot_trooper_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 15.3,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              343,
+              160
+            ],
+            "speed": 40
           }
         ]
       ]

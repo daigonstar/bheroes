@@ -57,10 +57,37 @@
             "loop": true
           },
           {
+            "skip": true,
+            "frames": 4
+          }
+        ]
+      ]
+    },
+    {
+      "file": "centre_crowd_08_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
             "name": "walk",
-            "frames": 4,
-            "fps": 5,
-            "loop": true
+            "frames": 12,
+            "fps": 11.0,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              295,
+              150
+            ],
+            "speed": 36
           }
         ]
       ]

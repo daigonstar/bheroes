@@ -373,6 +373,8 @@ func _process(_delta: float) -> void:
 	if _suzu.animation != anim and state != State.RECOVER:
 		_suzu.speed_scale = 1.0
 		_suzu.play(anim)
+	if anim == &"run" and _suzu.animation == anim:
+		SpriteSheet.keep_step(_suzu, velocity.x)
 
 
 ## She's the last to go: she stands there a moment longer than he does.

@@ -37,10 +37,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 8,
-            "fps": 10,
-            "loop": true
+            "skip": true,
+            "frames": 8
           }
         ],
         [
@@ -49,6 +47,35 @@
             "frames": 6,
             "fps": 5,
             "loop": true
+          }
+        ]
+      ]
+    },
+    {
+      "file": "centre_chiyo_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 30.3,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              259,
+              128
+            ],
+            "speed": 50
           }
         ]
       ]

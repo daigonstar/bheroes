@@ -87,6 +87,7 @@ func _process(delta: float) -> void:
 
 ## Walks to one end of the beat, then turns round and does the next thing.
 func _stroll(delta: float) -> void:
+	SpriteSheet.keep_step(sprite, walk_speed)
 	position.x += _heading * walk_speed * delta
 	if (position.x - _home_x) * _heading >= walks:
 		position.x = _home_x + walks * _heading
@@ -159,6 +160,7 @@ func _next() -> void:
 ## Back to what they were doing.
 func _carry_on() -> void:
 	_loops = 0
+	sprite.speed_scale = 1.0
 	var next := StringName(routine[_step]) if not routine.is_empty() else anim
 	if _borrowed:
 		next = stand_in_anim
@@ -179,6 +181,7 @@ func act(what: StringName) -> void:
 	if sprite and sprite.sprite_frames.has_animation(what):
 		_loops = 0
 		sprite.stop()
+		sprite.speed_scale = 1.0
 		sprite.play(what)
 
 

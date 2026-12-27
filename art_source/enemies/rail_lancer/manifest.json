@@ -29,10 +29,8 @@
         ],
         [
           {
-            "name": "walk",
-            "frames": 6,
-            "fps": 8,
-            "loop": true
+            "skip": true,
+            "frames": 6
           }
         ],
         [
@@ -104,6 +102,35 @@
             642,
             926
           ]
+        ]
+      ]
+    },
+    {
+      "file": "rail_lancer_01b_walk.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 1
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 12,
+            "fps": 16.2,
+            "loop": true,
+            "align": "row",
+            "pitch": [
+              347,
+              165
+            ],
+            "speed": 55
+          }
         ]
       ]
     },

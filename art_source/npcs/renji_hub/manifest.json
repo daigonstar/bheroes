@@ -72,8 +72,10 @@
           {
             "name": "run",
             "frames": 12,
-            "fps": 18,
-            "loop": true
+            "fps": 20,
+            "loop": true,
+            "align": "row",
+            "speed": 150
           }
         ],
         [
