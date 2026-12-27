@@ -246,6 +246,10 @@ func _run() -> void:
 		if Party.get_lore(id) == null:
 			check(false, "lore entry %s has its text" % id)
 	for id: StringName in Party.items:
+		var item: EquipmentData = Party.items[id]
+		if item.shop_price > 0:  # Subaru sells it, once that mission is done
+			check(item.shop_after == &"" or MissionData.find(item.shop_after) != null, "the shop gets %s after a real mission" % id)
+			continue
 		if not items_placed.has(id) and not Party.STARTING_ITEMS.has(id) and not Party.JOINING_ITEMS.values().has(id) and not NOT_PLACED_YET.has(id):
 			check(false, "%s can be found somewhere" % id)
 	for id: StringName in items_placed:

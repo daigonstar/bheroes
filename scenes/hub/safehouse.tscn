@@ -493,11 +493,11 @@ speaker = NodePath("../../People/Ignis")
 [node name="Jukebox" type="Area2D" parent="Stations"]
 position = Vector2(1396, 0)
 script = ExtResource("13")
-action = 0
+action = 6
 prompt = "Jukebox"
 size = Vector2(44, 60)
 prompt_height = 88.0
-lines = PackedStringArray("It takes music discs. The slot is empty for now.")
+lines = PackedStringArray()
 
 [node name="SaveTerminal" type="Area2D" parent="Stations"]
 position = Vector2(1456, 0)
@@ -610,8 +610,8 @@ glint = Vector2(0, -44)
 [node name="Tub" type="Area2D" parent="Stations"]
 position = Vector2(2640, 0)
 script = ExtResource("13")
-action = 0
-prompt = "Look"
+action = 7
+prompt = "Soak"
 size = Vector2(70, 60)
 prompt_height = 88.0
 lines = PackedStringArray("Cedar, steam, and a rubber duck nobody will claim.", "There's a sign-up sheet. Subaru has every night this week.")
