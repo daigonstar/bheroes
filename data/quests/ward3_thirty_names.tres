@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Find three lost permission slips in the school"
+needs = Array[StringName]([&"ward3_slip_1", &"ward3_slip_2", &"ward3_slip_3"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Ring the bell for the register"
+needs = Array[StringName]([&"ward3_bell"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_thirty_names"
+title = "Thirty Names"
+ward = &"ward3"
+giver = "Mr. Hane, the caretaker"
+place = "Ward-3 Primary School"
+summary = "Class 3-B went to the City Centre and never came home. Three of their thirty slips are missing, and Mr. Hane won't close the register without them."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+reward_item = &"register_ribbon"
+reward_credits = 160
+reward_xp = 300
+ending = "Thirty names, read out loud in an empty hall. When the bell stopped, the clock went on."

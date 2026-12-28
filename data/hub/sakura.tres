@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -66,6 +66,14 @@ more = Array[PackedStringArray]([PackedStringArray("Sakura: Subaru found out how
 routine = PackedStringArray("sit")
 quiet = true
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Sakura: He said forty more tomorrow. As if that was nothing.", "Sakura: I haven't got an answer. I keep trying to think of one.", "Renji: We parked four vans.", "Sakura: ...We did park four vans.")
+lines = PackedStringArray("Sakura: Mrs. Oyama has a list. She did it all without a plan. I had a plan.")
+more = Array[PackedStringArray]([PackedStringArray("Sakura: The shoes outside the doors. All in pairs. That's what I'm thinking about, if you were going to ask."), PackedStringArray("Sakura: You can go on ahead. I'm fine. I'm just slow today."), PackedStringArray("Sakura: I took soup to the two on the night shift. They said thank you. That was nice.")])
+quiet = true
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("thirty_two"), SubResource("centre_chiyo_gone")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("thirty_two"), SubResource("centre_chiyo_gone"), SubResource("ward3")])

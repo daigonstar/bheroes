@@ -1,6 +1,6 @@
 extends Node
 ## Headless test that levels keep pace with the story. It adds up every enemy,
-## boss and side quest in each ward, plays the five wards in order on paper, and
+## boss and side quest in each ward, plays the wards in order on paper, and
 ## checks the level at the end of each: once for somebody who sticks to the main
 ## path and once for somebody who does everything. Run:
 ##   godot --headless --path . res://tests/leveling_test.tscn
@@ -11,8 +11,9 @@ extends Node
 const BOSS_SCENES := {
 	&"cinder_ward": ["escort_sergeant"], &"ward7": ["relay_captain"],
 	&"flooded_metro": ["arch_cantor"], &"dock19": [], &"city_centre": ["clinic_director"],
+	&"ward3": ["chrono"],
 }
-const BOSS_HELPERS := {&"cinder_ward": 20, &"ward7": 30, &"flooded_metro": 60, &"dock19": 0, &"city_centre": 20}
+const BOSS_HELPERS := {&"cinder_ward": 20, &"ward7": 30, &"flooded_metro": 60, &"dock19": 0, &"city_centre": 20, &"ward3": 0}
 ## How far from a ward's hero_level the main path may end, and doing everything.
 const MAIN_SLACK := 1
 const ALL_SLACK := 2

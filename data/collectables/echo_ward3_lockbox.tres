@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_ward3_lockbox"
+title = "The quartermaster"
+ward = &"ward3"
+kind = 0
+set_name = "Echo Shards"
+body = "'Eleven containers sealed. The twelfth one we sealed yesterday, and it was sealed when I got there. I have signed for it twice. Please advise which of me gets paid.'"
+behind = &"smoke_vanish"
+color = Color(0.56, 0.9, 1, 1)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -33,6 +33,12 @@ after = &"city_centre"
 first = PackedStringArray("A wanted sheet, pinned over the blue cross. Under it, in four different hands: 'One's a start.'", "The last string runs to WARD-3. Lantern hasn't written anything beside it yet.")
 lines = PackedStringArray("A wanted sheet, pinned over the blue cross. Under it, in four different hands: 'One's a start.'", "The last string runs to WARD-3. Lantern hasn't written anything beside it yet.")
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("A blue blanket tag from a clinic van, pinned dead centre. Under it, in Lantern's hand: 'Who drives them?'", "Three strings run on from WARD-3: EAST MONORAIL, ASH-VEIL TEMPLE, KUROGANE FOUNDRY. The last pin has been taken out and put back in, a lot.")
+lines = PackedStringArray("Three strings run on from WARD-3: EAST MONORAIL, ASH-VEIL TEMPLE, KUROGANE FOUNDRY. The last pin has been taken out and put back in, a lot.")
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("ward3")])

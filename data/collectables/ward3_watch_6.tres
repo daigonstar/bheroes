@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_watch_6"
+title = "Ten to nine"
+ward = &"ward3"
+kind = 0
+set_name = "Stopped watches"
+body = "The caretaker's spare. It says the same as the clock in the hall, to the second."
+color = Color(0.62, 0.9, 0.78, 1)

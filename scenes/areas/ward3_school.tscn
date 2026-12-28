@@ -1,0 +1,272 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/stage/lore_pickup.gd" id="lore"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/ward3/stopped_clock.gd" id="clock"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/burner.tscn" id="burner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/containment_unit.tscn" id="containment_unit"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/ward3/school_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Ward3School" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward3_school/layout.json"
+blender_script = "res://tools/blender/build_ward3.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -760)
+script = ExtResource("solid")
+size = Vector2(64, 960)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2600, -760)
+script = ExtResource("solid")
+size = Vector2(64, 960)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2600, 200)
+kind = "school_floor"
+
+[node name="Ceiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -700)
+script = ExtResource("solid")
+size = Vector2(2600, 140)
+kind = "ceiling"
+
+[node name="Desks" type="StaticBody2D" parent="Level"]
+position = Vector2(560, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "crate"
+
+[node name="Shelf1" type="StaticBody2D" parent="Level"]
+position = Vector2(690, -102)
+script = ExtResource("solid")
+size = Vector2(160, 8)
+one_way = true
+kind = "bookshelf"
+
+[node name="Lockers" type="StaticBody2D" parent="Level"]
+position = Vector2(890, -156)
+script = ExtResource("solid")
+size = Vector2(160, 8)
+one_way = true
+kind = "bookshelf"
+
+[node name="Corridor" type="StaticBody2D" parent="Level"]
+position = Vector2(1090, -208)
+script = ExtResource("solid")
+size = Vector2(760, 12)
+one_way = true
+kind = "gallery"
+
+[node name="AtticStep" type="StaticBody2D" parent="Level"]
+position = Vector2(1890, -262)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "gallery"
+
+[node name="Attic" type="StaticBody2D" parent="Level"]
+position = Vector2(1450, -314)
+script = ExtResource("solid")
+size = Vector2(390, 12)
+one_way = true
+kind = "gallery"
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -560)
+script = ExtResource("area")
+title = "WARD-3 PRIMARY SCHOOL"
+subtitle = "Ten to nine"
+size = Vector2(2600, 670)
+ambient = Color(0.96, 0.9, 0.84, 1)
+rain = false
+music = &"ward3_school"
+
+[node name="ScStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(260, 0)
+script = ExtResource("cp")
+
+[node name="ScHall" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1180, 0)
+script = ExtResource("cp")
+
+[node name="ScBack" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2440, 0)
+script = ExtResource("cp")
+
+[node name="GateDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/SchoolDoor")
+label = "INTAKE SQUARE"
+style = "door"
+
+[node name="LoreRegister" type="Area2D" parent="Stage/Lore"]
+position = Vector2(300, 0)
+script = ExtResource("lore")
+lore_id = &"ward3_trip_register"
+
+[node name="MrHane" type="Node2D" parent="People"]
+position = Vector2(440, 0)
+script = ExtResource("npc")
+sheet_id = &"old_regular"
+depth = 0.9
+flip = false
+
+[node name="HaneQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(440, 0)
+script = ExtResource("giver")
+quest_id = &"ward3_thirty_names"
+offer = PackedStringArray("MR. HANE: You're late for registration. No, you're not on it. I beg your pardon. I say it to everyone.", "MR. HANE: Class 3-B went on a trip. Meridian Station, to see the big trains. The clock stopped at ten to nine, with them still out.", "?centre_ticket_06 SAKURA: We found their ticket. 'Admits thirty and one teacher.' They got as far as the station.", "RENJI: How many?", "MR. HANE: Thirty. And I've twenty-seven slips. I can't close the register with three missing, and I can't go home with it open.", "SAKURA: We'll look. || RENJI: We'll look.")
+remind = PackedStringArray("MR. HANE: Library shelf, top corridor, and the attic, where they hid from maths. Then ring the bell, and I'll read it out.")
+finish = PackedStringArray("MR. HANE: Hayato. Mei. Jun. That's thirty. If you don't mind, I'd like to read them all.", "MR. HANE: ...", "SAKURA: The clock. | RENJI: Clock's going.", "MR. HANE: So it is. Eight fifty-one. Well. They're only late, then, aren't they?")
+after = PackedStringArray("MR. HANE: I've put thirty cups out. I know. But I'd rather wash up thirty cups than have been wrong.")
+
+[node name="Bell" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1300, 0)
+script = ExtResource("switch")
+mark_id = &"ward3_bell"
+prompt = "RING THE BELL"
+style = "whistle"
+lines = PackedStringArray("RENJI: Register.")
+needs = Array[StringName]([&"ward3_slip_1", &"ward3_slip_2", &"ward3_slip_3"])
+not_yet = PackedStringArray("RENJI: Not till all the slips are in.")
+sound = &"bell_toll"
+
+[node name="Trunk2" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1740, -208)
+script = ExtResource("switch")
+mark_id = &"ward3_trunk_2"
+prompt = "MEND THE JUNCTION"
+style = "valve"
+lines = PackedStringArray("RENJI: That's the school. Somebody's drawn a face on the box.", "LANTERN (COMM): Your line just got clearer. Whatever that was, thank you.")
+sound = &"ui_accept"
+
+[node name="HallClock" type="Node2D" parent="Stage/Quests"]
+position = Vector2(760, -250)
+script = ExtResource("clock")
+radius = 30.0
+hour = 8
+minute = 50
+goes_after = &"ward3_thirty_names"
+z_index = -1
+
+[node name="Slip1" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(780, -102)
+script = ExtResource("keepsake")
+collectable_id = &"ward3_slip_1"
+
+[node name="Slip2" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1420, -208)
+script = ExtResource("keepsake")
+collectable_id = &"ward3_slip_2"
+
+[node name="Slip3" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1530, -314)
+script = ExtResource("keepsake")
+collectable_id = &"ward3_slip_3"
+
+[node name="Watch6" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(2470, 0)
+script = ExtResource("keepsake")
+collectable_id = &"ward3_watch_6"
+
+[node name="Arrive" type="Node2D" parent="Stage/Story"]
+position = Vector2(250, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: The chairs are so small. | RENJI: Small chairs.", "RENJI: Coats are still on the hooks. Thirty of them.", "SAKURA: ...Don't count them. || RENJI: Shouldn't have counted.")
+x_range = 400.0
+
+[node name="CorridorDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(980, -380)
+
+[node name="CorridorTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1200, -208)
+aegis_max = 24
+
+[node name="Holdouts" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(1500, 0)
+script = ExtResource("ambush")
+width = 780.0
+trigger_offset = 130.0
+mark_id = &"ward3_school_clear"
+
+[node name="Holdout1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(1860, 0)
+
+[node name="Holdout2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("burner")]
+position = Vector2(1980, 0)
+
+[node name="Holdout3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("containment_unit")]
+position = Vector2(2140, 0)
+
+[node name="Holdout4" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(2060, 0)
+rifle = true
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(970, -156)
+item_id = &"ember_tonic"
+
+[node name="Draught" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1780, -314)
+item_id = &"phase_draught"
+
+[node name="Cache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1960, -262)
+item_id = &"ash_veil_steel"
+amount = 2
+mark_id = &"cache_ward3_school"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")

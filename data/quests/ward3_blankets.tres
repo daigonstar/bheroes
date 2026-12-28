@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Pull the recall transponders off all four clinic vans"
+needs = Array[StringName]([&"ward3_van_1", &"ward3_van_2", &"ward3_van_3", &"ward3_van_4"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_blankets"
+title = "Blankets and Hot Food"
+ward = &"ward3"
+giver = "Mrs. Oyama"
+place = "Tenement Walkways"
+summary = "Every van in Intake Square has a transponder that calls it home. Without them, four vans full of blankets and hot food would just belong to whoever was cold."
+steps = Array[ExtResource("2")]([SubResource("step_1")])
+reward_credits = 320
+reward_xp = 320
+ending = "Four vans, and nobody to drive them away. Mrs. Oyama has started a list of who gets the thick blankets."

@@ -78,11 +78,11 @@ by accident. Dodges questions about Lantern.
 Sakura, Kuro and Volt all grow with the story, and **it should be subtle**. These three arcs are
 Robb's. The middle column is where the chapters built so far have got to.
 
-| Who | At the start | Chapters 1 to 4c | Later |
+| Who | At the start | Chapters 1 to 5 | Later |
 |---|---|---|---|
-| Sakura | Naive. Sure that people will help once they know. | First crack: the city sees the truth and boos. | More bitter, and doubts herself, until one event brings her back to a balance. |
+| Sakura | Naive. Sure that people will help once they know. | First crack: the city sees the truth and boos. In Ward-3, the first doubt out loud: do people want to be helped? | More bitter, and doubts herself, until one event brings her back to a balance. |
 | Kuro | Cold, no feelings shown. | A little warmer, only if "Thirty-Two" is finished. | Takes Vex under his wing, and becomes a mentor. |
-| Volt | Cold, calculating, a hint of warmth from Lantern. | Notices reactions that she can't explain. | Slowly more human, with a self and a personality of her own. |
+| Volt | Cold, calculating, a hint of warmth from Lantern. | Notices reactions that she can't explain. In Ward-3 she puts a name to one for the first time, and asks if it's the right one. | Slowly more human, with a self and a personality of her own. |
 
 Four rules for all three:
 
@@ -116,8 +116,8 @@ Four rules for all three:
 
 ### Volt: the person
 - **Cold:** people are numbers and lines of fire. She is useful, and thinks that is all she is.
-- **Noticing (now):** she reports a reaction and has no name for it. "I do not know why I kept going."
-- **Naming:** she uses the word for the feeling, and checks whether it is the right one.
+- **Noticing:** she reports a reaction and has no name for it. "I do not know why I kept going."
+- **Naming (from chapter 5):** she uses the word for the feeling, and checks whether it is the right one.
 - **Choosing:** she has likes, dislikes and opinions that nobody gave her, and disagrees with the
   crew because she wants to.
 - **Herself:** still full sentences and no contractions. She stops comparing herself with people.
@@ -152,6 +152,10 @@ anybody in her quest**, and Renji says less than usual.
 
 - **Sergeant**: bored, reads from procedure. **Trooper**: frightened, says "sir" too often.
 - **Relay Captain**: contempt. Speaks of the crew's skills as stolen property.
+- **Chrono**: elegant and bored, and never in a hurry. Finishes other people's thoughts for them. Talks about people
+  as a size: small, few, forty. Never shouts, never says where he has been or who he has talked to. He and
+  Renji lost the same thing in the same fire, and that is all the player gets in Act 1.
+- **Containment Warden**: has stood too near the Scar. Gives today's orders for the wrong day.
 - **Dr. Shirane**: means well. Hospital voice, calls people "the bed by the window".
 - **Glass Choir**: speaks in calls and answers, always offering to take something off you.
 - **Archon screens and staff**: friendly notices. Nothing is ever anybody's fault.
@@ -207,6 +211,9 @@ Each one has a job, a want and a way of talking.
 | Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
 | Suzu | Kuro's little sister, about 15 in the long hall and 17 on the night of the raid. Quick, funny, argues every point, isn't scared of Kuro at all. Only ever heard in Kuro's memory: what the Tailor did to her is told, never shown. In the goodbye on the roof she is exactly the same: she still argues, and she still teases. |
+| Mrs. Oyama (walkways) | Runs the building by list. Everything is counted, shared out and slightly your fault. |
+| Tomoe (exchange) | Operator's phrases for everything: "go ahead, caller", "holding". Drops them when it matters. |
+| Mr. Hane (school) | Caretaker. Gentle, formal, says children's names as if they were in the room. |
 | Edda | Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
 | Ten | Volt's voice with nobody in it. Announcements, times, no contractions. Her questions come out as if by accident. |
 | The lift and the school (the works) | Bright, pleased with you, recorded years ago. |

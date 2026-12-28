@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_barrier_notice"
+title = "Barrier Notice"
+location = "Hikari Barrier"
+category = "Public notice"
+body = "'WARD-3 IS CLOSED FOR ITS OWN GOOD. If you have family inside, please do not wait here. Leave a name at the clinic and we will tell them that you came.' Under it, in biro, in forty different hands: names."
+accent = Color(0.9, 0.86, 0.7, 1)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -10,6 +10,12 @@ first = PackedStringArray("Edda: Good morning! You're the one with the sword. I'
 lines = PackedStringArray("Edda: Good morning, kettle. Good morning, horrible lamp. Good morning, you.", "Edda: I painted my girl's face nine times because I couldn't stand to stop. I never thought about who'd be looking out of it.")
 more = Array[PackedStringArray]([PackedStringArray("Edda: Subaru gave me a corner by the pipe for my brushes. It's warm there, and the soup smells lovely."), PackedStringArray("Edda: Volt sits up so straight when she's working. Just like Nine used to. Only now she argues with the rice cooker."), PackedStringArray("Edda: I said good morning to the quiet boy in the scarf. He nodded back! Took him three seconds, mind, but a nod's a nod."), PackedStringArray("Edda: You've got a kind face when you're not scowling, love. Which is mostly when you're looking at the cat.")])
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Edda: So that's a stopped clock you've been to see. I've mended four hundred, and not one of them stopped itself, pet.", "Edda: You find who had their hands in it. That's all that's ever wrong with a clock.")
+lines = PackedStringArray("Edda: I wound the one over the bar this morning. Listen to it. Isn't that nice?")
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("here")])
+talks = Array[ExtResource("2")]([SubResource("here"), SubResource("ward3")])

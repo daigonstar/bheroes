@@ -38,6 +38,7 @@ that step needs.
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
 | [metro.md](metro.md) | The Flooded Metro ward: its areas, quests, the Glass Choir, and Astral Sight |
 | [city-centre.md](city-centre.md) | The City Centre ward: its areas, the crowd and big screens, Chiyo's quest, Director Shirane |
+| [ward3.md](ward3.md) | Ward-3: its areas, the Time Scar's pieces, quests, contracts, Chrono |
 | [ward-map.md](ward-map.md) | The map on M / Select and the minimap: what shows on them and what new places need |
 | [ward-connections.md](ward-connections.md) | How the wards join up, and how to add a way from one to another |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |

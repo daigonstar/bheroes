@@ -35,9 +35,10 @@ drains come out there. Keep signs and dialogue in line with that.
 | Over the roofs | Kiln Heights roof, Cinder-Ward | the first roof, Ward-7 | Cinder-Ward is cleared |
 | Freight gate | Freight Canyon, Ward-7 | Harbour Gate, Dock 19 | the weld is cut on the harbour side (`dock19_freight_gate`) |
 | Line 4 | Interchange, lowest platform | Meridian Halt, Flooded Metro | its lever is pulled at Meridian Halt (`metro_line_4_powered`) |
+| Hikari Barrier | Hikari Crossing, under the stopped clock | the barrier, Ward-3 | the City Centre is cleared |
 | Line 3 tunnel | the end of the Transit Tunnel, Cinder-Ward | the station hall, Flooded Metro | the flood gate is opened on the metro side (`metro_cinder_tunnel`) |
 
-These are in the city centre already, and only say a line when you try them,
+These are in the city centre and Ward-3 already, and only say a line when you try them,
 until their ward is built:
 
 | Way | Where |
@@ -45,8 +46,9 @@ until their ward is built:
 | Goods line to the Foundry | Interchange, the rolled shutter |
 | Express to the East Monorail | High Platform, the residents' gates |
 | The Archon Spire | High Platform, the white gate |
-| Ward-3 | Hikari Crossing, the barrier under the stopped clock |
 | The aqueduct | the Buried River, the grate at the far end |
+| East Monorail | Ward-3, the shutters up the stair in the relay yard |
+| The mountain road to the temple | Ward-3, the gate at the end of the relay yard |
 
 ## Adding a way
 

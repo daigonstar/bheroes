@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"register_ribbon"
+display_name = "Register Ribbon"
+description = "The red ribbon that kept the place in class 3-B's register. The place is kept."
+slot = 3
+icon_color = Color(0.95, 0.4, 0.4, 1)
+defense = 4
+max_hp = 30

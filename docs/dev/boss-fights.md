@@ -100,6 +100,8 @@ A super can't take more than `super_most` of a boss's health, or `finisher_most`
 | Ignis | five different attacks in a row, none of them twice | `_cant_read()` |
 | Director Shirane | all three lines are cut | `clinic_director_fight.gd` |
 | The Dredger | its charge ends in a wall | `_active_tick()` |
+| Chrono | his low dash hits nobody, or somebody is waiting where he left his mark | `stuck` on `_surge`, `_go_back()` |
+| Containment Warden | the shield rush hits nobody | `stuck` on `_rush` |
 | The Shepherd | nobody is left on the rail | `shepherd_fight.gd` |
 | The Tailor | a different one for each of the four people he wears | `_on_weak_spot()` |
 | Ten | the list runs out, or she asks a question | `ten.gd` |
@@ -119,6 +121,8 @@ The Tailor's hints are Kuro's. To give a new boss one, put `"stuck": 1.5` on a b
 | Arch-Cantor | 60% | the choir rises and both bells ring |
 | Ignis | 65% | blades lock, then fire comes up through the deck |
 | Director Shirane | 50% | she hooks herself up, and the ceiling strikes |
+| Chrono | 65% | the stasis pockets open, and he leaves a mark that he jumps back to. At 30%, a ring of slowed time along the floor |
+| Containment Warden | 50% | three canisters at once, then a wave along the floor |
 | The Dredger | 50% | oil bursts from the floor, further out each time |
 | The Shepherd | 50% | it takes Teo and can carry three |
 | The Tailor | 56% | the grandmother |
@@ -157,7 +161,7 @@ godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- ca
 godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- captain masher 5
 ```
 
-Bosses: `escort captain cantor ignis shirane shepherd tailor tam ten`. The bots only compare one version with another. How
+Bosses: `escort captain cantor ignis shirane shepherd tailor tam ten chrono`. The bots only compare one version with another. How
 it *feels* still needs you to play it.
 
 ## The entrance and the song
@@ -187,6 +191,8 @@ The same goes for **Choruses**: the seconds where each chorus starts.
 | `boss_tailor` | 14.8 | 55.3, 111.9, 195.3 |
 | `boss_ten` | 14.7 | 72, 146, 237 |
 
+`boss_chrono` isn't made yet and borrows `boss_ten`, so Chrono's fight uses the numbers of that song.
+
 The choruses were found by a script that looks for the part of the song that repeats, not by ear. If
 one comes in early or late, change the number on the fight.
 
@@ -202,7 +208,7 @@ done their part, and come back once the captain is beaten.
 ## Signs along the way
 
 Open `scenes/bosses/omens_<ward>.tscn`. Each node is one sign: drag it to where it should
-happen and pick a **Kind** (rumble, headlights, watcher, lance, bell, fire, pulse, hush) and a
+happen and pick a **Kind** (rumble, headlights, watcher, lance, bell, fire, pulse, hush, still) and a
 **Strength**. Make each one stronger than the last and end with a `HUSH` just before the
 arena, so the music dies away. They happen once, and not at all after the boss is beaten.
 
@@ -218,6 +224,7 @@ health as it was. This is saved, so it still counts after leaving the game. Winn
 | Arch-Cantor | when the Choir rises, then after Astrella breaks the shrine |
 | Ignis | after the two of them lock |
 | Director Shirane | when she hooks herself to the line |
+| Chrono | when the pockets open |
 | The Shepherd | once it has taken Teo |
 | The Tailor | each of the four |
 | Ten | after the scene halfway |

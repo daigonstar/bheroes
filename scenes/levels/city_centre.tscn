@@ -1091,11 +1091,12 @@ style = "door"
 position = Vector2(2080, 0)
 script = ExtResource("wdoor")
 ward = &"ward3"
-arrive_at = ""
+arrive_at = "Stage/Exits/HikariBarrier"
 sign = "WARD-3"
 prompt = "WARD-3"
 shut_lines = PackedStringArray("GUARD: Ward-3's closed for its own good. Mind the barrier, please.", "RENJI: That clock's an hour slow.", "SAKURA: It said that when we got here. It's said that the whole time.")
 size = Vector2(60, 56)
+needs_cleared = Array[StringName]([&"city_centre"])
 
 [node name="Decor" type="Node2D" parent="."]
 

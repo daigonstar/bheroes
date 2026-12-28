@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_night_log"
+title = "Exchange Night Log"
+location = "Telephone Exchange"
+category = "Exchange"
+body = "'02:40. Outside call for box 9, Brick Avenue. No answer. Same voice as last night. Rang all eleven boxes, one after another, ten rings each. I am not supposed to listen. They say good night to every one that doesn't pick up.'"
+accent = Color(0.5, 0.9, 1, 1)

@@ -8,7 +8,7 @@ extends Node
 ## Renji while it opens those gates.
 ## Run:  godot --headless --path . --fixed-fps 60 res://tests/hero_secrets_test.tscn
 
-const WARDS := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre"]
+const WARDS := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre", "ward3"]
 const LENT: Array[StringName] = [&"smoke_vanish", &"plasma_beam"]
 ## Star paths: where to stand, which way to jump, the height to land at.
 const STARS := {
@@ -16,6 +16,7 @@ const STARS := {
 	"ward7": [[Vector2(2700, -54), 1, -108], [Vector2(2840, -108), 1, -162], [Vector2(2925, -162), -1, -216], [Vector2(2790, -216), -1, -270]],
 	"dock19": [[Vector2(1690, -150), 1, -204], [Vector2(1810, -204), 1, -258], [Vector2(1890, -258), -1, -312], [Vector2(1750, -312), -1, -366]],
 	"city_centre": [[Vector2(1950, 17500), 1, 17446], [Vector2(2055, 17446), 1, 17392], [Vector2(2110, 17392), -1, 17338], [Vector2(2040, 17338), 1, 17284], [Vector2(2110, 17284), -1, 17230], [Vector2(2040, 17230), 1, 17176]],
+	"ward3": [[Vector2(6140, 0), 1, -54], [Vector2(6285, -54), 1, -108], [Vector2(6435, -108), 1, -162], [Vector2(6595, -162), 1, -216], [Vector2(6755, -216), 1, -270]],
 }
 
 var failures: Array[String] = []
@@ -152,7 +153,7 @@ func _files() -> void:
 	for gate in HeroGateData.all():
 		check(gate.ward in WARDS and gate.title != "" and gate.hint != "", "data/gates/%s is filled in" % gate.id)
 		needs[gate.needs] = true
-	check(needs.size() == 3 and HeroGateData.all().size() == 11, "eleven gates for three heroes")
+	check(needs.size() == 3 and HeroGateData.all().size() == 13, "thirteen gates for three heroes")
 	check(HeroGateData.all().all(func(g: HeroGateData) -> bool: return HeroGateData.possible(g.needs)) and not HeroGateData.possible(&"nobodys_move"), "every gate can be opened by somebody in the game")
 
 

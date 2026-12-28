@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/stage/boss_omen.gd" id="omen"]
+
+[node name="Omens" type="Node2D"]
+
+[node name="Toll1" type="Node2D" parent="."]
+position = Vector2(5900, 0)
+script = ExtResource("omen")
+kind = 8
+strength = 0.7
+
+[node name="Watcher" type="Node2D" parent="."]
+position = Vector2(7110, -20)
+script = ExtResource("omen")
+kind = 2
+strength = 1.0
+watcher_sheet = "res://assets/enemies/chrono/anims.json"
+watcher_anim = &"stand"
+leaves_at = 300.0
+
+[node name="Toll2" type="Node2D" parent="."]
+position = Vector2(8240, 0)
+script = ExtResource("omen")
+kind = 8
+strength = 1.0
+
+[node name="Watcher2" type="Node2D" parent="."]
+position = Vector2(9050, 0)
+script = ExtResource("omen")
+kind = 2
+strength = 1.0
+watcher_sheet = "res://assets/enemies/chrono/anims.json"
+watcher_anim = &"stand"
+leaves_at = 280.0
+
+[node name="Toll3" type="Node2D" parent="."]
+position = Vector2(9160, 0)
+script = ExtResource("omen")
+kind = 8
+strength = 1.5
+
+[node name="Hush" type="Node2D" parent="."]
+position = Vector2(9400, 0)
+script = ExtResource("omen")
+kind = 7
+strength = 1.0

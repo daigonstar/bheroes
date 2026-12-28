@@ -157,6 +157,9 @@ var _hover_asked := false
 var _regrab_block := 0.0
 var _ledge_point := Vector2.ZERO
 var _last_fall_speed := 0.0
+## Share of the hero's running speed left while something slows them (slow_down()).
+var _drag := 1.0
+var _drag_time := 0.0
 var _action_anim: StringName = &""
 var _debug_rect := Rect2()
 var stats := EquipStats.new()
@@ -338,6 +341,10 @@ func _physics_process(delta: float) -> void:
 			_apply_gravity(delta)
 			velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
 
+	if _drag_time > 0.0:
+		_drag_time -= delta
+		if _drag_time <= 0.0:
+			_drag = 1.0
 	if velocity.y > 0.0:
 		_last_fall_speed = velocity.y
 	move_and_slide()
@@ -368,6 +375,17 @@ func _physics_process(delta: float) -> void:
 
 # --- Movement -----------------------------------------------------------
 
+## Run at this share of the usual speed for a while: thick air, stopped time. The
+## dodge isn't touched, so there's always a way out. The strongest one counts.
+func slow_down(share: float, seconds: float) -> void:
+	_drag = minf(_drag, share) if _drag_time > 0.0 else share
+	_drag_time = maxf(_drag_time, seconds)
+
+
+func is_slowed() -> bool:
+	return _drag_time > 0.0
+
+
 func _state_move(delta: float) -> void:
 	var axis := input.move_axis()
 	var on_floor := is_on_floor()
@@ -381,7 +399,7 @@ func _state_move(delta: float) -> void:
 		facing = new_facing
 	elif on_floor and absf(velocity.x) > hero.run_speed * 0.7:
 		_stop_time = 0.16
-	var target := axis * hero.run_speed * stats.speed_mult
+	var target := axis * hero.run_speed * stats.speed_mult * _drag
 	if not on_floor and not _hovering:
 		target *= hero.air_speed
 	var accel := hero.ground_accel if on_floor else hero.air_accel
@@ -1135,6 +1153,8 @@ func _fall() -> void:
 func respawn(at: Vector2) -> void:
 	global_position = at
 	velocity = Vector2.ZERO
+	_drag = 1.0
+	_drag_time = 0.0
 	Party.restore_hp()
 	Sfx.play(&"heal")
 	if hero:

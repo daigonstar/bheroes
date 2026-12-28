@@ -1,0 +1,100 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "bounds": {"left":0,"right":11400,"top":-560,"bottom":250},
+  "spawn": [180,0],
+  "art_zones": [
+    {"x0":-64,"x1":1800,"style":"street","ground":0},
+    {"x0":1800,"x1":3800,"style":"street","ground":0},
+    {"x0":3800,"x1":5800,"style":"bare","ground":0},
+    {"x0":5800,"x1":7440,"style":"bare","ground":0},
+    {"x0":7440,"x1":9400,"style":"tunnel","ground":0},
+    {"x0":9400,"x1":11464,"style":"bare","ground":108}
+  ],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-760,"w":64,"h":1200},
+    {"id":"street","kind":"street","x":0,"y":0,"w":3800,"h":440},
+    {"id":"barricade_1","kind":"barricade","x":560,"y":-46,"w":90,"h":46},
+    {"id":"barricade_2","kind":"barricade","x":860,"y":-46,"w":90,"h":46},
+    {"id":"van_step","kind":"crate","x":1060,"y":-48,"w":90,"h":48},
+    {"id":"van_roof","kind":"van_roof","x":1180,"y":-100,"w":240,"h":8,"one_way":true},
+    {"id":"shelter_roof","kind":"shelter","x":1470,"y":-150,"w":170,"h":8,"one_way":true},
+    {"id":"skip_step","kind":"crate","x":1900,"y":-48,"w":90,"h":48},
+    {"id":"skip","kind":"scaffold","x":2010,"y":-100,"w":150,"h":8,"one_way":true},
+    {"id":"escape_1","kind":"balcony","x":2200,"y":-152,"w":180,"h":8,"one_way":true},
+    {"id":"escape_2","kind":"balcony","x":2400,"y":-204,"w":150,"h":8,"one_way":true},
+    {"id":"bus_step","kind":"crate","x":2620,"y":-50,"w":80,"h":50},
+    {"id":"bus_roof","kind":"bus_roof","x":2730,"y":-104,"w":330,"h":8,"one_way":true},
+    {"id":"balcony_1","kind":"balcony","x":3100,"y":-156,"w":170,"h":8,"one_way":true},
+    {"id":"balcony_2","kind":"balcony","x":3310,"y":-208,"w":170,"h":8,"one_way":true},
+    {"id":"balcony_3","kind":"balcony","x":3120,"y":-260,"w":150,"h":8,"one_way":true},
+    {"id":"balcony_4","kind":"balcony","x":3310,"y":-312,"w":190,"h":8,"one_way":true},
+    {"id":"plaza","kind":"plaza","x":3800,"y":0,"w":2500,"h":440},
+    {"id":"barrier_1","kind":"barrier","x":4160,"y":-46,"w":80,"h":46},
+    {"id":"intake_step","kind":"crate","x":4600,"y":-48,"w":100,"h":48},
+    {"id":"intake_gantry","kind":"gantry","x":4740,"y":-102,"w":200,"h":8,"one_way":true},
+    {"id":"intake_gantry_2","kind":"gantry","x":4980,"y":-156,"w":170,"h":8,"one_way":true},
+    {"id":"barrier_2","kind":"barrier","x":5380,"y":-46,"w":80,"h":46},
+    {"id":"slab_1","kind":"slab","x":6500,"y":20,"w":170,"h":46},
+    {"id":"slab_2","kind":"slab","x":7040,"y":-20,"w":180,"h":46},
+    {"id":"star_nook","kind":"slab_high","x":6990,"y":-324,"w":190,"h":14,"one_way":true},
+    {"id":"fractured","kind":"fractured","x":7440,"y":0,"w":1960,"h":440},
+    {"id":"rubble_1","kind":"rubble","x":8250,"y":-48,"w":100,"h":48},
+    {"id":"ledge_1","kind":"broken_floor","x":8390,"y":-102,"w":150,"h":8,"one_way":true},
+    {"id":"ledge_2","kind":"broken_floor","x":8590,"y":-156,"w":190,"h":8,"one_way":true},
+    {"id":"square_step","kind":"stair","x":9400,"y":54,"w":100,"h":386},
+    {"id":"square","kind":"square","x":9500,"y":108,"w":1080,"h":332},
+    {"id":"back_step","kind":"stair","x":10580,"y":54,"w":100,"h":386},
+    {"id":"relay_yard","kind":"relay_yard","x":10680,"y":0,"w":720,"h":440},
+    {"id":"gantry_step","kind":"crate","x":10950,"y":-48,"w":90,"h":48},
+    {"id":"monorail_stair","kind":"gantry","x":11060,"y":-102,"w":90,"h":8,"one_way":true},
+    {"id":"monorail_gantry","kind":"gantry","x":11170,"y":-156,"w":230,"h":8,"one_way":true},
+    {"id":"wall_right","kind":"wall","x":11400,"y":-760,"w":64,"h":1200}
+  ],
+  "checkpoints": [
+    {"x":970,"spawn":[1000,0]},
+    {"x":1830,"spawn":[1860,0]},
+    {"x":2530,"spawn":[2560,0]},
+    {"x":3830,"spawn":[3860,0]},
+    {"x":5590,"spawn":[5620,0]},
+    {"x":5930,"spawn":[5960,0]},
+    {"x":7530,"spawn":[7560,0]},
+    {"x":8150,"spawn":[8180,0]},
+    {"x":9300,"spawn":[9330,0]},
+    {"x":10710,"spawn":[10740,0]}
+  ],
+  "zones": [
+    {"x":0,"name":"HIKARI BARRIER","sub":"Closed for its own good","rain":true,"ambient":"dbe6f5","music":"ward3_barrier"},
+    {"x":1800,"name":"BRICK AVENUE","sub":"Number 41, terminates here","rain":true,"ambient":"e0e0f0","music":"ward3_avenue"},
+    {"x":3800,"name":"INTAKE SQUARE","sub":"Blankets and hot food","rain":true,"ambient":"f0f7ff","music":"ward3_intake"},
+    {"x":5800,"name":"THE SCAR RIM","sub":"It is still raining. It has not landed.","rain":false,"ambient":"ccf5eb","music":"ward3_scar"},
+    {"x":7440,"name":"THE FRACTURED CROSSING","sub":"Mind your step, and when you take it","rain":false,"ambient":"ccf0eb","music":""},
+    {"x":9400,"name":"THE STOPPED SQUARE","sub":"One minute to six","rain":false,"ambient":"d1faed","music":""},
+    {"x":10680,"name":"THE RELAY YARD","sub":"Two ways on","rain":true,"ambient":"e0f0f5","music":"ward3_barrier"}
+  ],
+  "boss_arena": {"left":9510,"right":10570,"trigger_x":9660,"floor":108,"music":"boss_chrono"},
+  "relay": {"x":10860,"y":0},
+  "pits": [
+    {"id":"scar_drop","x":6300,"y":230,"w":1140,"h":160}
+  ],
+  "ambushes": [
+    {"id":"first_escort","left":3980,"right":4740,"trigger_x":4160,"floor":0},
+    {"id":"second_escort","left":4760,"right":5580,"trigger_x":4920,"floor":0}
+  ],
+  "doors": [
+    {"id":"tenement_door","x":2100,"y":0,"style":"door","label":"THE TENEMENT WALKWAYS","inside":false},
+    {"id":"exchange_door","x":3620,"y":0,"style":"door","label":"THE TELEPHONE EXCHANGE","inside":false},
+    {"id":"school_door","x":5520,"y":0,"style":"door","label":"WARD-3 PRIMARY","inside":false},
+    {"id":"walkway_door","x":5700,"y":0,"style":"door","label":"THE TENEMENT WALKWAYS","inside":false},
+    {"id":"post_door","x":6060,"y":0,"style":"hatch","label":"CONTAINMENT POST 1","inside":false}
+  ],
+  "exits": [
+    {"id":"hikari_barrier","x":90,"y":0,"ward":"city_centre"},
+    {"id":"monorail_gate","x":11330,"y":-156,"ward":"monorail"},
+    {"id":"temple_gate","x":11330,"y":0,"ward":"temple"}
+  ],
+  "lore": [
+    {"id":"lore_barrier","lore_id":"ward3_barrier_notice","x":400,"y":0},
+    {"id":"lore_protocol","lore_id":"ward3_intake_protocol","x":4260,"y":0}
+  ]
+}

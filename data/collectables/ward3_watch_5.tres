@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_watch_5"
+title = "Two forty"
+ward = &"ward3"
+kind = 0
+set_name = "Stopped watches"
+body = "A night operator's watch. On shift she took it off, so that she would only ever go by the exchange's clock."
+color = Color(0.62, 0.9, 0.78, 1)

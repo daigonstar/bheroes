@@ -5,13 +5,13 @@ extends Node
 ## too long gets a move that goes through it. Run:
 ##   godot --headless --path . --fixed-fps 60 res://tests/boss_read_test.tscn
 
-const HUMANS := ["relay_captain", "escort_sergeant", "arch_cantor", "clinic_director", "tailor", "ignis_rival", "tam"]
+const HUMANS := ["relay_captain", "escort_sergeant", "arch_cantor", "clinic_director", "tailor", "ignis_rival", "tam", "chrono"]
 const TALLEST := 77.0
 ## Swings that pass over a crouching hero, and one from the same boss that doesn't.
 const HIGH := {
 	"relay_captain": [&"_sweep_1", &"_sweep_2"], "escort_sergeant": [&"_baton_1", &"_baton_2"],
 	"arch_cantor": [&"_procession", &"_toll_2"], "clinic_director": [&"_round_1", &"_round_2"],
-	"ignis_rival": [&"_jab", &"_sweep"], "bruiser": [&"_haymaker", &"_slam"],
+	"ignis_rival": [&"_jab", &"_sweep"], "bruiser": [&"_haymaker", &"_slam"], "chrono": [&"_cut_1", &"_cut_2"],
 }
 
 var failures: Array[String] = []

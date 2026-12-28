@@ -4,7 +4,7 @@ extends Node
 ## stage directions and looks at the stage, without playing the scenes.
 ## (Bunker scenes and fights that bring their own scene aren't checked.)
 
-const LEVELS := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre"]
+const LEVELS := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre", "ward3"]
 const SOLID := 1
 const ONE_WAY := 1 << 5
 ## Room for one person, a little above the floor.

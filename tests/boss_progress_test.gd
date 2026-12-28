@@ -13,6 +13,7 @@ const FIGHTS := [
 	["cantor", "flooded_metro", "", 2, 0.3],
 	["ignis", "dock19", "", 1, 0.65],
 	["shirane", "city_centre", "", 1, 0.5],
+	["chrono", "ward3", "", 1, 0.65],
 	["shepherd", "cinder_ward", "Shepherd", 1, 0.5],
 	["tailor", "ward7", "TailorFight", 2, 0.56],
 	["tailor", "ward7", "TailorFight", 3, 0.35],

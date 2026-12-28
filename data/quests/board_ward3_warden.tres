@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Patch the line at the Telephone Exchange (Ward-3)"
+needs = Array[StringName]([&"ward3_exchange_patched"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Pull the transponders off the four clinic vans (Ward-3)"
+needs = Array[StringName]([&"ward3_van_1", &"ward3_van_2", &"ward3_van_3", &"ward3_van_4"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Beat the Containment Warden at Post 1, on the Scar Rim"
+needs = Array[StringName]([&"ward3_warden_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_ward3_warden"
+title = "Bounty: The Containment Warden"
+ward = &""
+giver = "the Courier"
+place = "Ward-3"
+summary = "Whoever runs the pylons is still in Post 1 and won't leave. Get the phones working and the vans off the road, so that nobody can be sent for, and then go and knock."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_credits = 680
+reward_xp = 500
+ending = "Post 1 is empty. The Courier says that the Warden asked what year it was, and seemed relieved."
+board = true
+unlock_after = Array[StringName]([&"ward3", &"board_silent_blades"])

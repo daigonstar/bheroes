@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -53,6 +53,13 @@ first = PackedStringArray("Volt: Good morning, Edda.", "Edda: Oh! ...You said it
 lines = PackedStringArray("Volt: I say it first on most days now. It is not a competition. I am ahead.")
 more = Array[PackedStringArray]([PackedStringArray("Volt: Edda said my tea is improving. I do not drink tea. I am still pleased by the score."), PackedStringArray("Volt: I have begun saying good morning to the cat as well. It does not answer. That is consistent with its usual behaviour.")])
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Volt: I listened to Ward-3 for the whole mission. It was one second, many times. Afterwards I listened to the kettle.", "Volt: The word is 'relieved'. I have checked it against the other words. It is the right one.")
+lines = PackedStringArray("Volt: I have set every clock in the bunker to the same minute. Subaru says that is fussy. I believe that I am fussy.")
+more = Array[PackedStringArray]([PackedStringArray("Volt: Tomoe says 'go ahead, caller' to everybody. I have started to say it to the toaster. It goes ahead."), PackedStringArray("Volt: Sakura is speaking eleven words fewer per sentence. I am worried. That is not a report. That is the word.")])
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("nine"), SubResource("nine_first")])
+talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("nine"), SubResource("nine_first"), SubResource("ward3")])

@@ -2,9 +2,9 @@
 """Build the 3D sets for the rooms only a later hero can open (docs/dev/hero-secrets.md),
 from levels/<ward>_hero_rooms/layout.json:
 
-    cinder, ward7, metro, dock19, centre
+    cinder, ward7, metro, dock19, centre, ward3
 
-    blender --background --python tools/blender/build_hero_rooms.py            (all five)
+    blender --background --python tools/blender/build_hero_rooms.py            (all of them)
     blender --background --python tools/blender/build_hero_rooms.py -- metro
 
 Each one writes assets/3d/hero_rooms/<ward>_set.glb and an editable
@@ -28,6 +28,7 @@ STEEL = C["steel_dk"]
 FLOOR = (0.36, 0.34, 0.40)
 WOOD = (0.40, 0.28, 0.20)
 WARM, AMBER, PINK, CYAN, BLUE, VIOLET, GREEN, RED, WHITE = ("ffcf94", "ff9a3c", "ff7db6", "5fe0ff", "7f9cff", "a86bff", "6affa0", "ff5a5a", "eef4ff")
+EMERALD = "34d399"  # the Time Scar's light
 
 # room: floor, wall and back wall textures, how deep it is, its lights, and how
 # brightly the back wall is painted (dark textures need more).
@@ -42,6 +43,8 @@ LOOKS = {
     "container": ("deck_plate", "corrugated", "container_teal", 2.6, (BLUE, WHITE, BLUE), 0.5),
     "vault": ("marble", "metal", "gala_wall", 4.0, (WARM, RED, WARM), 0.5),
     "pumphouse": ("concrete", "brick_wall", "brick_wall", 4.2, (CYAN, WHITE, CYAN), 0.6),
+    "lockbox": ("clinic_floor", "ward_panel", "ward_panel", 4.2, (EMERALD, WHITE, EMERALD), 0.45),
+    "bay": ("concrete", "corrugated", "brick_wall", 4.6, (AMBER, WARM, AMBER), 0.6),
 }
 # What the crate you climb is made of, by floor; wood where nothing is said.
 CRATES = {"plate": "rivet_plate", "deck_plate": "corrugated", "concrete": "rivet_plate", "concrete_slab": "rivet_plate", "abattoir_floor": "rivet_plate"}
@@ -290,9 +293,49 @@ def pumphouse(b, o, back, roof):
         b.box(x, x + 0.03, back - 0.03, back - 0.01, 0.9 + (i % 3) * 0.2, 1.5 + (i % 3) * 0.2, (0.62, 0.56, 0.52), "neon")
 
 
+def lockbox(b, o, back, roof):
+    # Evidence crates on racks, each with two dates on it, and the thing in the middle nobody has dated.
+    pale = ((0.42, 0.46, 0.46), (0.36, 0.4, 0.42), (0.46, 0.48, 0.44))
+    shelving(b, o + 5.0, o + 9.6, back, 4.6, 4, pale)
+    shelving(b, o + 14.6, o + 19.0, back, 4.6, 4, pale)
+    b.box(o + 10.6, o + 13.6, back - 1.8, back - 0.2, 0.0, 0.5, STEEL, "tex_metal")
+    for x in (10.6, 13.5):
+        for y in (back - 1.8, back - 0.3):
+            b.box(o + x, o + x + 0.1, y, y + 0.1, 0.5, 3.4, STEEL, "tex_metal")
+    b.box(o + 10.6, o + 13.6, back - 1.8, back - 0.2, 3.4, 3.6, STEEL, "tex_metal")
+    b.gem((o + 12.1, back - 1.0, 1.9), 0.42, 0.9, hexcol(EMERALD))
+    for k in range(3):
+        b.box(o + 11.0 + k * 0.9, o + 11.4 + k * 0.9, back - 1.0, back - 0.96, 1.1 + k * 0.6, 1.16 + k * 0.6, hexcol("a7f3d0"), "neon")
+    b.lamp(o + 12.1, back - 2.6, 2.0, EMERALD, 7.0, 2.0)
+
+
+def bay(b, o, back, roof):
+    # The last bus, nose out, doors open, its lights on.
+    y, paint = back - 2.3, (0.34, 0.42, 0.50)
+    x0, x1 = o + 8.6, o + 18.8
+    b.box(x0, x1, y, back - 0.1, 0.4, 1.4, paint, "tex_metal")
+    b.box(x0, x1, y, back - 0.1, 2.5, 3.1, paint, "tex_metal")
+    b.box(x0 + 0.1, x1 - 0.1, y + 0.9, y + 1.0, 1.4, 2.5, tuple(c * 0.5 for c in hexcol(WARM)), "neon")
+    b.box(x0, x1, y - 0.02, y, 1.1, 1.24, (0.62, 0.26, 0.24))
+    for k in range(9):
+        x = x0 + k * (x1 - x0 - 0.14) / 8
+        b.box(x, x + 0.14, y, y + 0.14, 1.4, 2.5, paint, "tex_metal")
+    b.box(x0 + 0.7, x0 + 1.8, y - 0.04, y, 0.45, 2.5, tuple(c * 0.7 for c in hexcol(WARM)), "neon")
+    b.box(x0 + 0.3, x0 + 1.5, y - 0.04, y, 2.65, 2.95, hexcol(AMBER), "neon")
+    for x in (x0 + 2.7, x1 - 1.9):
+        b.cyl((x, y + 0.08, 0.48), 0.48, 0.28, "y", (0.10, 0.10, 0.12), 14)
+        b.cyl((x, y - 0.08, 0.48), 0.22, 0.05, "y", (0.42, 0.42, 0.46), 8)
+    b.lamp(x0 + 1.2, y - 1.2, 1.8, WARM, 6.0, 1.6)
+    b.lamp(x1 - 2.0, y - 1.4, 2.0, WARM, 6.0, 1.2)
+    shelving(b, o + 4.6, o + 7.8, back, 3.4, 3, ((0.4, 0.3, 0.24), (0.3, 0.3, 0.34)))
+    for x in (5.2, 6.4):
+        b.cyl((o + x, 2.0, 0.24), 0.5, 0.44, "z", (0.10, 0.10, 0.12), 14)
+
+
 FURNITURE = {"loft": loft, "lockup": lockup, "signal": signal, "ward7_rack": ward7_rack, "vestry": vestry,
-             "metro_rack": metro_rack, "bonded": bonded, "container": container, "vault": vault, "pumphouse": pumphouse}
-WARDS = ("cinder", "ward7", "metro", "dock19", "centre")
+             "metro_rack": metro_rack, "bonded": bonded, "container": container, "vault": vault, "pumphouse": pumphouse,
+             "lockbox": lockbox, "bay": bay}
+WARDS = ("cinder", "ward7", "metro", "dock19", "centre", "ward3")
 
 
 def build(ward):

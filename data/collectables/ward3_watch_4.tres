@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_watch_4"
+title = "Twenty past eleven"
+ward = &"ward3"
+kind = 0
+set_name = "Stopped watches"
+body = "A kitchen timer, really, on a loop of string. It says there are nine minutes left on the rice."
+color = Color(0.62, 0.9, 0.78, 1)

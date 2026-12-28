@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/mission_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3"
+title = "The Stopped Hour"
+place = "Hikari Barrier to the Time Scar"
+briefing = "Clinic vans are rolling into Ward-3 under a stopped clock. Cross the barrier, break up the intake, and find what tore the avenue open."
+scene = "res://scenes/levels/ward3.tscn"
+order = 50
+enemy_power = 2.25
+hero_level = 14
