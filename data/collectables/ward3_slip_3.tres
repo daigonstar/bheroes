@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_slip_3"
+title = "Slip: Jun, 3-B"
+ward = &"ward3"
+kind = 0
+set_name = "Class-trip slips"
+body = "Signed 'Jun's dad', in pencil, in very young handwriting."
+color = Color(0.95, 0.86, 0.6, 1)

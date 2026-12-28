@@ -36,7 +36,7 @@ func _ready() -> void:
 			if file.ends_with(".tscn"):
 				_read(dir.path_join(file))
 	for id: StringName in waited_for:
-		check(marks.has(id) or Party.get_quest(id) != null or MissionData.all().any(func(m: MissionData) -> bool: return m.id == id),
+		check(marks.has(id) or Party.get_collectable(id) != null or Party.get_quest(id) != null or MissionData.all().any(func(m: MissionData) -> bool: return m.id == id),
 			"%s waits for something that can happen: %s" % [waited_for[id], id])
 	check(lines_read > 1000, "there is talk to read (%d lines)" % lines_read)
 	check(not StoryCaption.fits("RENJI: " + "wide words ".repeat(18)), "a line that is too long is noticed")

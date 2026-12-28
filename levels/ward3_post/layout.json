@@ -1,0 +1,30 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-620,"w":64,"h":820},
+    {"id":"wall_right","kind":"wall","x":1400,"y":-620,"w":64,"h":820},
+    {"id":"floor","kind":"post_floor","x":0,"y":0,"w":1400,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-560,"w":1400,"h":140},
+    {"id":"case","kind":"crate","x":360,"y":-48,"w":100,"h":48},
+    {"id":"rack","kind":"gallery","x":490,"y":-102,"w":150,"h":8,"one_way":true},
+    {"id":"deck","kind":"gallery","x":680,"y":-156,"w":330,"h":12,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":180,"spawn":[220,0]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"warden","left":400,"right":1340,"trigger_x":550,"floor":0}
+  ],
+  "doors": [
+    {"id":"rim_door","x":120,"y":0,"style":"hatch","label":"THE SCAR RIM","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-420,"w":1400,"h":530}
+  ],
+  "lore": [
+    {"id":"lore_memo","lore_id":"ward3_containment_memo","x":290,"y":0}
+  ]
+}

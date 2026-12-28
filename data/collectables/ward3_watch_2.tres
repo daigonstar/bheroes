@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_watch_2"
+title = "Quarter past eight"
+ward = &"ward3"
+kind = 0
+set_name = "Stopped watches"
+body = "A man's dress watch, wound and set for an interview. The appointment card is still folded under the strap."
+color = Color(0.62, 0.9, 0.78, 1)

@@ -13,11 +13,12 @@ extends Node2D
 ##   BELL         a toll, and a violet ring going through everything
 ##   FIRE         something burns ahead
 ##   PULSE        violet light running along the ceiling, towards the boss
+##   STILL        one tick, and an emerald ring closing in: the Scar holds its breath
 ##   HUSH         the music dies away. Put it just before the arena
 ##
 ## Each ward's signs are in their own scene: scenes/bosses/omens_<ward>.tscn.
 
-enum Kind { RUMBLE, HEADLIGHTS, WATCHER, LANCE, BELL, FIRE, PULSE, HUSH }
+enum Kind { RUMBLE, HEADLIGHTS, WATCHER, LANCE, BELL, FIRE, PULSE, HUSH, STILL }
 
 const VIOLET := Color(0.72, 0.42, 1.0)
 const WARM := Color(1.0, 0.93, 0.75)
@@ -25,7 +26,7 @@ const FLAME := Color(1.0, 0.5, 0.2)
 const RED := Color(1.0, 0.35, 0.3)
 const SHOWS := {
 	Kind.RUMBLE: 1.6, Kind.HEADLIGHTS: 2.6, Kind.WATCHER: 0.7, Kind.LANCE: 1.4,
-	Kind.BELL: 2.4, Kind.FIRE: 1.8, Kind.PULSE: 1.8, Kind.HUSH: 0.1,
+	Kind.BELL: 2.4, Kind.FIRE: 1.8, Kind.PULSE: 1.8, Kind.HUSH: 0.1, Kind.STILL: 2.2,
 }
 
 @export var kind := Kind.RUMBLE:
@@ -128,6 +129,8 @@ func happen(hero: HeroController) -> void:
 			GameFeel.shake(1.8 * strength, 0.5)
 		Kind.PULSE:
 			Sfx.play(&"overcharge", -12.0 + 5.0 * strength, 0.8)
+		Kind.STILL:
+			Sfx.play(&"small_bell", -4.0 + 4.0 * strength, 0.6)
 		Kind.HUSH:
 			Music.stop(2.5)
 
@@ -183,6 +186,12 @@ func _draw() -> void:
 			var from := at + Vector2(420, -90)
 			for k in 3:
 				draw_arc(from, maxf(t * 900.0 - k * 34.0, 1.0), 0.0, TAU, 72, Color(VIOLET, (0.5 - k * 0.13) * (1.0 - t) * strength), 5.0 - k)
+		Kind.STILL:
+			var mid := at + Vector2(0, -60)
+			draw_arc(mid, 520.0 * (1.0 - t) + 20.0, 0.0, TAU, 72, Color(StasisPocket.EMERALD, 0.7 * fade), 2.0)
+			for k in 12:
+				var way := Vector2.from_angle(TAU * k / 12.0)
+				draw_line(mid + way * (500.0 * (1.0 - t) + 26.0), mid + way * (500.0 * (1.0 - t) + 44.0), Color(StasisPocket.PALE, 0.6 * fade), 2.0)
 		Kind.FIRE:
 			var foot := at + Vector2(230, 0)
 			for k in 7:

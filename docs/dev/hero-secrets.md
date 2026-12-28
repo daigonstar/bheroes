@@ -47,6 +47,9 @@ appear in every ward once the crew has it, after Chapter 3.
 | City Centre | the Night Market's vault | `smoke_vanish` | The Vault |
 | | the Buried River's pump house | `plasma_beam` | The Pump House |
 | | the High Platform's gate | Astral Sight | a shard |
+| Ward-3 | laser cage, the Fractured Crossing (8050) | `smoke_vanish` | The Temporal Lockbox |
+| | welded depot door, the same street (8480) | `plasma_beam` | The Bus Depot Bay |
+| | over the Scar Rim (6190) | Astral Sight | a shard |
 
 Each room holds an **Echo Shard** (a short overheard memory), one piece of gear
 found nowhere else and a one-time cache of crafting material. The rooms are in

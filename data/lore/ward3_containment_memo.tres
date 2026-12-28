@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/lore_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_containment_memo"
+title = "Temporal Containment Memo"
+location = "Containment Post 1"
+category = "Archon"
+body = "'The pylons are not holding it still. The pylons are the reason it moves. We knew by the second week. Command's position is that switching them off would look like an admission. Rotate squads every four hours, or every one hour, whichever they think it has been.'"
+accent = Color(0.35, 0.9, 0.7, 1)

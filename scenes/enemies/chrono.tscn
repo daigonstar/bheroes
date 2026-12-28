@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/chrono_boss.gd" id="1_s"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(22, 68)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(28, 74)
+
+[node name="Chrono" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 33
+script = ExtResource("1_s")
+sprite_sheet = "res://assets/enemies/chrono/anims.json"
+display_name = "Chrono"
+power = 2.3
+poise_max = 380.0
+patience_late = 2.5
+stagger_damage_scale = 1.15
+super_most = 0.12
+finisher_most = 0.2
+turns_at = 0.65
+last_stand_at = 0.3
+weak_words = "OUT OF TIME"
+max_hp = 3700
+walk_speed = 66.0
+sight_range = 1200.0
+xp_reward = 640
+credit_reward = 150
+heavy = true
+drop_item = &"chrono_visor_shard"
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+centered = false
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurt")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -37)
+shape = SubResource("hurt")

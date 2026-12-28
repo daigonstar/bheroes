@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -56,6 +56,13 @@ move_to = 1350.0
 strolls = 75.0
 quiet = true
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Kuro: A man who steps behind you and then complains that you were slow. I dislike everything about it.", "!thirty_two Kuro: Ash-Veil keeps a rule of silence. I look forward to it.", "?thirty_two Kuro: Ash-Veil keeps a rule of silence. I looked forward to it, once. ...Sakura has begun a list of whispered questions.")
+lines = PackedStringArray("Kuro: You look behind you more than you did. Good. Do it with your ears.")
+more = Array[PackedStringArray]([PackedStringArray("Kuro: I have walked the room in the dark and counted. A minute in here is still a minute. I checked it twice."), PackedStringArray("!thirty_two Kuro: The foundry carries my House's name. That is all that I will say about it.", "?thirty_two Kuro: The foundry carries my House's name. ...I will tell you about it on the way. Not here.")])
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("thirty_two")])
+talks = Array[ExtResource("2")]([SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("thirty_two"), SubResource("ward3")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Clear the containment squad off the Tenement Walkways (Ward-3)"
+needs = Array[StringName]([&"ward3_tenements_clear"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Cut Archon's tap out of the Telephone Exchange (Ward-3)"
+needs = Array[StringName]([&"ward3_exchange_clear"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Clear the clinic holdouts from Ward-3 Primary School"
+needs = Array[StringName]([&"ward3_school_clear"])
+
+[resource]
+script = ExtResource("1")
+id = &"board_ward3_sweep"
+title = "Contract: Clear the Scar Perimeter"
+ward = &""
+giver = "the Courier"
+place = "Ward-3"
+summary = "With the relay off, Archon's squads have gone to ground in the buildings round the Scar. Three buildings, three squads. People would like their homes back."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_credits = 520
+reward_xp = 380
+ending = "Three buildings empty of the wrong people. The Courier says that somebody has already hung washing out."
+board = true
+unlock_after = Array[StringName]([&"ward3"])

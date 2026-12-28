@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -37,6 +37,13 @@ first = PackedStringArray("Courier: You're famous! I mean, bad famous. You're on
 lines = PackedStringArray("Courier: They stopped me at the bridge and I went, 'It's just noodles', and my voice did this thing, this squeak. But they let me through!")
 more = Array[PackedStringArray]([PackedStringArray("Courier: Half the riders on the night shift have your footage on their phones. Nobody's deleting it, neither."), PackedStringArray("Courier: If you need anything smuggled past the centre checkpoints, I've got a false bottom in my soup crate. Don't tell Subaru.")])
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Courier: Right, so, Ward-3, I did a drop there, and I was in there ten minutes, and my watch says ten minutes, and it was TUESDAY when I came out!", "Courier: The soup was still hot, though. So. Swings and roundabouts.")
+lines = PackedStringArray("Courier: There's a lady in the tenements who tipped me in tinned peaches. Do NOT tell Subaru how many.")
+more = Array[PackedStringArray]([PackedStringArray("Courier: The monorail's running again, out east. I waved at it. It didn't stop. I don't think that there's anyone driving."), PackedStringArray("Courier: I got chased off the temple road by a monk! With a broom! He was really fast!")])
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("ward3")])

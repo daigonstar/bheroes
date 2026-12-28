@@ -1,0 +1,269 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/stage_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_npc.gd" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_giver.gd" id="giver"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="Script" path="res://scripts/world/side/quest_switch.gd" id="switch"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/stage/story_beat.gd" id="beat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rail_lancer.tscn" id="rail_lancer"]
+[ext_resource type="Script" path="res://scripts/world/stage/ambush_arena.gd" id="ambush"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/containment_unit.tscn" id="containment_unit"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/riot_trooper.tscn" id="riot_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/ward3/tenements_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+
+[node name="Ward3Tenements" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward3_tenements/layout.json"
+blender_script = "res://tools/blender/build_ward3.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="People" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Checkpoints" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Lore" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Story" type="Node2D" parent="Stage"]
+
+[node name="Ambushes" type="Node2D" parent="Stage"]
+
+[node name="WallLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -860)
+script = ExtResource("solid")
+size = Vector2(64, 1060)
+kind = "wall"
+
+[node name="WallRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2400, -860)
+script = ExtResource("solid")
+size = Vector2(64, 1060)
+kind = "wall"
+
+[node name="Floor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(2400, 200)
+kind = "yard_floor"
+
+[node name="Washtub" type="StaticBody2D" parent="Level"]
+position = Vector2(430, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "crate"
+
+[node name="Walk1" type="StaticBody2D" parent="Level"]
+position = Vector2(550, -102)
+script = ExtResource("solid")
+size = Vector2(420, 10)
+one_way = true
+kind = "walkway"
+
+[node name="Porch" type="StaticBody2D" parent="Level"]
+position = Vector2(1010, -156)
+script = ExtResource("solid")
+size = Vector2(160, 8)
+one_way = true
+kind = "balcony"
+
+[node name="Walk2" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -208)
+script = ExtResource("solid")
+size = Vector2(520, 10)
+one_way = true
+kind = "walkway"
+
+[node name="Landing" type="StaticBody2D" parent="Level"]
+position = Vector2(1760, -262)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "balcony"
+
+[node name="Walk3" type="StaticBody2D" parent="Level"]
+position = Vector2(1240, -314)
+script = ExtResource("solid")
+size = Vector2(470, 10)
+one_way = true
+kind = "walkway"
+
+[node name="Porch2" type="StaticBody2D" parent="Level"]
+position = Vector2(1070, -368)
+script = ExtResource("solid")
+size = Vector2(130, 8)
+one_way = true
+kind = "balcony"
+
+[node name="Roof" type="StaticBody2D" parent="Level"]
+position = Vector2(540, -420)
+script = ExtResource("solid")
+size = Vector2(480, 14)
+one_way = true
+kind = "roof_walk"
+
+[node name="Area" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -640)
+script = ExtResource("area")
+title = "TENEMENT WALKWAYS"
+subtitle = "Nineteen households, still in"
+size = Vector2(2400, 750)
+ambient = Color(0.92, 0.88, 0.92, 1)
+rain = true
+music = &"ward3_tenements"
+
+[node name="TenStart" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(240, 0)
+script = ExtResource("cp")
+
+[node name="TenWalk" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(1240, -208)
+script = ExtResource("cp")
+
+[node name="TenYard" type="Node2D" parent="Stage/Checkpoints"]
+position = Vector2(2160, 0)
+script = ExtResource("cp")
+
+[node name="StreetDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(130, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/TenementDoor")
+label = "BRICK AVENUE"
+style = "door"
+
+[node name="SquareDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(2290, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/WalkwayDoor")
+label = "INTAKE SQUARE"
+style = "door"
+
+[node name="MrsOyama" type="Node2D" parent="People"]
+position = Vector2(1440, -208)
+script = ExtResource("npc")
+sheet_id = &"metro_marn"
+depth = 0.9
+flip = true
+
+[node name="Neighbour1" type="Node2D" parent="People"]
+position = Vector2(700, -102)
+script = ExtResource("npc")
+sheet_id = &"metro_folk_2"
+depth = 1.0
+
+[node name="Neighbour2" type="Node2D" parent="People"]
+position = Vector2(1610, -208)
+script = ExtResource("npc")
+sheet_id = &"metro_folk_4"
+depth = 1.0
+flip = true
+
+[node name="OyamaQuest" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1440, -208)
+script = ExtResource("giver")
+quest_id = &"ward3_blankets"
+offer = PackedStringArray("MRS. OYAMA: No, thank you. No blankets, no soup, and no, I will not be getting in. Oh. You're not from the vans.", "MRS. OYAMA: Nineteen households on these walkways, and I've kept every one of them indoors since the clock stopped.", "MRS. OYAMA: It's good food. That's the wicked part. You can smell it from here, and the children can smell it from here.", "RENJI: So take the vans.", "MRS. OYAMA: They go home by themselves. There's a box on each one, with a light on. If all four lights went out...", "RENJI: Then it's just four vans full of soup.")
+remind = PackedStringArray("MRS. OYAMA: Four vans, four little lights, down in Intake Square. I can see them from the end window. I'm counting.")
+finish = PackedStringArray("MRS. OYAMA: All four. I watched them go out. The little ones cheered. I told them not to, and then I did.", "MRS. OYAMA: Thick blankets to the top floor, it's draughty. Soup by household. Nobody signs for anything.", "SAKURA: You've got a list already. | RENJI: You've got a list already.", "MRS. OYAMA: Dear, I've had a list for three weeks.")
+after = PackedStringArray("MRS. OYAMA: We parked one across the bottom of the stairs. If they want it back, they can come and ask me.")
+
+[node name="Neighbours" type="Area2D" parent="Stage/Quests"]
+position = Vector2(700, -102)
+script = ExtResource("talk")
+lines = PackedStringArray("NEIGHBOUR: Mrs. Oyama says we're not to go to the vans. She's got my shoes, so.", "NEIGHBOUR: I did ask for them back. She said 'where were you thinking of going?', and I hadn't got an answer.")
+prompt = "THE NEIGHBOUR"
+
+[node name="Trunk1" type="Area2D" parent="Stage/Quests"]
+position = Vector2(700, -420)
+script = ExtResource("switch")
+mark_id = &"ward3_trunk_1"
+prompt = "MEND THE JUNCTION"
+style = "valve"
+lines = PackedStringArray("RENJI: That's one. There's a washing line tied to it.", "VOLT (COMM): I can hear the roof now. There is a pigeon. I do not think that it wants anything.")
+sound = &"ui_accept"
+
+[node name="Watch4" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1330, -314)
+script = ExtResource("keepsake")
+collectable_id = &"ward3_watch_4"
+
+[node name="Arrive" type="Node2D" parent="Stage/Story"]
+position = Vector2(240, 0)
+script = ExtResource("beat")
+lines = PackedStringArray("SAKURA: There's washing out. There are people living here. | RENJI: Washing's out. Somebody's home.", "RENJI: Smells like rice. They're keeping the lights low.", "LANTERN (COMM): People? How many people? ...Sorry. Go on. I'll wait.")
+x_range = 500.0
+
+[node name="YardTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(820, 0)
+aegis_max = 24
+
+[node name="YardDrone" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1080, -420)
+
+[node name="RoofLancer" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
+position = Vector2(900, -420)
+range_max = 300.0
+
+[node name="Squad" type="Node2D" parent="Stage/Ambushes"]
+position = Vector2(1300, 0)
+script = ExtResource("ambush")
+width = 760.0
+trigger_offset = 140.0
+mark_id = &"ward3_tenements_clear"
+
+[node name="Squad1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("containment_unit")]
+position = Vector2(1640, 0)
+
+[node name="Squad2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
+position = Vector2(1800, 0)
+
+[node name="Squad3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("containment_unit")]
+position = Vector2(1960, 0)
+
+[node name="Squad4" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
+position = Vector2(1900, 0)
+rifle = true
+
+[node name="Tonic" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(900, -102)
+item_id = &"ember_tonic"
+
+[node name="Quilt" parent="Items" groups=["cinder_item"] instance=ExtResource("pickup")]
+position = Vector2(980, -420)
+item_id = &"holdout_quilt"
+
+[node name="Cache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1820, -262)
+item_id = &"aegis_glass"
+amount = 3
+mark_id = &"cache_ward3_tenements"
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -54,6 +54,13 @@ script = ExtResource("2")
 after = &"centre_chiyo_gone"
 first = PackedStringArray("Subaru: Is she eating? Sakura. She walked right past me. I've put some plum tea by, the way her Chiyo made it.", "Subaru: I asked around for how it was made. It took me all afternoon. Take it to her, would you? Don't say it's from me.")
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Subaru: Two wards over, and their dinner stopped at one minute to six! On the table! I couldn't sleep for thinking about it.", "Subaru: I've sent a pot up to that Mrs. Oyama. She sent the pot back washed, with peaches in it. Now THAT is a woman.")
+lines = PackedStringArray("Subaru: Is that cold tea? Give it here. Nobody's drinking cold tea in here, not after where you've been.")
+more = Array[PackedStringArray]([PackedStringArray("Subaru: If you're off up that temple, take a scarf. It's all steps and no doors. And eat something with your hands, they don't have forks.")])
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("centre_chiyo_gone")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("centre_chiyo_gone"), SubResource("ward3")])

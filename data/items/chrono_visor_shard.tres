@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chrono_visor_shard"
+display_name = "Visor Shard"
+description = "A splinter of mint glass. Look through it and everything is where it was a moment ago."
+slot = 3
+icon_color = Color(0.35, 0.95, 0.72, 1)
+attack = 5
+speed_mult = 1.05

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -36,6 +36,13 @@ first = PackedStringArray("Old regular: You were on the telly in the chip shop! 
 lines = PackedStringArray("Old regular: Two fellas showed me your picture. I told them about the eel. All of it. They'd gone before I got to the boat.")
 more = Array[PackedStringArray]([PackedStringArray("Old regular: You keep your heads down, love, and your bellies full. Old blokes like me have outlasted worse than Voss."), PackedStringArray("Old regular: If those fellas come back with more pictures, I've got a story about a boiler valve in '98 that takes a full hour. Works every time.")])
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Old regular: Ward-3! My brother-in-law kept pigeons there. Clever birds. Always home by six, love, every one of them. ...I hope that somebody's feeding them.")
+lines = PackedStringArray("Old regular: You want to see the foundry at night, son. Lights up the whole river. We used to toast bread on it. Well. Near it.")
+more = Array[PackedStringArray]([PackedStringArray("Old regular: One minute to six? That's opening time! You were stood outside at opening time and nobody had a drink?")])
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("ward3")])

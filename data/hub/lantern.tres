@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -52,6 +52,13 @@ after = &"lamp_at_gate"
 first = PackedStringArray("Lantern: I picked up the Shepherd's beacon going offline on the Gate Steps. Good work, both of you.", "Lantern: I'm sorry about the gate, Renji. For Sakura's sake. It takes a long time to stop hoping a family will answer.")
 more = Array[PackedStringArray]([PackedStringArray("Lantern: A few people from the Gate Steps have started coming down to Noodle Street for soup. Nao's leading them. That's Sakura's doing.")])
 
+[sub_resource type="Resource" id="ward3"]
+script = ExtResource("2")
+after = &"ward3"
+first = PackedStringArray("Lantern: The relay's quiet, and the vans have gone home empty. That's forty people a night who won't be taken. Please count that before you count anything else.", "Lantern: I don't know who Chrono is, and I'd rather tell you that than guess. Nobody on any list I have. Dry your socks, Renji.")
+lines = PackedStringArray("Lantern: There are three ways on from here. The monorail, the temple, the foundry. I'm still checking who's awake at the other end. Sleep first.")
+more = Array[PackedStringArray]([PackedStringArray("Lantern: Tomoe at the exchange rang at two. Nobody's rung me before. I'd forgotten which button it was."), PackedStringArray("Lantern: I made nine calls to those boxes before anybody picked up. I don't know what I'd have said to a stranger. Hello, probably.")])
+
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate")])
+talks = Array[ExtResource("2")]([SubResource("cinder_ward"), SubResource("kuro_joined"), SubResource("ward7"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("ward3")])

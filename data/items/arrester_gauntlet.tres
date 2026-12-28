@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/equipment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"arrester_gauntlet"
+display_name = "Arrester Gauntlet"
+description = "Made from the brake of a number 41 bus. It stops things. That was all that anybody ever asked of it."
+hero_id = &"volt"
+icon_color = Color(0.95, 0.75, 0.35, 1)
+attack = 12

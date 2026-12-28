@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_slip_2"
+title = "Slip: Mei, 3-B"
+ward = &"ward3"
+kind = 0
+set_name = "Class-trip slips"
+body = "'Mei may have the window seat.' That is the whole of it. It is underlined twice."
+color = Color(0.95, 0.86, 0.6, 1)

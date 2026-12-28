@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_slip_1"
+title = "Slip: Hayato, 3-B"
+ward = &"ward3"
+kind = 0
+set_name = "Class-trip slips"
+body = "'I give permission for Hayato to go to the City Centre and to be sick on the train if necessary.' Signed, with a smiley."
+color = Color(0.95, 0.86, 0.6, 1)

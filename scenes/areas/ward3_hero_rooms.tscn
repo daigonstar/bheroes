@@ -1,0 +1,196 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/side/side_district.gd" id="district"]
+[ext_resource type="Script" path="res://scripts/world/solid_block.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/world/side/side_area.gd" id="area"]
+[ext_resource type="Script" path="res://scripts/world/stage/building_door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/world/side/keepsake_pickup.gd" id="keepsake"]
+[ext_resource type="Script" path="res://scripts/world/side/talk_spot.gd" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/items/item_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/3d/hero_rooms/ward3_set.glb" id="glb"]
+[ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/containment_unit.tscn" id="containment_unit"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_drone.tscn" id="combat_drone"]
+
+[node name="Ward3HeroRooms" type="Node2D"]
+script = ExtResource("district")
+layout_path = "res://levels/ward3_hero_rooms/layout.json"
+blender_script = "res://tools/blender/build_hero_rooms.py"
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Areas" type="Node2D" parent="Stage"]
+
+[node name="Doors" type="Node2D" parent="Stage"]
+
+[node name="Quests" type="Node2D" parent="Stage"]
+
+[node name="Keepsakes" type="Node2D" parent="Stage"]
+
+[node name="LockboxLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(-64, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "lockbox_wall"
+
+[node name="LockboxRight" type="StaticBody2D" parent="Level"]
+position = Vector2(800, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "lockbox_wall"
+
+[node name="LockboxFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(0, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "lockbox_floor"
+
+[node name="LockboxCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(0, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "lockbox_ceiling"
+
+[node name="LockboxCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(300, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "lockbox_crate"
+
+[node name="LockboxShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(450, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "lockbox_shelf"
+
+[node name="Lockbox" type="Node2D" parent="Stage/Areas"]
+position = Vector2(0, -280)
+script = ExtResource("area")
+title = "THE TEMPORAL LOCKBOX"
+subtitle = "Evidence, undated"
+size = Vector2(800, 380)
+ambient = Color(0.6, 0.78, 0.76, 1)
+rain = false
+
+[node name="LockboxDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(110, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/LockboxGate")
+label = "BACK TO THE CROSSING"
+inside_building = true
+
+[node name="LockboxLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(230, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("KURO: Every crate has two labels. The same crate, on two different days.", "SAKURA: So which one's right? | RENJI: Which one's right?", "KURO: Neither. That is why there are lasers.")
+prompt = "THE CRATES"
+
+[node name="LockboxShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(540, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward3_lockbox"
+
+[node name="LockboxGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(730, 0)
+item_id = &"stopped_ninjato"
+
+[node name="LockboxCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(520, 0)
+item_id = &"loom_filament"
+amount = 3
+mark_id = &"cache_ward3_lockbox"
+
+[node name="LockboxGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("containment_unit")]
+position = Vector2(600, 0)
+
+[node name="BayLeft" type="StaticBody2D" parent="Level"]
+position = Vector2(1136, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "bay_wall"
+
+[node name="BayRight" type="StaticBody2D" parent="Level"]
+position = Vector2(2000, -420)
+script = ExtResource("solid")
+size = Vector2(64, 620)
+kind = "bay_wall"
+
+[node name="BayFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, 0)
+script = ExtResource("solid")
+size = Vector2(800, 200)
+kind = "bay_floor"
+
+[node name="BayCeiling" type="StaticBody2D" parent="Level"]
+position = Vector2(1200, -420)
+script = ExtResource("solid")
+size = Vector2(800, 140)
+kind = "bay_ceiling"
+
+[node name="BayCrate" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -48)
+script = ExtResource("solid")
+size = Vector2(100, 48)
+kind = "bay_crate"
+
+[node name="BayShelf2" type="StaticBody2D" parent="Level"]
+position = Vector2(1650, -102)
+script = ExtResource("solid")
+size = Vector2(140, 8)
+one_way = true
+kind = "bay_shelf"
+
+[node name="Bay" type="Node2D" parent="Stage/Areas"]
+position = Vector2(1200, -280)
+script = ExtResource("area")
+title = "THE BUS DEPOT BAY"
+subtitle = "Number 41, engine running"
+size = Vector2(800, 380)
+ambient = Color(0.9, 0.78, 0.64, 1)
+rain = false
+
+[node name="BayDoor" type="Area2D" parent="Stage/Doors"]
+position = Vector2(1310, 0)
+script = ExtResource("door")
+target_path = NodePath("../../../../../Stage/Doors/BayGate")
+label = "BACK TO THE CROSSING"
+inside_building = true
+
+[node name="BayLook" type="Area2D" parent="Stage/Quests"]
+position = Vector2(1430, 0)
+script = ExtResource("talk")
+lines = PackedStringArray("VOLT: The engine has been running for three weeks. The driver left the doors open.", "SAKURA: In case somebody was late. | RENJI: In case somebody was late.", "VOLT: Nobody asked for that. I believe that it is my favourite thing in this ward.")
+prompt = "THE LAST BUS"
+
+[node name="BayShard" type="Area2D" parent="Stage/Keepsakes"]
+position = Vector2(1740, -102)
+script = ExtResource("keepsake")
+collectable_id = &"echo_ward3_bay"
+
+[node name="BayGear" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1930, 0)
+item_id = &"arrester_gauntlet"
+
+[node name="BayCache" parent="Items" instance=ExtResource("pickup")]
+position = Vector2(1720, 0)
+item_id = &"aegis_glass"
+amount = 4
+mark_id = &"cache_ward3_bay"
+
+[node name="BayGuard1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("combat_drone")]
+position = Vector2(1820, -90)
+
+[node name="Set3D" type="Node3D" parent="."]
+
+[node name="Set" parent="Set3D" instance=ExtResource("glb")]
+script = ExtResource("set")
+light_energy_scale = 0.85
+own_textures = "res://assets/textures/centre"
+more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")

@@ -6,14 +6,14 @@ extends Node
 ##   player   reads most wind-ups and parries, jumps or dodges them, hits back
 ##            in the openings, and misses some. Should win, but not every time.
 ##
-## Run (bosses: escort captain cantor ignis shirane shepherd tailor tam ten):
+## Run (bosses: escort captain cantor ignis shirane shepherd tailor tam ten chrono):
 ##   godot --headless --path . --fixed-fps 60 res://tools/godot/boss_bench.tscn -- captain player 5
 ## The last number is how many fights. Add a second number to set the bot's
 ## skill from 0 to 1 (0.75 if left out).
 
 const STAGES := {
 	"escort": "cinder_ward", "captain": "ward7", "cantor": "flooded_metro",
-	"ignis": "dock19", "shirane": "city_centre",
+	"ignis": "dock19", "shirane": "city_centre", "chrono": "ward3",
 	"shepherd": "cinder_ward", "tailor": "ward7", "tam": "ward7", "ten": "city_centre",
 }
 ## Fights that aren't their stage's own boss: the node, once the stage is up.
@@ -29,6 +29,7 @@ const KIT := {
 	"tam": [11, &"redline_katana", &"conductors_coat", &"oath_mask", &"circuit_breaker", &"cedar_tag"],
 	"ten": [12, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 	"shirane": [12, &"tide_cutter", &"stevedore_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
+	"chrono": [14, &"tide_cutter", &"directors_coat", &"oath_mask", &"knocking_stone", &"cedar_tag"],
 }
 const REACTION := 0.24
 const TIME_LIMIT := 420.0

@@ -3,9 +3,9 @@ extends Node
 ## name card and a bit of the fight, plus the van's wreck and the signs along the
 ## way. Needs a real renderer (not --headless):
 ##   godot --path . --rendering-driver opengl3 res://tools/godot/capture_boss.tscn -- out_dir [stage ...]
-## Stages: cinder_ward ward7 flooded_metro dock19 city_centre (all if left out).
+## Stages: cinder_ward ward7 flooded_metro dock19 city_centre ward3 (all if left out).
 
-const STAGES := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre"]
+const STAGES := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre", "ward3"]
 
 var level: CinderWardLevel
 var hero: HeroController
@@ -77,7 +77,7 @@ func _capture() -> void:
 	await snap("entrance")
 	await wait(200)
 	await snap("entrance_2")
-	for i in 2000:
+	for i in 6000:  # as long as the longest talk
 		await wait(1)
 		if fight.card.is_showing():
 			break
@@ -95,6 +95,12 @@ func _capture() -> void:
 		await snap("kuro")
 		fight.shots_fired = fight.lance_shots - 1
 		await _arrival("volt")
+	elif fight is ChronoFight:
+		fight.chrono.hp = int(fight.chrono.max_hp * 0.66)
+		fight.chrono.take_hit(_hit(200))
+		for i in 6:
+			await wait(75)
+			await snap("pockets_%d" % i)
 	level.queue_free()
 	await get_tree().physics_frame
 

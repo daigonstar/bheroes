@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2")
+text = "Mend the junction on the tenement roof"
+needs = Array[StringName]([&"ward3_trunk_1"])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2")
+text = "Mend the junction in the school's top corridor"
+needs = Array[StringName]([&"ward3_trunk_2"])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Patch the line through at the switchboard"
+needs = Array[StringName]([&"ward3_exchange_patched"])
+
+[resource]
+script = ExtResource("1")
+id = &"ward3_ringing_box"
+title = "The Ringing Box"
+ward = &"ward3"
+giver = "Tomoe, the night operator"
+place = "Telephone Exchange"
+summary = "Eleven phone boxes in Ward-3 still ring, because somebody outside keeps calling them. Two junctions are down, so nobody inside can ring back."
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+reward_item = &"operators_headset"
+reward_credits = 180
+reward_xp = 300
+ending = "There is a line from Ward-3 to the bunker now. The first call lasted four hours, and was mostly about soup."

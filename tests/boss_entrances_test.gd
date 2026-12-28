@@ -6,7 +6,7 @@ extends Node
 ## boss along the way.
 ## Run:  godot --headless --path . --fixed-fps 60 res://tests/boss_entrances_test.tscn
 
-const STAGES := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre"]
+const STAGES := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre", "ward3"]
 
 var failures: Array[String] = []
 var level: CinderWardLevel

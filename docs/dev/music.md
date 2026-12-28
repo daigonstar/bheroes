@@ -62,6 +62,14 @@ is paused.
 | `dock19_drydock` | Dock 19: the Drydock | `scenes/areas/dock19_drydock.tscn` → `Stage/Areas` |
 | `dock19_sheds` | Dock 19: the Quarantine Sheds | `scenes/areas/dock19_sheds.tscn` → `Stage/Areas` |
 | `dock19_light` | Dock 19: the Harbour Light, up to the great lamp | `scenes/areas/dock19_light.tscn` → `Stage/Areas` |
+| `ward3_barrier` | Ward-3: the barrier, and the relay yard at the end | `scenes/levels/ward3.tscn` → `Stage/Zones` |
+| `ward3_avenue` | Ward-3: Brick Avenue | the same |
+| `ward3_intake` | Ward-3: Intake Square | the same |
+| `ward3_scar` | Ward-3: the Scar Rim up to the Stopped Square | the same |
+| `boss_chrono` | the fight with Chrono | `Stage/BossArena` → **Music** |
+| `ward3_tenements` | Ward-3: the Tenement Walkways | `scenes/areas/ward3_tenements.tscn` → `Stage/Areas` |
+| `ward3_exchange` | Ward-3: the Telephone Exchange | `scenes/areas/ward3_exchange.tscn` → `Stage/Areas` |
+| `ward3_school` | Ward-3: the primary school | `scenes/areas/ward3_school.tscn` → `Stage/Areas` |
 | `mission_clear` | jingle at the relay, plays once | `scripts/world/cinder_ward.gd` (`_on_relay_entered`) |
 | `hub` | the bunker, every room ([prompts](../hub_music_prompts.md)) | `scenes/hub/safehouse.tscn` → `Stage/Zones/LiftLanding` → **Music** |
 
@@ -88,6 +96,14 @@ own name to `assets/music/` and it takes over by itself.
 | `metro_halt` | `centre_crossing` |
 | `dock19_light` | `centre_gardens` |
 | `centre_arcade` | `centre_heights` |
+| `ward3_barrier` | `centre_backstreets` |
+| `ward3_avenue` | `ward7_street` |
+| `ward3_intake` | `dock19_sheds` |
+| `ward3_scar` | `centre_ward_zero` |
+| `ward3_tenements` | `cinder_lantern_row` |
+| `ward3_exchange` | `metro_halt` |
+| `ward3_school` | `centre_gardens` |
+| `boss_chrono` | `boss_ten` |
 
 A side area whose track has no file and borrows nothing keeps the street's
 music going.
@@ -99,6 +115,7 @@ naming your file to match.
 Prompts for the tall Cinder Ward areas: [cinder_heights_art_prompts.md](../cinder_heights_art_prompts.md).
 Prompts for the Ward-7 tracks (guitar-led, with Japanese instruments): [ward7_music_prompts.md](../ward7_music_prompts.md).
 Prompts for the Flooded Metro, with the words to the boss song: [metro_music_prompts.md](../metro_music_prompts.md).
+Prompts for Ward-3, with the words to Chrono's song: [ward3_music_prompts.md](../ward3_music_prompts.md).
 Prompts for the City Centre: [centre_music_prompts.md](../centre_music_prompts.md).
 Boss songs for the hero side missions, with their words: [hero_missions_music_prompts.md](../hero_missions_music_prompts.md).
 Prompts for the Dock 19 tracks, with the words to the Ignis song: [dock19_music_prompts.md](../dock19_music_prompts.md).

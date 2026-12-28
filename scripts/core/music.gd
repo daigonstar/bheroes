@@ -36,6 +36,14 @@ const PLAY_ONCE: Array[StringName] = [&"mission_clear", &"game_over"]
 const BORROWED := {
 	&"ward7_high_roof": &"ward7_rooftops",
 	&"dock19_light": &"centre_gardens",
+	&"ward3_barrier": &"centre_backstreets",
+	&"ward3_avenue": &"ward7_street",
+	&"ward3_intake": &"dock19_sheds",
+	&"ward3_scar": &"centre_ward_zero",
+	&"ward3_tenements": &"cinder_lantern_row",
+	&"ward3_exchange": &"metro_halt",
+	&"ward3_school": &"centre_gardens",
+	&"boss_chrono": &"boss_ten",
 }
 
 ## The track asked for last (empty when stopped). Set even when its file is

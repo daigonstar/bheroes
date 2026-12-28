@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collectable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"echo_ward3_stars"
+title = "A clear night"
+ward = &"ward3"
+kind = 0
+set_name = "Echo Shards"
+body = "'From up here you can see where it stops. There's a whole street with its lamps on, and then there's just stars. I didn't know that we still had stars.'"
+color = Color(0.56, 0.9, 1, 1)

@@ -6,7 +6,7 @@ extends Node
 ##   godot --headless --path . --fixed-fps 60 res://tests/weakness_test.tscn
 
 ## Every stage boss, and the seconds its fight says the choruses start.
-const STAGES := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre"]
+const STAGES := ["cinder_ward", "ward7", "flooded_metro", "dock19", "city_centre", "ward3"]
 
 var failures: Array[String] = []
 var level: CinderWardLevel
@@ -69,6 +69,8 @@ func _run() -> void:
 				await _ignis()
 			"city_centre":
 				await _shirane()
+			"ward3":
+				await _chrono()
 		level.queue_free()
 		await frames(5)
 	HeroController.crits = true
@@ -332,3 +334,18 @@ func _shirane() -> void:
 		c.take_hit(hit(1))
 	check(not her.director.fed and her.director.weak_left > 2.0, "Shirane: all three lines cut and she is wide open")
 	her.director.frozen = true
+
+
+func _chrono() -> void:
+	var him := (fight as ChronoFight).chrono
+	await until(func() -> bool: return not him.frozen, 200)
+	check(await whiff(him, him._surge), "Chrono: a dash that hits nobody leaves him open")
+	calm(him)
+	him._leave_mark()
+	check(him.has_mark(), "he leaves a mark")
+	him.position.x += 160.0
+	var mark := him.echo
+	him._echo_left = 0.0
+	check(await until(func() -> bool: return him.weak_left > 0.0, 300), "and he's open as he lands back on it")
+	check(absf(him.position.x - mark.x) < 40.0, "right where the mark was")
+	him.frozen = true

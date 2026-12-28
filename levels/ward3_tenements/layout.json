@@ -1,0 +1,34 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-860,"w":64,"h":1060},
+    {"id":"wall_right","kind":"wall","x":2400,"y":-860,"w":64,"h":1060},
+    {"id":"floor","kind":"yard_floor","x":0,"y":0,"w":2400,"h":200},
+    {"id":"washtub","kind":"crate","x":430,"y":-48,"w":100,"h":48},
+    {"id":"walk_1","kind":"walkway","x":550,"y":-102,"w":420,"h":10,"one_way":true},
+    {"id":"porch","kind":"balcony","x":1010,"y":-156,"w":160,"h":8,"one_way":true},
+    {"id":"walk_2","kind":"walkway","x":1200,"y":-208,"w":520,"h":10,"one_way":true},
+    {"id":"landing","kind":"balcony","x":1760,"y":-262,"w":130,"h":8,"one_way":true},
+    {"id":"walk_3","kind":"walkway","x":1240,"y":-314,"w":470,"h":10,"one_way":true},
+    {"id":"porch_2","kind":"balcony","x":1070,"y":-368,"w":130,"h":8,"one_way":true},
+    {"id":"roof","kind":"roof_walk","x":540,"y":-420,"w":480,"h":14,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":200,"spawn":[240,0]},
+    {"x":1200,"spawn":[1240,-208]},
+    {"x":2120,"spawn":[2160,0]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"squad","left":1300,"right":2060,"trigger_x":1440,"floor":0}
+  ],
+  "doors": [
+    {"id":"street_door","x":130,"y":0,"style":"door","label":"BRICK AVENUE","inside":false},
+    {"id":"square_door","x":2290,"y":0,"style":"door","label":"INTAKE SQUARE","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-640,"w":2400,"h":750}
+  ]
+}

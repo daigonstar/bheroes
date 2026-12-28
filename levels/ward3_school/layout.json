@@ -1,0 +1,35 @@
+{
+  "comment": "Written by Godot from the stage scene every time it is saved: edit the scene, not this file. Units are game pixels at 640x360, y grows downward. tools/blender/build_<stage>.py builds the 3D set from it. 40 px = 1 Blender metre.",
+  "px_per_metre": 40,
+  "art_zones": [],
+  "solids": [
+    {"id":"wall_left","kind":"wall","x":-64,"y":-760,"w":64,"h":960},
+    {"id":"wall_right","kind":"wall","x":2600,"y":-760,"w":64,"h":960},
+    {"id":"floor","kind":"school_floor","x":0,"y":0,"w":2600,"h":200},
+    {"id":"ceiling","kind":"ceiling","x":0,"y":-700,"w":2600,"h":140},
+    {"id":"desks","kind":"crate","x":560,"y":-48,"w":100,"h":48},
+    {"id":"shelf_1","kind":"bookshelf","x":690,"y":-102,"w":160,"h":8,"one_way":true},
+    {"id":"lockers","kind":"bookshelf","x":890,"y":-156,"w":160,"h":8,"one_way":true},
+    {"id":"corridor","kind":"gallery","x":1090,"y":-208,"w":760,"h":12,"one_way":true},
+    {"id":"attic_step","kind":"gallery","x":1890,"y":-262,"w":130,"h":8,"one_way":true},
+    {"id":"attic","kind":"gallery","x":1450,"y":-314,"w":390,"h":12,"one_way":true}
+  ],
+  "checkpoints": [
+    {"x":220,"spawn":[260,0]},
+    {"x":1140,"spawn":[1180,0]},
+    {"x":2400,"spawn":[2440,0]}
+  ],
+  "zones": [],
+  "ambushes": [
+    {"id":"holdouts","left":1500,"right":2280,"trigger_x":1630,"floor":0}
+  ],
+  "doors": [
+    {"id":"gate_door","x":130,"y":0,"style":"door","label":"INTAKE SQUARE","inside":false}
+  ],
+  "side_areas": [
+    {"id":"area","x":0,"y":-560,"w":2600,"h":670}
+  ],
+  "lore": [
+    {"id":"lore_register","lore_id":"ward3_trip_register","x":300,"y":0}
+  ]
+}
