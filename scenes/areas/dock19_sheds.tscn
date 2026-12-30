@@ -258,6 +258,7 @@ hollow = NodePath("../../../People/Ama")
 awake_line = "Ama. A, M, A. Write it on your hand if you like."
 offer = PackedStringArray("ILSE: Stop there. Boots off or stay back. She's had quite enough people in boots.", "SAKURA: We're not with them! We're not. Hi. What's her name?", "ILSE: Nobody's asked that. She wasn't on the list, you see. They took everyone who was on the list.", "ILSE: So I stayed. It's two degrees. There are men with torches in my loading bay. I'd like them gone, and then I'd like the heating.")
 remind = PackedStringArray("ILSE: Men first, heaters second. There's one at each end. Quick as you can, please, her hands are cold.")
+held = PackedStringArray("ILSE: That's better. Warm hands. She squeezed, did you see? And then it went.", "RENJI: The relay's still holding on to her. We're going to stop it.", "ILSE: Go on, then. I'm not going anywhere.")
 finish = PackedStringArray("ILSE: Right. Better. Let's have those hands. There, now. There.", "AMA: ...Ama. I'm Ama. Is there anything to eat?", "ILSE: There's half a bread roll. You'll eat it slowly, and I'm just going to... I'll be back in one minute.")
 after = PackedStringArray("ILSE: Four hundred of them, I nursed. The poster says 'cure'. I'd like to meet one. Just one. Drink some water, you two.")
 

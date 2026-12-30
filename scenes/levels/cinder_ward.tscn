@@ -2100,6 +2100,7 @@ script = ExtResource("36_giver")
 quest_id = &"two_bowls"
 offer = PackedStringArray("MR. OKABE: —two bowls, extra egg, she always wants extra—", "SAKURA: He's ordering for two. Who's the other bowl for? Is somebody meeting him? | LANTERN (COMM): He's ordering for two, Renji. Who was he waiting for?", "RENJI: Tag on his collar. Laundry Court, off the alleys. Could ask there.")
 remind = PackedStringArray("MR. OKABE: —two bowls, extra egg—", "RENJI: Laundry Court first.")
+held = PackedStringArray("MR. OKABE: ...Emi? —two bowls, extra egg, she always wants—", "SAKURA: He looked at it! He nearly... oh. | RENJI: Nearly had him.", "RENJI: That relay's still got hold of him. We'll try again when it's down.")
 finish = PackedStringArray("SAKURA: Sir? This was in the lost property. I think that's you, and I think that's her. | RENJI: This was in the lost property. That's you.", "MR. OKABE: ...Emi. That's my Emi. She pulled that face on purpose, you know, she always does.", "MR. OKABE: Is it late? She doesn't like walking home on her own. How long have I been here?", "RENJI: A while. She'll want to see you.", "MR. OKABE: Then you have this, please. It was for her egg. I'll buy her another. I have to go and find Emi.")
 after = PackedStringArray("MR. OKABE: I won't order yet. It'd go cold. Emi likes hers hot.")
 hollow = NodePath("../../Hollows/NoodleHollow2")

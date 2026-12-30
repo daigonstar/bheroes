@@ -377,6 +377,10 @@ func clear_mission(scene_path: String) -> void:
 			reach(m.id)
 			add_material(BOSS_CORE)
 			mission_finished.emit(m.id)
+			for quest_id in quests_active:
+				var quest := get_quest(quest_id)
+				if quest and quest.steps[-1].needs.has(m.id) and quest_ready(quest_id):
+					quest_advanced.emit(quest)
 	clear_hub_buffs()
 
 
@@ -1136,7 +1140,7 @@ func objective_open(id: StringName) -> bool:
 
 ## How many of a step's marks the party has: (done, needed).
 func step_progress(step: QuestStep) -> Vector2i:
-	return Vector2i(step.needs.filter(has_mark).size(), step.needs.size())
+	return Vector2i(step.needs.filter(happened).size(), step.needs.size())
 
 
 ## The first step still to do, or null once they're all done.
@@ -1152,6 +1156,14 @@ func current_step(quest: QuestData) -> QuestStep:
 func quest_ready(quest_id: StringName) -> bool:
 	var quest := get_quest(quest_id)
 	return quest != null and not quests_done.has(quest_id) and current_step(quest) == null
+
+
+## Everything is done but the last step, which waits for the ward's relay. A
+## Hollow can't wake while the Loom still holds the ward.
+func only_relay_left(quest_id: StringName) -> bool:
+	var quest := get_quest(quest_id)
+	var step := current_step(quest) if quest else null
+	return step != null and step == quest.steps[-1] and step.needs == [quest.ward]
 
 
 ## Finish a quest and hand over its reward. False if it isn't ready.

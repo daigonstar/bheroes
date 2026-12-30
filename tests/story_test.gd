@@ -18,6 +18,7 @@ var marks := {}
 
 var failures := 0
 var lines_read := 0
+var hollows_waked := 0
 
 
 func check(ok: bool, what: String) -> void:
@@ -39,6 +40,7 @@ func _ready() -> void:
 		check(marks.has(id) or Party.get_collectable(id) != null or Party.get_quest(id) != null or MissionData.all().any(func(m: MissionData) -> bool: return m.id == id),
 			"%s waits for something that can happen: %s" % [waited_for[id], id])
 	check(lines_read > 1000, "there is talk to read (%d lines)" % lines_read)
+	check(hollows_waked >= 10, "the Hollows that quests wake are found (%d)" % hollows_waked)
 	check(not StoryCaption.fits("RENJI: " + "wide words ".repeat(18)), "a line that is too long is noticed")
 	_crew()
 	await _stage()
@@ -58,6 +60,7 @@ func _read(path: String) -> void:
 			in_the_room.append(played if played else who.to_upper())
 	for i in state.get_node_count():
 		_ignis_waits(path, state, i)
+		_hollow_waits(path, state, i)
 		for p in state.get_node_property_count(i):
 			var value: Variant = state.get_node_property_value(i, p)
 			if state.get_node_property_name(i, p) == &"mark_id":
@@ -81,6 +84,21 @@ func _ignis_waits(path: String, state: SceneState, node: int) -> void:
 		elif state.get_node_property_name(node, p) == &"needs_marks":
 			waits = (value as Array).has(&"dock19_manifest")
 	check(waits or not there, "%s %s: Ignis isn't seen before the pier" % [path.get_file(), state.get_node_name(node)])
+
+
+## A Hollow who wakes at the end of a quest does it once their ward's relay is
+## down, and there is something to say until then.
+func _hollow_waits(path: String, state: SceneState, node: int) -> void:
+	var v := {}
+	for p in state.get_node_property_count(node):
+		v[state.get_node_property_name(node, p)] = state.get_node_property_value(node, p)
+	if not v.has(&"quest_id") or not v.has(&"hollow") or v.hollow == NodePath():
+		return
+	hollows_waked += 1
+	var where := "%s %s" % [path.get_file(), state.get_node_name(node)]
+	var quest := Party.get_quest(v.quest_id)
+	check(quest.steps[-1].needs == [quest.ward], "%s: the last step waits for the ward's relay" % where)
+	check(not (v.get(&"held", PackedStringArray()) as PackedStringArray).is_empty(), "%s has lines for while the relay is still up" % where)
 
 
 ## A side mission that is only offered to one hero: they're always there for it.

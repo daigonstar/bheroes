@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
@@ -13,6 +13,11 @@ script = ExtResource("2")
 text = "Post the letters at 12, 23 and 31"
 needs = Array[StringName]([&"post_12", &"post_23", &"post_31"])
 
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Take Cinder Ward's relay, so that he can wake"
+needs = Array[StringName]([&"cinder_ward"])
+
 [resource]
 script = ExtResource("1")
 id = &"last_round"
@@ -21,7 +26,7 @@ ward = &"cinder_ward"
 giver = "the postman in the street"
 place = "Kiln Heights"
 summary = "A Hollow is still trying to finish his round. His bag must be where he stopped, somewhere up the tower."
-steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
 reward_item = &"post_strap"
 reward_credits = 100
 reward_xp = 100
