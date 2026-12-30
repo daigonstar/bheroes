@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z, depth_scale, hexcol  # noqa: E402
-from build_ward7 import GRATE, ROOT, WALL_Y, door_x, edge, place, row, sign, tall  # noqa: E402
+from build_ward7 import GRATE, ROOT, WALL_Y, door_x, edge, keep_doors_clear, place, row, sign, tall  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "assets", "3d", "centre")
 KIT_DIR = os.path.join(OUT_DIR, "kit")
@@ -217,7 +217,9 @@ def save(name, root_name, near, far=None):
 
 def load_layout(name):
     with open(os.path.join(ROOT, "levels", name, "layout.json")) as f:
-        return json.load(f)
+        layout = json.load(f)
+    keep_doors_clear(layout)
+    return layout
 
 
 # ---------------------------------------------------------------- the main street: blocks

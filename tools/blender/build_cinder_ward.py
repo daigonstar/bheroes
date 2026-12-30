@@ -748,7 +748,7 @@ def echo_shard(b, x, y, z):
 
 
 def water_tank(b, x, z, y=3.0):
-    ref_props.barrel_tank(b, x, z, y, 5.0)
+    ref_props.barrel_tank(b, x, z, y, 5.0, QUIET)
 
 
 def plain_tank(b, x, z, y=3.0):
@@ -969,7 +969,7 @@ def dress_street(b):
                         ("duct", 76.5, 6.8), ("pipe_fan", 84.0, 6.2), ("duct", 98.5, 7.2),
                         ("vent_grille", 106.0, 5.4)):
         if piece.startswith("ac_"):
-            ref_props.caged_ac(b, x, SF, z, 1.3)
+            ref_props.caged_ac(b, x, SF, z, 1.3, QUIET)
         else:
             decal(b, piece, x, z, SF - 0.06)
     for px_pipe in (27.6, 51.5, 82.5, 104.0):
@@ -981,29 +981,26 @@ def dress_street(b):
     strip(b, "ladder_long", 54.8 - 0.5, 54.8 + 0.5, 2.5, 4.9, 0.2)
 
     # street props, market stalls and ambush courtyard beacons
-    for tx in (7.5, 41.2, 58.6, 73.4, 93.0):
+    for tx in (7.5, 58.6, 93.0):
         prop_card(b, "trash_can", tx, back=C["steel_dk"])
-    for sx, sp in ((28.8, "stall_a"), (37.0, "stall_b"), (60.2, "stall_a")):
+    for sx, sp in ((28.8, "stall_a"), (60.2, "stall_a")):
         prop_card(b, sp, sx, y=-0.1, back=C["wood"], depth=0.5)
-    for cx_cr in (31.0, 50.8, 66.5, 88.8):
+    for cx_cr in (31.0, 66.5):
         prop_card(b, "crates", cx_cr)
     for bx in (95.5, 111.5):  # back-alley ambush perimeter warning lamps
         card_at(b, "red_lamps", bx, 2.8, SF - 0.08, scale=1.0, mode="glow")
         b.lamp(bx, -0.4, 2.8, "ff3b3b", 5.5, 1.0)
 
-    # what people here made and mended themselves
-    for px_, wide in ((5.9, 1.9), (35.6, 2.0), (65.0, 1.9), (98.6, 2.0)):
-        ref_props.door_bench(b, px_, -0.22, 0.0, wide)
-    for px_ in (16.5, 42.6, 68.6):
-        ref_props.vending(b, px_, -0.3)
-    for px_ in (30.0, 77.9, 103.0):
-        ref_props.power_box(b, px_, 0.0)
-    for px_ in (72.6, 90.0, 110.6):
-        ref_props.plank_barrier(b, px_, 0.1)
-    for px_, wide in ((81.9, 1.6), (105.2, 2.0)):
-        ref_props.rubble_heap(b, px_, -0.4, 0.0, wide, int(px_))
-    for x in (4.25, 24.8, 34.4, 39.6, 61.5, 75.0, 91.5, 107.0):
+    # What people here made and mended themselves: one small group, then an empty stretch.
+    # Keep it that way. The things a hero can stand on have to be what you notice first.
+    ref_props.door_bench(b, 98.6, -0.22, 0.0, 2.0, QUIET)
+    ref_props.vending(b, 42.6, -0.3, col=QUIET)
+    ref_props.power_box(b, 103.0, 0.0, col=QUIET)
+    ref_props.plank_barrier(b, 110.6, 0.1, col=QUIET)
+    for x in (4.25, 24.8, 61.5, 91.5):
         street_lamp3d(b, x)
+    for x in (34.4, 39.6, 75.0, 107.0):  # their light alone, so the hero stays readable
+        b.lamp(x + 0.55, -0.75, 2.8, "ffc46b", 7.0, 1.0)
     b.lamp(12.5, SF + 0.3, 1.6, "ffb070", 6.0, 2.2)  # noodle shop interior
     for wx, wz in ((4.0, 14.0), (44.0, 15.0), (85.0, 15.0)):
         water_tank(b, wx, wz, 4.0)
@@ -1194,7 +1191,7 @@ def skybridge3d(b, x0, x1, z):
 
 
 def street_lamp3d(b, x, y=-0.25):
-    ref_props.lantern_post(b, x, y)
+    ref_props.lantern_post(b, x, y, col=QUIET)
 
 
 def sign(b, piece, cx, zb, y, light_hex, scale=1.0):
@@ -1211,11 +1208,12 @@ def decal(b, piece, cx, zb, y, scale=1.0):
     b.card(cx - W / 2, cx + W / 2, zb, zb + H, y, piece, "cut")
 
 
+QUIET = (0.62, 0.60, 0.66)  # scenery is painted darker than what a hero can stand on
 REF_PROPS = {
-    "trash_can": lambda b, x, y, z: ref_props.dustbin(b, x, y, z),
-    "crates": lambda b, x, y, z: ref_props.crate_stack(b, x, y, z),
-    "stall_a": lambda b, x, y, z: ref_props.food_stall(b, x, y - 0.5, z),
-    "stall_b": lambda b, x, y, z: ref_props.food_stall(b, x, y - 0.5, z, col=(0.86, 0.95, 1.0)),
+    "trash_can": lambda b, x, y, z: ref_props.dustbin(b, x, y, z, col=QUIET),
+    "crates": lambda b, x, y, z: ref_props.crate_stack(b, x, y, z, col=QUIET),
+    "stall_a": lambda b, x, y, z: ref_props.food_stall(b, x, y - 0.5, z, col=QUIET),
+    "stall_b": lambda b, x, y, z: ref_props.food_stall(b, x, y - 0.5, z, col=(0.56, 0.60, 0.66)),
 }
 
 
@@ -1934,8 +1932,8 @@ def dress_tunnel3d(b):
         b.lamp(x_lamp, TW - 1.4, 0.6, "ffc46b", 6.5, 0.9)
         x_lamp += 10.5
 
-    for idx, x_rub in enumerate(range(248, 341, 11)):
-        ref_props.rubble_heap(b, float(x_rub), TW - 1.6, -3.75, (2.4, 1.7, 2.9, 2.0)[idx % 4], idx)
+    for idx, x_rub in enumerate(range(248, 341, 22)):
+        ref_props.rubble_heap(b, float(x_rub), TW - 1.6, -3.75, (2.4, 1.7, 2.9, 2.0)[idx % 4], idx, QUIET)
     for x_red in (298.0, 326.0, 336.0):
         card_at(b, "red_lamps", x_red, 0.2, TW - 0.3, scale=depth_scale(TW), mode="glow")
         b.lamp(x_red, 2.6, 0.2, "ff3b3b", 6.0, 1.0)

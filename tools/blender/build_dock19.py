@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z, hexcol  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COLD, COOL, DIM, GRATE, RED, STEEL, WARM,  # noqa: E402
-                         catwalk, door_x, edge, mast, place, row, sign, tall, work_lamp)
+                         catwalk, door_x, edge, keep_doors_clear, mast, place, row, sign, tall)
 
 ROOT = cw.ROOT
 OUT_DIR = os.path.join(ROOT, "assets", "3d", "dock19")
@@ -38,6 +38,15 @@ with open(os.path.join(ROOT, "assets", "textures", "dock19", "pieces.json")) as 
 
 
 # ---------------------------------------------------------------- harbour pieces
+
+
+def work_lamp(b, x, z, col):
+    """A plain dock lamp, until Dock 19's own model is in."""
+    b.box(x - 0.05, x + 0.05, 1.1, 1.2, z, z + 2.9, C["steel_dk"])
+    b.box(x - 0.35, x + 0.35, 0.9, 1.15, z + 2.75, z + 2.95, C["steel_dk"])
+    b.box(x - 0.3, x + 0.3, 0.88, 0.92, z + 2.78, z + 2.92, hexcol(col), "neon")
+    b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
+
 
 CARGO = (0.95, 0.88, 0.84)  # crates and drums, bright enough to read as solid
 
@@ -609,7 +618,9 @@ def write(name, b, far=None):
 
 def load_layout(level):
     with open(os.path.join(ROOT, "levels", level, "layout.json")) as f:
-        return json.load(f)
+        layout = json.load(f)
+    keep_doors_clear(layout)
+    return layout
 
 
 def main():

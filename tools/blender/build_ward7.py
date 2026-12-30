@@ -50,8 +50,22 @@ WALL_Y = -0.55  # front faces of building masses, just ahead of the hero's line
 
 # ---------------------------------------------------------------- pictures at one scale
 
+PARAPET = (0.5, 0.45, 0.5)  # behind the hero, so darker than the floor
+# Loose things that must not stand in front of a door, and the doors of the set being built.
+LOOSE = {"planter", "bench", "cargo", "crates", "trash_can", "cabinets"}
+DOOR_ROOM = 2.2
+DOORS = []
+
+
+def keep_doors_clear(layout):
+    """Call when a layout is read, so place() leaves its doorways empty."""
+    DOORS[:] = [(X(d["x"]), Z(d["y"])) for key in ("doors", "exits") for d in layout.get(key, ()) if "x" in d and "y" in d]
+
+
 def place(b, piece, cx, zb, y, mode="cut", col=WHITE, flip=False):
     """One picture, centred on cx with its bottom at zb, at the right size for depth y."""
+    if piece in LOOSE and any(abs(cx - x) < DOOR_ROOM and abs(zb - z) < 1.0 for x, z in DOORS):
+        return None  # nobody leaves a crate in a doorway
     return cw.card_at(b, piece, cx, zb, y, scale=depth_scale(y), mode=mode, col=col, flip=flip)
 
 
@@ -226,7 +240,12 @@ def solid(b, s):
 # ---------------------------------------------------------------- dressing
 
 def work_lamp(b, x, z, col):
-    made.floodlight(b, x, 0.7, z, 3.2, light=None)
+    # Every lamp lights the hero, but only one in a while shows its post, or the roofs
+    # turn into a fence of red lamps.
+    seen = b.__dict__.setdefault("floodlights", [])
+    if all(abs(x - a) > 20.0 or abs(z - c) > 3.0 for a, c in seen):
+        seen.append((x, z))
+        made.floodlight(b, x, 1.5, z, 3.0, light=None, col=(0.5, 0.46, 0.5))
     b.lamp(x, -0.6, z + 2.3, "ff9468" if col == AMBER else col, 6.5, 1.1)
 
 
@@ -250,8 +269,7 @@ def roof_piece(b, piece, x, z, y, col=STEEL):
     elif piece == "cabinets":
         made.fan_unit(b, x, y - 0.6, z, 1.5)
     elif piece == "crates":
-        made.chained_crate(b, x - 0.62, y - 0.5, z, 1.15)
-        made.chained_crate(b, x + 0.66, y - 0.3, z, 1.0)
+        made.chained_crate(b, x, y - 0.5, z, 1.15)
     elif piece == "trash_can":
         made.waste_skip(b, x, y - 0.6, z, 1.9)
     else:
@@ -271,16 +289,15 @@ def dress_tenements(b, layout):
     for x0, x1, z in ((0.3, 9.0, 0.0), (12.0, 22.8, 0.0), (25.6, 36.0, 0.7), (42.0, 47.0, 0.7), (51.4, 63.0, 0.0), (66.0, 74.6, 0.0)):
         for door in [d for d in stairs if x0 < d < x1]:  # leave the doorway open
             if door - 1.3 - x0 > 0.5:
-                edge(b, "parapet_b", x0, door - 1.3, z - 0.05, z + 0.9, 1.4)
+                edge(b, "parapet_b", x0, door - 1.3, z - 0.05, z + 0.9, 1.4, col=PARAPET)
             x0 = door + 1.3
-        edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4)
+        edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4, col=PARAPET)
     for piece, x, z, y in (("antenna_b", 2.0, 0.0, 3.5), ("dish_a", 11.2, 0.0, 2.6), ("antenna_c", 16.6, 0.0, 3.6),
                                ("tarp", 27.5, 0.7, 2.4), ("dish_b", 31.0, 0.7, 2.8), ("smoke_vent", 44.8, 0.7, 2.0),
-                               ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 64.4, 0.0, 1.8), ("smoke_vent", 72.0, 0.0, 2.0),
+                               ("antenna_a", 46.4, 0.7, 3.6), ("smoke_vent", 72.0, 0.0, 2.0),
                                ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
         roof_piece(b, piece, x, z, y)
-    for x, z, model in ((8.9, 0.0, made.beam_bench), (13.6, 0.0, made.chained_crate), (22.4, 0.0, made.winch),
-                        (34.4, 0.7, made.fan_unit), (60.4, 0.0, made.waste_skip), (67.6, 0.0, made.slab_heap), (69.4, 0.0, made.beam_bench)):
+    for x, z, model in ((22.4, 0.0, made.winch), (60.4, 0.0, made.waste_skip)):
         model(b, x, 0.7, z)
     for x, z in ((18.6, 0.0), (38.2, 0.7), (65.0, 0.0)):
         place(b, "laundry_poles", x, z, 1.9, col=(0.55, 0.51, 0.56))
@@ -359,10 +376,7 @@ def dress_slaughter_roof(b, layout):
         b.box(x - 0.6, x + 0.6, -0.3, 1.8, zl + 0.1, zl + 0.3, BRIGHT, "tex_plat_beam")
         b.cyl((x, 0.0, zl + 0.05), 0.35, 0.5, "z", C["steel"], 8)
     made.chimney(b, 137.9, 1.3, z, 1.7)
-    made.fan_unit(b, 154.6, 1.2, z, 1.5)
     made.waste_skip(b, 151.6, 1.0, z)
-    made.winch(b, 161.2, 1.0, z, 1.5)
-    made.folding_gate(b, 135.6, 0.9, z)
 
 
 def dress_killing_floor(b, layout):

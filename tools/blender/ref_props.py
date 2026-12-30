@@ -270,7 +270,7 @@ def food_stall(b, x, y=0.0, z=0.0, wide=2.6, light=True, col=(1.0, 1.0, 1.0)):
     p.turned(2135, -34, [(232, 5), (238, 14), (246, 16), (252, 25), (268, 30), (290, 30), (304, 25), (308, 16), (318, 14)], g, glow=True, sides=8)
     if light:
         lx, ly, lz = p.place((2080, -90, g - 290))
-        b.lamp(lx, ly, lz, "ff9a50", 4.5, 1.1)
+        b.lamp(lx, ly, lz, "ff9a50", 4.5, 0.7)
 
 
 def vending(b, x, y=0.0, z=0.0, tall=1.95, light=True, col=(1.0, 1.0, 1.0)):

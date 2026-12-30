@@ -6,7 +6,8 @@ from ref_props import FRONT, SIDE, Prop, heap
 
 ROOFS = "ref_ward7_rooftops"
 FREIGHT = "ref_ward7_freight_and_cold_store"
-WHITE = (0.74, 0.69, 0.71)  # a step down, so the ward's warm lamps leave the oxblood dark
+WHITE = (0.58, 0.54, 0.57)  # a step down, so the ward's warm lamps leave the oxblood dark
+SOLID = (0.9, 0.85, 0.87)  # what a hero can stand on is lighter than the scenery
 
 
 def floodlight(b, x, y=0.0, z=0.0, tall=3.3, light="ff8a62", energy=1.1, col=WHITE):
@@ -51,7 +52,7 @@ def chained_crate(b, x, y=0.0, z=0.0, wide=1.15, col=WHITE):
     p.block(1000, 1290, 0, 288, 0, 268, (1004, 262, 1286, 526), (1004, 784, 1286, 1040), (1004, 1156, 1286, 1420))
 
 
-def crate_block(b, x0, x1, z0, z1, y0, y1, col=WHITE):
+def crate_block(b, x0, x1, z0, z1, y0, y1, col=SOLID):
     """The chained crate at any size, side by side where the block is long."""
     n = max(1, round((x1 - x0) / max(0.4, z1 - z0) / 1.15))
     w = (x1 - x0) / n
@@ -71,7 +72,7 @@ def fan_unit(b, x, y=0.0, z=0.0, wide=1.3, col=WHITE):
             p.block(u, u + 11, 80, 150, g - y0 - 66, g - y0, (1414, 270, 1424, 322))
 
 
-def fan_bank(b, x0, x1, z0, z1, y0, y1, col=WHITE):
+def fan_bank(b, x0, x1, z0, z1, y0, y1, col=SOLID):
     """Fan fronts side by side over any width, for the units that heroes stand on."""
     n = max(1, round((x1 - x0) / max(0.4, z1 - z0) / 1.08))
     w = (x1 - x0) / n
