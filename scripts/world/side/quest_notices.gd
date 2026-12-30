@@ -67,6 +67,8 @@ func _on_advanced(quest: QuestData) -> void:
 
 
 func _add(head: String, text: String, color: Color) -> void:
+	head = Party.with_names(head)
+	text = Party.with_names(text)
 	# A newer count replaces one still waiting for the same thing.
 	for item in _queue:
 		if item.head == head:

@@ -183,7 +183,7 @@ func _draw() -> void:
 	if not active:
 		return
 	var font := ThemeDB.get_project_theme().default_font
-	var text := "UP  " + prompt
+	var text := "UP  " + Party.with_names(prompt)
 	var w := ceilf(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x) + 12.0
 	var box := Rect2(roundf(-w / 2.0), -prompt_height - 8.0, w, 14)
 	draw_rect(box, Color(0.04, 0.03, 0.07, 0.92))

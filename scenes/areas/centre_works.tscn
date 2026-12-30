@@ -356,7 +356,7 @@ script = ExtResource("scene")
 mark_id = &"gn_shop"
 after_clear = true
 any_pair = true
-lines = PackedStringArray("@camera 60 -50 1.4", "RENJI: Smells like new carpet. || SAKURA: My mother's friends buy their legal implants here. All polished glass. || KURO: There is nobody at the counter.", "VOLT: Legal cyberware on the shelves. The display case in the middle has a prosthetic cast from my hand mould.", "@wait 0.8", "@sound ui_accept", "@camera 300 -50 1.2", "LIFT: Welcome back, Nine.", "@wait 1.2", "RENJI: Who's Nine? || SAKURA: Volt? Who's Nine? || KURO: It is speaking to you.", "VOLT: A civilian shop should not know a military chassis code. I would like to ask what is underneath it.", "@camera hero")
+lines = PackedStringArray("@camera 60 -50 1.4", "RENJI: Smells like new carpet. || SAKURA: My mother's friends buy their legal implants here. All polished glass. || KURO: There is nobody at the counter.", "VOLT: Legal cyberware on the shelves. The display case in the middle has a prosthetic cast from my hand mould.", "@wait 0.8", "@sound ui_accept", "@camera 300 -50 1.2", "LIFT: Welcome back, Nine.", "@wait 1.2", "RENJI: That's your old number. || SAKURA: Volt? How does a LIFT know your old number? || KURO: It is speaking to you.", "VOLT: A civilian shop should not know a military chassis code. I would like to ask what is underneath it.", "@camera hero")
 
 [node name="TheMould" type="Node2D" parent="Stage/Story"]
 position = Vector2(380, 1400)

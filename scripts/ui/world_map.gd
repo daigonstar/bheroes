@@ -332,7 +332,7 @@ func _draw_info() -> void:
 	var m := mission_of(selected)
 	if m and state != State.DARK:
 		_say(Vector2(x, top + 31), m.title, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
-		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 43), m.briefing, HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
+		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 43), Party.with_names(m.briefing), HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
 	else:
 		_say(Vector2(x, top + 33), "The line is dead. Take more relays to reach it.", DIM, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
 	var go: String = ["", "A / ENTER go   ", "A / ENTER go back   "][state]

@@ -15,7 +15,7 @@ needs = Array[StringName]([&"gn_mould"])
 
 [sub_resource type="Resource" id="step_3"]
 script = ExtResource("2")
-text = "Find out who Nine was"
+text = "Find out how the lift knows her number"
 needs = Array[StringName]([&"gn_list"])
 
 [sub_resource type="Resource" id="step_4"]

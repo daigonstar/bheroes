@@ -62,6 +62,23 @@ The people in the room are the actors, so there's no need for `@cast`: `@walk`,
 `@act` and `@face` work on them by name. **After** is the point in the story it
 waits for. When several wait at the same spot, only the newest plays. Use
 `@camera x 66 seconds`: the 66 leaves room for the caption box under the floor.
+**Starts** puts somebody elsewhere for the scene, and **Depths** nearer or further from us.
+
+**One debrief between wards.** What happened and what's next is one scene with
+Lantern, at 960, after each ward. Every other scene in here is about the people,
+not the plot. `hub_test` counts the debriefs, so a new ward needs one.
+
+### Naming Nine
+
+Volt introduces herself as Nine. The first time home after Ward-7, the scene
+`NamingNine` lets the player pick a name with `@name_nine`: Volt, Kyu, Rai or
+Hikari. It can't be skipped, and old saves keep Volt.
+
+**Write Volt in every line, quest and sign**, and `VOLT:` when she speaks.
+`Party.with_names()` turns it into the right name as it's shown. A line has to
+fit with the longest name too, which `story_test` checks. If you draw text in a
+new place, pass it through `Party.with_names()`. The names are `VOLT_NAMES` in
+`scripts/heroes/party.gd`, and Sakura's reasons are in `hub_scene.gd`.
 
 ### Ignis drops in
 

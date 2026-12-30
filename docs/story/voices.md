@@ -56,6 +56,9 @@ plainly doing. Stops using contractions when he's annoyed, which is often.
 - Afterwards: "There was a draught." (There wasn't. He wanted to sit with them.) / "...Keep a bowl."
 
 ### Volt
+Called Nine until the player names her in the bunker. Always write Volt: the game swaps the name in
+([how](../dev/hub.md#naming-nine)). So no line may joke about the word "Volt" itself.
+
 Full sentences, no contractions, level voice. Cold and calculating first: she reports, and people
 are part of the sum. Now and then something she can't measure catches her out, and she files it like
 a fault. Takes sayings literally. The hint of warmth comes from her time with Lantern.

@@ -31,6 +31,10 @@ signal pair_changed
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
+## Volt introduces herself by her number, and the player picks one of these in
+## the bunker (scenes/hub/safehouse.tscn, Scenes/NamingNine).
+const VOLT_NUMBER := "Nine"
+const VOLT_NAMES := {&"volt": "Volt", &"kyu": "Kyu", &"rai": "Rai", &"hikari": "Hikari"}
 const LEVEL_CAP := 40
 const BENCH_XP_SHARE := 0.75
 ## Each level costs this much XP times the level you're leaving: 200, 400, 600...
@@ -153,9 +157,14 @@ var opened_missions: Array[StringName] = []
 ## What's been seen of each ward's map, by mission id. WardAtlas fills it in.
 var explored: Dictionary = {}
 
+## What the player called Volt in the bunker: a key of VOLT_NAMES, or empty while
+## she's still just Nine. See with_names().
+var volt_name: StringName = &""
+
 ## Ids from a save that this version of the game doesn't know, by list. They
 ## wait here and go back into the next save, so nothing a player had is lost.
 var _unknown := {}
+var _volt_word: RegEx
 
 
 func _ready() -> void:
@@ -222,6 +231,7 @@ func reset() -> void:
 	cleared_missions.clear()
 	opened_missions.clear()
 	explored.clear()
+	name_volt(&"")
 	_unknown.clear()
 	for hero_id in unlocked:
 		_bring_along(hero_id)
@@ -438,6 +448,37 @@ func _reach_from_old_save() -> void:
 			reach(quest.ward)
 
 
+# --- Volt's name ---------------------------------------------------------
+
+## Gives Volt the name the player picked. Anything not in VOLT_NAMES: Nine again.
+func name_volt(id: StringName) -> void:
+	volt_name = id if VOLT_NAMES.has(id) else &""
+	var hero := get_hero(&"volt")
+	if hero:
+		hero.display_name = volt_called()
+
+
+func volt_called() -> String:
+	return VOLT_NAMES.get(volt_name, VOLT_NUMBER)
+
+
+## Text as the player should read it. Write "Volt" (or VOLT) in every line, quest
+## and sign; whatever shows it passes it through here, and it comes out as the
+## name she has by now.
+func with_names(text: String) -> String:
+	if _volt_word == null:
+		_volt_word = RegEx.create_from_string("\\b(Volt|VOLT)\\b")
+	if volt_name == &"volt" or not text.containsn("volt"):
+		return text
+	var out := ""
+	var at := 0
+	for found in _volt_word.search_all(text):
+		var called := volt_called()
+		out += text.substr(at, found.get_start() - at) + (called.to_upper() if found.get_string() == "VOLT" else called)
+		at = found.get_end()
+	return out + text.substr(at)
+
+
 # --- Saving (docs/dev/saving.md) ----------------------------------------
 
 ## Everything about the party that a save keeps. A new variable that should
@@ -469,6 +510,7 @@ func save_state() -> Dictionary:
 		"cleared_missions": cleared_missions.duplicate(),
 		"opened_missions": opened_missions.duplicate(),
 		"explored": explored.duplicate(true),
+		"volt_name": volt_name,
 	}
 
 
@@ -512,6 +554,8 @@ func load_state(data: Dictionary) -> void:
 		if not unlocked.has(hero_id) and (cleared_missions.has(&"ward7") or keepsakes.has(StringName(hero_id + "_joined"))):
 			unlocked.append(hero_id)
 			_catch_up(hero_id)
+	# Saves from before she could be named: she stays Volt.
+	name_volt(StringName(str(data.get("volt_name", "volt" if unlocked.has(&"volt") else ""))))
 	for hero_id in unlocked:
 		_bring_along(hero_id)
 	if data.get("supplies") is Dictionary:

@@ -101,7 +101,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-size.x * 0.5, -size.y, size.x, size.y), Color(accent, 0.7), false, 1.0)
 		StageDraw.label(self, Vector2(-size.x * 0.5, -size.y - 26), String(name), accent)
 	if (_hero and usable() and not StoryScene.showing) or Engine.is_editor_hint():
-		draw_prompt(self, prompt, prompt_y(), accent)
+		draw_prompt(self, prompt if Engine.is_editor_hint() else Party.with_names(prompt), prompt_y(), accent)
 
 
 ## The "press Up" box, centred over the node.
