@@ -11,7 +11,7 @@ var dir := Vector2.DOWN
 var length := 320.0
 var wait := 0.9
 var damage := 14
-var bite := 0.6
+var bite := 0.45
 ## Goes through a guard.
 var unblockable := false
 var color := Color(1.0, 0.35, 0.3)

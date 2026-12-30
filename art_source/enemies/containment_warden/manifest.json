@@ -1,0 +1,95 @@
+{
+  "id": "containment_warden",
+  "output": "assets/enemies/containment_warden",
+  "cell": [
+    192,
+    128
+  ],
+  "anchor": [
+    96,
+    122
+  ],
+  "height": 84,
+  "colours": 96,
+  "sheets": [
+    {
+      "file": "containment_warden_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "cleave",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "anchor_drop",
+            "frames": 6,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "containment_warden_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 8,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 5,
+            "fps": 10
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -168,7 +168,7 @@ func _run_strikes(delta: float) -> void:
 func _strike(x: float, after: float) -> void:
 	if x > arena_left + 20.0 and x < arena_right - 20.0:
 		StrikeLine.warn(get_parent(), Vector2(x, floor_y - ceiling_height + 4.0), Vector2.DOWN, ceiling_height,
-			{"wait": after, "damage": 15, "bite": 0.6, "color": VIOLET, "source": director})
+			{"wait": after, "damage": 15, "bite": director.bite if director else 0.45, "color": VIOLET, "source": director})
 
 
 func _on_director_defeated(_e: Node) -> void:

@@ -76,7 +76,7 @@ const STEEL := Color(0.95, 0.97, 1.0)
 ## written damage: the one number to turn for a harder or kinder boss.
 @export var power := 2.0
 ## Share of a hit's damage armour can't take away.
-@export_range(0.0, 1.0, 0.05) var bite := 0.6
+@export_range(0.0, 1.0, 0.05) var bite := 0.45
 @export var poise_max := 280.0
 ## Share of the damage a hit does while the boss is braced: not recovering, not
 ## reeling.

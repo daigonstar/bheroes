@@ -25,6 +25,8 @@ var _super_was_ready := false
 var _low_hp_warned := false
 ## The small map in the top right corner. The combo counter sits under it.
 var _minimap := Minimap.new()
+## On-screen objective card for active or waiting character quests in this ward.
+var _quest_tracker := HeroQuestTracker.new()
 
 @onready var name_label: Label = $NameLabel
 @onready var bench_label: Label = $BenchLabel
@@ -58,6 +60,7 @@ func _ready() -> void:
 	Party.equipment_changed.connect(queue_redraw)
 	Party.leveled_up.connect(func(_id: StringName, _l: int) -> void: _refresh())
 	add_child(_minimap)
+	add_child(_quest_tracker)
 	combo_label.visible = false
 	combo_label.offset_left = -112.0
 	combo_label.offset_right = -8.0

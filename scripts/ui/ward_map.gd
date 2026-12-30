@@ -218,7 +218,7 @@ func _draw_signs() -> void:
 	for m in _marks:
 		MapArt.draw_mark(_signs, m.kind, m.at * zoom, m.color, _time)
 	for m in _marks:  # over the marks, so they can be read
-		if m.text != "" and zoom == NEAR:
+		if m.text != "" and (zoom == NEAR or m.kind == WardAtlas.Mark.HERO_QUEST):
 			_name_tag(m.at * zoom + Vector2(7, 3), m.text, m.color.lightened(0.3))
 	MapArt.draw_hero(_signs, _atlas.hero_at() * zoom, Party.lead.accent if Party.lead else Color.WHITE, _time)
 

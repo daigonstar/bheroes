@@ -193,6 +193,7 @@ projectile_look = "stars"
 projectile_range = 300.0
 projectile_offset = Vector2(24, -38)
 projectile_size = Vector2(26, 40)
+marks_target = true
 
 [sub_resource type="Resource" id="ash_counter"]
 resource_name = "ash_counter"
@@ -263,5 +264,9 @@ dash_follow = &"ambush"
 dash_smoke = true
 field_moves = Array[StringName]([&"smoke_vanish"])
 dodge_speed = 490.0
+perfect_dodge_window = 0.28
+dodge_cooldown = 0.08
+parry_window = 0.1
+guard_chip_mult = 1.75
 ledge_reach = 69.0
 moves = Array[ExtResource("1")]([SubResource("light"), SubResource("light2"), SubResource("light3"), SubResource("heavy"), SubResource("rising"), SubResource("air"), SubResource("air2"), SubResource("shadow_drop"), SubResource("smoke_vanish"), SubResource("ambush"), SubResource("star_throw"), SubResource("ash_counter"), SubResource("ash_veil_requiem")])

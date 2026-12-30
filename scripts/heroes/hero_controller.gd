@@ -47,7 +47,7 @@ const COUNTER_WINDOW := 0.6
 const CHIP := 0.2
 ## Share of any hit that armour can't take away, however good the armour is. Without
 ## it, an hour's gear turned every ordinary enemy's hit into 1 damage.
-const ARMOUR_LIMIT := 0.6
+const ARMOUR_LIMIT := 0.45
 ## How long after a dash light still does the hero's dash_follow move.
 const FOLLOW_WINDOW := 0.22
 ## Crouching: how far down has to be held, and how much less keeps it going, so
@@ -61,6 +61,8 @@ const STAND_TIME := 0.06
 ## does 1 + 0.5 + 0.75 times its damage.
 const BACKSTAB := 0.5
 const CRIT := 0.75
+const MARK_BONUS := 0.5
+const STATIC_BONUS := 0.45
 ## After a parry every hit does this much more, for PARRY_EDGE_TIME seconds. The
 ## next parry moves one step up and starts the clock again. Being hurt ends it.
 const PARRY_EDGE: Array[float] = [0.0, 0.3, 0.5, 0.7]
@@ -141,7 +143,9 @@ var _dodge_cooldown := 0.0
 var _dodge_was_perfect := false
 var _air_dash_used := false
 var _air_jumps_used := 0
+var _air_jump_refunded := false
 var _air_jump_time := 0.0
+var _hover_attack := false
 var _counter_time := 0.0
 var _follow_time := 0.0
 ## The last attack button pressed and how much longer it counts.
@@ -354,7 +358,9 @@ func _physics_process(delta: float) -> void:
 	if on_floor:
 		_air_dash_used = false
 		_air_jumps_used = 0
+		_air_jump_refunded = false
 		_hover_left = hero.hover_time
+		_hover_attack = false
 		_air_jump_time = 0.0
 		if not _was_on_floor and state == State.MOVE:
 			var hard := _last_fall_speed >= HARD_LANDING_SPEED and has_anim(&"hard_land")
@@ -573,15 +579,16 @@ const FOLLOW_REACH := 110.0
 
 func _start_dash() -> void:
 	_buffered_attack = &""
-	var move := hero.get_move(hero.dash_move)
+	var from_hover := _hovering and hero.hover_attack_move != &"" and hero.get_move(hero.hover_attack_move) != null
+	var move := hero.get_move(hero.hover_attack_move) if from_hover else hero.get_move(hero.dash_move)
 	if move.projectile_speed > 0.0:
-		# A ranged special on the dash button (Sakura Wave): an attack that
-		# fires a wave instead of a dash. Once per jump, like an air dash.
-		if not is_on_floor():
+		# A ranged special on the dash button (Sakura Wave / Volt hover Plasma Beam).
+		if not is_on_floor() and not from_hover:
 			_air_dash_used = true
 		_coyote = 0.0
 		_dash_cooldown = DASH_COOLDOWN
 		_start_attack(move)
+		_hover_attack = from_hover
 		return
 	var axis := input.move_axis()
 	if absf(axis) > 0.2:
@@ -675,7 +682,7 @@ func _state_dodge(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, hero.run_speed * 0.6 * facing, hero.dodge_speed * 6.0 * delta)
 	if _state_time >= DODGE_TIME:
-		_dodge_cooldown = DODGE_AGAIN
+		_dodge_cooldown = hero.dodge_cooldown
 		_enter(State.MOVE)
 
 
@@ -737,6 +744,7 @@ func _try_grab_ledge(axis: float) -> bool:
 			velocity = Vector2.ZERO
 			_air_dash_used = false
 			_air_jumps_used = 0
+			_air_jump_refunded = false
 			_hover_left = hero.hover_time
 			_enter(State.LEDGE)
 			_play(&"ledge_grab", true)
@@ -894,6 +902,16 @@ func _state_attack(delta: float) -> void:
 			_land_time = 0.2
 			_enter(State.MOVE)
 			return
+	elif _hover_attack:
+		if _hover_left > 0.0:
+			_hover_left = maxf(_hover_left - delta, 0.0)
+			velocity.y = move_toward(velocity.y, hero.hover_sink, HOVER_CATCH * delta)
+			velocity.x = move_toward(velocity.x, input.move_axis() * hero.run_speed * 0.5, hero.air_accel * 0.5 * delta)
+			if int(_hover_left * 60.0) % 5 == 0:
+				GameFeel.spark(get_parent(), global_position + Vector2(-facing * 5, -3), _attack_color(), 2)
+		else:
+			_hover_attack = false
+			_apply_gravity(delta)
 	elif move.airborne:
 		_apply_gravity(delta)
 		velocity.x = move_toward(velocity.x, input.move_axis() * hero.run_speed * 0.6, hero.air_accel * 0.5 * delta)
@@ -944,6 +962,9 @@ func _state_attack(delta: float) -> void:
 		if next:
 			_start_attack(next)
 			return
+	if move.dash_cancel and frame >= move.cancel_frame and input.just_pressed(&"dash") and _can_dash(is_on_floor()):
+		_start_dash()
+		return
 	_cut_short(move, frame)
 
 
@@ -978,9 +999,23 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 		hit.is_super = move.id == hero.super_move
 		hit.backstab = _is_behind(target, hit)
 		hit.crit = crits and not hit.is_super and target is Enemy and randf() < hero.crit_chance
-		var more := PARRY_EDGE[edge]
+		var more := PARRY_EDGE[edge] * hero.parry_edge_scale
 		if hit.backstab:
 			more += BACKSTAB + move.from_behind
+		var popped_mark := false
+		if target is Enemy and target.is_marked() and (hit.backstab or move.id == hero.dash_follow):
+			target.consume_mark()
+			popped_mark = true
+			more += MARK_BONUS
+			hit.crit = true
+			hit.note = "AMBUSH" if move.id == hero.dash_follow else "MARKED"
+		var popped_static := false
+		if move.pops_static and target is Enemy and target.is_static():
+			target.consume_static()
+			popped_static = true
+			more += STATIC_BONUS
+			hit.breaks_aegis = true
+			hit.note = "STATIC BURST"
 		if hit.crit:
 			more += CRIT
 		hit.damage = roundi((hit.damage + stats.attack) * move.power * fury * (1.0 + more))
@@ -990,12 +1025,27 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 			hit_landed.emit(box.get_parent(), hit)
 			if move.id != hero.super_move:
 				_set_ember(ember + EMBER_PER_HIT)
+			if move.airborne and not is_on_floor() and hero.air_hit_lift > 0.0 and not move.until_landing:
+				velocity.y = minf(velocity.y, -hero.air_hit_lift)
+			if hero.air_jump_on_dive_hit and not _air_jump_refunded and _air_jumps_used > 0 \
+					and (move.until_landing or (move.airborne and move.next_light == &"")):
+				_air_jumps_used = maxi(_air_jumps_used - 1, 0)
+				_air_jump_refunded = true
+			if target is Enemy:
+				if move.marks_target and not popped_mark:
+					target.apply_mark(4.0)
+				if move.applies_static and not popped_static:
+					target.apply_static(5.0)
 			GameFeel.hitstop(hit.hitstop)
 			GameFeel.shake(hit.shake)
 			if hit.launches or hit.breaks_aegis:
 				GameFeel.kick(Vector2(direction, signf(hit.knockback.y) * 0.35 if absf(hit.knockback.y) < absf(hit.knockback.x) else -1.0), hit.shake * 1.3)
 			var at := rect.get_center().lerp(box.global_position + Vector2(0, -24), 0.5)
 			AttackFx.impact(get_parent(), at, _attack_color(), float(hit.damage), direction)
+			if popped_mark:
+				GameFeel.spark(get_parent(), at, Color(0.96, 0.25, 0.37), 16)
+			if popped_static:
+				GameFeel.spark(get_parent(), at, Color(0.22, 0.86, 1.0), 18)
 			if stats.lifesteal > 0.0:
 				var heal := maxi(1, roundi(hit.damage * stats.lifesteal))
 				hp = mini(hp + heal, Party.max_hp_of(hero.id))
@@ -1035,7 +1085,7 @@ func _set_ember(value: float) -> void:
 var _hurt_time := 0.3
 
 func take_hit(hit: HitInfo) -> bool:
-	if state == State.DODGE and _state_time <= PERFECT_DODGE and not _dodge_was_perfect:
+	if state == State.DODGE and _state_time <= hero.perfect_dodge_window and not _dodge_was_perfect:
 		_perfect_dodge(hit)
 	if state in [State.DEAD, State.CLIMB] or _invulnerable > 0.0:
 		return false
@@ -1053,9 +1103,11 @@ func take_hit(hit: HitInfo) -> bool:
 		_set_ember(ember - hit.ember_drain)
 	_flash = 1.0
 	GameFeel.jolt(sprite, 2.0, hit.hitstop)
-	velocity = hit.knockback
-	if hit.facing != 0:
-		facing = -hit.facing
+	var armoured := state == State.ATTACK and current_attack != null and current_attack.armour and not hit.launches and hp > 0
+	if not armoured:
+		velocity = hit.knockback
+		if hit.facing != 0:
+			facing = -hit.facing
 	GameFeel.damage_number(get_parent(), global_position + Vector2(0, -56), damage, Color(1, 0.4, 0.35), "", "CAUGHT SWINGING" if caught else "")
 	if hp <= 0:
 		Sfx.play(&"hero_death")
@@ -1067,7 +1119,7 @@ func take_hit(hit: HitInfo) -> bool:
 		velocity.y = minf(velocity.y, -220.0) * 1.14  # as high as before gravity went up
 		_enter(State.KNOCKDOWN)
 		_play(&"knockdown", true)
-	elif fury > 1.0:
+	elif fury > 1.0 or (state == State.ATTACK and current_attack != null and current_attack.armour):
 		Sfx.play(&"hero_hurt")
 		velocity.x *= 0.3
 	else:
@@ -1100,7 +1152,7 @@ func _damage_from(hit: HitInfo) -> int:
 ## A hit from the front while guarding: a parry if guard went up just before
 ## it (stagger the attacker, open the counter window), otherwise a block.
 func _guard_hit(hit: HitInfo) -> bool:
-	if _state_time <= PARRY_WINDOW and has_anim(&"parry"):
+	if _state_time <= hero.parry_window and has_anim(&"parry"):
 		_play(&"parry", true)
 		Sfx.play(&"parry")
 		_counter_time = COUNTER_WINDOW
@@ -1124,7 +1176,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 	Sfx.play(&"guard_block")
 	velocity.x = hit.knockback.x * 0.35
 	if hit.bite > 0.0:  # a boss's blow comes through the guard a little, but never kills
-		hp = maxi(hp - maxi(1, ceili(hit.damage * CHIP)), 1)
+		hp = maxi(hp - maxi(1, ceili(hit.damage * CHIP * hero.guard_chip_mult)), 1)
 		Party.set_hp(hero.id, hp)
 	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
@@ -1171,6 +1223,7 @@ func _enter(new_state: State) -> void:
 	_state_time = 0.0
 	if new_state != State.ATTACK:
 		current_attack = null
+		_hover_attack = false
 		_debug_rect = Rect2()
 
 

@@ -209,7 +209,7 @@ calls `Party.gain_kill_xp`.
 **How much a hit hurts.** The move's damage, times the mission's `enemy_power`
 (`data/missions/*.tres`: the one number to turn to make a whole ward's ordinary
 enemies hit harder or softer), minus the hero's defence. Armour can never take
-away more than 40% of a hit (`ARMOUR_LIMIT` in `hero_controller.gd`). Bosses
+away more than 55% of a hit (`ARMOUR_LIMIT` in `hero_controller.gd`). Bosses
 ignore `enemy_power` and use their own `power`.
 
 **How fast heroes level.** Each mission has a `hero_level` (`data/missions/*.tres`):
@@ -218,9 +218,10 @@ levels a chapter, which reaches about 30 by the end of Act 1. It does two things
 
 - An enemy's `xp_reward` is multiplied by `hero_level / 4`, so the same trooper
   pays 25 XP in Cinder Ward and 75 in the city centre.
-- A hero above that level gets 25% less from kills there for each level they're
-  ahead, down to 10%. Replaying a ward stops being worth it by itself. Quest XP
-  is always paid in full.
+- A hero above that level gets 75% less from kills and ward side quests there
+  for each level they're ahead, down to 10%. Clearing side areas or replaying a
+  ward stops running away with the levels. Hero quests and Courier Board
+  contracts are still paid in full.
 
 A new mission needs its own `hero_level`: usually two more than the one before.
 Then run `tests/leveling_test`, which prints the level each ward ends at for the

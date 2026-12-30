@@ -19,29 +19,29 @@ const EMERALD := StasisPocket.EMERALD
 var _last: StringName = &""
 
 var _baton_1 := EnemyMove.make(&"baton_1", {
-	"windup": 0.44, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
+	"anim": &"cleave", "windup": 0.44, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
 	"hitbox": Rect2(5, -60, 54, 20), "damage": 10, "knockback": Vector2(120, -40),
 })
 var _baton_2 := EnemyMove.make(&"baton_2", {
-	"anim": &"baton_3", "windup": 0.4, "active": 0.18, "recovery": 0.7, "cooldown": 1.0,
+	"anim": &"cleave", "windup": 0.4, "active": 0.18, "recovery": 0.7, "cooldown": 1.0,
 	"hitbox": Rect2(4, -76, 52, 62), "damage": 14, "knockback": Vector2(210, -230),
 	"launches": true, "hitstop": 0.1, "shake": 3.0,
 })
 var _rush := EnemyMove.make(&"rush", {
-	"anim": &"shield_bash", "windup": 0.62, "active": 0.42, "recovery": 0.6, "cooldown": 1.1, "armour": true,
+	"anim": &"cleave", "windup": 0.62, "active": 0.42, "recovery": 0.6, "cooldown": 1.1, "armour": true,
 	"hitbox": Rect2(3, -68, 34, 66), "damage": 16, "knockback": Vector2(280, -160),
 	"lunge": 370.0, "stuck": 1.6, "shake": 3.0, "unblockable": true, "launches": true,
 })
 var _canisters := EnemyMove.make(&"canisters", {
-	"anim": &"sidearm", "windup": 0.6, "active": 0.3, "recovery": 0.7, "cooldown": 1.1,
+	"anim": &"anchor_drop", "windup": 0.6, "active": 0.3, "recovery": 0.7, "cooldown": 1.1,
 })
 var _wave := EnemyMove.make(&"wave", {
-	"anim": &"shock_slam", "windup": 0.8, "active": 0.15, "recovery": 0.9, "cooldown": 1.2, "armour": true,
+	"anim": &"anchor_drop", "windup": 0.8, "active": 0.15, "recovery": 0.9, "cooldown": 1.2, "armour": true,
 	"hitbox": Rect2(6, -44, 50, 44), "damage": 14, "knockback": Vector2(170, -240),
 	"launches": true, "hitstop": 0.1, "shake": 4.0,
 })
 var _seal := EnemyMove.make(&"seal", {
-	"anim": &"overcharge", "windup": 1.0, "active": 0.3, "recovery": 0.4, "cooldown": 0.3, "armour": true,
+	"anim": &"anchor_drop", "windup": 1.0, "active": 0.3, "recovery": 0.4, "cooldown": 0.3, "armour": true,
 })
 
 
@@ -69,7 +69,7 @@ func _think(delta: float) -> void:
 		state = State.CHASE
 		var close := dx <= close_range
 		velocity.x = move_toward(velocity.x, 0.0 if close else walk_speed * facing, 600.0 * delta)
-		_play(&"guard" if close else &"walk")
+		_play(&"idle" if close else &"walk")
 		return
 	var pick := _canisters
 	if dx <= close_range + 8.0:

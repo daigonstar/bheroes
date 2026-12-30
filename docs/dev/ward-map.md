@@ -24,6 +24,7 @@ with it.
 | Grey door | You've been through |
 | Door with an arrow | A way to another ward. Grey while it's shut |
 | Yellow diamond | A side quest. Filled in: go back, it's ready to finish |
+| Pulsing hero-coloured diamond | Waiting or active character quest objective (or the next doorway leading to it); off-screen targets show an edge chevron on the minimap |
 | Pale blue dot | Something you saw and didn't pick up or read |
 | Padlock | Something only another hero can open (see below) |
 | Mast with a light | The relay |

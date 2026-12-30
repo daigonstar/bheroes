@@ -1,0 +1,241 @@
+{
+  "id": "chrono",
+  "output": "assets/enemies/chrono",
+  "cell": [
+    220,
+    116
+  ],
+  "anchor": [
+    110,
+    110
+  ],
+  "height": 74,
+  "colours": 96,
+  "sheets": [
+    {
+      "file": "chrono_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 11,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "guard",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "slash_1_windup",
+            "frames": 3,
+            "fps": 8
+          },
+          {
+            "name": "slash_1",
+            "frames": 4,
+            "fps": 14
+          }
+        ]
+      ]
+    },
+    {
+      "file": "chrono_02.png",
+      "ref": [
+        0,
+        6
+      ],
+      "rows": [
+        [
+          {
+            "name": "slash_2_windup",
+            "frames": 3,
+            "fps": 8
+          },
+          {
+            "name": "slash_2",
+            "frames": 4,
+            "fps": 13
+          }
+        ],
+        [
+          {
+            "name": "surge_windup",
+            "frames": 3,
+            "fps": 8
+          },
+          {
+            "name": "surge",
+            "frames": 5,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "drop_windup",
+            "frames": 3,
+            "fps": 8
+          },
+          {
+            "name": "drop",
+            "frames": 5,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "chrono_03_time.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "cast_windup",
+            "frames": 3,
+            "fps": 8
+          },
+          {
+            "name": "cast",
+            "frames": 4,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "rewind_windup",
+            "frames": 3,
+            "fps": 9
+          },
+          {
+            "name": "rewind",
+            "frames": 5,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "rift_windup",
+            "frames": 4,
+            "fps": 6
+          },
+          {
+            "name": "rift",
+            "frames": 5,
+            "fps": 10
+          }
+        ],
+        [
+          {
+            "name": "fracture_windup",
+            "frames": 4,
+            "fps": 6
+          },
+          {
+            "name": "fracture",
+            "frames": 5,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "chrono_04_reactions.png",
+      "ref": [
+        0,
+        3
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 4,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 4,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 8,
+            "fps": 10
+          }
+        ]
+      ]
+    },
+    {
+      "file": "chrono_05_scene.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "stand",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "salute",
+            "frames": 6,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "turn_away",
+            "frames": 8,
+            "fps": 8
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

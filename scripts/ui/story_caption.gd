@@ -50,7 +50,7 @@ const COLORS := {
 	"NAO": Color(0.5, 0.9, 0.82), "ITSUKI": Color(0.86, 0.6, 0.66), "MOTHER": Color(0.8, 0.74, 0.86), "SHEPHERD": Color(0.62, 0.86, 1.0),
 	"TAM": Color(1.0, 0.76, 0.3), "LIO": Color(0.95, 0.5, 0.45), "TAILOR": Color(0.95, 0.84, 0.6), "SUZU": Color(0.66, 0.78, 1.0),
 	"EDDA": Color(0.98, 0.84, 0.66), "TEN": Color(1.0, 0.45, 0.5), "NINE": Color(0.6, 0.92, 1.0), "LIFT": Color(0.8, 0.88, 0.96), "SCHOOL": Color(0.8, 0.88, 0.96),
-	"CHRONO": Color(0.2, 0.83, 0.6), "MRS. OYAMA": Color(0.95, 0.7, 0.55), "TOMOE": Color(0.55, 0.85, 1.0), "MR. HANE": Color(0.95, 0.84, 0.6),
+	"CHRONO": Color(0.2, 0.83, 0.6), "VOICE": Color(0.2, 0.83, 0.6), "MRS. OYAMA": Color(0.95, 0.7, 0.55), "TOMOE": Color(0.55, 0.85, 1.0), "MR. HANE": Color(0.95, 0.84, 0.6),
 	"VOLUNTEER": Color(0.92, 0.95, 1.0), "NEIGHBOUR": Color(0.85, 0.75, 0.7),
 }
 ## Faces are cut from these sheets when there is no drawn portrait. A finished
@@ -58,8 +58,8 @@ const COLORS := {
 const SHEETS := {
 	"RENJI": "heroes/renji", "SAKURA": "heroes/sakura", "KURO": "heroes/kuro", "VOLT": "heroes/volt", "IGNIS": "heroes/ignis",
 	"ASTRELLA": "heroes/astrella", "LANTERN": "npcs/lantern", "TAKEDA": "npcs/takeda", "SUBARU": "npcs/subaru",
-	"CHRONO": "enemies/chrono", "MRS. OYAMA": "npcs/metro_marn", "TOMOE": "npcs/centre_crowd_01", "MR. HANE": "npcs/old_regular",
-	"VOLUNTEER": "npcs/centre_crowd_08", "NEIGHBOUR": "npcs/metro_folk_2",
+	"CHRONO": "enemies/chrono", "MRS. OYAMA": "npcs/metro_marn", "TOMOE": "npcs/ward3_kenji", "MR. HANE": "npcs/ward3_sato",
+	"VOLUNTEER": "npcs/ward3_volunteer", "NEIGHBOUR": "npcs/ward3_taro",
 	"SHOPPER": "npcs/centre_crowd_01", "OFFICE WORKER": "npcs/centre_crowd_02",
 	"NAO": "npcs/gate_nao", "SHEPHERD": "enemies/loader_mech", "TAM": "npcs/tam", "LIO": "npcs/lio", "TAILOR": "enemies/tailor", "SUZU": "npcs/suzu", "EDDA": "npcs/edda", "TEN": "enemies/ten", "NINE": "heroes/volt", "CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
 	"TROOPER": "enemies/trooper", "SERGEANT": "enemies/escort_sergeant", "CAPTAIN": "enemies/relay_captain", "SAMURAI": "enemies/red_samurai",
