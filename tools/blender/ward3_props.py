@@ -175,20 +175,6 @@ def street_clock(b, x, y, z, face_z, r=0.46):
     turned(b, x, y + r * 0.55, face_z + r * 1.05, [(0, r * 0.3, 0.9, 0.5), (r * 0.18, r * 0.12, 0.6, 0.3), (r * 0.3, r * 0.16, 0.6, 0.3), (r * 0.75, 0, 0.5, 0.1)], "clock_post", 8)
 
 
-def lamp_post(b, x, z, y, light):
-    """A street lamp: a turned iron post, an arm, and a hooded light."""
-    turned(b, x, y, z, [(0, 0.17, 1.0, 0.95), (0.1, 0.17, 0.94, 0.95), (0.16, 0.12, 0.9, 0.7), (0.55, 0.09, 0.68, 0.5), (0.62, 0.11, 0.62, 0.6), (0.7, 0.055, 0.55, 0.3), (3.3, 0.045, 0.1, 0.3)], "clock_post", 8)
-    b.box(x - 0.46, x + 0.46, y - 0.2, y + 0.12, z + 3.34, z + 3.42, STEEL_DK, "tex_metal")
-    for s in (-1, 1):  # two lit glasses under the hood
-        b.taper(x + s * 0.2, y - 0.05, z + 3.12, z + 3.3, 0.07, 0.07, 0.13, 0.11, tuple(c + (1 - c) * 0.3 for c in hexcol(light)), "neon")
-    b.hull([(x - 0.42, y - 0.18, z + 3.42), (x + 0.42, y - 0.18, z + 3.42), (x + 0.42, y + 0.1, z + 3.42), (x - 0.42, y + 0.1, z + 3.42),
-            (x - 0.2, y - 0.1, z + 3.54), (x + 0.2, y - 0.1, z + 3.54), (x + 0.2, y + 0.04, z + 3.54), (x - 0.2, y + 0.04, z + 3.54)], STEEL_DK, "tex_metal")
-    b.box(x - 0.38, x + 0.38, y - 0.17, y + 0.06, z + 3.28, z + 3.34, hexcol(light), "neon")
-    for s in (-1, 1):
-        rod(b, x + s * 0.05, z + 3.05, x + s * 0.3, z + 3.32, y - 0.02, 0.03, STEEL_DK)
-    b.lamp(x, -0.3, z + 2.6, light, 6.0, 0.95)
-
-
 def bench(b, x, y, z=0.0, w=2.0):
     seat = ("wood", "table_wood")
     for k in range(3):

@@ -15,7 +15,7 @@ Every prop in the wards is a solid 3D model. The people, the heroes and the enem
 | Everything without a sheet yet: the old painting wrapped round a solid shape | `tools/blender/solid_props.py` |
 | Cinder Ward's neon signs, as whole Japanese words | `tools/make_street_signs.py` |
 | What you see through lit windows, and small lanterns, bottles and goods | `tools/make_window_panes.py` |
-| Street lamps (`bell_lamp`, `globe_lamp`) and wall lamps (`bulkhead_lamp`) | `tools/blender/build_cinder_ward.py` |
+| Street lamps (`blade_lamp` in the city centre, `ward_lamp` in Ward-3, `yard_lamp` at Dock 19) and wall lamps (`bulkhead_lamp`) | `tools/blender/build_cinder_ward.py` |
 | Bunker props | `tools/blender/build_hub_props.py`, loaded by `scripts/world/hub/hub_prop.gd` |
 | Gates, lasers, switches, falling rubble | `scripts/world/stage_model.gd` |
 

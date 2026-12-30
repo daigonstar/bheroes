@@ -192,7 +192,9 @@ def clock_tower(b, x, z_face, ground_z=0.0, y=0.3, r=0.46, dead=True):
 
 
 def lamp_post(b, x, z=0.0, y=1.5, col=LAMP):
-    props.lamp_post(b, x, z, y, col)
+    n = b.__dict__["street_lamps"] = b.__dict__.get("street_lamps", 0) + 1
+    cw.ward_lamp(b, x, z, y, hexcol(col), side=1 if n % 2 else -1)
+    b.lamp(x, -0.3, z + 2.6, col, 6.0, 0.95)
 
 
 def relay_mast(b, x, z, y=1.4):
