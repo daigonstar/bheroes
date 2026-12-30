@@ -55,7 +55,7 @@ more = Array[PackedStringArray]([PackedStringArray("Lantern: A few people from t
 [sub_resource type="Resource" id="ward3"]
 script = ExtResource("2")
 after = &"ward3"
-first = PackedStringArray("Lantern: The relay's quiet, and the vans have gone home empty. That's forty people a night who won't be taken. Please count that before you count anything else.", "Lantern: Chrono sat at that table with us, and I never saw it in him. I've drawn the line through Oda's name. I used the ruler. Dry your socks, Renji.")
+first = PackedStringArray("Lantern: The relay's quiet, and the vans have gone home empty. That's forty people a night who won't be taken. Please count that before you count anything else.", "Lantern: I never gave Chrono a key to this place. I thought he was only impatient. I've drawn the line through Oda's name. I used the ruler. Dry your socks, Renji.")
 lines = PackedStringArray("Lantern: There are three ways on from here. The monorail, the temple, the foundry. I'm still checking who's awake at the other end. Sleep first.")
 more = Array[PackedStringArray]([PackedStringArray("Lantern: Tomoe at the exchange rang at two. Nobody's rung me before. I'd forgotten which button it was."), PackedStringArray("Lantern: I made nine calls to those boxes before anybody picked up. I don't know what I'd have said to a stranger. Hello, probably.")])
 
