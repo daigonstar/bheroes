@@ -51,6 +51,7 @@ after = &"centre_chiyo_gone"
 id = &"chiyo"
 first = PackedStringArray("Ignis: Hey. I heard. I won't stop long.", "Sakura: You can stop long.", "Ignis: ...Okay.", "He sits down next to Sakura and doesn't say anything else. After a while he moves his bowl over beside hers.")
 lines = PackedStringArray("They're just sitting. There's a stool free.")
+quiet = true
 
 [sub_resource type="Resource" id="ward3"]
 script = ExtResource("2")
@@ -58,6 +59,7 @@ after = &"ward3"
 id = &"ward3"
 first = PackedStringArray("Ignis: He KILLED one of yours?! And he made JOKES about it?! 'One slow courier'? Who SAYS that to a person?!", "Sakura: Ignis.", "Ignis: I'm just SAYING! If he turns up here, I'm awake! ...Sakura, have you had any dinner? Shut up! It's a normal question!")
 lines = PackedStringArray("Ignis: Go to the foundry with him, will you? I'd come, but I've got a THING! ...It's a real one, this time.")
+quiet = true
 
 [resource]
 script = ExtResource("1")

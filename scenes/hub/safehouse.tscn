@@ -80,6 +80,7 @@
 [ext_resource type="Script" path="res://scripts/world/hub/hub_scene.gd" id="scene"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_visit.gd" id="visit"]
 [ext_resource type="Resource" path="res://data/hub/ignis_visits.tres" id="talk_ignis"]
+[ext_resource type="Resource" path="res://data/hub/ignis_spoon.tres" id="talk_spoon"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -1148,6 +1149,7 @@ lines = PackedStringArray("@hero 60", "@camera 130 66 1.2", "@walk KURO 200 75",
 script = ExtResource("visit")
 first_scene = NodePath("../Scenes/IgnisDropsIn")
 talks = ExtResource("talk_ignis")
+running_joke = ExtResource("talk_spoon")
 guest = NodePath("../People/Ignis")
 guest_station = NodePath("../Stations/Ignis")
 friend = NodePath("../People/SakuraAtHome")

@@ -550,6 +550,7 @@ func _ignis() -> void:
 	await stand_at(Vector2(965, 0))
 	await _seen(hub.get_node("Scenes/ReturnsNone"))
 	var heard := {}
+	var excuses: Array[String] = []
 	HubVisit.forced = 1
 	for i in 7:
 		hub.queue_free()
@@ -574,7 +575,20 @@ func _ignis() -> void:
 			await press(&"ui_cancel")
 			await frames(15)
 			continue
-		heard[station("Ignis").words()[0]] = true
+		var ignis_at := station("Ignis")
+		heard[ignis_at.words()[0]] = true
+		var again: String = ignis_at.words()[0]
+		if i == 5:
+			check(again.begins_with("They're just sitting"), "no spoon jokes on a sad visit")
+		else:
+			check(again not in excuses, "a new excuse about the spoon each visit: %s" % again)
+			excuses.append(again)
+	var spoon: HubTalks = load("res://data/hub/ignis_spoon.tres")
+	for t in spoon.talks:
+		check(t.keep_news and t.id != &"", "%s waits for its turn" % t.id)
+		for line in t.first:
+			check(StoryCaption.fits(line), "it fits: %s" % line)
+	check(excuses.size() >= 5 and excuses.all(func(line: String) -> bool: return spoon.talks.any(func(t: HubTalk) -> bool: return t.first[0] == line)), "...and they come from his list")
 	check(heard.size() >= 6, "every visit is about something else until they've all been heard (%d)" % heard.size())
 	HubVisit.forced = 0
 	hub.queue_free()

@@ -73,6 +73,11 @@ scene `IgnisDropsIn`. After that he's there on about one visit in three:
 `data/hub/ignis_visits.tres`. Each visit picks one that hasn't been heard, and
 newer chapters come first. To add one, give it an **Id** of its own.
 
+Talk to him again on the same visit and he has a new excuse about Subaru's spoon.
+Those are in `data/hub/ignis_spoon.tres`, told in the order written, one a visit.
+To add one, copy another, give it its own **Id** and leave **Keep News** ticked.
+A visit whose talk is ticked **Quiet** has no joke in it.
+
 ## Change what something says or does
 
 Click a node under `Stations` and look at the inspector.
