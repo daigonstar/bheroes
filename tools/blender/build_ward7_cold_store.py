@@ -106,7 +106,10 @@ def dress(b, layout):
         roof_piece(b, piece, x, 0.0, y)
     # The drain between the two halves.
     b.box(X(1180), X(1500), BACK - 0.2, BACK, -5.0, 0.0, STEEL, "tex_wall_rust")
-    b.box(X(1180), X(1500), -0.4, BACK, -2.4, -2.2, (0.12, 0.42, 0.52), "neon")
+    b.box(X(1180), X(1500), -0.4, BACK, -2.4, -2.2, (0.3, 0.42, 0.5), "tex_wall_rust")
+    for k in range(9):  # light on the water
+        x = X(1180) + 0.3 + k * 0.86
+        b.box(x, x + 0.5 + k % 3 * 0.16, -0.42, -0.4, -2.27 - k % 2 * 0.07, -2.24 - k % 2 * 0.07, (0.2, 0.5, 0.6), "neon")
     b.lamp(X(1340), 0.0, -1.0, "5ac8ff", 6.0, 1.8)
 
 

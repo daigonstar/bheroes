@@ -55,11 +55,6 @@ with open(os.path.join(cw.ROOT, "assets", "textures", "ward3", "pieces.json")) a
 class Builder(cw.Builder):
     """Nothing in this ward is a plain colour: whatever has no picture of its own is painted metal."""
     paint_light = 1.0  # how much light the painted props take: less in the bright rooms
-    # Godot turns the "." in a lamp's name into "_", so "4.5" metres and 0.9 bright is read
-    # as 4 metres and 5 bright. True writes "4p5" and gives the numbers as they stand here.
-    # The other sets were lit by eye with the misread numbers, so they keep them.
-    exact_lamps = False
-
     def hull(self, corners, col, mat="lit", *args, **kw):
         if mat == "lit":
             mat, col = "tex_metal", tuple(min(c * 1.15, 1.0) for c in col)
@@ -68,14 +63,6 @@ class Builder(cw.Builder):
     def cyl(self, c, r, length, axis, col, segs=8, mat="lit"):
         super().cyl(c, r, length, axis, col, segs, "tex_metal" if mat == "lit" else mat)
 
-    def to_objects(self, *args, **kw):
-        objs = super().to_objects(*args, **kw)
-        if self.exact_lamps:
-            for ob in objs:
-                if ob.name.startswith("lamp_"):
-                    ob.name = ob.name.replace(".", "p")
-        return objs
-
 
 # ---------------------------------------------------------------- pieces of the ward
 
@@ -83,10 +70,10 @@ def glow(col, k=0.8):
     return tuple(c * k for c in hexcol(col))
 
 
-def ground(b, x0, x1, z0, z1, top, side, back, tint=FOOTING, light=MOON):
+def ground(b, x0, x1, z0, z1, top, back, tint=FOOTING, light=MOON):
     """Ground you walk on: a surface running back, a kerb, and the cut-away below."""
     b.box(x0, x1, -0.7, back, z1 - 0.12, z1, tint, "tex_" + top)
-    b.box(x0, x1, -0.66, 3.0, z0, z1 - 0.12, SHADE, "tex_" + side)
+    b.box(x0, x1, -0.66, 3.0, z0, z1 - 0.12, SHADE, "tex_ground_cut")
     b.box(x0, x1, -0.74, -0.66, z1 - 0.18, z1, tint, "tex_pale_stone")
     x = x0 + 2.5
     while x < x1:
@@ -135,7 +122,7 @@ def relief_van(b, x0, x1, z, y0=-0.55, y1=1.7, lit=True):
     b.box(x0 - 0.03, x1 - 0.2, y0 - 0.04, y1 + 0.04, z - 0.08, z, GRATE, "tex_plat_grate")
     b.hull([(cab, y0, 0.42), (x1, y0, 0.42), (x1, y1, 0.42), (cab, y1, 0.42),
             (cab, y0, z - 0.08), (x1 - 0.5, y0, z - 0.08), (x1 - 0.5, y1, z - 0.08), (cab, y1, z - 0.08)], CLINIC, "tex_van_white")
-    b.box(cab + 0.1, cab + 0.72, y0 - 0.03, y0, 1.3, 1.95, C["glass_dk"], "tex_metal")
+    b.box(cab + 0.1, cab + 0.72, y0 - 0.03, y0, 1.3, 1.95, (0.3, 0.36, 0.42), "neon", pane="pane_glass")
     b.box(x0, x1, y0 - 0.02, y0, 0.86, 1.0, glow(CLINIC_BLUE, 0.7), "neon")
     b.box(x0, x1 - 0.05, y0 + 0.05, y1 - 0.05, 0.28, 0.42, C["steel_dk"], "tex_metal")
     for wx in (x0 + 0.95, x1 - 0.95):
@@ -146,7 +133,7 @@ def relief_van(b, x0, x1, z, y0=-0.55, y1=1.7, lit=True):
     mx = (x0 + cab) / 2 - 0.9
     b.box(mx - 0.30, mx + 0.30, y0 - 0.03, y0, 1.48, 1.64, (0.44, 0.12, 0.12), "tex_van_white")
     b.box(mx - 0.08, mx + 0.08, y0 - 0.03, y0, 1.26, 1.86, (0.44, 0.12, 0.12), "tex_van_white")
-    b.box(mx + 1.0, mx + 2.4, y0 - 0.03, y0, 1.2, 1.95, glow(LAMP, 0.24 if lit else 0.08), "neon")
+    b.box(mx + 1.0, mx + 2.4, y0 - 0.03, y0, 1.2, 1.95, glow(LAMP, 0.5 if lit else 0.12), "neon", pane="pane_shop_1")
     if lit:
         b.lamp((x0 + x1) / 2, y0 - 1.5, 1.6, CLINIC_BLUE, 6.0, 0.9)
 
@@ -158,7 +145,7 @@ def city_bus(b, x0, x1, z):
     b.box(x0, x1, y0, y1, 2.2, z - 0.06, paint, "tex_bus_side")
     b.box(x0 - 0.03, x1 + 0.03, y0 - 0.04, y1 + 0.04, z - 0.08, z, GRATE, "tex_plat_grate")
     b.box(x0, x1, y0 - 0.02, y0, 0.98, 1.1, (0.62, 0.26, 0.24), "tex_bus_side")
-    b.box(x0 + 0.1, x1 - 0.1, y0 + 1.4, y0 + 1.5, 1.22, 2.2, glow(LAMP, 0.42), "neon")
+    b.box(x0 + 0.1, x1 - 0.1, y0 + 1.4, y0 + 1.5, 1.22, 2.2, glow(LAMP, 0.5), "neon", pane="pane_bus")
     n = 7
     for k in range(n + 1):
         px = x0 + k * (x1 - x0 - 0.12) / n
@@ -166,7 +153,7 @@ def city_bus(b, x0, x1, z):
         if k in (1, 2, 4, 5):  # seat backs against the light
             b.box(px + 0.4, px + 0.8, y0 + 0.5, y0 + 0.9, 1.22, 1.62, (0.24, 0.16, 0.2), "tex_metal")
     dx = x1 - 2.1
-    b.box(dx, dx + 1.0, y0 - 0.03, y0, 0.4, 2.2, glow(LAMP, 0.6), "neon")
+    b.box(dx, dx + 1.0, y0 - 0.03, y0, 0.4, 2.2, glow(LAMP, 0.7), "neon", pane="pane_door")
     for px in (dx - 0.1, dx + 1.0):
         b.box(px, px + 0.1, y0 - 0.12, y0, 0.4, 2.2, C["steel_dk"], "tex_metal")
     for wx in (x0 + 1.4, x1 - 2.9):
@@ -262,14 +249,17 @@ def solid(b, s, n):
     if k == "wall":
         b.box(x0, x1, -0.55, 9.0, z0, z1, DUSK, "tex_quarantine_wall" if x0 < 0 else "tex_brick_wet")
     elif k == "street":
-        ground(b, x0, x1, z0, z1, "road_wet", "brick_wet", FY + 0.2)
+        ground(b, x0, x1, z0, z1, "road_wet", FY + 0.2)
         b.box(x0, x1, 1.5, 1.7, z1, z1 + 0.14, BRIGHT, "tex_kerb")
         b.box(x0, x1, 1.7, FY + 0.2, z1, z1 + 0.12, FOOTING, "tex_light_paving")
     elif k in ("barricade", "barrier"):
         # Concrete hazard barrier with 32-bit painted texture and blinking beacon.
         b.box(x0, x1, -0.4, 0.5, z0, z1 - 0.06, CLINIC if k == "barrier" else BRIGHT, "tex_barrier_concrete")
         b.box(x0 - 0.04, x1 + 0.04, -0.46, 0.55, z1 - 0.06, z1, GRATE, "tex_plat_grate")
-        b.cyl(((x0 + x1) / 2, 0.3, z1 + 0.12), 0.12, 0.24, "z", glow(CLINIC_BLUE if k == "barrier" else SODIUM, 1.0), 8, "neon")
+        cx, c = (x0 + x1) / 2, glow(CLINIC_BLUE if k == "barrier" else SODIUM, 0.8)
+        b.box(cx - 0.15, cx + 0.15, 0.16, 0.44, z1, z1 + 0.05, C["steel_dk"], "tex_metal")  # a warning beacon
+        b.taper(cx, 0.3, z1 + 0.05, z1 + 0.15, 0.1, 0.1, 0.09, 0.09, tuple(v * 0.7 for v in c), "neon")
+        b.taper(cx, 0.3, z1 + 0.15, z1 + 0.22, 0.09, 0.09, 0.04, 0.04, c, "neon")
         b.lamp((x0 + x1) / 2, -0.9, z1 + 0.5, CLINIC_BLUE if k == "barrier" else SODIUM, 3.6, 0.9)
     elif k == "crate":
         props.wood_crate(b, x0, x1, z0, z1)
@@ -292,7 +282,7 @@ def solid(b, s, n):
     elif k == "bus_roof":
         city_bus(b, x0, x1, z1)
     elif k == "plaza":
-        ground(b, x0, x1, z0, z1, "light_paving", "concrete", 9.0, light=CLINIC_BLUE)
+        ground(b, x0, x1, z0, z1, "light_paving", 9.0, light=CLINIC_BLUE)
     elif k == "gantry":
         ledge(b, x0, x1, z1, CLINIC_BLUE if x0 < 200 else EMERALD, 1.4, 0.0)
     elif k in ("slab", "slab_high"):
@@ -329,9 +319,9 @@ def solid(b, s, n):
         b.box(x0, x1, -0.7, 7.0, z0, z1, FOOTING, "tex_pale_stone")
         b.box(x0, x1, -0.74, -0.7, z1 - 0.14, z1 - 0.06, glow(EMERALD), "neon")
     elif k == "square":
-        ground(b, x0, x1, z0, z1, "light_paving", "concrete", 8.0, light=EMERALD)
+        ground(b, x0, x1, z0, z1, "light_paving", 8.0, light=EMERALD)
     elif k == "relay_yard":
-        ground(b, x0, x1, z0, z1, "concrete", "brick", 8.0)
+        ground(b, x0, x1, z0, z1, "concrete", 8.0)
     else:
         raise SystemExit(f"no look for a '{k}' block ({s['id']})")
 
@@ -402,7 +392,7 @@ def dress_intake(b, layout):
         b.lamp(x, y - 2.0, 4.0, CLINIC_BLUE, 9.0, 0.7)
         for z in (3.6, 6.4):  # wards with their lights left on
             for k in range(3):
-                b.box(x + 1.5 + k * 1.8, x + 2.6 + k * 1.8, y - 0.04, y, z, z + 1.7, glow(CLINIC_BLUE, (0.28, 0.08, 0.18)[(i + k + int(z)) % 3]), "neon")
+                b.box(x + 1.5 + k * 1.8, x + 2.6 + k * 1.8, y - 0.04, y, z, z + 1.7, glow(CLINIC_BLUE, (0.5, 0.12, 0.3)[(i + k + int(z)) % 3]), "neon")
     # The vans, backed up in a row with their kitchens open, and the queue barriers between them.
     for v in (4040, 4420, 5000, 5290):
         relief_van(b, X(v) - 3.0, X(v) + 3.0, 2.6, 2.6, 5.0)
@@ -415,7 +405,6 @@ def dress_intake(b, layout):
     for x in (96.2, 111.0, 123.6):
         props.crates(b, x, 2.5, turn=0.06 + 0.05 * (int(x) % 3))
     props.sign(b, "sign_intake", 106.0, 5.0, y - 0.8, CLINIC_BLUE, 8.0, 0.9)
-    props.sign(b, "sign_intake", 119.6, 5.0, y - 0.8, CLINIC_BLUE, 9.0, 0.9)
     for x in (99.4, 113.8, 126.0):
         props.cradle(b, x, 5.3)
         lamp_post(b, x + 1.6, 0.0, 1.5, CLINIC_BLUE)
@@ -425,7 +414,7 @@ def dress_intake(b, layout):
     b.box(x - 3.8, x + 2.6, 3.4, 8.9, 6.4, 6.7, BRIGHT, "tex_pale_stone")
     props.door(b, x, 3.5, 0.0, "door_wood", LAMP)
     for k in (-2.6, 1.4):
-        b.box(x + k - 0.5, x + k + 0.5, 3.52, 3.6, 3.6, 5.2, glow(LAMP, 0.4), "neon")
+        b.box(x + k - 0.5, x + k + 0.5, 3.52, 3.6, 3.6, 5.2, glow(LAMP, 0.55), "neon")
     walk = next(d for d in layout["doors"] if d["id"] == "walkway_door")
     x = X(walk["x"])
     street_house(b, x - 1.9, x + 3.4, 9.5, 1, y=3.6)
@@ -541,8 +530,8 @@ def dress_square(b, layout):
         b.box(x - 0.6, x + 0.6, y - 1.25, y - 0.15, z + 8.4, z + 8.9, (0.52, 0.56, 0.60), "tex_concrete")
         b.box(x - 0.6, x + 0.6, y - 1.25, y - 0.15, z, z + 0.4, (0.52, 0.56, 0.60), "tex_concrete")
         if i < 8 and i != 4:
-            b.box(x + 1.1, x + 2.7, y - 0.05, y, z + 1.6, z + 4.4, glow(EMERALD, 0.34 + 0.12 * (i % 3)), "neon")
-            b.box(x + 1.1, x + 2.7, y - 0.05, y, z + 5.4, z + 7.6, glow(PALE_GREEN, 0.26 + 0.1 * (i % 2)), "neon")
+            b.box(x + 1.1, x + 2.7, y - 0.05, y, z + 1.6, z + 4.4, glow(PALE_GREEN, 0.3 + 0.14 * (i % 3)), "neon")
+            b.box(x + 1.1, x + 2.7, y - 0.05, y, z + 5.4, z + 7.6, glow(PALE_GREEN, 0.22 + 0.12 * (i % 2)), "neon")
         if i % 2 == 0:
             b.lamp(x, y - 3.0, z + 3.4, EMERALD, 9.0, 1.8)
         else:  # a paler wash low on the wall, so two dark coats stand out against it
@@ -612,9 +601,9 @@ def room_solid(b, s, look):
         if k == "ceiling":
             b.box(x0, x1, -0.66, -0.6, z0, z0 + 0.16, STEEL, "tex_metal")
     elif k.endswith("_floor"):
-        ground(b, x0, x1, z0, z1, top, "brick" if side == "brick" else "concrete", back, light=light)
+        ground(b, x0, x1, z0, z1, top, back, light=light)
     elif k == "playground_scar":
-        ground(b, x0, x1, z0, z1, "road_scar", "brick_wet", 9.0, light=EMERALD)
+        ground(b, x0, x1, z0, z1, "road_scar", 9.0, light=EMERALD)
     elif k == "scar_debris":
         # Floating Scar chunk you jump on to climb from the scarred playground to the school roof.
         chunk(b, (x0 + x1) / 2, 0.25, z1, x1 - x0, 1.8, 0.9, seed=int(x0))
@@ -808,7 +797,6 @@ def thirty_chairs(b, x):
 def build_school(layout):
     b, far = Builder("school"), cw.Builder("far")
     b.paint_light = 0.95
-    b.exact_lamps = True
     look = ("school_floor", "school_wall", (0.5, 0.5, 0.46), LAMP, 4.6)
     roof_z = Z(-262)  # 6.55 m: indoor corridor ceiling and walkable rooftop
     for s in layout["solids"]:

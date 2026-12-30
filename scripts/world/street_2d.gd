@@ -13,6 +13,10 @@ const TILES := "res://assets/tiles/cinder_ward/"
 const PPM := 40.0
 ## Only lamps this close to the play plane (metres) light the 2D layer.
 const LAMP_DEPTH := 2.0
+const CONE_SIZE := Vector2i(112, 130)
+const STREAK_SIZE := Vector2i(72, 120)
+## Styles with a wet road in front of the kerb, for the lights to shine on.
+const WET: Array[String] = ["street", "residential", "yard"]
 
 @export var x_start := -64.0
 @export var x_end := 1500.0
@@ -20,6 +24,8 @@ const LAMP_DEPTH := 2.0
 @export var style := "street"
 ## Floor height of the zone (game pixels); foreground pieces sit around it.
 @export var ground := 0.0
+## Lights shine on the road in front of the kerb, when the style has one (WET).
+@export var wet_road := true
 
 const STYLES := {
 	"street": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "debris", "fence_chain", "crates"]},
@@ -35,6 +41,8 @@ const STYLES := {
 var lamps: Array = []
 
 var _light_tex: Texture2D
+static var _cone: Texture2D
+static var _streak: Texture2D
 var _glow_mat := CanvasItemMaterial.new()
 
 
@@ -66,16 +74,62 @@ func _build_lights() -> void:
 		add_child(light)
 		if l.light_color.is_equal_approx(Color.html("ffc46b")):  # street lamp: add its cone
 			_add_cone(at + Vector2(0, -14))
+		if wet_road and style in WET and at.y > ground - 260.0 and at.y < ground:
+			_add_reflection(at.x, l.light_color, l.light_energy * 0.3)
 
 
+## Lamplight falling through the rain: brightest in the middle and gone at the edges.
 func _add_cone(head: Vector2) -> void:
-	var cone := Polygon2D.new()
-	cone.polygon = PackedVector2Array([head + Vector2(-8, 0), head + Vector2(8, 0), head + Vector2(46, 126), head + Vector2(-46, 126)])
-	var c := Color(1, 0.8, 0.5)
-	cone.vertex_colors = PackedColorArray([Color(c, 0.2), Color(c, 0.2), Color(c, 0), Color(c, 0)])
+	var cone := Sprite2D.new()
+	cone.texture = _cone_texture()
+	cone.position = head + Vector2(0, CONE_SIZE.y / 2.0)
+	cone.modulate = Color(1, 0.8, 0.5, 0.26)
 	cone.material = _glow_mat
 	cone.z_index = 2
 	add_child(cone)
+
+
+static func _cone_texture() -> Texture2D:
+	if _cone == null:
+		var img := Image.create(CONE_SIZE.x, CONE_SIZE.y, false, Image.FORMAT_RGBA8)
+		for y in CONE_SIZE.y:
+			var down := (y + 0.5) / CONE_SIZE.y
+			var half := lerpf(9.0, CONE_SIZE.x * 0.5, down)
+			for x in CONE_SIZE.x:
+				var side := absf(x + 0.5 - CONE_SIZE.x * 0.5) / half
+				img.set_pixel(x, y, Color(1, 1, 1, pow(maxf(1.0 - side, 0.0), 0.8) * pow(1.0 - down, 1.3) * smoothstep(0.0, 0.05, down)))
+		_cone = ImageTexture.create_from_image(img)
+	return _cone
+
+
+## A light on a wet road: a broken streak of its colour under the kerb.
+func _add_reflection(x: float, colour: Color, strength: float) -> void:
+	var streak := Sprite2D.new()
+	streak.texture = _streak_texture()
+	streak.position = Vector2(x, ground + 24.0 + STREAK_SIZE.y / 2.0)
+	streak.modulate = Color(colour, clampf(strength, 0.0, 1.0))
+	streak.material = _glow_mat
+	streak.z_index = -1
+	add_child(streak)
+
+
+static func _streak_texture() -> Texture2D:
+	if _streak == null:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 7
+		var img := Image.create(STREAK_SIZE.x, STREAK_SIZE.y, false, Image.FORMAT_RGBA8)
+		for y in range(0, STREAK_SIZE.y, 2):  # ripples two pixels tall, wider as they come closer
+			var down := float(y) / STREAK_SIZE.y
+			var half := lerpf(7.0, STREAK_SIZE.x * 0.42, down) * rng.randf_range(0.45, 1.0)
+			var mid := STREAK_SIZE.x * 0.5 + rng.randf_range(-5.0, 5.0) * (0.4 + down)
+			var a := rng.randf_range(0.35, 1.0) * pow(1.0 - down, 1.2)
+			for x in STREAK_SIZE.x:
+				var side := absf(x + 0.5 - mid) / half
+				var c := Color(1, 1, 1, a * maxf(1.0 - side * side, 0.0))
+				img.set_pixel(x, y, c)
+				img.set_pixel(x, y + 1, c)
+		_streak = ImageTexture.create_from_image(img)
+	return _streak
 
 
 # ------------------------------------------------------------------ foreground

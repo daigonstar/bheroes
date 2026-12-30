@@ -24,6 +24,9 @@ STEEL = C["steel_dk"]
 WATER = "2a6a86"
 
 
+BRASS = (0.5, 0.4, 0.24)
+
+
 def box_of(s):
     return X(s["x"]), X(s["x"] + s["w"]), Z(s["y"] + s["h"]), Z(s["y"])
 
@@ -166,7 +169,7 @@ def interchange(b, layout):
     place(b, "crates", 60.6, low, 2.4, col=CARD)
     place(b, "missing_posters", 40.4, 0.5, back - 0.14, col=(0.42, 0.42, 0.48))
     b.box(42.4, 43.6, back - 0.3, back - 0.14, 2.6, 3.8, CLEAN, "tex_pale_stone")  # the stuck clock
-    b.box(42.55, 43.45, back - 0.34, back - 0.3, 2.75, 3.65, (0.7, 0.68, 0.6), "neon")
+    b.box(42.55, 43.45, back - 0.34, back - 0.3, 2.75, 3.65, (0.7, 0.68, 0.6), "neon", pane="")
     b.box(42.98, 43.02, back - 0.38, back - 0.34, 3.2, 3.58, (0.02, 0.02, 0.04), "neon")
     b.box(43.0, 43.3, back - 0.38, back - 0.34, 3.18, 3.22, (0.02, 0.02, 0.04), "neon")
     doors(b, dict(doors=[d for d in layout["doors"] if d["id"] != "market_stairs"]), "door_service", back - 0.12, 3000.0, WHITE)
@@ -274,8 +277,7 @@ def night_market(b, layout):
             b.box(x - 1.7 + k * 0.425, x - 1.275 + k * 0.425, 1.2, 2.5, 2.66, 2.74, cloth if k % 2 else (0.68, 0.64, 0.6))
             b.box(x - 1.7 + k * 0.425, x - 1.275 + k * 0.425, 1.16, 1.2, 2.42, 2.74, cloth if k % 2 else (0.68, 0.64, 0.6))
         for k in range(5):
-            h = 0.12 + (k * 7 % 3) * 0.08
-            b.box(x - 1.2 + k * 0.5, x - 0.9 + k * 0.5, 1.6, 1.9, 1.02, 1.02 + h, hexcol((GOLD, CYAN, PINK, WHITE)[(i + k) % 4]), "neon")
+            b.quad(x - 1.28 + k * 0.52, x - 0.82 + k * 0.52, 1.02, 1.42, 1.6, "pane_goods_%d" % (1 + (i + k * 2) % 3), "cut", tuple(0.5 + v * 0.5 for v in hexcol((GOLD, CYAN, PINK, WHITE)[(i + k) % 4])))
         b.lamp(x, 0.6, 2.0, glow, 5.0, 1.3)
         b.lamp(x, 2.4, 3.4, glow, 4.5, 0.6)
     # Paper lanterns on strings, all the way along.
@@ -285,7 +287,7 @@ def night_market(b, layout):
         while x < right - 1.0:
             if row or not 21.8 < x < 43.8:
                 c = (WARM, PINK, GOLD)[n % 3]
-                b.box(x - 0.2, x + 0.2, 0.9, 1.3, z - 0.5, z, tuple(v * 0.9 for v in hexcol(c)), "neon")
+                cw.paper_lantern(b, x, 1.1, z, tuple(v * 0.9 for v in hexcol(c)), 0.23, 0.56)
                 b.box(x - 0.02, x + 0.02, 1.08, 1.12, z, z + 0.4, STEEL)
                 if n % 2 == 0:
                     b.lamp(x, 0.0, z - 1.0, c, 5.5, 0.9)
@@ -356,18 +358,17 @@ def hidden_rooms(b, layout):
         b.lamp(x, -0.2, 3.6, c, 6.5, 1.2)
     # The flat: dust sheets, one lamp, and the crossing in the window.
     f = 30.0
-    b.box(f + 8.2, f + 13.6, 4.3, 4.4, 1.3, 5.6, (0.09, 0.1, 0.24), "neon")
-    for k in range(30):
-        x, z = f + 8.4 + (k * 1.7) % 5.0, 1.4 + (k * 0.93) % 3.9
-        b.box(x, x + 0.16, 4.27, 4.3, z, z + 0.22, hexcol((WARM, CYAN, PINK, WHITE)[k % 4]), "neon")
+    for k in range(2):
+        b.box(f + 8.2 + k * 2.7, f + 10.9 + k * 2.7, 4.3, 4.4, 1.3, 5.6, (0.8, 0.8, 0.8), "neon", pane="pane_city")
     for x in (f + 8.1, f + 10.85, f + 13.6):
-        b.box(x, x + 0.12, 4.16, 4.3, 1.2, 5.7, CLEAN, "tex_pale_stone")
-    b.box(f + 8.0, f + 13.8, 4.0, 4.3, 1.14, 1.3, CLEAN, "tex_marble")
+        b.box(x, x + 0.12, 4.16, 4.3, 1.2, 5.7, BRASS, "tex_metal")
+    b.box(f + 8.0, f + 13.8, 4.0, 4.3, 1.14, 1.3, SHADE, "tex_marble")
     for x0, x1, h in ((f + 4.6, f + 7.2, 1.1), (f + 14.4, f + 16.8, 0.9)):
         b.box(x0, x1, 2.2, 3.4, 0.0, h, SHADE, "tex_pale_stone")
         b.box(x0 + 0.2, x1 - 0.2, 3.0, 3.5, h, h + 0.6, SHADE, "tex_pale_stone")
     b.box(f + 17.4, f + 17.5, 2.4, 2.5, 0.0, 1.9, STEEL)
-    b.box(f + 17.1, f + 17.8, 2.1, 2.8, 1.9, 2.4, hexcol(WARM), "neon")
+    b.taper(f + 17.45, 2.45, 1.85, 2.4, 0.42, 0.36, 0.22, 0.2, tuple(v * 0.8 for v in hexcol(WARM)), "neon")
+    b.box(f + 17.2, f + 17.7, 2.2, 2.7, 0.0, 0.06, STEEL)
     b.lamp(f + 17.4, 1.2, 2.4, WARM, 7.0, 1.4)
     b.lamp(f + 10.8, 2.0, 3.6, PINK, 7.0, 1.2)
     b.lamp(f + 4.0, 0.0, 3.4, BLUE, 6.5, 0.9)
@@ -377,8 +378,7 @@ def hidden_rooms(b, layout):
         x, z = w + 5.6 + (i % 9) * 1.42, 2.0 + (i // 9) * 1.25
         c = {4: (0.9, 0.42, 0.24), 13: (0.62, 0.62, 0.68)}.get(i, tuple(v * (0.25 + 0.1 * (i * 7 % 5)) for v in hexcol((BLUE, CYAN, VIOLET)[i % 3])))
         b.box(x, x + 1.3, 4.24, 4.4, z, z + 1.12, SHADE, "tex_metal")
-        b.box(x + 0.08, x + 1.22, 4.2, 4.24, z + 0.08, z + 1.04, c, "neon")
-        b.box(x + 0.55, x + 0.75, 4.18, 4.2, z + 0.1, z + 0.6, (0.02, 0.02, 0.05), "neon")
+        b.box(x + 0.08, x + 1.22, 4.2, 4.24, z + 0.08, z + 1.04, tuple(min(1.0, v * 1.4) for v in c), "neon", pane="pane_screen")
     for x in (w + 7.6, w + 9.4):
         b.box(x - 0.35, x + 0.35, 2.0, 2.7, 0.5, 0.62, STEEL, "tex_metal")
         b.box(x - 0.35, x + 0.35, 1.9, 2.0, 0.62, 1.5, STEEL, "tex_metal")

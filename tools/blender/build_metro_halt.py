@@ -60,7 +60,7 @@ def dress(b, layout):
         cw.arch_rib(b, x, 0.0, 3.4, 9.6, BACK, 14)
         if min(abs(x - X(s)) for s in SIGNS) > 4.6:
             b.box(x - 0.04, x + 0.04, 3.6, 3.68, 6.2, top, STEEL, "tex_metal")
-            b.cyl((x, 3.64, 5.9), 0.4, 0.4, "z", tuple(c * 0.8 for c in hexcol(BRASS)), 10, "neon")
+            cw.paper_lantern(b, x, 3.64, 6.2, hexcol(BRASS), 0.34, 0.9)
         b.lamp(x, 2.4, 6.4, BRASS, 9.0, 1.1)
         b.lamp(x, 4.0, 2.6, LAMP, 6.5, 0.7)
         x += 7.2

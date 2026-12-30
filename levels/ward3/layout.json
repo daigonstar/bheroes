@@ -4,8 +4,8 @@
   "bounds": {"left":0,"right":11400,"top":-560,"bottom":250},
   "spawn": [180,0],
   "art_zones": [
-    {"x0":-64,"x1":1800,"style":"street","ground":0},
-    {"x0":1800,"x1":3800,"style":"street","ground":0},
+    {"x0":-64,"x1":1800,"style":"street","ground":0,"wet_road":false},
+    {"x0":1800,"x1":3800,"style":"street","ground":0,"wet_road":false},
     {"x0":3800,"x1":5800,"style":"bare","ground":0},
     {"x0":5800,"x1":7440,"style":"bare","ground":0},
     {"x0":7440,"x1":9400,"style":"tunnel","ground":0},

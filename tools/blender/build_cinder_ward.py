@@ -140,6 +140,22 @@ def wall_texture(col):
     return "lit"
 
 
+def window_pane(x0, x1, deep, z0, z1, col):
+    """Which picture suits a lit window this size, or None if it is only a lamp or a strip of light."""
+    w, h = x1 - x0, z1 - z0
+    if deep > 0.13 or w < 0.6 or h < 0.7 or w > 5.0 or h > 5.5 or max(col) < 0.05:
+        return None
+    pick = int(abs(x0) * 7.3 + abs(z0) * 3.1)
+    if w > h * 1.15:
+        name = "pane_shop_%d" % (1 + pick % 2)
+    elif h > 1.75:
+        name = "pane_hall_%d" % (1 + pick % 3)
+    else:
+        name = "pane_home_%d" % (1 + pick % 4)
+    piece_size(name)
+    return name
+
+
 class Builder:
     """Collects geometry into one bmesh per (chunk, material) and turns them into objects."""
 
@@ -222,10 +238,17 @@ class Builder:
             loop[cl] = (col[0] * ao, col[1] * ao, col[2] * ao, 1.0)
             loop[uv].uv = (u * d, v * d)
 
-    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0):
+    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0, pane=None):
+        """`pane` names the picture behind a lit window (tools/make_window_panes.py). Any flat
+        light as big as a window gets one by itself; pane="" keeps it plain."""
         x0, x1 = min(x0, x1), max(x0, x1)
         y0, y1 = min(y0, y1), max(y0, y1)
         z0, z1 = min(z0, z1), max(z0, z1)
+        if mat == "neon":
+            pane = window_pane(x0, x1, y1 - y0, z0, z1, col) if pane is None else pane
+            if pane:
+                self.quad(x0, x1, z0, z1, y0, pane, "glow", tuple(c * min(1.5, 1.0 / max(col)) for c in col))
+                return
         self.hull([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
                    (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], col, mat, grime, uv_scale=uv_scale)
 
@@ -307,7 +330,8 @@ class Builder:
             ob.parent = parent
             objs.append(ob)
         for i, (x, y, z, h, r, e) in enumerate(self.lamps):
-            em = bpy.data.objects.new(f"lamp_{h}_{r:g}_{e:g}_{i}", None)
+            # Godot turns a "." in a name into "_", so 4.5 is written "4p5".
+            em = bpy.data.objects.new(f"lamp_{h}_{r:g}_{e:g}_{i}".replace(".", "p"), None)
             em.location = (x, y, z)
             em.empty_display_size = 0.3
             bpy.context.scene.collection.objects.link(em)
@@ -363,12 +387,87 @@ def shutter_front(b, x0, x1, y=FY):
     b.box(x0 - 0.1, x1 + 0.1, y - 0.3, y, 3.0, 3.4, C["concrete_dk"])
 
 
-def neon_sign(b, x, z, w, h, col, y=FY, glow=True):
+def rod(b, x0, z0, x1, z1, y, t, col, mat="tex_metal"):
+    """A straight bar between two points, facing the camera."""
+    dx, dz = x1 - x0, z1 - z0
+    n = max((dx * dx + dz * dz) ** 0.5, 0.001)
+    px, pz = -dz / n * t / 2, dx / n * t / 2
+    p = ((x0 - px, z0 - pz), (x1 - px, z1 - pz), (x1 + px, z1 + pz), (x0 + px, z0 + pz))
+    b.hull([(p[0][0], y, p[0][1]), (p[1][0], y, p[1][1]), (p[1][0], y + t, p[1][1]), (p[0][0], y + t, p[0][1]),
+            (p[3][0], y, p[3][1]), (p[2][0], y, p[2][1]), (p[2][0], y + t, p[2][1]), (p[3][0], y + t, p[3][1])], col, mat)
+
+
+def bulkhead_lamp(b, x, y, z, col):
+    """A caged lamp bolted to a wall whose face is at depth y. Only the picture of it: add the light yourself."""
+    dk = C["steel_dk"]
+    b.box(x - 0.24, x + 0.24, y - 0.05, y + 0.02, z - 0.13, z + 0.13, C["steel"], "tex_metal")
+    b.box(x - 0.16, x + 0.16, y - 0.13, y - 0.05, z - 0.07, z + 0.05, tuple(c * 0.75 for c in col), "neon")
+    b.box(x - 0.09, x + 0.09, y - 0.15, y - 0.13, z - 0.04, z + 0.02, tuple(c + (1 - c) * 0.6 for c in col), "neon")
+    for bx in (x - 0.17, x - 0.012, x + 0.146):
+        b.box(bx, bx + 0.024, y - 0.18, y - 0.05, z - 0.09, z + 0.06, dk)
+    b.hull([(x - 0.27, y - 0.24, z + 0.06), (x + 0.27, y - 0.24, z + 0.06), (x + 0.27, y, z + 0.06), (x - 0.27, y, z + 0.06),
+            (x - 0.24, y - 0.1, z + 0.14), (x + 0.24, y - 0.1, z + 0.14), (x + 0.24, y, z + 0.14), (x - 0.24, y, z + 0.14)], C["steel"], "tex_metal")
+
+
+def bell_lamp(b, x, z, y, col, h=3.3, side=1):
+    """A working lamp: an iron post, a swan neck and a bell shade, `h` metres tall."""
+    iron = (0.34, 0.34, 0.4)
+    b.box(x - 0.17, x + 0.17, y - 0.12, y + 0.22, z, z + 0.12, iron, "tex_metal")
+    b.taper(x, y + 0.05, z + 0.12, z + 0.6, 0.1, 0.1, 0.06, 0.06, iron, "tex_metal")
+    b.box(x - 0.045, x + 0.045, y, y + 0.09, z + 0.6, z + h - 0.25, iron, "tex_metal")
+    b.box(x - 0.09, x + 0.09, y - 0.04, y + 0.13, z + 1.0, z + 1.3, C["steel"], "tex_metal")  # fuse box
+    neck = [(0.0, -0.27), (0.05, -0.08), (0.18, 0.04), (0.36, 0.06), (0.5, -0.02), (0.54, -0.14)]
+    for (ax, az), (bx, bz) in zip(neck, neck[1:]):
+        rod(b, x + ax * side, z + h + az, x + bx * side, z + h + bz, y, 0.06, iron)
+    lx, lz = x + 0.54 * side, z + h - 0.42
+    b.taper(lx, y + 0.03, lz + 0.18, lz + 0.3, 0.12, 0.12, 0.05, 0.05, iron, "tex_metal")
+    b.taper(lx, y + 0.03, lz, lz + 0.18, 0.31, 0.26, 0.12, 0.12, C["steel"], "tex_metal")
+    b.taper(lx, y + 0.03, lz - 0.11, lz + 0.01, 0.09, 0.09, 0.15, 0.14, tuple(c + (1 - c) * 0.35 for c in col), "neon")
+    return lx, lz
+
+
+def globe_lamp(b, x, z, y, col, h=3.5):
+    """A smart street lamp for the rich part of town: a slim post and two frosted lights."""
+    iron = (0.36, 0.36, 0.46)
+    b.taper(x, y + 0.05, z, z + 0.16, 0.18, 0.18, 0.13, 0.13, iron, "tex_metal")
+    b.taper(x, y + 0.05, z + 0.16, z + 0.7, 0.09, 0.09, 0.05, 0.05, iron, "tex_metal")
+    b.box(x - 0.04, x + 0.04, y + 0.01, y + 0.09, z + 0.7, z + h, iron, "tex_metal")
+    b.taper(x, y + 0.05, z + h, z + h + 0.16, 0.06, 0.06, 0.015, 0.015, iron, "tex_metal")
+    for s in (-1, 1):
+        for (ax, az), (bx, bz) in (((0.0, -0.4), (0.2, -0.22)), ((0.2, -0.22), (0.42, -0.2))):
+            rod(b, x + ax * s, z + h + az, x + bx * s, z + h + bz, y, 0.045, iron)
+        gx, gz = x + 0.42 * s, z + h - 0.2
+        b.box(gx - 0.09, gx + 0.09, y - 0.05, y + 0.13, gz - 0.02, gz + 0.03, iron, "tex_metal")
+        dim, hot = tuple(c * 0.72 for c in col), tuple(c + (1 - c) * 0.45 for c in col)
+        b.taper(gx, y + 0.04, gz + 0.03, gz + 0.12, 0.08, 0.08, 0.15, 0.14, dim, "neon")
+        b.taper(gx, y + 0.04, gz + 0.12, gz + 0.28, 0.15, 0.14, 0.15, 0.14, hot, "neon")
+        b.taper(gx, y + 0.04, gz + 0.28, gz + 0.37, 0.15, 0.14, 0.07, 0.07, dim, "neon")
+        b.box(gx - 0.05, gx + 0.05, y - 0.01, y + 0.09, gz + 0.37, gz + 0.42, iron, "tex_metal")
+
+
+def paper_lantern(b, x, y, z, col, r=0.2, h=0.5):
+    """A paper lantern hanging from z, `r` metres to each side (picture: tools/make_window_panes.py)."""
+    b.quad(x - r, x + r, z - h, z, y, "pane_lantern", "glow", tuple(c * min(1.4, 1.0 / max(col)) for c in col))
+
+
+def neon_sign(b, x, z, w, h, col, y=FY, glow=True, piece=None):
+    """A lit box sign w wide and h tall. `piece` is the picture on its face, from
+    tools/make_street_signs.py, drawn w by h. Without one it is a plain light."""
     b.box(x - 0.1, x + 0.1, y - 0.6, y, z + h / 2 - 0.1, z + h / 2 + 0.1, C["steel_dk"])
     b.box(x - w / 2, x + w / 2, y - 0.75, y - 0.55, z, z + h, C["black"])
-    b.box(x - w / 2 + 0.08, x + w / 2 - 0.08, y - 0.8, y - 0.74, z + 0.08, z + h - 0.08, C[col], "neon")
+    if piece:
+        b.quad(x - w / 2, x + w / 2, z, z + h, y - 0.77, piece, "glow")
+    else:
+        b.box(x - w / 2 + 0.08, x + w / 2 - 0.08, y - 0.8, y - 0.74, z + 0.08, z + h - 0.08, C[col], "neon")
     if glow:
         b.lamp(x, y - 1.6, z + h / 2, "".join(f"{int(c * 255):02x}" for c in C[col]), 7.0, 1.2)
+
+
+def floodlight_head(b, x, y, z):
+    """Two lamps in a dark housing, on top of a pole."""
+    b.box(x - 0.62, x + 0.62, y - 0.42, y, z - 0.08, z + 0.5, C["steel_dk"], "tex_metal")
+    for dx in (-0.3, 0.3):
+        b.box(x + dx - 0.2, x + dx + 0.2, y - 0.46, y - 0.4, z + 0.04, z + 0.38, tuple(c * 0.8 for c in C["n_white"]), "neon")
 
 
 def street_lamp(b, x, y=1.3):
@@ -947,18 +1046,18 @@ def dress_street(b):
     # glowing neon signs & lanterns across street, market and back-alleys
     for piece, cx, zb, col_hex, sc in (
         ("sign_kanji_orange", 3.3, 3.5, "ff7a2e", 1.0),
-        ("lanterns", 12.5, 3.35, "ff9a50", 1.0),
-        ("sign_neon_red_cyan", 17.0, 3.4, "ff4a58", 1.0),
-        ("sign_vent_pink", 25.6, 3.4, "ff5cb8", 1.0),
+        ("sign_neon_red_cyan", 12.5, 3.45, "ff4a58", 1.0),
+        ("lanterns", 21.0, 3.35, "ff9a50", 1.0),
+        ("sign_vent_pink", 25.6, 3.1, "ff5cb8", 1.0),
         ("neon_frame", 28.6, 3.5, "6fe8ff", 1.0),
-        ("sign_neon_orange", 36.2, 3.5, "ff8a3a", 1.0),
+        ("sign_neon_orange", 36.2, 3.1, "ff8a3a", 1.0),
         ("lanterns", 43.8, 3.35, "ff9a50", 1.0),
         ("sign_cyan_pink", 49.5, 3.6, "3ff0ff", 1.0),
         ("sign_kanji_orange", 60.5, 3.5, "ff7a2e", 1.0),
         ("neon_frame", 67.2, 3.6, "6fe8ff", 1.0),
         ("sign_neon_red_cyan", 75.4, 3.4, "ff4a58", 1.0),
-        ("sign_vent_pink", 90.8, 3.5, "ff5cb8", 1.0),
-        ("sign_neon_orange", 101.0, 3.8, "ff8a3a", 1.0),
+        ("sign_vent_pink", 90.8, 3.1, "ff5cb8", 1.0),
+        ("sign_neon_orange", 101.0, 3.1, "ff8a3a", 1.0),
         ("sign_cyan_pink", 109.5, 3.5, "3ff0ff", 1.0),
     ):
         sign(b, piece, cx, zb, SF - 0.06 if piece != "lanterns" else SF - 0.3, col_hex, scale=sc)
@@ -1000,7 +1099,7 @@ def dress_street(b):
     for x in (4.25, 24.8, 61.5, 91.5):
         street_lamp3d(b, x)
     for x in (34.4, 39.6, 75.0, 107.0):  # their light alone, so the hero stays readable
-        b.lamp(x + 0.55, -0.75, 2.8, "ffc46b", 7.0, 1.0)
+        b.lamp(x + 0.55, -0.75, 2.8, "ffb95e", 7.0, 1.0)  # not the street lamp colour: that draws a cone
     b.lamp(12.5, SF + 0.3, 1.6, "ffb070", 6.0, 2.2)  # noodle shop interior
     for wx, wz in ((4.0, 14.0), (44.0, 15.0), (85.0, 15.0)):
         water_tank(b, wx, wz, 4.0)
@@ -1024,6 +1123,22 @@ def street3d(b, x0, x1, top="tex_paving", back=SF + 0.4):
     b.box(x0, x1, -0.5, back, -0.04, 0.0, C["concrete"], top)
     b.box(x0, x1, -0.5, -0.45, -0.5, 0.0, C["concrete"], "tex_kerb")
     b.box(x0, x1, -9.0, -0.5, -2.0, -0.5, C["sidewalk"], "tex_asphalt")
+    # The road is half the picture, so it gets what a road has: a worn double line, drains
+    # against the kerb, manholes and patched tar.
+    line = tuple(c * 0.55 for c in hexcol("d8a860"))
+    for i in range(int(math.floor(x0 / 3.0)), int(math.ceil(x1 / 3.0))):
+        a, c = max(x0, i * 3.0), min(x1, i * 3.0 + 2.86 - 0.5 * ((i * 7) % 3 == 0))
+        if c - a > 0.2:
+            b.box(a, c, -3.02, -2.92, -0.5, -0.492, line, "tex_asphalt")
+            b.box(a, c, -2.78, -2.68, -0.5, -0.492, line, "tex_asphalt")
+        if i % 4 == 1 and x0 + 1 < i * 3.0 < x1 - 2:
+            for k in range(6):
+                b.box(i * 3.0 + k * 0.16, i * 3.0 + k * 0.16 + 0.08, -0.95, -0.56, -0.5, -0.488, C["black"])
+        if i % 6 == 3 and x0 + 1 < i * 3.0 < x1 - 2:
+            b.cyl((i * 3.0 + 1.0, -1.95, -0.496), 0.42, 0.016, "z", tuple(c * 1.3 for c in C["steel_dk"]), 12, "tex_metal")
+            b.cyl((i * 3.0 + 1.0, -1.95, -0.49), 0.34, 0.016, "z", C["steel_dk"], 12, "tex_plate")
+        if i % 5 == 2 and x0 + 1 < i * 3.0 < x1 - 4:
+            b.box(i * 3.0, i * 3.0 + 2.2, -2.5, -1.3, -0.5, -0.494, tuple(c * 0.6 for c in C["sidewalk"]), "tex_asphalt")
 
 
 def tenement(b, x0, x1, height, col, tex, y=SF, ground=3.0, lit=0.35):
@@ -1062,7 +1177,7 @@ def detailed_windows(b, x0, x1, z0, z1, y, lit_chance):
                 col = C[b.rng.choice(("n_window", "n_window", "n_window_c"))]
                 b.box(l, r, y - 0.01, y + 0.01, z, z + hgt, tuple(c * 0.85 for c in col), "neon")
                 if b.rng.random() < 0.5:  # a blind half down
-                    b.box(l, r, y - 0.02, y - 0.01, z + hgt * 0.5, z + hgt, tuple(c * 0.4 for c in col), "neon")
+                    b.box(l, r, y - 0.02, y - 0.01, z + hgt * 0.5, z + hgt, tuple(c * 0.4 for c in col), "neon", pane="")
             else:
                 b.box(l, r, y - 0.01, y + 0.01, z, z + hgt, C["glass_dk"])
             b.box(cx - 0.03, cx + 0.03, y - 0.05, y - 0.01, z, z + hgt, fc)  # mullion
@@ -1243,9 +1358,9 @@ def dress_yard(b):
     windows(b, 38.6, 76.0, 0.0, 7.0, 14.0, 0.3, ("n_window_c",))
     for fx in (44.0, 58.0, 70.0):  # floodlights
         b.box(fx - 0.1, fx + 0.1, 13.0, 13.2, 0.0, 6.5, C["steel_dk"])
-        b.box(fx - 0.5, fx + 0.5, 12.6, 13.0, 6.3, 6.8, C["n_white"], "neon")
+        floodlight_head(b, fx, 13.0, 6.3)
         b.lamp(fx, 9.0, 5.5, "dbe8ff", 14.0, 1.4)
-    neon_sign(b, 50.0, 4.5, 3.0, 0.8, "n_red", y=14.0)  # ARCHON hazard banner
+    neon_sign(b, 50.0, 4.5, 3.0, 0.8, "n_red", y=14.0, piece="sign_keep_out")  # ARCHON hazard banner
     observer_drone(b, 60.0, 3.0, 6.5)
     building(b, 30.0, 78.0, 30.0, C["far2"], y=30.0, ac=False, lit=0.2)
     echo_shard(b, 66.0, 0.0, 2.0)
@@ -1257,7 +1372,7 @@ def dress_tunnel(b):
     b.box(75.0, 92.5, 4.0, 6.0, -4.0, 9.6, C["concrete"], "tex_concrete")  # retaining wall
     for i in range(int((92.5 - 75.0) / 3)):
         b.box(75.0 + i * 3, 75.0 + i * 3 + 0.25, 3.8, 4.0, -4.0, 9.6, C["concrete_dk"])
-    neon_sign(b, 84.0, 4.0, 2.2, 0.7, "n_orange", y=4.0)
+    neon_sign(b, 84.0, 4.0, 2.2, 0.7, "n_orange", y=4.0, piece="sign_exit")
     street_lamp(b, 79.0, 3.3)
     # inside: back wall with ribs, lights, cables, the sealed vault door
     b.box(87.0, 130.0, 4.0, 5.0, -3.75, 2.75, C["concrete_dk"], "tex_tunnel_tiles")
@@ -1269,7 +1384,7 @@ def dress_tunnel(b):
     for cz in (1.2, 1.5, 1.8):
         b.box(92.5, 130.0, 3.85, 3.95, cz, cz + 0.06, C["black"], grime=0)
     vault_door(b, 101.0, -1.0, 3.8)
-    neon_sign(b, 118.0, -0.2, 2.6, 0.6, "n_red", y=3.6, glow=False)
+    neon_sign(b, 118.0, -0.2, 2.6, 0.6, "n_red", y=3.6, glow=False, piece="sign_danger")
     b.lamp(118.0, 2.6, 0.2, "ff3b3b", 6.0, 1.0)
 
 
@@ -1290,7 +1405,7 @@ def dress_shaft_and_exit(b):
     for ax in (146.0, 149.0):
         b.box(ax, ax + 1.4, 3.0, 4.2, Z(-235), Z(-235) + 1.1, C["steel"])
     relay_mast(b, X(RELAY["x"]), Z(RELAY["y"]))
-    neon_sign(b, 156.0, Z(-235) + 1.5, 0.8, 3.0, "n_cyan", y=5.5)
+    neon_sign(b, 156.0, Z(-235) + 1.5, 0.8, 3.0, "n_cyan", y=5.5, piece="sign_relay")
     building(b, 136.0, 170.0, 10.0, C["far2"], y=40.0, ac=False, lit=0.3)
 
 
@@ -1594,11 +1709,10 @@ def alley_entrance(b, cx, did):
         for i, dx in enumerate((-0.5, 0.0, 0.5)):
             z = 2.72 - (0.1 if i == 1 else 0.0)
             b.box(cx + dx - 0.01, cx + dx + 0.01, y - 0.14, y - 0.12, z, 3.1, C["black"])
-            for k, r in ((-0.13, 0.11), (0.0, 0.15), (0.13, 0.11)):
-                b.cyl((cx + dx, y - 0.13, z + k), r, 0.12, "z", tuple(v * (0.95 if k == 0 else 0.72) for v in col), 9, "neon")
+            paper_lantern(b, cx + dx, y - 0.13, z + 0.2, col, 0.19, 0.44)
     elif hang == "laundry":
         for dx, h, c in ((-0.5, 0.6, "c8c0b0"), (0.02, 0.8, "4a6a8a"), (0.52, 0.5, "7a4a5a")):
-            b.box(cx + dx - 0.2, cx + dx + 0.2, y - 0.14, y - 0.12, 3.1 - h, 3.1, hexcol(c))
+            b.quad(cx + dx - 0.23, cx + dx + 0.23, 3.1 - h, 3.1, y - 0.14, "pane_cloth", "cut", tuple(min(1.0, v * 0.7) for v in hexcol(c)))
     b.lamp(cx, y - 0.9, 2.3, hexc, 5.0, 1.3)
 
 
@@ -1833,13 +1947,13 @@ def dress_yard3d(b):
     for fx in (124.0, 144.0, 164.0, 186.0, 204.0, 224.0):  # floodlights
         fy = 13.0 if fx < 179.0 else 11.6
         b.box(fx - 0.1, fx + 0.1, fy, fy + 0.2, 0.0, 6.8, C["steel_dk"])
-        b.box(fx - 0.5, fx + 0.5, fy - 0.4, fy, 6.6, 7.1, C["n_white"], "neon")
+        floodlight_head(b, fx, fy, 6.6)
         b.lamp(fx, fy - 3.5, 5.8, "dbe8ff", 14.0, 1.4)
     # Beacon lighting Sakura's high Substation Control Loft (x 201 to 207 m, z 6.8 m)
     b.lamp(204.0, 0.4, 7.6, "6effd8", 6.5, 1.25)
 
-    neon_sign(b, 132.0, 4.6, 3.0, 0.8, "n_red", y=14.0)
-    neon_sign(b, 203.0, 6.2, 3.4, 0.9, "n_cyan", y=12.4)
+    neon_sign(b, 132.0, 4.6, 3.0, 0.8, "n_red", y=14.0, piece="sign_keep_out")
+    neon_sign(b, 203.0, 6.2, 3.4, 0.9, "n_cyan", y=12.4, piece="sign_substation")
     for bx in (117.5, 180.8, 233.0):
         card_at(b, "beacons_red", bx, 7.6, 14.2 if bx < 179.0 else 12.6, scale=1.25, mode="glow", src=(0.0, 0.0, 12.0, 12.0))
     for ox in (148.0, 195.0, 226.0):
@@ -1892,7 +2006,7 @@ def dress_tunnel3d(b):
     b.box(235.0, 248.0, 4.0, 6.0, -4.0, 9.6, C["concrete"], "tex_slab")  # retaining wall
     card_at(b, "graffiti_b", 238.5, 0.0, 3.96, scale=depth_scale(3.96))
     card_at(b, "warn_wall", 243.0, -1.25, 3.96, scale=depth_scale(3.96))
-    neon_sign(b, 241.0, 4.0, 2.2, 0.7, "n_orange", y=4.0)
+    neon_sign(b, 241.0, 4.0, 2.2, 0.7, "n_orange", y=4.0, piece="sign_exit")
     street_lamp3d(b, 237.0, 1.0)
 
     x0, x1 = TUNNEL_X
@@ -1901,8 +2015,8 @@ def dress_tunnel3d(b):
     # Abandoned passenger concourse raised rear platform & departure boards (246 to 285 m)
     b.box(246.0, 284.0, 2.7, TW, -3.75, -3.15, C["concrete_dk"], "tex_paving")
     strip(b, "hazard_edge", 246.0, 284.0, -3.45, -3.13, 2.68, scale=depth_scale(2.68))
-    for sx, col_name in ((252.0, "n_cyan"), (266.0, "n_orange"), (279.0, "n_pink")):
-        neon_sign(b, sx, -0.4, 2.0, 0.55, col_name, y=3.85)
+    for sx, col_name, words in ((252.0, "n_cyan", "sign_tickets"), (266.0, "n_orange", "sign_track"), (279.0, "n_pink", "sign_kiosk")):
+        neon_sign(b, sx, -0.4, 2.0, 0.55, col_name, y=3.85, piece=words)
 
     x = x0 + 7.6
     while x < x1:  # arch ribs along the full 98 m tunnel
@@ -1953,6 +2067,27 @@ def dress_shaft3d(b):
         b.lamp(lx, 1.8, lz, col_hex, 7.5, 1.0)
 
 
+def ground_floor(b, x0, x1, y, seed):
+    """The street floor of a house: a stone course, and curtained windows with bars and sills."""
+    r = random.Random(seed)
+    b.box(x0, x1, y - 0.1, y, 0.0, 0.55, C["concrete_dk"], "tex_concrete")
+    b.box(x0, x1, y - 0.14, y, 0.55, 0.63, C["concrete"], "tex_concrete")
+    n = max(1, int((x1 - x0) / 2.7))
+    for i in range(n):
+        cx = x0 + (x1 - x0) * (i + 0.5) / n
+        lit = r.random() < 0.55
+        col = tuple(c * (0.7 if lit else 0.13) for c in C["n_window" if lit and r.random() < 0.8 else "n_window_c"])
+        b.box(cx - 0.62, cx + 0.62, y - 0.02, y, 1.05, 2.35, col, "neon", pane="pane_home_%d" % r.randint(1, 4))
+        b.box(cx - 0.74, cx + 0.74, y - 0.12, y, 2.35, 2.5, C["concrete_dk"], "tex_concrete")
+        b.box(cx - 0.78, cx + 0.78, y - 0.22, y, 0.93, 1.05, C["concrete_dk"], "tex_concrete")
+        for k in range(5):  # bars, this being Cinder Ward
+            bx = cx - 0.5 + k * 0.25
+            b.box(bx - 0.018, bx + 0.018, y - 0.14, y - 0.1, 1.05, 2.35, C["steel_dk"])
+        b.box(cx - 0.6, cx + 0.6, y - 0.15, y - 0.1, 1.38, 1.43, C["steel_dk"])
+        if lit:
+            b.lamp(cx, y - 1.2, 1.7, "ffb95e", 3.6, 0.7)
+
+
 def dress_residential3d(b):
     """Tenement Block (353..429 m) & Vertical Tower Ascent Chimney (429..440 m, climbing 0 -> 14 m)."""
     b.ao_ground = 0.0
@@ -1968,6 +2103,8 @@ def dress_residential3d(b):
     for lx in (355.5, 361.0, 378.6, 385.0, 405.5, 421.5):
         street_lamp3d(b, lx)
     # a shop under each awning, so it hangs over something
+    for hx0, hx1, seed in ((353.6, 363.0, 1), (368.6, 381.4, 2), (383.6, 391.4, 3), (397.6, 411.4, 4), (413.6, 415.8, 5), (420.6, 425.4, 6)):
+        ground_floor(b, hx0, hx1, 2.4, seed)
     for sx0, sx1, names in ((363.6, 367.0, ("shutter_2",)), (391.9, 395.1, ("shutter_4",)), (416.2, 420.2, ("shutter_1",))):
         shutter_bays(b, sx0, sx1, names, y=2.4)
     b.lamp(369.0, 0.4, 1.6, "ff80a8", 5.5, 0.95)
@@ -2039,7 +2176,7 @@ def dress_rooftop3d(b):
         card_at(b, piece, X(RELAY["x"]) + dxx, zr, 1.4, scale=1.05, mode="glow")
         b.lamp(X(RELAY["x"]) + dxx, 0.6, zr + 1.0, hexcol_, 5.5, 1.1)
     beacon(b, 436.0 + dx, zr + 3.6, 5.4)
-    neon_sign(b, 437.0 + dx, zr + 1.5, 0.8, 3.0, "n_cyan", y=5.5)
+    neon_sign(b, 437.0 + dx, zr + 1.5, 0.8, 3.0, "n_cyan", y=5.5, piece="sign_relay")
     b.ao_ground = None
 
 

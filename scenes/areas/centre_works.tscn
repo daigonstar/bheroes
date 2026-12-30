@@ -646,7 +646,7 @@ set_3d = NodePath("../../../Set3D/Set")
 
 [node name="Set" type="Node3D" parent="Set3D"]
 script = ExtResource("set")
-light_energy_scale = 0.8
+light_energy_scale = 1.28
 own_textures = "res://assets/textures/centre"
 more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/hub", "res://assets/textures/cinder_side", "res://assets/textures/missions")
 

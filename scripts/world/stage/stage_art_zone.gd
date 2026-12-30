@@ -24,6 +24,9 @@ const STYLE_COLORS := {
 		width = maxf(v, 8.0)
 		queue_redraw()
 
+## Lights shine on the road below the kerb. Turn off where you see the ground cut open there.
+@export var wet_road := true
+
 ## Handles in the editor resize this. Only x is used; y is how tall the band
 ## is drawn.
 var size: Vector2:

@@ -98,7 +98,7 @@ far = 300.0
 
 [node name="Ward" type="Node3D" parent="Set3D"]
 script = ExtResource("set")
-light_energy_scale = 0.85
+light_energy_scale = 1.36
 own_textures = "res://assets/textures/ward3"
 more_textures = PackedStringArray("res://assets/textures/centre", "res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")
 
@@ -371,12 +371,14 @@ position = Vector2(-64, 0)
 script = ExtResource("art")
 style = "street"
 width = 1864.0
+wet_road = false
 
 [node name="Avenue" type="Node2D" parent="Stage/ArtZones"]
 position = Vector2(1800, 0)
 script = ExtResource("art")
 style = "street"
 width = 2000.0
+wet_road = false
 
 [node name="Intake" type="Node2D" parent="Stage/ArtZones"]
 position = Vector2(3800, 0)

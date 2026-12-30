@@ -54,7 +54,7 @@ def back_wall(b, x0, x1, z0, z1, y, tex="tex_station_tile", tint=PALE, pillars=0
         b.box(x - 0.55, x + 0.55, y - 0.8, y, z0, z0 + 0.35, STEEL, "tex_concrete")
         b.box(x - 0.55, x + 0.55, y - 0.8, y, z1 - 0.5, z1, STEEL, "tex_concrete")
         zl = z0 + 2.9
-        b.box(x - 0.14, x + 0.14, y - 0.95, y - 0.7, zl, zl + 0.4, hexcol(lamp), "neon")
+        cw.paper_lantern(b, x, y - 0.82, zl + 0.42, hexcol(lamp), 0.13, 0.42)
         b.lamp(x, y - 2.0, zl, lamp, 8.0, 1.7 if i % 4 != 2 else 0.6)
         x += pillars
         i += 1
@@ -82,7 +82,7 @@ def slab(b, x0, x1, z0, z1, back, tex="tex_platform_slab", face="tex_station_til
         b.box(x0, x1, FRONT + 0.05, FRONT + 0.4, z1, z1 + 0.015, (0.62, 0.6, 0.55), "tex_tactile")
     x = x0 + 2.4
     while x < x1 - 0.8:  # lamps in the face, so the lower screen is never a black block
-        b.box(x - 0.25, x + 0.25, FRONT - 0.16, FRONT - 0.06, z1 - 0.62, z1 - 0.5, hexcol(lamp), "neon")
+        cw.bulkhead_lamp(b, x, FRONT, z1 - 0.58, hexcol(lamp))
         b.lamp(x, FRONT - 1.3, z1 - 1.0, lamp, 5.0, 1.0)
         x += 6.0
 
@@ -323,7 +323,7 @@ def solid(b, s, n):
             x += 1.1
         x = x0 + 2.4
         while x < x1:
-            b.box(x - 0.25, x + 0.25, FRONT - 0.16, FRONT - 0.06, z1 - 0.62, z1 - 0.5, hexcol(VIOLET), "neon")
+            cw.bulkhead_lamp(b, x, FRONT, z1 - 0.58, hexcol(VIOLET))
             b.lamp(x, FRONT - 1.3, z1 - 1.0, VIOLET, 5.0, 1.0)
             x += 6.0
     elif k == "car_roof_walk":
@@ -340,7 +340,7 @@ def solid(b, s, n):
         b.box(x0, x1, FRONT - 0.08, FRONT + 0.02, z1 - 0.26, z1, GRATE, "tex_mirror")
         x = x0 + 2.4
         while x < x1:
-            b.box(x - 0.25, x + 0.25, FRONT - 0.16, FRONT - 0.06, z1 - 0.62, z1 - 0.5, hexcol(VIOLET), "neon")
+            cw.bulkhead_lamp(b, x, FRONT, z1 - 0.58, hexcol(VIOLET))
             b.lamp(x, FRONT - 1.3, z1 - 1.0, VIOLET, 5.0, 1.0)
             x += 5.6
     elif k == "rack_top":
@@ -447,7 +447,7 @@ def dress_tunnel(b, layout):
             place(b, "candles", x + 1.8, zf, 4.6, mode="glow")
             b.lamp(x + 1.8, 3.4, zf + 0.9, VIOLET, 5.5, 1.1)
         else:
-            b.box(x + 1.5, x + 2.1, 5.4, 5.6, zf + 4.2, zf + 4.35, hexcol(CYAN), "neon")
+            cw.bulkhead_lamp(b, x + 1.8, 5.6, zf + 4.25, hexcol(CYAN))
             b.lamp(x + 1.8, 3.2, zf + 4.0, CYAN, 7.0, 0.8)
         x += 4.2
         i += 1
@@ -512,7 +512,7 @@ def dress_back(b, layout):
     relay = X(layout["relay"]["x"])
     # A service lift with its light on: the way out.
     b.box(relay - 1.3, relay + 1.3, 3.6, 5.8, zf, zf + 3.6, STEEL, "tex_plate")
-    b.box(relay - 1.0, relay + 1.0, 3.5, 3.6, zf, zf + 2.9, tuple(v * 0.8 for v in hexcol("fff0d0")), "neon")
+    b.box(relay - 1.0, relay + 1.0, 3.5, 3.6, zf, zf + 2.9, tuple(v * 0.8 for v in hexcol("fff0d0")), "neon", pane="")
     for x in (relay - 0.05, relay - 1.05, relay + 0.98):
         b.box(x, x + 0.08, 3.44, 3.5, zf, zf + 2.9, C["steel_dk"], "tex_metal")
     b.lamp(relay, 1.6, zf + 1.8, LAMP, 7.0, 1.7)

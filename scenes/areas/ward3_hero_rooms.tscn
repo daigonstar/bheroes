@@ -191,6 +191,6 @@ position = Vector2(1820, -90)
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-light_energy_scale = 0.85
+light_energy_scale = 1.36
 own_textures = "res://assets/textures/ward3"
 more_textures = PackedStringArray("res://assets/textures/centre", "res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")

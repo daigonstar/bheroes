@@ -63,7 +63,7 @@ def dress(b, layout):
             for z in (3.6, 6.4, 9.2, 12.0):
                 if z + 1.6 < top and not (15.5 < x < 26.5):
                     lit = (n * 7 + int(z)) % 5 < 2
-                    b.box(x - 0.6, x + 0.6, y - 0.06, y, z, z + 1.4, tuple(c * (0.75 if lit else 0.1) for c in hexcol(WARM if lit else BLUE)), "neon")
+                    b.box(x - 0.6, x + 0.6, y - 0.06, y, z, z + 1.4, tuple(c * (0.75 if lit else 0.2) for c in hexcol(WARM if lit else BLUE)), "neon")
                     b.box(x - 0.75, x + 0.75, y - 0.14, y, z - 0.12, z, PALE, "tex_pale_stone")
             x += 2.3
             n += 1
@@ -77,10 +77,10 @@ def dress(b, layout):
         if d["id"] == "drinks_machine":  # it hums, and it isn't plugged in
             x, y = door_x(d, 1.5, WIDTH), 1.5
             b.box(x - 0.85, x + 0.85, y, y + 0.7, 0.0, 2.7, (0.5, 0.14, 0.2), "tex_metal")
-            b.box(x - 0.7, x + 0.7, y - 0.04, y, 1.2, 2.5, tuple(c * 0.55 for c in hexcol(WHITE)), "neon")
+            b.box(x - 0.7, x + 0.7, y - 0.04, y, 1.2, 2.5, tuple(c * 0.28 for c in hexcol(WHITE)), "neon", pane="")
             for k in range(12):
                 cx, cz = x - 0.6 + (k % 4) * 0.33, 1.28 + (k // 4) * 0.42
-                b.box(cx, cx + 0.18, y - 0.1, y - 0.04, cz, cz + 0.3, hexcol((PINK, CYAN, GOLD, BLUE)[k * 5 % 4]), "neon")
+                b.quad(cx - 0.03, cx + 0.21, cz - 0.02, cz + 0.34, y - 0.08, "pane_bottle", "glow", tuple(0.25 + v * 0.75 for v in hexcol((PINK, CYAN, GOLD, BLUE)[k * 5 % 4])))
             b.box(x - 0.5, x + 0.5, y - 0.06, y, 0.35, 0.7, (0.03, 0.03, 0.05), "neon")
             b.lamp(x, y - 1.2, 1.8, WHITE, 4.5, 1.1)
             continue
@@ -101,7 +101,11 @@ def dress(b, layout):
     # The lodging house, and the clinic's quiet van.
     door(b, "door_wood", 43.6, 0.0, BACK + 0.3, WARM, step=False)
     glow_card(b, "blade_hotel", 45.4, 3.2, BACK, BLUE, 4.5, 0.9)
-    b.box(50.4, 54.8, 0.9, BACK + 0.0, 0.4, 2.9, (0.62, 0.64, 0.7), "tex_pale_stone")
+    b.box(50.4, 54.8, 0.9, BACK + 0.0, 0.4, 2.9, SHADE, "tex_clinic_tile")
+    b.box(51.6, 53.9, 0.86, 0.9, 1.75, 2.55, (0.3, 0.34, 0.42), "neon", pane="pane_glass")
+    b.box(50.4, 54.8, 0.8, 1.0, 2.86, 2.98, SHADE, "tex_metal")
+    for x in (50.5, 54.5):
+        b.box(x, x + 0.16, 0.84, 0.9, 0.9, 1.15, (0.8, 0.16, 0.16), "neon")
     b.box(50.4, 54.8, 0.84, 0.9, 1.5, 1.62, hexcol(CYAN), "neon")
     for x in (51.0, 53.4):
         b.box(x, x + 0.7, 0.86, 1.2, 0.0, 0.65, C["steel_dk"])

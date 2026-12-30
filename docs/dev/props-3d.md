@@ -13,6 +13,9 @@ Every prop in the wards is a solid 3D model. The people, the heroes and the enem
 | Ward-7 models | `tools/blender/ref_props_ward7.py` |
 | Ward-3 models | `tools/blender/ward3_props.py` |
 | Everything without a sheet yet: the old painting wrapped round a solid shape | `tools/blender/solid_props.py` |
+| Cinder Ward's neon signs, as whole Japanese words | `tools/make_street_signs.py` |
+| What you see through lit windows, and small lanterns, bottles and goods | `tools/make_window_panes.py` |
+| Street lamps (`bell_lamp`, `globe_lamp`) and wall lamps (`bulkhead_lamp`) | `tools/blender/build_cinder_ward.py` |
 | Bunker props | `tools/blender/build_hub_props.py`, loaded by `scripts/world/hub/hub_prop.gd` |
 | Gates, lasers, switches, falling rubble | `scripts/world/stage_model.gd` |
 
@@ -35,3 +38,10 @@ The first version put a new prop on every bare stretch of street, and it looked 
 - `place()` leaves out loose things such as crates, benches and planters if they would stand in a doorway.
 
 To check doors, run `tools/godot/capture_doors.gd`.
+
+## Windows, lamps and signs
+
+- **No blank coloured boxes.** A flat `"neon"` box as big as a window turns into a real one, with curtains, blinds or shelves. Pick the picture with `pane="pane_shop_1"`, or keep it plain with `pane=""`.
+- **Lamps give the light you ask for.** `b.lamp(x, y, z, colour, range, energy)` is saved in the lamp's name, and Godot swaps dots in names for underscores. The builders write `4.5` as `4p5` so it survives. Before Dec 30, 2026 some lamps were ten times too bright and others were off. If a whole ward is too dark or bright, change `light_energy_scale` on its `Set3D/Ward` node, not every lamp.
+- **Wet road.** Lights shine on the road below the kerb in Cinder Ward and Ward-7's Tenement Row. Turn it on or off with `wet_road`, on an `ArtZones` node or on a side area's top node.
+- A sign, pane or lantern goes in `assets/textures/cinder_ward/` and works in every ward.

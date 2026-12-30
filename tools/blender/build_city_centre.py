@@ -154,9 +154,7 @@ def tower(b, x0, x1, y, base, top, tex="tower_blue", tint=DUSK, crown=CYAN, dept
 
 
 def lamp_post(b, x, z=0.0, y=1.5, col=WARM):
-    b.box(x - 0.05, x + 0.05, y, y + 0.1, z, z + 3.4, C["steel_dk"])
-    b.box(x - 0.42, x + 0.42, y - 0.18, y + 0.1, z + 3.32, z + 3.42, C["steel_dk"])
-    b.box(x - 0.36, x + 0.36, y - 0.16, y + 0.02, z + 3.26, z + 3.32, hexcol(col), "neon")
+    cw.globe_lamp(b, x, z, y, hexcol(col))
     b.lamp(x, -0.3, z + 2.6, col, 6.0, 0.95)
 
 
@@ -249,7 +247,7 @@ def solid(b, s, n):
         crossing_ends = X(2200)
         b.box(x0, crossing_ends, -0.7, 30.0, z1 - 0.12, z1, CLEAN, "tex_wet_road")
         b.box(crossing_ends, x1, -0.7, 2.6, z1 - 0.12, z1, FOOTING, "tex_light_paving")
-        b.box(x0, x1, -0.66, 3.0, z0, z1 - 0.12, SHADE, "tex_light_paving")
+        b.box(x0, x1, -0.66, 3.0, z0, z1 - 0.12, SHADE, "tex_ground_cut")
         b.box(x0, x1, -0.74, -0.66, z1 - 0.18, z1, FOOTING, "tex_pale_stone")
         x = x0 + 2.0
         while x < x1:
@@ -331,7 +329,7 @@ def dress_bay(b, layout):
         b.box(x - 2.5, x + 2.5, 2.9, 6.8, 4.1, 4.25, CLEAN, "tex_pale_stone")
         for wx in (x - 1.9, x + 1.2):
             b.box(wx, wx + 0.7, 2.94, 3.4, 0.0, 0.7, C["steel_dk"])
-        b.box(x - 1.8, x + 1.8, 2.92, 2.98, 0.5, 3.8, tuple(c * (0.55 if i == 1 else 0.12) for c in hexcol(VIOLET if i == 1 else BLUE)), "neon")
+        b.box(x - 1.8, x + 1.8, 2.92, 2.98, 0.5, 3.8, tuple(c * (0.6 if i == 1 else 0.24) for c in hexcol(VIOLET if i == 1 else BLUE)), "neon", pane="pane_van")
         for lx in (x - 2.3, x + 2.1):
             b.box(lx, lx + 0.2, 2.86, 2.92, 1.0, 1.3, hexcol("ff4a5a"), "neon")
         b.lamp(x, 1.6, 2.4, VIOLET if i == 1 else WHITE, 5.5, 1.1)
@@ -431,7 +429,7 @@ def shopfronts(b, layout):
     b.box(lane - 2.2, lane - 0.95, 1.4, 6.0, 0.0, 9.0, DUSK, "tex_back_brick")
     b.box(lane + 0.95, lane + 2.0, 1.4, 6.0, 0.0, 9.0, DUSK, "tex_back_brick")
     b.box(lane - 2.2, lane + 2.0, 1.4, 6.0, 3.2, 9.0, DUSK, "tex_back_brick")
-    b.box(lane - 0.95, lane + 0.95, 5.0, 5.2, 0.0, 3.2, (0.14, 0.08, 0.2), "neon")
+    b.box(lane - 0.95, lane + 0.95, 5.0, 5.2, 0.0, 3.2, (0.2, 0.14, 0.26), "neon", pane="pane_van")
     glow_card(b, "blade_pawn", lane - 1.5, 3.6, 1.2, WARM, 4.5, 0.9)
     b.lamp(lane, 0.8, 2.4, WARM, 4.0, 1.0)
 
@@ -455,7 +453,7 @@ def dress_hidden_doors(b, layout):
     edge(b, "hazard_edge", x - 1.7, x + 1.7, 0.95, 1.2, 2.7)
     b.box(x + 1.7, x + 1.8, 2.7, 2.8, 1.5, 4.4, C["steel_dk"])
     b.box(x + 1.15, x + 2.35, 2.62, 2.8, 4.3, 5.5, SHADE, "tex_pale_stone")
-    b.box(x + 1.25, x + 2.25, 2.58, 2.62, 4.4, 5.4, (0.7, 0.68, 0.6), "neon")
+    b.box(x + 1.25, x + 2.25, 2.58, 2.62, 4.4, 5.4, (0.7, 0.68, 0.6), "neon", pane="")
     b.box(x + 1.73, x + 1.77, 2.54, 2.58, 4.9, 5.3, (0.02, 0.02, 0.04), "neon")
     b.box(x + 1.45, x + 1.75, 2.54, 2.58, 4.88, 4.92, (0.02, 0.02, 0.04), "neon")
     b.lamp(x, 1.4, 1.8, "ff4a58", 4.5, 0.8)

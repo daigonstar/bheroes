@@ -891,12 +891,255 @@
  },
  "neon_frame": {
   "cell_offset": [
-   6,
+   0,
    0
   ],
+  "density": 2,
   "size": [
-   138,
-   80
+   92,
+   48
+  ]
+ },
+ "pane_bottle": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   9,
+   16
+  ]
+ },
+ "pane_bus": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   156,
+   40
+  ]
+ },
+ "pane_city": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   104,
+   200
+  ]
+ },
+ "pane_cloth": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   20,
+   30
+  ]
+ },
+ "pane_door": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   48,
+   88
+  ]
+ },
+ "pane_glass": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   40,
+   32
+  ]
+ },
+ "pane_glassware": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   7,
+   13
+  ]
+ },
+ "pane_goods_1": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   18,
+   17
+  ]
+ },
+ "pane_goods_2": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   18,
+   17
+  ]
+ },
+ "pane_goods_3": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   18,
+   17
+  ]
+ },
+ "pane_hall_1": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   64,
+   108
+  ]
+ },
+ "pane_hall_2": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   64,
+   108
+  ]
+ },
+ "pane_hall_3": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   64,
+   108
+  ]
+ },
+ "pane_home_1": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   32,
+   52
+  ]
+ },
+ "pane_home_2": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   32,
+   52
+  ]
+ },
+ "pane_home_3": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   32,
+   52
+  ]
+ },
+ "pane_home_4": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   32,
+   52
+  ]
+ },
+ "pane_lantern": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   18,
+   28
+  ]
+ },
+ "pane_screen": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   46,
+   38
+  ]
+ },
+ "pane_shop_1": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   84,
+   46
+  ]
+ },
+ "pane_shop_2": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   84,
+   46
+  ]
+ },
+ "pane_van": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   144,
+   132
   ]
  },
  "panel_ctrl": {
@@ -1309,6 +1552,28 @@
    76
   ]
  },
+ "sign_danger": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   104,
+   24
+  ]
+ },
+ "sign_exit": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   88,
+   28
+  ]
+ },
  "sign_kanji_orange": {
   "cell_offset": [
    6,
@@ -1319,24 +1584,92 @@
    70
   ]
  },
+ "sign_keep_out": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   120,
+   32
+  ]
+ },
+ "sign_kiosk": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   80,
+   22
+  ]
+ },
  "sign_neon_orange": {
   "cell_offset": [
-   10,
-   12
+   0,
+   0
   ],
+  "density": 2,
   "size": [
-   58,
-   58
+   34,
+   92
   ]
  },
  "sign_neon_red_cyan": {
   "cell_offset": [
    0,
-   8
+   0
   ],
+  "density": 2,
   "size": [
-   70,
-   66
+   116,
+   38
+  ]
+ },
+ "sign_relay": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   32,
+   120
+  ]
+ },
+ "sign_substation": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   136,
+   36
+  ]
+ },
+ "sign_tickets": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   80,
+   22
+  ]
+ },
+ "sign_track": {
+  "cell_offset": [
+   0,
+   0
+  ],
+  "density": 2,
+  "size": [
+   80,
+   22
   ]
  },
  "sign_vent_pink": {
@@ -1344,9 +1677,10 @@
    0,
    0
   ],
+  "density": 2,
   "size": [
-   72,
-   72
+   34,
+   92
   ]
  },
  "smoke_vent": {
