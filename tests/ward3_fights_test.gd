@@ -156,7 +156,11 @@ func _chrono() -> void:
 	await until(func() -> bool:
 		if him.current_move:
 			moves[him.current_move.id] = true
-		hero.global_position.x = clampf(him.global_position.x + 260.0 * sin(Engine.get_physics_frames() * 0.012), fight.arena_left + 40.0, fight.arena_right - 40.0)
+		# Close, halfway and far in turns, four seconds each, because he picks by
+		# distance. Always on the side with room.
+		var away: float = [40.0, 160.0, 280.0][(Engine.get_physics_frames() / 240) % 3]
+		var side := 1.0 if him.global_position.x < (fight.arena_left + fight.arena_right) / 2.0 else -1.0
+		hero.global_position.x = him.global_position.x + away * side
 		return moves.size() >= 5, 3000)
 	check(moves.size() >= 5, "he mixes moves (%s)" % ", ".join(moves.keys()))
 	check(him.global_position.x > fight.arena_left and him.global_position.x < fight.arena_right, "and never leaves the square")
