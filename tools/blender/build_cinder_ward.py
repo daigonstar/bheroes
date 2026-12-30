@@ -1000,7 +1000,7 @@ def dress_street(b):
         ref_props.power_box(b, px_, 0.0)
     for px_ in (72.6, 90.0, 110.6):
         ref_props.plank_barrier(b, px_, 0.1)
-    for px_, wide in ((78.0 + 1.6, 1.6), (105.2, 2.0)):
+    for px_, wide in ((81.9, 1.6), (105.2, 2.0)):
         ref_props.rubble_heap(b, px_, -0.4, 0.0, wide, int(px_))
     for x in (4.25, 24.8, 34.4, 39.6, 61.5, 75.0, 91.5, 107.0):
         street_lamp3d(b, x)

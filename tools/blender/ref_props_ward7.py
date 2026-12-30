@@ -6,7 +6,7 @@ from ref_props import FRONT, SIDE, Prop, heap
 
 ROOFS = "ref_ward7_rooftops"
 FREIGHT = "ref_ward7_freight_and_cold_store"
-WHITE = (1.0, 1.0, 1.0)
+WHITE = (0.74, 0.69, 0.71)  # a step down, so the ward's warm lamps leave the oxblood dark
 
 
 def floodlight(b, x, y=0.0, z=0.0, tall=3.3, light="ff8a62", energy=1.1, col=WHITE):
@@ -196,7 +196,7 @@ def winch(b, x, y=0.0, z=0.0, wide=1.25, col=WHITE):
     p.bar([(2168, 442, mid - 30), (2230, 442, mid - 30)], 15, g)
 
 
-def slab_heap(b, x, y=0.0, z=0.0, wide=1.9, seed=1, col=(0.8, 0.8, 0.8)):
+def slab_heap(b, x, y=0.0, z=0.0, wide=1.9, seed=1, col=(0.66, 0.65, 0.68)):
     s = wide / 380.0
     p = Prop(b, FREIGHT, x, y + 112 * s, z, s, 2490, col)
     rng = random.Random(seed)

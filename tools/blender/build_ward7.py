@@ -276,11 +276,11 @@ def dress_tenements(b, layout):
         edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4)
     for piece, x, z, y in (("antenna_b", 2.0, 0.0, 3.5), ("dish_a", 11.2, 0.0, 2.6), ("antenna_c", 16.6, 0.0, 3.6),
                                ("tarp", 27.5, 0.7, 2.4), ("dish_b", 31.0, 0.7, 2.8), ("smoke_vent", 44.8, 0.7, 2.0),
-                               ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 53.0, 0.0, 1.8), ("smoke_vent", 63.6, 0.0, 2.0),
+                               ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 64.4, 0.0, 1.8), ("smoke_vent", 72.0, 0.0, 2.0),
                                ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
         roof_piece(b, piece, x, z, y)
-    for x, z, model in ((7.0, 0.0, made.beam_bench), (13.6, 0.0, made.chained_crate), (24.6 - 2.2, 0.0, made.winch),
-                        (34.4, 0.7, made.fan_unit), (59.6, 0.0, made.waste_skip), (52.2 - 0.2, 0.0, made.slab_heap), (69.4, 0.0, made.beam_bench)):
+    for x, z, model in ((8.9, 0.0, made.beam_bench), (13.6, 0.0, made.chained_crate), (22.4, 0.0, made.winch),
+                        (34.4, 0.7, made.fan_unit), (60.4, 0.0, made.waste_skip), (67.6, 0.0, made.slab_heap), (69.4, 0.0, made.beam_bench)):
         model(b, x, 0.7, z)
     for x, z in ((18.6, 0.0), (38.2, 0.7), (65.0, 0.0)):
         place(b, "laundry_poles", x, z, 1.9, col=(0.55, 0.51, 0.56))
@@ -361,7 +361,7 @@ def dress_slaughter_roof(b, layout):
     made.chimney(b, 137.9, 1.3, z, 1.7)
     made.fan_unit(b, 154.6, 1.2, z, 1.5)
     made.waste_skip(b, 151.6, 1.0, z)
-    made.winch(b, 159.4, 1.0, z, 1.5)
+    made.winch(b, 161.2, 1.0, z, 1.5)
     made.folding_gate(b, 135.6, 0.9, z)
 
 
