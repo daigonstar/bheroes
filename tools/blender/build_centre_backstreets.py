@@ -99,7 +99,7 @@ def dress(b, layout):
         b.lamp(x, 0.0, 5.4, WARM, 4.5, 0.8)
     b.box(26.6, 27.6, 0.4, 2.4, 0.0, 6.7, DUSK, "tex_back_brick")
     # The lodging house, and the clinic's quiet van.
-    door(b, "door_wood", 43.6, 0.0, BACK + 0.3, WARM)
+    door(b, "door_wood", 43.6, 0.0, BACK + 0.3, WARM, step=False)
     glow_card(b, "blade_hotel", 45.4, 3.2, BACK, BLUE, 4.5, 0.9)
     b.box(50.4, 54.8, 0.9, BACK + 0.0, 0.4, 2.9, (0.62, 0.64, 0.7), "tex_pale_stone")
     b.box(50.4, 54.8, 0.84, 0.9, 1.5, 1.62, hexcol(CYAN), "neon")

@@ -251,7 +251,7 @@ def missing_posters(b, x, y, z):
         cut_out(b, x, y - 0.02 - 0.012 * (i % 4), z, p, "posters", s, 0.012, col=(0.68, 0.68, 0.75))
 
 
-def door(b, x, y, z, skin, light=None, wide=None):
+def door(b, x, y, z, skin, light=None, wide=None, step=True):
     """A real door in a real frame: the leaf stands back from the wall, with a step and a handle."""
     x0, y0, x1, y1 = SKINS[skin]
     tall = (y1 - y0) / 2 / 20.0 * (12 + y) / 12
@@ -267,6 +267,8 @@ def door(b, x, y, z, skin, light=None, wide=None):
         b.box(x - 0.5, x + 0.5, y - 0.3, y - 0.12, z + tall + 0.24, z + tall + 0.32, hexcol(light), "neon")
         b.box(x - 0.56, x + 0.56, y - 0.34, y + 0.1, z + tall + 0.32, z + tall + 0.38, STEEL_DK, "tex_metal")
         b.lamp(x, y - 1.1, z + 2.0, light, 4.5, 0.9)
+    if step:  # False for a door nobody can use
+        cw.doorstep(b, x, y - 0.04, z, w * 2, tex="tex_concrete")
 
 
 def sign(b, skin, x, z, y, light, rng=5.0, energy=0.9, scale=1.0):

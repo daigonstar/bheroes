@@ -80,7 +80,7 @@ ambient = Color(0.7, 0.6, 0.52, 1)
 rain = false
 
 [node name="BondedDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(110, 0)
+position = Vector2(165, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../../Stage/Doors/BondedGate")
 label = "BACK TO THE GATE"
@@ -160,7 +160,7 @@ ambient = Color(0.5, 0.54, 0.66, 1)
 rain = false
 
 [node name="ContainerDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(1310, 0)
+position = Vector2(1365, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../../Stage/Doors/ContainerGate")
 label = "BACK TO THE QUAY"

@@ -234,12 +234,14 @@ def tier(b, x0, x1, z, brace=2.0, col=SODIUM, n=0, lamp=0.8):
         b.lamp((x0 + x1) / 2, -1.0, z + 1.4, col, 5.0, lamp)
 
 
-def door(b, x, y, z=0.0, piece="door3d_ticket", light=SODIUM):
+def door(b, x, y, z=0.0, piece="door3d_ticket", light=SODIUM, step=True):
     w, h = (v * cw.TEXEL_M * cw.depth_scale(y) for v in cw.piece_size(piece))
     b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y + 0.02, y + 0.2, z, z + h + 0.16, BRIGHT, "tex_concrete")
     place(b, piece, x, z, y, col=(0.55, 0.5, 0.5))
     b.box(x - 0.5, x + 0.5, y - 0.2, y, z + h + 0.24, z + h + 0.32, hexcol(light), "neon")
     b.lamp(x, y - 1.1, z + 2.0, light, 4.5, 0.9)
+    if step:  # False for a door nobody can use
+        cw.doorstep(b, x, y, z, w)
 
 
 def ember(b, x, y, z, e=1.6, r=7.0):

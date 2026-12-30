@@ -4,9 +4,9 @@ extends Area2D
 
 ## An enterable doorway or open window linking two points in the stage
 ## (e.g. street shop door <-> 2nd-floor upstairs interior <-> fire-escape window).
-## Exterior portals are built directly on the 3D building facades in Blender
-## (build_doors3d) and interior portals align with the room art, so in-game
-## this node draws only a subtle threshold marker and the interaction prompt.
+## The door itself, its light and the step that joins it to the floor are part of
+## the 3D set (doorstep() in tools/blender/build_cinder_ward.py), so in game this
+## node only draws the prompt.
 
 signal entered(door: BuildingDoor, target: BuildingDoor)
 
@@ -140,10 +140,6 @@ func _draw() -> void:
 	var h := size.y
 	if Engine.is_editor_hint():
 		draw_rect(Rect2(-w * 0.5, -h, w, h), Color(accent.r, accent.g, accent.b, 0.55), false, 1.5)
-	else:
-		# Subtle 2px floor threshold bar so players spot interactive portals without blocking art.
-		var alpha := 0.75 if _hero_inside else 0.32
-		draw_rect(Rect2(-12.0, -2.0, 24.0, 2.0), Color(accent.r, accent.g, accent.b, alpha))
 	if _hero_inside or Engine.is_editor_hint():
 		var font := ThemeDB.fallback_font
 		var label := "BOLTED FROM THE OTHER SIDE" if bolted() else locked_label if locked() else self.label

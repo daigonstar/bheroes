@@ -79,7 +79,7 @@ ambient = Color(0.7, 0.52, 0.56, 1)
 rain = false
 
 [node name="RackDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(110, 0)
+position = Vector2(165, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../../Stage/Doors/RackGate")
 label = "BACK TO THE FLOOR"

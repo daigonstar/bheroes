@@ -335,7 +335,7 @@ label = "CLASSROOM 3-A"
 style = "door"
 
 [node name="Exit3A" type="Area2D" parent="Stage/Doors"]
-position = Vector2(3710, 0)
+position = Vector2(3766, 0)
 script = ExtResource("door")
 target_path = NodePath("../Door3A")
 label = "CORRIDOR"
@@ -349,7 +349,7 @@ label = "CLASSROOM 3-B"
 style = "door"
 
 [node name="Exit3B" type="Area2D" parent="Stage/Doors"]
-position = Vector2(4610, 0)
+position = Vector2(4666, 0)
 script = ExtResource("door")
 target_path = NodePath("../Door3B")
 label = "CORRIDOR"
@@ -363,7 +363,7 @@ label = "HEAD TEACHER'S OFFICE"
 style = "door"
 
 [node name="ExitHead" type="Area2D" parent="Stage/Doors"]
-position = Vector2(5510, 0)
+position = Vector2(5566, 0)
 script = ExtResource("door")
 target_path = NodePath("../DoorHead")
 label = "CORRIDOR"
@@ -377,7 +377,7 @@ label = "TEACHERS' LOUNGE"
 style = "door"
 
 [node name="ExitLounge" type="Area2D" parent="Stage/Doors"]
-position = Vector2(6410, 0)
+position = Vector2(6466, 0)
 script = ExtResource("door")
 target_path = NodePath("../DoorLounge")
 label = "CORRIDOR"
@@ -391,7 +391,7 @@ label = "CLASSROOM 3-C"
 style = "door"
 
 [node name="Exit3C" type="Area2D" parent="Stage/Doors"]
-position = Vector2(7310, 0)
+position = Vector2(7366, 0)
 script = ExtResource("door")
 target_path = NodePath("../Door3C")
 label = "CORRIDOR"

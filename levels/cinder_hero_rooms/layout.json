@@ -27,9 +27,9 @@
   "checkpoints": [],
   "zones": [],
   "doors": [
-    {"id":"loft_door","x":110,"y":0,"style":"door","label":"BACK TO THE STREET","inside":true},
-    {"id":"lockup_door","x":1310,"y":0,"style":"door","label":"BACK TO THE YARD","inside":true},
-    {"id":"signal_door","x":2510,"y":0,"style":"door","label":"BACK TO THE TUNNEL","inside":true}
+    {"id":"loft_door","x":165,"y":0,"style":"door","label":"BACK TO THE STREET","inside":true},
+    {"id":"lockup_door","x":1365,"y":0,"style":"door","label":"BACK TO THE YARD","inside":true},
+    {"id":"signal_door","x":2565,"y":0,"style":"door","label":"BACK TO THE TUNNEL","inside":true}
   ],
   "side_areas": [
     {"id":"loft","x":0,"y":-620,"w":800,"h":720},

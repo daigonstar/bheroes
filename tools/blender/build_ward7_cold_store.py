@@ -14,7 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z  # noqa: E402
-from build_ward7 import BRIGHT, COLD, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, door_x, edge, lasers3d, place, row, tall  # noqa: E402
+from build_ward7 import BRIGHT, COLD, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, door_x, edge, lasers3d, place, roof_piece, row, tall  # noqa: E402
+import ref_props_ward7 as made  # noqa: E402
 from build_ward7_tenement_row import solid as row_solid  # noqa: E402
 
 LAYOUT = os.path.join(ROOT, "levels", "ward7_cold_store", "layout.json")
@@ -87,9 +88,12 @@ def dress(b, layout):
                       col=(0.74, 0.68, 0.74), flip=i % 2 == 0)
         x += 1.65
         i += 1
-    for x in (15.4, 23.0, 71.6, 80.0) + tuple(door_x(d, BACK, 3800.0) for d in layout.get("doors", [])):
+    usable = tuple(door_x(d, BACK, 3800.0) for d in layout.get("doors", []))
+    for x in (15.4, 23.0, 71.6, 80.0) + usable:
         made.freezer_door(b, x, BACK, 0.0, 2.9, col=(0.62, 0.65, 0.7))
-        b.lamp(x, 2.2, 2.3, COLD, 4.5, 0.9)
+        if x in usable:  # only a door you can use is lit and has a step
+            b.lamp(x, 2.2, 2.3, COLD, 4.5, 0.9)
+            cw.doorstep(b, x, BACK - 0.14, 0.0, 1.7)
     # The cells: bars folded back, heaters, crates of folded clothes.
     for x in (42.6, 46.4, 50.4, 54.4):
         place(b, "pen_bars", x, 0.0, 2.9, col=(0.5, 0.46, 0.46))

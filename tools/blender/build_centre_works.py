@@ -254,7 +254,7 @@ def first_year(b):
     mp.prop(b, "paint_window", 9.6, z + 3.9, BACK - 0.12, mode="glow", col=(0.85, 0.8, 0.72))  # early
     for x in (4.0, 10.0, 15.5):
         b.lamp(x, 0.2, z + 2.8, "ffd8a8", 7.0, 1.4)
-    door(b, "door_service", 2.0, z, BACK - 0.12, WARM)
+    door(b, "door_service", 2.0, z, BACK - 0.12, WARM, step=False)
 
 
 def main():

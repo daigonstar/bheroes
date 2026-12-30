@@ -41,15 +41,15 @@
   "doors": [
     {"id":"gate_door","x":130,"y":0,"style":"door","label":"INTAKE SQUARE","inside":false},
     {"id":"door_3a","x":520,"y":0,"style":"door","label":"CLASSROOM 3-A","inside":false},
-    {"id":"exit_3a","x":3710,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"exit_3a","x":3766,"y":0,"style":"door","label":"CORRIDOR","inside":false},
     {"id":"door_3b","x":800,"y":0,"style":"door","label":"CLASSROOM 3-B","inside":false},
-    {"id":"exit_3b","x":4610,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"exit_3b","x":4666,"y":0,"style":"door","label":"CORRIDOR","inside":false},
     {"id":"door_head","x":1080,"y":0,"style":"door","label":"HEAD TEACHER'S OFFICE","inside":false},
-    {"id":"exit_head","x":5510,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"exit_head","x":5566,"y":0,"style":"door","label":"CORRIDOR","inside":false},
     {"id":"door_lounge","x":1360,"y":0,"style":"door","label":"TEACHERS' LOUNGE","inside":false},
-    {"id":"exit_lounge","x":6410,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"exit_lounge","x":6466,"y":0,"style":"door","label":"CORRIDOR","inside":false},
     {"id":"door_3c","x":1640,"y":0,"style":"door","label":"CLASSROOM 3-C","inside":false},
-    {"id":"exit_3c","x":7310,"y":0,"style":"door","label":"CORRIDOR","inside":false}
+    {"id":"exit_3c","x":7366,"y":0,"style":"door","label":"CORRIDOR","inside":false}
   ],
   "side_areas": [
     {"id":"area","x":0,"y":-560,"w":3000,"h":670},

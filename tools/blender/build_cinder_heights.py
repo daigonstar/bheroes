@@ -106,6 +106,8 @@ def door_at(b, cx, z, y, lamp, w=1.4, h=2.35, col=WOOD, tex="tex_planks_dark", s
     b.box(cx - w / 2, cx + w / 2, y - 0.2, y + 0.02, z, z + h, col if shut else C["black"], tex if shut else "lit", grime=0)
     b.box(cx - 0.24, cx + 0.24, y - 0.34, y - 0.18, z + h + 0.24, z + h + 0.32, hexcol(lamp), "neon")
     b.lamp(cx, y - 1.1, z + h - 0.2, lamp, 5.0, 1.3)
+    if not shut:  # a shut door is only for show
+        cw.doorstep(b, cx, y - 0.2, z, w)
 
 
 def wall_lamp(b, x, z, y, col, energy=1.3, rng=7.0):
