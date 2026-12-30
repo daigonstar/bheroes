@@ -4,30 +4,60 @@
   "art_zones": [],
   "solids": [
     {"id":"wall_left","kind":"wall","x":-64,"y":-760,"w":64,"h":960},
-    {"id":"wall_right","kind":"wall","x":2600,"y":-760,"w":64,"h":960},
-    {"id":"floor","kind":"school_floor","x":0,"y":0,"w":2600,"h":200},
-    {"id":"ceiling","kind":"ceiling","x":0,"y":-700,"w":2600,"h":140},
-    {"id":"desks","kind":"crate","x":560,"y":-48,"w":100,"h":48},
-    {"id":"shelf_1","kind":"bookshelf","x":690,"y":-102,"w":160,"h":8,"one_way":true},
-    {"id":"lockers","kind":"bookshelf","x":890,"y":-156,"w":160,"h":8,"one_way":true},
-    {"id":"corridor","kind":"gallery","x":1090,"y":-208,"w":760,"h":12,"one_way":true},
-    {"id":"attic_step","kind":"gallery","x":1890,"y":-262,"w":130,"h":8,"one_way":true},
-    {"id":"attic","kind":"gallery","x":1450,"y":-314,"w":390,"h":12,"one_way":true}
+    {"id":"wall_right","kind":"wall","x":3000,"y":-760,"w":64,"h":960},
+    {"id":"floor","kind":"school_floor","x":0,"y":0,"w":2000,"h":200},
+    {"id":"playground","kind":"playground_scar","x":2000,"y":0,"w":1000,"h":200},
+    {"id":"roof","kind":"roof_slab","x":0,"y":-262,"w":2020,"h":20},
+    {"id":"room_3a_floor","kind":"school_floor","x":3600,"y":0,"w":640,"h":160},
+    {"id":"room_3a_ceil","kind":"ceiling","x":3600,"y":-340,"w":640,"h":80},
+    {"id":"room_3a_left","kind":"wall","x":3536,"y":-340,"w":64,"h":500},
+    {"id":"room_3a_right","kind":"wall","x":4240,"y":-340,"w":64,"h":500},
+    {"id":"room_3b_floor","kind":"school_floor","x":4500,"y":0,"w":640,"h":160},
+    {"id":"room_3b_ceil","kind":"ceiling","x":4500,"y":-340,"w":640,"h":80},
+    {"id":"room_3b_left","kind":"wall","x":4436,"y":-340,"w":64,"h":500},
+    {"id":"room_3b_right","kind":"wall","x":5140,"y":-340,"w":64,"h":500},
+    {"id":"room_head_floor","kind":"school_floor","x":5400,"y":0,"w":640,"h":160},
+    {"id":"room_head_ceil","kind":"ceiling","x":5400,"y":-340,"w":640,"h":80},
+    {"id":"room_head_left","kind":"wall","x":5336,"y":-340,"w":64,"h":500},
+    {"id":"room_head_right","kind":"wall","x":6040,"y":-340,"w":64,"h":500},
+    {"id":"room_lounge_floor","kind":"school_floor","x":6300,"y":0,"w":640,"h":160},
+    {"id":"room_lounge_ceil","kind":"ceiling","x":6300,"y":-340,"w":640,"h":80},
+    {"id":"room_lounge_left","kind":"wall","x":6236,"y":-340,"w":64,"h":500},
+    {"id":"room_lounge_right","kind":"wall","x":6940,"y":-340,"w":64,"h":500},
+    {"id":"room_3c_floor","kind":"school_floor","x":7200,"y":0,"w":640,"h":160},
+    {"id":"room_3c_ceil","kind":"ceiling","x":7200,"y":-340,"w":640,"h":80},
+    {"id":"room_3c_left","kind":"wall","x":7136,"y":-340,"w":64,"h":500},
+    {"id":"room_3c_right","kind":"wall","x":7840,"y":-340,"w":64,"h":500}
   ],
   "checkpoints": [
     {"x":220,"spawn":[260,0]},
-    {"x":1140,"spawn":[1180,0]},
-    {"x":2400,"spawn":[2440,0]}
+    {"x":1040,"spawn":[1080,0]},
+    {"x":2060,"spawn":[2100,0]}
   ],
   "zones": [],
   "ambushes": [
-    {"id":"holdouts","left":1500,"right":2280,"trigger_x":1630,"floor":0}
+    {"id":"holdouts","left":2160,"right":2920,"trigger_x":2300,"floor":0}
   ],
   "doors": [
-    {"id":"gate_door","x":130,"y":0,"style":"door","label":"INTAKE SQUARE","inside":false}
+    {"id":"gate_door","x":130,"y":0,"style":"door","label":"INTAKE SQUARE","inside":false},
+    {"id":"door_3a","x":520,"y":0,"style":"door","label":"CLASSROOM 3-A","inside":false},
+    {"id":"exit_3a","x":3710,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"door_3b","x":800,"y":0,"style":"door","label":"CLASSROOM 3-B","inside":false},
+    {"id":"exit_3b","x":4610,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"door_head","x":1080,"y":0,"style":"door","label":"HEAD TEACHER'S OFFICE","inside":false},
+    {"id":"exit_head","x":5510,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"door_lounge","x":1360,"y":0,"style":"door","label":"TEACHERS' LOUNGE","inside":false},
+    {"id":"exit_lounge","x":6410,"y":0,"style":"door","label":"CORRIDOR","inside":false},
+    {"id":"door_3c","x":1640,"y":0,"style":"door","label":"CLASSROOM 3-C","inside":false},
+    {"id":"exit_3c","x":7310,"y":0,"style":"door","label":"CORRIDOR","inside":false}
   ],
   "side_areas": [
-    {"id":"area","x":0,"y":-560,"w":2600,"h":670}
+    {"id":"area","x":0,"y":-560,"w":3000,"h":670},
+    {"id":"room_3a","x":3600,"y":-260,"w":640,"h":360},
+    {"id":"room_3b","x":4500,"y":-260,"w":640,"h":360},
+    {"id":"room_head","x":5400,"y":-260,"w":640,"h":360},
+    {"id":"room_lounge","x":6300,"y":-260,"w":640,"h":360},
+    {"id":"room_3c","x":7200,"y":-260,"w":640,"h":360}
   ],
   "lore": [
     {"id":"lore_register","lore_id":"ward3_trip_register","x":300,"y":0}

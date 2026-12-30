@@ -1,0 +1,207 @@
+{
+ "brick_wet": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "brick_posters": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "road_wet": {
+  "size": [
+   256,
+   256
+  ]
+ },
+ "road_scar": {
+  "size": [
+   256,
+   256
+  ]
+ },
+ "bus_side": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "van_white": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "exchange_wall": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "switchboard_wall": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "school_wall": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "school_floor": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "balcony_metal": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "barrier_concrete": {
+  "size": [
+   192,
+   192
+  ]
+ },
+ "phone_box": {
+  "size": [
+   62,
+   108
+  ],
+  "density": 4
+ },
+ "stopped_clock": {
+  "size": [
+   32,
+   120
+  ],
+  "density": 4
+ },
+ "blanket_table": {
+  "size": [
+   78,
+   56
+  ],
+  "density": 4
+ },
+ "bus_shelter": {
+  "size": [
+   136,
+   112
+  ],
+  "density": 4
+ },
+ "scar_pylon": {
+  "size": [
+   84,
+   116
+  ],
+  "density": 4
+ },
+ "poster_board": {
+  "size": [
+   70,
+   80
+  ],
+  "density": 4
+ },
+ "school_desk": {
+  "size": [
+   56,
+   56
+  ],
+  "density": 4
+ },
+ "chalkboard": {
+  "size": [
+   90,
+   88
+  ],
+  "density": 4
+ },
+ "patch_rack": {
+  "size": [
+   70,
+   112
+  ],
+  "density": 4
+ },
+ "clinic_crates": {
+  "size": [
+   66,
+   72
+  ],
+  "density": 4
+ },
+ "scar_chunk": {
+  "size": [
+   116,
+   72
+  ],
+  "density": 4
+ },
+ "sign_ward3": {
+  "size": [
+   130,
+   44
+  ],
+  "density": 4
+ },
+ "sign_intake": {
+  "size": [
+   128,
+   44
+  ],
+  "density": 4
+ },
+ "sign_exchange": {
+  "size": [
+   132,
+   44
+  ],
+  "density": 4
+ },
+ "sign_monorail": {
+  "size": [
+   160,
+   44
+  ],
+  "density": 4
+ },
+ "sign_ashveil": {
+  "size": [
+   130,
+   44
+  ],
+  "density": 4
+ },
+ "standing_printer": {
+  "size": [
+   56,
+   68
+  ],
+  "density": 4
+ },
+ "lounge_table": {
+  "size": [
+   72,
+   64
+  ],
+  "density": 4
+ },
+ "lounge_sink": {
+  "size": [
+   56,
+   68
+  ],
+  "density": 4
+ }
+}

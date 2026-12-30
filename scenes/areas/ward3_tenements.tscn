@@ -171,7 +171,7 @@ flip = true
 [node name="Neighbour1" type="Node2D" parent="People"]
 position = Vector2(700, -102)
 script = ExtResource("npc")
-sheet_id = &"metro_folk_2"
+sheet_id = &"ward3_taro"
 depth = 1.0
 
 [node name="Neighbour2" type="Node2D" parent="People"]
@@ -265,5 +265,5 @@ mark_id = &"cache_ward3_tenements"
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-own_textures = "res://assets/textures/centre"
-more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")
+own_textures = "res://assets/textures/ward3"
+more_textures = PackedStringArray("res://assets/textures/centre", "res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")

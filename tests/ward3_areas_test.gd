@@ -62,12 +62,9 @@ const ROUTES := {
 		["stair to the loft", Vector2(1585, -208), -1, -262],
 	],
 	"areas/ward3_school": [
-		["floor to the desks", Vector2(520, 0), 1, -48],
-		["desks to the low shelf", Vector2(645, -48), 1, -102],
-		["low shelf to the lockers", Vector2(835, -102), 1, -156],
-		["lockers to the top corridor", Vector2(1035, -156), 1, -208],
-		["corridor to the attic step", Vector2(1835, -208), 1, -262],
-		["attic step to the attic", Vector2(1905, -262), -1, -314],
+		["playground to phasing debris 1", Vector2(2120, 0), 1, -48],
+		["phasing debris 1 to drift slab 1", Vector2(2185, -48), -1, -102],
+		["phasing debris 2 to school roof", Vector2(2050, -208), -1, -262],
 	],
 	"areas/ward3_post": [
 		["floor to the crate", Vector2(320, 0), 1, -48],

@@ -33,13 +33,15 @@ func _draw() -> void:
 	var ink := Color(0.14, 0.12, 0.14)
 	if glowing:
 		ink = Color(GLOW, 0.85)
-		draw_circle(Vector2.ZERO, radius, Color(GLOW, 0.08))
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 48, Color(GLOW, 0.8), 2.0)
-		draw_arc(Vector2.ZERO, radius + 5.0, 0.0, TAU, 48, Color(GLOW, 0.3), 1.0)
-	else:
+		draw_circle(Vector2.ZERO, radius, Color(GLOW, 0.12))
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, Color(GLOW, 0.55), 1.5)
+	elif radius > 14.0:
 		draw_circle(Vector2.ZERO, radius + 3.0, Color(0.1, 0.1, 0.13))
 		draw_circle(Vector2.ZERO, radius + 1.0, Color(0.42, 0.4, 0.42))
 		draw_circle(Vector2.ZERO, radius - 1.0, Color(0.93, 0.9, 0.8) if on else Color(0.74, 0.78, 0.72))
+	else:
+		# Sits over the painted stopped_clock sprite: keep the face subtle so the sprite art shows through.
+		draw_circle(Vector2.ZERO, radius - 1.0, Color(0.88, 0.92, 0.86, 0.35) if on else Color(0.6, 0.78, 0.72, 0.22))
 	for i in 12:
 		var way := Vector2.from_angle(TAU * i / 12.0)
 		draw_line(way * radius * 0.88, way * radius * (0.7 if i % 3 == 0 else 0.78), ink, 2.0 if i % 3 == 0 else 1.0)

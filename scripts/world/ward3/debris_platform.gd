@@ -23,7 +23,7 @@ const SHAKES_FOR := 0.7
 ## With 0 it is always there.
 @export var ghost_time := 1.4
 @export var phase_offset := 0.0
-@export_dir var texture_dir := "res://assets/textures/centre"
+@export_dir var texture_dir := "res://assets/textures/ward3"
 
 var solid := true
 var settled := false
@@ -107,6 +107,7 @@ func _add_model() -> void:
 		return
 	var dressed := Ps1Set.new()
 	dressed.own_textures = texture_dir
+	dressed.more_textures = PackedStringArray(["res://assets/textures/centre"])
 	dressed.add_child((load(MODEL) as PackedScene).instantiate())
 	dressed.scale.x = size.x / MODEL_WIDTH
 	set_3d.add_child(dressed)

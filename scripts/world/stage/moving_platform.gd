@@ -12,6 +12,7 @@ const MODELS := {
 	"meat_rail": "res://assets/3d/ward7/kit/meat_rail.glb",
 	"gondola": "res://assets/3d/centre/kit/gondola.glb",
 	"lift": "res://assets/3d/centre/kit/lift.glb",
+	"debris": "res://assets/3d/ward3/kit/debris.glb",
 }
 const MODEL_WIDTH := 120.0
 const PX_PER_M := 40.0
@@ -33,7 +34,7 @@ const HEIGHT := 12.0
 @export_range(0.0, 5.0, 0.1) var wait_time := 0.8
 ## Start this many seconds into the cycle, so neighbours don't move in step.
 @export var phase_offset := 0.0
-@export_enum("hoist", "meat_rail", "gondola", "lift") var style := "hoist"
+@export_enum("hoist", "meat_rail", "gondola", "lift", "debris") var style := "hoist"
 ## Textures for the model.
 @export_dir var texture_dir := "res://assets/textures/ward7"
 
@@ -110,6 +111,7 @@ func _add_model() -> void:
 		return
 	var dressed := Ps1Set.new()
 	dressed.own_textures = texture_dir
+	dressed.more_textures = PackedStringArray(["res://assets/textures/centre"])
 	dressed.add_child((load(path) as PackedScene).instantiate())
 	dressed.scale.x = size.x / MODEL_WIDTH
 	set_3d.add_child(dressed)

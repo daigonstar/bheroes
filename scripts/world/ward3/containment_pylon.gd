@@ -8,6 +8,7 @@ extends Node2D
 signal struck
 
 const STEEL := Color(0.5, 0.54, 0.6)
+const SPRITE := preload("res://assets/textures/ward3/scar_pylon.png")
 
 @export var mark_id: StringName = &""
 @export var platforms: Array[NodePath] = []
@@ -67,22 +68,14 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var dark := Color(0.1, 0.1, 0.14)
 	var glow := StasisPocket.EMERALD
-	draw_rect(Rect2(-14, -8, 28, 8), dark)
-	draw_rect(Rect2(-12, -7, 24, 6), STEEL.darkened(0.3))
-	var top := -height if whole else -height * 0.55
-	draw_rect(Rect2(-6, top, 12, -top - 7), dark)
-	draw_rect(Rect2(-4, top + 2, 8, -top - 10), STEEL)
-	draw_rect(Rect2(-4, top + 2, 2, -top - 10), STEEL.lightened(0.35))
-	for y in range(int(top) + 14, -14, 16):
-		draw_rect(Rect2(-7, y, 14, 4), dark)
-		draw_rect(Rect2(-5, y + 1, 10, 2), glow if whole else Color(0.2, 0.26, 0.26))
+	var w := height * (float(SPRITE.get_width()) / float(SPRITE.get_height()))
+	var tint := Color.WHITE if whole else Color(0.42, 0.45, 0.48, 0.85)
+	draw_texture_rect(SPRITE, Rect2(-w * 0.5, -height, w, height), false, tint)
 	if whole:
-		var beat := 0.5 + 0.5 * sin(_t * 7.0)
-		draw_circle(Vector2(0, top - 4), 5.0 + beat * 2.0, Color(glow, 0.4))
-		draw_circle(Vector2(0, top - 4), 3.0, Color(0.85, 1.0, 0.94))
+		var beat := 0.5 + 0.5 * sin(_t * 6.0)
+		draw_circle(Vector2(0, -height * 0.84), 8.0 + beat * 3.0, Color(glow, 0.22))
 	elif int(_t * 8.0) % 5 == 0:
-		draw_rect(Rect2(-2, top - 3, 4, 3), Color(0.9, 1.0, 0.95))
+		draw_rect(Rect2(-2, -height * 0.72, 4, 3), Color(0.9, 1.0, 0.95))
 	if Engine.is_editor_hint():
 		StageDraw.label(self, Vector2(-20, -height - 14), "%s (strike it: slabs stay)" % name, glow)

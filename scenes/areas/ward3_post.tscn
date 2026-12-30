@@ -128,7 +128,7 @@ boss = NodePath("../../../../Enemies/ContainmentWarden")
 mark_id = &"ward3_warden_clear"
 title = "THE CONTAINMENT WARDEN"
 subtitle = "Post 1, still on shift"
-music = &"boss_dredger"
+music = &"boss_containment_warden"
 song_kicks_in = 0.0
 choruses = PackedFloat32Array(73.2, 145.8, 254.7)
 weakness_hint = PackedStringArray("LANTERN (COMM): When that shield comes at you, don't be in front of it. It takes the Warden a good while to get it round again.")
@@ -159,5 +159,5 @@ mark_id = &"cache_ward3_post"
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-own_textures = "res://assets/textures/centre"
-more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")
+own_textures = "res://assets/textures/ward3"
+more_textures = PackedStringArray("res://assets/textures/centre", "res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")
