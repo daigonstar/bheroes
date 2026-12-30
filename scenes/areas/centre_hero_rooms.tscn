@@ -191,6 +191,6 @@ mark_id = &"cache_centre_pumphouse"
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-light_energy_scale = 0.85
+light_energy_scale = 1.36
 own_textures = "res://assets/textures/centre"
 more_textures = PackedStringArray("res://assets/textures/ward7")

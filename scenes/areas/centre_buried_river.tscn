@@ -290,6 +290,6 @@ item_id = &"ember_tonic"
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-light_energy_scale = 0.75
+light_energy_scale = 1.2
 own_textures = "res://assets/textures/centre"
 more_textures = PackedStringArray("res://assets/textures/ward7")

@@ -14,6 +14,8 @@ extends Node2D
 @export_file("*.json") var layout_path := ""
 @export_file("*.py") var blender_script := ""
 @export var px_per_metre := 40.0
+## Tick this for a street in the rain: its lights shine on the road below the kerb.
+@export var wet_road := false
 
 
 func _ready() -> void:
@@ -23,6 +25,7 @@ func _ready() -> void:
 	set_shown(false)
 	var lights := HubLights.new()
 	lights.name = "Lights2D"
+	lights.wet_road = wet_road
 	lights.x_start = -100000.0
 	lights.x_end = 100000.0
 	for node in find_children("*", "Node3D", true, false):

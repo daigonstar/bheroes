@@ -167,7 +167,7 @@ def dress(b, layout):
         b.box(x0, x1, WALL + 7.0, WALL + 7.3, 0.0, 14.0, COOL, "tex_facade_slate")
         b.box(x0, x1, WALL, WALL + 7.0, -0.05, 0.0, BRIGHT, "tex_paving")
         b.lamp((x0 + x1) / 2, WALL + 3.0, 2.6, col, 7.0, 2.0)
-        place(b, "sign_neon_red_cyan", (x0 + x1) / 2, 3.2, WALL + 6.8, mode="glow")
+        place(b, "sign_vent_pink", (x0 + x1) / 2, 3.2, WALL + 6.8, mode="glow")
     # The night market: lanterns over the stalls, signs on the walls behind.
     lantern_string(b, 38.0, 76.0, 4.3)
     for piece, x, z, col in (("sign_kanji_orange", 17.5, 3.6, AMBER), ("sign_cyan_pink", 36.0, 3.7, "ff5cb8"),

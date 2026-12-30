@@ -92,6 +92,7 @@ far = 700.0
 
 [node name="Ward" type="Node3D" parent="Set3D"]
 script = ExtResource("2_set")
+light_energy_scale = 1.8
 
 [node name="CinderWardSet" parent="Set3D/Ward" instance=ExtResource("3_glb")]
 

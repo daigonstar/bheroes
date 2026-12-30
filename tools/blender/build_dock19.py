@@ -41,10 +41,7 @@ with open(os.path.join(ROOT, "assets", "textures", "dock19", "pieces.json")) as 
 
 
 def work_lamp(b, x, z, col):
-    """A plain dock lamp, until Dock 19's own model is in."""
-    b.box(x - 0.05, x + 0.05, 1.1, 1.2, z, z + 2.9, C["steel_dk"])
-    b.box(x - 0.35, x + 0.35, 0.9, 1.15, z + 2.75, z + 2.95, C["steel_dk"])
-    b.box(x - 0.3, x + 0.3, 0.88, 0.92, z + 2.78, z + 2.92, hexcol(col), "neon")
+    cw.bell_lamp(b, x, z, 1.1, hexcol(col))
     b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
 
 
@@ -118,7 +115,7 @@ def quay(b, x0, x1, back, burnt=False, face=True):
     i = 0
     while x < x1 - 1.0:  # lamps set in the wall, so the lower screen is never a black block
         c = FIRE if burnt and i % 2 else SODIUM
-        b.box(x - 0.2, x + 0.2, FRONT - 0.2, FRONT - 0.1, -0.62, -0.5, hexcol(c), "neon")
+        cw.bulkhead_lamp(b, x, FRONT, -0.6, hexcol(c))
         b.lamp(x, FRONT - 1.3, -1.0, c, 5.0, 1.1)
         x += 6.2
         i += 1
@@ -532,8 +529,7 @@ def dress_deck(b, layout):
     b.box(212.8, 215.6, 3.2, 5.6, z, z + 0.5, WARM, "tex_plate")  # the winch
     b.cyl((214.2, 4.4, z + 1.1), 0.8, 2.4, "x", (0.36, 0.32, 0.32), 12, "tex_wall_rust")
     for i, x in enumerate((199.0, 204.0, 209.0, 214.0, 219.0, 224.0, 228.6)):
-        b.box(x - 0.07, x + 0.07, 2.2, 2.34, z, z + 2.9, C["steel_dk"])
-        b.box(x - 0.28, x + 0.28, 2.0, 2.2, z + 2.8, z + 2.95, hexcol(SODIUM), "neon")
+        cw.bell_lamp(b, x, z, 2.2, hexcol(SODIUM), side=-1 if i % 2 else 1)
         b.lamp(x, -0.4, z + 2.3, SODIUM if i % 2 else FIRE, 6.5, 1.3)
     for x in (201.0, 211.0, 225.0):
         ember(b, x, 9.0, z + 3.0, 1.8, 10.0)
@@ -564,7 +560,7 @@ def dress_pier(b, layout):
     # The gangway up to it, roped off.
     b.hull([(relay - 1.2, 6.0, 0.0), (relay + 1.2, 6.0, 0.0), (relay + 1.2, y, 1.9), (relay - 1.2, y, 1.9),
             (relay - 1.2, 6.0, 0.2), (relay + 1.2, 6.0, 0.2), (relay + 1.2, y, 2.1), (relay - 1.2, y, 2.1)], BRIGHT, "tex_plat_grate")
-    b.box(relay - 0.9, relay + 0.9, y - 0.08, y, 2.0, 4.4, hexcol("e8f8ff"), "neon")
+    b.box(relay - 0.9, relay + 0.9, y - 0.08, y, 2.0, 4.4, hexcol("e8f8ff"), "neon", pane="")
     b.lamp(relay, y - 3.0, 3.4, COLD, 8.0, 1.8)
     for x, col in ((236.0, SODIUM), (255.4, COLD)):
         floodlight(b, x, 3.4, col)

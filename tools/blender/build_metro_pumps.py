@@ -52,7 +52,10 @@ def pump(b, x, y, h, running):
         b.cyl((x, y, z), 1.9, 0.35, "z", C["steel"], 14, "tex_metal")
     metro.bar(b, x - 2.6, h + 1.4, x + 2.6, h + 0.6, y - 0.3, 0.7, (0.5, 0.42, 0.36), "tex_wall_rust")
     b.box(x - 0.4, x + 0.4, y - 0.4, y + 0.4, h, h + 1.1, STEEL, "tex_metal")
-    b.box(x - 0.5, x + 0.5, y - 1.86, y - 1.74, 2.0, 2.6, hexcol(GREEN if running else "ff6a5a"), "neon")
+    b.box(x - 0.5, x + 0.5, y - 1.86, y - 1.74, 2.0, 2.6, C["steel_dk"], "tex_metal")
+    for k in range(3):  # its dials
+        b.cyl((x - 0.3 + k * 0.3, y - 1.88, 2.38), 0.11, 0.04, "y", tuple(c * 0.8 for c in hexcol("ffe0a8")), 8, "neon")
+    b.box(x - 0.36, x + 0.36, y - 1.89, y - 1.86, 2.08, 2.16, hexcol(GREEN if running else "ff6a5a"), "neon")
     b.lamp(x, y - 3.0, 2.4, GREEN if running else "ff8a6a", 7.0, 1.3)
     b.lamp(x, y - 3.0, h - 1.0, COLD, 8.0, 0.8)
 
@@ -64,7 +67,7 @@ def dress(b, layout):
     i = 0
     while z < top - 1.0:  # lamps all the way up the shaft
         for x in ((5.0, 24.6, 40.0) if i % 2 else (14.6, 32.4, 42.6)):
-            b.box(x - 0.15, x + 0.15, BACK - 0.3, BACK, z, z + 0.4, hexcol(GREEN if i % 3 else CYAN), "neon")
+            cw.bulkhead_lamp(b, x, BACK, z + 0.2, hexcol(GREEN if i % 3 else CYAN))
             b.lamp(x, BACK - 2.6, z, GREEN if i % 3 else CYAN, 8.0, 0.9)
         z += 3.6
         i += 1

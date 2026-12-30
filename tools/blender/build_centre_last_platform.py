@@ -42,7 +42,7 @@ def solid(b, s):
     elif k == "kiosk":
         b.box(x0, x1, -0.55, 1.2, z0, z1 - 0.06, (0.4, 0.3, 0.3), "tex_metal")
         b.box(x0 - 0.05, x1 + 0.05, -0.6, 1.25, z1 - 0.06, z1, PALE, "tex_plate")
-        b.box(x0 + 0.2, x1 - 0.2, -0.58, -0.55, z0 + 0.4, z0 + 0.9, hexcol(PINK), "neon")
+        b.box(x0 + 0.2, x1 - 0.2, -0.58, -0.55, z0 + 0.4, z0 + 0.9, hexcol(PINK), "neon", pane="pane_shop_1")
     elif k == "train":
         b.box(x0, x1, -0.5, 2.6, z0 + 0.3, z1 - 0.06, DUSK, "tex_metal")
         b.box(x0 - 0.05, x1 + 0.05, -0.56, 2.65, z1 - 0.06, z1, GRATE, "tex_plate")

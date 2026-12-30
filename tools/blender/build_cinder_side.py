@@ -42,11 +42,11 @@ DOJO_BACK = 4.2  # the hall's back wall
 class Builder(hub.Builder):
     """The bunker's Builder, which also takes a texture scale for far buildings."""
 
-    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0):
+    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0, pane=None):
         if uv_scale == 1.0:
-            super().box(x0, x1, y0, y1, z0, z1, col, mat, grime)
+            super().box(x0, x1, y0, y1, z0, z1, col, mat, grime, pane=pane)
         else:
-            cw.Builder.box(self, x0, x1, y0, y1, z0, z1, col, mat, grime, uv_scale)
+            cw.Builder.box(self, x0, x1, y0, y1, z0, z1, col, mat, grime, uv_scale, pane)
 
 
 def load_pieces():
