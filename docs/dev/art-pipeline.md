@@ -307,6 +307,26 @@ Screenshots of the level without playing it:
 godot --path . --script res://tools/godot/capture_level.gd -- /tmp/shots 260,0 4350,150
 ```
 
+### Walls belong to their ward
+
+Each ward has its own concrete, metal and brick in `assets/textures/<ward>/`. A
+wall whose picture isn't there falls back on Cinder Ward's, which is how rusty
+Cinder concrete once ended up in Ward-3's town hall. So:
+
+- a new ward needs its own `concrete`, `metal` and `plate`, and any other
+  `tex_<name>` its build script uses;
+- `tools/make_wall_textures.py` makes them from paintings we have. Add a function
+  for the ward, run the script, then open Godot once (Mipmaps > Generate on). No 3D
+  set needs rebuilding, because the names stay the same;
+- the untouched paintings it reads are in `art_source/walls/`. The slicing scripts
+  write the plain, small version of some of these walls, so run
+  `make_wall_textures.py` after them;
+- a stain, poster or pipe shouldn't come back on the same screen. One screen is 16
+  metres wide, or 320 texture pixels, so aim for about 200 or more, or leave it out;
+- a coloured stripe goes round a room once, above head height. The bottom edge of
+  the picture is the floor;
+- walls stay darker and flatter than the hero, enemies, doors and ledges.
+
 ### Doors stand on the floor
 
 The back wall is 2 to 5 m behind the line the hero walks on, so a door placed
