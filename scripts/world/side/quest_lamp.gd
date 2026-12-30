@@ -12,12 +12,26 @@ extends Interactable
 
 var _glow: PointLight2D
 var _t := 0.0
+var _model: StageModel
 
 
 func _ready() -> void:
 	super()
 	if not Engine.is_editor_hint() and lit():
 		_shine(1.0)
+	StageModel.on(self, _build)
+
+
+func _build(m: StageModel) -> void:
+	_model = m
+	var paper := Color(0.95, 0.5, 0.26)
+	var ribs := []
+	for row: Array in [[-10, 5], [-6, 8], [-2, 9], [2, 9], [6, 8], [10, 5]]:
+		ribs.append([row[0], row[1]])
+	m.turned(Vector2(0, -hang), ribs, 0.12, "concrete", paper, 12)
+	for y in [-14, 11]:
+		m.turned(Vector2(0, -hang), [[y - 0.1, 0.2], [y, 5.6], [y + 3, 5.6], [y + 3.1, 0.2]], 0.12, "metal", Color(0.16, 0.12, 0.16), 12)
+	m.block(Rect2(-0.6, -hang - 40, 1.2, 28), 0.11, 0.13, "metal", Color(0.2, 0.18, 0.22))
 
 
 func lit() -> bool:
@@ -67,6 +81,11 @@ func _draw() -> void:
 	var on := lit()
 	var top := Vector2(0, -hang)
 	var body := Color(1.0, 0.62, 0.3) if on else Color(0.34, 0.24, 0.24)
+	if _model:
+		if on:  # the light inside it
+			draw_circle(top, 24.0, Color(1.0, 0.6, 0.25, 0.12 + 0.03 * sin(_t * 5.0)))
+			draw_circle(top, 8.0, Color(1.0, 0.72, 0.36, 0.55))
+		return
 	draw_line(top + Vector2(0, -26), top + Vector2(0, -11), Color(0.08, 0.06, 0.1), 1.0)
 	if on:
 		draw_circle(top, 24.0, Color(1.0, 0.6, 0.25, 0.12 + 0.03 * sin(_t * 5.0)))

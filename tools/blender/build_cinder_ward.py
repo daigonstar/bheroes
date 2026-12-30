@@ -34,6 +34,9 @@ import sys
 import bpy  # noqa: I001  (bpy must load before bmesh)
 import bmesh
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import solid_props
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 LAYOUT = os.path.join(ROOT, "levels", "cinder_ward", "layout.json")
 OUT_DIR = os.path.join(ROOT, "assets", "3d", "cinder_ward")
@@ -190,9 +193,17 @@ class Builder:
                 loop[uv].uv = (u * uv_scale, v * uv_scale)
 
     def card(self, x0, x1, z0, z1, y, piece, mode="cut", col=WHITE, flip=False, src=None):
-        """A quad facing the camera (-Y) with a whole texture piece fitted onto it,
+        """A painted piece fitted between x0, x1 and z0, z1, facing the camera (-Y),
         or only the part src = (left, top, right, bottom) in art pixels.
-        mode: "cut" (lit, alpha cut-out), "glow" (unlit, alpha cut-out) or "tex"."""
+        mode: "cut" (lit, alpha cut-out), "glow" (unlit, alpha cut-out) or "tex".
+        solid_props.py makes it a solid model, unless it is listed there as flat."""
+        w, h = piece_size(piece)
+        d = _PIECES[piece].get("density", 1)
+        if not solid_props.solid(self, x0, x1, z0, z1, y, piece, mode, col, flip, src or (0.0, 0.0, w, h), d):
+            self.quad(x0, x1, z0, z1, y, piece, mode, col, flip, src)
+
+    def quad(self, x0, x1, z0, z1, y, piece, mode="cut", col=WHITE, flip=False, src=None):
+        """The flat picture itself."""
         w, h = piece_size(piece)
         mat = f"{mode}_{piece}"
         bm = self._bm((x0 + x1) / 2, mat)

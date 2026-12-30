@@ -383,7 +383,7 @@ def dress_hall(b, layout):
         b.lamp(x, 3.4, 1.2, CYAN, 3.2, 0.7)
     place(b, "line_map", 30.5, 1.5, 5.2, col=(0.7, 0.7, 0.7))
     for x in (24.6, 43.4):  # suitcases nobody came back for
-        place(b, "cargo", x, 0.0, 3.6, col=(0.5, 0.46, 0.44))
+        place(b, "cargo", x, 0.0, 3.6, col=(0.95, 0.9, 0.86))
     for x in (36.0, 41.0):
         place(b, "fork_banner", x, 2.6, 5.1, col=(0.75, 0.7, 0.8))
         b.lamp(x, 3.6, 3.4, VIOLET, 5.0, 0.9)
@@ -425,7 +425,7 @@ def dress_drowned(b, layout):
     sign(b, "sign_line3", X(2520), Z(120) + 3.6, 5.6, CYAN)
     place(b, "line_map", X(2440), Z(120) + 1.4, 7.9, col=(0.7, 0.7, 0.7))
     for x in (X(2400),):
-        place(b, "cargo", x, Z(120), 3.8, col=(0.5, 0.46, 0.44))
+        place(b, "cargo", x, Z(120), 3.8, col=(0.95, 0.9, 0.86))
     for d in layout["doors"]:
         if d["id"] == "pump_hatch":
             x = X(d["x"])

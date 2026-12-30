@@ -8,6 +8,16 @@ extends Node2D
 @export var tags := 6
 
 var _hung := 0.0
+var _model: StageModel
+
+
+func _ready() -> void:
+	StageModel.on(self, func(m: StageModel) -> void:
+		_model = m
+		var w := tags * 14.0 + 10.0
+		m.block(Rect2(-w / 2.0, -34, w, 40), 0.1, 0.24, "fence_wood", Color(0.2, 0.13, 0.11))
+		m.block(Rect2(-w / 2.0 - 3, -38, w + 6, 5), 0.0, 0.3, "fence_wood", Color(0.5, 0.34, 0.24))
+		m.block(Rect2(-w / 2.0 - 3, 5, w + 6, 4), 0.02, 0.3, "fence_wood", Color(0.42, 0.28, 0.2)))
 
 
 func _process(delta: float) -> void:
@@ -22,9 +32,10 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var w := tags * 14.0 + 10.0
-	draw_rect(Rect2(-w / 2, -34, w, 40), Color(0.13, 0.08, 0.07))
-	draw_rect(Rect2(-w / 2, -34, w, 3), Color(0.42, 0.27, 0.18))
-	draw_rect(Rect2(-w / 2 + 1, 4, w - 2, 2), Color(0.3, 0.19, 0.13))
+	if _model == null:
+		draw_rect(Rect2(-w / 2, -34, w, 40), Color(0.13, 0.08, 0.07))
+		draw_rect(Rect2(-w / 2, -34, w, 3), Color(0.42, 0.27, 0.18))
+		draw_rect(Rect2(-w / 2 + 1, 4, w - 2, 2), Color(0.3, 0.19, 0.13))
 	for i in tags:
 		var x := -w / 2 + 12.0 + i * 14.0
 		draw_rect(Rect2(x - 1, -27, 2, 3), Color(0.62, 0.5, 0.36))

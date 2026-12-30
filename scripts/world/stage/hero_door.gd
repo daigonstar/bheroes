@@ -30,6 +30,8 @@ var _picture: Node2D
 ## The lamp and the lasers, which the night doesn't dim.
 var _glow: Node2D
 var _hurtbox: Hurtbox
+var _model: StageModel
+var _bars: Array[Node3D] = []
 ## 0 shut, 1 open: the seal goes away over half a second.
 var _gone := 0.0
 
@@ -55,6 +57,7 @@ func _ready() -> void:
 	if HeroGateData.find(gate_id) == null:
 		push_warning("%s: no data/gates file has the id '%s'." % [name, gate_id])
 	_gone = 0.0 if locked() else 1.0
+	StageModel.on(self, _build)
 	if seal == "welded" and locked():
 		_hurtbox = Hurtbox.new()
 		_hurtbox.collision_layer = Combat.LAYER_ENEMY_HURTBOX
@@ -78,10 +81,54 @@ func _process(delta: float) -> void:
 		return
 	if not locked() and _gone < 1.0:
 		_gone = minf(_gone + delta * 2.0, 1.0)
+		_move_seal()
 	var here := get_viewport().get_camera_2d()
 	if here and absf(here.get_screen_center_position().x - global_position.x) < 500.0:
 		_picture.queue_redraw()
 		_glow.queue_redraw()
+
+
+## The housing, the frame, the door and what seals it, as solid things.
+func _build(m: StageModel) -> void:
+	_model = m
+	var steel := Color(0.5, 0.48, 0.6)
+	var w := WAY.x / 2.0
+	if housing:
+		var hw := housing_size.x / 2.0
+		var hh := housing_size.y
+		var wall := Color(0.34, 0.33, 0.38)
+		m.block(Rect2(-hw, -hh, hw - w, hh), 0.1, 1.3, housing, wall)
+		m.block(Rect2(w, -hh, hw - w, hh), 0.1, 1.3, housing, wall)
+		m.block(Rect2(-w, -hh, w * 2, hh - WAY.y), 0.1, 1.3, housing, wall)
+		m.block(Rect2(-hw - 4, -hh - 5, hw * 2 + 8, 6), 0.0, 1.4, "metal", steel)
+	for x: float in [-w - 6, w]:
+		m.block(Rect2(x, -WAY.y - 6, 6, WAY.y + 6), 0.02, 0.4, "metal", steel)
+	m.block(Rect2(-w, -WAY.y - 6, w * 2, 6), 0.02, 0.4, "metal", steel.lightened(0.15))
+	if door_picture:
+		var from := door_picture.get_size()
+		var wide := minf(from.x * WAY.y / from.y, WAY.x)
+		m.block(Rect2(-wide / 2.0, -WAY.y, wide, WAY.y), 0.3, 0.4, door_picture, Color(0.17, 0.17, 0.19), true)
+	match seal:
+		"grate":
+			for i in 7:
+				_bars.append(m.turned(Vector2(-w + 3.5 + i * 6.8, 0), [[-WAY.y, 1.4], [0, 1.4]], 0.16, "metal", Color(0.75, 0.72, 0.88), 6))
+			for y in [18.0, 46.0]:
+				_bars.append(m.block(Rect2(-w, -WAY.y + y, WAY.x, 3), 0.12, 0.2, "metal", Color(0.8, 0.77, 0.92)))
+		"welded":
+			for y in [12.0, 36.0, 60.0]:
+				_bars.append(m.block(Rect2(-w - 4, -WAY.y + y, WAY.x + 8, 9), -0.04, 0.06, "metal", Color(0.7, 0.56, 0.54)))
+		"shutter":
+			for i in 13:
+				_bars.append(m.block(Rect2(-w, -WAY.y + i * 6, WAY.x, 5.4), 0.12, 0.2, "metal", Color(0.55, 0.51, 0.66)))
+	_move_seal()
+
+
+func _move_seal() -> void:
+	for bar in _bars:
+		bar.visible = _gone < 1.0
+		if seal != "welded":  # up into the frame
+			bar.position.y = _gone * WAY.y / StageModel.PX
+			bar.visible = bar.visible and _gone < 0.5 or _gone == 0.0
 
 
 func needs() -> StringName:
@@ -146,6 +193,8 @@ func _seal_color() -> Color:
 
 
 func _draw_picture() -> void:
+	if _model:
+		return
 	var on := _picture
 	var dark := Color(0.07, 0.06, 0.1)
 	var steel := Color(0.3, 0.29, 0.36)
