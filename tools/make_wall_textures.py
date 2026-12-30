@@ -311,12 +311,17 @@ def hazard_edge():
     return img
 
 
-def slab():
-    """Big cast blocks with a thin joint, instead of a light ledge every two metres."""
+def plain_stone(w, h):
+    """The face of Cinder Ward's slab, without its ledges."""
     src = load("cinder_ward/slab")
     keep = np.zeros(src.shape[:2], bool)
     keep[8:27, 3:36] = True
-    wall = flatten(quilt(src, 228, 152, 14, 5, 6, keep), 10)
+    return flatten(quilt(src, w, h, 14, 5, 6, keep), 10)
+
+
+def slab():
+    """Big cast blocks with a thin joint, instead of a light ledge every two metres."""
+    wall = plain_stone(228, 152)
     rng = np.random.default_rng(6)
     for row in range(4):
         y = row * 38
@@ -340,7 +345,39 @@ def rock():
     return quilt(src, 240, 160, 44, 16, 9)
 
 
+def ground_cut(stone, pipe):
+    """What you see under a street: a course of big stones, a pipe, then older, darker
+    stone. stone and pipe are colours. The top edge of the picture is the street.
+    240 x 160, so 12 by 8 metres."""
+    rng = np.random.default_rng(12)
+    wall = grade(plain_stone(240, 160), stone, 0.8, 0.9)
+    courses = [(0, 26, 60), (26, 58, 240), (58, 76, 40), (76, 94, 40), (94, 112, 40), (112, 136, 48), (136, 160, 48)]
+    for n, (y0, y1, wide) in enumerate(courses):
+        shade = 1.12 if n == 0 else 0.55 if n == 1 else 1.0 - 0.06 * n  # the pipe runs in a recess
+        for k in range(240 // wide):
+            cols = (np.arange(wide) + k * wide + (wide // 2) * (n % 2)) % 240
+            wall[y0:y1, cols] *= shade * (1 + rng.uniform(-0.07, 0.07))
+            if wide < 240:
+                wall[y0:y1, cols[0]] *= 0.5
+                wall[y0:y1, cols[1]] *= 1.15
+        wall[y0] *= 0.45
+        wall[y0 + 1] *= 1.2 if n != 1 else 0.7
+    # A round pipe, light on its upper side, with a collar every 80 pixels.
+    colour = np.array([int(pipe[i:i + 2], 16) for i in (0, 2, 4)], float)
+    grain = luma(plain_stone(240, 160))[:14, :, None]
+    grain = grain / grain.mean()
+    round_ = np.array([0.35, 0.75, 1.1, 1.35, 1.2, 1.0, 0.9, 0.78, 0.65, 0.5, 0.3])[:, None, None]
+    wall[37:48] = colour * round_ * (0.5 + 0.5 * grain[:11])
+    wall[48:51] *= 0.6
+    for x in (30, 110, 190):
+        thick = np.interp(np.linspace(0, 10, 15), np.arange(11), round_[:, 0, 0])[:, None, None]
+        wall[35:50, x:x + 5] = colour * thick * 1.15
+        wall[35:50, x + 5] = colour * 0.3
+    return wall
+
+
 def cinder_ward():
+    save("cinder_ward", "ground_cut", ground_cut("6b625c", "7a4a36"))
     save("cinder_ward", "slab", slab())
     save("hub", "rock", rock())
     concrete, keep = plain_concrete()
@@ -450,6 +487,7 @@ def metro():
 
 
 def centre():
+    save("centre", "ground_cut", ground_cut("66687a", "7d8496"))
     save("centre", "marble", heal(load("centre/marble"), 0))
     save("centre", "concrete", grade(load("centre/pale_stone"), "65656b", 0.6))
     save("centre", "metal", calm(grade(panels(load("cinder_ward/metal"), 5, 4, 13, 0.03), "50545f", 1.0, 0.8), 0.35))
@@ -478,6 +516,7 @@ def school_wall():
 
 
 def ward3():
+    save("ward3", "ground_cut", ground_cut("5c6660", "4f6a5e"))
     save("ward3", "school_wall", school_wall())
     # The stripes come round every 26 pixels, so three of them join up. The roads get their join hidden.
     save("ward3", "barrier_concrete", load("ward3/barrier_concrete")[10:88, 10:88])
