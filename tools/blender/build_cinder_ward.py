@@ -246,6 +246,9 @@ class Builder:
             k = 1.0 if is_glow(mat) else (0.75 + 0.25 * max(f.normal.z, -f.normal.y, 0.0))
             for loop in f.loops:
                 loop[cl] = (col[0] * k, col[1] * k, col[2] * k, 1.0)
+                if mat.startswith("tex_"):
+                    u, v = box_uv(loop.vert.co, f.normal)
+                    loop[bm.loops.layers.uv["UVMap"]].uv = (u, v)
         bmesh.ops.recalc_face_normals(bm, faces=faces)
 
     def gem(self, c, r, h, col):

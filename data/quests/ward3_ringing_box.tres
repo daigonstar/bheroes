@@ -10,7 +10,7 @@ needs = Array[StringName]([&"ward3_trunk_1"])
 
 [sub_resource type="Resource" id="step_2"]
 script = ExtResource("2")
-text = "Mend the junction in the school's top corridor"
+text = "Mend the junction on the school roof"
 needs = Array[StringName]([&"ward3_trunk_2"])
 
 [sub_resource type="Resource" id="step_3"]

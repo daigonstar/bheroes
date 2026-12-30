@@ -91,5 +91,149 @@
         ]
       ]
     }
-  ]
+  ],
+  "reuse": {
+    "sweep_windup": {
+      "fps": 8,
+      "from": [
+        [
+          "cleave",
+          0
+        ]
+      ]
+    },
+    "sweep": {
+      "fps": 14,
+      "from": [
+        [
+          "cleave",
+          0
+        ],
+        [
+          "walk",
+          3
+        ],
+        [
+          "cleave",
+          5
+        ]
+      ]
+    },
+    "charge_windup": {
+      "fps": 5,
+      "from": [
+        [
+          "cleave",
+          5
+        ],
+        [
+          "cleave",
+          4
+        ],
+        [
+          "walk",
+          0
+        ]
+      ]
+    },
+    "charge": {
+      "fps": 16,
+      "loop": true,
+      "from": [
+        [
+          "walk",
+          0
+        ],
+        [
+          "walk",
+          1
+        ],
+        [
+          "walk",
+          2
+        ],
+        [
+          "walk",
+          3
+        ],
+        [
+          "walk",
+          4
+        ],
+        [
+          "walk",
+          5
+        ],
+        [
+          "walk",
+          6
+        ],
+        [
+          "walk",
+          7
+        ]
+      ]
+    },
+    "throw_windup": {
+      "fps": 5,
+      "from": [
+        [
+          "idle",
+          0
+        ],
+        [
+          "hurt",
+          0
+        ]
+      ]
+    },
+    "throw": {
+      "fps": 10,
+      "from": [
+        [
+          "idle",
+          1
+        ],
+        [
+          "idle",
+          2
+        ],
+        [
+          "idle",
+          3
+        ]
+      ]
+    },
+    "seal_windup": {
+      "fps": 6,
+      "loop": true,
+      "from": [
+        [
+          "anchor_drop",
+          0
+        ],
+        [
+          "anchor_drop",
+          1
+        ]
+      ]
+    },
+    "seal": {
+      "fps": 8,
+      "from": [
+        [
+          "anchor_drop",
+          2
+        ],
+        [
+          "anchor_drop",
+          3
+        ],
+        [
+          "anchor_drop",
+          3
+        ]
+      ]
+    }
+  }
 }

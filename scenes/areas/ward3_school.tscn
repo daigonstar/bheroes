@@ -423,7 +423,7 @@ position = Vector2(300, 0)
 script = ExtResource("lore")
 lore_id = &"ward3_trip_register"
 
-[node name="MrHane" type="Node2D" parent="People"]
+[node name="MrsHane" type="Node2D" parent="People"]
 position = Vector2(420, 0)
 script = ExtResource("npc")
 sheet_id = &"ward3_sato"
@@ -434,10 +434,10 @@ flip = false
 position = Vector2(420, 0)
 script = ExtResource("giver")
 quest_id = &"ward3_thirty_names"
-offer = PackedStringArray("MR. HANE: You're late for registration. No, you're not on it. I beg your pardon. I say it to everyone.", "MR. HANE: Class 3-B went on a trip. Meridian Station, to see the big trains. The clock stopped at ten to nine, with them still out.", "?centre_ticket_06 SAKURA: We found their ticket. 'Admits thirty and one teacher.' They got as far as the station.", "RENJI: How many?", "MR. HANE: Thirty. And I've twenty-seven slips. I can't close the register with three missing, and I can't go home with it open.", "SAKURA: We'll look. || RENJI: We'll look.")
-remind = PackedStringArray("MR. HANE: Classroom 3-A, the head teacher's office, and the teachers' lounge. Then ring the bell by the playground door, and I'll read it out.")
-finish = PackedStringArray("MR. HANE: Hayato. Mei. Jun. That's thirty. If you don't mind, I'd like to read them all.", "MR. HANE: ...", "SAKURA: The clock. | RENJI: Clock's going.", "MR. HANE: So it is. Eight fifty-one. Well. They're only late, then, aren't they?")
-after = PackedStringArray("MR. HANE: I've put thirty cups out. I know. But I'd rather wash up thirty cups than have been wrong.")
+offer = PackedStringArray("MRS. HANE: You're late for registration. No, you're not on it. I beg your pardon. I say it to everyone.", "MRS. HANE: Class 3-B went on a trip. Meridian Station, to see the big trains. The clock stopped at ten to nine, with them still out.", "?centre_ticket_06 SAKURA: We found their ticket. 'Admits thirty and one teacher.' They got as far as the station.", "RENJI: How many?", "MRS. HANE: Thirty. And I've twenty-seven slips. I can't close the register with three missing, and I can't go home with it open.", "SAKURA: We'll look. || RENJI: We'll look.")
+remind = PackedStringArray("MRS. HANE: Classroom 3-B, the head teacher's office, and the teachers' lounge. Then ring the bell by the playground door, and I'll read it out.")
+finish = PackedStringArray("MRS. HANE: Hayato. Mei. Jun. That's thirty. If you don't mind, I'd like to read them all.", "MRS. HANE: ...", "SAKURA: The clock. | RENJI: Clock's going.", "MRS. HANE: So it is. Eight fifty-one. Well. They're only late, then, aren't they?")
+after = PackedStringArray("MRS. HANE: I've put thirty cups out. I know. But I'd rather wash up thirty cups than have been wrong.")
 
 [node name="Bell" type="Area2D" parent="Stage/Quests"]
 position = Vector2(1860, 0)
@@ -469,7 +469,7 @@ goes_after = &"ward3_thirty_names"
 z_index = -1
 
 [node name="Slip1" type="Area2D" parent="Stage/Keepsakes"]
-position = Vector2(4080, 0)
+position = Vector2(4960, 0)
 script = ExtResource("keepsake")
 collectable_id = &"ward3_slip_1"
 
@@ -518,7 +518,7 @@ position = Vector2(2640, 0)
 rifle = true
 
 [node name="Tonic" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(4960, 0)
+position = Vector2(4080, 0)
 item_id = &"ember_tonic"
 
 [node name="Draught" parent="Items" instance=ExtResource("pickup")]

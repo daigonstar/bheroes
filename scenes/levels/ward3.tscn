@@ -818,7 +818,7 @@ x_range = 400.0
 [node name="IntakeDone" type="Node2D" parent="Stage/Story"]
 position = Vector2(5480, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: That's the last of them. Nobody gets in a van tonight.", "SAKURA: They still want the blankets. | LANTERN (COMM): Leave them the blankets. A blanket's a blanket.", "SAKURA: ...That's fair. It's cold. || RENJI: Fair enough. It's cold.", "LANTERN (COMM): There's food in those vans as well. Somebody ought to hand it round. It doesn't have to be you.")
+lines = PackedStringArray("RENJI: That's the last of them. Nobody gets in a van tonight.", "SAKURA: They still want the blankets.", "LANTERN (COMM): Leave them the blankets. A blanket's a blanket.", "SAKURA: ...That's fair. It's cold. || RENJI: Fair enough. It's cold.", "LANTERN (COMM): There's food in those vans as well. Somebody ought to hand it round. It doesn't have to be you.")
 x_range = 300.0
 
 [node name="TimeScar" type="Node2D" parent="Stage/Story"]
@@ -842,7 +842,7 @@ x_range = 160.0
 [node name="Relay" type="Node2D" parent="Stage/Story"]
 position = Vector2(10700, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("LANTERN (COMM): Your signal's straightened out. The relay's right in front of you. Nobody's guarding it at all.", "RENJI: He's no different from Voss. Same fire doesn't excuse killing a runner.", "SAKURA: What he said about everyone born here—Volt, did you get that? | VOLT (COMM): Recorded. Checking civic records now.", "LANTERN (COMM): Switch the relay off first, Renji. Then come back and we'll look at what he meant.")
+lines = PackedStringArray("LANTERN (COMM): Your signal's straightened out. The relay's right in front of you. Nobody's guarding it at all.", "RENJI: He's no different from Voss. Same fire doesn't excuse killing a runner.", "SAKURA: What he said about everyone born here—Volt, did you get that?", "VOLT (COMM): Recorded. Checking civic records now.", "LANTERN (COMM): Switch the relay off first, Renji. Then come back and we'll look at what he meant.")
 needs_mark = &"ward3_chrono_met"
 x_range = 400.0
 
@@ -931,15 +931,15 @@ script = ExtResource("phone")
 until_mark = &"ward3_phone"
 
 [node name="StationClock" type="Node2D" parent="Stage/Quests"]
-position = Vector2(300, -96)
+position = Vector2(300, -150)
 script = ExtResource("clock")
-radius = 12.0
+radius = 18.0
 z_index = -1
 
 [node name="SquareClock" type="Node2D" parent="Stage/Quests"]
-position = Vector2(10040, 12)
+position = Vector2(10040, -60)
 script = ExtResource("clock")
-radius = 12.0
+radius = 23.0
 glowing = true
 z_index = -1
 
@@ -1155,7 +1155,7 @@ position = Vector2(8800, 0)
 [node name="ChronoFight" type="Node2D" parent="."]
 script = ExtResource("fight")
 song_kicks_in = 14.7
-choruses = PackedFloat32Array(72, 146, 237)
+choruses = PackedFloat32Array(90.5, 159.6, 237.9)
 weakness_hint = PackedStringArray("LANTERN (COMM): That dash takes everything he has. Let it go by, and then hit him. And he always comes back to his own mark.")
 boss_title = "CHRONO"
 boss_subtitle = "The Stopped Hour"

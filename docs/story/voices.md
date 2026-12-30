@@ -213,7 +213,7 @@ Each one has a job, a want and a way of talking.
 | Suzu | Kuro's little sister, about 15 in the long hall and 17 on the night of the raid. Quick, funny, argues every point, isn't scared of Kuro at all. Only ever heard in Kuro's memory: what the Tailor did to her is told, never shown. In the goodbye on the roof she is exactly the same: she still argues, and she still teases. |
 | Mrs. Oyama (walkways) | Runs the building by list. Everything is counted, shared out and slightly your fault. |
 | Tomoe (exchange) | Operator's phrases for everything: "go ahead, caller", "holding". Drops them when it matters. |
-| Mr. Hane (school) | Caretaker. Gentle, formal, says children's names as if they were in the room. |
+| Mrs. Hane (school) | Caretaker. Gentle, formal, says children's names as if they were in the room. |
 | Edda | Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
 | Ten | Volt's voice with nobody in it. Announcements, times, no contractions. Her questions come out as if by accident. |
 | The lift and the school (the works) | Bright, pleased with you, recorded years ago. |

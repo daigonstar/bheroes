@@ -7,8 +7,8 @@ extends Node2D
 ## it lands on.
 
 const STONE := Color(0.36, 0.34, 0.38)
-const EDGE := Color(0.62, 0.3, 0.24)
-const SPRITE := preload("res://assets/textures/ward3/scar_chunk.png")
+## The model is 1.5 m wide and 1 m tall.
+const MODEL_SIZE := Vector2(60, 40)
 
 @export var size := Vector2(56, 34):
 	set(v):
@@ -29,11 +29,26 @@ const SPRITE := preload("res://assets/textures/ward3/scar_chunk.png")
 
 var _clock := 0.0
 var _hit_for := {}
+var _model: Node3D
 
 
 func _ready() -> void:
 	z_index = 3
 	_clock = phase_offset
+	if not Engine.is_editor_hint():
+		_add_model.call_deferred()
+
+
+func _add_model() -> void:
+	_model = Ward3Model.add(self, "slab")
+	if _model:
+		_model.scale = Vector3(size.x / MODEL_SIZE.x, size.y / MODEL_SIZE.y, 1.0)
+
+
+func _process(_delta: float) -> void:
+	if _model:
+		var shake := sin(_clock * 60.0) * 1.5 if is_warning() else 0.0
+		Ward3Model.move(_model, global_position + Vector2(shake, -height()))
 
 
 func cycle_length() -> float:
@@ -104,9 +119,6 @@ func _draw() -> void:
 		draw_dashed_line(Vector2.ZERO, Vector2(0, -drop), StasisPocket.EMERALD, 1.0, 5.0)
 		StageDraw.label(self, Vector2(-size.x / 2.0, -drop - size.y - 6), "%s (falls)" % name, StasisPocket.EMERALD)
 	elif is_warning():
-		at += sin(_clock * 60.0) * 1.5
 		draw_line(Vector2(-size.x / 2.0, -1), Vector2(size.x / 2.0, -1), Color(StasisPocket.EMERALD, 0.9), 2.0)
-	var half := size.x / 2.0
-	var top := at - size.y
-	var tint := Color(0.92, 0.96, 0.94) if not is_warning() else Color(0.75, 1.0, 0.9)
-	draw_texture_rect(SPRITE, Rect2(-half - 4.0, top - 4.0, size.x + 8.0, size.y + 8.0), false, tint)
+	if _model == null:
+		draw_rect(Rect2(-size.x / 2.0, at - size.y, size.x, size.y), STONE)

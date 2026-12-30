@@ -65,7 +65,7 @@ a full jump from inside a pocket.
 |---|---|---|---|
 | Blankets and Hot Food | Mrs. Oyama, the Walkways | pull the transponders off the four clinic vans in Intake Square | credits |
 | The Ringing Box | Tomoe, the Exchange | mend two junctions (Walkways roof, school roof circuit breaker), then patch the line | Operator's Headset |
-| Thirty Names | Mr. Hane, the school | find three permission slips and ring the bell | Register Ribbon |
+| Thirty Names | Mrs. Hane, the school | find three permission slips and ring the bell | Register Ribbon |
 
 **Things to find:** seven stopped watches, the three slips, five things to read
 and three Echo Shards ([hero-secrets.md](hero-secrets.md)).
@@ -88,7 +88,7 @@ opens them.
 | Enemy | What it does | How to beat it |
 |---|---|---|
 | Containment unit | throws canisters of slow air, and swings a baton up close | after every throw it has to reload and just stands there: go in then |
-| Containment Warden | baton, a shield rush with a red flash, canisters | roll the rush: missing leaves the shield out of the way |
+| Containment Warden | a low and a high swing, an axe charge with a red flash, canisters | roll the rush: missing leaves the axe buried |
 | Chrono | see below | |
 
 ## Chrono

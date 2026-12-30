@@ -203,5 +203,12 @@
    68
   ],
   "density": 4
+ },
+ "prop_skins": {
+  "size": [
+   512,
+   361
+  ],
+  "density": 4
  }
 }

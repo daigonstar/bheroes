@@ -177,6 +177,19 @@ def pack_manifest(manifest_path: Path) -> None:
             "boxes": boxes,
         }
 
+    # "reuse": animations put together from frames that are painted already, so a move
+    # can have a look of its own without a new sheet: name -> fps, loop, from [[animation, frame], ...]
+    for name, spec in manifest.get("reuse", {}).items():
+        if name in out_anims:
+            continue  # a painted one has arrived since
+        out_anims[name] = {
+            "row": len(out_anims),
+            "frames": len(spec["from"]),
+            "fps": spec.get("fps", 10),
+            "loop": bool(spec.get("loop", False)),
+            "boxes": [out_anims[anim]["boxes"][i] for anim, i in spec["from"]],
+        }
+
     atlas_w = max(x + (img.width // DENSITY) for img, x, _ in placements)
     atlas_h = cy + shelf_h
     atlas = Image.new("RGBA", (atlas_w * DENSITY, atlas_h * DENSITY), (0, 0, 0, 0))

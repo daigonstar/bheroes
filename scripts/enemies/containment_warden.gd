@@ -6,9 +6,9 @@ extends BossBody
 ## parries: BossBody.
 ##
 ## Moveset
-##   baton        two swings. The first passes over a crouch. Parry both
-##   rush         shield down, straight at you, red flash. Roll or jump it.
-##                WEAK POINT: missing leaves the shield out of the way
+##   swings       two with the axe. The first passes over a crouch. Parry both
+##   rush         axe level, straight at you, red flash. Roll or jump it.
+##                WEAK POINT: missing leaves the axe buried
 ##   canisters    slow air where you stand, and one behind you. Move early
 ##   seal         second half: three canisters at once, then a wave along the floor
 
@@ -18,22 +18,22 @@ const EMERALD := StasisPocket.EMERALD
 
 var _last: StringName = &""
 
-var _baton_1 := EnemyMove.make(&"baton_1", {
-	"anim": &"cleave", "windup": 0.44, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
+var _swing_1 := EnemyMove.make(&"swing_1", {
+	"anim": &"sweep", "windup": 0.44, "active": 0.14, "recovery": 0.14, "cooldown": 0.0,
 	"hitbox": Rect2(5, -60, 54, 20), "damage": 10, "knockback": Vector2(120, -40),
 })
-var _baton_2 := EnemyMove.make(&"baton_2", {
+var _swing_2 := EnemyMove.make(&"swing_2", {
 	"anim": &"cleave", "windup": 0.4, "active": 0.18, "recovery": 0.7, "cooldown": 1.0,
 	"hitbox": Rect2(4, -76, 52, 62), "damage": 14, "knockback": Vector2(210, -230),
 	"launches": true, "hitstop": 0.1, "shake": 3.0,
 })
 var _rush := EnemyMove.make(&"rush", {
-	"anim": &"cleave", "windup": 0.62, "active": 0.42, "recovery": 0.6, "cooldown": 1.1, "armour": true,
+	"anim": &"charge", "windup": 0.62, "active": 0.42, "recovery": 0.6, "cooldown": 1.1, "armour": true,
 	"hitbox": Rect2(3, -68, 34, 66), "damage": 16, "knockback": Vector2(280, -160),
 	"lunge": 370.0, "stuck": 1.6, "shake": 3.0, "unblockable": true, "launches": true,
 })
 var _canisters := EnemyMove.make(&"canisters", {
-	"anim": &"anchor_drop", "windup": 0.6, "active": 0.3, "recovery": 0.7, "cooldown": 1.1,
+	"anim": &"throw", "windup": 0.6, "active": 0.3, "recovery": 0.7, "cooldown": 1.1,
 })
 var _wave := EnemyMove.make(&"wave", {
 	"anim": &"anchor_drop", "windup": 0.8, "active": 0.15, "recovery": 0.9, "cooldown": 1.2, "armour": true,
@@ -41,7 +41,7 @@ var _wave := EnemyMove.make(&"wave", {
 	"launches": true, "hitstop": 0.1, "shake": 4.0,
 })
 var _seal := EnemyMove.make(&"seal", {
-	"anim": &"anchor_drop", "windup": 1.0, "active": 0.3, "recovery": 0.4, "cooldown": 0.3, "armour": true,
+	"anim": &"seal", "windup": 1.0, "active": 0.3, "recovery": 0.4, "cooldown": 0.3, "armour": true,
 })
 
 
@@ -73,7 +73,7 @@ func _think(delta: float) -> void:
 		return
 	var pick := _canisters
 	if dx <= close_range + 8.0:
-		pick = _baton_1 if _last != &"baton_1" else _wave
+		pick = _swing_1 if _last != &"swing_1" else _wave
 	elif turned and _last != &"seal" and randf() < 0.25:
 		pick = _seal
 	elif dx <= 220.0 and _last != &"rush":
@@ -81,8 +81,8 @@ func _think(delta: float) -> void:
 	elif _last == &"canisters":
 		pick = _rush
 	_last = pick.id
-	if pick == _baton_1:
-		_queue = [_baton_2]
+	if pick == _swing_1:
+		_queue = [_swing_2]
 	elif pick == _seal:
 		_queue = [_wave]
 	start_move(pick)
@@ -94,9 +94,9 @@ func _punish_heal() -> EnemyMove:
 
 func _answer_to(habit: StringName) -> EnemyMove:
 	match habit:
-		BossRead.MASHING: return _baton_2
+		BossRead.MASHING: return _swing_2
 		BossRead.GUARDING: return _rush
-		BossRead.JUMPING: return _baton_2
+		BossRead.JUMPING: return _swing_2
 	return null
 
 

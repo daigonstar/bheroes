@@ -69,7 +69,7 @@ quiet = true
 [sub_resource type="Resource" id="ward3"]
 script = ExtResource("2")
 after = &"ward3"
-first = PackedStringArray("Sakura: He said forty more tomorrow. As if that was nothing.", "Sakura: I haven't got an answer. I keep trying to think of one.", "Renji: We parked four vans.", "Sakura: ...We did park four vans.")
+first = PackedStringArray("Sakura: He called them a few stray couriers. As if that was nothing.", "Sakura: I haven't got an answer. I keep trying to think of one.", "Renji: We parked four vans.", "Sakura: ...We did park four vans.")
 lines = PackedStringArray("Sakura: Mrs. Oyama has a list. She did it all without a plan. I had a plan.")
 more = Array[PackedStringArray]([PackedStringArray("Sakura: The shoes outside the doors. All in pairs. That's what I'm thinking about, if you were going to ask."), PackedStringArray("Sakura: You can go on ahead. I'm fine. I'm just slow today."), PackedStringArray("Sakura: I took soup to the two on the night shift. They said thank you. That was nice.")])
 quiet = true
