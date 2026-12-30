@@ -463,13 +463,13 @@ def blade_lamp(b, x, z, y, col, h=4.0, side=1, trim=(0.13, 0.83, 0.93)):
 
 def ward_lamp(b, x, z, y, col, h=3.9, side=1):
     """A sealed ward's street lamp: a dented steel pole, one flat lamp, and the speaker and box bolted on later."""
-    steel, dark = (0.42, 0.45, 0.48), (0.2, 0.22, 0.26)
+    steel, dark = (0.72, 0.78, 0.8), (0.42, 0.46, 0.52)
     b.box(x - 0.2, x + 0.2, y - 0.14, y + 0.24, z, z + 0.14, (0.4, 0.42, 0.44), "tex_concrete")
     b.taper(x, y + 0.05, z + 0.14, z + 1.0, 0.1, 0.1, 0.085, 0.085, dark, "tex_metal")
     b.taper(x, y + 0.05, z + 1.0, z + h, 0.075, 0.075, 0.05, 0.05, steel, "tex_metal")
     for bz in (1.0, 2.62, 3.1):
         b.box(x - 0.1, x + 0.1, y - 0.05, y + 0.15, z + bz, z + bz + 0.06, dark, "tex_metal")
-    b.box(x - 0.17, x + 0.17, y - 0.2, y - 0.03, z + 1.3, z + 1.85, (0.5, 0.52, 0.5), "tex_metal")  # the box
+    b.box(x - 0.17, x + 0.17, y - 0.2, y - 0.03, z + 1.3, z + 1.85, (0.8, 0.82, 0.74), "tex_metal")  # the box
     b.box(x - 0.12, x + 0.12, y - 0.215, y - 0.2, z + 1.36, z + 1.56, dark)
     b.box(x + 0.05, x + 0.11, y - 0.22, y - 0.2, z + 1.7, z + 1.76, tuple(c * 0.8 for c in col), "neon")
     rod(b, x - 0.06 * side, z + 1.85, x - 0.09 * side, z + 2.62, y - 0.08, 0.03, dark)  # its cable
