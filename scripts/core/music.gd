@@ -20,6 +20,12 @@ extends Node
 ##   Music.play(&"boss_escort", 0.3)   faster crossfade (seconds)
 ##   Music.play_from(&"boss_escort", 9.0)   start 9 seconds in
 ##   Music.stop()                      fade out to silence
+##
+## In the browser version the songs aren't inside the game: they sit in a music
+## folder on the website and each one is fetched the first time it's asked for
+## (see "In the browser" below and docs/dev/web-build.md). play() then starts
+## the song when it arrives, and play_from() starts it where it should be by
+## then, so a boss fight stays in time with its song.
 
 ## Emitted when a different track is asked for (even one with no file yet).
 signal track_changed(track: StringName)
@@ -46,6 +52,11 @@ const BORROWED := {
 	&"boss_chrono": &"boss_ten",
 }
 
+## Written by addons/web_export into browser builds: song name -> Loop Offset.
+const SONG_LIST := "res://web_songs.json"
+## How many fetched songs to keep. Older ones are fetched again if needed.
+const KEEP_SONGS := 8
+
 ## The track asked for last (empty when stopped). Set even when its file is
 ## missing, so the game knows what should be playing.
 var current: StringName = &""
@@ -56,6 +67,17 @@ var _tween: Tween
 var _extra := {}  ## track -> AudioStream given by add_track()
 var _warned := {}
 
+var _web_songs := {}  ## what SONG_LIST says; empty outside a browser build
+var _web_folder := ""  ## the music folder's address
+var _fetched := {}  ## song -> AudioStream, oldest first
+var _fetching := {}  ## song -> its HTTPRequest
+## The song play() is waiting for, its fade, and where to start: seconds into the
+## song at _wait_since, or -1 for "from the top whenever it's here".
+var _waiting: StringName = &""
+var _wait_fade := 0.0
+var _wait_from := -1.0
+var _wait_since := 0
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -63,9 +85,15 @@ func _ready() -> void:
 		var p := AudioStreamPlayer.new()
 		p.name = "Player%d" % i
 		p.bus = BUS
+		# Browsers would otherwise unpack a whole song before its first note,
+		# which freezes the game for a moment.
+		p.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		p.finished.connect(_on_finished.bind(p))
 		add_child(p)
 		_players.append(p)
+	if OS.has_feature("web") and FileAccess.file_exists(SONG_LIST):
+		_web_songs = JSON.parse_string(FileAccess.get_file_as_string(SONG_LIST))
+		_web_folder = str(JavaScriptBridge.eval("new URL('music/', document.baseURI).href"))
 
 
 ## Crossfades to `track` over `fade` seconds (0 = cut straight to it). Asking
@@ -79,10 +107,18 @@ func play(track: StringName, fade := DEFAULT_FADE) -> void:
 		return
 	var before := find_stream(current)
 	current = track
+	_waiting = &""
 	track_changed.emit(track)
 	var stream := find_stream(track)
 	if stream != null and stream == before and is_playing():
 		return  # both names share one song (see BORROWED), so let it carry on
+	if stream == null and _web_song(track) != &"":
+		_waiting = _web_song(track)
+		_wait_fade = fade
+		_wait_from = -1.0
+		_fetch(_waiting)
+		_fade_to(null, fade)
+		return
 	if stream == null:
 		if not _warned.has(track):
 			_warned[track] = true
@@ -101,13 +137,17 @@ func play_from(track: StringName, seconds: float, fade := DEFAULT_FADE) -> void:
 		_fade_to(stream, fade)  # the same song, crossfaded into its other part
 	else:
 		play(track, fade)
-	if is_playing() and stream != null:
+	if _waiting != &"":
+		_wait_from = seconds
+		_wait_since = Time.get_ticks_msec()
+	elif is_playing() and stream != null:
 		active_player().seek(seconds)
 
 
 ## Fades the music out to silence.
 func stop(fade := DEFAULT_FADE) -> void:
 	current = &""
+	_waiting = &""
 	_fade_to(null, fade)
 
 
@@ -123,7 +163,14 @@ func active_player() -> AudioStreamPlayer:
 
 ## True if `track` has a file (or was added with add_track).
 func has_track(track: StringName) -> bool:
-	return find_stream(track) != null
+	return find_stream(track) != null or _web_song(track) != &""
+
+
+## Fetches a song ahead of time so it starts on the beat. Only does something in
+## the browser version; everywhere else the songs are already here.
+func get_ready_for(track: StringName) -> void:
+	if find_stream(track) == null and _web_song(track) != &"":
+		_fetch(_web_song(track))
 
 
 ## The stream for a track: one added with add_track, else the first of
@@ -136,7 +183,9 @@ func find_stream(track: StringName) -> AudioStream:
 		var path := "%s%s.%s" % [FOLDER, track, ext]
 		if ResourceLoader.exists(path):
 			return load(path) as AudioStream
-	if BORROWED.has(track):
+	if _fetched.has(track):
+		return _fetched[track]
+	if BORROWED.has(track) and not _web_songs.has(track):
 		return find_stream(BORROWED[track])
 	return null
 
@@ -178,6 +227,58 @@ func _fade_to(stream: AudioStream, fade: float) -> void:
 	_tween.chain().tween_callback(func() -> void:
 		for p: AudioStreamPlayer in leaving:
 			p.stop())
+
+
+# --- In the browser ---------------------------------------------------------
+
+## The song on the website that `track` plays, itself or the one it borrows.
+## Empty if there is none, and always outside a browser build.
+func _web_song(track: StringName) -> StringName:
+	if _web_songs.has(track):
+		return track
+	return _web_song(BORROWED[track]) if BORROWED.has(track) else &""
+
+
+func _fetch(song: StringName) -> void:
+	if _fetching.has(song) or _fetched.has(song):
+		return
+	var request := HTTPRequest.new()
+	request.download_chunk_size = 1 << 20  # one chunk arrives per frame
+	add_child(request)
+	_fetching[song] = request
+	request.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+		request.queue_free()
+		var ok := result == HTTPRequest.RESULT_SUCCESS and code == 200
+		_arrived(song, AudioStreamOggVorbis.load_from_buffer(body) if ok else null))
+	if request.request("%s%s.ogg" % [_web_folder, song]) != OK:
+		request.queue_free()
+		_arrived(song, null)
+
+
+## A song is here (null: it couldn't be fetched, so it stays silent and the next
+## play() tries again). Starts it if it's still the one wanted.
+func _arrived(song: StringName, stream: AudioStreamOggVorbis) -> void:
+	_fetching.erase(song)
+	if stream == null:
+		push_warning("Music: couldn't fetch '%s'." % song)
+		if _waiting == song:
+			_waiting = &""
+			current = &""
+		return
+	stream.loop_offset = float(_web_songs.get(song, 0.0))
+	_fetched[song] = stream
+	for old: StringName in _fetched.keys():
+		if _fetched.size() <= KEEP_SONGS:
+			break
+		if old != song and old != _web_song(current):
+			_fetched.erase(old)
+	if _waiting != song:
+		return
+	_waiting = &""
+	_set_looping(stream, not PLAY_ONCE.has(current))
+	_fade_to(stream, _wait_fade)
+	if _wait_from >= 0.0:
+		active_player().seek(_wait_from + (Time.get_ticks_msec() - _wait_since) / 1000.0)
 
 
 ## Volume as 0..1 (how loud it sounds), not decibels.

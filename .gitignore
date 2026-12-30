@@ -2,7 +2,14 @@
 .godot/
 /android/
 *.translation
-export_presets.cfg
-export/
+export/*
+!export/.gdignore
+!export/web/
+export/web/*
+!export/web/.gitkeep
+/bheroes.exe
+/bheroes.x86_64
+/bheroes.pck
+/bheroes.zip
 *.blend1
 __pycache__/

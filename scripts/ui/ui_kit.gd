@@ -30,6 +30,16 @@ static func nine(item: CanvasItem, sheet: String, piece_name: String, rect: Rect
 	return true
 
 
+## Like nine(), but only the border: what's inside `rect` stays visible.
+static func frame(item: CanvasItem, sheet: String, piece_name: String, rect: Rect2, margin: int, tint := Color.WHITE) -> bool:
+	var tex := piece(sheet, piece_name)
+	if tex == null:
+		return false
+	RenderingServer.canvas_item_add_nine_patch(item.get_canvas_item(), rect, Rect2(Vector2.ZERO, tex.get_size()), tex.get_rid(),
+		Vector2(margin, margin), Vector2(margin, margin), RenderingServer.NINE_PATCH_STRETCH, RenderingServer.NINE_PATCH_STRETCH, false, tint)
+	return true
+
+
 ## Like nine() but with a different margin on each side (a wide left end that holds a picture socket, say).
 static func nine_edges(item: CanvasItem, sheet: String, piece_name: String, rect: Rect2, left: int, top: int, right: int, bottom: int, tint := Color.WHITE) -> bool:
 	var tex := piece(sheet, piece_name)

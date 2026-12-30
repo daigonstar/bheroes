@@ -28,6 +28,10 @@ Settings="*res://scripts/core/settings.gd"
 Sfx="*res://scripts/core/sfx.gd"
 Music="*res://scripts/core/music.gd"
 
+[audio]
+
+driver/output_latency.web=100
+
 [display]
 
 window/size/viewport_width=640
@@ -39,7 +43,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/stage_tools/plugin.cfg")
+enabled=PackedStringArray("res://addons/stage_tools/plugin.cfg", "res://addons/web_export/plugin.cfg")
 
 [gui]
 
