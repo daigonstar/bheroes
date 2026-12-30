@@ -397,6 +397,14 @@ def rod(b, x0, z0, x1, z1, y, t, col, mat="tex_metal"):
             (p[3][0], y, p[3][1]), (p[2][0], y, p[2][1]), (p[2][0], y + t, p[2][1]), (p[3][0], y + t, p[3][1])], col, mat)
 
 
+def wedge(b, xa, a, xb, z, col, mat="tex_metal"):
+    """A solid running left to right from end `a` to end `z`, each given as (y0, y1, z0, z1)."""
+    if xa > xb:
+        xa, a, xb, z = xb, z, xa, a
+    b.hull([(xa, a[0], a[2]), (xb, z[0], z[2]), (xb, z[1], z[2]), (xa, a[1], a[2]),
+            (xa, a[0], a[3]), (xb, z[0], z[3]), (xb, z[1], z[3]), (xa, a[1], a[3])], col, mat)
+
+
 def bulkhead_lamp(b, x, y, z, col):
     """A caged lamp bolted to a wall whose face is at depth y. Only the picture of it: add the light yourself."""
     dk = C["steel_dk"]
@@ -409,40 +417,71 @@ def bulkhead_lamp(b, x, y, z, col):
             (x - 0.24, y - 0.1, z + 0.14), (x + 0.24, y - 0.1, z + 0.14), (x + 0.24, y, z + 0.14), (x - 0.24, y, z + 0.14)], C["steel"], "tex_metal")
 
 
-def bell_lamp(b, x, z, y, col, h=3.3, side=1):
-    """A working lamp: an iron post, a swan neck and a bell shade, `h` metres tall."""
-    iron = (0.34, 0.34, 0.4)
-    b.box(x - 0.17, x + 0.17, y - 0.12, y + 0.22, z, z + 0.12, iron, "tex_metal")
-    b.taper(x, y + 0.05, z + 0.12, z + 0.6, 0.1, 0.1, 0.06, 0.06, iron, "tex_metal")
-    b.box(x - 0.045, x + 0.045, y, y + 0.09, z + 0.6, z + h - 0.25, iron, "tex_metal")
-    b.box(x - 0.09, x + 0.09, y - 0.04, y + 0.13, z + 1.0, z + 1.3, C["steel"], "tex_metal")  # fuse box
-    neck = [(0.0, -0.27), (0.05, -0.08), (0.18, 0.04), (0.36, 0.06), (0.5, -0.02), (0.54, -0.14)]
-    for (ax, az), (bx, bz) in zip(neck, neck[1:]):
-        rod(b, x + ax * side, z + h + az, x + bx * side, z + h + bz, y, 0.06, iron)
-    lx, lz = x + 0.54 * side, z + h - 0.42
-    b.taper(lx, y + 0.03, lz + 0.18, lz + 0.3, 0.12, 0.12, 0.05, 0.05, iron, "tex_metal")
-    b.taper(lx, y + 0.03, lz, lz + 0.18, 0.31, 0.26, 0.12, 0.12, C["steel"], "tex_metal")
-    b.taper(lx, y + 0.03, lz - 0.11, lz + 0.01, 0.09, 0.09, 0.15, 0.14, tuple(c + (1 - c) * 0.35 for c in col), "neon")
-    return lx, lz
-
-
-def globe_lamp(b, x, z, y, col, h=3.5):
-    """A smart street lamp for the rich part of town: a slim post and two frosted lights."""
-    iron = (0.36, 0.36, 0.46)
-    b.taper(x, y + 0.05, z, z + 0.16, 0.18, 0.18, 0.13, 0.13, iron, "tex_metal")
-    b.taper(x, y + 0.05, z + 0.16, z + 0.7, 0.09, 0.09, 0.05, 0.05, iron, "tex_metal")
-    b.box(x - 0.04, x + 0.04, y + 0.01, y + 0.09, z + 0.7, z + h, iron, "tex_metal")
-    b.taper(x, y + 0.05, z + h, z + h + 0.16, 0.06, 0.06, 0.015, 0.015, iron, "tex_metal")
+def yard_lamp(b, x, z, y, col, h=3.6):
+    """Dock floodlights: a steel beam on a striped foot, and two square lamps on a crossbar."""
+    iron, dark = (0.4, 0.37, 0.4), (0.2, 0.19, 0.23)
+    b.box(x - 0.24, x + 0.24, y - 0.16, y + 0.28, z, z + 0.1, dark, "tex_metal")
+    for k in range(5):  # black and yellow bands where trucks would hit it
+        b.box(x - 0.13, x + 0.13, y - 0.07, y + 0.19, z + 0.1 + k * 0.17, z + 0.27 + k * 0.17, (0.74, 0.53, 0.14) if k % 2 == 0 else (0.1, 0.09, 0.11))
+    for s in (-1, 1):  # the beam: two flanges and a dark web between them
+        b.box(x + s * 0.085 - 0.03, x + s * 0.085 + 0.03, y - 0.04, y + 0.16, z + 0.95, z + h, iron, "tex_metal")
+    b.box(x - 0.06, x + 0.06, y + 0.04, y + 0.08, z + 0.95, z + h, dark, "tex_metal")
+    b.box(x - 0.16, x + 0.16, y - 0.12, y + 0.0, z + 1.25, z + 1.75, iron, "tex_metal")  # switch box
+    b.box(x + 0.05, x + 0.1, y - 0.14, y - 0.12, z + 1.58, z + 1.64, tuple(c * 0.8 for c in col), "neon")
+    b.box(x - 0.78, x + 0.78, y - 0.03, y + 0.09, z + h - 0.12, z + h, iron, "tex_metal")
     for s in (-1, 1):
-        for (ax, az), (bx, bz) in (((0.0, -0.4), (0.2, -0.22)), ((0.2, -0.22), (0.42, -0.2))):
-            rod(b, x + ax * s, z + h + az, x + bx * s, z + h + bz, y, 0.045, iron)
-        gx, gz = x + 0.42 * s, z + h - 0.2
-        b.box(gx - 0.09, gx + 0.09, y - 0.05, y + 0.13, gz - 0.02, gz + 0.03, iron, "tex_metal")
-        dim, hot = tuple(c * 0.72 for c in col), tuple(c + (1 - c) * 0.45 for c in col)
-        b.taper(gx, y + 0.04, gz + 0.03, gz + 0.12, 0.08, 0.08, 0.15, 0.14, dim, "neon")
-        b.taper(gx, y + 0.04, gz + 0.12, gz + 0.28, 0.15, 0.14, 0.15, 0.14, hot, "neon")
-        b.taper(gx, y + 0.04, gz + 0.28, gz + 0.37, 0.15, 0.14, 0.07, 0.07, dim, "neon")
-        b.box(gx - 0.05, gx + 0.05, y - 0.01, y + 0.09, gz + 0.37, gz + 0.42, iron, "tex_metal")
+        rod(b, x + s * 0.1, z + h - 0.6, x + s * 0.48, z + h - 0.12, y, 0.05, iron)
+        lx, lz = x + s * 0.5, z + h + 0.02
+        b.box(lx - 0.27, lx + 0.27, y - 0.16, y + 0.1, lz, lz + 0.42, dark, "tex_metal")
+        b.box(lx - 0.22, lx + 0.22, y - 0.18, y - 0.16, lz + 0.05, lz + 0.35, tuple(c * 0.8 for c in col), "neon")
+        b.box(lx - 0.14, lx + 0.14, y - 0.2, y - 0.18, lz + 0.11, lz + 0.29, tuple(c + (1 - c) * 0.5 for c in col), "neon")
+        for bx in (lx - 0.09, lx + 0.065):  # guard bars
+            b.box(bx, bx + 0.025, y - 0.23, y - 0.2, lz + 0.03, lz + 0.37, dark)
+        b.hull([(lx - 0.3, y - 0.36, lz + 0.36), (lx + 0.3, y - 0.36, lz + 0.36), (lx + 0.3, y + 0.1, lz + 0.42), (lx - 0.3, y + 0.1, lz + 0.42),
+                (lx - 0.3, y - 0.36, lz + 0.39), (lx + 0.3, y - 0.36, lz + 0.39), (lx + 0.3, y + 0.1, lz + 0.48), (lx - 0.3, y + 0.1, lz + 0.48)], iron, "tex_metal")
+
+
+def blade_lamp(b, x, z, y, col, h=4.0, side=1, trim=(0.13, 0.83, 0.93)):
+    """The rich part of town: a black fin with a line of light in it, a long thin lamp, and a camera."""
+    black, edge = (0.15, 0.15, 0.22), (0.34, 0.34, 0.46)
+    b.box(x - 0.2, x + 0.2, y - 0.16, y + 0.3, z, z + 0.07, edge, "tex_metal")
+    lean = 0.12 * side
+    b.hull([(x - 0.12, y - 0.08, z + 0.07), (x + 0.12, y - 0.08, z + 0.07), (x + 0.12, y + 0.2, z + 0.07), (x - 0.12, y + 0.2, z + 0.07),
+            (x - 0.05 - lean, y - 0.04, z + h), (x + 0.05 - lean, y - 0.04, z + h), (x + 0.05 - lean, y + 0.12, z + h), (x - 0.05 - lean, y + 0.12, z + h)], black, "tex_metal")
+    rod(b, x - lean * 0.2, z + 0.75, x - lean * 0.58, z + 2.3, y - 0.12, 0.035, tuple(c * 0.75 for c in trim), "neon")
+    # the head: a wedge that thins to a point, lit along its underside
+    ax, tip, az = x - lean - 0.3 * side, x + 1.25 * side, z + h
+    wedge(b, ax, (y - 0.12, y + 0.2, az - 0.02, az + 0.1), tip, (y - 0.08, y + 0.14, az + 0.2, az + 0.24), edge)
+    slope = 0.22 / abs(tip - ax)
+    lit0, lit1 = abs(x + 0.2 * side - ax), abs(tip - 0.06 * side - ax)
+    p0, p1 = (ax + lit0 * side, az - 0.05 + lit0 * slope), (ax + lit1 * side, az - 0.05 + lit1 * slope)
+    rod(b, p0[0], p0[1], p1[0], p1[1], y - 0.1, 0.07, tuple(c + (1 - c) * 0.35 for c in col), "neon")
+    cx = x - lean * 0.8 + 0.14 * side
+    b.box(cx - 0.07, cx + 0.07, y - 0.12, y + 0.04, z + h - 0.62, z + h - 0.48, edge, "tex_metal")  # it watches
+    b.box(cx - 0.025, cx + 0.025, y - 0.14, y - 0.12, z + h - 0.575, z + h - 0.525, (0.9, 0.2, 0.25), "neon")
+
+
+def ward_lamp(b, x, z, y, col, h=3.9, side=1):
+    """A sealed ward's street lamp: a dented steel pole, one flat lamp, and the speaker and box bolted on later."""
+    steel, dark = (0.72, 0.78, 0.8), (0.42, 0.46, 0.52)
+    b.box(x - 0.2, x + 0.2, y - 0.14, y + 0.24, z, z + 0.14, (0.4, 0.42, 0.44), "tex_concrete")
+    b.taper(x, y + 0.05, z + 0.14, z + 1.0, 0.1, 0.1, 0.085, 0.085, dark, "tex_metal")
+    b.taper(x, y + 0.05, z + 1.0, z + h, 0.075, 0.075, 0.05, 0.05, steel, "tex_metal")
+    for bz in (1.0, 2.62, 3.1):
+        b.box(x - 0.1, x + 0.1, y - 0.05, y + 0.15, z + bz, z + bz + 0.06, dark, "tex_metal")
+    b.box(x - 0.17, x + 0.17, y - 0.2, y - 0.03, z + 1.3, z + 1.85, (0.8, 0.82, 0.74), "tex_metal")  # the box
+    b.box(x - 0.12, x + 0.12, y - 0.215, y - 0.2, z + 1.36, z + 1.56, dark)
+    b.box(x + 0.05, x + 0.11, y - 0.22, y - 0.2, z + 1.7, z + 1.76, tuple(c * 0.8 for c in col), "neon")
+    rod(b, x - 0.06 * side, z + 1.85, x - 0.09 * side, z + 2.62, y - 0.08, 0.03, dark)  # its cable
+    sx, sz = x - 0.12 * side, z + 2.88  # a horn speaker, pointing the other way
+    b.box(min(sx, sx - 0.14 * side), max(sx, sx - 0.14 * side), y - 0.06, y + 0.12, sz - 0.08, sz + 0.08, dark, "tex_metal")
+    m = sx - 0.42 * side
+    wedge(b, sx - 0.14 * side, (y - 0.03, y + 0.09, sz - 0.06, sz + 0.06), m, (y - 0.16, y + 0.2, sz - 0.2, sz + 0.14), steel)
+    # the arm and its flat head
+    rod(b, x, z + h - 0.05, x + 0.55 * side, z + h + 0.14, y, 0.07, steel)
+    hx0, hx1 = sorted((x + 0.42 * side, x + 1.18 * side))
+    b.box(hx0, hx1, y - 0.14, y + 0.2, z + h + 0.08, z + h + 0.2, dark, "tex_metal")
+    b.box(hx0 + 0.07, hx1 - 0.07, y - 0.15, y + 0.12, z + h + 0.02, z + h + 0.08, tuple(c + (1 - c) * 0.3 for c in col), "neon")
 
 
 def paper_lantern(b, x, y, z, col, r=0.2, h=0.5):

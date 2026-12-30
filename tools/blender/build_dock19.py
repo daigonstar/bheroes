@@ -41,7 +41,7 @@ with open(os.path.join(ROOT, "assets", "textures", "dock19", "pieces.json")) as 
 
 
 def work_lamp(b, x, z, col):
-    cw.bell_lamp(b, x, z, 1.1, hexcol(col))
+    cw.yard_lamp(b, x, z, 1.1, hexcol(col))
     b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
 
 
@@ -529,7 +529,7 @@ def dress_deck(b, layout):
     b.box(212.8, 215.6, 3.2, 5.6, z, z + 0.5, WARM, "tex_plate")  # the winch
     b.cyl((214.2, 4.4, z + 1.1), 0.8, 2.4, "x", (0.36, 0.32, 0.32), 12, "tex_wall_rust")
     for i, x in enumerate((199.0, 204.0, 209.0, 214.0, 219.0, 224.0, 228.6)):
-        cw.bell_lamp(b, x, z, 2.2, hexcol(SODIUM), side=-1 if i % 2 else 1)
+        cw.yard_lamp(b, x, z, 2.2, hexcol(SODIUM))
         b.lamp(x, -0.4, z + 2.3, SODIUM if i % 2 else FIRE, 6.5, 1.3)
     for x in (201.0, 211.0, 225.0):
         ember(b, x, 9.0, z + 3.0, 1.8, 10.0)

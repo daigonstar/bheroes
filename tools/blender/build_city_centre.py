@@ -154,7 +154,8 @@ def tower(b, x0, x1, y, base, top, tex="tower_blue", tint=DUSK, crown=CYAN, dept
 
 
 def lamp_post(b, x, z=0.0, y=1.5, col=WARM):
-    cw.globe_lamp(b, x, z, y, hexcol(col))
+    n = b.__dict__["street_lamps"] = b.__dict__.get("street_lamps", 0) + 1
+    cw.blade_lamp(b, x, z, y, hexcol(col), side=1 if n % 2 else -1, trim=hexcol(PINK if n % 3 == 0 else CYAN))
     b.lamp(x, -0.3, z + 2.6, col, 6.0, 0.95)
 
 
@@ -351,7 +352,8 @@ def dress_crossing(b, layout):
         x += 1.9
     for i, (x, y) in enumerate(((36.5, 5.0), (45.0, 7.0), (52.0, 5.0), (41.0, 12.0), (48.0, 14.0))):
         b.lamp(x, y, 2.6, (PINK, CYAN, WARM, BLUE, PINK)[i], 9.0, 1.4)
-    for x in (34.2, 39.4, 44.6, 49.8, 54.6):
+    b.lamp(34.2, -0.3, 2.6, WARM, 6.0, 0.95)  # its light alone: a wall hides the post here
+    for x in (41.9, 44.6, 49.8, 54.6):
         lamp_post(b, x, 0.0, 2.4, WHITE if int(x) % 2 else WARM)
     # The far side: blocks standing round the crossing, a gap where the avenue runs to the Spire.
     tower(b, 22.0, 33.5, 20.0, 0.0, 25.0, "tower_violet", crown=PINK)
