@@ -7,6 +7,7 @@ This is the index for everything in `docs/`. The story and the design have their
 | Who somebody is, or what happens in the story | the Story bible (private) |
 | How the game should play, look or grow | the game design doc (private) |
 | How something is built, and how to change it | [dev/README.md](dev/README.md) |
+| Where the game stands and what is next | [dev/HANDOFF.md](dev/HANDOFF.md) |
 | How somebody talks | [story/voices.md](story/voices.md) |
 | Which numbers and systems the code follows | [design/systems.md](design/systems.md) |
 

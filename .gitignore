@@ -4,6 +4,11 @@
 *.translation
 export_presets.cfg
 export/
+# Exported games
+/*.x86_64
+/*.pck
+/*.zip
+/*.exe
 *.blend1
 __pycache__/
 
