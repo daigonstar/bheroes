@@ -191,6 +191,16 @@ func _volt_arrives() -> void:
 	await frames(5)
 
 
+## Helpers from the fight who are in the picture. While a scene has put the crew
+## on stage there must be none, or somebody is there twice.
+func helpers_in_sight() -> int:
+	var count := 0
+	for node in level.get_children():
+		if node is CrewCameo and node.visible and not node.is_queued_for_deletion():
+			count += 1
+	return count
+
+
 ## A captain who falls too fast doesn't take Volt's scene down with him.
 func _volt_comes_early() -> void:
 	Party.reset()
@@ -207,14 +217,35 @@ func _volt_comes_early() -> void:
 	var scene := _arrival()
 	if scene:
 		await frames(60)
+		check(scene._cast.has("KURO") and helpers_in_sight() == 0, "there is one Kuro when Volt arrives")
 		scene.skipped = true
 		await until(func() -> bool: return hero.input == input and is_instance_valid(ward7.volt), 600)
 	await frames(2)
 	ward7.captain.take_hit(hit(99999))
 	check(is_instance_valid(ward7.volt) and ward7.captain.hp < ward7.captain.max_hp * RelayCaptainFight.VOLT_BY, "and then he can be beaten")
+	await _talk_at_the_relay()
 	fight.reset_fight()
 	level.queue_free()
 	await frames(5)
+
+
+## Kuro and Volt wait where the captain fell, and the talk at the relay puts
+## them on stage itself.
+func _talk_at_the_relay() -> void:
+	check(await until(func() -> bool: return fight.phase == 3 and helpers_in_sight() == 2, 300), "Kuro and Volt wait by the relay")
+	# _open_fight took the stage's scenes out, so borrow this one from a fresh copy.
+	var spare: Node = load("res://scenes/levels/ward7.tscn").instantiate()
+	var talk := spare.get_node(^"Stage/Story/RelayTalk") as StoryScene
+	talk.owner = null
+	talk.get_parent().remove_child(talk)
+	spare.free()
+	talk.by_hand = true
+	level.get_node(^"Stage").add_child(talk)
+	talk.play(hero)
+	await frames(3)
+	check(talk._cast.has("KURO") and talk._cast.has("VOLT") and helpers_in_sight() == 0, "there is one Kuro and one Volt in the talk at the relay")
+	talk.skipped = true
+	check(await until(func() -> bool: return not talk.playing, 600) and helpers_in_sight() == 0, "and nobody is left behind after it")
 
 
 func _an_omen(omen: BossOmen) -> void:
