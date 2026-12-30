@@ -311,7 +311,38 @@ def hazard_edge():
     return img
 
 
+def slab():
+    """Big cast blocks with a thin joint, instead of a light ledge every two metres."""
+    src = load("cinder_ward/slab")
+    keep = np.zeros(src.shape[:2], bool)
+    keep[8:27, 3:36] = True
+    wall = flatten(quilt(src, 228, 152, 14, 5, 6, keep), 10)
+    rng = np.random.default_rng(6)
+    for row in range(4):
+        y = row * 38
+        for k in range(4):
+            x = (k * 57 + 28 * (row % 2)) % 228
+            cols = (x + np.arange(57)) % 228
+            wall[y:y + 38, cols] *= 1 + rng.uniform(-0.05, 0.05)
+            wall[y:y + 38, x] *= 0.6
+            wall[y:y + 38, (x + 1) % 228] *= 1.14
+        wall[y] *= 0.6
+        wall[y + 1] *= 1.14
+    return wall
+
+
+def rock():
+    """The same rock over a wider stretch, its pale boulders toned down."""
+    src = load("hub/rock")
+    grey = luma(src)
+    limit = np.percentile(grey, 88)
+    src = src * np.where(grey > limit, (limit + (grey - limit) * 0.3) / np.maximum(grey, 1), 1)[..., None]
+    return quilt(src, 240, 160, 44, 16, 9)
+
+
 def cinder_ward():
+    save("cinder_ward", "slab", slab())
+    save("hub", "rock", rock())
     concrete, keep = plain_concrete()
     wall = flatten(quilt(concrete, 200, 160, 20, 7, 3, keep), 12)
     brick = cinder_brick()
@@ -329,14 +360,52 @@ def cinder_ward():
         save("cinder_ward", name, road)
 
 
+def tailor_wall():
+    """Striped paper with a mended patch here and there, not eight in every seven metres."""
+    src = load("missions/tailor_wall")
+    paper = np.median(np.concatenate([src[2:15], src[62:74]]), axis=0)      # each stripe's own colour
+    clean = np.repeat(paper[None], 144, 0)
+    clean *= 1 + (np.random.default_rng(3).normal(0, 0.012, (144, 144)))[..., None]
+    wall = np.tile(clean, (2, 3, 1))
+    # Each patch: where it is in the painting (left, top, right, bottom), and which copy keeps it.
+    for (x0, y0, x1, y1), col, row in (((18, 15, 56, 57), 0, 0), ((104, 30, 133, 58), 2, 0),
+            ((3, 70, 58, 125), 1, 1), ((87, 88, 139, 138), 2, 1)):
+        piece = src[y0:y1, x0:x1]
+        off = np.abs(piece - clean[y0:y1, x0:x1]).sum(2) > 45
+        solid = blur(off.astype(float), 1.2) > 0.4
+        for _ in range(2):  # fill the middle: anything with patch on both sides belongs to it
+            solid = (np.maximum.accumulate(solid, 1) & np.maximum.accumulate(solid[:, ::-1], 1)[:, ::-1]
+                     & np.maximum.accumulate(solid, 0) & np.maximum.accumulate(solid[::-1], 0)[::-1])
+        wall[row * 144 + y0:row * 144 + y1, col * 144 + x0:col * 144 + x1][solid] = piece[solid]
+    return wall
+
+
 def ward7():
+    holes = bricks(load("ward7/abattoir_tile"), (9.25, 9.375), (0, 0), (7, 7), (26, 24), 5, False, spare=0.12, even=0.5)
+    save("ward7", "abattoir_tile", holes)
+    save("missions", "tailor_wall", tailor_wall())
     save("ward7", "concrete", grade(flatten(quilt(load("cinder_side/plaster_old"), 200, 160, 40, 12, 2), 14), "4a3d40", 0.7, 0.9))
     save("ward7", "metal", grade(panels(load("cinder_ward/metal"), 5, 4, 7), "55403f", 0.7, 1.0, 0.6))
     save("ward7", "plate", grade(panels(load("cinder_ward/plate"), 4, 4, 8, 0.05, False), "553c3a", 0.6, 1.0, 0.6))
-    save("ward7", "tunnel_tiles", load("ward7/abattoir_tile"))
+    save("ward7", "tunnel_tiles", holes)
+
+
+def shed_wall():
+    """Clean panels with one green line at chest height, not one every four metres."""
+    src = load("dock19/shed_wall")
+    rusty = src.copy()
+    rusty[36:66] = np.median(src[24:34], axis=0)  # a panel without the line
+    plain = np.repeat(np.median(rusty, axis=1)[:, None], 80, 1)  # and one without rust
+    plain[:, 10:15] = src[24:34, 10:15].mean(0)
+    plain[:4], plain[74:] = src[:4], src[74:]
+    upper = np.concatenate([np.concatenate([plain, rusty, plain, plain], 1), np.concatenate([plain, plain, plain, rusty[:, ::-1]], 1)], 0)
+    lower = np.concatenate([src, plain, plain, plain], 1)
+    lower[36:50] = np.tile(np.median(src[36:50], axis=1)[:, None], (1, 320, 1))
+    return np.concatenate([upper, lower], 0)
 
 
 def dock19():
+    save("dock19", "shed_wall", shed_wall())
     save("dock19", "concrete", grade(panels(load("hub/bunker_wall"), 3, 2, 4, 0.05), "55584f", 0.7, 1.1, 0.7))
     save("dock19", "metal", grade(panels(load("cinder_ward/metal"), 5, 4, 9), "40464c", 0.75, 1.0, 0.9))
     save("dock19", "plate", grade(panels(load("cinder_ward/plate"), 4, 4, 10, 0.05, False), "3b4349", 0.8, 1.0, 0.8))
@@ -359,7 +428,17 @@ def nave_wall():
     return img
 
 
+def pump_wall():
+    """Wet brick with the pale slime line on one course in ten."""
+    src = load("metro/pump_wall")
+    clean, slimy = calm(src[2:26], 0.3), src[26:50]
+    order = [clean, clean, slimy, clean, clean, clean, clean, clean, clean, clean]
+    rng = np.random.default_rng(4)
+    return np.concatenate([np.roll(c, int(rng.integers(204)), 1) for c in order], 0)
+
+
 def metro():
+    save("metro", "pump_wall", pump_wall())
     save("metro", "nave_wall", nave_wall())
     save("metro", "concrete", grade(load("metro/platform_slab"), "56555a", 0.6, 0.9))
     save("metro", "metal", grade(panels(load("cinder_ward/metal"), 5, 4, 11), "3f4047", 0.8, 1.0, 0.7))
@@ -385,7 +464,21 @@ def centre():
     save("centre", "station_tile", wall * 0.82)  # a hero in black needs contrast, not glare
 
 
+def school_wall():
+    """Green tiles to waist height and cream above, with one row of coat hooks in three."""
+    src = load("ward3/school_wall")
+    bare = src.copy()
+    row = src[0:12]
+    bare[12:24] = np.roll(row, 48, 1)
+    bare[24:36], bare[36:48] = np.roll(row, 36, 1), np.roll(row, 60, 1)
+    bare[:48] = calm(bare[:48], 0.4)
+    low = np.concatenate([src, bare, bare], 1)
+    cream = np.concatenate([bare[:48], bare[:48]], 0)
+    return np.concatenate([np.concatenate([cream, cream[:, ::-1], cream], 1), low], 0)
+
+
 def ward3():
+    save("ward3", "school_wall", school_wall())
     # The stripes come round every 26 pixels, so three of them join up. The roads get their join hidden.
     save("ward3", "barrier_concrete", load("ward3/barrier_concrete")[10:88, 10:88])
     for road in ("road_wet", "road_scar"):
