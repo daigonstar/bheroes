@@ -163,7 +163,9 @@ func _run() -> void:
 	hero.take_hit(killing_blow())
 	await wait(0.5)
 	check(Music.current == &"", "the hush before the boss is silent")
-	await wait(3.0)
+	# The hero is back 1.5 s after falling, and the stand-in song lasts 2 s before it
+	# starts over. Look in the middle of it: 3 s landed on the very moment it restarts.
+	await wait(2.0)
 	check(hero.hp > 0 and Music.current == level.zone_music and Music.is_playing(), "the music comes back after a fall in the hush")
 	var boss := level.boss
 	boss.introduced = true
