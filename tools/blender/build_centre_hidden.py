@@ -308,7 +308,7 @@ def night_market(b, layout):
 
 def hidden_rooms(b, layout):
     top = Z(-280)
-    look = {"studio": ("back_brick", "carpet", PALE, 4.0), "flat": ("gala_wall", "marble", PALE, 4.4), "watch": ("ward_panel", "ward_panel", DUSK, 4.4)}
+    look = {"studio": ("back_brick", "carpet", (0.33, 0.31, 0.37), 4.0), "flat": ("gala_wall", "marble", PALE, 4.4), "watch": ("ward_panel", "ward_panel", DUSK, 4.4)}
     for s in layout["solids"]:
         x0, x1, z0, z1 = box_of(s)
         k = s["kind"]
@@ -352,9 +352,21 @@ def hidden_rooms(b, layout):
         x, z = 4.4 + (i % 8) * 0.72, 3.0 + (i // 8) * 0.72
         b.box(x, x + 0.6, 3.86, 4.0, z, z + 0.6, (0.42, 0.36, 0.3) if (i + i // 8) % 2 else (0.3, 0.26, 0.26), "tex_wood")
     b.box(15.6, 19.0, 3.84, 4.0, 2.2, 5.6, SHADE, "tex_metal")
-    for k in range(24):
-        x, z = 15.8 + (k % 6) * 0.53, 2.4 + (k // 6) * 0.8
-        b.box(x, x + 0.4, 3.8, 3.84, z, z + 0.6, tuple(v * (0.3 + 0.12 * (k * 5 % 6)) for v in hexcol((PINK, VIOLET, BLUE)[k % 3])), "neon")
+    sleeves = ((0.63, 0.24, 0.39), (0.30, 0.30, 0.63), (0.75, 0.63, 0.48), (0.24, 0.42, 0.51), (0.45, 0.27, 0.54), (0.18, 0.18, 0.24))
+    for row in range(4):  # record spines leaning on four boards, with one sleeve facing out on each
+        z = 2.3 + row * 0.8
+        b.box(15.65, 18.95, 3.5, 3.84, z, z + 0.06, (0.4, 0.28, 0.2), "tex_wood")
+        face, x, k = 15.95 + (row * 5 % 4) * 0.6, 15.75, row * 7
+        while x < 18.75:
+            if face <= x < face + 0.62:
+                b.box(x, x + 0.56, 3.56, 3.62, z + 0.06, z + 0.62, sleeves[k % 6])
+                b.cyl((x + 0.28, 3.54, z + 0.34), 0.2, 0.03, "y", (0.05, 0.05, 0.08), 14)
+                b.cyl((x + 0.28, 3.52, z + 0.34), 0.07, 0.03, "y", sleeves[(k + 2) % 6], 10)
+                x, face = x + 0.62, 0.0
+            else:
+                b.box(x, x + 0.09, 3.58, 3.84, z + 0.06, z + 0.56 + 0.03 * (k * 5 % 3), sleeves[(k * k + k // 3) % 6])
+                x += 0.12 if k % 7 else 0.24
+            k += 1
     b.lamp(17.2, 2.0, 3.6, PINK, 6.0, 1.2)
     b.box(6.8, 9.2, 1.6, 2.4, 0.0, 1.0, (0.36, 0.28, 0.24), "tex_wood")
     for x in (7.1, 8.3):
