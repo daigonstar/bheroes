@@ -110,8 +110,8 @@ the numbers are in `scenes/enemies/chrono.tscn`. How bosses work in general:
 - He is beaten and walks away. The lines are on `Stage/BossArena`: **Meeting**
   and **Parting**.
 
-The practice bots, with the crew at level 14: the one that defends won 7 fights
-out of 7 in 43 to 64 seconds, and the one that only mashes lost 3 out of 3.
+The practice bots, with the crew at level 14: the one that defends won 9 fights
+out of 9 in 42 to 54 seconds, and the one that only mashes lost 4 out of 5.
 
 ## The look
 
@@ -121,7 +121,24 @@ files in `art_source/blender/`. Run it after you move a block, so the 3D follows
 ([stage-editing.md](stage-editing.md)). The sky comes from
 `tools/make_ward3_sky.py`.
 
-Still stand-ins: the people, both enemies, and most of Chrono's frames. Prompts:
+**Props are 3D models, not flat pictures.** Each one is a function in
+`tools/blender/ward3_props.py` (`phone_box`, `bench`, `pupil_desk`...), and its
+surfaces are cut from the painted sheets. To repaint one, change the sheet, then run:
+
+1. `python tools/slice_ward3.py`
+2. `python tools/make_ward3_skins.py`, which packs the skins into
+   `assets/textures/ward3/prop_skins.png`
+3. `build_ward3.py -- school` (or `main`, `tenements`, `exchange`, `post`), and
+   `--kit` for the things that move: rocks, slabs and pylons in `assets/3d/ward3/kit/`
+
+The moving ones are put in the game by `scripts/world/ward3/ward3_model.gd`.
+
+The Warden has one painted set of frames, and `reuse` in
+`art_source/enemies/containment_warden/manifest.json` puts them together into a
+different animation for each attack. Paint a real one under the same name and it
+takes over.
+
+Still stand-ins: Mrs. Oyama and the containment unit. Prompts:
 [Ward-3 art](../ward3_art_prompts.md), [Chrono](../chrono_sprite_prompts.md),
 [music](../ward3_music_prompts.md).
 

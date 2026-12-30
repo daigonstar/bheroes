@@ -55,6 +55,10 @@ with open(os.path.join(cw.ROOT, "assets", "textures", "ward3", "pieces.json")) a
 class Builder(cw.Builder):
     """Nothing in this ward is a plain colour: whatever has no picture of its own is painted metal."""
     paint_light = 1.0  # how much light the painted props take: less in the bright rooms
+    # Godot turns the "." in a lamp's name into "_", so "4.5" metres and 0.9 bright is read
+    # as 4 metres and 5 bright. True writes "4p5" and gives the numbers as they stand here.
+    # The other sets were lit by eye with the misread numbers, so they keep them.
+    exact_lamps = False
 
     def hull(self, corners, col, mat="lit", *args, **kw):
         if mat == "lit":
@@ -63,6 +67,14 @@ class Builder(cw.Builder):
 
     def cyl(self, c, r, length, axis, col, segs=8, mat="lit"):
         super().cyl(c, r, length, axis, col, segs, "tex_metal" if mat == "lit" else mat)
+
+    def to_objects(self, *args, **kw):
+        objs = super().to_objects(*args, **kw)
+        if self.exact_lamps:
+            for ob in objs:
+                if ob.name.startswith("lamp_"):
+                    ob.name = ob.name.replace(".", "p")
+        return objs
 
 
 # ---------------------------------------------------------------- pieces of the ward
@@ -264,10 +276,10 @@ def solid(b, s, n):
     elif k == "van_roof":
         relief_van(b, x0, x1, z1)
     elif k == "shelter":
-        b.box(x0, x1, -0.5, 1.6, z1 - 0.16, z1 - 0.05, DUSK, "tex_metal")
-        b.box(x0 - 0.04, x1 + 0.04, -0.54, 1.64, z1 - 0.05, z1, GRATE, "tex_plat_grate")
+        b.box(x0, x1, -0.5, 2.4, z1 - 0.16, z1 - 0.05, DUSK, "tex_metal")
+        b.box(x0 - 0.04, x1 + 0.04, -0.54, 2.44, z1 - 0.05, z1, GRATE, "tex_plat_grate")
         b.box(x0, x1, -0.56, -0.5, z1 - 0.15, z1 - 0.08, glow(LAMP), "neon")
-        props.bus_shelter(b, x0, x1, -0.3, 1.35, z1 - 0.16)
+        props.bus_shelter(b, x0, x1, -0.3, 1.7, z1 - 0.16)
         b.lamp((x0 + x1) / 2, -0.6, 2.6, LAMP, 5.0, 1.2)
     elif k == "scaffold":
         props.scaffold(b, x0, x1, z1, SODIUM)
@@ -795,7 +807,8 @@ def thirty_chairs(b, x):
 
 def build_school(layout):
     b, far = Builder("school"), cw.Builder("far")
-    b.paint_light = 0.62
+    b.paint_light = 0.95
+    b.exact_lamps = True
     look = ("school_floor", "school_wall", (0.5, 0.5, 0.46), LAMP, 4.6)
     roof_z = Z(-262)  # 6.55 m: indoor corridor ceiling and walkable rooftop
     for s in layout["solids"]:
@@ -890,9 +903,6 @@ def build_school(layout):
             props.lounge_table(b, rx + 9.6, 2.55)
             props.staff_sink(b, rx + 13.6, 3.65)
             props.notice_board(b, rx + 9.6, 1.9, 4.4)
-
-    # The pale band of the painted wall burns out easily, so the lamps indoors are turned well down.
-    b.lamps = [(x, y, z, c, r, e if z > roof_z or 50.0 < x < 90.0 else e * 0.42) for x, y, z, c, r, e in b.lamps]
 
     cw.skyline(far, -25, 105, 30.0, 46.0, 12.0, 26.0, (0.26, 0.27, 0.34), 19, uv_scale=0.4, tex_pool=("tex_city_tenement", "tex_city_industrial"))
     cw.skyline(far, -50, 130, 66.0, 96.0, 24.0, 46.0, (0.24, 0.26, 0.36), 20, uv_scale=0.24)
