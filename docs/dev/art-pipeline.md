@@ -405,3 +405,10 @@ letters. `python3 tools/slice_font.py` cuts it into `assets/fonts/painted.png`
 and `painted.fnt`; Godot imports the `.fnt` as a normal font. A bitmap font
 doesn't resize, so cut it at the size you will draw it (`--cap 14` is the
 capital height in game pixels). Check it with `tools/godot/capture_font.gd`.
+
+## The rail-lancer's gun
+
+The sniper's gun turns with its laser. While it aims, the game draws two pieces from
+`assets/enemies/rail_lancer/aim.png`: the kneeling body, and the head, arms and gun. After packing a
+new rail-lancer sheet, run `python tools/make_lancer_aim.py preview.png` and look at the preview. If the
+cut is off, change the shapes at the top of that script.
