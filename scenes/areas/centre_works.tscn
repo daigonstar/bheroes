@@ -388,7 +388,7 @@ script = ExtResource("scene")
 mark_id = &"gn_edda"
 after_clear = true
 any_pair = true
-lines = PackedStringArray("@camera 200 -60 1.4", "@wait 0.8", "EDDA: Hold still, love. Nearly done.", "RENJI: She's Hollow. || SAKURA: Hello? ...Oh. She's Hollow. She can't hear me. || KURO: She is Hollow. Her hands are not.", "@wait 0.8", "VOLT: ...Wait. Something in my buffer just fired. A kettle. A bad lamp. A voice.", "RENJI: You know her? || SAKURA: Volt, do you know her? || KURO: You recognise her.", "VOLT: No. I have never met this woman. My records have no entry for her.", "@wait 0.8", "VOLT: Yet my hand moved to steady her brush before I gave the command.", "@camera hero")
+lines = PackedStringArray("@camera 200 -60 1.4", "@wait 0.8", "EDDA: Hold still, love. Nearly done.", "RENJI: She's Hollow. || SAKURA: Hello? ...Oh. She's Hollow. She can't hear me. || KURO: She is Hollow. Her hands are not.", "@wait 0.8", "VOLT: ...Wait. Something in my buffer just fired. A kettle. A bad lamp. A voice.", "RENJI: You know her? || SAKURA: Volt, do you know her? || KURO: You recognise her.", "VOLT: No. I have never met this woman. My records have no entry for her.", "@wait 0.8", "VOLT: Yet my hand moved to steady her brush before I gave the command.", "VOLT: Her bench is wired to the tower. I have unplugged it. I do not know why. It seemed polite.", "@camera hero")
 
 [node name="TheList" type="Node2D" parent="Stage/Story"]
 position = Vector2(3400, 1400)

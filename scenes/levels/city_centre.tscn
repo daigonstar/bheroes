@@ -985,7 +985,7 @@ prompt = "LOOSE PAGE"
 [node name="Flowers" type="Area2D" parent="Stage/Quests"]
 position = Vector2(2540, 0)
 script = ExtResource("talk")
-lines = PackedStringArray("FLOWER SELLER: They're for the clinic, sorry. They only take white. Four years I've sent white.", "FLOWER SELLER: I put in a yellow one once, for a joke. Nobody said a word. I don't think that anybody looks at them.")
+lines = PackedStringArray("FLOWER SELLER: They're for the clinic, sorry. They only take white. Three years I've sent white.", "FLOWER SELLER: I put in a yellow one once, for a joke. Nobody said a word. I don't think that anybody looks at them.")
 
 [node name="Commuter" type="Area2D" parent="Stage/Quests"]
 position = Vector2(3960, 0)

@@ -24,12 +24,16 @@ const RING_REACH := 40.0
 @export var comes_in_at := 250.0
 ## Said over his entrance, with stage directions (see StoryScene).
 @export var meeting := PackedStringArray()
+## Said when the party comes back after a defeat, one line a try, in this order.
+## The last one stays. He remembers every try, and nobody asks him how.
+@export var again := PackedStringArray()
 ## Said once he's down, and by whom he leaves behind.
 @export var parting := PackedStringArray()
 
 var chrono: ChronoBoss
 var pockets: Array[StasisPocket] = []
 var tear: RiftTear
+var _tries := 0
 
 
 func _begin_fight() -> void:
@@ -64,6 +68,13 @@ func _entrance() -> void:
 	await scene.perform(StoryCaption.for_crew(meeting))
 	scene.cue.disconnect(step_out)
 	_arrive()
+
+
+func _quick_entrance() -> void:
+	if again.is_empty():
+		return
+	StoryCaption.say(get_tree(), [again[mini(_tries, again.size() - 1)]])
+	_tries += 1
 
 
 func _arrive() -> void:

@@ -36,8 +36,8 @@ lines = PackedStringArray("A wanted sheet, pinned over the blue cross. Under it,
 [sub_resource type="Resource" id="ward3"]
 script = ExtResource("2")
 after = &"ward3"
-first = PackedStringArray("A blue blanket tag from a clinic van, pinned dead centre. Under it, in Lantern's hand: 'Who drives them?'", "Three strings run on from WARD-3: EAST MONORAIL, ASH-VEIL TEMPLE, KUROGANE FOUNDRY. The last pin has been taken out and put back in, a lot.")
-lines = PackedStringArray("Three strings run on from WARD-3: EAST MONORAIL, ASH-VEIL TEMPLE, KUROGANE FOUNDRY. The last pin has been taken out and put back in, a lot.")
+first = PackedStringArray("A blue blanket tag from a clinic van, pinned dead centre. Under it, in Lantern's hand: 'Who drives them?'", "Three strings run on from WARD-3: EAST MONORAIL, BROKEN SKULLS TEMPLE, KUROGANE FOUNDRY. The last pin has been taken out and put back in, a lot.")
+lines = PackedStringArray("Three strings run on from WARD-3: EAST MONORAIL, BROKEN SKULLS TEMPLE, KUROGANE FOUNDRY. The last pin has been taken out and put back in, a lot.")
 
 [resource]
 script = ExtResource("1")

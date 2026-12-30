@@ -14,7 +14,7 @@ lines = PackedStringArray("Ignis: The drum was a BUCKET! We were EIGHT!")
 script = ExtResource("2")
 after = &"dock19"
 id = &"big_brother"
-first = PackedStringArray("Sakura: Why is he so angry all the time, Ignis? I helped him with the van and he still acts like I'm going to leave.", "Ignis: ...Takeda was everything to him, kid. Then the old man got taken, I ran off, and Lantern's other guy went bad.", "Ignis: I've been watching his back from the roofs for years. He's not mad at you. He just expects everybody to walk.", "Sakura: ...Oh. You've been watching out for him this whole time?", "Ignis: Don't tell him I said that! He'll throw a boot at me!")
+first = PackedStringArray("Sakura: Why is he so angry all the time, Ignis? I helped him with the van and he still acts like I'm going to leave.", "Ignis: ...Takeda was everything to him, kid. Then the old man got taken, I ran off, and Lantern's other guy walked out.", "Ignis: I've been watching his back from the roofs for years. He's not mad at you. He just expects everybody to walk.", "Sakura: ...Oh. You've been watching out for him this whole time?", "Ignis: Don't tell him I said that! He'll throw a boot at me!")
 lines = PackedStringArray("Ignis: He's a stubborn idiot, alright? Give him a minute. He'll get there.")
 
 [sub_resource type="Resource" id="guard"]
@@ -56,7 +56,7 @@ lines = PackedStringArray("They're just sitting. There's a stool free.")
 script = ExtResource("2")
 after = &"ward3"
 id = &"ward3"
-first = PackedStringArray("Ignis: Somebody ELSE used the fire on you?! 'Three doors down, same fire'? Who SAYS that to a person?!", "Sakura: Ignis.", "Ignis: I'm just SAYING! If he turns up here, I'm awake! ...Sakura, have you had any dinner? Shut up! It's a normal question!")
+first = PackedStringArray("Ignis: He KILLED one of yours?! And he made JOKES about it?! 'One slow courier'? Who SAYS that to a person?!", "Sakura: Ignis.", "Ignis: I'm just SAYING! If he turns up here, I'm awake! ...Sakura, have you had any dinner? Shut up! It's a normal question!")
 lines = PackedStringArray("Ignis: Go to the foundry with him, will you? I'd come, but I've got a THING! ...It's a real one, this time.")
 
 [resource]
