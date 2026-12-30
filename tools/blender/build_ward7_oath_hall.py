@@ -142,7 +142,7 @@ def dress(b, layout):
     # Back room: swords on a rack, and a closed platform behind glass.
     for i in range(6):
         b.box(70.0, 73.2, 1.3, 1.36, 0.35 + i * 0.16, 0.4 + i * 0.16, C["steel"] if i % 2 else LACQUER, "lit")
-    b.box(73.4, right, BACK - 0.5, BACK, 0.0, 5.4, STEEL, "tex_tunnel_tiles")
+    b.box(73.4, right, BACK - 0.5, BACK, 0.0, 5.4, (0.24, 0.21, 0.23), "tex_tunnel_tiles")
     place(b, "door_hazard_tall", 74.75, 0.0, BACK - 0.62, col=STEEL)
     sign(b, "sign_arrow", 74.8, 3.4, BACK - 0.62, RED)
     for d in layout.get("doors", []):

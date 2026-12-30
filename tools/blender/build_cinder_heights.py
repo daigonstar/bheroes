@@ -88,7 +88,7 @@ def solids(b, items):
             b.box(x0, x1, -1.44, 0.6, z1 - 0.1, z1, (0.3, 0.35, 0.37), "tex_slab", grime=0.02)
             b.box(x0, x1, 0.9, 3.0, z1 - 0.02, z1 + 0.03, hexcol("2e6a70"), "lit", grime=0)  # the channel, still running
             for x in (x0 + 0.7, x1 - 2.2):
-                b.box(x, x + 1.4, 1.5, 1.62, z1 + 0.03, z1 + 0.04, hexcol("7fd8d8"), "neon")
+                b.box(x, x + 1.4, 1.5, 1.62, z1 + 0.03, z1 + 0.04, tuple(v * 0.45 for v in hexcol("7fd8d8")), "neon")
         elif k == "grating":
             cw.catwalk3d(b, x0, x1, z1, tunnel=True)
         elif k == "roof_deck":
@@ -272,7 +272,7 @@ def downworks(b, w):
     r = random.Random(7)
     for i in range(16):
         x = r.uniform(1, w - 2)
-        b.box(x, x + r.uniform(0.6, 1.8), 1.0 + r.random() * 2.6, 1.06 + r.random() * 2.6 + 0.03, 0.04, 0.05, hexcol("6fc8c8"), "neon")
+        b.box(x, x + r.uniform(0.6, 1.8), 1.0 + r.random() * 2.6, 1.06 + r.random() * 2.6 + 0.03, 0.04, 0.05, tuple(v * 0.45 for v in hexcol("6fc8c8")), "neon")
     for i in range(6):
         cw.ref_props.rubble_heap(b, 10.0 + i * 5.4, 1.6 - (i % 2) * 0.7, 0.0, 2.2, i)
     for i in range(34):  # shoes, bags, boxes: what the water brought
@@ -282,7 +282,7 @@ def downworks(b, w):
         b.box(x, x + s, 2.0 + r.random(), 2.3 + r.random(), z, z + s * 0.7, hexcol(r.choice(("7a4a3a", "4a5a7a", "8a7a5a", "5a3a4a", "a89a88"))), "lit")
     for x, c in ((5.0, "ffc890"), (13.0, AQUA), (19.0, "ff8a50"), (25.0, "ffc890"), (31.0, "ff8a50"), (38.0, AQUA), (42.5, "ffc890")):
         b.lamp(x, -1.0, 3.4, c, 8.5, 1.6)
-        b.box(x - 0.6, x + 0.6, back - 0.5, back - 0.36, 5.6, 5.72, hexcol(c), "neon")
+        cw.bulkhead_lamp(b, x, back, 5.66, hexcol(c))
         b.lamp(x, 2.4, 5.0, c, 7.0, 1.0)
     door_at(b, 2.5, 0.0, 2.4, "ffc46b", col=C["steel_dk"], tex="tex_metal", shut=False)
 

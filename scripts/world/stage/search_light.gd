@@ -8,6 +8,7 @@ extends Node2D
 signal spotted
 
 const LAYER_WORLD := 1
+const SLICES := 10  ## how many thin wedges the beam is drawn with
 
 @export_file("*.tscn") var calls_in := "res://scenes/enemies/red_samurai.tscn"
 @export var max_calls := 2
@@ -93,8 +94,12 @@ func _draw() -> void:
 	var half := deg_to_rad(spread) / 2.0
 	var c := Color(1.0, 0.3, 0.25) if _alarm > 0.0 else Color(1.0, 0.9, 0.72).lerp(Color(1.0, 0.45, 0.3), clampf(_seen / spot_time, 0, 1))
 	for angle: float in ([a, -a, 0.0] if Engine.is_editor_hint() else [a]):
-		var pts := PackedVector2Array([Vector2.ZERO, Vector2.DOWN.rotated(angle + half) * reach, Vector2.DOWN.rotated(angle - half) * reach])
-		draw_polygon(pts, PackedColorArray([Color(c, 0.42), Color(c, 0.04), Color(c, 0.04)]))
+		for i in SLICES:  # brightest down the middle, faint at the edges and gone at the end
+			var from := lerpf(-half, half, float(i) / SLICES)
+			var to := lerpf(-half, half, float(i + 1) / SLICES)
+			var bright := 0.1 + 0.34 * (1.0 - absf(from + to) / (2.0 * half))
+			var pts := PackedVector2Array([Vector2.ZERO, Vector2.DOWN.rotated(angle + to) * reach, Vector2.DOWN.rotated(angle + from) * reach])
+			draw_polygon(pts, PackedColorArray([Color(c, bright), Color(c, 0.0), Color(c, 0.0)]))
 	draw_circle(Vector2.ZERO, 5.0, c)
 	draw_circle(Vector2.ZERO, 3.0, Color.WHITE)
 	if Engine.is_editor_hint():
