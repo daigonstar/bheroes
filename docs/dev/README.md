@@ -35,6 +35,7 @@ that step needs.
 | [hero-missions.md](hero-missions.md) | The side missions that belong to one hero, and the pieces they add |
 | [hero-secrets.md](hero-secrets.md) | Places only some heroes can reach: what's where, how they open for a new hero, and how to add one |
 | [cutscenes.md](cutscenes.md) | Dialogue, banter and cutscenes: how to write and stage them. How each character talks: [voices.md](../story/voices.md) |
+| [story-editor.md](story-editor.md) | The desktop app for dialogue, cutscenes, the Story bible and story mistakes: drag people about instead of typing numbers |
 | [tutorial.md](tutorial.md) | The lessons in Noodle Street: how they work, how to change one or add your own |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
 | [metro.md](metro.md) | The Flooded Metro ward: its areas, quests, the Glass Choir, and Astral Sight |

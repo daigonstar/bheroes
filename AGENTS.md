@@ -26,6 +26,7 @@ If two documents disagree, the master wins. Fix the other one or say so. Don't s
 
 - **In a Claude project thread:** write it into the master the same day.
 - **Anywhere else:** add it to `private/new-canon.md` with the date and Robb's own words. It is moved into the master later. Until then, a newer entry there wins over the master.
+- **The part of `private/new-canon.md` between the `story-editor` marks** is written by [Robb's story editor](docs/dev/story-editor.md). Move those entries into the master too, but leave the part itself: the app clears it once the refreshed copy has them.
 
 ## Working with Robb
 
@@ -50,6 +51,7 @@ If two documents disagree, the master wins. Fix the other one or say so. Don't s
 | Code style, look, git | `docs/dev/conventions.md` |
 | A stage or its 3D set | `docs/dev/stage-editing.md`, `docs/dev/art-pipeline.md` |
 | Dialogue, banter, cutscenes | `docs/story/voices.md`, `docs/dev/cutscenes.md` |
+| The story editor app | `docs/dev/story-editor.md` |
 | A boss | `docs/dev/boss-fights.md` |
 | Hits, jumps, movement | `docs/dev/combat-feel.md` |
 | Heroes, who goes on a mission | `docs/dev/party.md`, `docs/dev/hero-secrets.md` |
