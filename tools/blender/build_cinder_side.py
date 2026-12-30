@@ -97,6 +97,7 @@ def doorway(b, cx, y, w=1.5, h=2.5, col=WOOD, tex="tex_planks_dark", lamp=WARM):
     b.box(cx - 0.3, cx + 0.3, y - 0.34, y - 0.16, h + 0.28, h + 0.36, C["steel_dk"])
     b.box(cx - 0.24, cx + 0.24, y - 0.32, y - 0.18, h + 0.23, h + 0.28, hexcol(lamp), "neon")
     b.lamp(cx, y - 1.0, h - 0.2, lamp, 5.5, 1.3)
+    cw.doorstep(b, cx, y - 0.18, 0.0, w)
 
 
 def alley_mouth(b, cx, back=7.0, lamp="ffc46b"):
@@ -111,6 +112,7 @@ def alley_mouth(b, cx, back=7.0, lamp="ffc46b"):
         s = 0.62 - i * 0.17
         b.box(cx - s, cx + s, y - 0.19 - i * 0.01, y - 0.17 - i * 0.01, 0.0, 2.5 - i * 0.35, tuple(v * k for v in hexcol(lamp)), "neon")
     b.lamp(cx, y - 1.1, 1.8, lamp, 5.5, 1.1)
+    cw.doorstep(b, cx, y - 0.2, 0.0, w)
 
 
 def side_wall(b, s):

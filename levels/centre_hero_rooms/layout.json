@@ -19,8 +19,8 @@
   "checkpoints": [],
   "zones": [],
   "doors": [
-    {"id":"vault_door","x":110,"y":0,"style":"door","label":"BACK TO THE MARKET","inside":true},
-    {"id":"pumphouse_door","x":1310,"y":0,"style":"door","label":"BACK TO THE RIVER","inside":true}
+    {"id":"vault_door","x":165,"y":0,"style":"door","label":"BACK TO THE MARKET","inside":true},
+    {"id":"pumphouse_door","x":1365,"y":0,"style":"door","label":"BACK TO THE RIVER","inside":true}
   ],
   "side_areas": [
     {"id":"vault","x":0,"y":-280,"w":800,"h":380},

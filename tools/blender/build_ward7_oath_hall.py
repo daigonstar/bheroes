@@ -150,6 +150,7 @@ def dress(b, layout):
         x = door_x(d, y, 3300.0)
         place(b, "door3d_noodle", x, 0.0, y, col=(0.7, 0.62, 0.58))
         b.lamp(x, 1.8, 2.0, PAPER, 4.5, 1.0)
+        cw.doorstep(b, x, y, 0.0, 1.7)
     for piece, x, y in (("crates", 6.0, 3.0), ("cabinets", 16.0, 3.4), ("trash_can", 66.2, 3.2), ("crates", 77.0, 2.8)):
         place(b, piece, x, 0.0, y, col=STEEL)
 

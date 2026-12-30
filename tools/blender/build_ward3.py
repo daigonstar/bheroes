@@ -523,7 +523,7 @@ def dress_crossing(b, layout):
     for x in (189.0, 207.4, 227.0):
         lamp_post(b, x, 0.0, 1.5, PALE_GREEN)
     for g, title in ((8050, "door_service"), (8480, "door_hazard_tall")):  # behind the two gates
-        props.door(b, X(g), FY + 0.5, 0.0, title, EMERALD if title == "door_service" else SODIUM)
+        props.door(b, X(g), FY + 0.5, 0.0, title, EMERALD if title == "door_service" else SODIUM, step=False)
     props.poster_board(b, 194.4, FY + 0.6)
     props.pylon(b, 218.0, FY - 0.4)
     chunk(b, 209.0, FY + 0.6, 6.4, 3.0, 1.6, 0.9, seed=209)
@@ -683,7 +683,7 @@ def build_tenements(layout):
             continue
         x, z = X(s["x"]) + 1.6, Z(s["y"])
         while x < X(s["x"] + s["w"]) - 1.0:
-            props.door(b, x, y - 0.06, z, "door3d_tenement")
+            props.door(b, x, y - 0.06, z, "door3d_tenement", step=False)
             for wz in (z + 0.94, z + 1.9):
                 b.box(x + 0.94, x + 2.06, y - 0.16, y - 0.04, wz, wz + 0.06, WOOD, "tex_timber")
             b.box(x + 1.47, x + 1.53, y - 0.13, y - 0.04, z + 1.0, z + 1.9, WOOD, "tex_timber")

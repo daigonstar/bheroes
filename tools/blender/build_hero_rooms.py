@@ -84,6 +84,7 @@ def room(b, ox, solids, look):
     b.box(ox + 2.0, ox + 3.7, back - 0.14, back, 0.0, 2.6, SHADE, "tex_metal")
     b.box(ox + 2.15, ox + 3.55, back - 0.18, back - 0.14, 0.0, 2.4, (0.03, 0.03, 0.05), "neon")
     b.box(ox + 2.15, ox + 3.55, back - 0.2, back - 0.14, 2.45, 2.53, hexcol(lights[1]), "neon")
+    cw.doorstep(b, ox + 2.85, back - 0.18, 0.0, 1.4)
     # Tube lights, and the pools they throw.
     z = roof - 0.5
     for i in range(4):

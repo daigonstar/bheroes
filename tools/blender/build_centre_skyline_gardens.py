@@ -83,7 +83,7 @@ def dress(b, layout):
     for i in range(24):
         x, z = 9.7 + (i % 8) * 0.3, 1.0 + (i // 8) * 0.62
         b.box(x, x + 0.18, BACK - 0.28, BACK - 0.24, z, z + 0.34, hexcol(GOLD), "neon")
-    door(b, "door_wood", 3.0, GALLERY, BACK - 0.12, WARM)
+    door(b, "door_wood", 3.0, GALLERY, BACK - 0.12, WARM, step=False)
     door(b, "door_wood", door_x(next(d for d in layout["doors"] if d["id"] == "flat_door"), BACK - 0.12, WIDTH), GALLERY, BACK - 0.12, PINK)
     place(b, "cabinets", 6.0, GALLERY, 2.6, col=CARD)
     for x in (10.0, 18.0, 24.0):

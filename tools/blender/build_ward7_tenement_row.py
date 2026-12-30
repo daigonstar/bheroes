@@ -132,7 +132,7 @@ def doorway(b, x, z=0.0, piece="door3d_tenement", light=AMBER):
     w, h = (v * cw.TEXEL_M * cw.depth_scale(y) for v in cw.piece_size(piece))
     b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y + 0.02, WALL + 0.1, z, z + h + 0.16, BRIGHT, "tex_concrete")
     place(b, piece, x, z, y, col=(0.5, 0.46, 0.46))
-    b.box(x - w / 2 - 0.2, x + w / 2 + 0.2, y - 0.5, y, z - 0.04, z + 0.03, BRIGHT, "tex_slab")
+    cw.doorstep(b, x, y, z, w)
     b.lamp(x, y - 0.9, z + h * 0.6, light, 3.6, 0.45)
 
 

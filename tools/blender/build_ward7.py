@@ -239,6 +239,7 @@ def stairhead(b, x, z):
     w, h = (v * TEXEL_M * depth_scale(y - 0.1) for v in cw.piece_size("door3d_ticket"))
     b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y - 0.08, y, z, z + h + 0.16, BRIGHT, "tex_concrete")
     place(b, "door3d_ticket", x, z, y - 0.1, col=(0.6, 0.55, 0.55))
+    cw.doorstep(b, x, y - 0.1, z, w)
     b.box(x - 0.5, x + 0.5, y - 0.3, y - 0.1, z + h + 0.25, z + h + 0.33, hexcol(AMBER), "neon")
     b.lamp(x, y - 1.2, z + 2.2, AMBER, 5.0, 0.9)
 
@@ -369,7 +370,9 @@ def dress_killing_floor(b, layout):
     ways_down = [X(d["x"]) for d in layout.get("doors", []) if X(d["x"]) > 166.0]  # to the Cold Store
     for x in [175.0, 187.0, 201.0] + ways_down:
         place(b, "freezer_door", x, zf, back - 0.12, col=(0.45, 0.48, 0.52))
-        b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
+        if x in ways_down:  # only a door you can use is lit and has a step
+            b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
+            cw.doorstep(b, x, back - 0.12, zf, 1.7)
     # Pens where the Hollows stand.
     for x in (212.0, 215.2):
         place(b, "pen_bars", x, zf, 1.4, col=STEEL)

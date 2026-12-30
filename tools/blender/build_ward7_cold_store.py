@@ -84,9 +84,12 @@ def dress(b, layout):
                   col=(0.74, 0.68, 0.74), flip=i % 2 == 0)
         x += 1.65
         i += 1
-    for x in (15.4, 23.0, 71.6, 80.0) + tuple(door_x(d, BACK, 3800.0) for d in layout.get("doors", [])):
+    usable = tuple(door_x(d, BACK, 3800.0) for d in layout.get("doors", []))
+    for x in (15.4, 23.0, 71.6, 80.0) + usable:
         place(b, "freezer_door", x, 0.0, BACK - 0.14, col=(0.45, 0.48, 0.52))
-        b.lamp(x, 2.2, 2.3, COLD, 4.5, 0.9)
+        if x in usable:  # only a door you can use is lit and has a step
+            b.lamp(x, 2.2, 2.3, COLD, 4.5, 0.9)
+            cw.doorstep(b, x, BACK - 0.14, 0.0, 1.7)
     # The cells: bars folded back, heaters, crates of folded clothes.
     for x in (42.6, 46.4, 50.4, 54.4):
         place(b, "pen_bars", x, 0.0, 2.9, col=(0.5, 0.46, 0.46))

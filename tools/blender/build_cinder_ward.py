@@ -1463,6 +1463,16 @@ def build_hazards3d(b, hazards):
         b.lamp(cx, -0.5, zf + 0.45, "3ff0ff", 4.5, 0.85)
 
 
+def doorstep(b, x, y, z, w, col=(0.36, 0.34, 0.38), tex="tex_slab"):
+    """Joins a door in the back wall to the line the hero walks on. The wall stands
+    2 to 5 m behind the hero, so without this the door looks like it hangs in the air.
+    x, y, z: the foot of the door. w: how wide it is. Only for doors that can be used."""
+    b.box(x - w / 2 - 0.12, x + w / 2 + 0.12, -0.5, y, z, z + 0.035, col, tex, grime=0)
+    for sx in (x - w / 2 - 0.12, x + w / 2 + 0.06):  # worn edges, so it reads as a path
+        b.box(sx, sx + 0.06, -0.5, y, z, z + 0.05, tuple(c * 0.55 for c in col), tex, grime=0)
+    b.box(x - w / 2, x + w / 2, y - 0.14, y - 0.02, z + 0.035, z + 0.09, tuple(c * 0.4 for c in col), tex, grime=0)
+
+
 def build_doors3d(b, doors):
     """Recess exterior enterable doorways and open windows flush into the 3D building walls."""
     for d in doors:
@@ -1516,8 +1526,7 @@ def build_doors3d(b, doors):
             b.box(cx - W * 0.5 - 0.18, cx + W * 0.5 + 0.18, y_wall - 0.22, y_wall, zb - 0.10, zb,
                   C["concrete"], "tex_slab")
         else:
-            b.box(cx - W * 0.5 - 0.20, cx + W * 0.5 + 0.20, min(0.35, y_wall - 0.35), y_wall, zf - 0.06, zf + 0.02,
-                  C["concrete"], "tex_slab")
+            doorstep(b, cx, y_wall - 0.06, zf, W)
         b.lamp(cx, y_wall - 0.45, zb + H * 0.55, lamp_hex, 4.8, 1.05)
 
 

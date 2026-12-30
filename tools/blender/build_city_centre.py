@@ -124,13 +124,15 @@ def glow_card(b, piece, cx, zb, y, light, rng=5.0, energy=0.9):
     return w, h
 
 
-def door(b, piece, x, z, y, light=WHITE):
+def door(b, piece, x, z, y, light=WHITE, step=True):
     """A door with a frame and a lit strip over it."""
     w, h = (v * cw.TEXEL_M * depth_scale(y) for v in cw.piece_size(piece))
     b.box(x - w / 2 - 0.16, x + w / 2 + 0.16, y + 0.04, y + 0.3, z, z + h + 0.16, DUSK, "tex_pale_stone")
     place(b, piece, x, z, y, col=CARD)
     b.box(x - w / 2, x + w / 2, y - 0.12, y, z + h + 0.2, z + h + 0.28, hexcol(light), "neon")
     b.lamp(x, y - 1.2, z + 2.2, light, 4.5, 0.9)
+    if step:  # False for a door nobody can use
+        cw.doorstep(b, x, y, z, w, tex="tex_pale_stone")
 
 
 def open_window(b, x, z, y, w=1.3, h=2.1, inside="c06a9a"):
@@ -501,10 +503,10 @@ def dress_lobby(b, layout):
         place(b, "planter", x, 0.0, 2.6, col=CARD)
     glow_card(b, "sign_clinic", 150.7, 3.3, 4.4, CYAN, 5.0, 0.8)
     for x in (134.0, 147.2, 160.2):
-        door(b, "door_ward", x, 0.0, back - 0.1, CYAN)
+        door(b, "door_ward", x, 0.0, back - 0.1, CYAN, step=False)
     # The staff stair.
     glow_card(b, "sign_staff", 169.4, 3.0, 4.6, PINK, 4.0, 0.7)
-    door(b, "clinic_doors", 169.6, 0.0, back - 0.1, WHITE)
+    door(b, "clinic_doors", 169.6, 0.0, back - 0.1, WHITE, step=False)
     for z, x in ((3.2, 164.4), (6.6, 170.0), (9.8, 164.4), (12.6, 169.4)):
         b.box(x - 0.8, x + 0.8, back - 0.14, back - 0.06, z, z + 0.12, hexcol(WHITE), "neon")
         b.lamp(x, 0.4, z, WHITE, 6.0, 1.0)
