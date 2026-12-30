@@ -146,7 +146,7 @@ lore_id = &"ward3_night_log"
 [node name="Tomoe" type="Node2D" parent="People"]
 position = Vector2(1010, 0)
 script = ExtResource("npc")
-sheet_id = &"centre_crowd_01"
+sheet_id = &"ward3_kenji"
 depth = 0.9
 flip = false
 
@@ -226,5 +226,5 @@ mark_id = &"cache_ward3_exchange"
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-own_textures = "res://assets/textures/centre"
-more_textures = PackedStringArray("res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")
+own_textures = "res://assets/textures/ward3"
+more_textures = PackedStringArray("res://assets/textures/centre", "res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")

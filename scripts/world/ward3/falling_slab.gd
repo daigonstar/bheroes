@@ -8,6 +8,7 @@ extends Node2D
 
 const STONE := Color(0.36, 0.34, 0.38)
 const EDGE := Color(0.62, 0.3, 0.24)
+const SPRITE := preload("res://assets/textures/ward3/scar_chunk.png")
 
 @export var size := Vector2(56, 34):
 	set(v):
@@ -107,13 +108,5 @@ func _draw() -> void:
 		draw_line(Vector2(-size.x / 2.0, -1), Vector2(size.x / 2.0, -1), Color(StasisPocket.EMERALD, 0.9), 2.0)
 	var half := size.x / 2.0
 	var top := at - size.y
-	var body := PackedVector2Array([Vector2(-half, top + 5), Vector2(-half + 9, top), Vector2(half - 13, top + 2), Vector2(half, top + 10),
-		Vector2(half - 4, at - 6), Vector2(half - 18, at), Vector2(-half + 14, at - 3), Vector2(-half + 3, at - 9)])
-	draw_colored_polygon(body, STONE)
-	# The broken side shows the brick it came off.
-	for row in 3:
-		var y := top + 9.0 + row * 7.0
-		if y < at - 6.0:
-			draw_line(Vector2(-half + 6, y), Vector2(half - 7, y), EDGE.darkened(0.15 * row), 3.0)
-	draw_polyline(body, Color(0.12, 0.1, 0.14), 1.0)
-	draw_line(body[1], body[2], STONE.lightened(0.35), 1.0)
+	var tint := Color(0.92, 0.96, 0.94) if not is_warning() else Color(0.75, 1.0, 0.9)
+	draw_texture_rect(SPRITE, Rect2(-half - 4.0, top - 4.0, size.x + 8.0, size.y + 8.0), false, tint)

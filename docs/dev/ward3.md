@@ -64,7 +64,7 @@ a full jump from inside a pocket.
 | Quest | Who | What it takes | Reward |
 |---|---|---|---|
 | Blankets and Hot Food | Mrs. Oyama, the Walkways | pull the transponders off the four clinic vans in Intake Square | credits |
-| The Ringing Box | Tomoe, the Exchange | mend two junctions (Walkways roof, school's top corridor), then patch the line | Operator's Headset |
+| The Ringing Box | Tomoe, the Exchange | mend two junctions (Walkways roof, school roof circuit breaker), then patch the line | Operator's Headset |
 | Thirty Names | Mr. Hane, the school | find three permission slips and ring the bell | Register Ribbon |
 
 **Things to find:** seven stopped watches, the three slips, five things to read
