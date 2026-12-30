@@ -1,5 +1,7 @@
 # Beacon Fighters: Canon Draft (for Robb's approval)
 
+> **Old draft from before the game, kept for reference.** The Story bible rules now ([AGENTS.md](../../AGENTS.md)).
+
 Status: DRAFT. Nothing in the repo or in game has been changed. Once you pick the open questions in section 4, I will write the final canon into `beacon/LORE.md`, update the bot text in `beacon/server/src/bots.rs`, fix the in-game wording, and put it all through a PR into `test`.
 
 Everything below comes from what is actually in the repo on `test` (047b553): `beacon/LORE.md`, `beacon/STORY-ROADMAP.md`, `beacon/story/` (episodes 1 to 12), the bot personas in `bots.rs`, hero and shop text in the games, and the sprite prompt files. Your movement notes (Kuro sneaky and animalistic, Astrella floats, Chrono high-born and smug, Ignis heavy and intimidating, Volt flies with her suit, Sakura very feminine) are used throughout. I found no hero lore in the shared project folder `walk-kit/` beyond those movement and look notes.

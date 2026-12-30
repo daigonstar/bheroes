@@ -1,8 +1,9 @@
 # Beacon Heroes: systems design
 
-Decisions made with Robb on 2026-12-17. The full game design doc lives at
-https://claude.ai/artifact/McLz9gTvx7DNQMBGegRCTQ; this file keeps the
-systems decisions next to the code that implements them.
+Decisions made with Robb on 2026-12-17. The master is the game design doc
+([AGENTS.md](../../AGENTS.md) says where it is); this file keeps the systems
+decisions next to the code that implements them. If they disagree, the master
+wins.
 
 ## Controls
 

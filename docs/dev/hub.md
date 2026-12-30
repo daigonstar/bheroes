@@ -111,7 +111,7 @@ it has been read, and it stays in the pause menu under Ward Lore.
 **Add one.** Duplicate a file in `data/lore/`, change its id and text, then put
 that id in a station's **Lore Id**. The station says its **Lines** first, if it
 has any. Long text is cut into pages by itself. Season 1 lore must not give
-away later seasons, so check it against the design doc.
+away later seasons, so check it against the Story bible.
 
 ## Secrets (spoilers)
 

@@ -3,6 +3,9 @@
 Read this before you write a line for anyone. If you cover the names and can't tell who is
 speaking, the line isn't finished.
 
+Who these people are and what happens to them is in the Story bible, which is private
+([AGENTS.md](../../AGENTS.md)). This page only says how they talk.
+
 ## Four rules for every line
 
 1. **One habit each.** A habit belongs to one person. If two people in a scene are both dry and
@@ -102,7 +105,7 @@ Four rules for all three:
   Ignis, who talks about Renji like a big brother, helps her understand him.
 - **Balanced, after the event:** the questions and the names come back. She still hopes, and now she
   also asks what it will cost and who pays. She is not the girl from chapter 1 again.
-- The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the design doc.
+- The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the Story bible.
   Read it there before you write her past "bitter", or write a line for her parents.
 
 ### Kuro: the mentor
@@ -206,7 +209,7 @@ Each one has a job, a want and a way of talking.
 | Bun stall | Generous, never admits to it. |
 | Nao (gate steps) | Picks up mid-sentence from three years ago. Quick and trusting, then very quiet. |
 | Itsuki (behind the gate) | Sakura's brother. Kind to Sakura, and only to Sakura. Short, low, through wood. |
-| Mother (behind the gate) | Sakura's mother. Perfect manners, complete sentences, nothing given away. After a pause, one small remark about coats or weather. Only heard, never seen, in Act 1. Read the design doc before you write her. |
+| Mother (behind the gate) | Sakura's mother. Perfect manners, complete sentences, nothing given away. After a pause, one small remark about coats or weather. Only heard, never seen, in Act 1. Read the Story bible before you write her. |
 | The Tailor | A good shop: polite, proud of the work, chatty about fits and stitches. Stitches ripped-out Broken Skulls implants incorrectly onto skin (hence the name), wearing the ones he cracks and selling off the ones he gets bored with. Never raises his voice, and has no idea that any of it is cruel, not even two years of ripping a girl apart for her encrypted cybernetics. |
 | Tam | 15, polite, frightened of his own body after letting the Tailor stitch Suzu's ankle accelerator onto him for higher delivery pay—the implant's AI core (Kuro's training) hijacked his nervous system. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
