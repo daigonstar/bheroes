@@ -21,7 +21,7 @@ Lines are written `NAME: what they say`. Over the radio it's `NAME (COMM): ...`.
 ## The crew
 
 ### Renji
-Angry, guarded, and bitter at the start — he has lost trust in people (Takeda was everything to him; Ignis running off felt like a betrayal; Chrono killing another runner made Renji see him as low as Voss). His arc is regaining trust and letting go of that bitterness. Answers the smallest part of the question, or a different question. Drops the subject: "Didn't sleep." Talks about things (doors, boots, rain, food) when he means feelings. Kindness comes out as something practical, and he never explains it.
+Angry, guarded, and bitter at the start — he has lost trust in people (Takeda was everything to him; Ignis running off felt like a betrayal; Chrono walked out on the runners, and in Ward-3 Renji learns that he killed Oda, which makes him as low as Voss). His arc is regaining trust and letting go of that bitterness. Answers the smallest part of the question, or a different question. Drops the subject: "Didn't sleep." Talks about things (doors, boots, rain, food) when he means feelings. Kindness comes out as something practical, and he never explains it.
 - **Never:** exclamation marks, speeches, jokes on purpose, "I feel", "thank you" without a pause
   first.
 - **Over the story:** in Cinder Ward he says "I". By the City Centre he says "we" and doesn't
@@ -138,7 +138,7 @@ Four rules for all three:
     denies it, or finds something that needs checking, badly.
   - **Afterwards:** he stays, and tells her Suzu's name himself. She is truly happy for him, and a bit
     surprised by it. From then on they are at ease. She never says that she saw or heard Suzu.
-- **Chrono (Ward-3 temporal field)**: smug, aristocratic, theatrical, short. Used to work with Renji for Lantern before losing it over the slow progress, **killing the runner he went out with**, and causing mayhem — making Renji view him as low as Voss. Inside his temporal field he speaks to the crew from anywhere without being near them, mocking them throughout the ward — zeroing in on **Renji** and snapping back with a sharp personal jab whenever another party member speaks up (`any_pair` / `||` branches). Feeds them the Hollowing truth (mandatory birth neuralware) and how to break it in mocking riddles, branching on `lamp_at_gate` and `good_morning_nine`.
+- **Chrono (Ward-3 temporal field)**: smug, aristocratic, theatrical, short. Used to work with Renji for Lantern before losing it over the slow progress, **killing Oda, the runner he went out with**, and causing mayhem. Nobody knew about Oda until he mocks them with it here, and from then on Renji sees him as being as low as Voss. If the party falls to him he remembers it, in one small line that nobody questions (`again` on the fight). Inside his temporal field he speaks to the crew from anywhere without being near them, mocking them throughout the ward — zeroing in on **Renji** and snapping back with a sharp personal jab whenever another party member speaks up (`any_pair` / `||` branches). Feeds them the Hollowing truth (mandatory birth neuralware) and how to break it in mocking riddles, branching on `lamp_at_gate` and `good_morning_nine`.
 - **Voss**: courteous, tired, "we" and "us". Always sounds reasonable. Never threatens, never
   raises his voice, never says anything about Renji he couldn't have learned from a camera.
 - **Takeda** (memories): short lessons, said to somebody's hands. Warm underneath.
@@ -160,7 +160,8 @@ anybody in her quest**, and Renji says less than usual.
   Renji lost the same thing in the same fire, and that is all the player gets in Act 1.
 - **Containment Warden**: has stood too near the Scar. Gives today's orders for the wrong day.
 - **Dr. Shirane**: means well. Hospital voice, calls people "the bed by the window".
-- **Glass Choir**: speaks in calls and answers, always offering to take something off you.
+- **Glass Choir**: speaks in calls and answers, always offering to take something off you. The
+  Arch-Cantor runs the shrine. Above them is somebody they only ever call "the high bishop".
 - **Archon screens and staff**: friendly notices. Nothing is ever anybody's fault.
 - **Newsreader and conductor** (the intro): pleasant and practical. Trains, weather, blinds. The
   Hollowing comes in between, in the same voice.
@@ -233,6 +234,7 @@ a warning, and never a clue.
 - Nothing that links Chrono with Voss, and nothing about what is ahead for Ignis.
 - Who Lantern is. Everybody can wonder, nobody can guess right.
 - Commercial or everyday androids. Androids are strictly military-grade (only ten prototypes ever built)—Polite Company publicly sells legal civic cyberware/implants as a front for Voss's black-site android program, which uses Cure Clinic patients' brains as biological processing hardware for Voss's AI. Volt was stolen and repurposed/freed by Lantern to use against Voss.
-- **How the Hollowing works (held for Chrono):** the Hollowing attacks mandatory birth neural cyberware (for ID and monitoring), which is why purely organic people (Renji, Ignis) or selective cyberware users (Sakura, Kuro) were unaffected. The unhollowing outside Kurogane Gate was a fluke and nobody understands how it worked yet. Chrono has known for months, mocks the crew, and feeds them the answers and how to break it in riddles. His encounter must branch on `?lamp_at_gate` / `!lamp_at_gate` (mocking their fluke at the gate if Sakura's quest is done, or mocking them for never having woken anyone if it isn't).
+- **How the Hollowing works (held for Chrono):** the Hollowing attacks mandatory birth neural cyberware (for ID and monitoring), which is why purely organic people (Renji, Ignis) (and Kuro, who carries his clan's implants) were unaffected. Nobody knows why Sakura wasn't, and no line may guess. The unhollowing outside Kurogane Gate was a fluke and nobody understands how it worked yet. Chrono has known for months, mocks the crew, and feeds them the answers and how to break it in riddles. His encounter must branch on `?lamp_at_gate` / `!lamp_at_gate` (mocking their fluke at the gate if Sakura's quest is done, or mocking them for never having woken anyone if it isn't).
 - "Taking a relay wakes people up." It doesn't. It lets go of the ward: nothing more is pulled
-  out of the people there. Waking somebody takes something of their own.
+  out of the people there. Waking somebody takes two things: they have to be cut off from the Loom,
+  and then given something deeply personal. Before Ward-3 the crew only ever does it by luck.

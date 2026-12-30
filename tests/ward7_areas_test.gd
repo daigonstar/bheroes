@@ -178,6 +178,9 @@ func _connected() -> void:
 	hero.global_position = row.to_global(Vector2(1745, -296))
 	hero.velocity = Vector2.ZERO
 	await frames(10)
+	row.get_node("Stage/Quests/MotherQuest").use()
+	check(not row.get_node("People/Mother").awake, "the woman can't wake while the relay is up")
+	Party.cleared_missions.append(&"ward7")
 	for id in ["InesQuest", "MotherQuest"]:
 		var giver: QuestGiver = row.get_node("Stage/Quests/" + id)
 		giver.use()
@@ -230,6 +233,8 @@ func _cold_store(stage: Ward7Level) -> void:
 	mina.use()
 	for i in 4:
 		Party.mark(store.get_node("Stage/Keepsakes/Band%d" % (i + 1)).collectable_id)
+	if not Party.cleared_missions.has(&"ward7"):
+		Party.cleared_missions.append(&"ward7")
 	mina.use()
 	check(Party.quests_done.has(&"ward7_four_names") and store.get_node("People/Aiko").awake, "Mina's quest can be finished and Aiko wakes")
 	hero.global_position = store.to_global(Vector2(1160, 0))

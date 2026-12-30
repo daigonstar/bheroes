@@ -69,7 +69,7 @@ script = ExtResource("2")
 after = &"ward3"
 first = PackedStringArray("Kuro: A man who steps behind you and then complains that you were slow. I dislike everything about it.", "!thirty_two Kuro: Broken Skulls keep a rule of silence. I look forward to it.", "?thirty_two Kuro: Broken Skulls keep a rule of silence. I looked forward to it, once. ...Sakura has begun a list of whispered questions.")
 lines = PackedStringArray("Kuro: You look behind you more than you did. Good. Do it with your ears.")
-more = Array[PackedStringArray]([PackedStringArray("Kuro: I have walked the room in the dark and counted. A minute in here is still a minute. I checked it twice."), PackedStringArray("!thirty_two Kuro: The foundry carries my House's name. That is all that I will say about it.", "?thirty_two Kuro: The foundry carries my House's name. ...I will tell you about it on the way. Not here.")])
+more = Array[PackedStringArray]([PackedStringArray("Kuro: I have walked the room in the dark and counted. A minute in here is still a minute. I checked it twice."), PackedStringArray("!thirty_two Kuro: The foundry carries Sakura's House's name. She read it on the map and stopped talking. I noticed. That is all.", "?thirty_two Kuro: The foundry carries Sakura's House's name. She read it on the map and stopped talking. ...Walk next to her on the way.")])
 
 [resource]
 script = ExtResource("1")
