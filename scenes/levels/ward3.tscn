@@ -772,7 +772,7 @@ ward = &"temple"
 arrive_at = ""
 sign = "MOUNTAIN ROAD"
 prompt = "THE MOUNTAIN ROAD"
-shut_lines = PackedStringArray("!thirty_two KURO (COMM): That is the Ash-Veil road. It is not open. I would know.", "?thirty_two KURO (COMM): That is my clan's road. It is not open. I will take you up it when it is.", "RENJI: We'll come back with a better coat.")
+shut_lines = PackedStringArray("!thirty_two KURO (COMM): That is the Broken Skulls road. It is not open. I would know.", "?thirty_two KURO (COMM): That is my clan's road. It is not open. I will take you up it when it is.", "RENJI: We'll come back with a better coat.")
 size = Vector2(60, 56)
 
 [node name="LoreBarrier" type="Area2D" parent="Stage/Lore"]

@@ -19,15 +19,26 @@ func news(who: StringName) -> HubTalk:
 	var all := reached()
 	all.reverse()
 	for t in all:
-		if not t.first.is_empty() and not Party.has_mark(heard_mark(who, t)):
+		if not t.keep_news and not t.first.is_empty() and not Party.has_mark(heard_mark(who, t)):
+			return t
+	return null
+
+
+## A personal conversation not had yet, or null.
+func personal_news(who: StringName) -> HubTalk:
+	for t in reached():
+		if t.keep_news and not t.first.is_empty() and not Party.has_mark(heard_mark(who, t)):
 			return t
 	return null
 
 
 ## Remembers that this news, and anything older, has been said.
 func hear(who: StringName, news_said: HubTalk) -> void:
+	if news_said.keep_news:
+		Party.mark(heard_mark(who, news_said))
+		return
 	for t in reached():
-		if not t.first.is_empty():
+		if not t.keep_news and not t.first.is_empty():
 			Party.mark(heard_mark(who, t))
 		if t == news_said:
 			return

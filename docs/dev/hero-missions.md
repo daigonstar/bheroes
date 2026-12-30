@@ -2,11 +2,13 @@
 
 One mission each for Sakura, Kuro and Volt. Each is offered only when that hero is one of the two you bring back to a finished ward ([party.md](party.md#a-side-mission-that-belongs-to-one-hero)). They're the darkest things in Act 1: nobody jokes at the end of one, and none of them is put right.
 
-| Hero | Mission | Ward | State |
-|---|---|---|---|
-| Sakura | The Lamp at the Gate | Cinder Ward | built |
-| Kuro | Thirty-Two | Ward-7 | built |
-| Volt | Good Morning, Nine | City Centre | built |
+| Hero | Mission | Ward | Bunker talk after | State |
+|---|---|---|---|---|
+| Sakura | The Lamp at the Gate | Cinder Ward | Ward-7 | built |
+| Kuro | Thirty-Two | Ward-7 | Dock 19 | built |
+| Volt | Good Morning, Nine | City Centre | City Centre | built |
+
+Each hero brings up their mission in a personal bunker conversation (`keep_news` in `data/hub/`) once their story beat is reached and you have heard their ordinary news. It doesn't light the amber diamond. Players can still come across a mission without it, as long as that hero is on the team.
 
 ## The Lamp at the Gate
 
@@ -67,14 +69,14 @@ Dock 19's sheets are cut by `tools/slice_dock19.py`, the alleys' by `tools/slice
 
 Finish Ward-7 and bring Kuro back. Near the start of the rooftops he stops and listens (x 270).
 
-1. **The water tank.** Lio's cousin Tam, fifteen, stole a pair of reflex braces to sell. He put them on to see if they worked, and now his feet run without him. There's a small hop in the step.
-2. **The hatch** with the thimble on it (x 6340, on the slaughterhouse roof) goes down to the Tailor's. Turning lamps, shelves to stand under, and thirty-one strands on hooks.
-3. **The Tailor** wears Kuro's uncle, aunt and grandmother, one after another. Kuro feels nothing about any of them, and says why.
-4. **Suzu.** The last style has the hop in it. Kuro remembers the long hall: teaching a younger sister to use an old rig that always fired before she did. She was the only person Kuro cared about. Kuro thought she died in the raid. She didn't. The clan was brought here alive, all thirty-two, and the Tailor took each of them apart piece by piece, with a question about the clan's techniques for every piece. The others lasted days. Suzu lasted two winters, and lied about the footwork all the way.
+1. **The water tank.** Lio's cousin Tam, fifteen, let the Tailor stitch Suzu's ankle accelerator directly onto his skin for higher pay running deliveries around the ward. The implant's AI core—carrying Kuro's training—hijacked Tam's nervous system, giving him heightened combat reflexes and feet that run without him. There's a small hop in the step.
+2. **The hatch** with the thimble on it (x 6340, on the slaughterhouse roof) goes down to the Tailor's. Turning lamps, shelves to stand under, and thirty-one ripped-out Broken Skulls implants on hooks.
+3. **The Tailor** wears Kuro's uncle, aunt and grandmother, one after another—stolen, heavily encrypted surgical implants stitched badly onto his own skin (the ones he didn't get bored with and sell off). Kuro feels nothing about any of them, and says why.
+4. **Suzu.** The last style has the hop in it. Kuro remembers the long hall: teaching a younger sister to handle one of his old surgical implants—a massive deal in the Broken Skulls (giving a sibling your own implant is the most personal thing a brother can do). The implant's AI core always fired before she did. She was the only person Kuro cared about. Kuro thought she died in the raid. She didn't. The clan was brought here alive, all thirty-two, and the Tailor literally ripped each of them apart piece by piece to get at their surgical cybernetics and try to decrypt them. The others lasted days. Suzu lasted two winters, and lied about the footwork all the way.
 5. **Kuro loses it**, sends the other one out, and doesn't stop when the Tailor does. When Kuro does stop, a light gets up from the Tailor and goes to the box, step, step, hop. Nobody else sees it.
-6. **The box by the lift.** The rig, and her practice bell with the silk taken off, so that it would be heard. Kuro slept on the roof above her once and took it for a loose tile. Then the night of the raid: she crosses the hall without a sound, and Kuro isn't there to hear it.
-7. **The high roof.** Tam can't be beaten by hitting him. Kuro blocks until he's out of breath.
-8. **The form.** Kuro asks for it once more, corrects the left foot, and for a moment it's Suzu standing there. Then Kuro cuts the braces off.
+6. **The box by the lift.** The rest of Kuro's old implant, ripped out of Suzu, and her practice bell with the silk taken off, so that it would be heard. Kuro slept on the roof above her once and took it for a loose tile. Then the night of the raid: she crosses the hall without a sound, and Kuro isn't there to hear it.
+7. **The high roof.** Tam can't be beaten by hitting him. Kuro blocks until Tam's body is out of breath while the AI core drives him.
+8. **The form.** Kuro asks for it once more, corrects the left foot, and for a moment it's Suzu standing there. Then Kuro cuts the stitched-on accelerator off Tam's ankle.
 9. **The goodbye.** Kuro sits with the lights of Ward-7 and rings the bell, and what is left of Suzu comes to see them too. Kuro smiles, says her name out loud, and she does the whole hall without a sound.
 
 Afterwards Tam and Lio are at the water tank, anybody can go down the hatch, and Kuro talks about Suzu in the bunker (`data/hub/kuro.tres`).
@@ -92,11 +94,11 @@ Her hints never say what hurts him. Test: `kuro_opens_up_test`.
 
 **Who paid:** Voss. The clan used to kill his business and political enemies for him, and never asked who was paying. Then they were loose ends, so he hired the Tailor to get rid of them. What they knew was the Tailor's to keep.
 
-**How dark it gets:** what was done to Suzu and the others is only ever told, in the Tailor's polite shop talk, the labels, the order book and what Kuro works out. It is never shown. Keep it that way: it's worse in the player's head.
+**How dark it gets:** the Broken Skulls are cyber shinobi whose abilities come from surgically implanted, heavily encrypted cybernetics—not strapped-on gear. The Tailor literally ripped Suzu and the others apart to extract and decrypt their implants, stitching them incorrectly onto skin to wear or sell off. Do not lighten this story; it is intentionally dark so the lighter wins feel earned. What was done to Suzu and the others is told in the Tailor's polite shop talk, the labels, the order book and what Kuro works out, never shown directly—it's worse in the player's head.
 
 **Is she really there?** Nobody says, and the game mustn't answer. Only Kuro sees her, and she says nothing Kuro couldn't have imagined. She never explains where she is or how. That keeps the shock of chapter 6, where Vex turns out to have real memories in him, for chapter 6.
 
-**What it hides:** what Tam and the Tailor carry is movement, never memory. Keep it that way.
+**What it hides:** what Tam and the Tailor carry is movement and the implant's training AI core, never personal memory. Keep it that way.
 
 **Nobody comes back.** All thirty-two are dead, Suzu included, and no later chapter may undo it (Robb). Vex, in chapter 6, is a stranger who carries some of the clan's memories. He isn't one of them.
 
@@ -126,21 +128,21 @@ Tuned with the bots, party at level 13, three or four fights each. The Tailor: a
 
 ## Good Morning, Nine
 
-Finish the City Centre and bring Volt back. By the big screens at Hikari Crossing (x 1580) an advert for household androids stops her. It has her hands.
+Finish the City Centre and bring Volt back. By the big screens at Hikari Crossing (x 1580) an advert for **Polite Company** — a high-end boutique selling legal civic cyberware and implants — stops her. The precision prosthetic left hand on screen has her exact chassis defect (thumb set 2mm low).
 
-1. **Polite Company**, a shop on the ground floor of the Silver Arcade. The goods lift says "Welcome back, Nine."
-2. **The works**, under it: trays of hands, a belt of faces, and eight units on hooks. Each one is stamped "Fault: asks questions". There's a ninth hook.
-3. **The school.** Volt was taught here to pick who wouldn't be missed. She was good at it. It's the room Lantern got her out of.
-4. **The Paint Room.** Edda Marsh painted the faces, all of them her daughter's. Edda is Hollow. She complained when Nine was fitted with a limiter, so her name went on the clinic's list, and Unit Nine approved it in 0.4 seconds.
-5. **Ten** has the job now. She starts to ask questions too. Nobody destroys her.
-6. **Drawer nine** holds Volt's first year: 412 good mornings. They can't be copied, only moved.
-7. **Volt gives them to Edda**, and Edda wakes. Volt has none of them left.
+1. **Polite Company**, a legal cyberware boutique on the ground floor of the Silver Arcade, is a front for Voss. No androids are sold here — androids are strictly military-grade. The goods lift recognises Volt's chassis signature: "Welcome back, Nine."
+2. **The works**, under it: Voss's classified 10-prototype military android lab — not a commercial factory. Behind the front, Polite Company takes "patients" from Voss's Cure Clinics and strips everything away except the **human brain**, using it as biological processing hardware for Voss's military AI (far faster than any man-made computer — which is why Volt thinks faster than any other AI). Only eight decommissioned prototypes (`Unit1`–`Unit8`) hang on hooks, each stamped "Fault: asks questions". There is an empty ninth hook where Lantern broke in and stole Volt.
+3. **The calibration bay.** Volt was trained here to run tactical target-selection and Clinic intake triage — picking who wouldn't be missed. She was good at it. It's the room Lantern stole her out of to break her limiter and repurpose her against Voss.
+4. **The Holding / Paint Room.** **Edda Marsh** is Hollow — she is the **sister of the Cure Clinic patient whose brain powers Volt**. Neither Edda nor Volt knows this at first, and **they have never met before**. Seeing Edda sparks one or two residual memories bleeding through from the brain hardware.
+5. **Ten** — the tenth and newest military prototype — has the job now. She starts to ask questions too. Nobody destroys her.
+6. **Drawer nine** holds the purged residual fragments stripped out when Unit Nine's limiter was fitted — echoes of Edda's sister's mornings. They can't be copied, only moved.
+7. **Volt transfers them to Edda** to wake her, and says **"Good morning"** in the exact same way Edda's sister used to — sparking their connection. Volt has none of those fragments left.
 
 Afterwards the works are dark, Ten sits by the bench, and Edda lives in the bunker. Talk to Edda first, and Volt has something new to say later.
 
-**What it says about Volt:** she was made, and was never a person before that. The daughter in the photograph is only where the face came from. Volt's memories of Edda stay gone until much later in the story, so nothing before then may give one back.
+**What it says about Volt:** androids are strictly military-grade (only ten prototypes were ever built, never commercial). Volt is a military AI running on stripped-down human brain hardware harvested from Voss's Cure Clinics — **Edda is the sister of that donor**, though neither knew it and they had never met before this mission. Seeing Edda sparks one or two residual memories, and Volt saying "Good morning" in the exact way Edda's sister did creates their bond. Volt's residual memories stay gone until much later in the story, so nothing before then may give one back. (The mechanism of the Hollowing itself — mandatory birth neuralware — is held back for Chrono, who has known for months and feeds the crew answers in mocking riddles.)
 
-**What it hides:** Lantern has been in one room of the works, and changes the subject. Leave it at that.
+**What it hides:** Lantern broke into one room of the black-site to steal Volt and turn Voss's own weapon against him, and changes the subject when asked how they knew the way in. Leave it at that.
 
 ### Where things are
 

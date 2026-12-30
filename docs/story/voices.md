@@ -18,9 +18,7 @@ Lines are written `NAME: what they say`. Over the radio it's `NAME (COMM): ...`.
 ## The crew
 
 ### Renji
-Answers the smallest part of the question, or a different question. Drops the subject: "Didn't
-sleep." Talks about things (doors, boots, rain, food) when he means feelings. Kindness comes out
-as something practical, and he never explains it.
+Angry, guarded, and bitter at the start — he has lost trust in people (Takeda was everything to him; Ignis running off felt like a betrayal; Chrono killing another runner made Renji see him as low as Voss). His arc is regaining trust and letting go of that bitterness. Answers the smallest part of the question, or a different question. Drops the subject: "Didn't sleep." Talks about things (doors, boots, rain, food) when he means feelings. Kindness comes out as something practical, and he never explains it.
 - **Never:** exclamation marks, speeches, jokes on purpose, "I feel", "thank you" without a pause
   first.
 - **Over the story:** in Cinder Ward he says "I". By the City Centre he says "we" and doesn't
@@ -100,6 +98,8 @@ Four rules for all three:
   hungry. Sorry."
 - **Bitter:** her sentences get shorter. She stops asking the third question, then the second. The
   jokes get an edge, and she is hardest on herself. She is still kind to strangers, but expects less.
+  Early on, Renji's bitterness annoys her: she helped him with the van, so he should trust her. Time with
+  Ignis, who talks about Renji like a big brother, helps her understand him.
 - **Balanced, after the event:** the questions and the names come back. She still hopes, and now she
   also asks what it will cost and who pays. She is not the girl from chapter 1 again.
 - The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the design doc.
@@ -124,8 +124,7 @@ Four rules for all three:
 
 ## People who come and go
 
-- **Ignis**: LOUD. Teases, brags, swears mildly ("damn"), then says one sincere thing far too fast
-  and shouts over it. "You got SLOW! ...You look thin. Shut up! Fight me!"
+- **Ignis**: LOUD, cocky, reckless fool, whose heart is always in the right place. Talks about Renji a lot with real big-brother energy (having watched over him for years), which is what helps Sakura understand Renji's bitterness. Teases, brags, swears mildly ("damn"), then says one sincere thing far too fast and shouts over it. Likes Sakura and hides it badly. "You got SLOW! ...You look thin. Shut up! Fight me!"
 - **Astrella**: very old and very calm. Talks about people as if they were weather or water, and
   asks odd, exact questions. She sees straight through everybody, and says what she sees as a plain
   fact: "You do not sleep, little spark." No jokes, no comfort.
@@ -136,6 +135,7 @@ Four rules for all three:
     denies it, or finds something that needs checking, badly.
   - **Afterwards:** he stays, and tells her Suzu's name himself. She is truly happy for him, and a bit
     surprised by it. From then on they are at ease. She never says that she saw or heard Suzu.
+- **Chrono (Ward-3 temporal field)**: smug, aristocratic, theatrical, short. Used to work with Renji for Lantern before losing it over the slow progress, **killing the runner he went out with**, and causing mayhem — making Renji view him as low as Voss. Inside his temporal field he speaks to the crew from anywhere without being near them, mocking them throughout the ward — zeroing in on **Renji** and snapping back with a sharp personal jab whenever another party member speaks up (`any_pair` / `||` branches). Feeds them the Hollowing truth (mandatory birth neuralware) and how to break it in mocking riddles, branching on `lamp_at_gate` and `good_morning_nine`.
 - **Voss**: courteous, tired, "we" and "us". Always sounds reasonable. Never threatens, never
   raises his voice, never says anything about Renji he couldn't have learned from a camera.
 - **Takeda** (memories): short lessons, said to somebody's hands. Warm underneath.
@@ -207,14 +207,14 @@ Each one has a job, a want and a way of talking.
 | Nao (gate steps) | Picks up mid-sentence from three years ago. Quick and trusting, then very quiet. |
 | Itsuki (behind the gate) | Sakura's brother. Kind to Sakura, and only to Sakura. Short, low, through wood. |
 | Mother (behind the gate) | Sakura's mother. Perfect manners, complete sentences, nothing given away. After a pause, one small remark about coats or weather. Only heard, never seen, in Act 1. Read the design doc before you write her. |
-| The Tailor | A good shop: polite, proud of the work, chatty about sizes. Talks about people as fabric. Never raises their voice, and has no idea that any of it is cruel, not even two years of taking a girl apart. |
-| Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
+| The Tailor | A good shop: polite, proud of the work, chatty about fits and stitches. Stitches ripped-out Broken Skulls implants incorrectly onto skin (hence the name), wearing the ones he cracks and selling off the ones he gets bored with. Never raises his voice, and has no idea that any of it is cruel, not even two years of ripping a girl apart for her encrypted cybernetics. |
+| Tam | 15, polite, frightened of his own body after letting the Tailor stitch Suzu's ankle accelerator onto him for higher delivery pay—the implant's AI core (Kuro's training) hijacked his nervous system. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
 | Suzu | Kuro's little sister, about 15 in the long hall and 17 on the night of the raid. Quick, funny, argues every point, isn't scared of Kuro at all. Only ever heard in Kuro's memory: what the Tailor did to her is told, never shown. In the goodbye on the roof she is exactly the same: she still argues, and she still teases. |
 | Mrs. Oyama (walkways) | Runs the building by list. Everything is counted, shared out and slightly your fault. |
 | Tomoe (exchange) | Operator's phrases for everything: "go ahead, caller", "holding". Drops them when it matters. |
 | Mr. Hane (school) | Caretaker. Gentle, formal, says children's names as if they were in the room. |
-| Edda | Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
+| Edda | Sister of the clinic patient whose brain powers Volt. Neither knows it at first, and they have never met. Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
 | Ten | Volt's voice with nobody in it. Announcements, times, no contractions. Her questions come out as if by accident. |
 | The lift and the school (the works) | Bright, pleased with you, recorded years ago. |
 | The Shepherd | A polite recorded announcement. "Thank you" for everything. Never angry. |
@@ -229,5 +229,7 @@ a warning, and never a clue.
 
 - Nothing that links Chrono with Voss, and nothing about what is ahead for Ignis.
 - Who Lantern is. Everybody can wonder, nobody can guess right.
+- Commercial or everyday androids. Androids are strictly military-grade (only ten prototypes ever built)—Polite Company publicly sells legal civic cyberware/implants as a front for Voss's black-site android program, which uses Cure Clinic patients' brains as biological processing hardware for Voss's AI. Volt was stolen and repurposed/freed by Lantern to use against Voss.
+- **How the Hollowing works (held for Chrono):** the Hollowing attacks mandatory birth neural cyberware (for ID and monitoring), which is why purely organic people (Renji, Ignis) or selective cyberware users (Sakura, Kuro) were unaffected. The unhollowing outside Kurogane Gate was a fluke and nobody understands how it worked yet. Chrono has known for months, mocks the crew, and feeds them the answers and how to break it in riddles. His encounter must branch on `?lamp_at_gate` / `!lamp_at_gate` (mocking their fluke at the gate if Sakura's quest is done, or mocking them for never having woken anyone if it isn't).
 - "Taking a relay wakes people up." It doesn't. It lets go of the ward: nothing more is pulled
   out of the people there. Waking somebody takes something of their own.

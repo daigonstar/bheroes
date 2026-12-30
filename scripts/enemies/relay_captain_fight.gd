@@ -34,7 +34,7 @@ const LINGER := 1.4
 @export var meeting := PackedStringArray([
 	"@camera 780 -30 1.5", "@wait 1.6",
 	"CAPTAIN: Scavengers. Off my roof.",
-	"@camera 420 0 0.8", "RENJI: That's an Ash-Veil stance.",
+	"@camera 420 0 0.8", "RENJI: That's a Broken Skulls stance.",
 	"@camera 700 0 0.8", "CAPTAIN: Bought and paid for. The clan wasn't using it."])
 @export_dir var texture_dir := "res://assets/textures/ward7"
 
@@ -301,7 +301,7 @@ func _on_captain_defeated(_e: Node) -> void:
 		if _lance_model:
 			_lance_model.visible = false
 	StoryCaption.say(get_tree(), [
-		"KURO: Six of them were running stolen Ash-Veil reflex ware. Now none are.",
+		"KURO: Six of them were running stolen Broken Skull implants. Now none are.",
 		"SAKURA: You could have waited for us, you know.",
 		"KURO: I did. You're slow.",
 		"VOLT: Subject Kuro: 98.4 percent combat efficiency, 0.0 percent social cooperation. Acceptable.",

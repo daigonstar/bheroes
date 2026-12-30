@@ -8,5 +8,5 @@ id = &"ward7_street_ledger"
 title = "Collection Ledger"
 location = "The Oath Hall"
 category = "Field Note"
-body = "Collected from the Row: credits, copper, a stove, nine names. Paid upward: all of it. Received in return: three reflex rigs, used. The last line is underlined twice: 'ask again what the names are for'."
+body = "Collected from the Row: credits, copper, a stove, nine names. Paid upward: all of it. Received in return: three stitched implants, used. The last line is underlined twice: 'ask again what the names are for'."
 accent = Color(1, 0.78, 0.4, 1)

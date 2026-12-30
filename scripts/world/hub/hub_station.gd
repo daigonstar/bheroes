@@ -107,6 +107,8 @@ func words() -> PackedStringArray:
 	if talks == null:
 		return lines
 	var fresh := news()
+	if fresh == null and usable():
+		fresh = talks.personal_news(name)
 	if fresh:
 		talks.hear(name, fresh)
 		queue_redraw()
@@ -121,6 +123,8 @@ func catch_up() -> void:
 		return
 	var who := get_node_or_null(speaker) as HubNpc
 	for t in talks.reached():
+		if t.keep_news:
+			continue
 		if t.move_to > 0.0:
 			position.x = t.move_to
 			if who:

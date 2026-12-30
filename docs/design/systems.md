@@ -65,7 +65,7 @@ upgrades are planned for later (see the design doc).
 |---|---|
 | Aegis Glass | Enemies with an Aegis, 35% of the time |
 | Loom Filament | Zealots and chanters of the Glass Choir, 35% |
-| Ash-Veil Steel | Red Circuit samurai, 35% |
+| Broken Skull Steel | Red Circuit samurai, 35% |
 | Boss Core | One for each chapter, the first time it's finished |
 
 All of them except Boss Cores can also be hidden in wards as caches. Files:

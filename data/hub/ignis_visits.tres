@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -9,6 +9,13 @@ after = &"dock19"
 id = &"frog"
 first = PackedStringArray("Sakura: Was Renji always like this? When you were little?", "Ignis: He cried ONCE! Over a frog! Great big wet eyes! I had to give it a funeral! With a DRUM!", "Renji: It was a good frog.", "Ignis: ...It was a good frog. Shut UP!")
 lines = PackedStringArray("Ignis: The drum was a BUCKET! We were EIGHT!")
+
+[sub_resource type="Resource" id="big_brother"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"big_brother"
+first = PackedStringArray("Sakura: Why is he so angry all the time, Ignis? I helped him with the van and he still acts like I'm going to leave.", "Ignis: ...Takeda was everything to him, kid. Then the old man got taken, I ran off, and Lantern's other guy went bad.", "Ignis: I've been watching his back from the roofs for years. He's not mad at you. He just expects everybody to walk.", "Sakura: ...Oh. You've been watching out for him this whole time?", "Ignis: Don't tell him I said that! He'll throw a boot at me!")
+lines = PackedStringArray("Ignis: He's a stubborn idiot, alright? Give him a minute. He'll get there.")
 
 [sub_resource type="Resource" id="guard"]
 script = ExtResource("2")
@@ -54,4 +61,4 @@ lines = PackedStringArray("Ignis: Go to the foundry with him, will you? I'd come
 
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("frog"), SubResource("guard"), SubResource("spoon"), SubResource("late"), SubResource("poster"), SubResource("chiyo"), SubResource("ward3")])
+talks = Array[ExtResource("2")]([SubResource("frog"), SubResource("big_brother"), SubResource("guard"), SubResource("spoon"), SubResource("late"), SubResource("poster"), SubResource("chiyo"), SubResource("ward3")])
