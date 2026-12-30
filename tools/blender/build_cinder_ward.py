@@ -35,6 +35,7 @@ import bpy  # noqa: I001  (bpy must load before bmesh)
 import bmesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ref_props
 import solid_props
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -747,6 +748,11 @@ def echo_shard(b, x, y, z):
 
 
 def water_tank(b, x, z, y=3.0):
+    ref_props.barrel_tank(b, x, z, y, 5.0)
+
+
+def plain_tank(b, x, z, y=3.0):
+    """An ordinary city water tank, for wards without one of their own."""
     for dx in (-0.9, 0.9):
         for dy in (-0.9, 0.9):
             b.box(x + dx - 0.07, x + dx + 0.07, y + dy - 0.07, y + dy + 0.07, z, z + 2.0, C["steel_dk"])
@@ -962,7 +968,10 @@ def dress_street(b):
                         ("ac_3", 45.0, 8.8), ("junction_a", 53.0, 3.5), ("ac_4", 62.0, 9.6),
                         ("duct", 76.5, 6.8), ("pipe_fan", 84.0, 6.2), ("duct", 98.5, 7.2),
                         ("vent_grille", 106.0, 5.4)):
-        decal(b, piece, x, z, SF - 0.06)
+        if piece.startswith("ac_"):
+            ref_props.caged_ac(b, x, SF, z, 1.3)
+        else:
+            decal(b, piece, x, z, SF - 0.06)
     for px_pipe in (27.6, 51.5, 82.5, 104.0):
         decal(b, "pipes", px_pipe, 11.5, SF - 0.05)
 
@@ -982,6 +991,17 @@ def dress_street(b):
         card_at(b, "red_lamps", bx, 2.8, SF - 0.08, scale=1.0, mode="glow")
         b.lamp(bx, -0.4, 2.8, "ff3b3b", 5.5, 1.0)
 
+    # what people here made and mended themselves
+    for px_, wide in ((5.9, 1.9), (35.6, 2.0), (65.0, 1.9), (98.6, 2.0)):
+        ref_props.door_bench(b, px_, -0.22, 0.0, wide)
+    for px_ in (16.5, 42.6, 68.6):
+        ref_props.vending(b, px_, -0.3)
+    for px_ in (30.0, 77.9, 103.0):
+        ref_props.power_box(b, px_, 0.0)
+    for px_ in (72.6, 90.0, 110.6):
+        ref_props.plank_barrier(b, px_, 0.1)
+    for px_, wide in ((78.0 + 1.6, 1.6), (105.2, 2.0)):
+        ref_props.rubble_heap(b, px_, -0.4, 0.0, wide, int(px_))
     for x in (4.25, 24.8, 34.4, 39.6, 61.5, 75.0, 91.5, 107.0):
         street_lamp3d(b, x)
     b.lamp(12.5, SF + 0.3, 1.6, "ffb070", 6.0, 2.2)  # noodle shop interior
@@ -1112,7 +1132,7 @@ def wall_ac(b, x0, x1, ztop, y_wall=SF, piece="plat_ac"):
     for i in range(n_fans):
         bx0 = x0 + i * bay_w + 0.05
         bx1 = x0 + (i + 1) * bay_w - 0.05
-        b.card(bx0, bx1, z0 + 0.04, ztop - 0.08, -0.48, piece, "cut")
+        ref_props.ac_bay(b, bx0, bx1, z0 + 0.04, ztop - 0.08, -0.49, -0.40)
     for bx in (x0 + 0.18, x1 - 0.26):
         b.box(bx, bx + 0.08, -0.38, y_wall, z0 - 0.08, z0, C["steel_dk"])
         b.hull([(bx, y_wall - 0.08, z0 - 0.65), (bx + 0.08, y_wall - 0.08, z0 - 0.65), (bx + 0.08, y_wall, z0 - 0.65),
@@ -1174,12 +1194,7 @@ def skybridge3d(b, x0, x1, z):
 
 
 def street_lamp3d(b, x, y=-0.25):
-    b.box(x - 0.14, x + 0.14, y - 0.14, y + 0.14, 0.0, 0.35, C["steel_dk"])
-    b.cyl((x, y, 1.75), 0.06, 3.4, "z", C["steel_dk"], 6)
-    b.box(x - 0.04, x + 0.62, y - 0.04, y + 0.04, 3.28, 3.36, C["steel_dk"])
-    b.box(x + 0.3, x + 0.78, y - 0.13, y + 0.13, 3.14, 3.3, C["steel"])
-    b.box(x + 0.34, x + 0.74, y - 0.11, y + 0.11, 3.11, 3.14, C["n_warm"], "neon")
-    b.lamp(x + 0.55, y - 0.5, 2.8, "ffc46b", 7.0, 1.3)
+    ref_props.lantern_post(b, x, y)
 
 
 def sign(b, piece, cx, zb, y, light_hex, scale=1.0):
@@ -1196,8 +1211,20 @@ def decal(b, piece, cx, zb, y, scale=1.0):
     b.card(cx - W / 2, cx + W / 2, zb, zb + H, y, piece, "cut")
 
 
+REF_PROPS = {
+    "trash_can": lambda b, x, y, z: ref_props.dustbin(b, x, y, z),
+    "crates": lambda b, x, y, z: ref_props.crate_stack(b, x, y, z),
+    "stall_a": lambda b, x, y, z: ref_props.food_stall(b, x, y - 0.5, z),
+    "stall_b": lambda b, x, y, z: ref_props.food_stall(b, x, y - 0.5, z, col=(0.86, 0.95, 1.0)),
+}
+
+
 def prop_card(b, piece, cx, y=-0.3, scale=1.0, back=None, depth=0.6, zb=0.0):
-    """A street prop: tile-set front on a solid body, so it reads as an object."""
+    """A street prop. The ones on Robb's reference sheets are models of their own;
+    the rest are a tile-set front on a solid body."""
+    if piece in REF_PROPS:
+        REF_PROPS[piece](b, cx, y, zb)
+        return
     w, h = piece_size(piece)
     W, H = w * TEXEL_M * scale, h * TEXEL_M * scale
     b.box(cx - W / 2 + 0.1, cx + W / 2 - 0.1, y + 0.02, y + depth, zb, zb + H * 0.8, back or C["wood"])
@@ -1403,10 +1430,7 @@ def detailed_solid(b, s, zx0, zx1):
         n = max(1, round((z1 - z0) / (piece_size("plat_crate")[1] * TEXEL_M)))  # a tall block is a stack, not a stretched crate
         for i in range(n):
             c0, c1 = z0 + (z1 - z0) * i / n, z0 + (z1 - z0) * (i + 1) / n
-            c0 = on_pallet(b, x0, x1, c0, c1, piece_size("plat_crate")[1] * TEXEL_M)
-            b.box(x0 + 0.03, x1 - 0.03, -0.42, 0.52, c0, c1 - 0.06, (0.42, 0.46, 0.56), "tex_plat_beam", grime=0.04)
-            b.box(x0, x1, -0.45, 0.55, c1 - 0.06, c1, (0.64, 0.68, 0.76), "tex_plat_grate", grime=0.02)
-            b.card(x0 - 0.02, x1 + 0.02, c0, c1, -0.47, "plat_crate", "cut")
+            ref_props.crate_block(b, x0, x1, c0, c1)
     elif k == "plinth":
         plinth3d(b, x0, x1, z0, z1, TW if TUNNEL_X[0] <= x0 < SHAFT_X[1] else y_wall)
     elif k == "bench":
@@ -1441,8 +1465,8 @@ def detailed_solid(b, s, zx0, zx1):
             mag_van(b, x0, x1, z0, z1)
             strip(b, "hazard_edge", x0 + 1.2, x1 - 0.3, z0 + 0.36, z0 + 0.66, -1.08, scale=depth_scale(-1.08))
         b.lamp((x0 + x1) / 2, -2.6, z1 + 0.6, "ffb070", 4.0, 0.9)  # work lamp over the wreck
-        card_at(b, "rubble_c", x0 - 0.6, z0, 0.6, scale=1.0)
-        card_at(b, "rubble_a", x1 + 0.7, z0, 0.7, scale=1.0)
+        ref_props.rubble_heap(b, x0 - 0.6, 0.3, z0, 1.9, 3)
+        ref_props.rubble_heap(b, x1 + 0.7, 0.4, z0, 1.6, 4)
     elif k == "rooftop":
         rooftop3d(b, x0, x1, z0, z1)
     b.ao_ground = None
@@ -1902,7 +1926,7 @@ def dress_tunnel3d(b):
         x_lamp += 10.5
 
     for idx, x_rub in enumerate(range(248, 341, 11)):
-        card_at(b, ("rubble_a", "rubble_b", "rubble_c", "rubble_d")[idx % 4], float(x_rub), -3.75, TW - 0.5, scale=depth_scale(TW))
+        ref_props.rubble_heap(b, float(x_rub), TW - 1.6, -3.75, (2.4, 1.7, 2.9, 2.0)[idx % 4], idx)
     for x_red in (298.0, 326.0, 336.0):
         card_at(b, "red_lamps", x_red, 0.2, TW - 0.3, scale=depth_scale(TW), mode="glow")
         b.lamp(x_red, 2.6, 0.2, "ff3b3b", 6.0, 1.0)
@@ -1982,7 +2006,7 @@ def dress_rooftop3d(b):
 
     # Roof 2: Mid Tenement & Penthouse Dish Loft
     beacon(b, 386.9 + dx, zr + 1.2, 0.8)
-    card_at(b, "cabinets", 389.5 + dx, zr, 1.5, scale=1.05)
+    ref_props.power_box(b, 389.5 + dx, 1.2, zr, 1.5)
     card_at(b, "smoke_vent", 400.5 + dx, zr, 1.8, scale=1.0)
     water_tank(b, 402.0 + dx, zr, 4.8)
     for x, piece in ((388.5 + dx, "dish_b"), (395.6 + dx, "radar"), (403.2 + dx, "antenna_d")):
@@ -1995,7 +2019,7 @@ def dress_rooftop3d(b):
     beacon(b, 411.9 + dx, zr + 1.2, 0.8)
     water_tank(b, 415.0 + dx, zr, 4.5)
     card_at(b, "tarp", 419.5 + dx, zr, 2.2, scale=depth_scale(2.2))
-    card_at(b, "cabinets", 424.5 + dx, zr, 1.5, scale=1.05)
+    ref_props.power_box(b, 424.5 + dx, 1.2, zr, 1.5)
     card_at(b, "smoke_vent", 427.5 + dx, zr, 1.8, scale=1.0)
     for bx in (413.5 + dx, 428.0 + dx):  # rooftop ambush perimeter lamps
         b.lamp(bx, -0.4, zr + 1.8, "ff7a3c", 6.5, 1.1)

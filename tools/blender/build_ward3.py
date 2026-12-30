@@ -696,7 +696,7 @@ def build_tenements(layout):
     for x in (6.0, 27.0, 47.4):
         props.planter(b, x, 1.7, seed=int(x))
     tank = layout["solids"][-1]
-    cw.water_tank(b, X(tank["x"]) + 2.2, Z(tank["y"]), 3.4)
+    cw.plain_tank(b, X(tank["x"]) + 2.2, Z(tank["y"]), 3.4)
     for d in layout["doors"]:
         props.door(b, door_x(d, y - 0.24, 2400), y - 0.24, 0.0, "door3d_tenement", LAMP)
     for x in (10.0, 20.0, 31.0, 42.0, 52.0):
@@ -862,7 +862,7 @@ def build_school(layout):
     b.box(bx - 1.4, bx + 1.4, 2.3, 4.5, roof_z + 2.5, roof_z + 2.68, C["steel_dk"], "tex_metal")
     props.switch_rack(b, bx, 1.8, roof_z, seed=3, tall=2.3)
     b.lamp(bx, 1.0, roof_z + 1.8, EMERALD, 6.0, 1.2)
-    cw.water_tank(b, 4.2, roof_z, 3.2)
+    cw.plain_tank(b, 4.2, roof_z, 3.2)
     for vx in (24.0, 35.0, 44.5):
         b.box(vx - 0.7, vx + 0.7, 2.8, 4.2, roof_z, roof_z + 1.1, (0.36, 0.40, 0.44), "tex_balcony_metal")
         b.box(vx - 0.74, vx + 0.74, 2.76, 4.24, roof_z + 1.1, roof_z + 1.18, GRATE, "tex_plat_grate")

@@ -271,8 +271,8 @@ def downworks(b, w):
     for i in range(16):
         x = r.uniform(1, w - 2)
         b.box(x, x + r.uniform(0.6, 1.8), 1.0 + r.random() * 2.6, 1.06 + r.random() * 2.6 + 0.03, 0.04, 0.05, hexcol("6fc8c8"), "neon")
-    for i, p in enumerate(("rubble_a", "rubble_c", "rubble_b", "rubble_d", "rubble_a", "rubble_c")):
-        place(b, p, 10.0 + i * 5.4, 0.0, 2.6 - (i % 2) * 0.7)
+    for i in range(6):
+        cw.ref_props.rubble_heap(b, 10.0 + i * 5.4, 1.6 - (i % 2) * 0.7, 0.0, 2.2, i)
     for i in range(34):  # shoes, bags, boxes: what the water brought
         x = 24.0 + r.gauss(0, 1.6)
         s = r.uniform(0.14, 0.34)

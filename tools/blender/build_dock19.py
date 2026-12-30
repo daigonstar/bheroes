@@ -39,6 +39,9 @@ with open(os.path.join(ROOT, "assets", "textures", "dock19", "pieces.json")) as 
 
 # ---------------------------------------------------------------- harbour pieces
 
+CARGO = (0.95, 0.88, 0.84)  # crates and drums, bright enough to read as solid
+
+
 def bar(b, x0, z0, x1, z1, y, t, col=STEEL, mat="tex_metal", d=None):
     """A straight steel bar between two points, at any angle, at depth y."""
     dx, dz = x1 - x0, z1 - z0
@@ -390,7 +393,7 @@ def dress_gate(b, layout):
         floodlight(b, x, y)
     bollards(b, 28.0, 38.0, 5.2, 4.8)
     for piece, x, y in (("cargo", 9.6, 2.2), ("cargo", 21.4, 2.6), ("nets", 34.6, 2.9), ("lifebelt", 26.5, 2.2), ("cargo", 40.6, 2.4)):
-        place(b, piece, x, 0.0 if piece != "lifebelt" else 1.2, y, col=STEEL)
+        place(b, piece, x, 0.0 if piece != "lifebelt" else 1.2, y, col=CARGO if piece == "cargo" else STEEL)
     b.box(26.45, 26.6, 2.25, 2.4, 0.0, 2.4, C["steel_dk"], "tex_metal")
     for x in (6.6, 18.6, 25.0, 34.0):
         work_lamp(b, x, 0.0, SODIUM)
@@ -459,7 +462,7 @@ def dress_burning(b, layout):
         bar(b, x + 1.6 * k, 1.9, x + 2.3 * k, 0.7, 1.7, 0.3, (0.7, 0.55, 0.2), "tex_metal")
         b.box(x - 0.3, x + 0.3, 1.54, 1.6, 0.4, 0.55, C["n_red"], "neon")
     for piece, x, y in (("cargo", 109.6, 2.8), ("cargo", 131.8, 3.0), ("cargo", 147.0, 2.6)):
-        place(b, piece, x, 0.0, y, col=(0.5, 0.42, 0.4))
+        place(b, piece, x, 0.0, y, col=CARGO if piece == "cargo" else (0.5, 0.42, 0.4))
     for x in (106.2, 126.6, 145.4):
         work_lamp(b, x, 0.0, SODIUM)
     floodlight(b, 139.6, 3.0)
@@ -502,7 +505,7 @@ def dress_barge(b, layout):
         ember(b, x, -0.6, Z(-320) + 1.0, 1.6, 7.0)
     for x in (155.6, 160.2):
         ember(b, x, 0.4, 2.8, 1.3, 6.0)
-    place(b, "cargo", 156.4, Z(-56), 2.8, col=STEEL)
+    place(b, "cargo", 156.4, Z(-56), 2.8, col=CARGO)
     for x in (158.0, 176.0, 194.0):
         streak(b, x, 12.0, FIRE, 0.9)
 
@@ -513,8 +516,8 @@ def dress_deck(b, layout):
     row(b, ("fence_barbed",), x0 + 0.3, x1 - 0.5, z, 6.6, col=(0.55, 0.5, 0.52))
     stack(b, 199.4, z, 3.6, ("o",), lamps=False)
     stack(b, 222.0, z, 3.6, ("g",), lamps=False)
-    place(b, "cargo", 208.6, z, 2.8, col=STEEL)
-    place(b, "cargo", 219.0, z, 3.0, col=STEEL)
+    place(b, "cargo", 208.6, z, 2.8, col=CARGO)
+    place(b, "cargo", 219.0, z, 3.0, col=CARGO)
     b.box(212.8, 215.6, 3.2, 5.6, z, z + 0.5, WARM, "tex_plate")  # the winch
     b.cyl((214.2, 4.4, z + 1.1), 0.8, 2.4, "x", (0.36, 0.32, 0.32), 12, "tex_wall_rust")
     for i, x in enumerate((199.0, 204.0, 209.0, 214.0, 219.0, 224.0, 228.6)):
@@ -557,8 +560,8 @@ def dress_pier(b, layout):
     for x in (241.6, 252.0, 262.4):
         work_lamp(b, x, 0.0, COLD)
     bollards(b, 234.0, 268.0, 5.2, 5.4)
-    place(b, "cargo", 239.0, 0.0, 2.6, col=STEEL)
-    place(b, "cargo", 254.6, 0.0, 2.8, col=STEEL)
+    place(b, "cargo", 239.0, 0.0, 2.6, col=CARGO)
+    place(b, "cargo", 254.6, 0.0, 2.8, col=CARGO)
     b.box(245.6, 247.4, 1.9, 2.1, 0.6, 2.4, COOL, "tex_plate")  # the loading board
     b.box(245.75, 247.25, 1.84, 1.9, 0.8, 2.25, (0.1, 0.32, 0.38), "neon")
     for i in range(4):

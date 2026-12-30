@@ -553,8 +553,8 @@ def siding(b, w):
     for x in (34.2, 36.6):
         b.box(x, x + 0.22, 1.6, 1.86, 0.0, 2.8, N(1.0), "tex_planks")
     b.box(33.9, 37.1, 1.56, 1.88, 2.8, 3.04, N(1.0), "tex_planks")
-    for i, p in enumerate(("rubble_a", "rubble_c", "rubble_b")):
-        place(b, p, 33.6 + i * 1.7, 0.0, 1.5 - (i % 2) * 0.3)
+    for i in range(3):
+        cw.ref_props.rubble_heap(b, 33.6 + i * 1.7, 0.7 - (i % 2) * 0.3, 0.0, 1.9, i)
     for i in range(9):  # nine small pairs of prints going in
         b.box(33.0 + i * 0.32, 33.12 + i * 0.32, 0.4 + (i % 2) * 0.18, 0.5 + (i % 2) * 0.18, 0.0, 0.012, hexcol("8a8478"))
     paper_lantern(b, 34.9, 1.2, 3.3, "ffc070", r=0.18, drop=0.1)

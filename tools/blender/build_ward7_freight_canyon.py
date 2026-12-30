@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COOL, OUT_DIR, RED, ROOT, STEEL, WARM,  # noqa: E402
-                         catwalk, container, door_x, girder, mast, place, sign, work_lamp)
+                         catwalk, container, door_x, girder, mast, place, roof_piece, sign, work_lamp)
 from build_ward7_tenement_row import crates, doorway  # noqa: E402
 from build_ward7_tenement_row import solid as row_solid  # noqa: E402
 
@@ -116,7 +116,7 @@ def dress(b, layout):
     white_hand(b, 104.6, 0.9, 1.06)
     for piece, x, y in (("trash_can", 8.0, 1.6), ("crates", 31.6, 1.7), ("junction_box", 43.0, 1.6), ("crates", 50.6, 1.7),
                         ("cabinets", 60.4, 1.8), ("smoke_vent", 73.6, 1.8), ("crates", 92.0, 1.7), ("trash_can", 107.4, 1.6)):
-        place(b, piece, x, 0.0, y, col=STEEL)
+        roof_piece(b, piece, x, 0.0, y)
     for x in (6.0, 29.6, 40.4, 48.0, 56.0, 63.4, 72.0, 82.6, 93.4, 108.6):
         work_lamp(b, x, 0.0, AMBER)
     for piece, x, z, col in (("sign_red_circuit", 46.0, 3.4, RED), ("sign_kanji_orange", 69.8, 3.2, AMBER),
