@@ -325,6 +325,9 @@ Cinder concrete once ended up in Ward-3's town hall. So:
   metres wide, or 320 texture pixels, so aim for about 200 or more, or leave it out;
 - a coloured stripe goes round a room once, above head height. The bottom edge of
   the picture is the floor;
+- pipes, cables and stripes must meet where the picture starts again. Put two copies
+  side by side and look at the join. Cut a pipe from clamp to clamp, and make the
+  picture a whole number of those lengths wide;
 - walls stay darker and flatter than the hero, enemies, doors and ledges.
 
 ### Doors stand on the floor

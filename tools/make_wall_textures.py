@@ -190,6 +190,58 @@ def calm(img, amount):
     return img + (np.median(img.reshape(-1, 3), axis=0) - img) * amount
 
 
+def heal(img, axis, width=32):
+    """Hide the join where a picture meets its own copy. A strip from the middle of the
+    picture is laid over the join and cut along the line that shows least on both sides.
+    axis 1: left and right edges, axis 0: top and bottom."""
+    if axis == 0:
+        return heal(img.transpose(1, 0, 2), 1, width).transpose(1, 0, 2)
+    h, w = img.shape[:2]
+    old = np.roll(img, width // 2, 1)[:, :width]
+    half = width // 2
+    best = None
+    for x in range(half, w - width - half + 1, 2):
+        diff = ((img[:, x:x + width] - old) ** 2).sum(2)
+        cuts, total = [], 0.0
+        for side in (diff[:, :half], diff[:, half:]):
+            path = side.copy()
+            for r in range(1, h):
+                up = np.pad(path[r - 1], 1, constant_values=1e18)
+                path[r] += np.minimum(np.minimum(up[:-2], up[1:-1]), up[2:])
+            k = int(path[-1].argmin())
+            total += path[-1, k]
+            cut = [k]
+            for r in range(h - 1, 0, -1):
+                lo, hi = max(0, k - 1), min(half, k + 2)
+                k = lo + int(path[r - 1, lo:hi].argmin())
+                cut.append(k)
+            cuts.append(cut[::-1])
+        if best is None or total < best[0]:
+            best = (total, x, cuts)
+    _, x, (left, right) = best
+    out = old.copy()
+    for r in range(h):
+        out[r, left[r]:half + right[r]] = img[r, x + left[r]:x + half + right[r]]
+    rolled = np.roll(img, half, 1)
+    rolled[:, :width] = out
+    return np.roll(rolled, -half, 1)
+
+
+def load_cut(name):
+    """Like load, but keeps the see-through part of a picture."""
+    return np.asarray(Image.open(os.path.join(SRC, name + ".png")).convert("RGBA")).astype(float)
+
+
+def wire(img, points, colour, thick=1):
+    """Draw a cable through (x, y) points, one pixel wide unless thick says more."""
+    dark = 0.75 * np.array(colour, float)
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        for x in range(x0, x1 + 1):
+            y = round(y0 + (y1 - y0) * (x - x0) / max(1, x1 - x0))
+            for k in range(thick):
+                img[y + k, x] = (*(colour if k == 0 else dark), 255)
+
+
 # ---------------------------------------------------------------- the wards
 
 def plain_concrete():
@@ -225,6 +277,40 @@ def cinder_brick():
     return wall
 
 
+def tunnel_cables():
+    """Cables that run on from one junction box to the next. The painted ones stopped
+    short between the boxes, and the loose ends above and below led nowhere."""
+    img = load_cut("cinder_ward/tunnel_cables")
+    iron, pink, teal = (56, 54, 48), (128, 52, 84), (38, 92, 104)
+    img[:5] = 0                 # loose ends above the boxes
+    img[17:, 14:26] = 0         # and below the first one
+    img[:, 38:46] = 0
+    wire(img, [(38, 8), (46, 11)], iron, 2)
+    wire(img, [(38, 11), (41, 12), (46, 15)], pink)
+    wire(img, [(37, 14), (41, 15), (47, 14)], teal)
+    img[:, 67:] = 0
+    wire(img, [(67, 6), (72, 7), (78, 8)], iron, 2)
+    wire(img, [(67, 11), (71, 13), (75, 13), (78, 11)], pink)
+    wire(img, [(67, 13), (71, 16), (75, 16), (78, 14)], teal)
+    return img
+
+
+def hazard_edge():
+    """Four whole stripes, so the next copy carries on where this one ends."""
+    rng = np.random.default_rng(1)
+    img = load("cinder_ward/hazard_edge")
+    h, w = 12, img.shape[1]
+    for y in range(1, h):
+        row = img[y].copy()
+        warm = row[:, 0] - row[:, 2] > 60
+        for x in range(w):
+            lit = (x + y) % (w / 4) < w / 8
+            pool = np.flatnonzero(warm if lit else ~warm)
+            near = pool[np.argsort(np.abs(pool - x))[:3]]
+            img[y, x] = row[near].mean(0) * (1 + rng.uniform(-0.05, 0.05))
+    return img
+
+
 def cinder_ward():
     concrete, keep = plain_concrete()
     wall = flatten(quilt(concrete, 200, 160, 20, 7, 3, keep), 12)
@@ -236,6 +322,11 @@ def cinder_ward():
         save("cinder_ward", name, brick)
     save("cinder_ward", "tunnel_tiles", tiles)
     save("cinder_ward", "metal", panels(load("cinder_ward/metal"), 5, 4, 2))
+    save("cinder_ward", "tunnel_cables", tunnel_cables())
+    save("cinder_ward", "hazard_edge", hazard_edge())
+    road = heal(heal(load("cinder_ward/asphalt"), 1), 0, 16)
+    for name in ("asphalt", "asphalt_puddles"):
+        save("cinder_ward", name, road)
 
 
 def ward7():
@@ -255,7 +346,21 @@ def dock19():
         save("dock19", name, grade(rust, "434845", 0.8, 0.9, 0.7))
 
 
+def nave_wall():
+    """The crooked pipe made straight, so it meets itself when the wall repeats upwards."""
+    img = load("metro/nave_wall")
+    pipe = img[24:34, 138:146].copy()  # a straight piece of it
+    for y in [*range(34, 96), *range(5)]:
+        left, right = img[y, 129:131].mean(0), img[y, 149:153].mean(0)
+        grain = img[y, 150:169] - img[y, 150:169].mean(0)
+        mix = np.linspace(0, 1, 19)[:, None]
+        img[y, 130:149] = left * (1 - mix) + right * mix + grain * 0.5  # bare wall over the bend
+        img[y, 138:146] = pipe[(y * 3) % 10]
+    return img
+
+
 def metro():
+    save("metro", "nave_wall", nave_wall())
     save("metro", "concrete", grade(load("metro/platform_slab"), "56555a", 0.6, 0.9))
     save("metro", "metal", grade(panels(load("cinder_ward/metal"), 5, 4, 11), "3f4047", 0.8, 1.0, 0.7))
     save("metro", "plate", grade(panels(load("cinder_ward/plate"), 4, 4, 12, 0.05, False), "423f47", 0.8, 1.0, 0.7))
@@ -266,6 +371,7 @@ def metro():
 
 
 def centre():
+    save("centre", "marble", heal(load("centre/marble"), 0))
     save("centre", "concrete", grade(load("centre/pale_stone"), "65656b", 0.6))
     save("centre", "metal", calm(grade(panels(load("cinder_ward/metal"), 5, 4, 13, 0.03), "50545f", 1.0, 0.8), 0.35))
     save("centre", "plate", calm(grade(panels(load("cinder_ward/plate"), 4, 4, 14, 0.03, False), "4b4f5a", 1.0, 0.8), 0.3))
@@ -280,6 +386,14 @@ def centre():
 
 
 def ward3():
+    # The stripes come round every 26 pixels, so three of them join up. The roads get their join hidden.
+    save("ward3", "barrier_concrete", load("ward3/barrier_concrete")[10:88, 10:88])
+    for road in ("road_wet", "road_scar"):
+        src = load("ward3/" + road)
+        img = heal(heal(src, 1), 0)
+        if road == "road_wet":
+            img[55:68] = src[55:68]  # the painted line already joins
+        save("ward3", road, img)
     save("ward3", "concrete", grade(panels(load("hub/bunker_wall"), 3, 2, 6, 0.05), "464d48", 0.8, 1.0, 0.4))
     save("ward3", "metal", grade(panels(load("cinder_ward/metal"), 5, 4, 15), "434c48", 0.85, 1.0, 0.7))
     save("ward3", "corrugated", load("ward3/balcony_metal"))
@@ -300,16 +414,18 @@ def ward3():
 
 
 def ward3_plaster():
-    """Plaster with one run of pipe above the doors and one drop, not a pipe every five metres."""
+    """Plaster with one run of pipe above the doors, not a pipe every five metres."""
     src = load("ward3/exchange_wall")
     keep = np.ones(src.shape[:2], bool)
     keep[:, 12:33], keep[66:88] = False, False
-    wall = quilt(src, 192, 192, 24, 8, 5, keep)
-    run, drop = src[68:85, 38:94], src[:66, 14:31]
-    y = 192 - 86
-    for x in range(0, 192, 56):
-        n = min(56, 192 - x)
-        wall[y:y + 17, x:x + n] = run[:, :n]
+    wall = calm(quilt(flatten(src, 14), 192, 192, 32, 14, 5, keep), 0.35)
+    # From one clamp to just before the next is 48 pixels, so four lengths fill the picture
+    # and the pipe also joins where the wall starts again.
+    run = src[67:86, 40:88]
+    pipe = luma(run) < 98
+    y = 192 - 87
+    for x in range(0, 192, 48):
+        wall[y:y + 19, x:x + 48][pipe] = run[pipe]
     save("ward3", "exchange_wall", wall)
 
 
