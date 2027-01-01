@@ -1,50 +1,106 @@
 {
  "id": "ward7_ines",
- "source": "borrowed: centre_crowd_10 in other clothes (tools/make_painted_people.py), until ward7_ines has their own",
+ "source": "borrowed: ward3_sato in other clothes (tools/make_painted_people.py), until ward7_ines has their own",
  "sheet": "sheet.png",
  "density": 3,
- "cell_w": 120,
+ "cell_w": 80,
  "cell_h": 96,
- "anchor_x": 60,
+ "anchor_x": 40,
  "anchor_y": 92,
  "animations": {
   "idle": {
    "row": 0,
-   "frames": 2,
-   "fps": 0.5,
+   "frames": 4,
+   "fps": 1.5,
    "loop": true,
    "boxes": [
     [
      0,
      0,
-     22,
-     66,
-     49,
-     27
+     31,
+     68,
+     25,
+     24
     ],
     [
-     22,
+     31,
      0,
-     24,
-     67,
-     48,
-     26
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     62,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     93,
+     0,
+     31,
+     68,
+     25,
+     24
     ]
    ]
   },
-  "look": {
+  "talk": {
    "row": 1,
-   "frames": 1,
-   "fps": 1,
+   "frames": 6,
+   "fps": 8,
    "loop": true,
    "boxes": [
     [
-     46,
+     0,
+     68,
+     39,
+     68,
+     21,
+     24
+    ],
+    [
+     39,
+     68,
+     37,
+     68,
+     22,
+     24
+    ],
+    [
+     76,
+     68,
+     38,
+     68,
+     21,
+     24
+    ],
+    [
+     114,
+     68,
+     25,
      67,
-     26,
-     66,
-     47,
-     27
+     28,
+     25
+    ],
+    [
+     139,
+     68,
+     34,
+     67,
+     23,
+     25
+    ],
+    [
+     173,
+     68,
+     31,
+     68,
+     25,
+     24
     ]
    ]
   }

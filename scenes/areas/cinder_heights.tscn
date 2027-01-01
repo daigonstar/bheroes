@@ -988,8 +988,9 @@ needs_cleared = Array[StringName]([&"cinder_ward"])
 
 [node name="MagsHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(400, 11000)
+sprite_sheet = "res://assets/npcs/cinder_mags/anims.json"
+drained = true
 line = "—six o'clock whistle, or nobody knows when to come ho—"
-anim = &"idle_b"
 
 [node name="Mags" type="Area2D" parent="Quests"]
 position = Vector2(400, 11000)
@@ -1052,8 +1053,9 @@ after = PackedStringArray("WICK: It's Dock 19. You mustn't bend them.")
 
 [node name="LundHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(330, 17000)
+sprite_sheet = "res://assets/npcs/cinder_lund/anims.json"
+drained = true
 line = "—thirty-one, sign here please, number thirty-on—"
-anim = &"idle"
 
 [node name="MrLund" type="Area2D" parent="Quests"]
 position = Vector2(330, 17000)

@@ -12,7 +12,7 @@
   "idle": {
    "row": 0,
    "frames": 4,
-   "fps": 5,
+   "fps": 1.5,
    "loop": true,
    "boxes": [
     [

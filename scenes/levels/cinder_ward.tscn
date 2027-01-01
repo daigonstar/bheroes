@@ -1325,7 +1325,7 @@ face_left = true
 [node name="SubHollow" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(7340, 0)
 line = "—load shedding on bus C, don't touch the breaker—"
-anim = &"idle_b"
+anim = &"idle_c"
 
 [node name="MouthHollow" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(9300, 0)
@@ -1335,6 +1335,7 @@ anim = &"idle_b"
 [node name="PlatformHollow1" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(9940, 150)
 line = "—next train to Spire Central in two min— in two—"
+anim = &"idle_b"
 
 [node name="PlatformHollow2" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(10560, 150)

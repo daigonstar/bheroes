@@ -1,0 +1,108 @@
+{
+ "id": "ward3_tomoe",
+ "source": "borrowed: centre_receptionist in other clothes (tools/make_painted_people.py), until ward3_tomoe has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     20,
+     70,
+     50,
+     23
+    ],
+    [
+     20,
+     0,
+     21,
+     70,
+     49,
+     23
+    ],
+    [
+     41,
+     0,
+     20,
+     70,
+     50,
+     23
+    ],
+    [
+     61,
+     0,
+     21,
+     70,
+     49,
+     23
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 7,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     70,
+     34,
+     69,
+     48,
+     24
+    ],
+    [
+     34,
+     70,
+     34,
+     69,
+     48,
+     24
+    ],
+    [
+     68,
+     70,
+     34,
+     69,
+     48,
+     24
+    ],
+    [
+     102,
+     70,
+     32,
+     70,
+     49,
+     23
+    ],
+    [
+     134,
+     70,
+     20,
+     70,
+     50,
+     23
+    ],
+    [
+     154,
+     70,
+     21,
+     70,
+     49,
+     23
+    ]
+   ]
+  }
+ }
+}

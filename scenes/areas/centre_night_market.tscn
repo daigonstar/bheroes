@@ -292,7 +292,7 @@ flip = true
 [node name="BunSeller" type="Node2D" parent="People"]
 position = Vector2(1730, 0)
 script = ExtResource("npc")
-sheet_id = &"centre_stall_1"
+sheet_id = &"centre_bun_seller"
 anim = &"idle"
 depth = 1.0
 tint = Color(0.95, 0.92, 0.98, 1)

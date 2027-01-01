@@ -1,9 +1,9 @@
 {
  "id": "centre_nozomi",
- "source": "borrowed: centre_rei in other clothes (tools/make_painted_people.py), until centre_nozomi has their own",
+ "source": "borrowed: centre_crowd_03 in other clothes (tools/make_painted_people.py), until centre_nozomi has their own",
  "sheet": "sheet.png",
  "density": 3,
- "scale": 0.72,
+ "scale": 0.64,
  "cell_w": 120,
  "cell_h": 96,
  "anchor_x": 60,
@@ -11,97 +11,41 @@
  "animations": {
   "idle": {
    "row": 0,
-   "frames": 4,
-   "fps": 4,
+   "frames": 2,
+   "fps": 0.5,
    "loop": true,
    "boxes": [
     [
      0,
      0,
-     42,
+     24,
      68,
-     39,
+     48,
      25
     ],
     [
-     42,
+     24,
      0,
-     42,
+     24,
      68,
-     39,
-     25
-    ],
-    [
-     84,
-     0,
-     44,
-     68,
-     38,
-     25
-    ],
-    [
-     128,
-     0,
-     42,
-     68,
-     39,
+     48,
      25
     ]
    ]
   },
-  "talk": {
+  "look": {
    "row": 1,
-   "frames": 6,
-   "fps": 7,
+   "frames": 1,
+   "fps": 1,
    "loop": true,
    "boxes": [
     [
-     170,
+     0,
      68,
-     40,
-     68,
-     40,
-     25
-    ],
-    [
-     210,
-     68,
-     40,
-     68,
-     40,
-     25
-    ],
-    [
-     250,
-     68,
-     40,
-     68,
-     40,
-     25
-    ],
-    [
-     290,
-     68,
-     40,
-     68,
-     40,
-     25
-    ],
-    [
-     330,
-     68,
-     40,
-     68,
-     40,
-     25
-    ],
-    [
-     370,
-     68,
-     38,
-     68,
-     41,
-     25
+     26,
+     69,
+     47,
+     24
     ]
    ]
   }

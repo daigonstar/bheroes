@@ -171,8 +171,9 @@ flip = true
 
 [node name="Aiko" parent="People" instance=ExtResource("hollow")]
 position = Vector2(1760, 0)
+sprite_sheet = "res://assets/npcs/cinder_neighbour/anims.json"
+drained = true
 line = "—has anybody seen my other—"
-anim = &"idle_b"
 
 [node name="Benno" parent="People" instance=ExtResource("hollow")]
 position = Vector2(1880, 0)
@@ -186,8 +187,9 @@ anim = &"idle_c"
 
 [node name="Fourth" parent="People" instance=ExtResource("hollow")]
 position = Vector2(2240, 0)
+sprite_sheet = "res://assets/npcs/centre_nozomi/anims.json"
+drained = true
 line = "—ready or not, here I—"
-anim = &"idle_b"
 
 [node name="Stage" type="Node2D" parent="."]
 

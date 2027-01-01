@@ -1,8 +1,9 @@
 {
  "id": "centre_haruto",
- "source": "borrowed: centre_crowd_09 in other clothes (tools/make_painted_people.py), until centre_haruto has their own",
+ "source": "borrowed: centre_crowd_03 in other clothes (tools/make_painted_people.py), until centre_haruto has their own",
  "sheet": "sheet.png",
  "density": 3,
+ "scale": 1.04,
  "cell_w": 120,
  "cell_h": 96,
  "anchor_x": 60,
@@ -17,18 +18,18 @@
     [
      0,
      0,
-     36,
-     74,
-     42,
-     19
+     22,
+     65,
+     49,
+     28
     ],
     [
-     36,
+     22,
      0,
-     34,
-     75,
-     43,
-     18
+     22,
+     65,
+     49,
+     28
     ]
    ]
   },
@@ -39,12 +40,12 @@
    "loop": true,
    "boxes": [
     [
-     70,
-     75,
-     36,
-     75,
-     42,
-     18
+     0,
+     65,
+     23,
+     66,
+     49,
+     27
     ]
    ]
   }

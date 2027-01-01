@@ -183,8 +183,9 @@ flip = true
 
 [node name="Nell" parent="People" instance=ExtResource("hollow")]
 position = Vector2(3660, 0)
+sprite_sheet = "res://assets/npcs/dock19_nell/anims.json"
+drained = true
 line = "—it's only late, he said wait by the lamp and I'll—"
-anim = &"idle_b"
 face_left = true
 
 [node name="RowHollow1" parent="People" instance=ExtResource("hollow")]

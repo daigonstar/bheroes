@@ -1,6 +1,6 @@
 {
  "id": "metro_marn",
- "source": "borrowed: centre_crowd_10 in other clothes (tools/make_painted_people.py), until metro_marn has their own",
+ "source": "borrowed: centre_crowd_03 in other clothes (tools/make_painted_people.py), until metro_marn has their own",
  "sheet": "sheet.png",
  "density": 3,
  "cell_w": 120,
@@ -17,18 +17,18 @@
     [
      0,
      0,
-     22,
-     66,
-     49,
-     27
+     24,
+     68,
+     48,
+     25
     ],
     [
-     22,
+     24,
      0,
      24,
-     67,
+     68,
      48,
-     26
+     25
     ]
    ]
   },
@@ -39,12 +39,12 @@
    "loop": true,
    "boxes": [
     [
-     46,
-     67,
+     0,
+     68,
      26,
-     66,
+     69,
      47,
-     27
+     24
     ]
    ]
   }

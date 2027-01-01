@@ -1,0 +1,52 @@
+{
+ "id": "cinder_neighbour",
+ "source": "borrowed: centre_crowd_05 in other clothes (tools/make_painted_people.py), until cinder_neighbour has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     68,
+     47,
+     25
+    ],
+    [
+     26,
+     0,
+     34,
+     69,
+     43,
+     24
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     69,
+     26,
+     69,
+     47,
+     24
+    ]
+   ]
+  }
+ }
+}

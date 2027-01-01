@@ -183,8 +183,9 @@ stand_in_anim = &"idle"
 
 [node name="Davi" parent="People" instance=ExtResource("hollow")]
 position = Vector2(410, 0)
+sprite_sheet = "res://assets/npcs/metro_davi/anims.json"
+drained = true
 line = "—give the memory. Keep the—"
-anim = &"idle_b"
 face_left = true
 
 [node name="RobingStart" type="Node2D" parent="Stage/Checkpoints"]

@@ -1,6 +1,6 @@
 {
  "id": "centre_stall_1",
- "source": "borrowed: centre_crowd_07 in other clothes (tools/make_painted_people.py), until centre_stall_1 has their own",
+ "source": "borrowed: centre_receptionist in other clothes (tools/make_painted_people.py), until centre_stall_1 has their own",
  "sheet": "sheet.png",
  "density": 3,
  "cell_w": 120,
@@ -10,41 +10,97 @@
  "animations": {
   "idle": {
    "row": 0,
-   "frames": 2,
-   "fps": 0.5,
+   "frames": 4,
+   "fps": 4,
    "loop": true,
    "boxes": [
     [
      0,
      0,
-     32,
-     72,
-     44,
-     21
+     22,
+     71,
+     49,
+     22
     ],
     [
-     32,
+     22,
      0,
-     44,
-     72,
-     38,
-     21
+     24,
+     71,
+     48,
+     22
+    ],
+    [
+     46,
+     0,
+     22,
+     71,
+     49,
+     22
+    ],
+    [
+     68,
+     0,
+     24,
+     71,
+     48,
+     22
     ]
    ]
   },
-  "look": {
+  "talk": {
    "row": 1,
-   "frames": 1,
-   "fps": 1,
+   "frames": 6,
+   "fps": 7,
    "loop": true,
    "boxes": [
     [
-     76,
-     72,
-     36,
-     72,
-     42,
-     21
+     0,
+     71,
+     46,
+     70,
+     37,
+     23
+    ],
+    [
+     46,
+     71,
+     46,
+     70,
+     37,
+     23
+    ],
+    [
+     92,
+     71,
+     46,
+     70,
+     37,
+     23
+    ],
+    [
+     138,
+     71,
+     44,
+     71,
+     38,
+     22
+    ],
+    [
+     182,
+     71,
+     22,
+     71,
+     49,
+     22
+    ],
+    [
+     204,
+     71,
+     24,
+     71,
+     48,
+     22
     ]
    ]
   }

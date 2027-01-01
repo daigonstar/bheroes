@@ -28,7 +28,7 @@ One rule for all of it: the Time Scar and everything it touches glows **emerald*
 |---|---|---|
 | [ ] | The sky over the Time Scar | `assets/textures/ward3/ward3_sky.png` |
 
-**Stand-ins until then:** Mrs. Oyama, Tomoe, Mrs. Hane and the neighbours borrow people from the Metro, the city centre and the bunker. The containment unit is a trooper, the Warden is the Escort Sergeant. The sky is the city centre's with its colours changed (`tools/make_ward3_sky.py`).
+**Stand-ins until then:** Mrs. Oyama, Tomoe, Mrs. Hane and the neighbours wear borrowed sheets dressed to match the looks below (`tools/make_painted_people.py`). The containment unit is a trooper, the Warden is the Escort Sergeant. The sky is the city centre's with its colours changed (`tools/make_ward3_sky.py`).
 
 **Nothing needed for:** the cracks, stasis pockets, hanging rain, clocks and canisters, which are drawn by scripts, and the buildings, vans, bus and debris, which are 3D.
 

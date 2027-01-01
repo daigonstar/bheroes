@@ -595,8 +595,9 @@ collectable_id = &"cinder_stamp"
 
 [node name="HanaMori" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(860, 2400)
+sprite_sheet = "res://assets/npcs/cinder_hana/anims.json"
+drained = true
 line = "—leave one lit, so he can find the way ho—"
-anim = &"idle_b"
 face_left = true
 
 [node name="Hana" type="Area2D" parent="Quests"]
@@ -656,8 +657,9 @@ after = PackedStringArray("RENJI: All there.")
 
 [node name="ImaiHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(270, 5600)
+sprite_sheet = "res://assets/npcs/cinder_imai/anims.json"
+drained = true
 line = "—seven, eight... count them again, there should be ni—"
-anim = &"idle_c"
 
 [node name="MissImai" type="Area2D" parent="Quests"]
 position = Vector2(270, 5600)

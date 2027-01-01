@@ -1182,7 +1182,7 @@ flip = true
 [node name="FlowerSeller" type="Node2D" parent="People"]
 position = Vector2(2560, 0)
 script = ExtResource("npc")
-sheet_id = &"centre_crowd_10"
+sheet_id = &"centre_florist"
 anim = &"idle"
 depth = 0.4
 tint = Color(0.95, 0.92, 0.98, 1)

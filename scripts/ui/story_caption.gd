@@ -58,12 +58,20 @@ const COLORS := {
 const SHEETS := {
 	"RENJI": "heroes/renji", "SAKURA": "heroes/sakura", "KURO": "heroes/kuro", "VOLT": "heroes/volt", "IGNIS": "heroes/ignis",
 	"ASTRELLA": "heroes/astrella", "LANTERN": "npcs/lantern", "TAKEDA": "npcs/takeda", "SUBARU": "npcs/subaru",
-	"CHRONO": "enemies/chrono", "MRS. OYAMA": "npcs/metro_marn", "TOMOE": "npcs/ward3_kenji", "MRS. HANE": "npcs/ward3_sato",
+	"CHRONO": "enemies/chrono", "MRS. OYAMA": "npcs/ward3_oyama", "TOMOE": "npcs/ward3_tomoe", "MRS. HANE": "npcs/ward3_sato",
 	"VOLUNTEER": "npcs/ward3_volunteer", "NEIGHBOUR": "npcs/ward3_taro",
 	"SHOPPER": "npcs/centre_crowd_01", "OFFICE WORKER": "npcs/centre_crowd_02",
 	"NAO": "npcs/gate_nao", "SHEPHERD": "enemies/loader_mech", "TAM": "npcs/tam", "LIO": "npcs/lio", "TAILOR": "enemies/tailor", "SUZU": "npcs/suzu", "EDDA": "npcs/edda", "TEN": "enemies/ten", "NINE": "heroes/volt", "CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
 	"TROOPER": "enemies/trooper", "SERGEANT": "enemies/escort_sergeant", "CAPTAIN": "enemies/relay_captain", "SAMURAI": "enemies/red_samurai",
 	"SHIRANE": "enemies/clinic_director", "CANTOR": "enemies/arch_cantor", "CHOIR": "enemies/choir_chanter",
+	"HANA": "npcs/cinder_hana", "MISS IMAI": "npcs/cinder_imai", "MR. OKABE": "npcs/cinder_okabe", "MAGS": "npcs/cinder_mags", "WICK": "npcs/cinder_wick", "MR. LUND": "npcs/cinder_lund",
+	"NADIA": "npcs/cinder_nadia", "INES": "npcs/ward7_ines", "DOV": "npcs/ward7_dov", "MINA": "npcs/ward7_mina", "JIRO": "npcs/ward7_jiro", "SATO": "npcs/ward7_sato",
+	"KID": "npcs/ward7_kid", "OTTA": "npcs/metro_otta", "REMY": "npcs/metro_remy", "IVES": "npcs/metro_ives", "PELL": "npcs/metro_pell", "MARN": "npcs/metro_marn",
+	"DAVI": "npcs/metro_davi", "BRAM": "npcs/dock19_bram", "MAREK": "npcs/dock19_marek", "TOVE": "npcs/dock19_tove", "NELL": "npcs/dock19_nell", "INGA": "npcs/dock19_inga",
+	"SEFA": "npcs/dock19_sefa", "ILSE": "npcs/dock19_ilse", "AGDA": "npcs/dock19_agda", "RUY": "npcs/dock19_ruy", "AMA": "npcs/ward3_folk_2", "KIT": "npcs/centre_kit",
+	"REI": "npcs/centre_rei", "MIKI": "npcs/centre_miki", "JUNO": "npcs/centre_juno", "MR. ARISUGAWA": "npcs/centre_arisugawa", "HARUTO": "npcs/centre_haruto", "NOZOMI": "npcs/centre_nozomi",
+	"GRAN": "npcs/centre_nozomi_gran", "JOSS": "npcs/centre_joss", "PATIENT": "npcs/centre_joss", "BROKER": "npcs/centre_broker", "STALL": "npcs/centre_bun_seller", "FLOWER SELLER": "npcs/centre_florist",
+	"COMMUTER": "npcs/centre_crowd_02", "GUARD": "npcs/centre_guard", "RECEPTIONIST": "npcs/centre_receptionist", "COLLECTOR": "npcs/centre_crowd_09", "GUEST": "npcs/centre_guest", "WAITER": "npcs/centre_waiter",
 }
 const PORTRAIT_DIR := "res://assets/ui/portraits_talk/"
 
@@ -386,6 +394,9 @@ static func _find_face(who: String) -> Texture2D:
 	var whole := sheet.frames.get_frame_texture(anim, 0) as AtlasTexture
 	var img := whole.atlas.get_image().get_region(Rect2i(whole.region.position * sheet.density, whole.region.size * sheet.density))
 	var used := img.get_used_rect()
+	# Tove's lighting pole stands taller than Tove: start where somebody begins.
+	while used.size.y > 40 and img.get_region(Rect2i(used.position, Vector2i(used.size.x, 12))).get_used_rect().size.x < 14:
+		used = Rect2i(used.position + Vector2i(0, 12), used.size - Vector2i(0, 12))
 	var side := int(used.size.y * 0.36)
 	var head := img.get_region(Rect2i(used.position, Vector2i(used.size.x, side))).get_used_rect()
 	# Weapons stick out: the head is where the most is drawn.

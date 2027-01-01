@@ -1,106 +1,107 @@
 {
  "id": "metro_folk_1",
- "source": "borrowed: centre_receptionist in other clothes (tools/make_painted_people.py), until metro_folk_1 has their own",
+ "source": "borrowed: ward3_sato in other clothes (tools/make_painted_people.py), until metro_folk_1 has their own",
  "sheet": "sheet.png",
  "density": 3,
- "cell_w": 120,
+ "scale": 0.98,
+ "cell_w": 80,
  "cell_h": 96,
- "anchor_x": 60,
+ "anchor_x": 40,
  "anchor_y": 92,
  "animations": {
   "idle": {
    "row": 0,
    "frames": 4,
-   "fps": 4,
+   "fps": 1.5,
    "loop": true,
    "boxes": [
     [
      0,
      0,
-     22,
-     71,
-     49,
-     22
-    ],
-    [
-     22,
-     0,
-     24,
-     71,
-     48,
-     22
-    ],
-    [
-     46,
-     0,
-     22,
-     71,
-     49,
-     22
-    ],
-    [
+     31,
      68,
+     25,
+     24
+    ],
+    [
+     31,
      0,
-     24,
-     71,
-     48,
-     22
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     62,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     93,
+     0,
+     31,
+     68,
+     25,
+     24
     ]
    ]
   },
   "talk": {
    "row": 1,
    "frames": 6,
-   "fps": 7,
+   "fps": 8,
    "loop": true,
    "boxes": [
     [
-     92,
-     71,
-     46,
-     70,
+     0,
+     68,
+     39,
+     68,
+     21,
+     24
+    ],
+    [
+     39,
+     68,
      37,
-     23
-    ],
-    [
-     138,
-     71,
-     46,
-     70,
-     37,
-     23
-    ],
-    [
-     184,
-     71,
-     46,
-     70,
-     37,
-     23
-    ],
-    [
-     230,
-     71,
-     44,
-     71,
-     38,
-     22
-    ],
-    [
-     274,
-     71,
+     68,
      22,
-     71,
-     49,
-     22
+     24
     ],
     [
-     296,
-     71,
-     24,
-     71,
-     48,
-     22
+     76,
+     68,
+     38,
+     68,
+     21,
+     24
+    ],
+    [
+     114,
+     68,
+     25,
+     67,
+     28,
+     25
+    ],
+    [
+     139,
+     68,
+     34,
+     67,
+     23,
+     25
+    ],
+    [
+     173,
+     68,
+     31,
+     68,
+     25,
+     24
     ]
    ]
   }
