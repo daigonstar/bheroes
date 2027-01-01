@@ -212,11 +212,15 @@ func _run() -> void:
 
 	# Stronger hits, and the ring drains life.
 	HeroController.crits = false  # a lucky critical would change the numbers
-	party.set_hp(&"renji", 50)
-	hero.hp = 50
+	# A last swing at the trooper can still be going when the menu closes. Let it
+	# finish out of reach, or it hits the dummy too and heals the hero early.
+	hero.global_position = dummy.global_position + Vector2(-300, 0)
+	await frames(60)
 	hero.global_position = dummy.global_position + Vector2(-34, 0)
 	hero.facing = 1
 	await frames(90)
+	party.set_hp(&"renji", 50)
+	hero.hp = 50
 	var dummy_hp := dummy.hp
 	input.tap(&"attack_light")
 	await frames(16)
