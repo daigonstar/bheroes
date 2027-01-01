@@ -10,6 +10,9 @@ Controller support ships from the first build. Every action has a gamepad
 binding next to its keyboard one, and menus are built for a pad first
 (d-pad or stick to move, A to choose, B to go back, Start for the menu).
 
+Players can change every button, and the defaults follow what similar games use
+(Robb, 2027-01-01). Details: [controls.md](../dev/controls.md).
+
 ## Crew archetypes and traversal abilities
 
 Instead of picking up generic traversal items on one character, **recruiting

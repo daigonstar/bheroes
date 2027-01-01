@@ -19,7 +19,7 @@ used here (autoload, resource, Inspector) are in the [glossary](glossary.md).
   it's finished.
 - **Walking from one ward into another** skips the city map. The pair stays as it
   was, except that an unfinished story mission puts Renji in front.
-- Tab / RB switches between the two. If the one in front falls, the other takes
+- Q / RB switches between the two. If the one in front falls, the other takes
   over. The ones at home still earn 75% of the XP.
 - **Joining in the middle of a mission:** if there's a free place, the new hero
   can be switched to at once (Sakura, in the Cinder Ward boss fight). If both

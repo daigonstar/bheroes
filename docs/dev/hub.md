@@ -28,8 +28,8 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 
 Whoever was leading outside, the player is Renji in the bunker, and the other
 hero leads again when you go out. Everybody else is one of the people there.
-The `Hero` node's **Can Switch** box is off in this scene, which stops Tab / RB
-and hides the bench on the HUD. In the pause menu, Tab / RB still shows the
+The `Hero` node's **Can Switch** box is off in this scene, which stops Q / RB
+and hides the bench on the HUD. In the pause menu, Q / RB still shows the
 other hero's gear so you can equip them.
 
 ## How the bunker follows the story

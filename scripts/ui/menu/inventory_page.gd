@@ -113,7 +113,7 @@ func handle_input() -> bool:
 			queue_redraw()
 	elif pressed(&"ui_accept"):
 		choose()
-	elif pressed(&"attack_light") and entries[index].has("supply"):
+	elif pressed(&"menu_alt") and entries[index].has("supply"):
 		Party.quick_item = entries[index].id
 		Party.consumables_changed.emit()
 		Sfx.play(&"equip")
@@ -145,8 +145,8 @@ func hints() -> Array:
 		out.append(["pad_a", "key_enter", "TRY ON"])
 	elif not entries.is_empty() and entries[index].has("supply"):
 		out.append(["pad_a", "key_enter", "USE"])
-		out.append(["pad_x", "J", "QUICK SLOT"])
-	out.append(["pad_rb", "key_tab", "NEXT TAB"])
+		out.append(["pad_x", "F", "QUICK SLOT"])
+	out.append(["pad_rb", "X", "NEXT TAB"])
 	return out
 
 

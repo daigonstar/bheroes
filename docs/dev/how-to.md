@@ -99,7 +99,7 @@ new one (see [testing.md](testing.md)).
 4. **A starting weapon**: make one ([Add an item](#add-an-item)) with
    `hero_id` set, and add its id to `STARTING_ITEMS` in `party.gd`.
 
-Test: run the smoke test; switch heroes in the test room with Tab / RB.
+Test: run the smoke test; switch heroes in the test room with Q / RB.
 
 ## Add an enemy
 
@@ -178,7 +178,7 @@ Test: `inventory_test`.
 2. Fill in the Inspector: `id` (same as the file name), `display_name`, `heal_amount` and/or `heal_fraction`, `price` for the shop, and `drop_weight` (0 = never drops, 0.1 = 10% per defeated enemy).
 3. That's it: `Party` loads every file in that folder. Tick `revives` for an item that brings back a fallen hero instead.
 
-Test: run `party_test`, then in the test room press **E** to use the quick-use item and **C** to cycle.
+Test: run `party_test`, then in the test room press **C** to use the quick-use item and **V** to cycle.
 
 ## Add an input action
 
@@ -192,10 +192,14 @@ project rule ([conventions.md](conventions.md#controller-first)).
    That way tests and co-op can drive it.
 3. Add it to the controls table in [prototype.md](../prototype.md#controls)
    with both bindings.
+4. If the player should be able to change it, add it to `ACTIONS` and `NAMES` in
+   `scripts/core/button_map.gd`. It then shows on the Controls screen by itself.
+   Check that no other action has the same button: `controls_test` does that.
 
 For menus, use the built-in `ui_accept`, `ui_cancel` and `ui_up` / `ui_down` /
 `ui_left` / `ui_right`, which already cover keyboard and pad. If a screen
-shows button prompts, follow `using_pad` in `scripts/ui/title_screen.gd`.
+shows a button from the game itself, ask `ButtonMap.glyph()` or `ButtonMap.word()` for it
+([controls.md](controls.md)), because the player may have changed it.
 
 ## Change the level
 

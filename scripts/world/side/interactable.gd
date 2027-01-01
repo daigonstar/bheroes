@@ -22,6 +22,8 @@ var _scene_on := false  # so the prompt is redrawn when a cutscene starts or end
 
 func _ready() -> void:
 	z_index = 30  # the prompt sits over people and their speech
+	if not Engine.is_editor_hint():
+		Settings.changed.connect(queue_redraw)  # it shows the button for Up
 	collision_layer = 0
 	collision_mask = 2  # hero body layer
 	monitorable = false
@@ -111,9 +113,5 @@ static func draw_prompt(on: CanvasItem, text: String, y: float, color: Color) ->
 	var left := roundf(-w * 0.5)
 	on.draw_rect(Rect2(left, y - 12.0, w, 17.0), Color(0.04, 0.04, 0.08, 0.9))
 	on.draw_rect(Rect2(left, y - 12.0, w, 17.0), Color(color, 0.75), false, 1.0)
-	on.draw_rect(Rect2(left + 3.0, y - 10.0, 16.0, 12.0), Color(0.9, 0.85, 0.82))
-	# An up arrow: the action is Up (W, the up arrow, the stick or the d-pad).
-	var tip := Vector2(left + 11.0, y - 8.0)
-	on.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(4, 5), tip + Vector2(-4, 5)]), Color(0.04, 0.03, 0.07))
-	on.draw_rect(Rect2(tip + Vector2(-1, 5), Vector2(2, 3)), Color(0.04, 0.03, 0.07))
+	ButtonMap.draw_up(on, Rect2(left + 3.0, y - 10.0, 16.0, 12.0))
 	on.draw_string(font, Vector2(left + 24.0, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.93, 0.7))

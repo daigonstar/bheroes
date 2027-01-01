@@ -1,5 +1,5 @@
 extends Node2D
-## Test room: one hero, a training dummy and a trooper. R resets the room,
+## Test room: one hero, a training dummy and a trooper. F2 resets the room,
 ## F1 shows hitboxes.
 
 @onready var hero: HeroController = $Hero

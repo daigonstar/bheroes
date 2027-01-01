@@ -341,11 +341,11 @@ func _run() -> void:
 	var lead := Party.lead
 	input.tap(&"switch_hero")
 	await frames(30)
-	check(Party.lead == lead and hero.hero == lead, "Tab / RB doesn't switch hero in the hub")
+	check(Party.lead == lead and hero.hero == lead, "Q / RB doesn't switch hero in the hub")
 	check((hub.get_node("UI/HUD/BenchLabel") as Label).text == "", "the HUD doesn't offer to switch")
 	hub.equip_menu.open()
 	await frames(3)
-	await press(&"switch_hero")
+	await press(&"menu_tab_next")
 	check(Party.lead == lead and hub.equip_menu.gear.hero != lead, "the equip menu shows the other hero's gear without switching")
 	hub.equip_menu.close()
 	await frames(5)

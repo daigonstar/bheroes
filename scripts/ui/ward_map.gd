@@ -89,17 +89,18 @@ func _process(delta: float) -> void:
 			open()
 		return
 	_time += delta
-	if Input.is_action_just_pressed(&"map") or Input.is_action_just_pressed(&"ui_cancel") or Input.is_action_just_pressed(&"pause"):
-		close()
-		return
+	# A and Y first: the player may have put the map itself on one of them.
 	if Input.is_action_just_pressed(&"ui_accept"):
 		set_zoom(FAR if zoom == NEAR else NEAR)
 		Sfx.play(&"ui_move")
-	elif Input.is_action_just_pressed(&"attack_heavy"):
+	elif Input.is_action_just_pressed(&"menu_extra"):
 		Settings.minimap = not Settings.minimap
 		Settings.save_settings()
 		Sfx.play(&"ui_accept")
-	pan(Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down") * PAN_SPEED * delta)
+	elif Input.is_action_just_pressed(&"map") or Input.is_action_just_pressed(&"ui_cancel") or Input.is_action_just_pressed(&"pause"):
+		close()
+		return
+	pan(Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down") * PAN_SPEED * delta)
 	_paper.queue_redraw()
 	_signs.queue_redraw()
 	_frame.queue_redraw()
@@ -265,7 +266,7 @@ func _draw_frame() -> void:
 		MapArt.draw_mark(_frame, item[0], Vector2(x + 3, 353), item[2], 0.0)
 		x = _legend_text(x + 11, item[1])
 	x = 412.0
-	for item: Array in [["pad_lstick", "WASD", "MOVE"], ["pad_a", "ENTER", "ZOOM"], ["pad_y", "L", "MINIMAP"], ["pad_b", "ESC", "BACK"]]:
+	for item: Array in [["pad_lstick", "WASD", "MOVE"], ["pad_a", "ENTER", "ZOOM"], ["pad_y", "R", "MINIMAP"], ["pad_b", "ESC", "BACK"]]:
 		x = _key(x, item[0], item[1])
 		x = _legend_text(x, item[2])
 

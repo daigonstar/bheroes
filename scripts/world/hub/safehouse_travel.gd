@@ -34,7 +34,7 @@ func _show_prompt() -> void:
 	_layer.add_to_group(PauseMenu.COVERED)
 	add_child(_layer)
 	var label := Label.new()
-	label.text = "UP  back to the bunker"
+	label.text = ButtonMap.up_word() + "  back to the bunker"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.position = Vector2(120, 324)  # below the clear panel
 	label.size = Vector2(400, 12)

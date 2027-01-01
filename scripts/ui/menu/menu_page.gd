@@ -61,16 +61,16 @@ func pressed(action: StringName) -> bool:
 
 ## Up or down this frame: -1, 0 or 1.
 func step_y() -> int:
-	return int(pressed(&"ui_down") or pressed(&"move_down")) - int(pressed(&"ui_up") or pressed(&"move_up"))
+	return int(pressed(&"ui_down")) - int(pressed(&"ui_up"))
 
 
 func step_x() -> int:
-	return int(pressed(&"ui_right") or pressed(&"move_right")) - int(pressed(&"ui_left") or pressed(&"move_left"))
+	return int(pressed(&"ui_right")) - int(pressed(&"ui_left"))
 
 
 ## LB / RB: the heroes of the gear page, the tabs of the inventory.
 func step_group() -> int:
-	return int(pressed(&"switch_hero")) - int(pressed(&"guard"))
+	return int(pressed(&"menu_tab_next")) - int(pressed(&"menu_tab_prev"))
 
 
 ## The first row to show so that the chosen one is on screen.

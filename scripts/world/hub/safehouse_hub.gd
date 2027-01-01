@@ -341,7 +341,7 @@ func _jukebox_rows() -> Array[Dictionary]:
 		if not Party.happened(entry["after"]) or not Music.has_track(id):
 			continue
 		var playing := id == active
-		out.append({"text": entry["title"], "note": "Now playing" if playing else "Press A to play",
+		out.append({"text": entry["title"], "note": "Now playing" if playing else "Press %s to play" % ("A" if GameFeel.using_pad else "Enter"),
 			"right": "PLAYING" if playing else "", "enabled": true,
 			"action": play_jukebox.bind(id, entry["title"])})
 	return out

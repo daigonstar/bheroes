@@ -159,7 +159,8 @@ Heroes never read the keyboard directly. They ask a `HeroInput`
 (`scripts/heroes/hero_input.gd`): `move_axis()`, `is_held(action)`,
 `just_pressed(action)`.
 
-- `LocalInput` reads Godot's input map (any keyboard or pad).
+- `LocalInput` reads Godot's input map (any keyboard, mouse or pad). `ButtonMap` puts the
+  player's own buttons into it ([controls.md](controls.md)).
 - `ScriptedInput` is driven from code; the tests use it to play the game.
 - For co-op later, each player gets a `LocalInput` filtered to one device.
 

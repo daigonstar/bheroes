@@ -1,6 +1,6 @@
 extends Node
 ## The real buttons, through the input map: RT works for every hero, also while
-## Shift is stuck down or the trigger doesn't spring all the way back.
+## its key (E) is stuck down or the trigger doesn't spring all the way back.
 ##   godot --headless --path . --fixed-fps 60 res://tests/input_test.tscn
 
 var failures: Array[String] = []
@@ -77,22 +77,22 @@ func _run() -> void:
 		hero.global_position = start
 		await frames(50)
 		check(await pull() == 1, "%s: one pull of RT, one move" % id)
-		key(KEY_SHIFT, true)
+		key(KEY_E, true)
 		await frames(90)
-		check(await pull() == 1 and await pull() == 1, "%s: RT works while Shift is stuck down" % id)
-		key(KEY_SHIFT, false)
+		check(await pull() == 1 and await pull() == 1, "%s: RT works while its key is stuck down" % id)
+		key(KEY_E, false)
 		hero.global_position = start
 		await frames(30)
 		await pull(0.4)
 		check(await pull(0.4) == 1 and await pull(0.4) == 1, "%s: RT works when the trigger rests at 0.4" % id)
 		trigger(0.0)
 		await frames(30)
-	key(KEY_SHIFT, true)
+	key(KEY_E, true)
 	var held := 0
 	for i in 150:
 		await get_tree().physics_frame
 		held += 1 if hero.input.just_pressed(&"dash") else 0
-	key(KEY_SHIFT, false)
+	key(KEY_E, false)
 	check(held == 1, "holding a key counts once (%d)" % held)
 	# Pulled during a cutscene and still held when it ends.
 	var mine := hero.input
