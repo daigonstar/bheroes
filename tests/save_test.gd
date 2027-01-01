@@ -18,6 +18,7 @@ const NOT_SAVED: Array[String] = [
 	"_hp",  # everyone is healed on loading
 	"fresh",  # only marks gear as NEW until the game is closed
 	"_unknown",  # goes back into the lists it came from
+	"_volt_word",  # only finds her name in text
 ]
 
 var failures: Array[String] = []

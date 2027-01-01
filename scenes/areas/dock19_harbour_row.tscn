@@ -319,6 +319,7 @@ hollow = NodePath("../../../People/Nell")
 awake_line = "I'll wait indoors tonight, thank you."
 offer = PackedStringArray("TOVE: Leave her be, that's Nell. Forty-one evenings she's stood there for the evening boat. She never could be told.", "SAKURA: But there isn't a boat. Is there?", "TOVE: There is not. And they made me put the lamps out, so now she's standing in the dark as well, the stubborn old thing.", "TOVE: Three lamps on the row, and the great one up the Harbour Light. I'd do it, but my knees have opinions.")
 remind = PackedStringArray("TOVE: Three on the row, and then the great light, at the very top. She'll say that they're crooked. Ignore her.")
+held = PackedStringArray("NELL: Oh. It's l— —it's only late, he said wait by the lamp and I'll—", "TOVE: She looked at it! Straight at it! And then off she went again.", "RENJI: The relay's got hold of her. We're going to put it out.", "TOVE: Well, be quick about it. Her tea's going cold.")
 finish = PackedStringArray("NELL: Oh. It's lit. Is that the boat?", "TOVE: No, love. It's just the light.", "NELL: Then what am I doing out here in the rain? You might have said, Tove!", "TOVE: I did say! ...Here, you take my spare hood. Go on. I've got something in my eye, and it's her.")
 after = PackedStringArray("TOVE: She's had two cups of tea and told me off about my curtains. They're perfectly good curtains.")
 

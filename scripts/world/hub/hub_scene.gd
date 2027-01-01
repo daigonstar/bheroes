@@ -12,6 +12,10 @@ extends StoryScene
 ## Who stands somewhere else when it begins: name to pixels from the left.
 @export var starts: Dictionary[String, float] = {}
 
+## Who stands nearer or further from us meanwhile: name to metres back (0.5 is in
+## front of the noodle bar).
+@export var depths: Dictionary[String, float] = {}
+
 ## The visit that's over when this scene is, if any.
 @export var ends_visit: NodePath
 
@@ -20,12 +24,24 @@ const NODES := {"SAKURA": ^"SakuraAtHome"}
 ## How far below the floor the camera may go in a scene, so that the caption box
 ## sits under people's feet: "@camera x 66 seconds".
 const ROOM_FOR_WORDS := 80
+## The direction that lets the player name Volt. Only here, as it uses the bunker's list.
+const NAME_NINE := "@name_nine"
+## What Sakura says about each name.
+const REASONS := {
+	&"volt": "Because of the lightning. And it's quick to shout.",
+	&"kyu": "It means nine. So you'd get to keep your number!",
+	&"rai": "It means thunder. You did sort of arrive like that.",
+	&"hikari": "It means light. You lit up that whole roof!",
+}
 ## Where people stood when it began, to put them back if it's skipped.
 var _homes := {}
+var _depths := {}
 var _floor := 0
 
 
 func due() -> bool:
+	if lines.has(NAME_NINE):  # it isn't over until she has one
+		return Party.happened(after) and Party.volt_name == &""
 	return Party.happened(after) and not Party.has_mark(mark_id)
 
 
@@ -50,6 +66,10 @@ func play(who: HeroController) -> void:
 	_floor = camera.limit_bottom
 	camera.limit_bottom = _floor + ROOM_FOR_WORDS
 	(_hub().get_node(^"Stations") as Node2D).visible = false  # no lights over their heads
+	for actor in depths:
+		if person(actor):
+			_depths[person(actor)] = person(actor).depth
+			person(actor).depth = depths[actor]
 	for actor in starts:
 		if person(actor):
 			person(actor).place(starts[actor])
@@ -57,6 +77,9 @@ func play(who: HeroController) -> void:
 
 
 func release() -> void:
+	for npc: HubNpc in _depths:
+		npc.depth = _depths[npc]
+	_depths.clear()
 	for npc: HubNpc in _homes:
 		npc.speak(false)
 		npc.place(_homes[npc])
@@ -83,6 +106,30 @@ func person(who: String) -> HubNpc:
 
 
 # ------------------------------------------------------------------ stage directions
+
+func _direct(entry: String) -> void:
+	if entry == NAME_NINE:
+		await _name_nine()
+	else:
+		await super(entry)
+
+
+## The list of names. Skipping the scene doesn't skip this, and nor does backing
+## out: she keeps the name for the rest of the game, so it has to be picked.
+func _name_nine() -> void:
+	var panel := _hub().panel
+	while Party.volt_name == &"" and playing:
+		panel.pick("What should she be called?", func() -> Array[Dictionary]:
+			var out: Array[Dictionary] = []
+			for id: StringName in Party.VOLT_NAMES:
+				out.append({"text": Party.VOLT_NAMES[id], "note": REASONS[id], "action": func() -> void:
+					Party.name_volt(id)
+					panel.close()})
+			return out, false)
+		await panel.closed
+	if playing and _menu:
+		_menu.process_mode = Node.PROCESS_MODE_DISABLED  # closing the list woke it up
+
 
 func _walk(who: String, goal: float, speed := WALK_SPEED) -> void:
 	var npc := person(who)

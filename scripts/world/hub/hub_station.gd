@@ -107,6 +107,8 @@ func words() -> PackedStringArray:
 	if talks == null:
 		return lines
 	var fresh := news()
+	if fresh == null and usable():
+		fresh = talks.personal_news(name)
 	if fresh:
 		talks.hear(name, fresh)
 		queue_redraw()
@@ -121,6 +123,8 @@ func catch_up() -> void:
 		return
 	var who := get_node_or_null(speaker) as HubNpc
 	for t in talks.reached():
+		if t.keep_news:
+			continue
 		if t.move_to > 0.0:
 			position.x = t.move_to
 			if who:
@@ -179,7 +183,7 @@ func _draw() -> void:
 	if not active:
 		return
 	var font := ThemeDB.get_project_theme().default_font
-	var text := ButtonMap.up_word() + "  " + prompt
+	var text := ButtonMap.up_word() + "  " + Party.with_names(prompt)
 	var w := ceilf(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x) + 12.0
 	var box := Rect2(roundf(-w / 2.0), -prompt_height - 8.0, w, 14)
 	draw_rect(box, Color(0.04, 0.03, 0.07, 0.92))

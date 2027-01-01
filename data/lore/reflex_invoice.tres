@@ -8,5 +8,5 @@ id = &"reflex_invoice"
 title = "Unsigned Invoice"
 location = "Killing Floor Catwalk"
 category = "Invoice"
-body = "Reflex lattice, temple pattern, 9 units. Origin: recovered. Condition: used. Fitting takes one night; tremor passes in a week or it does not. No returns. Do not ask the Captain where the pattern came from."
+body = "Stitched combat implants, Broken Skull pattern, 9 units. Origin: extracted. Condition: used. Stitching takes one night; nerve-tremor passes in a week or it does not. No returns. Do not ask the Captain where the Tailor got them."
 accent = Color(1, 0.42, 0.36, 1)

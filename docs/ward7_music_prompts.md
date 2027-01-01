@@ -235,7 +235,7 @@ Lyrics:
 | "Sixth day", "pay me in copper" | the Red Circuit's rent notice in the flats |
 | "One name, one street, one debt" | the oath painted on the Oath Hall's wall |
 | "Paid it upward", "they sent me wire" | the street ledger: everything goes up, used reflex rigs come back |
-| "Borrowed hand", "somebody died in the speed I wear" | the stolen Ash-Veil reflex ware Kuro comes to take back |
+| "Borrowed hand", "somebody died in the speed I wear" | the stolen Broken Skulls implants Kuro comes to take back |
 | "Forty-two doors" | the Block 9 register |
 | "What the names are for" | the last, underlined line of the ledger |
 | "Overclock" | the captain's second phase, at half health |

@@ -8,5 +8,5 @@ id = &"centre_address"
 title = "The Nine O'Clock Address"
 location = "Hikari Crossing"
 category = "Broadcast"
-body = "'It is a disease. I will not dress it up. It started in the wards that had the least, as disease does. Every bed we open is paid for by somebody watching this. You are the reason I am hopeful.' It has played at nine every night for four years."
+body = "'It is a disease. I will not dress it up. It started in the wards that had the least, as disease does. Every bed we open is paid for by somebody watching this. You are the reason I am hopeful.' It has played at nine every night for three years."
 accent = Color(0.75, 0.5, 1, 1)

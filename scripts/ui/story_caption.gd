@@ -36,6 +36,8 @@ const COMM := Color(0.42, 0.92, 1.0)
 ## Banter never waits longer than this for a fight to end.
 const PATIENCE := 25.0
 const LOG_LENGTH := 120
+## Lines have to fit whichever name the player gives Volt.
+const LONGEST_NAME := "Hikari"
 const COLORS := {
 	"RENJI": Color(1.0, 0.62, 0.3), "SAKURA": Color(1.0, 0.66, 0.85), "KURO": Color(0.72, 0.6, 1.0),
 	"VOLT": Color(0.4, 0.95, 1.0), "CAPTAIN": Color(1.0, 0.4, 0.36), "IGNIS": Color(1.0, 0.46, 0.26), "TAKEDA": Color(0.95, 0.88, 0.7),
@@ -265,7 +267,7 @@ func _start(item: Dictionary) -> void:
 	var head := line.get_slice(":", 0) if ":" in line else ""
 	_comm = head.contains("(COMM)")
 	_speaker = speaker_of(line)
-	_text = line.substr(line.find(":") + 1).strip_edges()
+	_text = Party.with_names(line.substr(line.find(":") + 1).strip_edges())
 	_polite = item.polite
 	_age = 0.0
 	_left = _shown_for()
@@ -289,13 +291,18 @@ func _line() -> String:
 	return "%s%s: %s" % [_speaker, " (COMM)" if _comm else "", _text]
 
 
+## The name over the box. _speaker stays VOLT for her picture and colour.
+static func name_of(who: String) -> String:
+	return Party.with_names(who)
+
+
 static func color_of(who: String) -> Color:
 	return COLORS.get(who, Color(0.85, 0.85, 0.95))
 
 
 ## Does a line fit the box? Used by the tests.
 static func fits(line: String) -> bool:
-	var text := line.substr(line.find(":") + 1).strip_edges()
+	var text := line.substr(line.find(":") + 1).strip_edges().replace("Volt", LONGEST_NAME)
 	return FONT.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, TEXT_SIZE).y <= FONT.get_height(TEXT_SIZE) * 2.2
 
 
@@ -329,11 +336,11 @@ func _draw() -> void:
 		draw_circle(mid + Vector2(0, -4), 7.0, shade)
 		draw_rect(Rect2(mid.x - 12, mid.y + 7, 24, face_at.end.y - mid.y - 7), shade)
 	if art:
-		var tag_w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12
+		var tag_w := NAME_FONT.get_string_size(name_of(_speaker), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12
 		UiKit.fill(self, "ui_dialogue", "name_plate_enemy" if _is_enemy(_speaker) else "name_plate", Rect2(x - 5, box.position.y + 3, tag_w, 17), Color(1, 1, 1, 0.9 * a))
-	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
+	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), name_of(_speaker), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
 	if _comm:
-		var w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		var w := NAME_FONT.get_string_size(name_of(_speaker), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		draw_string(get_theme_default_font(), Vector2(x + w + 8, box.position.y + 15), "ON COMM", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(COMM, 0.8 * a))
 	draw_multiline_string(FONT, Vector2(x, box.position.y + 34), _text, HORIZONTAL_ALIGNMENT_LEFT,
 		TEXT_W, TEXT_SIZE, 2, Color(0.97, 0.95, 1.0, a))

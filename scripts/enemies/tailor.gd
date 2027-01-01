@@ -1,6 +1,6 @@
 class_name Tailor
 extends BossBody
-## The Tailor, who fits stolen Ash-Veil reflexes to people under Ward-7 (Kuro's
+## The Tailor, who stitches ripped-out Broken Skulls implants to skin under Ward-7 (Kuro's
 ## side mission, "Thirty-Two"), wearing the ones that didn't sell. Each part of
 ## the health bar is somebody from Kuro's family, and each has a way in:
 ##
