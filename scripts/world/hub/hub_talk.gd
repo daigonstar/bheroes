@@ -35,10 +35,6 @@ extends Resource
 @export var move_to_y := 0.0
 ## What they do in turn now: rows of their sheet. Empty: no change.
 @export var routine: PackedStringArray = []
-## How far they go when "walk" comes up in it. 0: no change.
-@export var strolls := 0.0
-## Vertical offset (in pixels) for cross-floor strolls. 0: no change.
-@export var stroll_y := 0.0
 ## No laughing or waving when you stop talking (their After Talk).
 @export var quiet := false
 

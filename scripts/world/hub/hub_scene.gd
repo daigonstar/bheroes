@@ -55,6 +55,7 @@ func _can_start(who: HeroController) -> bool:
 
 
 func play(who: HeroController) -> void:
+	_hub().stand_up()
 	for older in get_parent().get_children().slice(0, get_index()):
 		if older is HubScene and older.due() and older.position == position:
 			Party.mark(older.mark_id)

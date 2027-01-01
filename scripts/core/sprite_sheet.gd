@@ -94,8 +94,10 @@ func borrow(anim: StringName, picks: PackedStringArray, fps := 20.0) -> void:
 
 
 ## Take animations this sheet lacks from another sheet of the same person, so
-## they still have them when they wear these clothes.
-func fill_from(other: SpriteSheet, names: Array[StringName]) -> void:
+## they still have them when they wear these clothes. Leave `line_up` off if you
+## place the feet yourself, with the other sheet's anchor and cell size: a
+## Sprite3D can't mirror a frame that was moved over in its cell.
+func fill_from(other: SpriteSheet, names: Array[StringName], line_up := true) -> void:
 	for anim in names:
 		if frames.has_animation(anim) or not other.frames.has_animation(anim):
 			continue
@@ -104,7 +106,8 @@ func fill_from(other: SpriteSheet, names: Array[StringName]) -> void:
 		frames.set_animation_loop(anim, other.frames.get_animation_loop(anim))
 		for i in other.frames.get_frame_count(anim):
 			var atlas := other.frames.get_frame_texture(anim, i).duplicate() as AtlasTexture
-			atlas.margin.position += anchor - other.anchor  # the feet stay where they were
+			if line_up:
+				atlas.margin.position += anchor - other.anchor  # the feet stay where they were
 			frames.add_frame(anim, atlas)
 
 

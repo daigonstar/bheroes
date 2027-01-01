@@ -48,6 +48,9 @@ painted):
   "belongs": [{"to": [row, frame], "shape": [[x, y], ...], "fill": "#23252b"}]
                                this shape is part of that frame, though it's drawn
                                over its neighbour; "fill" closes the hole it leaves
+  "behind": [{"shape": [[x, y], ...], "to": [[dx, dy], ...]}]
+                               copies this shape that far across and down, behind
+                               what's there: a sword painted in one row but not the next
 "accents": ["#2f9e6a"] beside "colours" keeps small colours the shared palette would
 drop, such as eyes and jewellery.
 The manifest is written in game pixels. The sheet holds DENSITY picture pixels
@@ -239,6 +242,13 @@ def touch_up(im: Image.Image, sheet):
         im = Image.composite(Image.new("RGBA", im.size, part["fill"]), im, _shape_mask(im.size, part["shape"]))
     for part in sheet.get("tint", []):
         im.paste(tint_iris(im.crop(part["box"]), part["hue"], part["sat"]), tuple(part["box"][:2]))
+    for part in sheet.get("behind", []):
+        piece = Image.composite(im, clear, _shape_mask(im.size, part["shape"]))
+        box = piece.getbbox()
+        for dx, dy in part["to"]:
+            under = clear.copy()
+            under.paste(piece.crop(box), (box[0] + dx, box[1] + dy))
+            im = Image.alpha_composite(under, im)
     given = {}
     for part in sheet.get("belongs", []):
         mask = _shape_mask(im.size, part["shape"])

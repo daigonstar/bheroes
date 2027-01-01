@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/3d/hub/hub_safehouse_set.glb" id="3"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/hub_stairs.glb" id="3_stairs"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/kit/shelf_door.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/3d/hub/kit/bar_stool.glb" id="stool"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7"]
@@ -139,6 +140,9 @@ own_textures = "res://assets/textures/hub"
 light_energy_scale = 2.4
 
 [node name="SafehouseSet" parent="Set3D/Rooms" instance=ExtResource("3")]
+
+[node name="IgnisStool" parent="Set3D/Rooms" instance=ExtResource("stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0, -0.45)
 
 [node name="Stairs" type="Node3D" parent="Set3D"]
 script = ExtResource("2")
@@ -527,7 +531,7 @@ follows = true
 talks = ExtResource("talk_lantern")
 
 [node name="Sakura" type="Area2D" parent="Stations"]
-position = Vector2(1360, -192)
+position = Vector2(1382, -192)
 script = ExtResource("13")
 action = 0
 prompt = "Sakura"
@@ -614,6 +618,7 @@ size = Vector2(44, 60)
 prompt_height = 92.0
 lines = PackedStringArray()
 talks = ExtResource("talk_volt")
+follows = true
 appears_after = &"volt_joined"
 speaker = NodePath("../../People/Volt")
 
@@ -794,13 +799,33 @@ lines = PackedStringArray("Twelve hooks. Eleven brass pins, polished lately.")
 lore_id = &"runner_letter"
 glint = Vector2(0, -52)
 
+[node name="BarStool" type="Area2D" parent="Stations"]
+position = Vector2(544, 0)
+script = ExtResource("13")
+action = 11
+prompt = "Sit"
+size = Vector2(12, 60)
+prompt_height = 92.0
+seat_lift = 0.33
+seat_routine = PackedStringArray("listen_sit", "tea")
+
+[node name="Sofa" type="Area2D" parent="Stations"]
+position = Vector2(1336, -192)
+script = ExtResource("13")
+action = 11
+prompt = "Sit"
+size = Vector2(24, 60)
+prompt_height = 88.0
+seat_depth = 1.6
+seat_routine = PackedStringArray("listen_sit", "tea")
+
 [node name="People" type="Node2D" parent="."]
 
 [node name="Subaru" type="Node2D" parent="People"]
 position = Vector2(576, 0)
 script = ExtResource("14")
 sheet_id = &"subaru"
-routine = PackedStringArray("wipe", "idle", "cook", "idle")
+routine = PackedStringArray("wipe", "idle", "chat OldRegular", "cook", "idle")
 lift = 0.2
 depth = 2.2
 tint = Color(1.0, 0.88, 0.76, 1)
@@ -809,9 +834,8 @@ tint = Color(1.0, 0.88, 0.76, 1)
 position = Vector2(1550, 0)
 script = ExtResource("14")
 sheet_id = &"lantern"
-routine = PackedStringArray("table", "idle", "walk", "listen", "walk")
+routine = PackedStringArray("table", "idle", "go 1616 right", "back 3", "write", "home", "listen", "go Volt", "chat Volt", "home", "table", "go Sofa", "sit", "chat SakuraAtHome", "sit", "home")
 walk_speed = 30.0
-strolls = 45.0
 after_talk = &"point"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
@@ -821,6 +845,7 @@ flip = true
 position = Vector2(876, 0)
 script = ExtResource("14")
 sheet_id = &"edda"
+routine = PackedStringArray("idle", "look", "phone", "go 724 left", "chat Subaru", "home", "idle", "look")
 appears_after = &"good_morning_nine"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
@@ -832,6 +857,7 @@ script = ExtResource("14")
 sheet_id = &"old_regular"
 anim = &"sit"
 routine = PackedStringArray("sit", "drink")
+sit_talk_anim = &"talk"
 depth = 0.5
 lift = 0.33
 tint = Color(1, 0.9, 0.8, 1)
@@ -840,7 +866,7 @@ tint = Color(1, 0.9, 0.8, 1)
 position = Vector2(284, 0)
 script = ExtResource("14")
 sheet_id = &"courier"
-routine = PackedStringArray("idle", "check")
+routine = PackedStringArray("idle", "check", "go 250 left", "pin 1.5", "home", "idle", "go BarStool", "sit", "chat OldRegular", "sit", "home")
 after_talk = &"wave"
 depth = 0.8
 flip = true
@@ -857,15 +883,15 @@ depth = 0.3
 tint = Color(1.35, 1.25, 1.2, 1)
 
 [node name="SakuraAtHome" type="Node2D" parent="People"]
-position = Vector2(1360, -192)
+position = Vector2(1382, -192)
 script = ExtResource("14")
 sheet_id = &"sakura_hub"
 anim = &"sit"
-routine = PackedStringArray("sit", "polish", "walk", "idle", "walk")
+routine = PackedStringArray("sit", "polish", "go 1536 right", "back 2.5", "relieved 1", "home", "sit", "chat Kuro", "go Cat", "kneel 3", "home", "polish", "go Lantern", "chat Lantern", "home")
 walk_speed = 42.0
-strolls = 76.0
-stroll_y = 192.0
 after_talk = &"laugh"
+talk_anim = &"talk_stand"
+sit_talk_anim = &"talk"
 depth = 1.6
 flip = true
 appears_after = &"sakura_joined"
@@ -875,9 +901,8 @@ stand_in = "res://assets/heroes/sakura/anims.json"
 position = Vector2(1710, -192)
 script = ExtResource("14")
 sheet_id = &"kuro_hub"
-routine = PackedStringArray("idle", "whittle", "walk", "lean", "walk")
-walk_speed = 32.0
-strolls = -100.0
+routine = PackedStringArray("idle", "whittle", "meditate", "go downstairs 2264 left", "light1", "light2", "light3", "idle", "light1", "heavy 0.4", "idle", "home", "tea", "go 1610 left", "lean", "home")
+walk_speed = 40.0
 depth = 0.5
 flip = true
 tint = Color(1, 0.94, 0.9, 1)
@@ -889,9 +914,12 @@ stand_in_anim = &"idle"
 position = Vector2(1310, 0)
 script = ExtResource("14")
 sheet_id = &"volt_hub"
-routine = PackedStringArray("work", "idle", "sit", "work")
+routine = PackedStringArray("work", "idle", "go 1252 left", "comm 3", "home", "sit", "go 2076 left", "work", "puzzled 1", "work", "look_up 1.5", "home")
 depth = 0.9
 flip = false
+travel_anim = &"float"
+walk_speed = 46.0
+talk_anim = &"talk_stand"
 tint = Color(1, 0.94, 0.9, 1)
 appears_after = &"volt_joined"
 stand_in = "res://assets/heroes/volt/anims.json"
@@ -901,12 +929,14 @@ stand_in_anim = &"idle"
 position = Vector2(692, 0)
 script = ExtResource("14")
 sheet_id = &"ignis_hub"
-depth = 0.4
+depth = 0.5
+lift = 0.33
 flip = true
 tint = Color(1, 0.94, 0.88, 1)
 stand_in = "res://assets/enemies/ignis_rival/anims.json"
 stand_in_anim = &"sit"
-talk_anim = &"talk"
+talk_anim = &"talk_stand"
+sit_talk_anim = &"talk"
 
 [node name="Props" type="Node2D" parent="."]
 
@@ -1359,7 +1389,7 @@ script = ExtResource("scene")
 after = &"dock19"
 ends_visit = NodePath("../../IgnisVisits")
 mark_id = &"hub_scene_ignis"
-lines = PackedStringArray("@hero 100", "@camera 190 66 1.2", "SAKURA: ...so now I'm not allowed near the crane. Oh! Renji! Look who's here! He came down the lift and everything!", "IGNIS: I was PASSING!", "RENJI: How'd you find it.", "IGNIS: I followed the noodle kid! You've got NO guards! None! I could've been ANYBODY!", "SUBARU: You could have wiped your feet, is what you could have done. Look at my floor.", "IGNIS: ...Sorry, chef.", "SAKURA: He says my shoulder looked bad on the pier. I never told anybody about my shoulder! How did you even see that?", "IGNIS: I didn't SAY bad, I said STUPID! You were holding it STUPID! ...So is it alright, or what?", "SAKURA: It's just a bruise. It's nearly gone. That's really nice of you to come all this way and...", "IGNIS: GREAT! GOOD! Then I'm OFF!", "RENJI: There's more soup.", "@wait 1.1", "IGNIS: ...Can't. Got a thing. Big thing. LOUD thing.", "IGNIS: She drops her left, Renji! Did you know she drops her left?!", "RENJI: I know. We're working on it.", "IGNIS: Well, work FASTER! See you, kid!", "@walk IGNIS -400 230", "SAKURA: He came all the way down here to shout at my shoulder.", "RENJI: Yeah.", "SUBARU: And he's gone off with my good spoon! Leave him, leave him. Go on through, you two. Lantern's asking for you.", "@fade out 0.4")
+lines = PackedStringArray("@hero 100", "@camera 190 66 1.2", "SAKURA: ...so now I'm not allowed near the crane. Oh! Renji! Look who's here! He came down the lift and everything!", "IGNIS: I was PASSING!", "RENJI: How'd you find it.", "IGNIS: I followed the noodle kid! You've got NO guards! None! I could've been ANYBODY!", "SUBARU: You could have wiped your feet, is what you could have done. Look at my floor.", "IGNIS: ...Sorry, chef.", "SAKURA: He says my shoulder looked bad on the pier. I never told anybody about my shoulder! How did you even see that?", "IGNIS: I didn't SAY bad, I said STUPID! You were holding it STUPID! ...So is it alright, or what?", "SAKURA: It's just a bruise. It's nearly gone. That's really nice of you to come all this way and...", "IGNIS: GREAT! GOOD! Then I'm OFF!", "RENJI: There's more soup.", "@wait 1.1", "IGNIS: ...Can't. Got a thing. Big thing. LOUD thing.", "IGNIS: She drops her left, Renji! Did you know she drops her left?!", "RENJI: I know. We're working on it.", "IGNIS: Well, work FASTER! See you, kid!", "@act IGNIS spoon", "@wait 1.6", "@walk IGNIS -400 230", "SAKURA: He came all the way down here to shout at my shoulder.", "RENJI: Yeah.", "SUBARU: And he's gone off with my good spoon! Leave him, leave him. Go on through, you two. Lantern's asking for you.", "@fade out 0.4")
 
 [node name="NamingNine" type="Node2D" parent="Scenes"]
 position = Vector2(400, 0)

@@ -246,6 +246,80 @@
           }
         ]
       ]
+    },
+    {
+      "file": "kuro_company.png",
+      "ref": [
+        0,
+        0
+      ],
+      "ref_ratio": 0.715,
+      "rows": [
+        [
+          {
+            "name": "talk_sit",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "meditate",
+            "frames": 6,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ]
+      ]
+    },
+    {
+      "file": "kuro_company.png",
+      "ref": [
+        2,
+        0
+      ],
+      "ref_ratio": 0.715,
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "name": "tea",
+            "frames": 8,
+            "fps": 6,
+            "loop": false,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              4,
+              5,
+              3,
+              6,
+              7
+            ]
+          }
+        ]
+      ]
     }
   ]
 }

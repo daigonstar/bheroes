@@ -585,25 +585,33 @@ def shrine_shelf(b, x, y, z):
 
 
 def training_post(b, x, y, z):
-    """A wooden dummy: post, three arms, a leg, rope wrap, and a lot of cuts."""
-    b.cyl((x, y + 0.3, z + 0.06), 0.4, 0.12, "z", IRON, 10)
-    b.cyl((x, y + 0.3, z + 0.9), 0.14, 1.65, "z", WOOD, 9)
-    b.cyl((x, y + 0.3, z + 1.74), 0.16, 0.06, "z", WOOD_DK, 9)
-    for zz, c in ((1.5, hexcol("a5814e")), (0.95, hexcol("a5814e")), (0.6, RED)):
-        for k in range(3):
-            b.cyl((x, y + 0.3, z + zz + k * 0.05), 0.155, 0.035, "z", c, 9)
-    for s, zz in ((-1, 1.36), (1, 1.36), (1, 1.12)):
-        b.hull([(x + s * 0.1, y + 0.22, z + zz), (x + s * 0.5, y + 0.02, z + zz + 0.03), (x + s * 0.5, y + 0.07, z + zz + 0.03), (x + s * 0.1, y + 0.3, z + zz),
-                (x + s * 0.1, y + 0.22, z + zz + 0.07), (x + s * 0.5, y + 0.02, z + zz + 0.07), (x + s * 0.5, y + 0.07, z + zz + 0.07), (x + s * 0.1, y + 0.3, z + zz + 0.07)] if s > 0 else
-               [(x + s * 0.5, y + 0.02, z + zz + 0.03), (x + s * 0.1, y + 0.22, z + zz), (x + s * 0.1, y + 0.3, z + zz), (x + s * 0.5, y + 0.07, z + zz + 0.03),
-                (x + s * 0.5, y + 0.02, z + zz + 0.07), (x + s * 0.1, y + 0.22, z + zz + 0.07), (x + s * 0.1, y + 0.3, z + zz + 0.07), (x + s * 0.5, y + 0.07, z + zz + 0.07)], WOOD_LT)
+    """A sparring post: grainy wood on a cross foot, rope where the blows land, a leather pad,
+    three round arms, and a lot of cuts."""
+    cy, dark, rope = y + 0.3, N(0.9), hexcol("6e6450")
+    for w, d in ((0.5, 0.09), (0.09, 0.3)):  # the cross foot
+        b.box(x - w, x + w, cy - d, cy + d, z, z + 0.09, dark, "tex_planks_dark")
+    b.box(x - 0.17, x + 0.17, cy - 0.17, cy + 0.17, z + 0.09, z + 0.14, IRON)
+    b.cyl((x, cy, z + 0.95), 0.125, 1.64, "z", dark, 12, "tex_planks_dark")
+    b.cyl((x, cy, z + 1.79), 0.105, 0.04, "z", N(1.5), 12, "tex_planks_dark")  # the sawn top
+    for low, rings in ((0.42, 6), (1.43, 6)):
+        for k in range(rings):
+            shade = (1.0, 0.72, 0.88)[k % 3]
+            b.cyl((x, cy, z + low + k * 0.034), 0.143 + 0.006 * (k % 2), 0.03, "z", [v * shade for v in rope], 12)
+    b.cyl((x, cy, z + 0.98), 0.152, 0.36, "z", N(1.1), 12, "tex_leather")
+    for zz in (0.82, 1.14):  # its straps
+        b.cyl((x, cy, z + zz), 0.16, 0.035, "z", IRON, 12)
+    for s, zz in ((-1, 1.3), (1, 1.37), (1, 0.72)):
+        b.cyl((x + s * 0.27, cy - 0.03, z + zz), 0.036, 0.34, "x", dark, 8, "tex_planks_dark")
+        b.cyl((x + s * 0.39, cy - 0.03, z + zz), 0.044, 0.09, "x", rope, 8)
+    for dx, zz, w in ((-0.03, 1.69, 0.1), (0.03, 1.25, 0.12), (-0.02, 0.74, 0.11), (0.02, 0.3, 0.08)):  # cuts
+        b.box(x + dx - w / 2, x + dx + w / 2, cy - 0.13, cy - 0.12, z + zz, z + zz + 0.014, WOOD_LT)
 
 
 def water_heater(b, x, y, z):
-    b.cyl((x, y + 0.34, z + 1.0), 0.32, 1.5, "z", hexcol("8a6a4a"), 12)
+    b.cyl((x, y + 0.34, z + 1.0), 0.32, 1.5, "z", N(0.75), 12, "tex_steel")
     for zz in (0.35, 1.0, 1.65):
-        b.cyl((x, y + 0.34, z + zz), 0.34, 0.05, "z", BRASS, 12)
-    b.taper(x, y + 0.34, z + 1.75, z + 1.92, 0.3, 0.3, 0.1, 0.1, BRASS)
+        b.cyl((x, y + 0.34, z + zz), 0.34, 0.05, "z", IRON, 12)
+    b.taper(x, y + 0.34, z + 1.75, z + 1.92, 0.3, 0.3, 0.1, 0.1, IRON)
     b.cyl((x, y + 0.34, z + 3.1), 0.07, 2.4, "z", IRON, 8)
     for s in (-0.18, 0.18):
         b.box(x + s - 0.04, x + s + 0.04, y + 0.2, y + 0.45, z, z + 0.26, IRON)
