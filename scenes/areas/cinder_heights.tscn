@@ -788,7 +788,7 @@ position = Vector2(260, 14100)
 script = ExtResource("cp")
 
 [node name="HeightsCheckpoint7" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(1330, 16718)
+position = Vector2(1280, 16718)
 script = ExtResource("cp")
 
 [node name="HeightsCheckpoint8" type="Node2D" parent="Stage/Checkpoints"]
@@ -1068,7 +1068,7 @@ finish = PackedStringArray("SAKURA: It's all delivered, Mr. Lund! Twelve, twenty
 after = PackedStringArray("MR. LUND: Number twelve's got a birthday, too. You didn't hear it from me.")
 
 [node name="Door12" type="Area2D" parent="Quests"]
-position = Vector2(1360, 16718)
+position = Vector2(1414, 16718)
 script = ExtResource("switch")
 prompt = "POST IT"
 mark_id = &"post_12"
@@ -1079,7 +1079,7 @@ lines = PackedStringArray("SAKURA: Number twelve! It feels like a birthday card.
 sound = &"pickup"
 
 [node name="Door23" type="Area2D" parent="Quests"]
-position = Vector2(600, 16136)
+position = Vector2(656, 16136)
 script = ExtResource("switch")
 prompt = "POST IT"
 mark_id = &"post_23"
@@ -1090,7 +1090,7 @@ lines = PackedStringArray("RENJI: Twenty-three. Electricity bill.", "SAKURA: Do 
 sound = &"pickup"
 
 [node name="Door31" type="Area2D" parent="Quests"]
-position = Vector2(1660, 15736)
+position = Vector2(1716, 15736)
 script = ExtResource("switch")
 prompt = "POST IT"
 mark_id = &"post_31"

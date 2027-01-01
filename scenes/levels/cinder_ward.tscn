@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
 [ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_rooms_set.glb" id="3_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="4_hero"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="5_trooper"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6_camera"]
@@ -95,6 +96,14 @@ script = ExtResource("2_set")
 light_energy_scale = 1.8
 
 [node name="CinderWardSet" parent="Set3D/Ward" instance=ExtResource("3_glb")]
+
+[node name="Rooms" type="Node3D" parent="Set3D"]
+script = ExtResource("2_set")
+own_textures = "res://assets/textures/hub"
+more_textures = PackedStringArray("res://assets/textures/cinder_side")
+light_energy_scale = 1.8
+
+[node name="CinderRoomsSet" parent="Set3D/Rooms" instance=ExtResource("3_rooms")]
 
 [node name="Ambient" type="CanvasModulate" parent="."]
 
@@ -211,7 +220,7 @@ size = Vector2(56, 50)
 kind = "crate"
 
 [node name="AlleyAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(3080, -102)
+position = Vector2(3062, -102)
 script = ExtResource("10_solid")
 size = Vector2(78, 8)
 one_way = true
@@ -1050,7 +1059,7 @@ script = ExtResource("14_cp")
 trigger_offset = -40.0
 
 [node name="Checkpoint8" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(13800, 150)
+position = Vector2(13800, 100)
 script = ExtResource("14_cp")
 trigger_offset = -50.0
 
@@ -1171,7 +1180,7 @@ position = Vector2(5940, -145)
 position = Vector2(6320, 0)
 
 [node name="YardTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(6640, 0)
+position = Vector2(6560, 0)
 respawn_time = -1.0
 rifle = true
 sight_range = 280.0
@@ -1218,7 +1227,7 @@ sight_range = 280.0
 position = Vector2(9720, 150)
 
 [node name="PlatformTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(10120, 95)
+position = Vector2(10172, 95)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1365,7 +1374,7 @@ position = Vector2(8160, -272)
 item_id = &"gale_katana"
 
 [node name="SurgeCoil" parent="Items" groups=["cinder_item"] instance=ExtResource("8_pickup")]
-position = Vector2(11160, 150)
+position = Vector2(11115, 150)
 item_id = &"surge_coil"
 
 [node name="MarketTonic" parent="Items" instance=ExtResource("8_pickup")]
@@ -1702,7 +1711,7 @@ needs = Array[StringName]([&"metro_cinder_tunnel"])
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreEvacNotice" type="Area2D" parent="Stage/Lore"]
-position = Vector2(340, 0)
+position = Vector2(392, 0)
 script = ExtResource("31_lore")
 lore_id = &"evac_notice"
 
@@ -1717,7 +1726,7 @@ script = ExtResource("31_lore")
 lore_id = &"sector4_siphon"
 
 [node name="LoreCoolingMemo" type="Area2D" parent="Stage/Lore"]
-position = Vector2(8160, -272)
+position = Vector2(8110, -272)
 script = ExtResource("31_lore")
 lore_id = &"cooling_memo"
 

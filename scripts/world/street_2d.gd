@@ -2,9 +2,10 @@ class_name Street2D
 extends Node2D
 ## The 2D part of a detailed 3D zone: only the foreground, plus the light the
 ## 2D heroes need.
-##  - Foreground: things overhead and dark clutter along the bottom edge, from
+##  - Foreground: dark clutter along the bottom edge, below anyone's feet, from
 ##    Robb's tile set, scrolling faster than the play plane. Each style
-##    (STYLES below) picks its own pieces.
+##    (STYLES below) picks its own pieces. Nothing hangs overhead: it would
+##    float in front of the heroes as soon as the camera climbs.
 ##  - Lights: a PointLight2D for every 3D lamp near the play plane, so heroes
 ##    and enemies pick up the same colours as the walls; soft cones under the
 ##    street lamps.
@@ -27,15 +28,16 @@ const WET: Array[String] = ["street", "residential", "yard"]
 ## Lights shine on the road in front of the kerb, when the style has one (WET).
 @export var wet_road := true
 
+## The pieces along the bottom edge, for each style.
 const STYLES := {
-	"street": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "debris", "fence_chain", "crates"]},
-	"residential": {"top": ["cables_a", "cables_b"], "bottom": ["trash_can", "crates", "fence_chain", "debris"]},
-	"yard": {"top": ["cables_a", "cables_b"], "bottom": ["fence_barbed", "crates", "debris", "insulators_b"]},
-	"tunnel": {"top": ["pipe_run", "tunnel_cables", "cables_hang"], "bottom": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"]},
-	"rooftop": {"top": [], "bottom": ["cabinets", "smoke_vent"]},
-	"crane": {"top": ["cables_a", "cables_b"], "bottom": []},  # open drop below: nothing to hide it
-	"bare": {"top": [], "bottom": []},  # only the light on the heroes
-	"slaughterhouse": {"top": [], "bottom": ["trash_can", "crates"]},
+	"street": ["trash_can", "crates", "debris", "fence_chain", "crates"],
+	"residential": ["trash_can", "crates", "fence_chain", "debris"],
+	"yard": ["fence_barbed", "crates", "debris", "insulators_b"],
+	"tunnel": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"],
+	"rooftop": ["cabinets", "smoke_vent"],
+	"crane": [],  # open drop below: nothing to hide it
+	"bare": [],  # only the light on the heroes
+	"slaughterhouse": ["trash_can", "crates"],
 }
 
 var lamps: Array = []
@@ -140,23 +142,13 @@ func _build_foreground() -> void:
 	fg.scroll_scale = Vector2(1.25, 1.1)
 	fg.z_index = 20
 	add_child(fg)
-	var pieces: Dictionary = STYLES.get(style, STYLES["street"])
+	var bottom: Array = STYLES.get(style, STYLES["street"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(style)
 	# The foreground layer scrolls 1.25x, so its x range is scaled to match.
 	var fx0 := x_start * 1.25
 	var fx1 := x_end * 1.25
-	var top: Array = pieces["top"]
-	var x := fx0 + rng.randf_range(0, 80)
-	while not top.is_empty() and x < fx1:
-		var spr := _sprite(top[rng.randi() % top.size()])
-		spr.position = Vector2(x, ground * 1.1 + rng.randf_range(-310, -240)).round()
-		spr.flip_h = rng.randf() < 0.5
-		spr.modulate = Color(0.3, 0.28, 0.34)
-		fg.add_child(spr)
-		x += spr.texture.get_width() + rng.randf_range(40, 220)
-	var bottom: Array = pieces["bottom"]
-	x = fx0 + 120.0
+	var x := fx0 + 120.0
 	var i := 0
 	var y_off := 232.0 if style == "rooftop" else 196.0
 	while not bottom.is_empty() and x < fx1 - 40.0:

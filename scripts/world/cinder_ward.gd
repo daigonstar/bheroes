@@ -320,15 +320,14 @@ func _build_art_zones() -> void:
 		move_child(street, level_root.get_index())
 
 
-## Draws 2D pixel-art skins over climbable platforms and interior room shells.
+## Lights the heroes in the rooms you can walk into.
 func _build_platforms_2d() -> void:
 	var plat: Node2D = PLATFORM_2D.new()
 	plat.name = "Platform2D"
-	plat.blocks = _blocks
 	for spec in [
-		["NoodleIntFloor", "NoodleIntCeil", "room_noodle", Color.html("ffb468")],
-		["TicketIntFloor", "TicketIntCeil", "room_ticket", Color.html("7fe8ff")],
-		["Apt3BIntFloor", "Apt3BIntCeil", "room_apt", Color.html("ffbe78")],
+		["NoodleIntFloor", "NoodleIntCeil", Color.html("ffb468")],
+		["TicketIntFloor", "TicketIntCeil", Color.html("7fe8ff")],
+		["Apt3BIntFloor", "Apt3BIntCeil", Color.html("ffbe78")],
 	]:
 		var fl := level_root.get_node_or_null(NodePath(spec[0])) as SolidBlock
 		var cl := level_root.get_node_or_null(NodePath(spec[1])) as SolidBlock
@@ -337,8 +336,7 @@ func _build_platforms_2d() -> void:
 			var bot_y := fl.global_position.y
 			plat.rooms.append({
 				"rect": Rect2(fl.global_position.x, top_y, fl.size.x, bot_y - top_y),
-				"tex": spec[2],
-				"light": spec[3],
+				"light": spec[2],
 			})
 	add_child(plat)
 	move_child(plat, level_root.get_index() + 1)

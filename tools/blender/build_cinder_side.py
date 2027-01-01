@@ -545,7 +545,7 @@ def siding(b, w):
     strip(b, "rail_track", 0.0, w, 0.0, 0.7, back - 1.3, scale=depth_scale(back - 1.3), col=(0.8, 0.8, 0.85))
     strip(b, "pipe_run", 0.0, w, 5.6, 7.0, back - 0.1, scale=depth_scale(back))
     strip(b, "tunnel_cables", 0.0, w, 3.9, 5.6, back - 0.08, scale=depth_scale(back))
-    for x in (6.0, 26.0, 33.5):
+    for x in (11.0, 25.6):
         cw.arch_rib(b, x, 0.0, 6.6, 6.5, back - 0.05)
     doorway(b, 2.25, 1.6, col=C["steel_dk"], tex="tex_metal", lamp="ff9a3c")
     b.box(0.0, 4.3, 1.62, back, 0.0, 7.4, C["concrete_dk"], "tex_tunnel_tiles")
