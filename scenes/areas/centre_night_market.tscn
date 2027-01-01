@@ -103,7 +103,7 @@ script = ExtResource("area")
 title = "THE NIGHT MARKET"
 subtitle = "Closed for refurbishment since spring"
 size = Vector2(2200, 540)
-ambient = Color(0.84, 0.72, 0.8, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_night_market"
 

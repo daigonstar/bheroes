@@ -141,3 +141,9 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/cutscene_director_test.tscn
       - name: Dialogue editor test
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/dialogue_editor_test.tscn
+      - name: Weapon bench test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/weapon_bench_test.tscn
+      - name: Boss editor test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_editor_test.tscn
+      - name: City polish test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_polish_test.tscn
