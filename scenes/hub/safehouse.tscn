@@ -775,7 +775,7 @@ flip = true
 tint = Color(1, 0.94, 0.88, 1)
 stand_in = "res://assets/enemies/ignis_rival/anims.json"
 stand_in_anim = &"sit"
-talk_anim = &"crossed"
+talk_anim = &"talk_stand"
 sit_talk_anim = &"talk"
 
 [node name="Props" type="Node2D" parent="."]

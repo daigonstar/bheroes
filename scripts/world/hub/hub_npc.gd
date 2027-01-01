@@ -66,7 +66,7 @@ const CAMERA_DISTANCE := 12.0
 ## A cutscene that sends them faster than this makes them run (pixels a second).
 const RUNS_FROM := 120.0
 ## Rows drawn sitting down. Everything else is standing up.
-const SEATED: Array[StringName] = [&"sit", &"polish", &"laugh", &"drink", &"eat", &"whittle", &"meditate", &"tea", &"talk_sit"]
+const SEATED: Array[StringName] = [&"sit", &"polish", &"laugh", &"drink", &"eat", &"whittle", &"meditate", &"tea", &"talk_sit", &"listen_sit", &"laugh_sit"]
 ## How close somebody has to be for a chat, and how near they stop when they
 ## walk up to them (pixels).
 const CHAT_REACH := 130.0

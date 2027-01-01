@@ -1,0 +1,149 @@
+{
+  "id": "ignis_hub",
+  "output": "assets/npcs/ignis_hub",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 72,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "../../enemies/ignis_rival/ignis_rival_05_story.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "crossed",
+            "frames": 4,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 2
+          },
+          {
+            "skip": true,
+            "frames": 2
+          },
+          {
+            "skip": true,
+            "frames": 2
+          },
+          {
+            "skip": true,
+            "frames": 2
+          }
+        ],
+        [
+          {
+            "name": "sit",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ]
+      ]
+    },
+    {
+      "file": "ignis_company.png",
+      "ref": [
+        0,
+        0
+      ],
+      "erase": [
+        [
+          [
+            1281,
+            964
+          ],
+          [
+            1318,
+            964
+          ],
+          [
+            1318,
+            1024
+          ],
+          [
+            1288,
+            1024
+          ],
+          [
+            1288,
+            1008
+          ],
+          [
+            1281,
+            984
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 5,
+            "loop": true,
+            "order": [
+              0,
+              1,
+              3,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "name": "talk_stand",
+            "frames": 6,
+            "fps": 6,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "laugh_sit",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "spoon",
+            "frames": 6,
+            "fps": 3,
+            "loop": false,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
