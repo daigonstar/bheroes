@@ -2,7 +2,7 @@
 
 Only what is missing. The whole ward is playable now: its buildings, streets and rooms are finished 3D sets built in Blender (`tools/blender/build_ward3.py`), and the people and enemies on this list use stand-ins. Do these in any order.
 
-**7 pictures to make: 2 sheets of people, 4 of enemies and the sky. Chrono has a page of his own: [chrono_sprite_prompts.md](chrono_sprite_prompts.md).**
+**5 pictures to make: 2 sheets of people, 2 of enemies and the sky. The containment unit is done, and its prompts stay here in case it needs redoing. Chrono has a page of his own: [chrono_sprite_prompts.md](chrono_sprite_prompts.md).**
 
 One rule for all of it: the Time Scar and everything it touches glows **emerald** (`#34d399`). Never violet or purple.
 
@@ -17,8 +17,8 @@ One rule for all of it: the Time Scar and everything it touches glows **emerald*
 
 | Done | Who | Save as |
 |---|---|---|
-| [ ] | Containment unit, sheet 1 | `art_source/enemies/containment_unit/containment_unit_01.png` |
-| [ ] | Containment unit, sheet 2 | `art_source/enemies/containment_unit/containment_unit_02_reactions.png` |
+| [x] | Containment unit, sheet 1 | `art_source/enemies/containment_unit/containment_unit_01.png` |
+| [x] | Containment unit, sheet 2 | `art_source/enemies/containment_unit/containment_unit_02_reactions.png` |
 | [ ] | Containment Warden, sheet 1 | `art_source/enemies/containment_warden/containment_warden_01.png` |
 | [ ] | Containment Warden, sheet 2 | `art_source/enemies/containment_warden/containment_warden_02_reactions.png` |
 
@@ -28,7 +28,7 @@ One rule for all of it: the Time Scar and everything it touches glows **emerald*
 |---|---|---|
 | [ ] | The sky over the Time Scar | `assets/textures/ward3/ward3_sky.png` |
 
-**Stand-ins until then:** Mrs. Oyama, Tomoe, Mrs. Hane and the neighbours wear borrowed sheets dressed to match the looks below (`tools/make_painted_people.py`). The containment unit is a trooper, the Warden is the Escort Sergeant. The sky is the city centre's with its colours changed (`tools/make_ward3_sky.py`).
+**Stand-ins until then:** Mrs. Oyama, Tomoe, Mrs. Hane and the neighbours wear borrowed sheets dressed to match the looks below (`tools/make_painted_people.py`). The Warden is the Escort Sergeant. The sky is the city centre's with its colours changed (`tools/make_ward3_sky.py`).
 
 **Nothing needed for:** the cracks, stasis pockets, hanging rain, clocks and canisters, which are drawn by scripts, and the buildings, vans, bus and debris, which are 3D.
 
