@@ -19,9 +19,9 @@ extends Control
 ## only until then. See so_far().
 
 const GROUP := &"story_caption"
-const BOX := Rect2(96, 240, 448, 62)
+const BOX := Rect2(96, 236, 448, 67)
 ## In a cutscene the box sits lower, so it doesn't cover anyone's feet.
-const SCENE_Y := 264.0
+const SCENE_Y := 262.0
 const FACE := Rect2(5, 6, 50, 50)
 ## With the drawn box (assets/ui/ui_dialogue) the face sits in its socket.
 const ART_DIR := "res://assets/ui/ui_dialogue/"
@@ -330,7 +330,8 @@ func _draw() -> void:
 	var x := box.position.x + 14.0
 	var text_x := TEXT_X
 	if art:
-		draw_texture_rect(art, Rect2(box.position, art.get_size()), false, Color(1, 1, 1, a))
+		# Taller than the painting, so both lines fit: only the strip under the face socket stretches.
+		UiKit.nine_edges(self, "ui_dialogue", "comms_box" if _comm else "dialogue_box", box, 66, 51, 14, 7, Color(1, 1, 1, a))
 		face_at = Rect2(box.position + ART_FACE.position, ART_FACE.size)
 		text_x = ART_TEXT_X
 	else:

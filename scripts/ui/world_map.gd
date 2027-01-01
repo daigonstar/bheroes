@@ -377,7 +377,7 @@ func _draw_info() -> void:
 		return
 	var state := state_of(selected)
 	var c: Color = (TINTS[state] as Color).lightened(0.3)
-	var frame := Rect2(INFO.position + Vector2(8, 8), PICTURE)
+	var frame := Rect2(INFO.position + Vector2(8, 12), PICTURE)
 	var picture := _piece("ward_" + String(selected.id)) if state != State.DARK else null
 	draw_rect(frame, Color(0.02, 0.015, 0.04))
 	if picture:
@@ -390,8 +390,8 @@ func _draw_info() -> void:
 	var x := frame.end.x + 12.0
 	var text_w := INFO.end.x - x - 12.0
 	var top := INFO.position.y
-	_say(Vector2(x, top + 18), name_of(selected), PAPER, 16, DISPLAY_FONT)
-	_say(Vector2(INFO.position.x, top + 16), "%s   %s" % [WardData.LAYER_NAMES[selected.layer], STATE_NAMES[state]], c, 8, null,
+	_say(Vector2(x, top + 23), name_of(selected), PAPER, 16, DISPLAY_FONT)
+	_say(Vector2(INFO.position.x, top + 20), "%s   %s" % [WardData.LAYER_NAMES[selected.layer], STATE_NAMES[state]], c, 8, null,
 		HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
 	var m := mission_of(selected)
 	if m and state != State.DARK:
@@ -403,15 +403,15 @@ func _draw_info() -> void:
 			subtitle = "%s  ·  %s" % [m.title, hero.display_name if hero else String(hq.hero)]
 			if hq.map_note != "":
 				body = hq.map_note
-		_say(Vector2(x, top + 31), Party.with_names(subtitle), AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
-		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 43), Party.with_names(body), HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
+		_say(Vector2(x, top + 34), Party.with_names(subtitle), AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
+		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 45), Party.with_names(body), HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
 	else:
-		_say(Vector2(x, top + 33), "The line is dead. Take more relays to reach it.", DIM, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
+		_say(Vector2(x, top + 36), "The line is dead. Take more relays to reach it.", DIM, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
 	var go: String = ["", "A / ENTER go   ", "A / ENTER go back   "][state]
 	var hint := go + "B / ESC leave"
 	var hint_w := get_theme_default_font().get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	_say(Vector2(x, top + 64), _notice, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, maxf(text_w - hint_w - 10.0, 40.0))
-	_say(Vector2(INFO.position.x, top + 64), hint, DIM, 8, null, HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
+	_say(Vector2(x, top + 67), _notice, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, maxf(text_w - hint_w - 10.0, 40.0))
+	_say(Vector2(INFO.position.x, top + 67), hint, DIM, 8, null, HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
 
 
 func _draw_entry() -> void:

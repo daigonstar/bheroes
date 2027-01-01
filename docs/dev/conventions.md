@@ -21,6 +21,9 @@ the game's look and feel; the rest keep the code easy to come back to.
   foreground detail and characters are 2D sprites.
 - **GL Compatibility renderer**, so it runs on older PCs and integrated graphics.
   Check new shaders and effects work in it.
+- **Words stay inside their box.** For a name or number in a painted plate, pick the
+  font size with `UiKit.fit_size()`. `text_fit_test` measures the game's words; if it
+  fails after you add an item or a quest, shorten the words.
 
 ## Controller first
 

@@ -66,6 +66,6 @@ func _draw() -> void:
 			if i == index:
 				cursor(rect, accent)
 		heading(rect.position + Vector2(14, 18), String(ROWS[ids[i]][0]).to_upper(), Color.WHITE if i == index else DIM)
-		text(rect.position + Vector2(14, 32), ROWS[ids[i]][1], DIM)
+		text(rect.position + Vector2(14, 30), ROWS[ids[i]][1], DIM)
 	if notice != "":
 		text(at + Vector2(0, ids.size() * (ROW_H + 6) + 14), notice, BAD)

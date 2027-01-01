@@ -183,6 +183,10 @@ func _draw() -> void:
 		x += 23
 	else:
 		x = _draw_glyph("pad_lt", "Q", Vector2(x, 16)) + 6
+	# All the names in one size, the one that fits the longest inside its tab.
+	var tab_font := 12
+	for page_tab in pages:
+		tab_font = UiKit.fit_size(MenuPage.DISPLAY_FONT, page_tab.title, TAB_W - 18.0, tab_font)
 	for i in pages.size():
 		var on := i == page_index
 		var tab := Rect2(x, 15, TAB_W - 4, 20)
@@ -193,11 +197,7 @@ func _draw() -> void:
 		var ink := MenuPage.DIM
 		if on:
 			ink = MenuPage.ON_TAB_TEXT if plated else Color.WHITE
-		# Shrink the label until it fits inside its tab (long names like INVENTORY used to spill out).
-		var size := 16
-		while size > 8 and MenuPage.DISPLAY_FONT.get_string_size(pages[i].title, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > TAB_W - 12:
-			size -= 1
-		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 28 + (16 - size) / 4), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, size, ink)
+		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 29), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, tab_font, ink)
 		x += TAB_W
 	if not controls.visible:
 		_draw_glyph("pad_rt", "E", Vector2(x + 2, 16))
