@@ -65,6 +65,8 @@ var away := false:
 var quiet := false
 var sprite: AnimatedSprite3D
 var _borrowed := false
+## How big they are beside a full-size person (their sheet says).
+var _size := 1.0
 var _step := 0
 var _loops := 0
 var _talking := false
@@ -187,6 +189,8 @@ func build(set_3d: Node3D) -> void:
 		var sheet := SpriteSheet.load_sheet(path)
 		sprite.sprite_frames = sheet.frames
 		sprite.texture_filter = sheet.filter_3d()
+		_size = sheet.scale
+		sprite.pixel_size *= _size
 		if not _borrowed and FileAccess.file_exists(stand_in):
 			# Only the hero's own sheet has a run, for when a scene hurries them.
 			sheet.fill_from(SpriteSheet.load_sheet(stand_in), [&"run"])
@@ -325,7 +329,7 @@ func place(x: float) -> void:
 	position.x = x
 	home_x = x
 	if sprite:
-		sprite.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM
+		sprite.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM * _size
 		sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
 		_face(flip)
 

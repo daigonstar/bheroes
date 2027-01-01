@@ -1,42 +1,52 @@
 {
-  "id": "metro_otta",
-  "source": "stand-in (tools/make_metro_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "speed": 50
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+ "id": "metro_otta",
+ "source": "borrowed: centre_crowd_06 in other clothes (tools/make_painted_people.py), until metro_otta has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     66,
+     47,
+     27
+    ],
+    [
+     26,
+     0,
+     36,
+     65,
+     42,
+     28
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     62,
+     66,
+     38,
+     67,
+     41,
+     26
+    ]
+   ]
   }
+ }
 }

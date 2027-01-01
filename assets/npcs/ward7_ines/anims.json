@@ -1,0 +1,52 @@
+{
+ "id": "ward7_ines",
+ "source": "borrowed: centre_crowd_10 in other clothes (tools/make_painted_people.py), until ward7_ines has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     22,
+     66,
+     49,
+     27
+    ],
+    [
+     22,
+     0,
+     24,
+     67,
+     48,
+     26
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     46,
+     67,
+     26,
+     66,
+     47,
+     27
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "dock19_agda",
+ "source": "borrowed: centre_crowd_06 in other clothes (tools/make_painted_people.py), until dock19_agda has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "scale": 0.96,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     66,
+     47,
+     27
+    ],
+    [
+     26,
+     0,
+     36,
+     65,
+     42,
+     28
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     62,
+     66,
+     38,
+     67,
+     41,
+     26
+    ]
+   ]
+  }
+ }
+}

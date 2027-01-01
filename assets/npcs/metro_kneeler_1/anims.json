@@ -1,17 +1,68 @@
 {
-  "id": "metro_kneeler_1",
-  "source": "stand-in (tools/make_metro_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 48,
-  "cell_h": 60,
-  "anchor_x": 22,
-  "anchor_y": 56,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    }
+ "id": "metro_kneeler_1",
+ "source": "borrowed: choir_chanter on their knees in other colours (tools/make_painted_people.py)",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 160,
+ "cell_h": 112,
+ "anchor_x": 80,
+ "anchor_y": 104,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     36,
+     49,
+     62,
+     56
+    ],
+    [
+     36,
+     0,
+     36,
+     49,
+     62,
+     56
+    ],
+    [
+     72,
+     0,
+     36,
+     49,
+     62,
+     56
+    ],
+    [
+     108,
+     0,
+     36,
+     49,
+     62,
+     56
+    ],
+    [
+     144,
+     0,
+     36,
+     49,
+     62,
+     56
+    ],
+    [
+     180,
+     0,
+     36,
+     49,
+     62,
+     56
+    ]
+   ]
   }
+ }
 }

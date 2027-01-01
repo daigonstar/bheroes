@@ -1,48 +1,190 @@
 {
  "id": "edda",
- "source": "stand-in: Nozomi's Gran in other colours, until there is a real sheet (docs/hero_missions_art_prompts.md)",
+ "source": "borrowed: centre_crowd_08 in other clothes (tools/make_painted_people.py), until edda has their own",
  "sheet": "sheet.png",
- "cell_w": 56,
- "cell_h": 84,
- "anchor_x": 27,
- "anchor_y": 81,
+ "density": 3,
+ "scale": 0.97,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
  "animations": {
   "idle": {
    "row": 0,
-   "frames": 8,
-   "fps": 7,
-   "loop": true
-  },
-  "talk": {
-   "row": 1,
-   "frames": 8,
-   "fps": 8,
-   "loop": true
-  },
-  "walk": {
-   "row": 2,
-   "frames": 8,
-   "fps": 11,
+   "frames": 2,
+   "fps": 0.5,
    "loop": true,
-   "speed": 50
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     72,
+     47,
+     21
+    ],
+    [
+     26,
+     0,
+     36,
+     72,
+     42,
+     21
+    ]
+   ]
   },
   "look": {
-   "row": 3,
-   "frames": 8,
-   "fps": 5,
-   "loop": true
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     62,
+     72,
+     26,
+     73,
+     47,
+     20
+    ]
+   ]
   },
   "phone": {
-   "row": 4,
-   "frames": 8,
-   "fps": 6,
-   "loop": true
+   "row": 2,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     88,
+     145,
+     36,
+     71,
+     42,
+     22
+    ]
+   ]
+  },
+  "walk": {
+   "row": 3,
+   "frames": 12,
+   "fps": 12.4,
+   "loop": true,
+   "boxes": [
+    [
+     124,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     160,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     196,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     232,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     268,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     304,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     340,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     376,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     412,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     448,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     484,
+     216,
+     36,
+     71,
+     42,
+     22
+    ],
+    [
+     520,
+     216,
+     36,
+     71,
+     42,
+     22
+    ]
+   ],
+   "speed": 36
   },
   "paint": {
-   "row": 1,
-   "frames": 8,
-   "fps": 3,
-   "loop": true
+   "row": 2,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     88,
+     145,
+     36,
+     71,
+     42,
+     22
+    ]
+   ]
   }
  }
 }
