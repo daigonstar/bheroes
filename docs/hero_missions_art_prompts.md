@@ -29,11 +29,11 @@ The walls, floors and props of the new places are in [environment_art_prompts.md
 | 9 ✓ | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
 | 10 ✓ | The Tailor 1: standing, walking, cuts | `tailor_01.png` |
 | 11 ✓ | The Tailor 2: charge, stamp, needles, defeat | `tailor_02.png` |
-| 12 | Ten 1: standing and floating | `ten_01.png` |
-| 13 | Ten 2: strikes | `ten_02.png` |
-| 14 | Ten 3: beam and pulse | `ten_03.png` |
-| 15 | Ten 4: hurt and defeat | `ten_04.png` |
-| 16 | Ten 5: the list, the question, stopping | `ten_05.png` |
+| 12 ✓ | Ten 1: standing and floating | `ten_01.png` |
+| 13 ✓ | Ten 2: strikes | `ten_02.png` |
+| 14 ✓ | Ten 3: beam and pulse | `ten_03.png` |
+| 15 ✓ | Ten 4: hurt and defeat | `ten_04.png` |
+| 16 ✓ | Ten 5: the list, the question, stopping | `ten_05.png` |
 | 17 ✓ | The Shepherd 1: standing, walking, herding | `shepherd_01.png` |
 | 18 ✓ | The Shepherd 2: swing, slam, defeat | `shepherd_02.png` |
 | 19 ✓ | Tam 1: standing, running, jumping | `tam_01.png` |
