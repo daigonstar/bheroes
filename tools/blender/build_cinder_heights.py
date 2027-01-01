@@ -122,11 +122,22 @@ def furnace(b, cx, y, lit):
     b.box(cx - 2.25, cx + 2.25, y - 0.84, y, 4.4, 4.75, C["steel_dk"], "tex_metal")
     cw.arch_rib(b, cx, 0.6, 1.5, 3.1, y - 0.72)
     b.box(cx - 1.25, cx + 1.25, y - 0.76, y - 0.7, 0.6, 2.7, C["black"], "lit", grime=0)
-    for i in range(6):  # grate bars, with whatever is left behind them
+    if lit:  # coals heaped behind the bars, with flames standing on them
+        r = random.Random(int(cx * 10))
+        for i in range(16):
+            x, s = cx + r.uniform(-1.0, 1.0), r.uniform(0.1, 0.2)
+            b.taper(x, y - 0.8, 0.6, 0.6 + s * 1.5, s, 0.02, s * 0.4, 0.02, hexcol(r.choice(("7a1e10", "b8380f", "e2681c"))), "neon")
+        for tall, wide, col, yy in ((1.35, 0.3, "b8300e", 0.79), (1.0, 0.22, "f0701e", 0.81), (0.6, 0.13, "ffc860", 0.83)):
+            for i in range(5):
+                x = cx - 0.82 + i * 0.41 + r.uniform(-0.06, 0.06)
+                h, lean = tall * r.uniform(0.65, 1.15), r.uniform(-0.12, 0.12)
+                mid = 0.75 + h * 0.4
+                b.hull([(x - wide * 0.6, y - yy, 0.7), (x + wide * 0.6, y - yy, 0.7), (x - wide, y - yy, mid - 0.1), (x + wide, y - yy, mid - 0.1), (x + lean, y - yy, 0.75 + h),
+                        (x - wide * 0.6, y - yy + 0.01, 0.7), (x + wide * 0.6, y - yy + 0.01, 0.7), (x - wide, y - yy + 0.01, mid - 0.1), (x + wide, y - yy + 0.01, mid - 0.1), (x + lean, y - yy + 0.01, 0.75 + h)],
+                       hexcol(col), "neon")
+    for i in range(6):  # the grate itself
         x = cx - 1.1 + i * 0.44
-        if lit:
-            b.box(x - 0.17, x + 0.17, y - 0.78, y - 0.76, 0.65, 0.95 + 0.5 * ((i * 7) % 3), hexcol("ff8a3a" if i % 2 else "d84a1e"), "neon")
-        b.box(x - 0.04, x + 0.04, y - 0.86, y - 0.78, 0.6, 2.7, C["steel_dk"])
+        b.box(x - 0.04, x + 0.04, y - 0.92, y - 0.85, 0.6, 2.7, C["steel_dk"])
     if lit:
         b.lamp(cx, y - 2.0, 1.5, EMBER, 7.5, 2.2)
 
@@ -240,15 +251,17 @@ def downworks(b, w):
     b.box(-1.0, w + 1, back, back + 1.0, 0.0, 24.0, hexcol("5c6a70"), "tex_rock")
     b.box(-1.0, w + 1, -1.4, back + 1, top, top + 1.0, C["concrete_dk"], "tex_slab")
     floors = (45.0, 37.5, 30.0, 22.5, 15.0)
-    for z in floors:
+    # each floor has a hole to drop through, so every arch is put where both its feet land
+    arches = ((11.0, 27.5, 39.0), (11.0, 22.5, 32.0), (17.0, 28.2, 39.0), (6.0, 17.0, 28.0), (21.2, 32.4))
+    for z, ribs in zip(floors, arches):
         strip(b, "tunnel_cables", 0.0, w, z + 4.2, z + 5.9, back - 0.08, scale=depth_scale(back))
-        for x in (11.0, 22.5, 34.0):
+        for x in ribs:
             cw.arch_rib(b, x, z, 5.2, 6.2, back - 0.05)
     big_pipe(b, 0.0, w, 3.6, 43.2, 0.5, hexcol("4f6a6a"))
     big_pipe(b, 0.0, w, 3.6, 28.2, 0.45, hexcol("6a5a4a"))
     riser(b, 43.6, 3.4, 0.0, top, 0.6, hexcol("4f6a6a"))
     riser(b, 0.7, 3.4, 0.0, 44.0, 0.45, hexcol("6a5a4a"))
-    for cx, z, r, d in ((15.6, 49.0, 1.1, 3.9), (31.0, 41.4, 1.2, 3.8), (8.0, 34.0, 1.2, 3.9), (37.0, 26.2, 1.1, 3.6), (18.0, 19.0, 1.3, 3.9), (9.0, 8.4, 1.7, 8.2), (34.0, 9.2, 1.9, 9.0), (22.0, 11.0, 1.3, 10.8)):
+    for cx, z, r, d in ((15.6, 49.0, 1.1, 3.9), (31.0, 41.4, 1.2, 3.8), (7.2, 34.6, 1.2, 12.0), (36.9, 27.0, 1.1, 11.9), (18.0, 19.0, 1.3, 3.9), (9.0, 8.4, 1.7, 8.2), (34.0, 9.2, 1.9, 9.0), (22.0, 11.0, 1.3, 10.8)):
         outfall(b, cx, z, back, r, d)
     # the shaft of daylight you came in by, and Wick's corner
     side_z = 45.0

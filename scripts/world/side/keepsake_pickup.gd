@@ -57,6 +57,19 @@ func _draw() -> void:
 	var c := _data.color if _data else Color(1.0, 0.72, 0.38)
 	var y := -18.0 + roundf(sin(_t * 2.6) * 2.0)
 	draw_circle(Vector2(0, y), 13.0, Color(c, 0.12 + 0.06 * sin(_t * 5.0)))
+	if _data and _data.set_name == "Echo Shards":
+		for i in 3:
+			draw_arc(Vector2(0, y), 9.0 + fposmod(_t * 9.0 + i * 6.0, 18.0), 0.0, TAU, 20, Color(c, 0.3 * (1.0 - fposmod(_t * 9.0 + i * 6.0, 18.0) / 18.0)), 1.0)
+	var icon := MenuPage.icon_art(MenuPage.collectable_icon_id(_data))
+	if icon == null:
+		icon = InteractIcons.get_icon(InteractIcons.keepsake_icon(_data))
+	if icon:
+		draw_circle(Vector2(0, y), 11.0, Color(0.03, 0.02, 0.07, 0.72))
+		draw_arc(Vector2(0, y), 11.0, 0.0, TAU, 24, c.lightened(0.3), 1.0)
+		draw_texture_rect(icon, Rect2(-9.0, y - 9.0, 18.0, 18.0), false)
+		if Engine.is_editor_hint():
+			StageDraw.label(self, Vector2(10, -20), String(collectable_id), c)
+		return
 	match kind:
 		CollectableData.Kind.EMBER_CORE:
 			for i in 3:

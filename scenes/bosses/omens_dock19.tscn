@@ -17,7 +17,7 @@ kind = 5
 strength = 1.0
 
 [node name="Watcher" type="Node2D" parent="."]
-position = Vector2(5720, 0)
+position = Vector2(5720, -100)
 script = ExtResource("omen")
 kind = 2
 strength = 1.0

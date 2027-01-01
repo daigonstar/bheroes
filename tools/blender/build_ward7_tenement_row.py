@@ -91,6 +91,9 @@ def solid(b, s, n, gap=None):
         catwalk(b, x0, x1, z1, gap=gap)
         for x in (x0 + 0.4, x1 - 0.5):
             b.box(x, x + 0.1, 0.9, WALL, z1 - 0.2, z1 - 0.1, C["steel_dk"])
+            if z1 < 2.0:  # low enough to stand on the street
+                for y in (-0.38, 0.7):
+                    b.box(x, x + 0.1, y, y + 0.1, 0.0, z1 - 0.2, C["steel_dk"], "tex_metal")
         b.lamp((x0 + x1) / 2, -0.6, z1 + 1.7, AMBER if n % 2 else RED, 4.5, 0.5)
     elif k == "backroom_roof":
         b.box(x0, x1, 1.1, 1.3, 0.0, z0, BRIGHT, "tex_wall_rust")

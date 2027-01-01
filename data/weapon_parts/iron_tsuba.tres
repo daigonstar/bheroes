@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_tsuba"
+display_name = "Iron Guard"
+volt_name = "Reinforced Vambrace"
+description = "Thick dockyard plate hammered into a steady guard. Takes the sting out of heavy boss blows."
+kind = 1
+rarity = 0
+source = "Dock 19"
+icon_color = Color(0.68, 0.72, 0.82, 1)
+defense = 3
+guard_chip_mult = 0.7

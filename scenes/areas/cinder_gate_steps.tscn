@@ -176,9 +176,9 @@ anim = &"idle_b"
 
 [node name="Person12" parent="People" instance=ExtResource("hollow")]
 position = Vector2(1606, -386.9)
-line = "—take my shoes, they're flat, I can go—"
-sprite_sheet = "res://assets/npcs/centre_crowd_10/anims.json"
+sprite_sheet = "res://assets/npcs/cinder_neighbour/anims.json"
 drained = true
+line = "—take my shoes, they're flat, I can go—"
 
 [node name="Person13" parent="People" instance=ExtResource("hollow")]
 position = Vector2(1734, -448.3)
@@ -249,7 +249,6 @@ face_left = true
 
 [node name="Teo" parent="People" instance=ExtResource("hollow")]
 position = Vector2(3146, -720)
-scale = Vector2(0.7, 0.7)
 sprite_sheet = "res://assets/npcs/gate_teo/anims.json"
 drained = true
 line = "—is it nearly us, Nao, is it nearly—"

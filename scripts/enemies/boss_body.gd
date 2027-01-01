@@ -65,10 +65,10 @@ const COUNTER_WINDUP := 0.46
 const THROWN_OFF := 0.24
 ## The answer steps in at least this fast (px/s), so being thrown off isn't an escape.
 const COUNTER_LUNGE := 260.0
-## The answer hits this much harder for every time in a row the player fell for it.
-const LESSON := 0.7
+## The answer hits this much harder for every repeat in a row the player fell for it.
+const LESSON := 0.35
 ## What the stagger bar gives back when a hit is turned aside.
-const POISE_BACK := 40.0
+const POISE_BACK := 25.0
 const STEEL := Color(0.95, 0.97, 1.0)
 
 @export_group("Boss")
@@ -105,9 +105,9 @@ const STEEL := Color(0.95, 0.97, 1.0)
 @export_group("Reading the player")
 ## Hits in a row from the front it takes before it turns one aside and strikes
 ## back. 0: it never does.
-@export_range(0.0, 12.0, 0.5) var patience := 4.0
+@export_range(0.0, 12.0, 0.5) var patience := 5.5
 ## The same in the second half.
-@export_range(0.0, 12.0, 0.5) var patience_late := 3.0
+@export_range(0.0, 12.0, 0.5) var patience_late := 4.5
 ## How long parrying that blow leaves it wide open.
 @export var counter_opening := 1.5
 
@@ -235,7 +235,7 @@ func _turn_aside(hit: HitInfo) -> void:
 	face(hit.source)
 	reply = reply.copy()
 	reply.id = COUNTER
-	reply.damage = roundi(reply.damage * (1.0 + LESSON * mini(reads.fooled, 5)))
+	reply.damage = roundi(reply.damage * (1.0 + LESSON * mini(maxi(reads.fooled - 1, 0), 5)))
 	reply.windup = COUNTER_WINDUP / maxf(pace, 0.1)  # start_move() takes pace off again
 	reply.armour = true
 	reply.lunge = maxf(reply.lunge, COUNTER_LUNGE)

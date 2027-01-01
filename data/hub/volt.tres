@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HubTalks" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="HubTalks" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
@@ -40,8 +40,8 @@ more = Array[PackedStringArray]([PackedStringArray("Volt: Sakura has not mention
 [sub_resource type="Resource" id="nine"]
 script = ExtResource("2")
 after = &"good_morning_nine"
-first = PackedStringArray("Volt: Edda says good morning to me every day. I say it back. I am told that it used to be my favourite thing.", "Renji: Do you like it now?", "Volt: I do not know yet. I have only had it four times.")
-lines = PackedStringArray("Volt: Edda has asked if I would like my old thumb corrected. I said no. It is how I knew.")
+first = PackedStringArray("Volt: Edda says good morning to me every day. I say it back. She says I get the cadence right.", "Renji: Do you like it?", "Volt: I do not know yet. I have only had it four times.")
+lines = PackedStringArray("Volt: Edda has asked if I would like my left thumb corrected. I said no. It is how I found her.")
 more = Array[PackedStringArray]([PackedStringArray("Volt: Ten's unit number is one higher than mine. She had the same voice module. I hope she decides what she wants to do with it."), PackedStringArray("Volt: Edda brought a small tin of paint down here in case my armour chips. I do not need paint. I thanked her anyway.")])
 quiet = true
 
@@ -53,6 +53,15 @@ first = PackedStringArray("Volt: Good morning, Edda.", "Edda: Oh! ...You said it
 lines = PackedStringArray("Volt: I say it first on most days now. It is not a competition. I am ahead.")
 more = Array[PackedStringArray]([PackedStringArray("Volt: Edda said my tea is improving. I do not drink tea. I am still pleased by the score."), PackedStringArray("Volt: I have begun saying good morning to the cat as well. It does not answer. That is consistent with its usual behaviour.")])
 
+[sub_resource type="Resource" id="screens_hint"]
+script = ExtResource("2")
+after = &"city_centre"
+until = &"good_morning_nine"
+id = &"screens_hint"
+keep_news = true
+gives_mark = &"hub_hint_good_morning_nine"
+first = PackedStringArray("Volt: While we were at Hikari Crossing, an advert played on the large screens. For Polite Company cyberware.", "Volt: I have replayed the image from my memory buffer six times. There is a manufacturing anomaly on the prosthetic hand.", "Renji: Something wrong with it?", "Volt: It matches mine. If we return to the City Centre, I would like to look at those screens again.")
+
 [sub_resource type="Resource" id="ward3"]
 script = ExtResource("2")
 after = &"ward3"
@@ -62,4 +71,4 @@ more = Array[PackedStringArray]([PackedStringArray("Volt: Tomoe says 'go ahead, 
 
 [resource]
 script = ExtResource("1")
-talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("nine"), SubResource("nine_first"), SubResource("ward3")])
+talks = Array[ExtResource("2")]([SubResource("volt_joined"), SubResource("flooded_metro"), SubResource("dock19"), SubResource("city_centre"), SubResource("lamp_at_gate"), SubResource("nine"), SubResource("nine_first"), SubResource("screens_hint"), SubResource("ward3")])

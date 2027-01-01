@@ -115,10 +115,12 @@ def alley_mouth(b, cx, back=7.0, lamp="ffc46b"):
     cw.doorstep(b, cx, y - 0.2, 0.0, w)
 
 
-def side_wall(b, s):
+def side_wall(b, s, thick=2.8):
+    # Kept thin enough to fit inside the 6 m gap between Lantern Row and Old Dojo
+    # without protruding into the neighbouring area and burying its gate.
     x0, x1, z1 = s["x0"], s["x1"], s["z1"]
     left = x0 < 1.0
-    x0, x1 = (x1 - 9.0, x1) if left else (x0, x0 + 9.0)
+    x0, x1 = (x1 - thick, x1) if left else (x0, x0 + thick)
     b.box(x0, x1, -1.4, 9.0, -0.6, z1, C["brick_dk"], "tex_brick")
     b.box(x0 - 0.1, x1 + 0.1, -1.5, 9.1, z1, z1 + 0.3, C["concrete"], "tex_concrete")
 
@@ -316,31 +318,46 @@ def lantern_row(b, w):
     hub.bicycle(b, 24.4, 0.5, 0.0)
     for x in (13.0, 27.5):
         place(b, "cables_hang", x, 7.0, y - 0.3)
-    # the dojo's gate: two posts, a tiled roof, one lantern
-    gate(b, 41.5, y - 0.1)
-    b.box(31.6, 44.0, y + 0.2, y + 0.5, 0.0, 3.2, N(1.0), "tex_plaster_old")
-    b.box(31.5, 44.0, y - 0.05, y + 0.75, 3.2, 3.42, STONE, "tex_roof_tiles")
+    # the dojo's gate: split the compound wall cleanly around the posts so nothing clips
+    gy = y - 0.1
+    gate(b, 41.5, gy)
+    for wx0, wx1 in ((31.6, 40.25), (42.75, 44.0)):
+        b.box(wx0, wx1, y + 0.2, y + 0.5, 0.0, 2.95, N(1.0), "tex_plaster_old")
+        b.box(wx0 - (0.1 if wx0 < 35 else 0.0), wx1, y + 0.15, y + 0.75, 2.95, 3.17, STONE, "tex_roof_tiles")
     for x in (32.5, 35.5, 38.4):
         b.lamp(x, -0.9, 2.4, "a8a0ff", 6.5, 1.2)
-        b.box(x + 1.2, x + 1.36, y + 0.1, y + 0.2, 0.0, 3.2, WOOD_DK)
+        b.box(x + 1.2, x + 1.36, y + 0.1, y + 0.2, 0.0, 2.95, WOOD_DK)
     maple(b, 35.0, 3.0)
     backdrop(b, 0, w, 5, y0=20.0)
 
 
 def gate(b, cx, y):
-    for s in (-1.25, 1.05):
-        b.box(cx + s, cx + s + 0.24, y - 0.12, y + 0.2, 0.0, 3.6, N(1.0), "tex_planks")
-    b.box(cx - 1.75, cx + 1.75, y - 0.16, y + 0.24, 3.0, 3.26, N(0.9), "tex_planks_dark")
-    b.hull([(cx - 2.1, y - 0.8, 3.6), (cx + 2.1, y - 0.8, 3.6), (cx + 2.1, y + 0.9, 3.6), (cx - 2.1, y + 0.9, 3.6),
-            (cx - 1.8, y - 0.1, 4.25), (cx + 1.8, y - 0.1, 4.25), (cx + 1.8, y + 0.2, 4.25), (cx - 1.8, y + 0.2, 4.25)], STONE, "tex_roof_tiles")
-    b.box(cx - 2.15, cx + 2.15, y - 0.86, y - 0.78, 3.54, 3.68, WOOD_DK)
-    b.box(cx - 1.0, cx - 0.03, y - 0.02, y + 0.04, 0.0, 2.95, N(0.85), "tex_planks_dark")
-    b.box(cx + 0.03, cx + 1.0, y - 0.02, y + 0.04, 0.0, 2.95, N(0.85), "tex_planks_dark")
-    b.box(cx - 0.03, cx + 0.03, y, y + 0.05, 0.0, 2.95, C["black"])
-    b.box(cx - 0.62, cx + 0.62, y - 0.26, y - 0.16, 3.02, 3.3, hexcol("3a2418"))
+    # Posts and lintel, kept within ±1.95 m so the roof clears neighbouring side walls.
+    for x0, x1 in ((cx - 1.25, cx - 1.01), (cx + 1.01, cx + 1.25)):
+        b.box(x0, x1, y - 0.14, y + 0.22, 0.0, 3.6, N(1.0), "tex_planks")
+    b.box(cx - 1.65, cx + 1.65, y - 0.18, y + 0.24, 3.0, 3.26, N(0.9), "tex_planks_dark")
+    b.hull([(cx - 1.92, y - 0.78, 3.6), (cx + 1.92, y - 0.78, 3.6), (cx + 1.92, y + 0.85, 3.6), (cx - 1.92, y + 0.85, 3.6),
+            (cx - 1.65, y - 0.08, 4.25), (cx + 1.65, y - 0.08, 4.25), (cx + 1.65, y + 0.18, 4.25), (cx - 1.65, y + 0.18, 4.25)], STONE, "tex_roof_tiles")
+    b.box(cx - 1.95, cx + 1.95, y - 0.84, y - 0.76, 3.54, 3.68, WOOD_DK)
+    # Recessed dark opening with warm light spilling out between the parted doors.
+    b.box(cx - 1.01, cx + 1.01, y + 0.06, y + 0.22, 0.0, 3.0, C["black"], "lit", grime=0)
+    for i, k in enumerate((0.06, 0.11, 0.18)):
+        s = 0.56 - i * 0.15
+        b.box(cx - s, cx + s, y + 0.05 - i * 0.01, y + 0.06 - i * 0.01, 0.0, 2.55 - i * 0.3,
+              tuple(v * k for v in hexcol(WARM)), "neon")
+    # Doors parted ajar so the threshold reads as an enterable way in.
+    b.box(cx - 1.01, cx - 0.58, y - 0.04, y + 0.03, 0.0, 2.95, N(0.85), "tex_planks_dark")
+    b.box(cx + 0.58, cx + 1.01, y - 0.04, y + 0.03, 0.0, 2.95, N(0.85), "tex_planks_dark")
+    b.box(cx - 0.62, cx - 0.58, y - 0.06, y + 0.03, 0.0, 2.95, WOOD_LT)
+    b.box(cx + 0.58, cx + 0.62, y - 0.06, y + 0.03, 0.0, 2.95, WOOD_LT)
+    # Stone threshold step and cedar name plaque.
+    b.box(cx - 1.32, cx + 1.32, y - 0.48, y + 0.08, 0.0, 0.12, STONE, "tex_slab")
+    b.box(cx - 0.62, cx + 0.62, y - 0.28, y - 0.18, 3.02, 3.3, hexcol("3a2418"))
     for i in range(4):
-        b.box(cx - 0.5 + i * 0.28, cx - 0.34 + i * 0.28, y - 0.28, y - 0.26, 3.08, 3.24, hexcol("d8b070"))
-    paper_lantern(b, cx - 1.62, y - 0.5, 3.56, "ff9a50", r=0.2, drop=0.15)
+        b.box(cx - 0.5 + i * 0.28, cx - 0.34 + i * 0.28, y - 0.30, y - 0.28, 3.08, 3.24, hexcol("d8b070"))
+    paper_lantern(b, cx - 1.55, y - 0.48, 3.56, WARM, r=0.2, drop=0.15)
+    paper_lantern(b, cx + 1.55, y - 0.48, 3.56, WARM, r=0.2, drop=0.15)
+    b.lamp(cx, y - 0.9, 1.9, WARM, 6.0, 1.4)
 
 
 def maple(b, x, y, bare=False):
@@ -362,9 +379,10 @@ def old_dojo(b, w):
     """A walled yard, the burned hall, and the garden behind it."""
     # yard (0 to 11.5 m)
     doorway_y = SF + 0.8
-    b.box(0.0, 11.4, doorway_y + 0.5, doorway_y + 0.8, 0.0, 3.0, N(0.95), "tex_plaster_old")
-    b.box(-0.1, 11.5, doorway_y + 0.2, doorway_y + 1.1, 3.0, 3.22, STONE, "tex_roof_tiles")
-    gate(b, 2.0, doorway_y + 0.4)
+    gate(b, 2.0, doorway_y + 0.25)
+    for wx0, wx1 in ((0.0, 0.75), (3.25, 11.4)):
+        b.box(wx0, wx1, doorway_y + 0.55, doorway_y + 0.85, 0.0, 2.95, N(0.95), "tex_plaster_old")
+        b.box(wx0, wx1 + (0.1 if wx1 > 10 else 0.0), doorway_y + 0.5, doorway_y + 1.1, 2.95, 3.17, STONE, "tex_roof_tiles")
     b.box(0.0, 11.5, SF + 0.9, 9.0, -0.4, -0.02, hexcol("3a3a34"), "tex_paving")
     maple(b, 6.6, 3.2)
     for x, h in ((5.0, 1.15), (9.8, 0.9)):  # stone lanterns
@@ -545,7 +563,7 @@ def siding(b, w):
     strip(b, "rail_track", 0.0, w, 0.0, 0.7, back - 1.3, scale=depth_scale(back - 1.3), col=(0.8, 0.8, 0.85))
     strip(b, "pipe_run", 0.0, w, 5.6, 7.0, back - 0.1, scale=depth_scale(back))
     strip(b, "tunnel_cables", 0.0, w, 3.9, 5.6, back - 0.08, scale=depth_scale(back))
-    for x in (6.0, 26.0, 33.5):
+    for x in (11.0, 25.6):
         cw.arch_rib(b, x, 0.0, 6.6, 6.5, back - 0.05)
     doorway(b, 2.25, 1.6, col=C["steel_dk"], tex="tex_metal", lamp="ff9a3c")
     b.box(0.0, 4.3, 1.62, back, 0.0, 7.4, C["concrete_dk"], "tex_tunnel_tiles")

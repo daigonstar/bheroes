@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/world/cinder_ward.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2_set"]
 [ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_ward_set.glb" id="3_glb"]
+[ext_resource type="PackedScene" path="res://assets/3d/cinder_ward/cinder_rooms_set.glb" id="3_rooms"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="4_hero"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/trooper.tscn" id="5_trooper"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6_camera"]
@@ -95,6 +96,14 @@ script = ExtResource("2_set")
 light_energy_scale = 1.8
 
 [node name="CinderWardSet" parent="Set3D/Ward" instance=ExtResource("3_glb")]
+
+[node name="Rooms" type="Node3D" parent="Set3D"]
+script = ExtResource("2_set")
+own_textures = "res://assets/textures/hub"
+more_textures = PackedStringArray("res://assets/textures/cinder_side")
+light_energy_scale = 1.8
+
+[node name="CinderRoomsSet" parent="Set3D/Rooms" instance=ExtResource("3_rooms")]
 
 [node name="Ambient" type="CanvasModulate" parent="."]
 
@@ -211,9 +220,9 @@ size = Vector2(56, 50)
 kind = "crate"
 
 [node name="AlleyAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(3080, -102)
+position = Vector2(3076, -102)
 script = ExtResource("10_solid")
-size = Vector2(78, 8)
+size = Vector2(64, 8)
 one_way = true
 kind = "awning"
 
@@ -1050,7 +1059,7 @@ script = ExtResource("14_cp")
 trigger_offset = -40.0
 
 [node name="Checkpoint8" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(13800, 150)
+position = Vector2(13800, 100)
 script = ExtResource("14_cp")
 trigger_offset = -50.0
 
@@ -1171,7 +1180,7 @@ position = Vector2(5940, -145)
 position = Vector2(6320, 0)
 
 [node name="YardTrooper3" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(6640, 0)
+position = Vector2(6560, 0)
 respawn_time = -1.0
 rifle = true
 sight_range = 280.0
@@ -1218,7 +1227,7 @@ sight_range = 280.0
 position = Vector2(9720, 150)
 
 [node name="PlatformTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("5_trooper")]
-position = Vector2(10120, 95)
+position = Vector2(10172, 95)
 respawn_time = -1.0
 aegis_max = 24
 
@@ -1316,7 +1325,7 @@ face_left = true
 [node name="SubHollow" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(7340, 0)
 line = "—load shedding on bus C, don't touch the breaker—"
-anim = &"idle_b"
+anim = &"idle_c"
 
 [node name="MouthHollow" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(9300, 0)
@@ -1326,6 +1335,7 @@ anim = &"idle_b"
 [node name="PlatformHollow1" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(9940, 150)
 line = "—next train to Spire Central in two min— in two—"
+anim = &"idle_b"
 
 [node name="PlatformHollow2" parent="Hollows" instance=ExtResource("23_hollow")]
 position = Vector2(10560, 150)
@@ -1365,7 +1375,7 @@ position = Vector2(8160, -272)
 item_id = &"gale_katana"
 
 [node name="SurgeCoil" parent="Items" groups=["cinder_item"] instance=ExtResource("8_pickup")]
-position = Vector2(11160, 150)
+position = Vector2(11115, 150)
 item_id = &"surge_coil"
 
 [node name="MarketTonic" parent="Items" instance=ExtResource("8_pickup")]
@@ -1702,7 +1712,7 @@ needs = Array[StringName]([&"metro_cinder_tunnel"])
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreEvacNotice" type="Area2D" parent="Stage/Lore"]
-position = Vector2(340, 0)
+position = Vector2(392, 0)
 script = ExtResource("31_lore")
 lore_id = &"evac_notice"
 
@@ -1717,7 +1727,7 @@ script = ExtResource("31_lore")
 lore_id = &"sector4_siphon"
 
 [node name="LoreCoolingMemo" type="Area2D" parent="Stage/Lore"]
-position = Vector2(8160, -272)
+position = Vector2(8055, -272)
 script = ExtResource("31_lore")
 lore_id = &"cooling_memo"
 
@@ -1957,11 +1967,6 @@ position = Vector2(1560, 0)
 script = ExtResource("beat")
 lines = PackedStringArray("RENJI: Noodle place still has its lights on.", "LANTERN (COMM): Nobody cut the power down there. I can turn it off from here, if it bothers you.", "RENJI: No. Leave it.")
 
-[node name="AlleyTalk" type="Node2D" parent="Stage/Story"]
-position = Vector2(2870, 0)
-script = ExtResource("beat")
-lines = PackedStringArray("LANTERN (COMM): My map stops at the alleys, Renji. What's back there?", "RENJI: Laundry. The old dojo.", "LANTERN (COMM): Do you want to talk about it?", "RENJI: Gate sticks. That's all.")
-
 [node name="YardTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(4680, 0)
 script = ExtResource("beat")
@@ -1992,7 +1997,7 @@ position = Vector2(13560, 150)
 script = ExtResource("scene")
 mark_id = &"cinder_tunnel_talk"
 freeze = true
-lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -420", "@camera 20 0 0.6", "@walk+ RENJI 80 80", "@act SAKURA shout", "SAKURA: Hey! You can't just pick up the drive and walk off! We fought a van! Together!", "@walk SAKURA -120 230", "@leap SAKURA 0 0 0.5", "@act SAKURA land", "@wait 0.2", "@act SAKURA idle", "SAKURA: Are you all right? You look like you haven't slept since the grid went up. Have you? Is that blood or oil?", "@face RENJI left", "RENJI: Oil.", "@act RENJI quiet", "RENJI: You've still got a home. Go back to it.", "@wait 0.8", "@act SAKURA quiet", "SAKURA: No.", "SAKURA: When it happened, my family shut the doors. We've got very thick walls. We could still hear it.", "@act SAKURA idle", "SAKURA: I'm not going back to sit behind them. You don't have to like me. Just tell me where to stand.", "@wait 1.2", "@act RENJI comm", "LANTERN (COMM): I did tell her to stay home. Twice.", "@act SAKURA shout", "SAKURA: Three times!", "@act SAKURA idle", "@face RENJI right", "@act RENJI nod", "RENJI: ...Keep up, then. And don't get killed.", "@act SAKURA look_up", "@act RENJI look_up", "LANTERN (COMM): The relay is above you now, over the rooftops. There's bread in Renji's left pocket. Eat it, both of you.", "@hero 80", "@camera hero")
+lines = PackedStringArray("@hide hero", "@cast RENJI renji 0", "@cast SAKURA sakura -420", "@camera 20 0 0.6", "@walk+ RENJI 80 80", "@act SAKURA shout", "SAKURA: Hey! You can't just pick up the drive and walk off! We fought a van! Together!", "@walk SAKURA -120 230", "@leap SAKURA 0 0 0.5", "@act SAKURA land", "@wait 0.2", "@act SAKURA idle", "SAKURA: Are you all right? You look like you haven't slept since the grid went up. Have you? Is that blood or oil?", "@face RENJI left", "RENJI: Oil.", "@act RENJI quiet", "RENJI: You've still got a home. Go back to it before you decide this is too ugly.", "@wait 0.8", "@act SAKURA quiet", "SAKURA: No.", "SAKURA: When it happened, my family shut the doors. We've got very thick walls. We could still hear it.", "@act SAKURA idle", "SAKURA: I'm not going back to sit behind them. You don't have to like me. Just tell me where to stand.", "@wait 1.2", "@act RENJI comm", "LANTERN (COMM): I did tell her to stay home. Twice.", "@act SAKURA shout", "SAKURA: Three times!", "@act SAKURA idle", "@face RENJI right", "@act RENJI nod", "RENJI: ...Walk in front of me, then. Where I can see you.", "@act SAKURA shout", "SAKURA: Excuse me?! We literally just fought an armoured van together!", "@act SAKURA idle", "RENJI: Means nothing. Keep moving.", "@act SAKURA look_up", "@act RENJI look_up", "LANTERN (COMM): The relay is above you now, over the rooftops. There's bread in Renji's left pocket. Eat it, both of you.", "@hero 80", "@camera hero")
 
 [node name="QuietBlockTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(14170, -70)
@@ -2007,7 +2012,7 @@ lines = PackedStringArray("SAKURA: You don't look at them. The people. You go al
 [node name="GateTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(17670, -560)
 script = ExtResource("beat")
-lines = PackedStringArray("SAKURA: You can see our gate from here! The one with the lamps. They'll have found my note by now, and my mother will be...", "SAKURA: Anyway! Roofs! I like roofs.", "RENJI: You can still go.", "SAKURA: You asked me that already.")
+lines = PackedStringArray("SAKURA: You can see our gate from here! The one with the lamps. They'll have found my note by now, and my mother will be...", "SAKURA: Anyway! Roofs! I like roofs.", "RENJI: Gate's right there. Still time to walk back.", "SAKURA: Oh, stop it! You've said that twice. I'm not going to run off on you!")
 
 [node name="HoodTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(18650, -560)
@@ -2101,6 +2106,7 @@ script = ExtResource("36_giver")
 quest_id = &"two_bowls"
 offer = PackedStringArray("MR. OKABE: —two bowls, extra egg, she always wants extra—", "SAKURA: He's ordering for two. Who's the other bowl for? Is somebody meeting him? | LANTERN (COMM): He's ordering for two, Renji. Who was he waiting for?", "RENJI: Tag on his collar. Laundry Court, off the alleys. Could ask there.")
 remind = PackedStringArray("MR. OKABE: —two bowls, extra egg—", "RENJI: Laundry Court first.")
+held = PackedStringArray("MR. OKABE: ...Emi? —two bowls, extra egg, she always wants—", "SAKURA: He looked at it! He nearly... oh. | RENJI: Nearly had him.", "RENJI: That relay's still got hold of him. We'll try again when it's down.")
 finish = PackedStringArray("SAKURA: Sir? This was in the lost property. I think that's you, and I think that's her. | RENJI: This was in the lost property. That's you.", "MR. OKABE: ...Emi. That's my Emi. She pulled that face on purpose, you know, she always does.", "MR. OKABE: Is it late? She doesn't like walking home on her own. How long have I been here?", "RENJI: A while. She'll want to see you.", "MR. OKABE: Then you have this, please. It was for her egg. I'll buy her another. I have to go and find Emi.")
 after = PackedStringArray("MR. OKABE: I won't order yet. It'd go cold. Emi likes hers hot.")
 hollow = NodePath("../../Hollows/NoodleHollow2")

@@ -37,7 +37,8 @@ hitstop = 0.055
 shake = 1.1
 lunge = 115.0
 next_light = &"light3"
-next_heavy = &"heavy"
+next_heavy = &"blossom_lift"
+delay_light = &"petal_cross"
 cancel_frame = 3
 
 [sub_resource type="Resource" id="Resource_sl3"]
@@ -55,7 +56,7 @@ hitstop = 0.065
 shake = 1.5
 lunge = 125.0
 next_light = &"light4"
-next_heavy = &"heavy"
+next_heavy = &"crescent_finisher"
 cancel_frame = 4
 
 [sub_resource type="Resource" id="Resource_sl4"]
@@ -91,6 +92,7 @@ breaks_aegis = true
 hitstop = 0.13
 shake = 3.3
 lunge = 140.0
+next_light = &"steel_draw"
 next_heavy = &"rising"
 cancel_frame = 6
 
@@ -125,6 +127,7 @@ hitstop = 0.055
 shake = 1.1
 airborne = true
 next_light = &"air2"
+next_heavy = &"petal_dive"
 cancel_frame = 2
 
 [sub_resource type="Resource" id="Resource_sa2"]
@@ -141,6 +144,7 @@ hitstop = 0.055
 shake = 1.3
 airborne = true
 next_light = &"air3"
+next_heavy = &"petal_dive"
 cancel_frame = 3
 
 [sub_resource type="Resource" id="Resource_sa3"]
@@ -157,6 +161,8 @@ hitstun = 0.36
 hitstop = 0.085
 shake = 2.0
 airborne = true
+next_heavy = &"petal_dive"
+cancel_frame = 3
 
 [sub_resource type="Resource" id="Resource_pdive"]
 resource_name = "petal_dive"
@@ -254,6 +260,116 @@ projectile_range = 340.0
 projectile_offset = Vector2(26, -36)
 projectile_size = Vector2(40, 56)
 
+[sub_resource type="Resource" id="Resource_blift"]
+resource_name = "blossom_lift"
+script = ExtResource("1_dkuon")
+id = &"blossom_lift"
+animation = &"blossom_lift"
+display_name = "Blossom Lift"
+speed_scale = 1.0
+damage = 11
+hitbox = Rect2(-10, -96, 58, 92)
+active_start = 1
+active_end = 4
+knockback = Vector2(45, -340)
+hitstun = 0.6
+launches = true
+breaks_aegis = true
+fx_style = &"petal_cyclone"
+afterimages = true
+hitstop = 0.1
+shake = 2.8
+lunge = 65.0
+rise = -473.0
+airborne = true
+next_light = &"air"
+next_heavy = &"petal_dive"
+cancel_frame = 4
+
+[sub_resource type="Resource" id="Resource_cfin"]
+resource_name = "crescent_finisher"
+script = ExtResource("1_dkuon")
+id = &"crescent_finisher"
+animation = &"crescent_finisher"
+display_name = "Crescent Finisher"
+speed_scale = 1.0
+damage = 14
+hitbox = Rect2(4, -56, 84, 46)
+active_start = 2
+active_end = 3
+knockback = Vector2(185, -80)
+hitstun = 0.42
+fx_style = &"petal_cyclone"
+afterimages = true
+hitstop = 0.095
+shake = 2.6
+lunge = 40.0
+projectile_speed = 560.0
+projectile_range = 340.0
+projectile_offset = Vector2(26, -36)
+projectile_size = Vector2(40, 56)
+
+[sub_resource type="Resource" id="Resource_sdraw"]
+resource_name = "steel_draw"
+script = ExtResource("1_dkuon")
+id = &"steel_draw"
+animation = &"steel_draw"
+display_name = "Steel Draw"
+speed_scale = 1.05
+damage = 7
+hitbox = Rect2(4, -52, 60, 36)
+active_start = 1
+active_end = 2
+knockback = Vector2(75, -25)
+hitstun = 0.3
+hitstop = 0.06
+shake = 1.3
+lunge = 145.0
+next_light = &"twin_petals"
+next_heavy = &"blossom_lift"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="Resource_tpetals"]
+resource_name = "twin_petals"
+script = ExtResource("1_dkuon")
+id = &"twin_petals"
+animation = &"twin_petals"
+display_name = "Twin Petals"
+speed_scale = 1.0
+damage = 13
+hitbox = Rect2(4, -56, 86, 46)
+active_start = 1
+active_end = 3
+knockback = Vector2(220, -160)
+hitstun = 0.5
+launches = true
+fx_style = &"petal_cyclone"
+afterimages = true
+hitstop = 0.13
+shake = 3.2
+lunge = 195.0
+
+[sub_resource type="Resource" id="Resource_pcross"]
+resource_name = "petal_cross"
+script = ExtResource("1_dkuon")
+id = &"petal_cross"
+animation = &"petal_cross"
+display_name = "Petal Cross"
+speed_scale = 1.0
+damage = 17
+hitbox = Rect2(0, -62, 82, 54)
+active_start = 2
+active_end = 3
+knockback = Vector2(240, -135)
+hitstun = 0.55
+launches = true
+breaks_aegis = true
+fx_style = &"petal_cyclone"
+afterimages = true
+hitstop = 0.15
+shake = 4.0
+lunge = 220.0
+
 [resource]
 script = ExtResource("3_trvmr")
 id = &"sakura"
@@ -276,7 +392,7 @@ ledge_reach = 67.0
 hp_growth = 5.2
 attack_growth = 0.52
 defense_growth = 0.3
-moves = Array[ExtResource("1_dkuon")]([SubResource("Resource_sl1"), SubResource("Resource_sl2"), SubResource("Resource_sl3"), SubResource("Resource_sl4"), SubResource("Resource_shvy"), SubResource("Resource_srise"), SubResource("Resource_sa1"), SubResource("Resource_sa2"), SubResource("Resource_sa3"), SubResource("Resource_pdive"), SubResource("Resource_bspiral"), SubResource("Resource_bcounter"), SubResource("Resource_kstorm"), SubResource("Resource_swave")])
+moves = Array[ExtResource("1_dkuon")]([SubResource("Resource_sl1"), SubResource("Resource_sl2"), SubResource("Resource_sl3"), SubResource("Resource_sl4"), SubResource("Resource_shvy"), SubResource("Resource_srise"), SubResource("Resource_sa1"), SubResource("Resource_sa2"), SubResource("Resource_sa3"), SubResource("Resource_pdive"), SubResource("Resource_bspiral"), SubResource("Resource_bcounter"), SubResource("Resource_kstorm"), SubResource("Resource_swave"), SubResource("Resource_blift"), SubResource("Resource_cfin"), SubResource("Resource_sdraw"), SubResource("Resource_tpetals"), SubResource("Resource_pcross")])
 dash_move = &"sakura_wave"
 air_heavy = &"petal_dive"
 up_heavy = &"blossom_spiral"

@@ -144,12 +144,22 @@ func _run() -> void:
 			grabbed = true
 			break
 	check(grabbed and hero.sprite.animation == &"ledge_grab", "falling against a wall top grabs the ledge")
+	var wall_left := start.x + 60.0
+	var hang_pos := hero.global_position
+	check(absf(hang_pos.x - (wall_left - hero.hero.body_size.x * 0.5)) <= 0.5, "ledge grab snaps flush to the wall edge (x=%.1f, want %.1f)" % [hang_pos.x, wall_left - hero.hero.body_size.x * 0.5])
 	input.axis = 0.0
 	input.tap(&"jump")
 	await frames(3)
 	check(hero.state == HeroController.State.CLIMB, "jump climbs up")
-	await frames(40)
-	check(hero.state == HeroController.State.MOVE and hero.global_position.y < floor_y - 80.0, "climbing ends standing on top (%.0f px up)" % (floor_y - hero.global_position.y))
+	var mid_rose := false
+	for i in 12:
+		await get_tree().physics_frame
+		if hero.state == HeroController.State.CLIMB and hero.global_position.y < hang_pos.y - 20.0:
+			mid_rose = true
+			break
+	check(mid_rose, "climbing moves the hero up smoothly during the animation")
+	await frames(30)
+	check(hero.state == HeroController.State.MOVE and hero.global_position.y < floor_y - 80.0 and hero.global_position.x > wall_left, "climbing ends standing on top (%.0f px up)" % (floor_y - hero.global_position.y))
 	wall.queue_free()
 	hero.global_position = start
 	await settle()

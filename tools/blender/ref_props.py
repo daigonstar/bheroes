@@ -407,6 +407,7 @@ def heap(p, rng, cu, view, size, rects, lumps):
 def rubble_heap(b, x, y=0.0, z=0.0, wide=1.9, seed=1, col=(1.0, 1.0, 1.0)):
     """Bricks one by one on a low mound, with the slab of roof tiles, the pipe and the tin on top."""
     s = wide / 414.0
+    col = (col[0] * 0.5, col[1] * 0.64, col[2] * 0.62)  # the painted bricks are pink up close: wet and dirty them
     p = Prop(b, WALLS, x, y + 120 * s, z, s, 2040, col)
     g, rng = 492, random.Random(seed)
     heap(p, rng, 2040, (2046, 1290, 135, 118), (180, 112, 94),

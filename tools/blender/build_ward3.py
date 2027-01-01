@@ -279,7 +279,7 @@ def solid(b, s, n):
     elif k == "balcony":
         props.balcony(b, x0, x1, z1, FY)
         b.lamp((x0 + x1) / 2, -1.6, z1 + 2.0, LAMP, 5.0, 0.4)
-        if n % 2:
+        if n % 2 and s["id"] != "balcony_1":  # there another balcony hangs where the line would
             props.laundry(b, (x0 + x1) / 2, 1.6, z1 + 1.0)
     elif k == "bus_roof":
         city_bus(b, x0, x1, z1)
@@ -362,17 +362,13 @@ def dress_street(b, layout):
     props.sign(b, "sign_ward3", 13.4, 4.4, FY - 0.5, LAMP, 5.0, 0.8)
     for x in (13.0, 27.4, 42.6, 59.0, 73.6, 86.2):
         lamp_post(b, x, 0.0, 1.5, "ffb060" if int(x) % 3 else MOON)
-    for x in (16.4, 44.6, 64.8):
-        props.poster_board(b, x, FY - 0.5)
+    props.poster_board(b, 16.4, FY - 0.5)
     for x, z in ((21.4, 1.3), (56.4, 1.1), (81.6, 1.1)):
         props.missing_posters(b, x, FY - 0.03, z)
     phone_box(b, X(2504))
-    for x in (47.0, 50.6):
-        props.bench(b, x, 1.9, 0.12)
     for d in layout["doors"]:
         if d["id"] == "tenement_door":
             props.door(b, X(d["x"]), FY - 0.24, 0.1, "door3d_tenement", LAMP)
-            props.laundry(b, X(d["x"]) - 0.6, FY - 0.6, 3.4)
         elif d["id"] == "exchange_door":
             x = X(d["x"])
             b.box(x - 3.0, x + 3.0, FY - 0.5, FY - 0.1, 0.0, 4.4, SLATE, "tex_exchange_wall")
@@ -406,7 +402,7 @@ def dress_intake(b, layout):
         props.blanket_table(b, x, 2.0)
     for x in (96.2, 111.0, 123.6):
         props.crates(b, x, 2.5, turn=0.06 + 0.05 * (int(x) % 3))
-    props.sign(b, "sign_intake", 106.0, 5.0, y - 0.8, CLINIC_BLUE, 8.0, 0.9)
+    props.sign(b, "sign_intake", 109.0, 5.0, y - 0.8, CLINIC_BLUE, 8.0, 0.9)
     for x in (99.4, 113.8, 126.0):
         props.cradle(b, x, 5.3)
         lamp_post(b, x + 1.6, 0.0, 1.5, CLINIC_BLUE)
@@ -682,16 +678,17 @@ def build_tenements(layout):
             b.box(x - 0.5, x - 0.3, y - 0.8, y - 0.5, z, z + 0.09, r.choice(((0.5, 0.2, 0.2), (0.3, 0.3, 0.4), (0.5, 0.46, 0.4))), "tex_concrete")
             b.box(x - 0.24, x - 0.04, y - 0.8, y - 0.5, z, z + 0.09, (0.3, 0.28, 0.3), "tex_concrete")
             x += 3.4
-    for x, z in ((18.0, 4.8), (33.6, 7.4), (36.4, 10.0), (50.0, 5.4), (8.6, 6.0)):
+    for x, z in ((18.0, 7.2), (36.4, 11.8), (50.0, 5.4), (8.6, 6.0)):  # clear of the front doors
         props.laundry(b, x, 1.5, z - 0.3)
     for x in (6.0, 27.0, 47.4):
         props.planter(b, x, 1.7, seed=int(x))
-    tank = layout["solids"][-1]
-    cw.plain_tank(b, X(tank["x"]) + 2.2, Z(tank["y"]), 3.4)
+    cw.plain_tank(b, 15.7, 11.9, 4.4)  # up on the roof of the second house
     for d in layout["doors"]:
         props.door(b, door_x(d, y - 0.24, 2400), y - 0.24, 0.0, "door3d_tenement", LAMP)
-    for x in (10.0, 20.0, 31.0, 42.0, 52.0):
+    for x in (10.0, 31.0, 44.8, 52.0):
         lamp_post(b, x, 0.0, 1.8, SODIUM)
+    cw.bulkhead_lamp(b, 20.6, y - 0.1, 1.9, hexcol(SODIUM))
+    b.lamp(20.6, 1.0, 1.9, SODIUM, 5.0, 1.0)  # too low for a post under the first walkway
     cw.skyline(far, -30, 95, 30.0, 46.0, 14.0, 26.0, (0.26, 0.27, 0.34), 15, uv_scale=0.4, tex_pool=("tex_city_tenement", "tex_city_industrial"))
     cw.skyline(far, -60, 130, 66.0, 96.0, 26.0, 48.0, (0.24, 0.26, 0.36), 16, uv_scale=0.24)
     return b, far
@@ -728,9 +725,11 @@ def build_exchange(layout):
         while x < x1 - 1.5:
             props.switch_rack(b, x + 1.3, 3.9, z, seed=int(x * 3), tall=2.4)
             x += 2.7
-    for k in range(9):  # every line in the ward comes in through the ceiling
-        bar(b, 24.0 + k * 0.5, top, 20.0 + k * 1.8, 8.2 + (k % 3) * 0.4, 4.2, 0.07, (C["steel_dk"], (0.4, 0.2, 0.18))[k % 2], "tex_metal")
-    props.line_map(b, 45.0, 4.5, 4.6)
+    low, high = Z(-156) + 2.4, Z(-262) + 2.4
+    for k, (x, z) in enumerate(((22.1, low), (24.8, low), (27.5, low), (29.3, high), (32.0, high), (34.7, high))):
+        for side in (-0.3, 0.3):  # every line in the ward comes in through the ceiling, down to a rack
+            bar(b, 26.0 + k * 0.7 + side * 0.5, top, x + side, z - 0.1, 4.1, 0.06, (C["steel_dk"], (0.4, 0.2, 0.18))[side > 0], "tex_metal")
+    props.line_map(b, 47.0, 4.5, 4.6)
     for cx in (5.6, 6.5):
         filing_cabinet_3d(b, cx, 3.6)
     tube_lights(b, 1.0, 56.0, top, 1.6)
@@ -820,8 +819,7 @@ def build_school(layout):
             dx = X(d["x"])
             props.door(b, dx, 4.4, 0.0, "door_wood", "ffd89a" if d["id"] == "door_head" else LAMP)
             b.box(dx - 3.4, dx - 3.1, 4.3, 4.65, 0.0, roof_z, (0.38, 0.30, 0.24), "tex_timber")
-    for px in (22.4, 44.8):  # the boards and windows stand clear of the timber posts
-        props.notice_board(b, px, 1.55, 4.46)
+    props.notice_board(b, 22.4, 1.55, 4.46)  # clear of the timber posts, and of the school bell
     for wx in (15.4, 29.4, 36.4):
         window_3d(b, wx, 3.3, 5.4, 4.52, "ffe0a8", 0.85)
     # Corridor exit doorway opening out onto the Scarred Playground (x = 49.4..50.2 m)
@@ -837,9 +835,9 @@ def build_school(layout):
     for sx in (54.0, 61.5, 68.0):
         crack(b, sx, 0.0, -0.68, 2.6, int(sx))
         b.lamp(sx, -1.2, 1.4, EMERALD, 5.5, 0.8)
-    for cx, cy, cz in ((57.5, 6.2, 4.4), (65.5, 6.8, 5.8), (71.0, 5.8, 3.6)):
+    for cx, cy, cz in ((57.5, 6.2, 4.4), (66.5, 6.8, 5.8)):
         chunk(b, cx, cy, cz, 2.8, 1.6, 1.1, seed=int(cx * 3))
-    for lx in (56.0, 63.5, 71.0):
+    for lx in (63.5, 71.0):  # none under the slabs you climb
         lamp_post(b, lx, 0.0, 2.2, EMERALD if int(lx) % 2 else MOON)
 
     # ---- School Roof (x = 0..50.5 m, z = roof_z, open sky & circuit breaker) ----
@@ -856,7 +854,7 @@ def build_school(layout):
     for vx in (24.0, 35.0, 44.5):
         b.box(vx - 0.7, vx + 0.7, 2.8, 4.2, roof_z, roof_z + 1.1, (0.36, 0.40, 0.44), "tex_balcony_metal")
         b.box(vx - 0.74, vx + 0.74, 2.76, 4.24, roof_z + 1.1, roof_z + 1.18, GRATE, "tex_plat_grate")
-    for lx in (9.0, 21.0, 33.0, 45.0):
+    for lx in (9.0, 20.0, 30.0, 40.0):
         lamp_post(b, lx, roof_z, 2.6, MOON if int(lx) % 2 else SODIUM)
 
     # ---- 5 Separate Interior Rooms (x = 90..196 m, each 16 m wide x 6.5 m tall) ----

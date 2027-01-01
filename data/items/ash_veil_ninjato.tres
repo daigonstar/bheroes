@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"ash_veil_ninjato"
-display_name = "Ash-Veil Ninjato"
+display_name = "Broken Skull Ninjato"
 description = "The clan made one for every child who finished training. There is only one left that nobody else has touched."
 hero_id = &"kuro"
 icon_color = Color(0.96, 0.25, 0.37, 1)

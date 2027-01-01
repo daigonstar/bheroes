@@ -127,7 +127,7 @@ func _move_started(move: EnemyMove) -> void:
 			Sfx.play_at(&"van_rev", global_position)
 		&"stomp":
 			for dir in [-1, 1]:
-				Bolt.fire(get_parent(), position + Vector2(dir * 34, 0), Vector2(dir * 220, 0), {
+				Bolt.fire(get_parent(), global_position + Vector2(dir * 34, 0), Vector2(dir * 220, 0), {
 					"ground": true, "size": Vector2(22, 26), "damage": 10, "life": 1.9, "color": LAMP,
 					"knockback": Vector2(140, -200), "launches": true, "source": self, "sfx": &"shock_slam" if dir == 1 else &"",
 				})

@@ -113,6 +113,8 @@ func check_map() -> void:
 	map.selected = map.ward(WorldMap.HOME)
 	check(map.state_of(map.selected) == WorldMap.State.OURS, "a finished ward is ours")
 	map.accept()
+	check(map.entry_open, "a finished ward asks where to start")
+	map.confirm_entry()
 	var level := await wait_for_scene(missions[0].scene) as CinderWardLevel
 	check(level != null, "and can be gone back to")
 	if level == null:

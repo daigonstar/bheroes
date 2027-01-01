@@ -126,11 +126,11 @@
     {"id":"roofs_to_cinder","x":150,"y":0,"ward":"cinder_ward"}
   ],
   "lore": [
-    {"id":"lore_crew_tag","lore_id":"red_circuit_oath","x":800,"y":-140},
+    {"id":"lore_crew_tag","lore_id":"red_circuit_oath","x":815,"y":-140},
     {"id":"lore_crane_log","lore_id":"crane_log","x":4090,"y":-170},
     {"id":"lore_closure","lore_id":"slaughterhouse_notice","x":6560,"y":-40},
-    {"id":"lore_invoice","lore_id":"reflex_invoice","x":7460,"y":94},
-    {"id":"lore_pen_tally","lore_id":"pen_tally","x":8600,"y":200},
-    {"id":"lore_dossier","lore_id":"observer_dossier","x":9300,"y":-620}
+    {"id":"lore_invoice","lore_id":"reflex_invoice","x":7425,"y":94},
+    {"id":"lore_pen_tally","lore_id":"pen_tally","x":8700,"y":200},
+    {"id":"lore_dossier","lore_id":"observer_dossier","x":9340,"y":-620}
   ]
 }

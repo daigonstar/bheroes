@@ -1,42 +1,108 @@
 {
-  "id": "centre_joss",
-  "source": "stand-in (tools/make_centre_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "speed": 50
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+ "id": "centre_joss",
+ "source": "borrowed: ward3_taro in other clothes (tools/make_painted_people.py), until centre_joss has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 80,
+ "cell_h": 96,
+ "anchor_x": 40,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     34,
+     71,
+     23,
+     21
+    ],
+    [
+     34,
+     0,
+     34,
+     71,
+     23,
+     21
+    ],
+    [
+     68,
+     0,
+     34,
+     71,
+     23,
+     21
+    ],
+    [
+     102,
+     0,
+     34,
+     71,
+     23,
+     21
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     71,
+     47,
+     69,
+     17,
+     23
+    ],
+    [
+     47,
+     71,
+     45,
+     70,
+     18,
+     22
+    ],
+    [
+     92,
+     71,
+     34,
+     71,
+     23,
+     21
+    ],
+    [
+     126,
+     71,
+     32,
+     69,
+     24,
+     23
+    ],
+    [
+     158,
+     71,
+     42,
+     71,
+     19,
+     21
+    ],
+    [
+     200,
+     71,
+     34,
+     71,
+     23,
+     21
+    ]
+   ]
   }
+ }
 }

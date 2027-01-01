@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"feather_tsuba"
+display_name = "Feather Guard"
+volt_name = "Light Vambrace"
+description = "Hollowed alloy stripped down to the bare ring. Trades armour for pure footwork."
+kind = 1
+rarity = 0
+source = "Ward-7"
+icon_color = Color(0.42, 0.96, 0.78, 1)
+defense = -1
+speed_mult = 1.1

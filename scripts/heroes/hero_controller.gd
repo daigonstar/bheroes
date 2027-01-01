@@ -76,6 +76,8 @@ const HARD_LANDING_SPEED := 590.0
 const ATTACK_BUFFER := 0.15
 ## A combo carries on if the next press comes this soon after a swing ends.
 const CHAIN_WINDOW := 0.22
+## Slightly wider window when the finished swing opens a pause-combo branch.
+const DELAY_WINDOW := 0.34
 ## An attack that would fall just short steps in this far (px) to connect.
 const STEP_IN := 36.0
 const EMBER_MAX := 100.0
@@ -160,12 +162,16 @@ var _hovering := false
 var _hover_asked := false
 var _regrab_block := 0.0
 var _ledge_point := Vector2.ZERO
+var _climb_start := Vector2.ZERO
+var _climb_end := Vector2.ZERO
+var _climb_duration := 0.35
 var _last_fall_speed := 0.0
 ## Share of the hero's running speed left while something slows them (slow_down()).
 var _drag := 1.0
 var _drag_time := 0.0
 var _action_anim: StringName = &""
 var _debug_rect := Rect2()
+var _lifesteal_pool := 0.0
 var stats := EquipStats.new()
 
 @onready var body_shape: CollisionShape2D = $Body
@@ -212,6 +218,7 @@ func apply_hero(data: HeroData) -> void:
 	_size_hurtbox()
 	hp = Party.get_hp(hero.id) if Party.get_hero(hero.id) else hero.max_hp
 	_follow_time = 0.0
+	_lifesteal_pool = 0.0
 	_hovering = false
 	_hover_left = hero.hover_time
 	_refresh_equipment()
@@ -317,7 +324,7 @@ func _physics_process(delta: float) -> void:
 		State.LEDGE:
 			_state_ledge()
 		State.CLIMB:
-			velocity = Vector2.ZERO
+			_state_climb()
 		State.ACTION:
 			_apply_gravity(delta)
 			velocity.x = move_toward(velocity.x, 0.0, hero.ground_decel * delta)
@@ -351,8 +358,9 @@ func _physics_process(delta: float) -> void:
 			_drag = 1.0
 	if velocity.y > 0.0:
 		_last_fall_speed = velocity.y
-	move_and_slide()
-	var on_floor := is_on_floor()
+	if state != State.CLIMB:
+		move_and_slide()
+	var on_floor := is_on_floor() if state != State.CLIMB else false
 	if state != State.MOVE or not on_floor:  # attacks, jumps and hits stand the hero up
 		_set_crouching(false)
 	if on_floor:
@@ -460,13 +468,13 @@ func _state_move(delta: float) -> void:
 				_counter_time = 0.0
 				_try_attack(hero.counter_move)
 			else:
-				_try_attack(_carry_on(&"next_light", hero.ground_light if on_floor else hero.air_light))
+				_try_attack(_carry_on(&"next_light", &"delay_light", hero.ground_light if on_floor else hero.air_light))
 			return
 		if _wants(&"attack_heavy"):
 			if on_floor and input.is_held(&"move_up") and hero.up_heavy != &"":
 				_try_attack(hero.up_heavy)
 			else:
-				_try_attack(_carry_on(&"next_heavy", hero.ground_heavy if on_floor else hero.air_heavy))
+				_try_attack(_carry_on(&"next_heavy", &"delay_heavy", hero.ground_heavy if on_floor else hero.air_heavy))
 			return
 		if input.just_pressed(&"super") and _start_super():
 			return
@@ -737,10 +745,12 @@ func _try_grab_ledge(axis: float) -> bool:
 	for up in range(0, LEDGE_BELOW + LEDGE_ABOVE + 1):
 		var y := hand_y + LEDGE_BELOW - up
 		if not _solid_at(space, Vector2(probe_x, y)):
-			if _solid_at(space, Vector2(probe_x, y - 10.0)) or _solid_at(space, Vector2(probe_x + facing * 10.0, y - 30.0)):
+			var ledge_y := y + 1.0
+			var wall_x := _find_wall_edge_x(space, probe_x, ledge_y + 1.0)
+			if _solid_at(space, Vector2(wall_x + facing * 2.0, ledge_y - 10.0)) or _solid_at(space, Vector2(wall_x + facing * 10.0, ledge_y - 30.0)):
 				return false
-			_ledge_point = Vector2(probe_x, y + 1.0)
-			global_position.y = _ledge_point.y + hero.get_ledge_reach()
+			_ledge_point = Vector2(wall_x, ledge_y)
+			global_position = Vector2(wall_x - facing * (hero.body_size.x * 0.5), ledge_y + hero.get_ledge_reach())
 			velocity = Vector2.ZERO
 			_air_dash_used = false
 			_air_jumps_used = 0
@@ -751,6 +761,12 @@ func _try_grab_ledge(axis: float) -> bool:
 			Sfx.play(&"ledge_grab")
 			return true
 	return false
+
+
+func _find_wall_edge_x(space: PhysicsDirectSpaceState2D, probe_x: float, y: float) -> float:
+	var q := PhysicsRayQueryParameters2D.create(Vector2(global_position.x, y), Vector2(probe_x, y), LAYER_WORLD, [get_rid()])
+	var hit := space.intersect_ray(q)
+	return hit["position"].x if not hit.is_empty() else probe_x
 
 
 func _solid_at(space: PhysicsDirectSpaceState2D, p: Vector2) -> bool:
@@ -767,8 +783,7 @@ func _state_ledge() -> void:
 			(absf(input.move_axis()) > 0.2 and (1 if input.move_axis() > 0.0 else -1) == facing and _state_time > 0.25):
 		Sfx.play(&"ledge_climb")
 		if has_anim(&"climb_up"):
-			_enter(State.CLIMB)
-			_play(&"climb_up", true)
+			_start_climb()
 		else:
 			_finish_climb()
 	elif input.is_held(&"move_down") or (absf(input.move_axis()) > 0.2 and (1 if input.move_axis() > 0.0 else -1) != facing):
@@ -776,9 +791,30 @@ func _state_ledge() -> void:
 		_enter(State.MOVE)
 
 
+func _start_climb() -> void:
+	_climb_start = global_position
+	_climb_end = Vector2(_ledge_point.x + facing * (hero.body_size.x * 0.5 + 2.0), _ledge_point.y - 1.0)
+	var frames := sprite.sprite_frames.get_frame_count(&"climb_up")
+	var fps := sprite.sprite_frames.get_animation_speed(&"climb_up")
+	_climb_duration = maxf(float(frames) / maxf(fps, 1.0), 0.1)
+	_enter(State.CLIMB)
+	_play(&"climb_up", true)
+
+
+func _state_climb() -> void:
+	velocity = Vector2.ZERO
+	var t := clampf(_state_time / _climb_duration, 0.0, 1.0)
+	# Rise first so feet reach the ledge top by the crouch frame, then glide forward over the corner.
+	var ty := smoothstep(0.0, 0.55, t)
+	var tx := smoothstep(0.20, 0.60, t)
+	global_position = Vector2(lerpf(_climb_start.x, _climb_end.x, tx), lerpf(_climb_start.y, _climb_end.y, ty))
+
+
 func _finish_climb() -> void:
 	global_position = Vector2(_ledge_point.x + facing * (hero.body_size.x * 0.5 + 2.0), _ledge_point.y - 1.0)
 	velocity = Vector2.ZERO
+	_was_on_floor = true
+	_last_fall_speed = 0.0
 	_enter(State.MOVE)
 	_play(&"idle", true)
 
@@ -807,11 +843,14 @@ func _wants(button: StringName) -> bool:
 	return true
 
 
-## The next swing of the combo, if the last one has only just ended. Otherwise
-## the button's first attack.
-func _carry_on(link: StringName, first: StringName) -> StringName:
+## The next swing of the combo, if the last one has only just ended. Takes the
+## pause-combo branch (delay_link) when defined, otherwise the normal link.
+func _carry_on(link: StringName, delay_link: StringName, first: StringName) -> StringName:
 	if _chain_time <= 0.0 or _chain == null or _chain.airborne == is_on_floor():
 		return first
+	var delayed: StringName = _chain.get(delay_link)
+	if delayed != &"" and hero.get_move(delayed):
+		return delayed
 	var next: StringName = _chain.get(link)
 	return next if next != &"" and hero.get_move(next) else first
 
@@ -819,7 +858,8 @@ func _carry_on(link: StringName, first: StringName) -> StringName:
 ## A ground attack is over: back to moving, with the combo still open for a beat.
 func _end_attack() -> void:
 	_chain = current_attack
-	_chain_time = CHAIN_WINDOW
+	var has_delay := _chain != null and (_chain.delay_light != &"" or _chain.delay_heavy != &"")
+	_chain_time = DELAY_WINDOW if has_delay else CHAIN_WINDOW
 	_enter(State.MOVE)
 
 
@@ -936,6 +976,8 @@ func _state_attack(delta: float) -> void:
 		_buffered_attack = move.next_heavy
 
 	var frame := sprite.frame
+	if move.afterimages and frame <= move.active_end + 1 and int(_state_time * 60.0) % 3 == 0:
+		AttackFx.afterimage(get_parent(), sprite, _attack_color())
 	if frame >= move.active_start and frame <= move.active_end:
 		if not _swing_fx_done:
 			_swing_fx_done = true
@@ -952,6 +994,9 @@ func _state_attack(delta: float) -> void:
 				elif move.id != hero.super_move:  # the super has its own sound
 					Sfx.play(&"swing_heavy" if heavy else &"swing_light")
 				AttackFx.swing(get_parent(), Combat.hitbox_rect(move.hitbox, global_position, facing), facing, _attack_color(), heavy)
+			if move.fx_style != &"":
+				_flash = maxf(_flash, 0.45)
+				AttackFx.combo_finisher(get_parent(), move.fx_style, Combat.hitbox_rect(move.hitbox, global_position, facing), global_position, facing, _attack_color())
 		if move.projectile_speed <= 0.0:
 			_do_hits(move)
 	else:
@@ -998,8 +1043,8 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 		var target := box.get_parent()
 		hit.is_super = move.id == hero.super_move
 		hit.backstab = _is_behind(target, hit)
-		hit.crit = crits and not hit.is_super and target is Enemy and randf() < hero.crit_chance
-		var more := PARRY_EDGE[edge] * hero.parry_edge_scale
+		hit.crit = crits and not hit.is_super and target is Enemy and randf() < clampf(hero.crit_chance + stats.crit_bonus, 0.0, 1.0)
+		var more := PARRY_EDGE[edge] * hero.parry_edge_scale + (stats.parry_edge_bonus if edge > 0 else 0.0)
 		if hit.backstab:
 			more += BACKSTAB + move.from_behind
 		var popped_mark := false
@@ -1024,7 +1069,7 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 		if box.receive(hit):
 			hit_landed.emit(box.get_parent(), hit)
 			if move.id != hero.super_move:
-				_set_ember(ember + EMBER_PER_HIT)
+				_set_ember(ember + EMBER_PER_HIT * stats.ember_gain_mult)
 			if move.airborne and not is_on_floor() and hero.air_hit_lift > 0.0 and not move.until_landing:
 				velocity.y = minf(velocity.y, -hero.air_hit_lift)
 			if hero.air_jump_on_dive_hit and not _air_jump_refunded and _air_jumps_used > 0 \
@@ -1047,9 +1092,12 @@ func projectile_hits(move: AttackData, rect: Rect2, exclude: Array, direction: i
 			if popped_static:
 				GameFeel.spark(get_parent(), at, Color(0.22, 0.86, 1.0), 18)
 			if stats.lifesteal > 0.0:
-				var heal := maxi(1, roundi(hit.damage * stats.lifesteal))
-				hp = mini(hp + heal, Party.max_hp_of(hero.id))
-				Party.set_hp(hero.id, hp)
+				_lifesteal_pool += hit.damage * stats.lifesteal
+				var heal := int(_lifesteal_pool)
+				if heal > 0:
+					_lifesteal_pool -= float(heal)
+					hp = mini(hp + heal, Party.max_hp_of(hero.id))
+					Party.set_hp(hero.id, hp)
 
 
 ## Whether this hit comes from behind its target: the hero stands at its back and
@@ -1152,7 +1200,7 @@ func _damage_from(hit: HitInfo) -> int:
 ## A hit from the front while guarding: a parry if guard went up just before
 ## it (stagger the attacker, open the counter window), otherwise a block.
 func _guard_hit(hit: HitInfo) -> bool:
-	if _state_time <= hero.parry_window and has_anim(&"parry"):
+	if _state_time <= hero.parry_window + stats.parry_window_bonus and has_anim(&"parry"):
 		_play(&"parry", true)
 		Sfx.play(&"parry")
 		_counter_time = COUNTER_WINDOW
@@ -1160,7 +1208,7 @@ func _guard_hit(hit: HitInfo) -> bool:
 		_edge_time = PARRY_EDGE_TIME
 		parried.emit()
 		_invulnerable = 0.25
-		_set_ember(ember + EMBER_PER_PARRY)
+		_set_ember(ember + EMBER_PER_PARRY * stats.ember_gain_mult)
 		GameFeel.hitstop(0.12)
 		GameFeel.shake(1.5)
 		AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 14, -36), Color(1, 0.95, 0.7), 30.0)
@@ -1175,8 +1223,8 @@ func _guard_hit(hit: HitInfo) -> bool:
 	_play(&"block_hit", true)
 	Sfx.play(&"guard_block")
 	velocity.x = hit.knockback.x * 0.35
-	if hit.bite > 0.0:  # a boss's blow comes through the guard a little, but never kills
-		hp = maxi(hp - maxi(1, ceili(hit.damage * CHIP * hero.guard_chip_mult)), 1)
+	if hit.bite > 0.0 and stats.guard_chip_mult > 0.0:  # a boss's blow comes through the guard a little, but never kills
+		hp = maxi(hp - maxi(1, ceili(hit.damage * CHIP * hero.guard_chip_mult * stats.guard_chip_mult)), 1)
 		Party.set_hp(hero.id, hp)
 	AttackFx.guard_impact(get_parent(), global_position + Vector2(facing * 12, -34), Color(0.7, 0.85, 1.0), float(hit.damage))
 	GameFeel.hitstop(0.04)
@@ -1212,6 +1260,7 @@ func respawn(at: Vector2) -> void:
 	if hero:
 		hp = Party.get_hp(hero.id)
 	_invulnerable = 1.0
+	_lifesteal_pool = 0.0
 	_enter(State.MOVE)
 	_play(&"idle", true)
 
@@ -1225,6 +1274,7 @@ func _enter(new_state: State) -> void:
 		current_attack = null
 		_hover_attack = false
 		_debug_rect = Rect2()
+		sprite.speed_scale = 1.0
 
 
 func _play(anim: StringName, restart := false) -> void:
@@ -1232,7 +1282,12 @@ func _play(anim: StringName, restart := false) -> void:
 		return
 	# The run is drawn to match run_speed. Stepping faster or slower with the
 	# hero (speeding up, a half-tilted stick, a speed bonus) stops the feet sliding.
-	sprite.speed_scale = clampf(absf(velocity.x) / hero.run_speed, 0.5, 1.6) if anim == &"run" else 1.0
+	if anim == &"run":
+		sprite.speed_scale = clampf(absf(velocity.x) / hero.run_speed, 0.5, 1.6)
+	elif state == State.ATTACK and current_attack:
+		sprite.speed_scale = current_attack.speed_scale
+	else:
+		sprite.speed_scale = 1.0
 	if restart or sprite.animation != anim:
 		sprite.play(anim)
 		if restart:

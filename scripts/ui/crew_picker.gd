@@ -124,8 +124,9 @@ func card(i: int) -> Rect2:
 ## A line about a side mission waiting for one of the two, or "".
 func quest_line() -> String:
 	for id in heroes:
-		if Party.hero_quest(id, mission.id):
-			return "Something here is waiting for %s." % Party.get_hero(id).display_name
+		var q := Party.known_hero_quest(id, mission.id)
+		if q:
+			return q.picker_hint if q.picker_hint != "" else "Something here is waiting for %s." % Party.get_hero(id).display_name
 	return ""
 
 

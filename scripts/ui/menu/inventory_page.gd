@@ -66,7 +66,7 @@ func _entries(of_tab: Tab) -> Array[Dictionary]:
 			for id in Party.keepsakes:
 				var c := Party.get_collectable(id)
 				if c and c.kind == CollectableData.Kind.MEMORY:
-					out.append({"id": id, "name": c.title, "body": c.body, "color": c.color, "count": 1, "note": ""})
+					out.append({"id": id, "name": c.title, "body": c.body, "color": c.color, "count": 1, "note": "", "fallback": MenuPage.collectable_icon_id(c)})
 		_:
 			var gear := Party.owned.map(Party.get_item)
 			gear.sort_custom(func(a: EquipmentData, b: EquipmentData) -> bool:
@@ -178,7 +178,8 @@ func _draw_entry_icon(entry: Dictionary, rect: Rect2) -> void:
 	if entry.has("item"):
 		item_icon(entry.item, rect)
 	else:
-		icon(entry.id, rect, entry.color, "keepsake" if tab == Tab.KEY_ITEMS else "")
+		var fallback: String = entry.get("fallback", "keepsake" if tab == Tab.KEY_ITEMS else "")
+		icon(entry.id, rect, entry.color, fallback)
 
 
 func _draw_cell(i: int, at: Vector2) -> void:

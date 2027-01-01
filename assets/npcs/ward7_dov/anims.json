@@ -1,0 +1,53 @@
+{
+ "id": "ward7_dov",
+ "source": "borrowed: old_regular in other clothes (tools/make_painted_people.py), until ward7_dov has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "scale": 1.06,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     44,
+     63,
+     38,
+     30
+    ],
+    [
+     44,
+     0,
+     44,
+     63,
+     38,
+     30
+    ],
+    [
+     88,
+     0,
+     44,
+     63,
+     38,
+     30
+    ],
+    [
+     132,
+     0,
+     44,
+     62,
+     38,
+     31
+    ]
+   ]
+  }
+ }
+}

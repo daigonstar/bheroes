@@ -285,9 +285,8 @@ for Ward-7. The boss itself is a `BossBody`, an `Enemy` with a stagger bar and a
   `ps1_neon.gdshader`: vertex snapping, per-pixel lighting) and turns empties
   named `lamp_RRGGBB_<range>_<energy>_<n>` into lights. See its top comment
   for the material naming rules.
-- `scripts/world/street_2d.gd` adds the 2D foreground (cables, clutter) from
-  the tile set, and a 2D light next to every 3D lamp so sprites pick up the
-  same colours.
+- `scripts/world/street_2d.gd` adds a 2D light next to every 3D lamp so sprites pick up
+  the same colours. Scenery all stands behind the play plane, in the 3D set.
 
 ## UI
 

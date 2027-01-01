@@ -171,8 +171,9 @@ flip = true
 
 [node name="Aiko" parent="People" instance=ExtResource("hollow")]
 position = Vector2(1760, 0)
+sprite_sheet = "res://assets/npcs/cinder_neighbour/anims.json"
+drained = true
 line = "—has anybody seen my other—"
-anim = &"idle_b"
 
 [node name="Benno" parent="People" instance=ExtResource("hollow")]
 position = Vector2(1880, 0)
@@ -186,8 +187,9 @@ anim = &"idle_c"
 
 [node name="Fourth" parent="People" instance=ExtResource("hollow")]
 position = Vector2(2240, 0)
+sprite_sheet = "res://assets/npcs/centre_nozomi/anims.json"
+drained = true
 line = "—ready or not, here I—"
-anim = &"idle_b"
 
 [node name="Stage" type="Node2D" parent="."]
 
@@ -339,6 +341,7 @@ script = ExtResource("giver")
 quest_id = &"ward7_four_names"
 offer = PackedStringArray("MINA: Shh. Please. They startle if you run.", "MINA: I was the cook here. Then the trucks changed, and somebody had to stay and mind the heaters. Didn't they, my loves?", "MINA: Four of them have names. The bands got thrown about when the soldiers came. If I had the bands, I could call them properly.")
 remind = PackedStringArray("MINA: Four bands. White plastic. Somebody wrote on them by hand, very neat. Tiptoe, please.")
+held = PackedStringArray("MINA: Aiko. Benno. Tariq. Little Suze. ...Aiko moved. Did you see? She moved.", "RENJI: The relay's still got hold of her.", "MINA: Then go and put it out, love. I'll keep the milk warm.")
 finish = PackedStringArray("MINA: Aiko. Benno. Tariq. Little Suze. Good evening, all of you. There we are.", "WOMAN: ...Aiko. That's me. Who's got my shoes?", "MINA: I have, love. I've got everybody's shoes.")
 after = PackedStringArray("MINA: One's woken up. So I'm warming the milk for three more. Shh.")
 hollow = NodePath("../../../People/Aiko")

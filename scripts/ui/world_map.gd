@@ -26,6 +26,7 @@ const AMBER := Color(1, 0.78, 0.45)
 const PAPER := Color(0.93, 0.9, 0.98)
 const DIM := Color(0.6, 0.56, 0.7)
 const INFO := Rect2(16, 276, 608, 70)
+const ENTRY := Rect2(180, 108, 280, 132)
 const PICTURE := Vector2(96, 54)
 ## The bunker is under this ward.
 const HOME: StringName = &"cinder_ward"
@@ -33,6 +34,8 @@ const HOME: StringName = &"cinder_ward"
 const MARKER_LIFT := 0.35
 
 var is_open := false
+var entry_open := false
+var start_halfway := false
 var wards: Array[WardData] = []
 var selected: WardData
 var picker := CrewPicker.new()
@@ -46,6 +49,8 @@ var _notice := ""
 var _time := 0.0
 var _wait := 0.0
 var _art := {}
+var _entry_heroes: Array[StringName] = []
+var _entry_from_picker := false
 
 
 func _ready() -> void:
@@ -53,7 +58,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	add_child(picker)
-	picker.picked.connect(func(heroes: Array[StringName]) -> void: ward_chosen.emit(selected, heroes))
+	picker.picked.connect(_on_crew_picked)
 	picker.cancelled.connect(func() -> void: _wait = 0.1)  # or the same press would close the map
 	for file in ResourceLoader.list_directory(WARDS_DIR):
 		var w := load(WARDS_DIR.path_join(file)) as WardData
@@ -71,6 +76,8 @@ func open() -> void:
 		_paint(w)
 	selected = _first_choice()
 	_notice = ""
+	entry_open = false
+	start_halfway = false
 	_wait = 0.15
 	is_open = true
 	visible = true
@@ -95,6 +102,7 @@ func close() -> void:
 ## Gone at once, for when the hub is leaving for a stage.
 func hide_now() -> void:
 	picker.close()
+	entry_open = false
 	is_open = false
 	visible = false
 	if _view:
@@ -136,6 +144,9 @@ func _process(delta: float) -> void:
 	queue_redraw()
 	if _wait > 0.0 or picker.is_open:
 		return
+	if entry_open:
+		_process_entry()
+		return
 	if Input.is_action_just_pressed(&"ui_cancel"):
 		close()
 	elif Input.is_action_just_pressed(&"ui_accept"):
@@ -159,8 +170,51 @@ func accept() -> void:
 	var mission := mission_of(selected)
 	if CrewPicker.needed(mission):
 		picker.open(mission, selected.title)
+	elif state_of(selected) == State.OURS:
+		_open_entry(Party.pair_for(mission.id), false)
 	else:
+		start_halfway = false
 		ward_chosen.emit(selected, Party.pair_for(mission.id))
+
+
+func _on_crew_picked(heroes: Array[StringName]) -> void:
+	if state_of(selected) == State.OURS:
+		_open_entry(heroes, true)
+	else:
+		start_halfway = false
+		ward_chosen.emit(selected, heroes)
+
+
+func _open_entry(heroes: Array[StringName], from_picker: bool) -> void:
+	_entry_heroes = heroes.duplicate()
+	_entry_from_picker = from_picker
+	start_halfway = false
+	entry_open = true
+	_wait = 0.1
+	Sfx.play(&"menu_open")
+
+
+func _process_entry() -> void:
+	if Input.is_action_just_pressed(&"ui_cancel"):
+		entry_open = false
+		_wait = 0.1
+		Sfx.play(&"ui_back")
+		if _entry_from_picker:
+			picker.open(mission_of(selected), selected.title)
+	elif Input.is_action_just_pressed(&"ui_accept"):
+		confirm_entry()
+	elif Input.is_action_just_pressed(&"ui_up") or Input.is_action_just_pressed(&"ui_down") \
+			or Input.is_action_just_pressed(&"move_up") or Input.is_action_just_pressed(&"move_down"):
+		start_halfway = not start_halfway
+		Sfx.play(&"ui_move")
+
+
+func confirm_entry() -> void:
+	if not entry_open:
+		return
+	entry_open = false
+	Sfx.play(&"ui_accept")
+	ward_chosen.emit(selected, _entry_heroes.duplicate())
 
 
 ## Goes to the closest ward in that direction, as seen on screen.
@@ -254,6 +308,8 @@ func _draw() -> void:
 	if Settings.all_wards_open:
 		_say(Vector2(19, 54), "Testing: every ward is open", AMBER)
 	_draw_info()
+	if entry_open:
+		_draw_entry()
 
 
 func _draw_links() -> void:
@@ -281,6 +337,14 @@ func _draw_marker(w: WardData) -> void:
 			r += absf(sin(_time * 3.0)) * 1.5
 		draw_colored_polygon(_diamond(at, r + 2.0), Color(0.03, 0.02, 0.06))
 		draw_colored_polygon(_diamond(at, r), c.lightened(0.25) if state != State.DARK else Color(0.45, 0.48, 0.7))
+	if state == State.OURS:
+		var hq := Party.ward_hero_quest(w.mission)
+		if hq:
+			var hero := Party.get_hero(hq.hero)
+			var accent := hero.accent if hero else AMBER
+			var pulse := 2.4 + absf(sin(_time * 2.5)) * 0.8
+			draw_circle(at + Vector2(9, -7), pulse + 1.0, Color(0.03, 0.02, 0.06, 0.9))
+			draw_circle(at + Vector2(9, -7), pulse, accent.lightened(0.2))
 	if picked:
 		var cursor := _piece("cursor")
 		var reach := 11.0 + sin(_time * 5.0)
@@ -331,8 +395,16 @@ func _draw_info() -> void:
 		HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
 	var m := mission_of(selected)
 	if m and state != State.DARK:
-		_say(Vector2(x, top + 31), m.title, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
-		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 43), m.briefing, HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
+		var hq := Party.ward_hero_quest(selected.mission) if state == State.OURS else null
+		var subtitle := m.title
+		var body := m.briefing
+		if hq:
+			var hero := Party.get_hero(hq.hero)
+			subtitle = "%s  ·  %s" % [m.title, hero.display_name if hero else String(hq.hero)]
+			if hq.map_note != "":
+				body = hq.map_note
+		_say(Vector2(x, top + 31), Party.with_names(subtitle), AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
+		draw_multiline_string(get_theme_default_font(), Vector2(x, top + 43), Party.with_names(body), HORIZONTAL_ALIGNMENT_LEFT, text_w, 8, 2, PAPER)
 	else:
 		_say(Vector2(x, top + 33), "The line is dead. Take more relays to reach it.", DIM, 8, null, HORIZONTAL_ALIGNMENT_LEFT, text_w)
 	var go: String = ["", "A / ENTER go   ", "A / ENTER go back   "][state]
@@ -340,6 +412,34 @@ func _draw_info() -> void:
 	var hint_w := get_theme_default_font().get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	_say(Vector2(x, top + 64), _notice, AMBER, 8, null, HORIZONTAL_ALIGNMENT_LEFT, maxf(text_w - hint_w - 10.0, 40.0))
 	_say(Vector2(INFO.position.x, top + 64), hint, DIM, 8, null, HORIZONTAL_ALIGNMENT_RIGHT, INFO.size.x - 12)
+
+
+func _draw_entry() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.015, 0.04, 0.72))
+	if not UiKit.nine(self, "ui_menu", "menu_frame", ENTRY.grow(6), 16):
+		draw_rect(ENTRY, Color(0.045, 0.035, 0.075, 0.97))
+		draw_rect(ENTRY, Color(0.36, 0.27, 0.3), false, 1.0)
+		draw_rect(Rect2(ENTRY.position, Vector2(ENTRY.size.x, 2)), AMBER)
+	var x := ENTRY.position.x + 14.0
+	var w := ENTRY.size.x - 28.0
+	_say(Vector2(x, ENTRY.position.y + 24), "WHERE TO START?", AMBER, 16, DISPLAY_FONT)
+	_say(Vector2(x, ENTRY.position.y + 38), selected.title if selected else "", DIM, 8)
+	var m := mission_of(selected) if selected else null
+	var mid_note := m.midpoint_name if m and m.midpoint_name != "" else "Midpoint checkpoint"
+	var options := [
+		["At the start", "From the beginning of the ward"],
+		["Halfway in", mid_note],
+	]
+	for i in options.size():
+		var chosen := (i == 1) == start_halfway
+		var row := Rect2(x - 4.0, ENTRY.position.y + 48.0 + i * 30.0, w + 8.0, 26.0)
+		if not UiKit.nine(self, "ui_menu", "row_highlight" if chosen else "row_idle", row, 3):
+			draw_rect(row, Color(AMBER, 0.22 if chosen else 0.06))
+			draw_rect(Rect2(row.position, Vector2(2, row.size.y)), Color(AMBER, 1.0 if chosen else 0.3))
+		_say(Vector2(x + 4.0, row.position.y + 11.0), options[i][0], AMBER if chosen else PAPER, 8)
+		_say(Vector2(x + 4.0, row.position.y + 21.0), options[i][1], PAPER if chosen else DIM, 8)
+	_say(Vector2(ENTRY.position.x, ENTRY.end.y - 10.0), "UP/DOWN choose   A/ENTER go   B/ESC back", DIM, 8, null,
+		HORIZONTAL_ALIGNMENT_CENTER, ENTRY.size.x)
 
 
 func _diamond(at: Vector2, r: float) -> PackedVector2Array:

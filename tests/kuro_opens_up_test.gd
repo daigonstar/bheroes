@@ -122,7 +122,7 @@ func _bunker() -> void:
 		var by_sofa: Node3D = hub.get_node("Props/KuroMatByTheSofa").sprite
 		check((mat != null and mat.visible) != done and (by_sofa != null and by_sofa.visible) == done, "the mat is %s" % ("by the sofa" if done else "still by the wall"))
 		var kuro: Node2D = hub.get_node("People/Kuro")
-		check((kuro.position.x < 1400.0) == done, "...and so is Kuro (%.0f)" % kuro.position.x)
+		check((kuro.position.x < 1500.0) == done and is_equal_approx(kuro.position.y, -192.0), "...and so is Kuro (%.0f, %.0f)" % [kuro.position.x, kuro.position.y])
 		check((hub.get_node("Scenes/KuroSitsDown") as HubScene).due() == done, "Kuro comes to sit with them: %s" % done)
 		var said := "\n".join((hub.get_node("Stations/Kuro") as HubStation).words())
 		check(said.contains("Your sister") == done and not said.contains("thirty_two"), "...and tells Renji about it: %s" % done)

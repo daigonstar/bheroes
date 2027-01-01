@@ -26,6 +26,11 @@ uniform bool steady = false;
 // on top, always. Without it they take turns, pixel by pixel. Only in steady shots.
 uniform float layer = 0.0;
 
+// How bright a tint may be before it is held back.
+uniform float tint_limit = 2.2;
+// How bright this surface's tint is, for the light limit below.
+varying float tint;
+
 // The texture at uv (in texture pixels). Up close both ways look the same:
 // hard, square pixels. Steady also blends pixels that are too small to see one
 // by one (that needs "Mipmaps > Generate" on the texture's Import tab), so
@@ -42,6 +47,7 @@ vec4 read_texture(vec2 uv) {
 }
 
 void vertex() {
+	tint = max(COLOR.r, max(COLOR.g, COLOR.b)) * (use_texture ? texture_gain : albedo_gain);
 	vec4 seen = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	if (steady) {
 		seen.xyz *= 1.0 - layer * 0.00002;  // a hair closer, in the same spot on the screen
@@ -63,5 +69,23 @@ void fragment() {
 	} else {
 		ALBEDO = COLOR.rgb * albedo_gain;
 	}
+	// The brightest tints (steel ledge tops) would be white under any light.
+	float calm = tint > tint_limit ? tint_limit + (tint - tint_limit) * 0.15 : tint;
+	ALBEDO *= calm / max(tint, 0.001);
 	ROUGHNESS = 1.0;
+}
+
+// The most light a surface can take, all lamps together. A lamp right above a
+// ledge would otherwise burn its painted top to plain white.
+uniform float light_limit = 1.1;
+
+void light() {
+	DIFFUSE_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI;
+	float most = max(DIFFUSE_LIGHT.r, max(DIFFUSE_LIGHT.g, DIFFUSE_LIGHT.b));
+	// Gentle up to the limit, never past it.
+	float limit = light_limit / clamp(tint, 1.0, tint_limit);
+	float knee = limit * 0.6;
+	if (most > knee) {
+		DIFFUSE_LIGHT *= (knee + (limit - knee) * (1.0 - exp(-(most - knee) / (limit - knee)))) / most;
+	}
 }

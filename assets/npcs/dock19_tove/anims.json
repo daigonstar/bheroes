@@ -1,0 +1,53 @@
+{
+ "id": "dock19_tove",
+ "source": "borrowed: centre_crowd_06 in other clothes (tools/make_painted_people.py), until dock19_tove has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "scale": 1.04,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     23,
+     76,
+     49,
+     17
+    ],
+    [
+     23,
+     0,
+     30,
+     75,
+     47,
+     18
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     76,
+     31,
+     77,
+     47,
+     16
+    ]
+   ]
+  }
+ }
+}

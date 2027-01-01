@@ -7,10 +7,10 @@ extends Node
 ## hub). Things that exist in data/ are never copied in, so an update can change
 ## an item or a quest and old saves pick up the change.
 ##
-## The game saves by itself at checkpoints, when something is found, when a
-## quest moves on and on the way out. Any script can ask for one: Saves.request().
-## With no slot picked (a stage run on its own with F6, or a test), nothing is
-## ever written.
+## The game saves by itself when a boss fight starts, when a stage ends, and on
+## the way out, plus manual saves at the bunker terminal. Any script can ask for
+## one: Saves.request(). With no slot picked (a stage run on its own with F6, or
+## a test), nothing is ever written.
 
 signal saved
 signal failed
@@ -56,12 +56,6 @@ func _ready() -> void:
 	add_child(layer)
 	_light = SaveLight.new()
 	layer.add_child(_light)
-	Party.marked.connect(request.unbind(1))
-	Party.item_received.connect(request.unbind(1))
-	Party.lore_discovered.connect(request.unbind(1))
-	Party.quest_started.connect(request.unbind(1))
-	Party.quest_finished.connect(request.unbind(1))
-	Party.mission_finished.connect(request.unbind(1))
 
 
 func _process(delta: float) -> void:
@@ -157,12 +151,15 @@ func arrive(ward: StringName, door: String) -> void:
 
 ## Going to a stage from the bunker or from the stage before it. A ward that's
 ## been cleared opens to walk around in, with its boss still beaten; one that
-## hasn't starts from the beginning.
-func visit(scene: String) -> void:
+## hasn't starts from the beginning. `halfway` drops the party at the ward's
+## midpoint checkpoint on a returning visit.
+func visit(scene: String, halfway := false) -> void:
 	_arrival = {}
 	for m in MissionData.all():
 		if m.scene == scene and Party.cleared_missions.has(m.id):
 			arrive(m.id, "")
+			if halfway:
+				_arrival["halfway"] = true
 
 
 ## A stage asks this once when it starts: where in here to put the hero. Empty

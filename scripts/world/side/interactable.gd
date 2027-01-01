@@ -101,19 +101,25 @@ func _draw() -> void:
 		draw_rect(Rect2(-size.x * 0.5, -size.y, size.x, size.y), Color(accent, 0.7), false, 1.0)
 		StageDraw.label(self, Vector2(-size.x * 0.5, -size.y - 26), String(name), accent)
 	if (_hero and usable() and not StoryScene.showing) or Engine.is_editor_hint():
-		draw_prompt(self, prompt, prompt_y(), accent)
+		draw_prompt(self, prompt if Engine.is_editor_hint() else Party.with_names(prompt), prompt_y(), accent)
 
 
-## The "press Up" box, centred over the node.
+## The "press Up" box, centred over the node, with a custom action icon.
 static func draw_prompt(on: CanvasItem, text: String, y: float, color: Color) -> void:
 	var font := ThemeDB.fallback_font
-	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 32.0
+	var icon := InteractIcons.get_icon(InteractIcons.interactable_icon(text))
+	var icon_w := 14.0 if icon else 0.0
+	var w := icon_w + font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 32.0
 	var left := roundf(-w * 0.5)
 	on.draw_rect(Rect2(left, y - 12.0, w, 17.0), Color(0.04, 0.04, 0.08, 0.9))
 	on.draw_rect(Rect2(left, y - 12.0, w, 17.0), Color(color, 0.75), false, 1.0)
-	on.draw_rect(Rect2(left + 3.0, y - 10.0, 16.0, 12.0), Color(0.9, 0.85, 0.82))
+	var x := left + 3.0
+	if icon:
+		on.draw_texture_rect(icon, Rect2(x, y - 10.0, 12.0, 12.0), false)
+		x += icon_w
+	on.draw_rect(Rect2(x, y - 10.0, 16.0, 12.0), Color(0.9, 0.85, 0.82))
 	# An up arrow: the action is Up (W, the up arrow, the stick or the d-pad).
-	var tip := Vector2(left + 11.0, y - 8.0)
+	var tip := Vector2(x + 8.0, y - 8.0)
 	on.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(4, 5), tip + Vector2(-4, 5)]), Color(0.04, 0.03, 0.07))
 	on.draw_rect(Rect2(tip + Vector2(-1, 5), Vector2(2, 3)), Color(0.04, 0.03, 0.07))
-	on.draw_string(font, Vector2(left + 24.0, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.93, 0.7))
+	on.draw_string(font, Vector2(x + 21.0, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.93, 0.7))

@@ -111,7 +111,7 @@ script = ExtResource("area")
 title = "DEAD AIR"
 subtitle = "Behind the big screen"
 size = Vector2(800, 380)
-ambient = Color(0.66, 0.74, 0.78, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_dead_air"
 
@@ -121,7 +121,7 @@ script = ExtResource("area")
 title = "FLAT 40-01"
 subtitle = "Kurogane House, city address"
 size = Vector2(800, 380)
-ambient = Color(0.8, 0.72, 0.74, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_gardens"
 
@@ -131,7 +131,7 @@ script = ExtResource("area")
 title = "THE WATCHING ROOM"
 subtitle = "No name on the door"
 size = Vector2(800, 380)
-ambient = Color(0.62, 0.62, 0.84, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_ward_zero"
 

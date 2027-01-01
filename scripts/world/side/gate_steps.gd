@@ -128,7 +128,6 @@ func _wake_nao() -> void:
 	Music.stop(2.0)
 	await _scene.play(_level.hero)
 	Party.finish_quest(QUEST)
-	Saves.request()
 	Music.play(_area.music, 3.0)
 
 
@@ -210,7 +209,6 @@ func _leave_soup() -> void:
 	StoryCaption.say(get_tree(), StoryCaption.for_crew([
 		"SAKURA: It's Subaru's. It's the one with the egg. I'm just going to put it here, and then I'm going to go.",
 	]))
-	Saves.request()
 
 
 func _take_bowl() -> void:
@@ -218,7 +216,6 @@ func _take_bowl() -> void:
 	StoryCaption.say(get_tree(), StoryCaption.for_crew([
 		"SAKURA: It's empty. ...It's been washed. In the rain, I think.",
 	]))
-	Saves.request()
 
 
 # ------------------------------------------------------------------ drawing
