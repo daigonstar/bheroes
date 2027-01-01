@@ -239,7 +239,7 @@ func _useful(lesson: Lesson) -> bool:
 		Lesson.When.QUIET:
 			return not StoryCaption.fighting(get_tree())
 		Lesson.When.SHOT_COMING:
-			return _shot_coming()
+			return _shot_coming(lesson.teaches == "crouch")
 		Lesson.When.SWING_COMING:
 			return foe != null and gap < CLOSE and foe.state == Enemy.State.WINDUP
 		Lesson.When.SHIELD_UP:
@@ -257,13 +257,27 @@ func _useful(lesson: Lesson) -> bool:
 	return true
 
 
-## A bolt that gets here in under half a second.
-func _shot_coming() -> bool:
+## A bolt that gets here in under half a second. over: only one that a crouch
+## really gets under, so the prompt never promises what isn't true.
+func _shot_coming(over := false) -> bool:
 	for bolt: Bolt in get_tree().get_nodes_in_group(Bolt.GROUP):
 		var gap := hero.global_position + Vector2(0, -30) - bolt.global_position
 		if absf(gap.y) < 50.0 and gap.x * bolt.velocity.x > 0.0 and absf(gap.x) < absf(bolt.velocity.x) * 0.45:
+			if over and not _goes_over(bolt):
+				continue
 			return true
 	return false
+
+
+## Does this bolt pass above a crouching hero, all the way across?
+func _goes_over(bolt: Bolt) -> bool:
+	var half := hero.hero.body_size.x / 2.0 + 3.0 + bolt.size.x / 2.0
+	var top := hero.global_position.y - hero.hero.crouch_height - bolt.size.y / 2.0
+	for side: float in [-half, half]:
+		var time := (hero.global_position.x + side - bolt.global_position.x) / bolt.velocity.x
+		if bolt.global_position.y + bolt.velocity.y * time > top:
+			return false
+	return true
 
 
 # ------------------------------------------------------------------ the prompt
