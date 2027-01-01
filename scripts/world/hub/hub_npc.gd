@@ -150,6 +150,9 @@ var _errand := 0
 var _heading := 1.0
 var _anchor := Vector2.ZERO
 var _cell := Vector2.ZERO
+## Rows borrowed from their fighting sheet, which has bigger cells.
+var _other: SpriteSheet
+var _other_rows: Array[StringName] = []
 
 
 func _ready() -> void:
@@ -429,8 +432,11 @@ func _on_screen(p: Vector2) -> bool:
 
 func _face(left: bool) -> void:
 	sprite.flip_h = left
-	var x := _cell.x - _anchor.x if left else _anchor.x
-	sprite.offset = Vector2(-x, _anchor.y - _cell.y)
+	var ours := not _other_rows.has(sprite.animation)
+	var anchor := _anchor if ours else _other.anchor
+	var cell := _cell if ours else Vector2(_other.cell_size)
+	var x := cell.x - anchor.x if left else anchor.x
+	sprite.offset = Vector2(-x, anchor.y - cell.y)
 
 
 ## Called by the hub with its Set3D node.
@@ -458,7 +464,11 @@ func build(set_3d: Node3D) -> void:
 			var extra: Array[StringName] = [&"run", travel_anim]
 			for step in routine:
 				extra.append(StringName(step.get_slice(" ", 0)))
-			sheet.fill_from(SpriteSheet.load_sheet(stand_in), extra)
+			_other = SpriteSheet.load_sheet(stand_in)
+			for row in extra:
+				if not sheet.frames.has_animation(row):
+					_other_rows.append(row)
+			sheet.fill_from(_other, extra, false)
 		anchor = sheet.anchor
 		cell = Vector2(sheet.cell_size)
 	else:
@@ -477,6 +487,7 @@ func build(set_3d: Node3D) -> void:
 	if _strolls():
 		set_process(true)
 	sprite.animation_finished.connect(_on_finished)
+	sprite.animation_changed.connect(func() -> void: _face(sprite.flip_h))
 	_carry_on()
 	_refresh()
 

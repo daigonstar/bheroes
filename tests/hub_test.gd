@@ -950,10 +950,12 @@ func _story() -> void:
 	var climber: HubNpc = hub.get_node("People/Kuro")
 	var climber_home := climber.home
 	climber.walk_speed = 240.0
-	climber._step = climber.routine.find("go downstairs 2204 right")
+	climber._step = climber.routine.find("go downstairs 2264 left")
 	climber._carry_on()
 	await until(func() -> bool: return not climber._going)
-	check(climber.position == Vector2(2204, 0) and climber.sprite.animation == &"light1", "Kuro takes the stairs down to the training post")
+	check(climber.position == Vector2(2264, 0) and climber.sprite.animation == &"light1", "Kuro takes the stairs down to the training post")
+	var fighting := SpriteSheet.load_sheet("res://assets/heroes/kuro/anims.json")
+	check(is_equal_approx(climber.sprite.offset.y, fighting.anchor.y - fighting.cell_size.y), "...with both feet on the floor")
 	await frames(1)
 	check(station("Kuro").global_position.distance_to(climber.global_position) < 2.0, "...and can be talked to there")
 	climber._step = climber.routine.find("home")
