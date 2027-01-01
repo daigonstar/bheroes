@@ -50,7 +50,7 @@ launchers and respawns a few seconds after it's beaten.
 
 ## Equipment
 
-Three items are hidden in the test room: **Stormfang**, a lightning katana for Renji, on the high ledge; the **Kindred Ring**, dropped by the trooper the first time you beat it; and the **Ward Coat** on top of the far pillar. Cinder Ward adds **Gale Edge** (a wind-vented katana for Sakura), **Runner's Visor** (head gear), **Surge Coil** (accessory) and the Escort Sergeant's **Aegis Shard**. Open the pause menu to equip them. Stormfang adds 4 attack, turns hit sparks blue and recolours Renji's blade and slash glow; Gale Edge boosts Sakura's attack and speed and tints her blade jade; the ring heals 10% of the damage you deal; the coat and visor add defence and max HP.
+Three items are hidden in the test room: **Stormfang**, a lightning katana for Renji, on the high ledge; the **Kindred Ring**, dropped by the trooper the first time you beat it; and the **Ward Coat** on top of the far pillar. Cinder Ward adds **Gale Edge** (a wind-vented katana for Sakura), **Runner's Visor** (head gear), **Surge Coil** (accessory) and the Escort Sergeant's **Aegis Shard**. Open the pause menu to equip them. Stormfang adds 4 attack, turns hit sparks blue and recolours Renji's blade and slash glow; Gale Edge boosts Sakura's attack and speed and tints her blade jade; the ring heals 2% of the damage you deal; the coat and visor add defence and max HP.
 
 ![The gear page of the pause menu](images/prototype-6_equip_menu.png)
 

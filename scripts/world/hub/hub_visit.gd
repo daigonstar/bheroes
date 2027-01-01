@@ -17,6 +17,10 @@ static var forced := -1
 ## How often they're there after that: 0.35 is about one visit in three.
 @export_range(0.0, 1.0) var chance := 0.35
 @export var talks: HubTalks
+## A running joke: one new one each visit, in the order written, the next time you
+## talk after the visit's own talk. Tick Keep News on every one. It's left out on
+## visits whose talk is Quiet.
+@export var running_joke: HubTalks
 @export_group("The visitor")
 @export var guest: NodePath
 @export var guest_station: NodePath
@@ -30,7 +34,7 @@ static var forced := -1
 ## What the friend and the visitor do in turn at the bar. Not when the friend's
 ## talk is Quiet: then they just sit.
 @export var friend_routine: PackedStringArray = ["sit", "chat Ignis", "polish", "sit", "chat Ignis", "laugh"]
-@export var guest_routine: PackedStringArray = ["sit"]
+@export var guest_routine: PackedStringArray = ["sit", "sit", "laugh_sit"]
 
 var on := false
 var _friend_was := {}
@@ -44,14 +48,18 @@ func decide() -> void:
 	if not on:
 		return
 	var who := get_node(friend) as HubNpc
-	_friend_was = {"at": who.position.x, "depth": who.depth, "lift": who.lift, "flip": who.flip, "strolls": who.strolls, "routine": who.routine, "stays_put": who.stays_put}
-	_sit({"at": seat.x, "depth": seat.y, "lift": seat.z, "flip": seat_flip, "strolls": 0.0,
+	_friend_was = {"at": who.home, "depth": who.depth, "lift": who.lift, "flip": who.flip, "routine": who.routine, "stays_put": who.stays_put}
+	_sit({"at": Vector2(seat.x, 0), "depth": seat.y, "lift": seat.z, "flip": seat_flip,
 		"routine": who.routine if who.quiet else friend_routine, "stays_put": true})
 	(get_node(guest) as HubNpc).routine = guest_routine
 	var now := HubTalks.new()
 	var topic := _topic()
 	if topic:
 		now.talks = [topic]
+	if running_joke and not (topic and topic.quiet):
+		var joke := running_joke.personal_news(get_node(guest_station).name)
+		if joke:
+			now.talks.push_front(joke)
 	(get_node(guest_station) as HubStation).talks = now
 
 
@@ -71,6 +79,7 @@ func _topic() -> HubTalk:
 		# What has just happened comes up first; otherwise in the order written.
 		var latest: StringName = fresh.back().after
 		return fresh.filter(func(t: HubTalk) -> bool: return t.after == latest).front()
+	known = known.filter(func(t: HubTalk) -> bool: return not t.quiet)
 	return known.pick_random() if not known.is_empty() else null
 
 
@@ -96,8 +105,8 @@ func _sit(how: Dictionary) -> void:
 	who.depth = how["depth"]
 	who.lift = how["lift"]
 	who.flip = how["flip"]
-	who.strolls = how["strolls"]
 	who.stays_put = how["stays_put"]
 	who.new_routine(how["routine"])
-	who.place(how["at"])
-	(get_node(friend_station) as Node2D).position.x = how["at"]
+	var at: Vector2 = how["at"]
+	who.place(at.x, at.y)
+	(get_node(friend_station) as Node2D).position = at

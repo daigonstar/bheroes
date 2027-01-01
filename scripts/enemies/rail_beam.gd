@@ -27,12 +27,12 @@ static func end_point(node: Node2D, from: Vector2, dir: Vector2, length: float) 
 
 static func fire(parent: Node, from: Vector2, dir: Vector2, length: float, source: Node2D, damage := 14, tint := Color(1.0, 0.35, 0.3), p_bite := 0.0, p_unblockable := false) -> RailBeam:
 	var beam := RailBeam.new()
-	beam.position = from
 	beam.color = tint
 	beam.bite = p_bite
 	beam.unblockable = p_unblockable
 	beam.z_index = 16
 	parent.add_child(beam)
+	beam.global_position = from
 	beam.to = end_point(beam, from, dir, length) - from
 	Sfx.play_at(&"turret_fire", from)
 	AttackFx.muzzle(parent, from, tint, dir)

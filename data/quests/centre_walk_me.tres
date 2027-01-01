@@ -20,7 +20,7 @@ needs = Array[StringName]([&"centre_chiyo_called"])
 
 [sub_resource type="Resource" id="step_4"]
 script = ExtResource("2")
-text = "Find Chiyo inside the clinic, in Recovery"
+text = "Find Chiyo in Recovery (down in Ward Zero, past the clinic roofs)"
 needs = Array[StringName]([&"centre_chiyo_gone"])
 
 [resource]

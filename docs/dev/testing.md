@@ -34,6 +34,7 @@ play out with a window; the results are printed in the Output panel.
 |---|---|---|
 | `smoke_test` | test room | walk, jump, short hop, both combos and an air attack on the dummy, taking a hit, beating the trooper, picking up and equipping gear (damage and lifesteal), XP sharing, level-ups and the cap, switching heroes |
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
+| `combos_test` | test room | for all four heroes: mixed light/heavy branches (`L-H`, `L-L-H`, `L-L-L-H`, `H-L-*`), pause/delay combos (`L-L-pause-L`), air `L-H` dive cancels, and sprite frame validity. Add `--fixed-fps 60` |
 | `combat_feel_test` | test room | for every hero: jumps are quick but as high and far as the levels need, and swings link into jumps, running and the next hit. Hits freeze and shudder, thrown enemies splat on walls and bowl others over. Add `--fixed-fps 60` |
 | `staging_test` | every ward | in every cutscene, nobody stands inside or walks through a crate or a wall, everyone who walks has a floor, and no item lies at anybody's feet. Add `--fixed-fps 60` |
 | `crouch_test` | test room | for every hero: down crouches and lets go again, a stick held down while running doesn't, trooper shots, zealot pulses and chest-high beams pass over but aimed shots and beams along the floor don't, attacks and jumps from a crouch. Add `--fixed-fps 60` |
@@ -58,6 +59,7 @@ play out with a window; the results are printed in the Output panel.
 | `ward_map_test` | every ward and the bunker | the map on Select and the minimap: every place is on it, none overlap, it only shows what's been seen, and a save brings it back. Add `--fixed-fps 60` |
 | `playthrough_test` | title screen, Cinder Ward, the bunker | where the big systems meet: a new game, the opening, Sakura joining halfway through the first boss, the menus afterwards, the relay, the bunker, a second visit, and a save from before Sakura had to join. Add `--fixed-fps 60`. Without `--headless`, `-- out_dir` saves a picture of each step |
 | `story_order_test` | the bunker and two wards | wards open one by one in story order and stay open: on the map, in old saves and after an update adds a chapter. Also going back to a finished ward, the way home, and the testing option. Add `--fixed-fps 60` |
+| `return_visit_test` | the bunker and two wards | returning visits to cleared wards: Start / Halfway picker on the city map, midpoint spawning and skipped story beats, and safe, seedable enemy position randomisation. Add `--fixed-fps 60` |
 | `ward7_test` | Ward-7 | the layout and 3D set, every jump to the relay including the moving platforms, the Flame Dash hut, falls, lasers, searchlights, and mission clear |
 | `ward7_fights_test` | Ward-7 | the samurai's stance, the rail-lancer's aimed shot, and the whole relay captain fight with Kuro and Volt, including starting over |
 | `city_centre_test` | City Centre | every jump and lift in the street, on the roofs and in the ten side areas, and that every line of talk fits its caption. Add `--fixed-fps 60` to run it faster |
@@ -73,7 +75,10 @@ play out with a window; the results are printed in the Output panel.
 | `title_screen_test` | title screen | intro skip, controller start, menu navigation, options, New Game loads Cinder Ward |
 | `save_test` | every stage and the bunker | everything the party has comes back, continuing at checkpoints and in side areas, damaged, newer and older saves, the slot screen, and that a new variable in `party.gd` isn't forgotten |
 | `tutorial_test` | Cinder Ward | the film at the start and how it's skipped, every lesson in Noodle Street, the row of controls filling up, and the Hints option. Add `--fixed-fps 60` |
+| `bunker_tutorial_test` | the bunker hub | every bunker tutorial lesson shows at its station, clears once performed, hides while panels/map/cutscenes are open, respects Tutorial hints, and every interactable action and pickup category resolves to a custom icon. Add `--fixed-fps 60` |
 | `story_test` | every stage | every line of dialogue fits its box, stage directions make sense, nobody talks before joining, and both mid-fight arrivals play and can be skipped |
+| `dialogue_editor_test` | catalog & temp copies | the Dialogue Editor plugin scans every dialogue source (scenes, hub talks, quests, scripts), filters and checks caption-box fit, and saves `.tscn` and `.tres` edits cleanly |
+| `creator_studio_test` | catalog & temp copies | Creator Studio lists/creates/duplicates/validates quests, lore, collectables, items, consumables and heroes, maps audio tracks/SFX, round-trips Play Tester overrides into `Party`, generates side-area scenes, and builds Stage Palette nodes |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track, and the music comes back after dying in the quiet stretch before a boss |
 | `hub_test` | the bunker hub | every room can be walked to, the climb to the hidden crawlspace, the hidden room, the drinks machine, everything that can be read, the shop, resting, who's at home, no hero switching, Lantern, the city map, picking who goes |
@@ -160,3 +165,14 @@ godot --path . --rendering-driver opengl3 --script res://tools/godot/capture_tit
 ```
 
 The numbers are hero positions (x,y in game pixels) to take a shot from.
+
+To look over a whole ward, photograph every screen of it, side areas included, with its
+people, enemies and pickups standing where they start:
+
+```bash
+godot --path . --fixed-fps 60 --script res://tools/godot/capture_ward.gd -- ward7 /tmp/ward
+```
+
+`tools/godot/audit_placement.gd` measures instead of drawing. It lists things in thin air,
+inside something solid or on top of each other, and ledges too low to walk under. Drones and
+presses are in the list too, so look at the place before you move anything.

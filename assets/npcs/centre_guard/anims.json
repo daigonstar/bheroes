@@ -1,42 +1,173 @@
 {
-  "id": "centre_guard",
-  "source": "stand-in (tools/make_centre_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "speed": 50
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+ "id": "centre_guard",
+ "source": "borrowed: trooper in other clothes (tools/make_painted_people.py), until centre_guard has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 88,
+ "anchor_x": 60,
+ "anchor_y": 84,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     40,
+     66,
+     40,
+     19
+    ],
+    [
+     40,
+     0,
+     40,
+     66,
+     40,
+     19
+    ],
+    [
+     80,
+     0,
+     40,
+     66,
+     40,
+     19
+    ],
+    [
+     120,
+     0,
+     40,
+     66,
+     40,
+     19
+    ],
+    [
+     160,
+     0,
+     40,
+     66,
+     40,
+     19
+    ],
+    [
+     200,
+     0,
+     40,
+     66,
+     40,
+     19
+    ]
+   ]
+  },
+  "walk": {
+   "row": 1,
+   "frames": 12,
+   "fps": 18.4,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     66,
+     44,
+     68,
+     38,
+     17
+    ],
+    [
+     44,
+     66,
+     44,
+     69,
+     38,
+     16
+    ],
+    [
+     88,
+     66,
+     40,
+     69,
+     40,
+     16
+    ],
+    [
+     128,
+     66,
+     38,
+     69,
+     41,
+     16
+    ],
+    [
+     166,
+     66,
+     36,
+     69,
+     42,
+     16
+    ],
+    [
+     202,
+     66,
+     40,
+     69,
+     40,
+     16
+    ],
+    [
+     242,
+     66,
+     36,
+     68,
+     42,
+     17
+    ],
+    [
+     278,
+     66,
+     36,
+     69,
+     42,
+     16
+    ],
+    [
+     314,
+     66,
+     38,
+     69,
+     41,
+     16
+    ],
+    [
+     352,
+     66,
+     40,
+     69,
+     40,
+     16
+    ],
+    [
+     392,
+     66,
+     42,
+     69,
+     39,
+     16
+    ],
+    [
+     434,
+     66,
+     44,
+     69,
+     38,
+     16
+    ]
+   ],
+   "speed": 55
   }
+ }
 }

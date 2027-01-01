@@ -1,0 +1,130 @@
+{
+ "ash_veil_ninjato": {
+  "w": 24,
+  "h": 24
+ },
+ "valkyrie_gauntlet": {
+  "w": 24,
+  "h": 24
+ },
+ "broth_apron": {
+  "w": 24,
+  "h": 24
+ },
+ "evidence_coat": {
+  "w": 24,
+  "h": 24
+ },
+ "harbour_grease_coat": {
+  "w": 24,
+  "h": 24
+ },
+ "cinder_headband": {
+  "w": 24,
+  "h": 24
+ },
+ "practice_mask": {
+  "w": 24,
+  "h": 24
+ },
+ "welders_mask": {
+  "w": 24,
+  "h": 24
+ },
+ "borrowed_reflex": {
+  "w": 24,
+  "h": 24
+ },
+ "cold_core": {
+  "w": 24,
+  "h": 24
+ },
+ "customs_gloves": {
+  "w": 24,
+  "h": 24
+ },
+ "eddas_brush": {
+  "w": 24,
+  "h": 24
+ },
+ "green_lamp": {
+  "w": 24,
+  "h": 24
+ },
+ "hand_drill": {
+  "w": 24,
+  "h": 24
+ },
+ "lot_forty": {
+  "w": 24,
+  "h": 24
+ },
+ "metro_gaiters": {
+  "w": 24,
+  "h": 24
+ },
+ "naos_clip": {
+  "w": 24,
+  "h": 24
+ },
+ "suzus_bell": {
+  "w": 24,
+  "h": 24
+ },
+ "wing_pin": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_memory": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_echo_shard": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_capsule_toy": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_station_stamp": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_meridian_ticket": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_dojo_tag": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_paper_charm": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_postcard": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_docker_tally": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_return_ticket": {
+  "w": 24,
+  "h": 24
+ },
+ "collect_glass_reed": {
+  "w": 24,
+  "h": 24
+ },
+ "lore_terminal": {
+  "w": 24,
+  "h": 24
+ },
+ "lore_terminal_read": {
+  "w": 24,
+  "h": 24
+ }
+}

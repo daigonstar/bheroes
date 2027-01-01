@@ -76,6 +76,9 @@ hero can open. Every ward has some: see [hero-secrets.md](hero-secrets.md).
    Id**. Write what they say in **Offer**, **Remind**, **Finish** and
    **After**, one line each as `NAME: words`. For a Hollow who wakes up, point
    **Hollow** at their node.
+   **A Hollow only wakes once their ward's relay is down.** Make the last step need the ward's id,
+   e.g. `cinder_ward`, and write in **Held** what happens when everything else is done: they nearly
+   wake, and slip back. `tests/story_test` checks that both are there.
    Two extras for longer stories: **Also Done** names another quest, and if
    that one is finished too, the lines in **Finish Extra** are added. **Finish
    Only** is for a quest that starts in one place and ends in another: that

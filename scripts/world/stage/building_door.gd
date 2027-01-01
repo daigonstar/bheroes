@@ -142,7 +142,8 @@ func _draw() -> void:
 		draw_rect(Rect2(-w * 0.5, -h, w, h), Color(accent.r, accent.g, accent.b, 0.55), false, 1.5)
 	if _hero_inside or Engine.is_editor_hint():
 		var font := ThemeDB.fallback_font
-		var label := "BOLTED FROM THE OTHER SIDE" if bolted() else locked_label if locked() else self.label
+		var bolted_text := locked_label if locked_label != "LOCKED" else "BOLTED FROM THE OTHER SIDE"
+		var label := bolted_text if bolted() else locked_label if locked() else self.label
 		var text_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		var box_w: float = 20.0 + text_width + 14.0
 		var prompt_y := -78.0

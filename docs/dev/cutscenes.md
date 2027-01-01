@@ -1,12 +1,27 @@
 # Dialogue and cutscenes
 
-Three nodes do nearly all the talking, and all are edited in the Inspector:
+## Cutscene Director (no scripting needed)
+
+Open the **Cutscenes** tab at the top of the Godot editor (next to `2D`, `3D`, `Script`) to browse and visually edit every cutscene in the game — `StoryScene`, `HubScene`, `ChiyoMeeting`, `StoryFilm` / `FilmShot`, `MemoryScene` and boss fight cutscenes — without touching GDScript or typing raw `@` commands:
+
+- **Left — All Cutscenes:** Filter and click any cutscene across the project to open its scene and select it automatically.
+- **Centre — Cue List:** Add, reorder, duplicate or delete dialogue lines, animations, walks, music, sound effects, camera moves, fades and story flags, with **Ctrl+Z / Ctrl+Y** undo/redo and inline warnings (such as lines that are too long or actors not yet cast).
+- **Right — Cue / Film Shot / Scene Settings:** Edit every field using dropdowns populated from the project's real character sheets, `anims.json` animations, `assets/music/` tracks (with live audio preview), `Sfx.EVENTS` sounds and `StoryCaption` speakers.
+
+Everything saves directly into the scene's existing properties, so the runtime and `story_test` work unchanged.
+
+---
+
+Three nodes do nearly all the talking, and all are edited in the Cutscene Director or Inspector:
 
 | Node | What it does |
 |---|---|
 | `StoryBeat` | People talk while you keep playing. For banter. |
 | `StoryScene` | The game stops and a cutscene plays, with film bars and actors. For big moments. |
 | `StoryFilm` | Shots of other places, in 3D or painted, inside a cutscene. The start of a new game uses one. |
+
+There is also [an app for all of this](story-editor.md), where you drag people about on the stage.
+This page explains what it writes.
 
 Before writing a line, read [how everyone talks](../story/voices.md).
 
@@ -173,3 +188,12 @@ shot's **Place** at the real set. Prompts for painting them instead:
 Faces are cut from each character's sprite sheet. For a drawn one, save it as
 `assets/ui/portraits_talk/<name>.png` (square, 100x100 or larger, lower case, such as
 `renji.png`) and it's used instead. No code to change.
+
+## Editing every line in one place
+
+The **Dialogue** tab in the Godot editor (`addons/dialogue_editor/`) lists every
+line of dialogue across scenes, hub talks (`data/hub/*.tres`), quest arrival
+lines (`data/quests/*.tres`), and hardcoded script calls (`scripts/`). Use it to
+search by text or speaker, filter for lines that exceed the caption box, edit
+`.tscn` and `.tres` lines inline (Save or `Ctrl+S`), or jump straight to the
+underlying scene, resource, or script.

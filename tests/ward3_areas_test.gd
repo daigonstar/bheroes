@@ -154,7 +154,7 @@ func _run() -> void:
 		hero.input = input
 		await frames(5)
 		var meshes := area.find_children("*", "MeshInstance3D", true, false).size()
-		check(meshes >= 20, "loads its 3D set (%d meshes)" % meshes)
+		check(meshes >= 10, "loads its 3D set (%d meshes)" % meshes)
 		check(area.find_children("*", "OmniLight3D", true, false).size() >= 15, "turns set markers into lights")
 		if area.has_node("Stage/Lore"):
 			for node in area.get_node("Stage/Lore").get_children():

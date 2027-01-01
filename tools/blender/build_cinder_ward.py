@@ -1135,7 +1135,7 @@ def dress_street(b):
     ref_props.vending(b, 42.6, -0.3, col=QUIET)
     ref_props.power_box(b, 103.0, 0.0, col=QUIET)
     ref_props.plank_barrier(b, 110.6, 0.1, col=QUIET)
-    for x in (4.25, 24.8, 61.5, 91.5):
+    for x in (4.25, 24.8, 61.5, 89.6):
         street_lamp3d(b, x)
     for x in (34.4, 39.6, 75.0, 107.0):  # their light alone, so the hero stays readable
         b.lamp(x + 0.55, -0.75, 2.8, "ffb95e", 7.0, 1.0)  # not the street lamp colour: that draws a cone
@@ -1574,8 +1574,7 @@ def detailed_solid(b, s, zx0, zx1):
             if "stash_roof" in s["id"]:
                 strip(b, "hazard_edge", x0, x1, z0, z0 + 0.35, y_front - 0.02)
     elif k == "interior":
-        # Interior rooms are dressed on the 2D plane by Platform2D; keep only a clean dark 3D shell behind y=0.8
-        b.box(x0, x1, 0.85, 1.8, z0, z1, C["black"], "lit", grime=0)
+        pass  # the rooms have a set of their own: build_cinder_rooms.py
     elif k == "transformer":
         transformer3d(b, x0, x1, z0, z1)
     elif k == "crate":
@@ -2066,7 +2065,7 @@ def dress_tunnel3d(b):
         (249.5, "door_orange_tall"), (255.0, "graffiti_a"), (261.0, "door_hazard_tall"), (269.5, "graffiti_b"),
         (274.0, "warn_wall"), (290.5, "graffiti_c"), (296.0, "leak_wall"),
         (304.5, "door_orange_tall"), (309.0, "graffiti_a"), (319.5, "door_hazard_tall"), (324.0, "warn_wall"),
-        (331.0, "door_grey_tall"), (338.5, "leak_wall"),
+        (335.6, "door_grey_tall"), (338.5, "leak_wall"),
     ):
         card_at(b, piece, x, -3.75 if x > 284.0 else -3.15, TW - 0.07, scale=depth_scale(TW))
 
@@ -2087,7 +2086,7 @@ def dress_tunnel3d(b):
 
     for idx, x_rub in enumerate(range(248, 341, 22)):
         ref_props.rubble_heap(b, float(x_rub), TW - 1.6, -3.75, (2.4, 1.7, 2.9, 2.0)[idx % 4], idx, QUIET)
-    for x_red in (298.0, 326.0, 336.0):
+    for x_red in (298.0, 326.0, 332.6):
         card_at(b, "red_lamps", x_red, 0.2, TW - 0.3, scale=depth_scale(TW), mode="glow")
         b.lamp(x_red, 2.6, 0.2, "ff3b3b", 6.0, 1.0)
     b.ao_ground = None
@@ -2096,11 +2095,12 @@ def dress_tunnel3d(b):
 def dress_shaft3d(b):
     """Station exit stairwell climbing from tunnel floor (-3.75 m) up to street (0 m)."""
     x0, x1 = SHAFT_X
+    b.box(x1, x1 + 16.0, -1.5, 3.0, -12.0, -2.0, C["concrete"], "tex_slab")  # the earth under the street, seen from the steps
     b.box(x0, x1, TW, TW + 1.0, -3.75, 4.8, C["concrete"], "tex_tunnel_tiles")
     strip(b, "pipe_run", x0, x1, -1.6, -0.2, TW - 0.12, scale=depth_scale(TW))
     for lx, lz, piece, col_hex in (
         (345.5, -0.6, "fluoro_warm", "ff9a3c"),
-        (350.0, 1.8, "fluoro", "3ff0ff"),
+        (350.0, 1.1, "fluoro", "3ff0ff"),
     ):
         card_at(b, piece, lx, lz, TW - 0.3, scale=depth_scale(TW), mode="glow")
         b.lamp(lx, 1.8, lz, col_hex, 7.5, 1.0)
@@ -2139,7 +2139,7 @@ def dress_residential3d(b):
     )
     for bx0, bx1, h, col, tex, lit in specs:
         tenement(b, bx0, bx1, h, col, tex, y=2.4, lit=lit)
-    for lx in (355.5, 361.0, 378.6, 385.0, 405.5, 421.5):
+    for lx in (355.5, 361.0, 376.4, 385.0, 405.5, 421.5):
         street_lamp3d(b, lx)
     # a shop under each awning, so it hangs over something
     for hx0, hx1, seed in ((353.6, 363.0, 1), (368.6, 381.4, 2), (383.6, 391.4, 3), (397.6, 411.4, 4), (413.6, 415.8, 5), (420.6, 425.4, 6)):
@@ -2156,7 +2156,7 @@ def dress_residential3d(b):
     for zz in (2.8, 5.6, 8.4, 11.2, 14.0):
         b.box(429.4, 440.0, 1.35, 1.6, zz - 0.14, zz + 0.14, C["steel"], "tex_metal")
         card_at(b, "xbrace", 434.8, zz - 2.4, 1.3, scale=depth_scale(1.3), col=(0.68, 0.70, 0.78))
-    strip(b, "ladder_long", 431.1, 432.2, 0.4, 13.8, 1.3, scale=depth_scale(1.3))
+    strip(b, "ladder_long", 429.9, 431.0, 0.4, 13.8, 1.3, scale=depth_scale(1.3))
     for lx, lz, hexcol_ in (
         (432.0, 1.8, "ffc46b"),
         (437.2, 4.6, "3ff0ff"),

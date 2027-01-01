@@ -43,6 +43,11 @@ const JUKEBOX_TRACKS: Array[Dictionary] = [
 @export_file("*.json") var layout_path := "res://levels/hub_safehouse/layout.json"
 @export_file("*.py") var blender_script := "res://tools/blender/build_hub.py"
 @export var px_per_metre := 40.0
+## Waypoints for the internal switchback stairwell connecting ground floor (Operations)
+## and 1st floor (Living Quarters), so NPCs can transition smoothly between floors.
+@export var stairs_bottom := Vector2(1120.0, 0.0)
+@export var stairs_mid := Vector2(960.0, -96.0)
+@export var stairs_top := Vector2(1120.0, -192.0)
 
 var layout: Dictionary
 ## The station the hero can use right now, or null.
@@ -60,7 +65,6 @@ var _speaker: HubNpc
 var seat: HubStation
 ## Renji while he's sitting: in among the furniture, like everybody else.
 var sitter: HubNpc
-var _made_room := 0.0
 ## A bowl bought from Subaru, to be eaten at the bar.
 var _hungry := false
 ## At home the player is always Renji. This is who was leading outside.
@@ -72,6 +76,7 @@ var _blocks: Array[SolidBlock] = []
 @onready var camera_3d: Camera3D = $Set3D/Camera3D
 @onready var panel: HubPanel = $UI/HubPanel
 @onready var world_map: WorldMap = $UI/WorldMap
+@onready var weapon_bench: WeaponBench = $UI/WeaponBench
 @onready var equip_menu: Control = $UI/EquipMenu
 @onready var zone_title: Label = $UI/ZoneTitle
 @onready var zone_sub: Label = $UI/ZoneSub
@@ -85,9 +90,8 @@ func _ready() -> void:
 	Party.lead_with(&"renji")
 	add_to_group(Saves.PLACE_GROUP)
 	Saves.take_place(Saves.HUB)
-	Saves.request()
 	layout = StageLayout.collect(self, px_per_metre)
-	_zones = layout.get("zones", [])
+	_zones = _collect_zones()
 	for block in $Level.get_children():
 		if block is SolidBlock:
 			block.visible = false
@@ -113,7 +117,10 @@ func _ready() -> void:
 	panel.page_turned.connect(_on_page_turned)
 	panel.closed.connect(_on_panel_closed)
 	world_map.closed.connect(_on_panel_closed)
+	weapon_bench.closed.connect(_on_panel_closed)
 	world_map.ward_chosen.connect(_on_ward_chosen)
+	if equip_menu.has_signal(&"opened"):
+		equip_menu.opened.connect(_learn.bind("hub_crew"))
 	zone_title.modulate.a = 0.0
 	zone_sub.modulate.a = 0.0
 	_update_zone()
@@ -149,7 +156,7 @@ func _process(delta: float) -> void:
 	_find_station()
 	if seat and not _busy and not get_tree().paused and _wants_up():
 		stand_up()
-	if station and not panel.is_open and Input.is_action_just_pressed(&"move_up"):
+	if station and not panel.is_open and not weapon_bench.is_open and Input.is_action_just_pressed(&"move_up"):
 		use(station)
 	elif Input.is_action_just_pressed(&"map") and not _busy and not get_tree().paused:
 		open_map()  # the same button as the ward map in a stage
@@ -165,7 +172,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Nothing else is going on: no talk box, map, cutscene or way out.
 func is_free() -> bool:
-	return not _busy and not panel.is_open and not world_map.is_open and not in_scene()
+	return not _busy and not panel.is_open and not world_map.is_open and not weapon_bench.is_open and not in_scene()
 
 
 ## A cutscene is on.
@@ -173,13 +180,31 @@ func in_scene() -> bool:
 	return $Scenes.get_children().any(func(s: HubScene) -> bool: return s.playing)
 
 
+## Waypoint path from `from` to `to`, routing through the stairwell whenever
+## the two points are on different floors.
+func route_between(from: Vector2, to: Vector2) -> Array[Vector2]:
+	if is_equal_approx(from.y, to.y):
+		return [to]
+	var way: Array[Vector2] = [stairs_bottom, stairs_mid, stairs_top]
+	# Part of the way up already? Then only what's left of the stairs.
+	if to.y < from.y:
+		way = way.filter(func(p: Vector2) -> bool: return p.y < from.y or is_equal_approx(from.y, stairs_bottom.y))
+	else:
+		way = way.filter(func(p: Vector2) -> bool: return p.y > from.y or is_equal_approx(from.y, stairs_top.y))
+		way.reverse()
+	way.append(to)
+	return way
+
+
 ## The nearest station the hero is standing in, if they're free to use it.
 func _find_station() -> void:
 	var best: HubStation = null
-	if hero.state == HeroController.State.MOVE and hero.is_on_floor() and is_free():
+	var stairwell := get_node_or_null(^"Stairwell") as HubStairwell
+	var on_stairs := stairwell != null and stairwell.climbing
+	if not on_stairs and hero.state == HeroController.State.MOVE and hero.is_on_floor() and is_free():
 		for s: HubStation in $Stations.get_children():
 			if s != seat and s.usable() and (s.overlaps_body(hero) or _beside(s)) and (best == null or \
-					absf(s.global_position.x - hero.global_position.x) < absf(best.global_position.x - hero.global_position.x)):
+					s.global_position.distance_squared_to(hero.global_position) < best.global_position.distance_squared_to(hero.global_position)):
 				best = s
 	station = best
 	for s: HubStation in $Stations.get_children():
@@ -188,12 +213,13 @@ func _find_station() -> void:
 
 ## Sitting down, he can talk to whoever is on the next seat.
 func _beside(s: HubStation) -> bool:
-	return seat != null and s.speaker != ^"" and absf(s.global_position.x - seat.global_position.x) < 50.0
+	return seat != null and s.speaker != ^"" and s.global_position.distance_to(seat.global_position) < 50.0
 
 
 # ------------------------------------------------------------------ stations
 
 func use(s: HubStation) -> void:
+	_learn("hub_talk")
 	hero.velocity.x = 0.0
 	_speaker = s.get_node_or_null(s.speaker) as HubNpc
 	if _speaker:
@@ -231,6 +257,8 @@ func use(s: HubStation) -> void:
 			open_board()
 		HubStation.Action.COURIER:
 			open_courier(s)
+		HubStation.Action.BENCH:
+			open_bench()
 
 
 ## Renji reaches for the thing he's using, or turns to look at it.
@@ -285,15 +313,12 @@ func sit_down(s: HubStation) -> void:
 	sitter.depth = s.seat_depth
 	sitter.lift = s.seat_lift
 	sitter.flip = s.seat_faces_left
-	sitter.anim = &"eat" if _hungry else &"sit"
-	sitter.position.x = to
+	sitter.anim = &"eat" if _hungry else &"listen_sit"
+	sitter.routine = [] if _hungry else s.seat_routine
+	sitter.position = Vector2(to, s.global_position.y)
 	add_child(sitter)
 	sitter.build($Set3D)
 	hero.visible = false
-	var friend := s.get_node_or_null(s.makes_room) as HubNpc
-	if friend:
-		_made_room = friend.home_x
-		friend.scoot(s.makes_room_at)
 	_hungry = false
 	_busy = false
 
@@ -301,9 +326,6 @@ func sit_down(s: HubStation) -> void:
 func stand_up() -> void:
 	if seat == null:
 		return
-	var friend := seat.get_node_or_null(seat.makes_room) as HubNpc
-	if friend:
-		friend.scoot(_made_room)
 	sitter.sprite.queue_free()
 	sitter.queue_free()
 	sitter = null
@@ -323,6 +345,7 @@ func save_place() -> Dictionary:
 
 ## The terminal. The game saves by itself; this is for peace of mind.
 func save_game() -> void:
+	_learn("hub_save")
 	_open_panel()
 	if Saves.slot == 0:
 		panel.talk(["No slot is open, so nothing was saved. Start from the title screen to play with saving."], Callable(), "Terminal")
@@ -353,8 +376,16 @@ func _talk_at(s: HubStation) -> void:
 
 
 func _read(entry: LoreData) -> void:
+	_learn("hub_lore")
 	Party.discover_lore(entry.id)
 	panel.talk(HubPanel.split_pages(entry.body), Callable(), entry.title)
+
+
+## Records a bunker tutorial lesson if Stage/Lessons is present and active.
+func _learn(what: String) -> void:
+	var guide := get_node_or_null(^"Stage/Lessons") as LessonGuide
+	if guide:
+		guide.learn(what)
 
 
 ## The pause menu would open on the same Esc / Start press that closes the
@@ -370,8 +401,9 @@ func _on_panel_closed() -> void:
 		_speaker = null
 	if _hungry and seat:
 		_hungry = false
+		sitter.new_routine([])
 		sitter.anim = &"eat"
-	elif _hungry:
+	elif _hungry and ($Stations/BarStool as HubStation).usable():
 		sit_down($Stations/BarStool as HubStation)
 
 
@@ -384,6 +416,7 @@ func _say_then(lines: PackedStringArray, then: Callable) -> void:
 
 
 func open_shop() -> void:
+	_learn("hub_shop")
 	_open_panel()
 	panel.pick("Noodles and sundries", _shop_rows, true, ["ITEMS", "NOODLES", "GEAR"])
 
@@ -429,7 +462,6 @@ func buy_meal(id: StringName) -> void:
 		Sfx.play(&"heal")
 		_hungry = true
 		panel.notice("Hot bowl served. %d credits left." % Party.credits)
-		Saves.request()
 
 
 func buy_equipment(id: StringName) -> void:
@@ -437,10 +469,10 @@ func buy_equipment(id: StringName) -> void:
 		($People/Subaru as HubNpc).act(&"serve")
 		Sfx.play(&"pickup")
 		panel.notice("Packed into your kit. %d credits left." % Party.credits)
-		Saves.request()
 
 
 func open_jukebox() -> void:
+	_learn("hub_jukebox")
 	_open_panel()
 	panel.pick("Jukebox", _jukebox_rows, false)
 
@@ -468,6 +500,7 @@ func play_jukebox(id: StringName, title: String) -> void:
 # ------------------------------------------------------------------ courier board
 
 func open_board() -> void:
+	_learn("hub_board")
 	_open_panel()
 	panel.pick("Courier board", _board_rows, false, ["CONTRACTS", "READY TO TURN IN"])
 
@@ -511,7 +544,6 @@ func _inspect_contract(q: QuestData) -> void:
 		func() -> void:
 			Party.start_quest(q.id)
 			Sfx.play(&"pickup")
-			Saves.request()
 			open_board()
 			panel.notice("Pinned '%s'. Report to the Courier when done." % q.title),
 		open_board)
@@ -522,6 +554,7 @@ func open_courier(s: HubStation) -> void:
 	if ready.is_empty():
 		_talk_at(s)
 		return
+	_learn("hub_board")
 	_open_panel()
 	panel.pick("Courier — Turn in quests", func() -> Array[Dictionary]:
 		var out: Array[Dictionary] = []
@@ -547,7 +580,6 @@ func _confirm_turn_in(q: QuestData, on_back: Callable) -> void:
 		func() -> void:
 			if Party.finish_quest(q.id):
 				Sfx.play(&"pickup")
-				Saves.request()
 				var payout := q.reward_text()
 				panel.talk(["Courier: Right, so — '%s' is stamped, logged, and squared away! Here's your cut: %s." % [q.title, payout]],
 					Callable(), "Courier")
@@ -560,24 +592,33 @@ func buy(id: StringName) -> void:
 	if Party.buy(id):
 		($People/Subaru as HubNpc).act(&"serve")
 		panel.notice("Sold. %d credits left." % Party.credits)
-		Saves.request()
 
 
 func open_map() -> void:
+	_learn("hub_map")
 	panel.visible = false  # if someone was talking first, the map takes over
 	panel.is_open = false
 	equip_menu.process_mode = Node.PROCESS_MODE_DISABLED
 	world_map.open()
 
 
+func open_bench() -> void:
+	_learn("hub_bench")
+	panel.visible = false
+	panel.is_open = false
+	_open_panel()
+	weapon_bench.open()
+
+
 func _on_ward_chosen(ward: WardData, heroes: Array[StringName]) -> void:
-	travel(world_map.mission_of(ward).scene, heroes)
+	travel(world_map.mission_of(ward).scene, heroes, world_map.start_halfway)
 
 
 ## Lights down, everyone healed, lights up. Resting also refreshes drop-in visits.
 func rest() -> void:
 	if _busy:
 		return
+	_learn("hub_rest")
 	_busy = true
 	hero.process_mode = Node.PROCESS_MODE_DISABLED
 	var t := create_tween()
@@ -585,7 +626,6 @@ func rest() -> void:
 	t.tween_callback(func() -> void:
 		Party.restore_hp()
 		($IgnisVisits as HubVisit).reroll()
-		Saves.request()
 		Sfx.play(&"heal"))
 	t.tween_interval(0.5)
 	t.tween_property(fade, ^"modulate:a", 0.0, 0.6)
@@ -598,6 +638,7 @@ func rest() -> void:
 func soak() -> void:
 	if _busy:
 		return
+	_learn("hub_soak")
 	panel.visible = false
 	panel.is_open = false
 	get_tree().paused = false
@@ -608,7 +649,6 @@ func soak() -> void:
 	t.tween_property(fade, ^"modulate:a", 1.0, 0.5)
 	t.tween_callback(func() -> void:
 		Party.soak()
-		Saves.request()
 		Sfx.play(&"heal"))
 	t.tween_interval(0.5)
 	t.tween_property(fade, ^"modulate:a", 0.0, 0.6)
@@ -618,14 +658,17 @@ func soak() -> void:
 
 
 ## Out to a stage. `heroes` is who was picked at the map, the main one first;
-## empty leaves the pair as it was.
-func travel(scene: String, heroes: Array[StringName] = []) -> void:
+## empty leaves the pair as it was. `halfway` drops the party at the ward's
+## midpoint checkpoint on a returning visit.
+func travel(scene: String, heroes: Array[StringName] = [], halfway := false) -> void:
 	if _busy or scene == "":
 		return
 	_busy = true
 	get_tree().paused = false
 	panel.visible = false
 	panel.is_open = false
+	weapon_bench.visible = false
+	weapon_bench.is_open = false
 	world_map.hide_now()
 	hero.process_mode = Node.PROCESS_MODE_DISABLED
 	var t := create_tween()
@@ -634,7 +677,7 @@ func travel(scene: String, heroes: Array[StringName] = []) -> void:
 		if not heroes.is_empty():  # in the dark: until now Renji is the one walking around
 			_led_before = null
 			Party.set_pair(heroes)
-		Saves.visit(scene)
+		Saves.visit(scene, halfway)
 		get_tree().change_scene_to_file(scene))
 
 
@@ -677,18 +720,47 @@ func _setup_rain() -> void:
 	($Rain as CPUParticles2D).texture = ImageTexture.create_from_image(img)
 
 
+func _collect_zones() -> Array:
+	var out: Array = []
+	var parent := get_node_or_null(^"Stage/Zones")
+	if parent == null:
+		return layout.get("zones", [])
+	for z in parent.get_children():
+		if z is StageZone:
+			out.append({
+				"x": z.global_position.x,
+				"y": z.global_position.y,
+				"upper": z.global_position.y < -150.0,
+				"name": z.title,
+				"sub": z.subtitle,
+				"rain": z.rain,
+				"ambient": z.ambient.to_html(false),
+				"music": String(z.music),
+			})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["x"]) < float(b["x"]))
+	return out
+
+
 func _update_zone() -> void:
+	var on_upper := hero.global_position.y <= -120.0
 	var index := -1
 	for i in _zones.size():
-		if hero.global_position.x >= float(_zones[i]["x"]):
+		var z: Dictionary = _zones[i]
+		if bool(z.get("upper", false)) != on_upper:
+			continue
+		if hero.global_position.x >= float(z["x"]):
 			index = i
+	if index < 0:
+		for i in _zones.size():
+			if not bool(_zones[i].get("upper", false)) and hero.global_position.x >= float(_zones[i]["x"]):
+				index = i
 	if index < 0 or index == _zone_index:
 		return
 	_zone_index = index
 	var z: Dictionary = _zones[index]
 	_ambient_target = Color.html(z["ambient"])
 	if jukebox_track == &"":
-		for i in index + 1:
+		for i in _zones.size():
 			if _zones[i]["music"] != "":
 				Music.play(StringName(_zones[i]["music"]))
 				break

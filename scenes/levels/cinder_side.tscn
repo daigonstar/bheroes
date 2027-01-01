@@ -595,8 +595,9 @@ collectable_id = &"cinder_stamp"
 
 [node name="HanaMori" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(860, 2400)
+sprite_sheet = "res://assets/npcs/cinder_hana/anims.json"
+drained = true
 line = "—leave one lit, so he can find the way ho—"
-anim = &"idle_b"
 face_left = true
 
 [node name="Hana" type="Area2D" parent="Quests"]
@@ -605,6 +606,7 @@ script = ExtResource("giver")
 quest_id = &"leave_one_lit"
 offer = PackedStringArray("HANA: —leave one lit, so he can find the way ho—", "RENJI: Hana made every lantern on this row. She'd be furious, it being dark.", "SAKURA: Then let's light them! There are four still hanging up. | LANTERN (COMM): There are four still hanging, if you've got a minute. You have got a minute.")
 remind = PackedStringArray("HANA: —leave one lit, so he can—", "SAKURA: Four lanterns. I can see two of them up on the ledges. | RENJI: Four lanterns. Two are up on the ledges.")
+held = PackedStringArray("HANA: ...Who hung... —leave one lit, so he can find the way ho—", "SAKURA: She looked right at them! And then she went again. | RENJI: She saw them. Then she went again.", "RENJI: Relay's still pulling at her. Come back when it's off.")
 finish = PackedStringArray("HANA: ...Who hung these? They're all crooked.", "SAKURA: He did. | RENJI: Me.", "HANA: Renji? Takeda's Renji? Look at the size of you. Wipe your feet, you're dripping on my step.", "RENJI: Evening, Hana.", "HANA: Don't you 'evening' me. You broke two of these when you were eight. Take the little one, it never blows out.")
 after = PackedStringArray("HANA: One stays lit, that's the rule. And stand up straight, you were a lovely tall boy.")
 hollow = NodePath("../HanaMori")
@@ -656,8 +658,9 @@ after = PackedStringArray("RENJI: All there.")
 
 [node name="ImaiHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(270, 5600)
+sprite_sheet = "res://assets/npcs/cinder_imai/anims.json"
+drained = true
 line = "—seven, eight... count them again, there should be ni—"
-anim = &"idle_c"
 
 [node name="MissImai" type="Area2D" parent="Quests"]
 position = Vector2(270, 5600)
@@ -666,6 +669,7 @@ quest_id = &"count_to_nine"
 prompt = "LISTEN"
 offer = PackedStringArray("MISS IMAI: —seven, eight... count them again, there should be ni—", "SAKURA: She's a teacher! She's counting her class. One's missing and she can't get past it. | RENJI: Miss Imai. She's counting her class.", "RENJI: Find out where they went, then.")
 remind = PackedStringArray("MISS IMAI: —seven, eight...", "RENJI: Far wall first. Then the siding under Line 3. Somebody'll have written it down.")
+held = PackedStringArray("MISS IMAI: ...Nine? There were... —seven, eight... count them again—", "SAKURA: She got to nine! She said it! | RENJI: Got to nine. Nearly.", "RENJI: Relay took it back off her. We'll show her again when it's down.")
 finish = PackedStringArray("SAKURA: Miss? We found your register. You ticked them all, look, there are nine ticks. | RENJI: Found your register, Miss. Nine ticks.", "MISS IMAI: ...Eight. Nine. Nine! Oh, well done. Well done, everybody. They got out?", "RENJI: On foot. With one of our runners.", "MISS IMAI: The young person with the lamp. Oda. Oda said, 'I'll come back for you, Miss,' and I said, 'You may.' Did they?", "RENJI: Don't know. We'll look.")
 after = PackedStringArray("MISS IMAI: Nine. And it's 'nine of us are', Renji, not 'nine of us is'. I haven't forgotten.")
 hollow = NodePath("../ImaiHollow")
@@ -692,7 +696,7 @@ training = PackedStringArray("TAKEDA: Again.", "IGNIS: We've done it a hundred t
 names = PackedStringArray("TAKEDA: There. Now the house knows who to wait up for.", "IGNIS: You spelled mine right! Renji, look! He spelled it right!", "RENJI: I'm looking.")
 night = PackedStringArray("IGNIS: Renji! The roof's going! MOVE!", "RENJI: Not without him!", "TAKEDA: Stay back. Both of you. Stay... back.")
 taken = PackedStringArray("RENJI: Get away from him!", "TAKEDA: Look after each other. That's the whole lesson. There isn't another one.")
-after = PackedStringArray("RENJI: Couldn't get to him.", "SAKURA: You were hurt. You were both hurt.", "LANTERN (COMM): ...I'm still here, Renji. You don't have to say anything.", "RENJI: ...Yeah.", "SAKURA: And Ignis? Where is he now?", "RENJI: Another day.", "SAKURA: Okay. Another day.")
+after = PackedStringArray("RENJI: Couldn\'t get to him.", "LANTERN (COMM): ...I\'m still here, Renji. You don\'t have to say anything.", "RENJI: ...Yeah.", "RENJI: Another day.")
 
 [node name="MemoryPlace" type="Marker2D" parent="Quests"]
 position = Vector2(4220, 2400)

@@ -4,5 +4,13 @@
 *.translation
 export_presets.cfg
 export/
+# Exported games
+/*.x86_64
+/*.pck
+/*.zip
+/*.exe
 *.blend1
 __pycache__/
+
+# Story and design masters, and notes that must never be public
+/private/

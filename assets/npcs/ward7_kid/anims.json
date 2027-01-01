@@ -1,0 +1,53 @@
+{
+ "id": "ward7_kid",
+ "source": "borrowed: centre_crowd_04 in other clothes (tools/make_painted_people.py), until ward7_kid has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "scale": 0.76,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     72,
+     47,
+     21
+    ],
+    [
+     26,
+     0,
+     26,
+     73,
+     47,
+     20
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     73,
+     26,
+     73,
+     47,
+     20
+    ]
+   ]
+  }
+ }
+}

@@ -24,6 +24,19 @@ extends Resource
 ## Shown on the quest page once it's finished: how it ended.
 @export_multiline var ending := ""
 
+@export_group("Hero Mission")
+## Mark set when the hero brings this up in the bunker. Once heard, the city
+## map, crew picker and arrival lines quietly guide the player there.
+@export var known_mark: StringName = &""
+## Quiet story note shown on the city map once known_mark is set.
+@export var map_note := ""
+## Line shown on the crew picker when this hero is chosen once known_mark is set.
+@export var picker_hint := ""
+## Non-blocking story lines spoken when entering the ward at the start with this hero.
+@export var arrive_start := PackedStringArray()
+## Non-blocking story lines spoken when entering the ward halfway in with this hero.
+@export var arrive_halfway := PackedStringArray()
+
 @export_group("Courier Board")
 ## Pinned on the Courier Board in the bunker (multi-ward & optional boss contracts).
 @export var board := false

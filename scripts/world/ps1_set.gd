@@ -25,7 +25,7 @@ const LAYER_NEON := 48.0
 ## This set's own texture folder. Anything missing there comes from Cinder Ward's.
 @export_dir var own_textures := ""
 ## More folders to look in after that one, before Cinder Ward's.
-@export var more_textures: PackedStringArray = []
+@export var more_textures := PackedStringArray()
 @export var snap_lines := 180.0
 @export var light_energy_scale := 1.0
 ## No wobble and no sparkling textures, for a slow camera with time to look (StoryFilm).
@@ -34,9 +34,13 @@ const LAYER_NEON := 48.0
 ## Every lamp made from a marker, so 2D layers can light the heroes to match.
 var lamps: Array[OmniLight3D] = []
 
+const BATCH_CHUNK_M := 24.0
+const LIGHT_CULL_MIN_M := 42.0
+
 var _lit := ShaderMaterial.new()
 var _neon := ShaderMaterial.new()
 var _textured := {}  # material name -> Material
+var _last_cam_pos := Vector3(INF, INF, INF)
 
 
 func _ready() -> void:
@@ -49,6 +53,73 @@ func _ready() -> void:
 	_lit.set_shader_parameter(&"layer", LAYER_LIT)
 	_neon.set_shader_parameter(&"layer", LAYER_NEON)
 	_dress(self)
+	_batch_static_meshes(self)
+	set_process(lamps.size() > 12)
+
+
+func _process(_delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var cam := vp.get_camera_3d()
+	if cam == null:
+		return
+	var cam_pos := cam.global_position
+	if cam_pos.distance_squared_to(_last_cam_pos) < 2.25:
+		return
+	_last_cam_pos = cam_pos
+	var half_span := maxf(LIGHT_CULL_MIN_M, absf(cam_pos.z) * 2.8)
+	for light in lamps:
+		if not is_instance_valid(light):
+			continue
+		var lp := light.global_position
+		var limit := half_span + light.omni_range
+		light.visible = absf(lp.x - cam_pos.x) <= limit and absf(lp.y - cam_pos.y) <= limit
+
+
+func _batch_static_meshes(parent: Node) -> void:
+	var groups := {}
+	var to_remove: Array[MeshInstance3D] = []
+	for child in parent.get_children():
+		if child is MeshInstance3D:
+			var mi := child as MeshInstance3D
+			if mi.get_child_count() > 0 or mi.mesh == null or mi.mesh.get_surface_count() != 1:
+				_batch_static_meshes(child)
+				continue
+			var src_mat := mi.mesh.surface_get_material(0)
+			if src_mat and src_mat.resource_name.begins_with("glow_screen_"):
+				continue
+			var mat := mi.get_surface_override_material(0)
+			if mat == null:
+				continue
+			var center := mi.transform * mi.mesh.get_aabb().get_center()
+			var chunk_x := int(floor(center.x / BATCH_CHUNK_M))
+			var key := [mat.get_instance_id(), chunk_x]
+			if not groups.has(key):
+				groups[key] = {"mat": mat, "items": []}
+			groups[key]["items"].append(mi)
+		else:
+			_batch_static_meshes(child)
+	for entry: Dictionary in groups.values():
+		var items: Array = entry["items"]
+		if items.size() < 2:
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for mi: MeshInstance3D in items:
+			st.append_from(mi.mesh, 0, mi.transform)
+			to_remove.append(mi)
+		var combined := MeshInstance3D.new()
+		combined.name = "Batch_%d" % items.size()
+		combined.mesh = st.commit()
+		combined.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		combined.set_surface_override_material(0, entry["mat"])
+		parent.add_child(combined)
+	for mi in to_remove:
+		parent.remove_child(mi)
+		mi.queue_free()
 
 
 func _dress(node: Node) -> void:
@@ -119,5 +190,8 @@ func _make_lamp(marker: Node3D) -> void:
 	light.light_energy = parts[3].replace("p", ".").to_float() * light_energy_scale
 	light.omni_attenuation = 1.2
 	light.shadow_enabled = false
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = maxf(28.0, light.omni_range * 3.0)
+	light.distance_fade_length = 8.0
 	marker.add_child(light)
 	lamps.append(light)

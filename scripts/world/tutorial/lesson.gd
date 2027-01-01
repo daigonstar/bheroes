@@ -19,10 +19,12 @@ enum When {
 	HURT,  ## under 60% health, with something to heal with
 	SUPER_READY,  ## the Ember bar is full
 	NEW_GEAR,  ## found gear is waiting in the bag, and nobody is fighting
+	UNREAD_LORE,  ## standing by an unread lore station in the bunker
+	HAS_PARTNER,  ## more than one hero is unlocked, so party gear matters
 }
 
 ## What it teaches. It goes away when the hero does this, wherever they do it.
-@export_enum("move", "jump", "light", "heavy", "dodge", "crouch", "climb", "dash", "shield", "gate", "guard", "drop", "item", "gear", "super", "map")
+@export_enum("move", "jump", "light", "heavy", "dodge", "crouch", "climb", "dash", "shield", "gate", "guard", "drop", "item", "gear", "super", "map", "hub_talk", "hub_lore", "hub_board", "hub_shop", "hub_map", "hub_crew", "hub_jukebox", "hub_save", "hub_rest", "hub_soak")
 var teaches := "move":
 	set(v):
 		teaches = v

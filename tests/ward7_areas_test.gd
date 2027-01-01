@@ -156,6 +156,19 @@ func _connected() -> void:
 	hero.input = input
 	input.axis = 0.0
 	await frames(10)
+	var overlapped: Array[String] = []
+	for node in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		var e := node as Enemy
+		if e == null or not e.uses_gravity:
+			continue
+		for b in stage._blocks:
+			if b.one_way:
+				continue
+			var r := Rect2(b.global_position, b.size)
+			var body := Rect2(e._spawn + Vector2(-9, -50), Vector2(18, 50))
+			if r.intersects(body):
+				overlapped.append("%s inside %s" % [e.name, b.name])
+	check(overlapped.is_empty(), "no Ward-7 enemy spawns inside solid geometry (%s)" % ", ".join(overlapped))
 	var row: SideDistrict = stage.get_node("Areas/TenementRow")
 	var down: BuildingDoor = stage.get_node("Stage/Doors/StreetDoor1")
 	check(down.travel(hero), "the first stairhead leads down")
@@ -164,10 +177,11 @@ func _connected() -> void:
 	check(row.get_node("Set3D").visible and not stage.get_node("Set3D/Ward").visible, "only the street's 3D is drawn")
 	check(is_equal_approx(row.get_node("Set3D").global_position.y, -row.global_position.y / stage.px_per_metre), "the 3D sits at the street's depth")
 	check(row.get_node("Set3D").find_children("*", "AnimatedSprite3D", true, false).size() == 4, "the market people are there")
-	hero.global_position = row.to_global(Vector2(1560, 0))
+	var market: Node2D = row.get_node("Stage/Checkpoints/Market")
+	hero.global_position = market.global_position
 	hero.velocity = Vector2.ZERO
 	await frames(20)
-	check(stage._side_spawn.is_equal_approx(row.to_global(Vector2(1560, 0))), "the market checkpoint counts")
+	check(stage._side_spawn.is_equal_approx(market.global_position), "the market checkpoint counts")
 
 	for pair in [["InesQuest", ""], ["MotherQuest", "Kite"]]:
 		var giver: QuestGiver = row.get_node("Stage/Quests/" + pair[0])
@@ -178,6 +192,9 @@ func _connected() -> void:
 	hero.global_position = row.to_global(Vector2(1745, -296))
 	hero.velocity = Vector2.ZERO
 	await frames(10)
+	row.get_node("Stage/Quests/MotherQuest").use()
+	check(not row.get_node("People/Mother").awake, "the woman can't wake while the relay is up")
+	Party.cleared_missions.append(&"ward7")
 	for id in ["InesQuest", "MotherQuest"]:
 		var giver: QuestGiver = row.get_node("Stage/Quests/" + id)
 		giver.use()
@@ -230,6 +247,8 @@ func _cold_store(stage: Ward7Level) -> void:
 	mina.use()
 	for i in 4:
 		Party.mark(store.get_node("Stage/Keepsakes/Band%d" % (i + 1)).collectable_id)
+	if not Party.cleared_missions.has(&"ward7"):
+		Party.cleared_missions.append(&"ward7")
 	mina.use()
 	check(Party.quests_done.has(&"ward7_four_names") and store.get_node("People/Aiko").awake, "Mina's quest can be finished and Aiko wakes")
 	hero.global_position = store.to_global(Vector2(1160, 0))
@@ -256,6 +275,28 @@ func _oath_hall(stage: Ward7Level, row: SideDistrict) -> void:
 	hero.velocity = Vector2.ZERO
 	await frames(6)
 	check(arena.is_locked(), "the Oathkeeper's fight locks the hall")
+	# Bolts and rail beams fired inside a side district must land at the district's world position.
+	var bolt_from := hall.to_global(Vector2(2000, -46))
+	var test_bolt := Bolt.fire(hall.get_node("Enemies"), bolt_from, Vector2(230, 0), {"damage": 6})
+	check(test_bolt.global_position.distance_to(bolt_from) < 1.0,
+		"side-district bolts spawn at world position (got %s, expected %s)" % [test_bolt.global_position, bolt_from])
+	test_bolt.queue_free()
+	var beam_from := hall.to_global(Vector2(2360, -40))
+	hero._invulnerable = 0.0
+	var hp_before := hero.hp
+	var test_beam := RailBeam.fire(hall.get_node("Enemies"), beam_from, Vector2.LEFT, 600.0, null, 14)
+	check(test_beam.global_position.distance_to(beam_from) < 1.0 and hero.hp < hp_before,
+		"side-district rail beams spawn at world position and hit the hero")
+	test_beam.queue_free()
+	Party.restore_hp()
+	hero.hp = Party.get_hp(hero.hero.id)
+	# An enemy knocked or launched outside a locked ambush must be pulled back in.
+	var stray: Enemy = hall.get_node("Enemies/OathSamurai")
+	stray.global_position = arena.global_position + Vector2(arena.width + 120.0, -400.0)
+	await frames(4)
+	var stray_x := stray.global_position.x - arena.global_position.x
+	check(stray_x >= 0.0 and stray_x <= arena.width and stray.global_position.y >= arena.global_position.y - 360.0,
+		"locked ambush gathers stray enemies back inside (at local x=%.0f, dy=%.0f)" % [stray_x, stray.global_position.y - arena.global_position.y])
 	for e in hall.get_node("Enemies").get_children():
 		if e is Enemy and absf(e.global_position.x - arena.global_position.x - 400.0) < 500.0:
 			var lethal := HitInfo.new()

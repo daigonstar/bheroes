@@ -410,6 +410,7 @@ func _put(who: String, sheet_name: String, at: Vector2, anim: StringName, left: 
 		push_warning("%s: no character sheet called %s" % [name, sheet_name])
 		return
 	_gone(who, false)
+	_hide_double(path)
 	var actor := Node2D.new()
 	var spr := AnimatedSprite2D.new()
 	spr.name = "Sprite"
@@ -433,6 +434,16 @@ func _put(who: String, sheet_name: String, at: Vector2, anim: StringName, left: 
 	_cast[who] = actor
 	_act(who, anim)
 	_face(who, left)
+
+
+## The same person may be here already, helping in the fight this scene is part
+## of (CrewCameo). They step out of the picture until the scene is over.
+func _hide_double(path: String) -> void:
+	for node in _hero.get_parent().get_children():
+		var cameo := node as CrewCameo
+		if cameo and cameo.sheet == path and cameo.visible:
+			cameo.visible = false
+			_hidden.append(cameo)
 
 
 static func sheet_path(sheet_name: String) -> String:

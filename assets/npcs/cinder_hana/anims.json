@@ -1,0 +1,124 @@
+{
+ "id": "cinder_hana",
+ "source": "borrowed: centre_chiyo_young in other clothes (tools/make_painted_people.py), until cinder_hana has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     26,
+     68,
+     47,
+     25
+    ],
+    [
+     26,
+     0,
+     26,
+     68,
+     47,
+     25
+    ],
+    [
+     52,
+     0,
+     26,
+     68,
+     47,
+     25
+    ],
+    [
+     78,
+     0,
+     26,
+     68,
+     47,
+     25
+    ],
+    [
+     104,
+     0,
+     26,
+     68,
+     47,
+     25
+    ],
+    [
+     130,
+     0,
+     26,
+     68,
+     47,
+     25
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     68,
+     36,
+     68,
+     42,
+     25
+    ],
+    [
+     36,
+     68,
+     36,
+     68,
+     42,
+     25
+    ],
+    [
+     72,
+     68,
+     38,
+     68,
+     41,
+     25
+    ],
+    [
+     110,
+     68,
+     38,
+     68,
+     41,
+     25
+    ],
+    [
+     148,
+     68,
+     38,
+     68,
+     41,
+     25
+    ],
+    [
+     186,
+     68,
+     38,
+     68,
+     41,
+     25
+    ]
+   ]
+  }
+ }
+}

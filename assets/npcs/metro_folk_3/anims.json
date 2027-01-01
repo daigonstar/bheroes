@@ -1,42 +1,108 @@
 {
-  "id": "metro_folk_3",
-  "source": "stand-in (tools/make_metro_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "speed": 50
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+ "id": "metro_folk_3",
+ "source": "borrowed: ward3_kenji in other clothes (tools/make_painted_people.py), until metro_folk_3 has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 80,
+ "cell_h": 96,
+ "anchor_x": 40,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     31,
+     70,
+     25,
+     22
+    ],
+    [
+     31,
+     0,
+     29,
+     68,
+     26,
+     24
+    ],
+    [
+     60,
+     0,
+     29,
+     68,
+     26,
+     24
+    ],
+    [
+     89,
+     0,
+     28,
+     69,
+     26,
+     23
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     70,
+     44,
+     70,
+     18,
+     22
+    ],
+    [
+     44,
+     70,
+     41,
+     70,
+     20,
+     22
+    ],
+    [
+     85,
+     70,
+     43,
+     70,
+     19,
+     22
+    ],
+    [
+     128,
+     70,
+     28,
+     68,
+     26,
+     24
+    ],
+    [
+     156,
+     70,
+     39,
+     69,
+     21,
+     23
+    ],
+    [
+     195,
+     70,
+     31,
+     70,
+     25,
+     22
+    ]
+   ]
   }
+ }
 }

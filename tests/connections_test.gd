@@ -123,6 +123,8 @@ func check_stage(mission: MissionData) -> void:
 		var away := quest.id in QUESTS_ACROSS_WARDS
 		for step in quest.steps:
 			for need in step.needs:
+				if need == mission.id:
+					continue  # done once this ward's relay is taken
 				if not marks.has(need) and away:
 					needs_elsewhere[need] = quest.title
 				elif not marks.has(need):

@@ -19,7 +19,6 @@ const PAGE_CHARS := 170
 const AMBER := Color(1, 0.78, 0.45)
 const PAPER := Color(0.93, 0.9, 0.98)
 const DIM := Color(0.6, 0.56, 0.7)
-const ICONS := "res://assets/ui/ui_icons/"
 
 var is_open := false
 var cursor := 0
@@ -71,7 +70,7 @@ func talk(pages: PackedStringArray, then := Callable(), heading := "") -> void:
 	_heading = heading
 	_open()
 	rows = []
-	_pages = pages
+	_pages = pages  # names go in when shown, because the face is found by the written one
 	_page = 0
 	_shown = 0.0
 	_then = then
@@ -85,7 +84,7 @@ func pick(title: String, make_rows: Callable, show_wallet := true, tabs: Array[S
 	_open()
 	_pages = []
 	_title = title
-	_header = header
+	_header = Party.with_names(header)
 	_notice = ""
 	_show_wallet = show_wallet
 	_tabs = tabs
@@ -221,7 +220,7 @@ func _speaker() -> String:
 
 func _text() -> String:
 	var who := _speaker()
-	return _pages[_page].substr(who.length() + 2) if who != "" and _heading == "" else _pages[_page]
+	return Party.with_names(_pages[_page].substr(who.length() + 2) if who != "" and _heading == "" else _pages[_page])
 
 
 func _draw() -> void:
@@ -251,9 +250,10 @@ func _draw_talk() -> void:
 	_frame(BOX, true)
 	var who := _speaker()
 	if who != "":
-		var tag := Rect2(BOX.position + Vector2(TALK_X - 4, 2), Vector2(get_theme_default_font().get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 10, 14))
+		var shown := Party.with_names(who)
+		var tag := Rect2(BOX.position + Vector2(TALK_X - 4, 2), Vector2(get_theme_default_font().get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 10, 14))
 		UiKit.fill(self, "ui_dialogue", "name_plate", tag)
-		_say(BOX.position + Vector2(TALK_X, 13), who, PAPER)
+		_say(BOX.position + Vector2(TALK_X, 13), shown, PAPER)
 		# The speaker's face goes centred in the box's left socket.
 		var socket := Rect2(BOX.position + Vector2(5, (BOX.size.y - 36.0) * 0.5), Vector2(36, 36))
 		StoryCaption.draw_face(self, who.to_upper(), socket)
@@ -336,7 +336,8 @@ func _first_row() -> int:
 
 
 func _icon(id: StringName) -> Texture2D:
+	if id == &"":
+		return null
 	if not _icons.has(id):
-		var path := ICONS + String(id) + ".png"
-		_icons[id] = load(path) if id != &"" and ResourceLoader.exists(path) else null
+		_icons[id] = MenuPage.icon_art(String(id))
 	return _icons[id]

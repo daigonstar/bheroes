@@ -1,8 +1,9 @@
 # Beacon Heroes: systems design
 
-Decisions made with Robb on 2026-12-17. The full game design doc lives at
-https://claude.ai/artifact/McLz9gTvx7DNQMBGegRCTQ; this file keeps the
-systems decisions next to the code that implements them.
+Decisions made with Robb on 2026-12-17. The master is the game design doc
+([AGENTS.md](../../AGENTS.md) says where it is); this file keeps the systems
+decisions next to the code that implements them. If they disagree, the master
+wins.
 
 ## Controls
 
@@ -56,16 +57,23 @@ In the game: `EquipmentData` in `data/items/`, inventory and loadouts in
 `Party`, the pause menu in `scripts/ui/equip_menu.gd` with its pages in
 `scripts/ui/menu/`.
 
-## Crafting materials
+## Crafting materials & Weapon Upgrade Bench
 
-One pile for the crew, collected from chapter 1. Nothing uses them yet: weapon
-upgrades are planned for later (see the design doc).
+One salvage pile for the crew, collected from chapter 1 and spent alongside
+credits at the bunker's **Weapon Upgrade Bench** (`scripts/ui/weapon_bench.gd`):
+
+- **Craftable parts** (tiers 0–4, per hero): **Blade** (*Emitter* on Volt) for
+  Attack, **Hilt** (*Cuff* on Volt) for Speed, and **Core** (*Power Core* on
+  Volt) for Crit & Attack. Weapons never grant Max HP.
+- **Findable-only build parts** (`data/weapon_parts/`, never craftable):
+  **Charm** and **Guard** (*Vambrace* on Volt) — basic ones found in story
+  wards, rare build-defining ones found in Time Fractures.
 
 | Material | Where it comes from |
 |---|---|
 | Aegis Glass | Enemies with an Aegis, 35% of the time |
 | Loom Filament | Zealots and chanters of the Glass Choir, 35% |
-| Ash-Veil Steel | Red Circuit samurai, 35% |
+| Broken Skull Steel | Red Circuit samurai, 35% |
 | Boss Core | One for each chapter, the first time it's finished |
 
 All of them except Boss Cores can also be hidden in wards as caches. Files:
@@ -113,9 +121,9 @@ Vex as a playable hero once unlocked.
 
 ## Seasons
 
-Five seasons, one game, one save. Season 2 onward ships as an expansion to the
-same game: new wards and story join the city map, and levels, gear and
-fracture progress carry over. The recommended way to play is one run through
+Five seasons, one game, one save. All five are built as parts of the same
+game, not as expansions: new wards and story join the city map, and levels,
+gear and fracture progress carry over. The recommended way to play is one run through
 all five seasons. The save format, level scaling and fracture tiers are built
 to extend.
 

@@ -803,7 +803,7 @@ needs_hero_until = &"thirty_two"
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreCrewTag" type="Area2D" parent="Stage/Lore"]
-position = Vector2(800, -140)
+position = Vector2(815, -140)
 script = ExtResource("lore")
 lore_id = &"red_circuit_oath"
 
@@ -818,17 +818,17 @@ script = ExtResource("lore")
 lore_id = &"slaughterhouse_notice"
 
 [node name="LoreInvoice" type="Area2D" parent="Stage/Lore"]
-position = Vector2(7460, 94)
+position = Vector2(7425, 94)
 script = ExtResource("lore")
 lore_id = &"reflex_invoice"
 
 [node name="LorePenTally" type="Area2D" parent="Stage/Lore"]
-position = Vector2(8600, 200)
+position = Vector2(8700, 200)
 script = ExtResource("lore")
 lore_id = &"pen_tally"
 
 [node name="LoreDossier" type="Area2D" parent="Stage/Lore"]
-position = Vector2(9300, -620)
+position = Vector2(9340, -620)
 script = ExtResource("lore")
 lore_id = &"observer_dossier"
 
@@ -867,7 +867,7 @@ mark_id = &"tw_lio"
 after_clear = true
 any_pair = true
 needs_marks = Array[StringName]([&"tw_asked"])
-lines = PackedStringArray("@clear 900", "@camera 70 -60 1.0", "LIO: Don't lean on that, it's wet.", "KURO: You wrote this.", "LIO: My cousin's faster than a train now. He's fifteen. He'd never been in a fight, he used to be scared of our stairs.", "LIO: I shouted at him last night. Tam, Tam, it's me. He looked right at me, and then his feet went.", "KURO: Who gave him the feet?", "LIO: Nobody. He nicked them. There's a tailor under the slaughterhouse roof, there's a hatch with a thimble on it.", "LIO: He was going to sell them so we could eat. He only put them on to see if they worked.", "KURO: How does he run? Show me.", "LIO: I can't, nobody can. It's like... there's a little hop in it. Like he's happy.", "@wait 1.4", "KURO: Go home. Leave the door open for him.", "@camera hero")
+lines = PackedStringArray("@clear 900", "@camera 70 -60 1.0", "LIO: Don't lean on that, it's wet.", "KURO: You wrote this.", "LIO: My cousin's faster than a train now. He's fifteen. He'd never been in a fight, he used to be scared of our stairs.", "LIO: I shouted at him last night. Tam, Tam, it's me. He looked right at me, and then his feet went.", "KURO: Who put that in him?", "LIO: The Tailor, under the slaughterhouse roof. Hatch with a thimble on it. Promised Tam double pay to run parcels faster.", "LIO: Stitched some bit of metal straight into his ankle. Now Tam can't stop. Something inside it's driving him.", "KURO: How does he run? Show me.", "LIO: I can't, nobody can. It's like... there's a little hop in it. Like he's happy.", "@wait 1.4", "KURO: Go home. Leave the door open for him.", "@camera hero")
 
 [node name="TamRunsPast" type="Node2D" parent="Stage/Story"]
 position = Vector2(1080, -28)
@@ -884,7 +884,7 @@ script = ExtResource("scene")
 mark_id = &"ward7_ledge"
 opening = true
 freeze = true
-lines = PackedStringArray("@clear 1000", "@hide hero", "@cast RENJI renji 262 -40", "@cast SAKURA sakura 352 -40", "@camera 9840 -690 0", "@fade in 1.2", "@wait 0.5", "LANTERN (COMM): That's your relay, on top of the old slaughterhouse. You've every roof in Ward-7 to cross first.", "@camera 305 -44 4.5", "@act SAKURA point", "SAKURA: Six guards. No, seven, but one of them's sitting down, does he count? They've got the good shields, too.", "@act RENJI idle", "RENJI: Red Circuit. Voss pays them.", "@act SAKURA idle", "SAKURA: So do we sneak? Or do we run at them? Or is there a third thing? I'd love it if there was a third...", "@cast KURO kuro 306 -340 fall", "@drop KURO 306 -40", "@act SAKURA shock", "SAKURA: AAH!", "@face SAKURA left", "@act KURO draw", "KURO: You're loud. Move, or get cut.", "@act SAKURA shout", "SAKURA: Excuse me?! We were here first! Who even are you? Where did you come from? There isn't a door!", "@act SAKURA idle", "@act RENJI quiet", "RENJI: Fangs on the hilt. He's Ash-Veil.", "RENJI: Heard that Voss killed all of you.", "@wait 0.6", "@face KURO left", "@act KURO quiet", "KURO: He missed one.", "@act KURO idle", "KURO: Those enforcers have my clan's reflexes sewn into them. I have come to take them back. In pieces.", "@act SAKURA quiet", "SAKURA: Sewn into... Oh. That's horrible. I'm sorry. I'm Sakura. What's your name?", "KURO: It is not important.", "@act RENJI comm", "LANTERN (COMM): His name's Kuro. He's been sleeping on my roof for a week, and he thinks that I haven't noticed.", "@act KURO back", "KURO: ...I was passing.", "@act RENJI idle", "@act RENJI nod", "RENJI: We want the relay. You want them. It's the same roof.", "@act KURO idle", "KURO: I am going that way. If you also go that way, that is your affair.", "@gone KURO", "@wait 0.7", "@act SAKURA shock", "SAKURA: He just... Did he take my spare comm?!", "KURO (COMM): You are still loud.", "@act RENJI comm", "RENJI: He took it.", "@act SAKURA idle", "LANTERN (COMM): Good. Then there are three of you, and I can shout at all of you at once. Go carefully.", "@join kuro", "@fade out 0.3", "@hero 0", "@camera hero", "@fade in 0.4")
+lines = PackedStringArray("@clear 1000", "@hide hero", "@cast RENJI renji 262 -40", "@cast SAKURA sakura 352 -40", "@camera 9840 -690 0", "@fade in 1.2", "@wait 0.5", "LANTERN (COMM): That's your relay, on top of the old slaughterhouse. You've every roof in Ward-7 to cross first.", "@camera 305 -44 4.5", "@act SAKURA point", "SAKURA: Six guards. No, seven, but one of them's sitting down, does he count? They've got the good shields, too.", "@act RENJI idle", "RENJI: Red Circuit. Voss pays them.", "@act SAKURA idle", "SAKURA: So do we sneak? Or do we run at them? Or is there a third thing? I'd love it if there was a third...", "@cast KURO kuro 306 -340 fall", "@drop KURO 306 -40", "@act SAKURA shock", "SAKURA: AAH!", "@face SAKURA left", "@act KURO draw", "KURO: You're loud. Move, or get cut.", "@act SAKURA shout", "SAKURA: Excuse me?! We were here first! Who even are you? Where did you come from? There isn't a door!", "@act SAKURA idle", "@act RENJI quiet", "RENJI: Fangs on the hilt. He's Broken Skulls.", "RENJI: Heard that Voss killed all of you.", "@wait 0.6", "@face KURO left", "@act KURO quiet", "KURO: He missed one.", "@act KURO idle", "KURO: Those enforcers have my clan's implants stitched into them. I have come to cut them out.", "@act SAKURA quiet", "SAKURA: Stitched into... Oh. That's horrible. I'm sorry. I'm Sakura. What's your name?", "KURO: It is not important.", "@act RENJI comm", "LANTERN (COMM): His name's Kuro. He's been sleeping on my roof for a week, and he thinks that I haven't noticed.", "@act KURO back", "KURO: ...I was passing.", "@act RENJI idle", "@act RENJI nod", "RENJI: We want the relay. You want them. It's the same roof.", "@act KURO idle", "KURO: I am going that way. If you also go that way, that is your affair.", "@gone KURO", "@wait 0.7", "@act SAKURA shock", "SAKURA: He just... Did he take my spare comm?!", "KURO (COMM): You are still loud.", "@act RENJI comm", "RENJI: He took it.", "@act SAKURA idle", "LANTERN (COMM): Good. Then there are three of you, and I can shout at all of you at once. Go carefully.", "@join kuro", "@fade out 0.3", "@hero 0", "@camera hero", "@fade in 0.4")
 
 [node name="LoomTalk" type="Node2D" parent="Stage/Story"]
 position = Vector2(4200, 0)
@@ -1006,7 +1006,7 @@ position = Vector2(0, 11000)
 position = Vector2(270, 0)
 script = ExtResource("giver")
 quest_id = &"thirty_two"
-offer = PackedStringArray("KURO: Do not talk. ...There. Over the tenements. Somebody is running.", "RENJI: Can't hear anything. || SAKURA: I can't hear anything! || VOLT: I hear rain, and a pump.", "KURO: No. You would not. That is an Ash-Veil step. There are no Ash-Veil left to run it.", "KURO: And it has a hop in it. A small one.", "RENJI: What's the hop? || SAKURA: What's the hop mean? || VOLT: What does the hop mean?", "KURO: It means that I am going to find out who it is. You may come. Walk on the outside of your feet.")
+offer = PackedStringArray("KURO: Do not talk. ...There. Over the tenements. Somebody is running.", "RENJI: Can't hear anything. || SAKURA: I can't hear anything! || VOLT: I hear rain, and a pump.", "KURO: No. You would not. That is a Broken Skulls step. There are none of us left to run it.", "KURO: And it has a hop in it. A small one.", "RENJI: What's the hop? || SAKURA: What's the hop mean? || VOLT: What does the hop mean?", "KURO: It means that I am going to find out who it is. You may come. Walk on the outside of your feet.")
 remind = PackedStringArray("KURO: Whoever wrote on the water tank has heard it too. The paint is new.")
 talk_mark = &"tw_asked"
 prompt = "ASK KURO"
@@ -1077,11 +1077,11 @@ position = Vector2(4440, -170)
 position = Vector2(4700, -250)
 
 [node name="CraneLancer2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
-position = Vector2(5080, -80)
+position = Vector2(5112, -80)
 range_max = 360.0
 
 [node name="SlaughterSamurai1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
-position = Vector2(5640, -40)
+position = Vector2(5740, -40)
 
 [node name="SlaughterRiot1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
 position = Vector2(6120, -40)
@@ -1103,7 +1103,7 @@ position = Vector2(7480, 20)
 position = Vector2(8200, 200)
 
 [node name="KillBruiser1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
-position = Vector2(8330, 200)
+position = Vector2(8262, 200)
 
 [node name="KillSamurai2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
 position = Vector2(8450, 200)
@@ -1147,7 +1147,7 @@ boss_subtitle = "Red Circuit"
 [node name="Items" type="Node2D" parent="."]
 
 [node name="EmberTonicA" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(780, -140)
+position = Vector2(735, -140)
 item_id = &"ember_tonic"
 
 [node name="AshweaveCloak" parent="Items" groups=["cinder_item"] instance=ExtResource("pickup")]
@@ -1167,19 +1167,19 @@ position = Vector2(6070, -182)
 item_id = &"watcher_lens"
 
 [node name="TonicK" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(7480, 94)
+position = Vector2(7505, 94)
 item_id = &"ember_tonic"
 
 [node name="AshVeilCharm" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(7850, 40)
+position = Vector2(7785, 40)
 item_id = &"ash_veil_charm"
 
 [node name="TonicCrown" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(9260, -620)
+position = Vector2(9230, -620)
 item_id = &"ember_tonic"
 
 [node name="DraughtCrown" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(9320, -620)
+position = Vector2(9285, -620)
 item_id = &"phase_draught"
 
 [node name="Relay" type="Area2D" parent="."]

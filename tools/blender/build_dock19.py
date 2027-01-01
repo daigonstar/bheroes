@@ -403,7 +403,7 @@ def dress_gate(b, layout):
     for piece, x, y in (("cargo", 9.6, 2.2), ("cargo", 21.4, 2.6), ("nets", 34.6, 2.9), ("lifebelt", 26.5, 2.2), ("cargo", 40.6, 2.4)):
         place(b, piece, x, 0.0 if piece != "lifebelt" else 1.2, y, col=CARGO if piece == "cargo" else STEEL)
     b.box(26.45, 26.6, 2.25, 2.4, 0.0, 2.4, C["steel_dk"], "tex_metal")
-    for x in (6.6, 18.6, 25.0, 34.0):
+    for x in (4.6, 18.6, 25.0, 34.0):
         work_lamp(b, x, 0.0, SODIUM)
     portal_crane(b, 33.0, 20.0, 1.0)
     ship(b, 12.0, 58.0, 30.0, 6.0)
@@ -501,13 +501,13 @@ def dress_barge(b, layout):
         for z in (zf, zf + 2.3):
             place(b, "core_rack", x + 1.3, z, 3.8, mode="glow", col=(0.75, 0.75, 0.75))
         x += 3.6
-    sign(b, "sign_hold1", X(6700), zf + 4.2, 1.6, TEAL)
+    sign(b, "sign_hold1", X(6700), zf + 3.5, 1.6, TEAL)
     x = X(7220)
     while x < X(7700):
         for z in (zf, zf + 2.75):
             place(b, "berth", x + 1.8, z, 3.8, col=(0.72, 0.74, 0.76))
         x += 3.72
-    sign(b, "sign_hold2", X(7300), zf + 4.2, 1.6, COLD)
+    sign(b, "sign_hold2", X(7300), zf + 3.5, 1.6, COLD)
     # Fire along the deckhouse roof and the stern.
     for x in (167.0, 172.5, 178.0, 184.0, 190.0):
         ember(b, x, -0.6, Z(-320) + 1.0, 1.6, 7.0)
@@ -524,12 +524,12 @@ def dress_deck(b, layout):
     row(b, ("fence_barbed",), x0 + 0.3, x1 - 0.5, z, 6.6, col=(0.55, 0.5, 0.52))
     stack(b, 199.4, z, 3.6, ("o",), lamps=False)
     stack(b, 222.0, z, 3.6, ("g",), lamps=False)
-    place(b, "cargo", 208.6, z, 2.8, col=CARGO)
-    place(b, "cargo", 219.0, z, 3.0, col=CARGO)
+    place(b, "cargo", 209.0, z, 2.8, col=CARGO)
     b.box(212.8, 215.6, 3.2, 5.6, z, z + 0.5, WARM, "tex_plate")  # the winch
     b.cyl((214.2, 4.4, z + 1.1), 0.8, 2.4, "x", (0.36, 0.32, 0.32), 12, "tex_wall_rust")
     for i, x in enumerate((199.0, 204.0, 209.0, 214.0, 219.0, 224.0, 228.6)):
-        cw.yard_lamp(b, x, z, 2.2, hexcol(SODIUM))
+        if i in (1, 4, 6):  # one post to a screen; the rest is glow from the fires
+            cw.yard_lamp(b, x, z, 2.2, hexcol(SODIUM))
         b.lamp(x, -0.4, z + 2.3, SODIUM if i % 2 else FIRE, 6.5, 1.3)
     for x in (201.0, 211.0, 225.0):
         ember(b, x, 9.0, z + 3.0, 1.8, 10.0)
@@ -549,7 +549,7 @@ def dress_pier(b, layout):
     b.box(250.0, 288.0, y + 2.0, y + 10.0, 6.4, 11.0, (0.4, 0.43, 0.47), "tex_shed_wall")
     b.box(251.0, 287.0, y + 1.94, y + 2.0, 8.0, 9.0, tuple(v * 0.7 for v in hexcol(TEAL)), "neon")
     b.box(240.0, 292.0, y - 0.06, y, 5.3, 5.6, tuple(v * 0.7 for v in hexcol(TEAL)), "neon")
-    sign(b, "sign_meridian", 246.6, 2.6, y - 0.2, TEAL)
+    sign(b, "sign_meridian", 246.6, 3.25, y - 0.2, TEAL)
     sign(b, "sign_cure", 266.4, 1.5, y - 0.2, TEAL)
     x = 251.0
     while x < 290.0:

@@ -1,17 +1,13 @@
 {
   "id": "metro_kneeler_3",
-  "source": "stand-in (tools/make_metro_people.py)",
+  "source": "art_source/npcs/metro_kneeler_3/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "cell_w": 48,
-  "cell_h": 60,
-  "anchor_x": 22,
-  "anchor_y": 56,
+  "density": 3,
+  "cell_w": 96,
+  "cell_h": 72,
+  "anchor_x": 44,
+  "anchor_y": 66,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 8, "fps": 5, "loop": true, "boxes": [[0, 0, 40, 48, 28, 19], [40, 0, 40, 48, 28, 19], [80, 0, 42, 48, 27, 19], [122, 0, 42, 47, 27, 20], [164, 0, 44, 46, 26, 21], [208, 0, 40, 48, 28, 19], [248, 0, 40, 48, 28, 19], [288, 0, 40, 48, 28, 19]]}
   }
 }

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"leech_bead"
+display_name = "Siphon Bead"
+volt_name = "Siphon Cell"
+description = "A dark clinic capacitor bead. Pulls strength back from every blow, at the cost of raw bite."
+kind = 0
+rarity = 0
+source = "Flooded Metro"
+icon_color = Color(0.86, 0.34, 0.62, 1)
+attack = -2
+lifesteal = 0.08

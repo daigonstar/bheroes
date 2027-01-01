@@ -24,6 +24,8 @@ func _ready() -> void:
 		_model = m
 		var r := Rect2(-SIZE / 2.0, SIZE)
 		m.block(r, 0.0, 0.5, "metal", Color(0.42, 0.4, 0.52))
+		m.block(Rect2(-4, -4, 8, 8), 0.5, 3.0, "metal", Color(0.2, 0.19, 0.25))  # the arm that holds it to the wall
+		m.block(Rect2(-9, -9, 18, 18), 2.3, 2.5, "metal", Color(0.3, 0.28, 0.36))
 		m.block(r.grow(-4), -0.06, 0.1, "metal", Color(0.6, 0.56, 0.7))
 		for p: Vector2 in [Vector2(-11, -13), Vector2(8, -13), Vector2(-11, 10), Vector2(8, 10)]:
 			m.block(Rect2(p, Vector2(3, 3)), -0.05, 0.02, "metal", Color(0.75, 0.72, 0.85)))

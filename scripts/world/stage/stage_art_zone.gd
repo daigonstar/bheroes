@@ -2,10 +2,10 @@
 class_name StageArtZone
 extends Node2D
 ## A stretch of the level that uses one art style. The 3D set builder dresses
-## the blocks inside it with detailed set pieces, and the game adds that
-## style's 2D foreground (scripts/world/street_2d.gd).
+## the blocks inside it with detailed set pieces, and the game lights
+## the heroes to match (scripts/world/street_2d.gd).
 ##   x of the node   where the zone starts
-##   y of the node   the zone's floor height (foreground pieces sit around it)
+##   y of the node   the zone's floor height
 ##   width           how long the zone is (drag the side handles)
 ## Only drawn in the editor.
 

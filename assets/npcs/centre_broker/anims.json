@@ -1,42 +1,52 @@
 {
-  "id": "centre_broker",
-  "source": "stand-in (tools/make_centre_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "speed": 50
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+ "id": "centre_broker",
+ "source": "borrowed: old_regular in other clothes (tools/make_painted_people.py), until centre_broker has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     44,
+     63,
+     38,
+     30
+    ],
+    [
+     44,
+     0,
+     44,
+     63,
+     38,
+     30
+    ],
+    [
+     88,
+     0,
+     44,
+     63,
+     38,
+     30
+    ],
+    [
+     132,
+     0,
+     44,
+     62,
+     38,
+     31
+    ]
+   ]
   }
+ }
 }

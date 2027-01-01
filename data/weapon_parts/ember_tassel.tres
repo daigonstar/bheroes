@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_tassel"
+display_name = "Ember Tassel"
+volt_name = "Spark Tag"
+description = "Braided heat-wire tied to the pommel. Sparks brighter with every clean strike."
+kind = 0
+rarity = 0
+source = "Cinder-Ward"
+icon_color = Color(1, 0.58, 0.22, 1)
+crit_bonus = 0.04
+ember_gain_mult = 1.15

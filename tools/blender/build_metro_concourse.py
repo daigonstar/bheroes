@@ -62,7 +62,7 @@ def dress(b, layout):
     sign(b, "sign_pumps", X(2770), 3.6, 4.9, GREEN)
     place(b, "station_clock", X(2190), Z(-364) + 0.9, 1.6)
     b.lamp(X(2190), 0.4, Z(-364) + 1.6, LAMP, 4.0, 0.9)
-    for x, z in ((20.2, 3.0), (31.6, 2.6), (52.0, 2.4), (62.4, 3.0)):
+    for x, z in ((20.2, 3.0), (52.0, 2.4), (62.4, 3.0)):
         place(b, "washing", x, z, 3.4, col=(0.8, 0.8, 0.8))
     for x in (12.4, 15.8, 57.6, 60.8, 63.8, 67.2):
         place(b, "bed_roll", x, 0.0, 4.4, col=(0.8, 0.78, 0.76))

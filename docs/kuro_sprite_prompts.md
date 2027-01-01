@@ -38,7 +38,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -69,7 +69,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -99,7 +99,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -129,7 +129,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -160,7 +160,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -190,7 +190,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -220,7 +220,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.
@@ -248,7 +248,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Ash-Veil clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Kuro ("Shadow Shinobi"), last blade of the Broken Skulls clan, exactly as on the attached reference sheet `kuro.png`: a lean, silent, very still young man who moves low, more animal than man. Take only the character from that sheet, not its background, notes or drawing style.
 - Head: a matte-black shinobi hood and lower face mask. Only the eyes show, and they are crimson red.
 - Scarf: a deep crimson scarf wound round the neck, with two long torn tails hanging behind. The tails always trail the movement.
 - Clothes: a close-fitting black shinobi suit with dark graphite armour plates on the chest, shoulders, forearms, knees and shins; thin crimson straps crossed over the chest; a crimson waist sash; small pouches on the belt; fingerless dark gloves; black split-toe boots.

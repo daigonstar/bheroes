@@ -64,11 +64,26 @@ short.
 
 ## Linking moves
 
-In `scripts/heroes/hero_controller.gd`:
+In `scripts/heroes/hero_controller.gd` and `scripts/combat/attack_data.gd`:
 
 - `ATTACK_BUFFER`: an attack pressed slightly early still comes out, for example
   at the end of a roll.
 - `CHAIN_WINDOW`: an attack pressed slightly late still carries on the combo.
+- `DELAY_WINDOW`: a slightly wider post-swing window when a move defines a
+  pause-combo branch (`delay_light` or `delay_heavy`). Letting `light2` finish
+  before pressing light again triggers each hero's signature pause finisher
+  instead of the standard rapid string.
+- `next_light` / `next_heavy`: every move (ground or air) can branch on either
+  button — mixing light and heavy (`L → H`, `L → L → H`, `H → L → ...`,
+  `Air L → Air H`) unlocks character-specific launchers, projectiles, pulses
+  and dive cancels.
+- `display_name`: shown briefly beneath the HUD hit counter when a signature
+  branch lands.
+- `speed_scale`: tunes animation playback speed per attack without needing a
+  separate sprite animation.
+- `fx_style` and `afterimages`: give signature finishers bespoke visual FX
+  (`flame_vortex`, `forge_slam`, `petal_cyclone`, `shadow_echo`,
+  `arc_discharge`) and glowing silhouette afterimages in `AttackFx`.
 - `STEP_IN`: a ground attack that would fall just short steps in to connect. It
   never steps off an edge.
 - `_cut_short()`: once a swing has done its work, jumping, dashing or running

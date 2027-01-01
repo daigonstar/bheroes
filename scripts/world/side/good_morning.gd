@@ -99,7 +99,6 @@ func _open_drawer() -> void:
 	Music.stop(1.5)
 	await _drawer.play(_level.hero)
 	_go(works)
-	Saves.request()
 
 
 func _on_drawer_cue(what: StringName) -> void:
@@ -138,7 +137,6 @@ func _wake_edda() -> void:
 		get_node(edda).queue_free()
 	Party.give(REWARD)
 	Party.finish_quest(QUEST)
-	Saves.request()
 	Music.play((get_node(works) as SideArea).music, 4.0)
 
 

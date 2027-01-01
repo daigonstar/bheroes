@@ -22,7 +22,6 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	add_to_group(&"side_district")
-	set_shown(false)
 	var lights := HubLights.new()
 	lights.name = "Lights2D"
 	lights.wet_road = wet_road
@@ -33,13 +32,17 @@ func _ready() -> void:
 			lights.lamps.append_array((node as Ps1Set).lamps)
 	add_child(lights)
 	move_child(lights, 0)
+	set_shown(false)
 
 
-## Shows or hides the 3D model. Hidden, it costs nothing to draw.
+## Shows or hides the 3D model and 2D lights. Hidden, they cost nothing to draw.
 func set_shown(on: bool) -> void:
 	var set_3d := get_node_or_null(^"Set3D") as Node3D
 	if set_3d:
 		set_3d.visible = on
+	var lights := get_node_or_null(^"Lights2D") as CanvasItem
+	if lights:
+		lights.visible = on
 
 
 ## Every node of one of the stage types in here, e.g. all SolidBlocks.

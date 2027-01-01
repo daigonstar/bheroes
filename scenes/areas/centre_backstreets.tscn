@@ -142,7 +142,7 @@ script = ExtResource("area")
 title = "THE BACK LANES"
 subtitle = "Behind the bright shops"
 size = Vector2(2400, 740)
-ambient = Color(0.76, 0.72, 0.88, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_backstreets"
 

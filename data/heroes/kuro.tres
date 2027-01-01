@@ -19,7 +19,7 @@ hitstop = 0.05
 shake = 1.0
 lunge = 110.0
 next_light = &"light2"
-next_heavy = &"heavy"
+next_heavy = &"backstep_fan"
 cancel_frame = 3
 
 [sub_resource type="Resource" id="light2"]
@@ -37,7 +37,8 @@ hitstop = 0.055
 shake = 1.1
 lunge = 120.0
 next_light = &"light3"
-next_heavy = &"heavy"
+next_heavy = &"shadow_reap"
+delay_light = &"ash_rend"
 cancel_frame = 3
 
 [sub_resource type="Resource" id="light3"]
@@ -72,6 +73,7 @@ from_behind = 0.4
 hitstop = 0.13
 shake = 3.6
 lunge = 170.0
+next_light = &"swift_cut"
 next_heavy = &"rising"
 cancel_frame = 6
 
@@ -107,6 +109,7 @@ hitstop = 0.055
 shake = 1.1
 airborne = true
 next_light = &"air2"
+next_heavy = &"shadow_drop"
 cancel_frame = 2
 
 [sub_resource type="Resource" id="air2"]
@@ -123,6 +126,8 @@ hitstun = 0.34
 hitstop = 0.08
 shake = 1.8
 airborne = true
+next_heavy = &"shadow_drop"
+cancel_frame = 3
 
 [sub_resource type="Resource" id="shadow_drop"]
 resource_name = "shadow_drop"
@@ -230,6 +235,116 @@ hitstop = 0.16
 shake = 5.5
 lunge = 120.0
 
+[sub_resource type="Resource" id="backstep_fan"]
+resource_name = "backstep_fan"
+script = ExtResource("1")
+id = &"backstep_fan"
+animation = &"backstep_fan"
+display_name = "Backstep Fan"
+speed_scale = 1.0
+damage = 8
+hitbox = Rect2(10, -50, 30, 30)
+active_start = 2
+active_end = 3
+knockback = Vector2(95, -35)
+hitstun = 0.36
+fx_style = &"shadow_echo"
+afterimages = true
+hitstop = 0.055
+shake = 1.2
+projectile_speed = 640.0
+projectile_look = "stars"
+projectile_range = 300.0
+projectile_offset = Vector2(24, -38)
+projectile_size = Vector2(26, 40)
+
+[sub_resource type="Resource" id="shadow_reap"]
+resource_name = "shadow_reap"
+script = ExtResource("1")
+id = &"shadow_reap"
+animation = &"shadow_reap"
+display_name = "Shadow Reap"
+speed_scale = 1.0
+damage = 14
+hitbox = Rect2(-6, -58, 74, 54)
+active_start = 2
+active_end = 3
+knockback = Vector2(180, -120)
+hitstun = 0.5
+launches = true
+breaks_aegis = true
+from_behind = 0.7
+fx_style = &"shadow_echo"
+afterimages = true
+hitstop = 0.14
+shake = 3.6
+lunge = 175.0
+
+[sub_resource type="Resource" id="swift_cut"]
+resource_name = "swift_cut"
+script = ExtResource("1")
+id = &"swift_cut"
+animation = &"swift_cut"
+display_name = "Swift Cut"
+speed_scale = 1.05
+damage = 7
+hitbox = Rect2(4, -46, 56, 36)
+active_start = 1
+active_end = 2
+knockback = Vector2(65, -20)
+hitstun = 0.32
+from_behind = 0.3
+hitstop = 0.06
+shake = 1.3
+lunge = 145.0
+next_light = &"light3"
+next_heavy = &"rising_fang"
+cancel_frame = 3
+
+[sub_resource type="Resource" id="rising_fang"]
+resource_name = "rising_fang"
+script = ExtResource("1")
+id = &"rising_fang"
+animation = &"rising_fang"
+display_name = "Rising Fang"
+speed_scale = 1.0
+damage = 13
+hitbox = Rect2(-4, -88, 56, 82)
+active_start = 2
+active_end = 3
+knockback = Vector2(55, -330)
+hitstun = 0.6
+launches = true
+breaks_aegis = true
+from_behind = 0.4
+fx_style = &"shadow_echo"
+afterimages = true
+hitstop = 0.12
+shake = 2.9
+lunge = 90.0
+
+[sub_resource type="Resource" id="ash_rend"]
+resource_name = "ash_rend"
+script = ExtResource("1")
+id = &"ash_rend"
+animation = &"ash_rend"
+display_name = "Ash Rend"
+speed_scale = 1.0
+damage = 17
+hitbox = Rect2(-4, -60, 84, 54)
+active_start = 2
+active_end = 3
+knockback = Vector2(230, -135)
+hitstun = 0.56
+launches = true
+breaks_aegis = true
+from_behind = 0.6
+fx_style = &"shadow_echo"
+afterimages = true
+hitstop = 0.16
+shake = 4.2
+lunge = 230.0
+
 [resource]
 script = ExtResource("2")
 id = &"kuro"
@@ -269,4 +384,4 @@ dodge_cooldown = 0.08
 parry_window = 0.1
 guard_chip_mult = 1.75
 ledge_reach = 69.0
-moves = Array[ExtResource("1")]([SubResource("light"), SubResource("light2"), SubResource("light3"), SubResource("heavy"), SubResource("rising"), SubResource("air"), SubResource("air2"), SubResource("shadow_drop"), SubResource("smoke_vanish"), SubResource("ambush"), SubResource("star_throw"), SubResource("ash_counter"), SubResource("ash_veil_requiem")])
+moves = Array[ExtResource("1")]([SubResource("light"), SubResource("light2"), SubResource("light3"), SubResource("heavy"), SubResource("rising"), SubResource("air"), SubResource("air2"), SubResource("shadow_drop"), SubResource("smoke_vanish"), SubResource("ambush"), SubResource("star_throw"), SubResource("ash_counter"), SubResource("ash_veil_requiem"), SubResource("backstep_fan"), SubResource("shadow_reap"), SubResource("swift_cut"), SubResource("rising_fang"), SubResource("ash_rend")])

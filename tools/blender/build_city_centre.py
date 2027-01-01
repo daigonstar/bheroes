@@ -420,11 +420,11 @@ def shopfronts(b, layout):
     # The screen over the bridge, and the ledges its fitters use.
     screen(b, "screen_cure", 91.2, Z(-478) - 5.05, 2.1, CYAN, 1.5)
     for piece, x, z, col in (("blade_karaoke", 57.2, 4.6, PINK), ("blade_books", 65.6, 7.4, GOLD), ("blade_hotel", 71.6, 7.6, BLUE),
-                             ("blade_bar", 97.0, 4.2, PINK), ("blade_karaoke", 105.6, 5.4, CYAN)):
+                             ("blade_karaoke", 105.6, 5.4, CYAN)):
         glow_card(b, piece, x, z, 1.9, col, 5.0, 1.0)
     glow_card(b, "tall_volt", 101.4, 6.8, 2.2, CYAN, 7.0, 1.2)
     glow_card(b, "tall_neon", 62.2, 8.4, 2.2, PINK, 7.0, 1.0)
-    for x in (58.0, 63.0, 67.8, 95.6, 100.4, 105.0):
+    for x in (58.0, 63.0, 67.8, 105.9):  # clear of the awnings and the doors
         lamp_post(b, x, 0.0, 1.2, WARM if int(x) % 2 else WHITE)
     # The way into the back lanes, beside the crossing.
     lane = doors["lane_door"]
@@ -501,19 +501,19 @@ def dress_lobby(b, layout):
     b.lamp(X(6030), -0.2, 2.4, WHITE, 5.0, 0.9)
     for x in (135.0, 138.4, 141.8):
         place(b, "bench", x, 0.0, 1.8, col=CARD)
-    for x in (132.6, 144.4, 157.0):
+    for x in (132.6, 155.4):
         place(b, "planter", x, 0.0, 2.6, col=CARD)
-    glow_card(b, "sign_clinic", 150.7, 3.3, 4.4, CYAN, 5.0, 0.8)
-    for x in (134.0, 147.2, 160.2):
+    glow_card(b, "sign_clinic", 151.4, 3.3, 4.4, CYAN, 5.0, 0.8)
+    for x in (134.0, 144.9):
         door(b, "door_ward", x, 0.0, back - 0.1, CYAN, step=False)
-    # The staff stair.
-    glow_card(b, "sign_staff", 169.4, 3.0, 4.6, PINK, 4.0, 0.7)
-    door(b, "clinic_doors", 169.6, 0.0, back - 0.1, WHITE, step=False)
+    # The staff doors, this side of the stair so that neither its steps nor the lift cross them.
+    glow_card(b, "sign_staff", 160.6, 3.4, 4.6, PINK, 4.0, 0.7)
+    door(b, "clinic_doors", 160.6, 0.0, back - 0.1, WHITE, step=False)
     for z, x in ((3.2, 164.4), (6.6, 170.0), (9.8, 164.4), (12.6, 169.4)):
         b.box(x - 0.8, x + 0.8, back - 0.14, back - 0.06, z, z + 0.12, hexcol(WHITE), "neon")
         b.lamp(x, 0.4, z, WHITE, 6.0, 1.0)
     for x in (169.2, 172.2):  # the lift's rails
-        b.box(x, x + 0.1, 1.0, 1.1, 0.0, 15.0, CLEAN, "tex_pale_stone")
+        b.box(x, x + 0.1, 1.0, 1.1, 0.0, 14.0, SHADE, "tex_metal")
 
 
 def dress_roofs(b, layout):
@@ -592,8 +592,14 @@ def dress_studio(b, layout):
     screen(b, "screen_voss", 288.4, 0.55, 3.8, VIOLET, 1.2)
     b.box(285.4, 290.6, 1.2, 2.2, 0.0, 0.95, PALE, "tex_pale_stone")
     b.box(285.4, 290.6, 1.14, 1.2, 0.82, 0.9, hexcol(CYAN), "neon")
-    for i in range(5):
-        b.box(285.7 + i * 1.0, 286.4 + i * 1.0, 1.4, 1.5, 0.95, 1.4, hexcol((CYAN, PINK, VIOLET, GOLD, CYAN)[i]), "neon")
+    for x in (286.1, 289.0):  # two monitors seen from behind, and the microphone between them
+        b.box(x, x + 0.9, 1.5, 1.58, 1.08, 1.66, C["steel_dk"], "tex_metal")
+        b.box(x + 0.4, x + 0.5, 1.54, 1.6, 0.95, 1.1, C["steel_dk"])
+        b.box(x + 0.25, x + 0.65, 1.45, 1.7, 0.95, 0.98, C["steel_dk"])
+        b.box(x + 0.42, x + 0.48, 1.47, 1.5, 1.34, 1.4, hexcol(CYAN), "neon")
+    b.box(287.9, 288.1, 1.45, 1.65, 0.95, 0.98, C["steel_dk"])
+    b.box(287.98, 288.02, 1.53, 1.57, 0.95, 1.3, C["steel_dk"])
+    b.box(287.93, 288.07, 1.48, 1.62, 1.3, 1.48, C["steel_dk"], "tex_metal")
     b.lamp(288.0, -0.4, 2.2, BLUE, 5.5, 1.1)
     relay = layout["relay"]
     cw.relay_mast(b, X(relay["x"]) + 0.6, 0.0)

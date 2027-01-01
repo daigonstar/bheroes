@@ -163,7 +163,7 @@ script = ExtResource("area")
 title = "THE BURIED RIVER"
 subtitle = "They paved it and forgot it"
 size = Vector2(2400, 840)
-ambient = Color(0.6, 0.7, 0.76, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_underpass"
 

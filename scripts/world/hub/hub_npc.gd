@@ -19,7 +19,9 @@ extends Node2D
 ## or one of these. Empty: just Anim, for ever.
 ##   back 3               a row that plays once, then holds its end for 3 seconds
 ##   go 1396 right        walk to 1396 pixels from the left, and face right there
+##   go upstairs 1540     the same, on the other floor ("downstairs" too)
 ##   go Cat               walk up to somebody, who waits for them
+##   go Sofa              sit down on a free seat: a station whose Action is Sit
 ##   home                 back to where you put them: end every trip with this
 ##   chat Lantern         a few words with somebody close by
 @export var routine: PackedStringArray = []
@@ -31,14 +33,16 @@ extends Node2D
 ## "walk" comes up in their Routine. 0: they stay put.
 @export var walks := 0.0
 @export var walk_speed := 22.0
-## How far they go from where you put them, in pixels, when "walk" comes up in
-## their Routine: minus is left. The next "walk" brings them home, so write it
-## in pairs, with what they do there in between.
-@export var strolls := 0.0
 ## Metres behind the play plane. 0 is level with the hero.
-@export var depth := 0.6
+@export var depth := 0.6:
+	set(v):
+		depth = v
+		_back = v
 ## Lifts the feet off the floor (metres), for someone sitting on a stool.
-@export var lift := 0.0
+@export var lift := 0.0:
+	set(v):
+		lift = v
+		_raised = v
 @export var flip := false
 ## Colour of the room's light on them.
 @export var tint := Color(0.85, 0.78, 0.74)
@@ -69,13 +73,15 @@ const RUNS_FROM := 120.0
 const SEATED: Array[StringName] = [&"sit", &"polish", &"laugh", &"drink", &"eat", &"whittle", &"meditate", &"tea", &"talk_sit", &"listen_sit", &"laugh_sit"]
 ## How close somebody has to be for a chat, and how near they stop when they
 ## walk up to them (pixels).
-const CHAT_REACH := 130.0
+const CHAT_REACH := 150.0
 const CHAT_GAP := 34.0
-## Nobody crosses more of the bunker than this after somebody.
+## Nobody goes further than this after somebody (on either floor).
 const TOO_FAR := 320.0
 ## Who speaks when in a chat: true is the one who started it.
 const CHAT_TURNS: Array[bool] = [true, false, true, false]
 const CHAT_TURN := 2.2
+## Metres per second when stepping back to a seat, or forward from it.
+const STEP_BACK := 1.5
 
 ## Not in the bunker today (HubVisit sets this).
 var away := false:
@@ -86,6 +92,11 @@ var away := false:
 var quiet := false
 var sprite: AnimatedSprite3D
 var _borrowed := false
+## How big they are beside a full-size person (their sheet says).
+var _size := 1.0
+## How far back and how high up they are now: Depth and Lift, or a seat's.
+var _back := 0.6
+var _raised := 0.0
 var _step := 0
 var _loops := 0
 var _talking := false
@@ -93,11 +104,16 @@ var _talking := false
 var _doing: StringName = &""
 ## Which way they looked before you came to talk.
 var _faced_left := false
-## Where a "go" or "home" is taking them, or NAN.
-var _goal := NAN
+## Where a "go" or "home" is taking them, while it does.
+var _going := false
+var _goal := Vector2.ZERO
 var _goal_face := 0
 ## Seconds left to hold the end of a row.
 var _hold := 0.0
+## The seat they're on, or on the way to.
+var _seat: HubStation
+## The stairs, on a trip that uses them.
+var _stairs: HubStairwell
 ## Who's waiting for them, or chatting with them.
 var _company: HubNpc
 ## Somebody has walked up to them, or is chatting with them: they stay put.
@@ -106,7 +122,12 @@ var _chat := -1.0
 ## No trips for now, just what they do on the spot (HubVisit sets this).
 var stays_put := false
 ## Where they belong. Strolls start and end here.
-var home_x := 0.0
+var home := Vector2.ZERO
+var home_x: float:
+	get:
+		return home.x
+	set(v):
+		home.x = v
 ## In a cutscene (HubScene sets this): no strolling off.
 var busy := false:
 	set(v):
@@ -115,7 +136,14 @@ var busy := false:
 		busy = v
 		if busy and _strolls():
 			_settle()
-var _out := false
+## In a cutscene away from their own furniture: stand instead of sitting or working.
+var standing := false:
+	set(v):
+		if standing == v:
+			return
+		standing = v
+		if sprite and not _on_the_way:
+			_carry_on()
 var _on_the_way := false
 ## Counts the walks they've been sent on, so a new one ends the last.
 var _errand := 0
@@ -128,14 +156,14 @@ func _ready() -> void:
 	queue_redraw()
 	if Engine.is_editor_hint():
 		return
-	home_x = position.x
+	home = position
 	_heading = -1.0 if flip else 1.0
 	set_process(appears_after != &"" or _strolls())
 
 
 ## Whether they ever leave their spot by themselves.
 func _strolls() -> bool:
-	return walks > 0.0 or strolls != 0.0 or _has_errands()
+	return walks > 0.0 or _has_errands()
 
 
 func _has_errands() -> bool:
@@ -158,14 +186,11 @@ func _process(delta: float) -> void:
 			_next()
 	elif _chat >= 0.0:
 		_chat_on(delta)
-	elif not is_nan(_goal):
+	elif _going:
 		if not _talking and _host == null:
 			_go_on(delta)
 	elif _strolls() and not _talking and _host == null and sprite.animation == &"walk":
-		if strolls != 0.0:
-			_errand_step(delta)
-		else:
-			_stroll(delta)
+		_stroll(delta)
 	elif not _strolls():
 		set_process(not sprite.visible)
 
@@ -180,42 +205,59 @@ func _stroll(delta: float) -> void:
 		_next()
 	else:
 		_face(_heading < 0.0)
-	sprite.global_position.x = global_position.x / PPM
+	_sync_sprite()
 
 
-## Out to the other end of their stroll, or home again.
-func _errand_step(delta: float) -> void:
-	var goal := home_x if _out else home_x + strolls
-	SpriteSheet.keep_step(sprite, walk_speed)
-	if position.x != goal:
-		_face(goal < position.x)
-	position.x = move_toward(position.x, goal, walk_speed * delta)
-	sprite.global_position.x = global_position.x / PPM
-	if position.x == goal:
-		_out = not _out
-		if not _out:
-			_face(flip)
-		_next()
+## Puts the picture where they are. Further back is smaller, and up the stairs.
+func _sync_sprite() -> void:
+	if sprite == null or not is_inside_tree():
+		return
+	var back := _stairs.depth_at(position, _back) if _stairs else _back
+	sprite.pixel_size = (CAMERA_DISTANCE + back) / CAMERA_DISTANCE / PPM * _size
+	sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + _raised, -back)
+
+
+## One step nearer to a place on either floor. True once they're there.
+func _step_towards(to: Vector2, distance: float, back: float, delta: float) -> bool:
+	var hub := owner as SafehouseHub
+	var way: Array[Vector2] = [to]
+	if hub:
+		way = hub.route_between(position, to)
+	if way.size() > 1 and hub:
+		_stairs = hub.get_node_or_null(^"Stairwell") as HubStairwell
+	while way.size() > 1 and position.is_equal_approx(way[0]):
+		way.pop_front()
+	if not is_equal_approx(way[0].x, position.x):
+		_face(way[0].x < position.x)
+	position = position.move_toward(way[0], distance)
+	_back = move_toward(_back, back, STEP_BACK * delta)
+	var there := way.size() == 1 and position.is_equal_approx(to)
+	if there:
+		position = to
+		_back = back
+		_stairs = null
+	_sync_sprite()
+	return there
 
 
 ## One step nearer to where "go" or "home" is taking them.
 func _go_on(delta: float) -> void:
 	if _company:
-		if not _company.free_for(self) or absf(_company.position.x - position.x) > TOO_FAR:
+		if not _company.free_for(self) or absf(_company.position.x - position.x) > _reach(_company):
 			_give_up()
 			return
-		if absf(_company.position.x - position.x) < CHAT_REACH:
+		if _near(_company):
 			_company.wait_for(self)
-		_goal = _company.position.x + (CHAT_GAP if position.x > _company.position.x else -CHAT_GAP)
-	SpriteSheet.keep_step(sprite, walk_speed)
-	if not is_equal_approx(position.x, _goal):
-		_face(_goal < position.x)
-	position.x = move_toward(position.x, _goal, walk_speed * delta)
-	sprite.global_position.x = global_position.x / PPM
-	if not is_equal_approx(position.x, _goal):
+		_goal = _company.position + Vector2(CHAT_GAP if position.x > _company.position.x else -CHAT_GAP, 0)
+	elif _seat and not _seat.free_for(self):
+		_give_up()
 		return
-	position.x = _goal
-	_goal = NAN
+	SpriteSheet.keep_step(sprite, walk_speed)
+	if not _step_towards(_goal, walk_speed * delta, _seat.seat_depth if _seat else depth, delta):
+		return
+	_going = false
+	_raised = _seat.seat_lift if _seat else lift
+	_sync_sprite()
 	if _company:
 		_face(_company.position.x < position.x)
 	elif _goal_face != 0:
@@ -223,13 +265,25 @@ func _go_on(delta: float) -> void:
 	_next()
 
 
+## Close enough for a few words.
+func _near(who: HubNpc) -> bool:
+	return is_equal_approx(who.position.y, position.y) and absf(who.position.x - position.x) < CHAT_REACH
+
+
+## How far along the bunker they'd go after somebody. On the way to the stairs
+## they can be further off than when they set out.
+func _reach(who: HubNpc) -> float:
+	return TOO_FAR if is_equal_approx(who.position.y, position.y) else TOO_FAR * 2.0
+
+
 ## The one they were walking up to has gone off somewhere: home again, and on
 ## with whatever comes after that.
 func _give_up() -> void:
 	_part()
-	_goal = NAN
+	_going = false
+	_seat = null
 	_skip_outing()
-	if position.x != home_x:
+	if position != home:
 		_step = posmod(_step - 1, routine.size())  # the "home" itself
 	_carry_on.call_deferred()
 
@@ -237,7 +291,7 @@ func _give_up() -> void:
 ## Whether somebody can walk up to them or start a chat.
 func free_for(who: HubNpc) -> bool:
 	return here() and sprite != null and not busy and not _talking and not _on_the_way \
-			and (_host == null or _host == who) and is_nan(_goal) and _company == null
+			and (_host == null or _host == who) and not _going and _company == null
 
 
 ## Stops for somebody who's on the way over.
@@ -248,21 +302,10 @@ func wait_for(who: HubNpc) -> void:
 	_play(_rest_row())
 
 
-## Shuffles along on the seat to make room, or back again. That's home now.
-func scoot(x: float) -> void:
-	var there := position.x == home_x
-	home_x = x
-	if there and sprite and is_inside_tree():
-		var t := create_tween()
-		t.tween_method(func(at: float) -> void:
-			position.x = at
-			sprite.global_position.x = global_position.x / PPM, position.x, x, 0.35)
-
-
 ## Something else to do from now on, starting at the top.
 func new_routine(steps: PackedStringArray) -> void:
 	_part()
-	_goal = NAN
+	_going = false
 	routine = steps
 	_step = 0
 	if sprite:
@@ -273,7 +316,7 @@ func new_routine(steps: PackedStringArray) -> void:
 func let_go() -> void:
 	_host = null
 	if sprite and not _talking:
-		if position.x == home_x:
+		if position == home:
 			_face(flip)
 		_carry_on()
 
@@ -292,7 +335,7 @@ func _start_chat(with: String) -> void:
 	var who := get_parent().get_node_or_null(with) as HubNpc
 	if who == _company and who != null:
 		_company = null  # walked over to them already
-	if who == null or busy or stay_home or not who.free_for(self) or absf(who.position.x - position.x) > CHAT_REACH:
+	if who == null or busy or stay_home or not who.free_for(self) or not _near(who):
 		_next.call_deferred()
 		return
 	_company = who
@@ -325,7 +368,7 @@ func _chat_turn(turn: int) -> void:
 func _end_chat() -> void:
 	_part()
 	if not _talking:
-		if position.x == home_x:
+		if position == home:
 			_face(flip)
 		_next()
 
@@ -348,6 +391,10 @@ func sitting() -> bool:
 	return SEATED.has(_doing)
 
 
+func sits_on(seat: HubStation) -> bool:
+	return _seat == seat and not _going and here()
+
+
 func _play(row: StringName) -> void:
 	sprite.speed_scale = 1.0
 	if sprite.sprite_frames.has_animation(row):
@@ -357,36 +404,27 @@ func _play(row: StringName) -> void:
 ## A cutscene is starting: whoever's out walks home, and stays there.
 func _settle() -> void:
 	_part()
-	_goal = NAN
+	_going = false
 	_hold = 0.0
-	if _has_errands():
-		_step = 0
-		if sprite:
-			_carry_on()
-			if position.x != home_x and not _on_screen(position.x):
-				place(home_x)  # too far off for anybody to see them walk
-			elif position.x != home_x:
-				await walk_to(home_x, walk_speed * 2.0, func() -> bool: return not busy)
-				if position.x == home_x:
-					_face(flip)
+	_step = 0
+	if sprite == null:
 		return
-	var walking := routine[_step] == "walk"
-	if _out and walking:  # already on the way home
-		_step = (_step + 1) % routine.size()
-	elif _out or walking:
-		_skip_outing()
-	if sprite:
+	_carry_on()
+	if position.distance_to(home) < 1.0 or not _on_screen(position):
+		place(home.x, home.y)  # there already, or too far off for anybody to see them walk
 		_carry_on()
-	_out = false
-	if sprite and position.x != home_x:
-		await walk_to(home_x, walk_speed * 2.0, func() -> bool: return not busy)
-		if position.x == home_x:
+	else:
+		await walk_to_point(home, walk_speed * 2.0, func() -> bool: return not busy)
+		if position == home:
 			_face(flip)
 
 
-func _on_screen(x: float) -> bool:
+func _on_screen(p: Vector2) -> bool:
 	var camera := get_viewport().get_camera_2d()
-	return camera == null or absf(camera.get_screen_center_position().x - x) < 360.0
+	if camera == null:
+		return true
+	var off := (camera.get_screen_center_position() - p).abs()
+	return off.x < 360.0 and off.y < 260.0
 
 
 func _face(left: bool) -> void:
@@ -403,7 +441,6 @@ func build(set_3d: Node3D) -> void:
 	sprite.shaded = false
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	sprite.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM
 	sprite.modulate = tint
 	var anchor := Vector2.ZERO
 	var cell := Vector2.ZERO
@@ -415,6 +452,7 @@ func build(set_3d: Node3D) -> void:
 		var sheet := SpriteSheet.load_sheet(path)
 		sprite.sprite_frames = sheet.frames
 		sprite.texture_filter = sheet.filter_3d()
+		_size = sheet.scale
 		if not _borrowed and FileAccess.file_exists(stand_in):
 			# Only the hero's own sheet has a run, for when a scene hurries them.
 			var extra: Array[StringName] = [&"run", travel_anim]
@@ -432,7 +470,7 @@ func build(set_3d: Node3D) -> void:
 	_face(flip)
 	sprite.process_mode = Node.PROCESS_MODE_ALWAYS  # keeps moving while a talk box pauses the game
 	set_3d.add_child(sprite)
-	sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
+	_sync_sprite()
 	if not sprite.sprite_frames.has_animation(stand_in_anim):
 		_borrowed = false
 	sprite.animation_looped.connect(_on_looped)
@@ -446,18 +484,18 @@ func build(set_3d: Node3D) -> void:
 func _on_looped() -> void:
 	_loops += 1
 	var strolling := _strolls() and sprite.animation == &"walk"
-	if routine.is_empty() or _talking or _on_the_way or strolling or _loops < routine_loops:
+	if routine.is_empty() or _talking or _on_the_way or standing or strolling or _loops < routine_loops:
 		return
-	if _host or _chat >= 0.0 or not is_nan(_goal):
+	if _host or _chat >= 0.0 or _going:
 		return
 	_next()
 
 
 ## A row that plays once is over: on to the next thing, or back to work.
 func _on_finished() -> void:
-	if _host or _chat >= 0.0 or _hold > 0.0:
+	if _host or _chat >= 0.0 or _hold > 0.0 or _going:
 		return
-	if not routine.is_empty() and not _talking and sprite.animation == StringName(routine[_step].get_slice(" ", 0)):
+	if not routine.is_empty() and not _talking and not standing and sprite.animation == StringName(routine[_step].get_slice(" ", 0)):
 		_hold = routine[_step].get_slice(" ", 1).to_float() if routine[_step].contains(" ") else 0.0
 		if _hold <= 0.0:
 			_next()
@@ -472,8 +510,6 @@ func _next() -> void:
 	_step = (_step + 1) % routine.size()
 	if routine[_step].begins_with("go ") and (busy or stay_home or stays_put):
 		_skip_outing()
-	if routine[_step] == "walk" and walks <= 0.0 and (strolls == 0.0 or busy or stay_home):
-		_skip_outing()
 	_carry_on()
 
 
@@ -481,7 +517,7 @@ func _next() -> void:
 func _skip_outing() -> void:
 	for i in routine.size():
 		_step = (_step + 1) % routine.size()
-		if routine[_step] == "walk" or routine[_step] == "home":
+		if routine[_step] == "home":
 			break
 	_step = (_step + 1) % routine.size()
 
@@ -498,7 +534,7 @@ func _carry_on() -> void:
 		_play(_rest_row())
 		return
 	var next := StringName(routine[_step]) if not routine.is_empty() else anim
-	if busy and position.x != home_x and not _on_the_way:
+	if standing or busy and position != home and not _on_the_way:
 		next = &"idle"  # no sitting down in the middle of the room
 	elif not routine.is_empty() and _errand_starts(routine[_step]):
 		return
@@ -525,28 +561,51 @@ func _errand_starts(step: String) -> bool:
 		return true
 	if words[0] != "go" and words[0] != "home":
 		return false
-	if not is_nan(_goal):  # somebody stopped them on the way
+	if _going:  # somebody stopped them on the way
 		_play(travel_anim)
 		return true
 	_part()
+	_seat = null
 	_goal_face = 0
 	if words[0] == "home":
-		_goal = home_x
+		_goal = home
 		_goal_face = -1 if flip else 1
-	elif words[1].is_valid_float():
-		_goal = words[1].to_float()
-		if words.size() > 2:
-			_goal_face = -1 if words[2] == "left" else 1
 	else:
-		_company = get_parent().get_node_or_null(words[1]) as HubNpc
-		if _company == null or not _company.free_for(self) or absf(_company.position.x - position.x) > TOO_FAR:
-			_company = null
+		words.remove_at(0)
+		var to_floor := home.y
+		if words[0] == "upstairs" or words[0] == "downstairs":
+			to_floor = (owner as SafehouseHub).stairs_top.y if words[0] == "upstairs" else 0.0
+			words.remove_at(0)
+		if words[0].is_valid_float():
+			_goal = Vector2(words[0].to_float(), to_floor)
+			if words.size() > 1:
+				_goal_face = -1 if words[1] == "left" else 1
+		elif not _go_to(words[0]):
 			_give_up()
 			return true
-		_goal = _company.position.x
+	_going = true
+	_raised = 0.0
 	_doing = &"idle"
 	_play(travel_anim)
 	set_process(true)
+	return true
+
+
+## Sets off for somebody, or for a seat. False if they're busy, or it's taken.
+func _go_to(who_or_seat: String) -> bool:
+	_company = get_parent().get_node_or_null(who_or_seat) as HubNpc
+	if _company:
+		if not _company.free_for(self) or absf(_company.position.x - position.x) > TOO_FAR:
+			_company = null
+			return false
+		_goal = _company.position
+		return true
+	_seat = owner.get_node_or_null("Stations/" + who_or_seat) as HubStation if owner else null
+	if _seat == null or not _seat.free_for(self):
+		_seat = null
+		return false
+	_goal = _seat.position
+	_goal_face = -1 if _seat.seat_faces_left else 1
 	return true
 
 
@@ -577,7 +636,7 @@ func talk(on: bool, to := NAN) -> void:
 			_face(_faced_left)
 		_talking = on
 		if not on and not quiet and sprite.sprite_frames.has_animation(after_talk) and SEATED.has(after_talk) == seated \
-				and is_nan(_goal):
+				and not _going and not standing:
 			act(after_talk)
 		else:
 			_carry_on()
@@ -590,7 +649,7 @@ func talk(on: bool, to := NAN) -> void:
 func _end_company() -> void:
 	if _chat >= 0.0:
 		_part()
-		if position.x == home_x:
+		if position == home:
 			_face(flip)
 		_step = (_step + 1) % routine.size()
 	elif _host and _host._chat >= 0.0:
@@ -621,10 +680,15 @@ func look(left: bool) -> void:
 		_face(left)
 
 
-## In a cutscene: crosses the room to x, in pixels from the left, and stops
-## there. Stop is asked on the way whether to give up. Fast ones run, if they can.
-## People whose sheet has no steps in it stay where they are.
+## In a cutscene: crosses the room to x on the floor they're on, and stops there.
 func walk_to(x: float, speed: float, stop: Callable) -> void:
+	await walk_to_point(Vector2(x, position.y), speed, stop)
+
+
+## Walks to a place on either floor, by the stairs if need be. Stop is asked on
+## the way whether to give up. Fast ones run, if they can. People whose sheet has
+## no steps in it stay where they are.
+func walk_to_point(target: Vector2, speed: float, stop: Callable) -> void:
 	var steps: Array[StringName] = [travel_anim, &"run"]
 	if speed > RUNS_FROM:
 		steps.reverse()
@@ -634,38 +698,45 @@ func walk_to(x: float, speed: float, stop: Callable) -> void:
 	_errand += 1
 	var errand := _errand
 	_part()
-	_goal = NAN
+	_going = false
+	_seat = null
 	_hold = 0.0
 	_doing = &"idle"
 	_on_the_way = true
-	_face(x < position.x)
+	_raised = 0.0
 	sprite.play(step)
 	SpriteSheet.keep_step(sprite, speed)
-	while is_inside_tree() and not stop.call() and not is_equal_approx(position.x, x):
-		position.x = move_toward(position.x, x, speed * get_process_delta_time())
-		sprite.global_position.x = global_position.x / PPM
+	while is_inside_tree() and not stop.call():
+		var delta := get_process_delta_time()
+		if _step_towards(target, speed * delta, depth, delta):
+			break
 		await get_tree().process_frame
 		if errand != _errand:
 			return
 	_on_the_way = false
+	if position == home:
+		_raised = lift
+		_sync_sprite()
 	sprite.speed_scale = 1.0
 	_carry_on()
 
 
 ## Puts them somewhere at once, facing the way they usually do there. That's
-## home from now on.
-func place(x: float) -> void:
+## home from now on. Omit y to keep them on the floor they're on.
+func place(x: float, y := NAN) -> void:
 	_errand += 1
 	_part()
-	_goal = NAN
+	_going = false
+	_seat = null
+	_stairs = null
 	_hold = 0.0
 	_on_the_way = false
-	_out = false
-	position.x = x
-	home_x = x
+	position = Vector2(x, position.y if is_nan(y) else y)
+	home = position
+	_back = depth
+	_raised = lift
 	if sprite:
-		sprite.pixel_size = (CAMERA_DISTANCE + depth) / CAMERA_DISTANCE / PPM
-		sprite.global_position = Vector3(global_position.x / PPM, -global_position.y / PPM + lift, -depth)
+		_sync_sprite()
 		_face(flip)
 
 

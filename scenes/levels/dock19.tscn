@@ -472,7 +472,7 @@ ambient = Color(0.84, 0.84, 0.94, 1)
 music = &"dock19_quay"
 
 [node name="CpGateYard" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(900, 0)
+position = Vector2(832, 0)
 script = ExtResource("cp")
 trigger_offset = -30.0
 
@@ -714,7 +714,7 @@ target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/ContainerDoor")
 label = "THE LAST CONTAINER"
 
 [node name="LoreGateOrder" type="Area2D" parent="Stage/Lore"]
-position = Vector2(720, 0)
+position = Vector2(676, 0)
 script = ExtResource("lore")
 lore_id = &"dock19_gate_order"
 
@@ -1021,7 +1021,7 @@ aegis_max = 24
 position = Vector2(1080, -230)
 
 [node name="GateRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
-position = Vector2(1380, 0)
+position = Vector2(1450, 0)
 
 [node name="GantryTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
 position = Vector2(1560, -150)
@@ -1090,7 +1090,7 @@ lore_id = &"dock19_manifest"
 drop_item = &"slag_wraps"
 meeting = PackedStringArray("IGNIS: Well, well, well! Look who crawled out of Lantern's basement! Still taking orders from suits in the dark, Renji?!", "RENJI: Step aside, Ignis. We need the manifest intact.", "IGNIS: Screw the manifest! You burn the whole barge, Voss doesn't get squat!", "RENJI: People are on that list.", "IGNIS: Then stop reading and HIT something! Six months, Renji! Come on!")
 again = PackedStringArray("IGNIS: Up! Get up! Takeda would've had you running laps for that!")
-locked = PackedStringArray("RENJI: You're reckless.", "IGNIS: And you're a damn ghost! Takeda didn't teach us to skulk around in alleys while Voss sits in a glass tower!", "RENJI: He didn't teach us to burn the evidence, either.", "IGNIS: He taught us to WIN!")
+locked = PackedStringArray("RENJI: You walked out on us, Ignis. Left me in the ash and played hero alone.", "IGNIS: And you turned into a damn ghost! Takeda didn't teach us to skulk in alleys while Voss sits in a tower!", "RENJI: He didn't teach us to run when it counted, either.", "IGNIS: I didn't RUN! I'm here to WIN!")
 reads_you = PackedStringArray("IGNIS: Seen it! Same swing since we were twelve!")
 stop_it = PackedStringArray("SAKURA: STOP IT, BOTH OF YOU!", "SAKURA: The barge is literally about to blow, and you're having a who's-the-better-orphan contest!")
 flustered = PackedStringArray("IGNIS: I... It's... I HAD IT UNDER CONTROL!", "SAKURA: Your sleeve's on fire.", "IGNIS: It's SUPPOSED to be! And I'm NOT on your little team!")
