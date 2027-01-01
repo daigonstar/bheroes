@@ -311,6 +311,9 @@ func walk_to(x: float, speed: float, stop: Callable) -> void:
 		await get_tree().process_frame
 		if errand != _errand:
 			return
+	if is_equal_approx(position.x, x):
+		position.x = x  # "nearly there" counts as there, so finish the last hair
+		sprite.global_position.x = global_position.x / PPM
 	_on_the_way = false
 	sprite.speed_scale = 1.0
 	_carry_on()

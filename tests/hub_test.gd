@@ -737,6 +737,13 @@ func _story() -> void:
 		walker._next()
 		check(walker.sprite.animation != &"walk" and walker.sprite.animation != &"lean", "...and stays (%s)" % walker.sprite.animation)
 	walker.busy = false
+	walker.position.x = at + 0.01
+	walker.flip = not walker.flip
+	walker.busy = true
+	await frames(4)
+	check(walker.position.x == at and walker.sprite.flip_h == walker.flip, "...right to the spot, even from a hair away")
+	walker.flip = not walker.flip
+	walker.busy = false
 	HubVisit.forced = 1
 	await _visit(4, true)
 	HubVisit.forced = 0
