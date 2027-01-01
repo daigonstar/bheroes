@@ -718,7 +718,7 @@ Row 6 - Teo (4): 1-2 standing still, one hand up as if holding somebody's hand; 
 
 ## 23. Edda
 
-Save as `edda_01.png`. Attach: `renji_01_locomotion.png`, `edda.png`
+Save as `edda_01.png`. Attach: `renji_01_locomotion.png`, `edda.png`, `nao_teo.png` (for her build)
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet, at the largest resolution available (4K), for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), matching the EXACT pixel density, crisp dark outlines, shading contrast and relative character scale of the attached pixel-art sheet `renji_01_locomotion.png`. Edda is a head shorter than Renji. Use that sheet ONLY for pixel style and size: do not copy its character, clothes, weapon or effects.
@@ -742,6 +742,10 @@ Row 1 - idle, looping (6): hands in the smock pockets, breathing, one glance ove
 Row 2 - talk, looping (6): one hand going, as if the brush were still in it.
 Row 3 - walk, looping (8): short steps, in no hurry.
 Row 4 - paint, looping (8): leaning in close with the brush up at face height, one tiny stroke, leaning back, wiping it off on the smock.
+
+The THIRD attached picture is a sheet of Nao, another young woman of the same game: use it for BUILD and pixel style only. Edda has the SAME slim, slight young body as Nao: small head, narrow shoulders, slender arms, long slim legs, about 6 heads tall, and she is about as tall. Never draw Nao's face, hair or clothes. Edda's hip-length cream smock hangs straight and narrow on her. Her face is 25: big eyes, smooth cheeks, no lines. GLASSES: one single pair, pushed up on top of her hair in EVERY sprite, and nothing at all in front of her eyes. In row 2 her gesturing hand is EMPTY in all 6 sprites.
+
+LAYOUT CARE: rows of exactly 6, 6, 8 and 8 sprites, 28 in all. Edda's standing height is the same in all four rows, about 16% of the canvas height. Leave a tall band of completely empty space between every two rows and wide empty columns between sprites: no sprite, hand or brush may touch or overlap another. In looping rows the change from sprite to sprite is small. In row 4 she holds the brush in her hand in every sprite. NO floor line, no text. Count the sprites in each row before finishing.
 ```
 
 # Step 3. Talking portraits
@@ -787,7 +791,7 @@ CHARACTERS, left to right:
 2) The Shepherd, as on `shepherd.png`: the smooth white head tilted, the one round pale-blue lamp lit. Rim light pale blue (#a8d8ff).
 3) Unit Ten, as on `ten.png`: level, red visor lit. Rim light red (#ff4040).
 4) Unit Nine, the same person as Volt on `volt.jpg` on her very first day: the same face and blue hair, armour brand new without one scratch, visor OFF so the blue eyes show, surprised and curious. Rim light cyan (#59c8ff).
-5) Edda, as on `edda.png`: tired, warm, in the middle of a sentence. Rim light paint blue (#6aa0e0).
+5) Edda, 25, as on `edda.png` but slimmer: big hazel eyes, smooth cheeks, glasses pushed up on her hair, warm, in the middle of a sentence. Rim light paint blue (#6aa0e0).
 Where a reference sheet is attached for a character, match it exactly for face, hair, clothes and colours, redrawn as pixel art. Never mix features between two characters.
 LIGHT: soft light from the front, and a crisp rim light along the back edge in the colour named for each character.
 
