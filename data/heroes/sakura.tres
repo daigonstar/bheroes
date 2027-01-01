@@ -73,6 +73,8 @@ launches = true
 hitstop = 0.12
 shake = 3.0
 lunge = 180.0
+cancel_frame = 4
+dash_cancel = true
 
 [sub_resource type="Resource" id="Resource_shvy"]
 resource_name = "heavy"
@@ -284,4 +286,7 @@ field_moves = Array[StringName]([&"sakura_wave", &"petal_jump"])
 air_jumps = 1
 air_jump_velocity = 418.0
 air_jump_anim = &"petal_jump"
+air_hit_lift = 190.0
+air_jump_on_dive_hit = true
+guard_chip_mult = 1.5
 dodge_speed = 520.0

@@ -129,9 +129,9 @@ mark_id = &"ward3_warden_clear"
 title = "THE CONTAINMENT WARDEN"
 subtitle = "Post 1, still on shift"
 music = &"boss_containment_warden"
-song_kicks_in = 0.0
-choruses = PackedFloat32Array(73.2, 145.8, 254.7)
-weakness_hint = PackedStringArray("LANTERN (COMM): When that shield comes at you, don't be in front of it. It takes the Warden a good while to get it round again.")
+song_kicks_in = 18.7
+choruses = PackedFloat32Array(88.5, 163.5, 209.2, 272.4)
+weakness_hint = PackedStringArray("LANTERN (COMM): When that axe drops level, don't be in front of it. It takes the Warden a good while to swing it back up.")
 
 [node name="ContainmentWarden" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("containment_warden")]
 position = Vector2(1120, 0)

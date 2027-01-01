@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z, hexcol  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COLD, COOL, DIM, GRATE, RED, STEEL, WARM,  # noqa: E402
-                         catwalk, door_x, edge, mast, place, row, sign, tall, work_lamp)
+                         catwalk, door_x, edge, keep_doors_clear, mast, place, row, sign, tall)
 
 ROOT = cw.ROOT
 OUT_DIR = os.path.join(ROOT, "assets", "3d", "dock19")
@@ -38,6 +38,15 @@ with open(os.path.join(ROOT, "assets", "textures", "dock19", "pieces.json")) as 
 
 
 # ---------------------------------------------------------------- harbour pieces
+
+
+def work_lamp(b, x, z, col):
+    cw.yard_lamp(b, x, z, 1.1, hexcol(col))
+    b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
+
+
+CARGO = (0.95, 0.88, 0.84)  # crates and drums, bright enough to read as solid
+
 
 def bar(b, x0, z0, x1, z1, y, t, col=STEEL, mat="tex_metal", d=None):
     """A straight steel bar between two points, at any angle, at depth y."""
@@ -106,7 +115,7 @@ def quay(b, x0, x1, back, burnt=False, face=True):
     i = 0
     while x < x1 - 1.0:  # lamps set in the wall, so the lower screen is never a black block
         c = FIRE if burnt and i % 2 else SODIUM
-        b.box(x - 0.2, x + 0.2, FRONT - 0.2, FRONT - 0.1, -0.62, -0.5, hexcol(c), "neon")
+        cw.bulkhead_lamp(b, x, FRONT, -0.6, hexcol(c))
         b.lamp(x, FRONT - 1.3, -1.0, c, 5.0, 1.1)
         x += 6.2
         i += 1
@@ -231,12 +240,14 @@ def tier(b, x0, x1, z, brace=2.0, col=SODIUM, n=0, lamp=0.8):
         b.lamp((x0 + x1) / 2, -1.0, z + 1.4, col, 5.0, lamp)
 
 
-def door(b, x, y, z=0.0, piece="door3d_ticket", light=SODIUM):
+def door(b, x, y, z=0.0, piece="door3d_ticket", light=SODIUM, step=True):
     w, h = (v * cw.TEXEL_M * cw.depth_scale(y) for v in cw.piece_size(piece))
     b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y + 0.02, y + 0.2, z, z + h + 0.16, BRIGHT, "tex_concrete")
     place(b, piece, x, z, y, col=(0.55, 0.5, 0.5))
     b.box(x - 0.5, x + 0.5, y - 0.2, y, z + h + 0.24, z + h + 0.32, hexcol(light), "neon")
     b.lamp(x, y - 1.1, z + 2.0, light, 4.5, 0.9)
+    if step:  # False for a door nobody can use
+        cw.doorstep(b, x, y, z, w)
 
 
 def ember(b, x, y, z, e=1.6, r=7.0):
@@ -390,7 +401,7 @@ def dress_gate(b, layout):
         floodlight(b, x, y)
     bollards(b, 28.0, 38.0, 5.2, 4.8)
     for piece, x, y in (("cargo", 9.6, 2.2), ("cargo", 21.4, 2.6), ("nets", 34.6, 2.9), ("lifebelt", 26.5, 2.2), ("cargo", 40.6, 2.4)):
-        place(b, piece, x, 0.0 if piece != "lifebelt" else 1.2, y, col=STEEL)
+        place(b, piece, x, 0.0 if piece != "lifebelt" else 1.2, y, col=CARGO if piece == "cargo" else STEEL)
     b.box(26.45, 26.6, 2.25, 2.4, 0.0, 2.4, C["steel_dk"], "tex_metal")
     for x in (6.6, 18.6, 25.0, 34.0):
         work_lamp(b, x, 0.0, SODIUM)
@@ -459,7 +470,7 @@ def dress_burning(b, layout):
         bar(b, x + 1.6 * k, 1.9, x + 2.3 * k, 0.7, 1.7, 0.3, (0.7, 0.55, 0.2), "tex_metal")
         b.box(x - 0.3, x + 0.3, 1.54, 1.6, 0.4, 0.55, C["n_red"], "neon")
     for piece, x, y in (("cargo", 109.6, 2.8), ("cargo", 131.8, 3.0), ("cargo", 147.0, 2.6)):
-        place(b, piece, x, 0.0, y, col=(0.5, 0.42, 0.4))
+        place(b, piece, x, 0.0, y, col=CARGO if piece == "cargo" else (0.5, 0.42, 0.4))
     for x in (106.2, 126.6, 145.4):
         work_lamp(b, x, 0.0, SODIUM)
     floodlight(b, 139.6, 3.0)
@@ -502,7 +513,7 @@ def dress_barge(b, layout):
         ember(b, x, -0.6, Z(-320) + 1.0, 1.6, 7.0)
     for x in (155.6, 160.2):
         ember(b, x, 0.4, 2.8, 1.3, 6.0)
-    place(b, "cargo", 156.4, Z(-56), 2.8, col=STEEL)
+    place(b, "cargo", 156.4, Z(-56), 2.8, col=CARGO)
     for x in (158.0, 176.0, 194.0):
         streak(b, x, 12.0, FIRE, 0.9)
 
@@ -513,13 +524,12 @@ def dress_deck(b, layout):
     row(b, ("fence_barbed",), x0 + 0.3, x1 - 0.5, z, 6.6, col=(0.55, 0.5, 0.52))
     stack(b, 199.4, z, 3.6, ("o",), lamps=False)
     stack(b, 222.0, z, 3.6, ("g",), lamps=False)
-    place(b, "cargo", 208.6, z, 2.8, col=STEEL)
-    place(b, "cargo", 219.0, z, 3.0, col=STEEL)
+    place(b, "cargo", 208.6, z, 2.8, col=CARGO)
+    place(b, "cargo", 219.0, z, 3.0, col=CARGO)
     b.box(212.8, 215.6, 3.2, 5.6, z, z + 0.5, WARM, "tex_plate")  # the winch
     b.cyl((214.2, 4.4, z + 1.1), 0.8, 2.4, "x", (0.36, 0.32, 0.32), 12, "tex_wall_rust")
     for i, x in enumerate((199.0, 204.0, 209.0, 214.0, 219.0, 224.0, 228.6)):
-        b.box(x - 0.07, x + 0.07, 2.2, 2.34, z, z + 2.9, C["steel_dk"])
-        b.box(x - 0.28, x + 0.28, 2.0, 2.2, z + 2.8, z + 2.95, hexcol(SODIUM), "neon")
+        cw.yard_lamp(b, x, z, 2.2, hexcol(SODIUM))
         b.lamp(x, -0.4, z + 2.3, SODIUM if i % 2 else FIRE, 6.5, 1.3)
     for x in (201.0, 211.0, 225.0):
         ember(b, x, 9.0, z + 3.0, 1.8, 10.0)
@@ -550,15 +560,15 @@ def dress_pier(b, layout):
     # The gangway up to it, roped off.
     b.hull([(relay - 1.2, 6.0, 0.0), (relay + 1.2, 6.0, 0.0), (relay + 1.2, y, 1.9), (relay - 1.2, y, 1.9),
             (relay - 1.2, 6.0, 0.2), (relay + 1.2, 6.0, 0.2), (relay + 1.2, y, 2.1), (relay - 1.2, y, 2.1)], BRIGHT, "tex_plat_grate")
-    b.box(relay - 0.9, relay + 0.9, y - 0.08, y, 2.0, 4.4, hexcol("e8f8ff"), "neon")
+    b.box(relay - 0.9, relay + 0.9, y - 0.08, y, 2.0, 4.4, hexcol("e8f8ff"), "neon", pane="")
     b.lamp(relay, y - 3.0, 3.4, COLD, 8.0, 1.8)
     for x, col in ((236.0, SODIUM), (255.4, COLD)):
         floodlight(b, x, 3.4, col)
     for x in (241.6, 252.0, 262.4):
         work_lamp(b, x, 0.0, COLD)
     bollards(b, 234.0, 268.0, 5.2, 5.4)
-    place(b, "cargo", 239.0, 0.0, 2.6, col=STEEL)
-    place(b, "cargo", 254.6, 0.0, 2.8, col=STEEL)
+    place(b, "cargo", 239.0, 0.0, 2.6, col=CARGO)
+    place(b, "cargo", 254.6, 0.0, 2.8, col=CARGO)
     b.box(245.6, 247.4, 1.9, 2.1, 0.6, 2.4, COOL, "tex_plate")  # the loading board
     b.box(245.75, 247.25, 1.84, 1.9, 0.8, 2.25, (0.1, 0.32, 0.38), "neon")
     for i in range(4):
@@ -604,7 +614,9 @@ def write(name, b, far=None):
 
 def load_layout(level):
     with open(os.path.join(ROOT, "levels", level, "layout.json")) as f:
-        return json.load(f)
+        layout = json.load(f)
+    keep_doors_clear(layout)
+    return layout
 
 
 def main():

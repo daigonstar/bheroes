@@ -108,6 +108,8 @@ var _fly_speed := 0.0  ## sideways, while thrown: last tick's
 var _by_hero := false  ## thrown by a hero, so splats and pile-ups may stop time
 var _bowled: Array[Enemy] = []  ## who this body has knocked over on this flight
 var _ward_power := -1.0  ## looked up on the first hit
+var _mark_time := 0.0  ## Kuro's mark: next backstab/ambush pops it
+var _static_time := 0.0  ## Volt's static charge: heavy/arc_slam detonates it
 
 @onready var visual: Node2D = $Visual
 @onready var sprite: AnimatedSprite2D = $Visual/Sprite
@@ -135,6 +137,12 @@ func _physics_process(delta: float) -> void:
 	_since_hit += delta
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_aegis_glow = maxf(_aegis_glow - delta * 3.0, 0.0)
+	if state == State.DEAD:
+		_mark_time = 0.0
+		_static_time = 0.0
+	else:
+		_mark_time = maxf(_mark_time - delta, 0.0)
+		_static_time = maxf(_static_time - delta, 0.0)
 	if aegis_max > 0 and aegis_hp <= 0:
 		_aegis_down += delta
 		if _aegis_down >= aegis_regen and state != State.STAGGER:
@@ -672,11 +680,52 @@ func _top_y() -> float:
 	return 56.0
 
 
+func apply_mark(duration := 4.0) -> void:
+	if state != State.DEAD:
+		_mark_time = maxf(_mark_time, duration)
+
+
+func is_marked() -> bool:
+	return _mark_time > 0.0 and state != State.DEAD
+
+
+func consume_mark() -> bool:
+	if not is_marked():
+		return false
+	_mark_time = 0.0
+	return true
+
+
+func apply_static(duration := 5.0) -> void:
+	if state != State.DEAD:
+		_static_time = maxf(_static_time, duration)
+
+
+func is_static() -> bool:
+	return _static_time > 0.0 and state != State.DEAD
+
+
+func consume_static() -> bool:
+	if not is_static():
+		return false
+	_static_time = 0.0
+	return true
+
+
 func _draw() -> void:
 	if aegis_max > 0 and state != State.DEAD and (aegis_up() or _aegis_glow > 0.0):
 		_draw_aegis()
 	if star_shows():
 		AstralSight.draw_star(self, _star_point(), 7.0 + 2.0 * sin(_state_time * 20.0))
+	if is_marked():
+		var p := Vector2(0, -_top_y() - 10.0)
+		var r := 5.0 + 1.0 * sin(_state_time * 14.0)
+		var pts := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0), p + Vector2(0, -r)])
+		draw_polyline(pts, Color(0.96, 0.25, 0.37, 0.95), 1.5)
+	if is_static():
+		var c := Vector2(0, -_top_y() * 0.55)
+		var rad := 16.0 + 2.0 * sin(_state_time * 18.0)
+		draw_arc(c, rad, 0.0, TAU, 16, Color(0.22, 0.86, 1.0, 0.75), 1.5)
 	if Combat.debug_draw and _debug_rect.has_area():
 		draw_rect(Rect2(_debug_rect.position - global_position, _debug_rect.size), Color(0.2, 0.8, 1, 0.5))
 

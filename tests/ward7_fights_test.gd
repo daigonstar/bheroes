@@ -90,6 +90,8 @@ func _run() -> void:
 	l.position = Vector2(2700, 0)
 	level.add_child(l)
 	check(await until(func() -> bool: return l.is_locked(), 300), "rail-lancer aims, then locks")
+	var barrel := l._gun_art.global_transform * (RailLancer.BARREL + l._gun_art.offset + SpriteSheet.load_sheet(l.sprite_sheet).anchor + RailLancer.PIVOT)
+	check(l._gun_art.visible and barrel.distance_to(l.muzzle()) < 1.0, "the laser leaves from the end of the painted barrel")
 	keep_safe()
 	hero._invulnerable = 0.0
 	var before := hero.hp
@@ -97,6 +99,7 @@ func _run() -> void:
 		await get_tree().physics_frame
 	check(hero.hp < before, "standing on the line gets hit")
 	check(await until(func() -> bool: return l.is_locked(), 400), "rail-lancer aims again")
+	var level_tilt := l._gun_art.rotation
 	var spot := hero.global_position
 	hero.global_position = Vector2(spot.x, spot.y - 160.0)  # off the line
 	keep_safe()
@@ -104,6 +107,12 @@ func _run() -> void:
 	before = hero.hp
 	await frames(24)
 	check(hero.hp == before, "leaving the line avoids the shot")
+	await until(func() -> bool: return l.current_move == null, 200)
+	await until(func() -> bool:
+		hero.global_position = Vector2(spot.x, spot.y - 160.0)
+		hero.velocity = Vector2.ZERO
+		return l.is_locked(), 400)
+	check(l._gun_art.rotation < level_tilt - 0.3, "the gun tilts up at a hero above")
 	l.queue_free()
 
 	# The captain.

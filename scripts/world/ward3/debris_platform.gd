@@ -9,7 +9,6 @@ extends AnimatableBody2D
 ## The hero can jump up through it, like any thin platform. The 3D slab from the
 ## set's kit shows while it's solid.
 
-const MODEL := "res://assets/3d/ward3/kit/debris.glb"
 const MODEL_WIDTH := 120.0
 const PX_PER_M := 40.0
 const HEIGHT := 14.0
@@ -102,16 +101,9 @@ func _rebuild() -> void:
 
 
 func _add_model() -> void:
-	var set_3d := get_tree().get_first_node_in_group(&"set_3d")
-	if set_3d == null or not ResourceLoader.exists(MODEL):
-		return
-	var dressed := Ps1Set.new()
-	dressed.own_textures = texture_dir
-	dressed.more_textures = PackedStringArray(["res://assets/textures/centre"])
-	dressed.add_child((load(MODEL) as PackedScene).instantiate())
-	dressed.scale.x = size.x / MODEL_WIDTH
-	set_3d.add_child(dressed)
-	_model = dressed
+	_model = Ward3Model.add(self, "debris", texture_dir)
+	if _model:
+		_model.scale.x = size.x / MODEL_WIDTH
 	queue_redraw()
 
 

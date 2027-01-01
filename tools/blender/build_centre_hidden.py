@@ -24,6 +24,9 @@ STEEL = C["steel_dk"]
 WATER = "2a6a86"
 
 
+BRASS = (0.5, 0.4, 0.24)
+
+
 def box_of(s):
     return X(s["x"]), X(s["x"] + s["w"]), Z(s["y"] + s["h"]), Z(s["y"])
 
@@ -166,7 +169,7 @@ def interchange(b, layout):
     place(b, "crates", 60.6, low, 2.4, col=CARD)
     place(b, "missing_posters", 40.4, 0.5, back - 0.14, col=(0.42, 0.42, 0.48))
     b.box(42.4, 43.6, back - 0.3, back - 0.14, 2.6, 3.8, CLEAN, "tex_pale_stone")  # the stuck clock
-    b.box(42.55, 43.45, back - 0.34, back - 0.3, 2.75, 3.65, (0.7, 0.68, 0.6), "neon")
+    b.box(42.55, 43.45, back - 0.34, back - 0.3, 2.75, 3.65, (0.7, 0.68, 0.6), "neon", pane="")
     b.box(42.98, 43.02, back - 0.38, back - 0.34, 3.2, 3.58, (0.02, 0.02, 0.04), "neon")
     b.box(43.0, 43.3, back - 0.38, back - 0.34, 3.18, 3.22, (0.02, 0.02, 0.04), "neon")
     doors(b, dict(doors=[d for d in layout["doors"] if d["id"] != "market_stairs"]), "door_service", back - 0.12, 3000.0, WHITE)
@@ -274,8 +277,7 @@ def night_market(b, layout):
             b.box(x - 1.7 + k * 0.425, x - 1.275 + k * 0.425, 1.2, 2.5, 2.66, 2.74, cloth if k % 2 else (0.68, 0.64, 0.6))
             b.box(x - 1.7 + k * 0.425, x - 1.275 + k * 0.425, 1.16, 1.2, 2.42, 2.74, cloth if k % 2 else (0.68, 0.64, 0.6))
         for k in range(5):
-            h = 0.12 + (k * 7 % 3) * 0.08
-            b.box(x - 1.2 + k * 0.5, x - 0.9 + k * 0.5, 1.6, 1.9, 1.02, 1.02 + h, hexcol((GOLD, CYAN, PINK, WHITE)[(i + k) % 4]), "neon")
+            b.quad(x - 1.28 + k * 0.52, x - 0.82 + k * 0.52, 1.02, 1.42, 1.6, "pane_goods_%d" % (1 + (i + k * 2) % 3), "cut", tuple(0.5 + v * 0.5 for v in hexcol((GOLD, CYAN, PINK, WHITE)[(i + k) % 4])))
         b.lamp(x, 0.6, 2.0, glow, 5.0, 1.3)
         b.lamp(x, 2.4, 3.4, glow, 4.5, 0.6)
     # Paper lanterns on strings, all the way along.
@@ -285,7 +287,7 @@ def night_market(b, layout):
         while x < right - 1.0:
             if row or not 21.8 < x < 43.8:
                 c = (WARM, PINK, GOLD)[n % 3]
-                b.box(x - 0.2, x + 0.2, 0.9, 1.3, z - 0.5, z, tuple(v * 0.9 for v in hexcol(c)), "neon")
+                cw.paper_lantern(b, x, 1.1, z, tuple(v * 0.9 for v in hexcol(c)), 0.23, 0.56)
                 b.box(x - 0.02, x + 0.02, 1.08, 1.12, z, z + 0.4, STEEL)
                 if n % 2 == 0:
                     b.lamp(x, 0.0, z - 1.0, c, 5.5, 0.9)
@@ -306,7 +308,7 @@ def night_market(b, layout):
 
 def hidden_rooms(b, layout):
     top = Z(-280)
-    look = {"studio": ("back_brick", "carpet", PALE, 4.0), "flat": ("gala_wall", "marble", PALE, 4.4), "watch": ("ward_panel", "ward_panel", DUSK, 4.4)}
+    look = {"studio": ("back_brick", "carpet", (0.33, 0.31, 0.37), 4.0), "flat": ("gala_wall", "marble", PALE, 4.4), "watch": ("ward_panel", "ward_panel", DUSK, 4.4)}
     for s in layout["solids"]:
         x0, x1, z0, z1 = box_of(s)
         k = s["kind"]
@@ -321,7 +323,11 @@ def hidden_rooms(b, layout):
             b.box(x0, x1, -0.5, 1.2, z0 - 0.9 if z1 < 2 else 1.45, z1 - 0.06, (0.2, 0.2, 0.26), "tex_metal")
             b.box(x0 - 0.03, x1 + 0.03, -0.54, 1.2, z1 - 0.06, z1, GRATE, "tex_plate")
             for q in range(3):
-                b.box(x0 + 0.3 + q * 0.9, x0 + 0.8 + q * 0.9, -0.54, -0.5, z1 - 0.7, z1 - 0.3, hexcol("6affa8" if q % 2 else PINK), "neon")
+                cx, cz = x0 + 0.55 + q * 0.9, z1 - 0.62  # speakers, and a small light over each
+                b.cyl((cx, -0.52, cz), 0.33, 0.06, "y", (0.34, 0.34, 0.42), 14, "tex_metal")
+                b.cyl((cx, -0.56, cz), 0.26, 0.04, "y", (0.05, 0.05, 0.08), 14)
+                b.cyl((cx, -0.59, cz), 0.1, 0.04, "y", (0.3, 0.3, 0.38), 10)
+                b.box(cx + 0.3, cx + 0.36, -0.54, -0.5, z1 - 0.24, z1 - 0.18, hexcol("6affa8" if q % 2 else PINK), "neon")
         elif k == "shelf":
             b.box(x0, x1, -0.4, 1.2, z1 - 0.14, z1, (0.5, 0.36, 0.26), "tex_wood")
             b.box(x0, x1, -0.44, -0.4, z1 - 0.12, z1 - 0.06, hexcol(GOLD), "neon")
@@ -331,7 +337,10 @@ def hidden_rooms(b, layout):
             b.box(x0, x1, -0.5, 1.2, max(0.0, z1 - 1.3), z1 - 0.06, (0.22, 0.22, 0.32), "tex_metal")
             b.box(x0 - 0.03, x1 + 0.03, -0.54, 1.2, z1 - 0.06, z1, GRATE, "tex_plate")
             for q in range(5):
-                b.box(x0 + 0.2 + q * 0.6, x0 + 0.5 + q * 0.6, -0.54, -0.5, z1 - 0.5, z1 - 0.36, hexcol((VIOLET, CYAN)[q % 2]), "neon")
+                qx, c = x0 + 0.2 + q * 0.6, hexcol((VIOLET, CYAN)[q % 2])  # a small screen over a row of keys
+                b.quad(qx, qx + 0.46, z1 - 0.56, z1 - 0.2, -0.54, "pane_screen", "glow", c)
+                for key in range(4):
+                    b.box(qx + key * 0.12, qx + 0.07 + key * 0.12, -0.54, -0.5, z1 - 0.72, z1 - 0.66, tuple(v * 0.5 for v in c), "neon")
         else:
             raise SystemExit(f"no look for a '{k}' block")
     for d in layout["doors"]:
@@ -343,9 +352,21 @@ def hidden_rooms(b, layout):
         x, z = 4.4 + (i % 8) * 0.72, 3.0 + (i // 8) * 0.72
         b.box(x, x + 0.6, 3.86, 4.0, z, z + 0.6, (0.42, 0.36, 0.3) if (i + i // 8) % 2 else (0.3, 0.26, 0.26), "tex_wood")
     b.box(15.6, 19.0, 3.84, 4.0, 2.2, 5.6, SHADE, "tex_metal")
-    for k in range(24):
-        x, z = 15.8 + (k % 6) * 0.53, 2.4 + (k // 6) * 0.8
-        b.box(x, x + 0.4, 3.8, 3.84, z, z + 0.6, tuple(v * (0.3 + 0.12 * (k * 5 % 6)) for v in hexcol((PINK, VIOLET, BLUE)[k % 3])), "neon")
+    sleeves = ((0.63, 0.24, 0.39), (0.30, 0.30, 0.63), (0.75, 0.63, 0.48), (0.24, 0.42, 0.51), (0.45, 0.27, 0.54), (0.18, 0.18, 0.24))
+    for row in range(4):  # record spines leaning on four boards, with one sleeve facing out on each
+        z = 2.3 + row * 0.8
+        b.box(15.65, 18.95, 3.5, 3.84, z, z + 0.06, (0.4, 0.28, 0.2), "tex_wood")
+        face, x, k = 15.95 + (row * 5 % 4) * 0.6, 15.75, row * 7
+        while x < 18.75:
+            if face <= x < face + 0.62:
+                b.box(x, x + 0.56, 3.56, 3.62, z + 0.06, z + 0.62, sleeves[k % 6])
+                b.cyl((x + 0.28, 3.54, z + 0.34), 0.2, 0.03, "y", (0.05, 0.05, 0.08), 14)
+                b.cyl((x + 0.28, 3.52, z + 0.34), 0.07, 0.03, "y", sleeves[(k + 2) % 6], 10)
+                x, face = x + 0.62, 0.0
+            else:
+                b.box(x, x + 0.09, 3.58, 3.84, z + 0.06, z + 0.56 + 0.03 * (k * 5 % 3), sleeves[(k * k + k // 3) % 6])
+                x += 0.12 if k % 7 else 0.24
+            k += 1
     b.lamp(17.2, 2.0, 3.6, PINK, 6.0, 1.2)
     b.box(6.8, 9.2, 1.6, 2.4, 0.0, 1.0, (0.36, 0.28, 0.24), "tex_wood")
     for x in (7.1, 8.3):
@@ -356,18 +377,17 @@ def hidden_rooms(b, layout):
         b.lamp(x, -0.2, 3.6, c, 6.5, 1.2)
     # The flat: dust sheets, one lamp, and the crossing in the window.
     f = 30.0
-    b.box(f + 8.2, f + 13.6, 4.3, 4.4, 1.3, 5.6, (0.09, 0.1, 0.24), "neon")
-    for k in range(30):
-        x, z = f + 8.4 + (k * 1.7) % 5.0, 1.4 + (k * 0.93) % 3.9
-        b.box(x, x + 0.16, 4.27, 4.3, z, z + 0.22, hexcol((WARM, CYAN, PINK, WHITE)[k % 4]), "neon")
+    for k in range(2):
+        b.box(f + 8.2 + k * 2.7, f + 10.9 + k * 2.7, 4.3, 4.4, 1.3, 5.6, (0.8, 0.8, 0.8), "neon", pane="pane_city")
     for x in (f + 8.1, f + 10.85, f + 13.6):
-        b.box(x, x + 0.12, 4.16, 4.3, 1.2, 5.7, CLEAN, "tex_pale_stone")
-    b.box(f + 8.0, f + 13.8, 4.0, 4.3, 1.14, 1.3, CLEAN, "tex_marble")
+        b.box(x, x + 0.12, 4.16, 4.3, 1.2, 5.7, BRASS, "tex_metal")
+    b.box(f + 8.0, f + 13.8, 4.0, 4.3, 1.14, 1.3, SHADE, "tex_marble")
     for x0, x1, h in ((f + 4.6, f + 7.2, 1.1), (f + 14.4, f + 16.8, 0.9)):
         b.box(x0, x1, 2.2, 3.4, 0.0, h, SHADE, "tex_pale_stone")
         b.box(x0 + 0.2, x1 - 0.2, 3.0, 3.5, h, h + 0.6, SHADE, "tex_pale_stone")
     b.box(f + 17.4, f + 17.5, 2.4, 2.5, 0.0, 1.9, STEEL)
-    b.box(f + 17.1, f + 17.8, 2.1, 2.8, 1.9, 2.4, hexcol(WARM), "neon")
+    b.taper(f + 17.45, 2.45, 1.85, 2.4, 0.42, 0.36, 0.22, 0.2, tuple(v * 0.8 for v in hexcol(WARM)), "neon")
+    b.box(f + 17.2, f + 17.7, 2.2, 2.7, 0.0, 0.06, STEEL)
     b.lamp(f + 17.4, 1.2, 2.4, WARM, 7.0, 1.4)
     b.lamp(f + 10.8, 2.0, 3.6, PINK, 7.0, 1.2)
     b.lamp(f + 4.0, 0.0, 3.4, BLUE, 6.5, 0.9)
@@ -377,8 +397,7 @@ def hidden_rooms(b, layout):
         x, z = w + 5.6 + (i % 9) * 1.42, 2.0 + (i // 9) * 1.25
         c = {4: (0.9, 0.42, 0.24), 13: (0.62, 0.62, 0.68)}.get(i, tuple(v * (0.25 + 0.1 * (i * 7 % 5)) for v in hexcol((BLUE, CYAN, VIOLET)[i % 3])))
         b.box(x, x + 1.3, 4.24, 4.4, z, z + 1.12, SHADE, "tex_metal")
-        b.box(x + 0.08, x + 1.22, 4.2, 4.24, z + 0.08, z + 1.04, c, "neon")
-        b.box(x + 0.55, x + 0.75, 4.18, 4.2, z + 0.1, z + 0.6, (0.02, 0.02, 0.05), "neon")
+        b.box(x + 0.08, x + 1.22, 4.2, 4.24, z + 0.08, z + 1.04, tuple(min(1.0, v * 1.4) for v in c), "neon", pane="pane_screen")
     for x in (w + 7.6, w + 9.4):
         b.box(x - 0.35, x + 0.35, 2.0, 2.7, 0.5, 0.62, STEEL, "tex_metal")
         b.box(x - 0.35, x + 0.35, 1.9, 2.0, 0.62, 1.5, STEEL, "tex_metal")
@@ -418,11 +437,11 @@ def buried_river(b, layout):
     for i in range(110):
         x = (i * 3.7) % (right - 2.0)
         y = 2.0 + (i * 1.3) % 5.2
-        b.box(x, x + 0.8 + (i % 4) * 0.4, y, y + 0.07, -0.04, 0.0, hexcol((CYAN, WHITE, BLUE)[i % 3]), "neon")
+        b.box(x, x + 0.8 + (i % 4) * 0.4, y, y + 0.05, -0.04, 0.0, tuple(c * (0.36 + 0.1 * (i % 4)) for c in hexcol((CYAN, WATER, BLUE)[i % 3])), "neon")
     for x in range(4, 60, 9):  # brick arches carrying the plaza
         b.box(x - 0.6, x + 0.6, 4.6, 5.8, -0.6, top, PALE, "tex_brick_wall")
         b.box(x - 0.9, x + 0.9, 4.5, 5.9, top - 2.2, top - 1.6, CLEAN, "tex_pale_stone")
-        b.box(x - 0.7, x + 0.7, 4.52, 4.6, 2.2, 2.3, hexcol(CYAN if x % 2 else WARM), "neon")
+        cw.bulkhead_lamp(b, x, 4.6, 2.4, hexcol(CYAN if x % 2 else WARM))
         for z in (3.0, 8.6, 14.0):
             b.lamp(x + 2.4, 0.2, z, (CYAN, WARM, BLUE)[(x + int(z)) % 3], 7.5, 1.1)
     for x, z0, z1 in ((14.4, 0.0, top), (39.6, 0.0, Z(-486)), (49.4, 0.0, top)):  # downpipes

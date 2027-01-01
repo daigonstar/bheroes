@@ -46,17 +46,17 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate, and no afterimages. The game draws those.
 - No furniture, ground shadows, text, numbers, labels or UI.
 
-CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: tall, lean and elegant, unhurried, a little bored. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: a high-born prodigy turned arrogant, theatrical Time Phantom — tall, lean, smug, and contemptuous, with a dangerous, splintered-mind edge underneath the aristocratic polish. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: WHITE, smooth and slicked straight back.
-- Face: a wide, glowing mint-green visor covers both eyes. Calm mouth. Never smiling broadly.
-- Clothes, armour and blade: exactly as on the reference sheet, every piece on the same side in every frame.
-- He moves as little as he can. Even his attacks look like somebody straightening a picture on a wall.
+- Face: a wide, opaque glowing mint-green visor covers both eyes; sharp pale jaw with a small smug, mocking smirk.
+- Clothes, armour and blade: dark emerald and charcoal tall-collared trenchcoat with thin green circuit seams, diagonal chest strap, dark gloves and boots, slim emerald-edged katana (scabbard at left hip) — every piece on the same side in every frame. No scarf.
+- Body language: effortless high-born swagger and theatrical Devil May Cry flair — chin lifted, free hand tucked behind his back or at his lapel, crisp one-handed flourishes, dismissive snaps, and dramatic coat-tail movement. He fights like an arrogant fencing genius mocking lesser beings.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (25 sprites), left to right:
-Row 1 - idle, looping (6): standing upright, blade low, weight on the back foot, almost still. Only the coat and the light on the visor move.
-Row 2 - walk, looping (8): a slow, even stroll, back straight, as if crossing a gallery.
-Row 3 - guard (4): blade raised across the body in one hand, the other hand behind the back.
-Row 4 - slash_1 (7): 1-3 blade drawn back at shoulder height (anticipation, must be very clear), 4-5 one flat, high cut at neck height, 6-7 following through, already looking elsewhere.
+Row 1 - idle, looping (6): smug, upright aristocratic poise, chin slightly lifted, katana angled low in one hand, free hand tucked near the lapel, coat hem shifting lightly and mint visor gleaming.
+Row 2 - walk, looping (8): unhurried, gliding high-born swagger, head tilted slightly in contempt, katana trailing effortlessly at his side, coat tails sweeping smoothly.
+Row 3 - guard (4): blade raised casually across the body in one hand, the other hand tucked behind his back — parrying like it is beneath him.
+Row 4 - slash_1 (7): 1-3 crisp, mocking one-handed wind-up at shoulder height, chin cocked (anticipation, must be very clear), 4-5 razor-fast flat cut at neck height with coat snapping back, 6-7 flicking the blade clean with a smug tilt of the head, already dismissing his target.
 ```
 
 ---
@@ -79,16 +79,16 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate, and no afterimages. The game draws those.
 - No furniture, ground shadows, text, numbers, labels or UI.
 
-CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: tall, lean and elegant, unhurried, a little bored. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: a high-born prodigy turned arrogant, theatrical Time Phantom — tall, lean, smug, and contemptuous, with a dangerous, splintered-mind edge underneath the aristocratic polish. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: WHITE, smooth and slicked straight back.
-- Face: a wide, glowing mint-green visor covers both eyes. Calm mouth. Never smiling broadly.
-- Clothes, armour and blade: exactly as on the reference sheet, every piece on the same side in every frame.
-- He moves as little as he can. Even his attacks look like somebody straightening a picture on a wall.
+- Face: a wide, opaque glowing mint-green visor covers both eyes; sharp pale jaw with a small smug, mocking smirk.
+- Clothes, armour and blade: dark emerald and charcoal tall-collared trenchcoat with thin green circuit seams, diagonal chest strap, dark gloves and boots, slim emerald-edged katana (scabbard at left hip) — every piece on the same side in every frame. No scarf.
+- Body language: effortless high-born swagger and theatrical Devil May Cry flair — crisp flourishes, dramatic coat tails, and sharp arrogance that only slips when he overcommits.
 
 EXACT LAYOUT: 3 HORIZONTAL ROWS (23 sprites), left to right:
-Row 1 - slash_2 (7): 1-3 blade low behind the hip (anticipation), 4-5 a rising cut from the shins, 6-7 recovering.
-Row 2 - surge (8): 1-3 crouched, one hand on the floor, light gathering at the feet (anticipation, must be very clear), 4-6 a long, very low dash, blade trailing, 7-8 sliding to a stop on one knee, off balance and open.
-Row 3 - drop (8): 1-3 in the air, knees up, blade over the head (anticipation), 4-5 falling blade first, 6-8 landed, crouched, blade in the ground.
+Row 1 - slash_2 (7): 1-3 low theatrical fencing coil, blade tucked behind the hip with a smug grin (anticipation), 4-5 sweeping rising emerald cut from the shins with coat flaring wide, 6-7 effortless one-handed twirl back into aristocratic poise.
+Row 2 - surge (8): 1-3 sleek fencing crouch, one gloved hand brushing the floor, emerald light gathering at the boots (anticipation, must be very clear), 4-6 blistering low dash forward with blade and coat streaming back, 7-8 skidding to a stop on one knee, off balance and visibly irritated that he missed.
+Row 3 - drop (8): 1-3 poised airborne with knees tucked and emerald katana raised overhead like an executioner (anticipation), 4-5 diving blade-first, coat whipping straight up, 6-8 landing crouched with the blade driven cleanly into the ground before rising with a sneer.
 ```
 
 ---
@@ -111,17 +111,17 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate, and no afterimages. The game draws those.
 - No furniture, ground shadows, text, numbers, labels or UI.
 
-CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: tall, lean and elegant, unhurried, a little bored. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: a high-born prodigy turned arrogant, theatrical Time Phantom — tall, lean, smug, and contemptuous, with a dangerous, splintered-mind edge underneath the aristocratic polish. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: WHITE, smooth and slicked straight back.
-- Face: a wide, glowing mint-green visor covers both eyes. Calm mouth. Never smiling broadly.
-- Clothes, armour and blade: exactly as on the reference sheet, every piece on the same side in every frame.
-- He moves as little as he can. Even his attacks look like somebody straightening a picture on a wall.
+- Face: a wide, opaque glowing mint-green visor covers both eyes; sharp pale jaw with a small smug, mocking smirk that sharpens into manic intensity when he forces the Chronos-Fracture rig to its limit.
+- Clothes, armour and blade: dark emerald and charcoal tall-collared trenchcoat with thin green circuit seams, diagonal chest strap, dark gloves and boots, slim emerald-edged katana (scabbard at left hip) — every piece on the same side in every frame. No scarf.
+- Body language: theatrical, commanding, mocking — dismissive finger-snaps, smug temple taps, and unhinged grandeur when tearing time open.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (33 sprites), left to right:
-Row 1 - cast (7): 1-3 the open left hand drawn back beside the visor (anticipation), 4-5 three fingers flicked forward, 6-7 the hand closing. Do not draw the blades of light.
-Row 2 - rewind (8): 1-3 standing still while the outline breaks into square emerald pieces (anticipation), 4-5 almost gone, only the pieces, 6-8 whole again, mid-lunge, sword first.
-Row 3 - rift (9): 1-4 both hands lifting the blade point down, light running up it (anticipation, must be very clear), 5-6 driven into the floor, 7-9 leaning on it with both hands, head down, spent.
-Row 4 - fracture (9): 1-4 one hand held out flat, the air in front of it cracking like glass (anticipation), 5-6 the hand closes and the crack bursts outward, 7-9 lowering the hand.
+Row 1 - cast (7): 1-3 open left hand raised beside the visor, fingers poised to snap with a mocking head-tilt (anticipation), 4-5 sharp dismissive finger-snap / three-finger flick forward, 6-7 smooth aristocratic wrist turn back to his side. Do not draw the blades of light.
+Row 2 - rewind (8): 1-3 tapping two fingers smugly to his temple earpiece while his silhouette breaks into square emerald pixel slices (anticipation), 4-5 almost vanished, only drifting emerald slices, 6-8 snapping back whole mid-lunge, sword first, coat whipping around him.
+Row 3 - rift (9): 1-4 the splintered mind showing — both hands lifting the emerald blade high overhead, head tipped back in manic arrogance, emerald circuit seams flaring bright (anticipation, must be very clear), 5-6 slamming the blade point-down into the floor, 7-9 hunched over the hilt with both hands, breathing hard and visor flickering as the rig taxes him.
+Row 4 - fracture (9): 1-4 free hand thrust out palm-forward in cold contempt, emerald glass-like cracks splintering the air in front of it (anticipation), 5-6 clenching his fist sharply to detonate the crack outward, 7-9 lowering his hand with a satisfied sneer.
 ```
 
 ---
@@ -144,17 +144,16 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate, and no afterimages. The game draws those.
 - No furniture, ground shadows, text, numbers, labels or UI.
 
-CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: tall, lean and elegant, unhurried, a little bored. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: a high-born prodigy turned arrogant, theatrical Time Phantom — tall, lean, smug, and contemptuous, with a dangerous, splintered-mind edge underneath the aristocratic polish. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: WHITE, smooth and slicked straight back.
-- Face: a wide, glowing mint-green visor covers both eyes. Calm mouth. Never smiling broadly.
-- Clothes, armour and blade: exactly as on the reference sheet, every piece on the same side in every frame.
-- He moves as little as he can. Even his attacks look like somebody straightening a picture on a wall.
+- Face: a wide, opaque glowing mint-green visor covers both eyes; sharp pale jaw — annoyed and insulted when hit, gritting his teeth when the rig glitches.
+- Clothes, armour and blade: dark emerald and charcoal tall-collared trenchcoat with thin green circuit seams, diagonal chest strap, dark gloves and boots, slim emerald-edged katana (scabbard at left hip) — every piece on the same side in every frame. No scarf.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (22 sprites), left to right:
-Row 1 - hurt (4): head and shoulder knocked back, annoyed rather than hurt.
-Row 2 - stagger, looping (6): bent forward, one hand on the knee, the visor flickering between bright and dark.
-Row 3 - launched, looping (4): thrown in the air, coat spread, blade still in hand.
-Row 4 - ko (8): dropping to one knee, the visor cracked at one corner, one hand flat on the ground to stay up. He stays kneeling. He is beaten, not dead.
+Row 1 - hurt (4): visor jarred aside, shoulder knocked back, sharp insulted wince — furious that you actually touched him.
+Row 2 - stagger, looping (6): hunched forward off balance, one hand clutching his temple earpiece as the Chronos-Fracture rig glitches, teeth gritted, mint visor flickering wildly between bright and dark.
+Row 3 - launched, looping (4): thrown into the air, coat tails flaring dramatically, blade still gripped tight.
+Row 4 - ko (8): dropping to one knee, a sharp hairline crack across one corner of the visor, one hand flat on the ground, glaring up in cold aristocratic fury. He stays kneeling — beaten, unbroken, never dead.
 ```
 
 ---
@@ -177,15 +176,14 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate, and no afterimages. The game draws those.
 - No furniture, ground shadows, text, numbers, labels or UI.
 
-CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: tall, lean and elegant, unhurried, a little bored. Take only the character from that sheet, not its background, notes or drawing style.
+CHARACTER: Chrono, exactly as on the attached reference sheet `chrono.png`: a high-born prodigy turned arrogant, theatrical Time Phantom — tall, lean, smug, and contemptuous, with a dangerous, splintered-mind edge underneath the aristocratic polish. Take only the character from that sheet, not its background, notes or drawing style.
 - Hair: WHITE, smooth and slicked straight back.
-- Face: a wide, glowing mint-green visor covers both eyes. Calm mouth. Never smiling broadly.
-- Clothes, armour and blade: exactly as on the reference sheet, every piece on the same side in every frame.
-- He moves as little as he can. Even his attacks look like somebody straightening a picture on a wall.
+- Face: a wide, opaque glowing mint-green visor covers both eyes; sharp pale jaw with a small smug, mocking smirk.
+- Clothes, armour and blade: dark emerald and charcoal tall-collared trenchcoat with thin green circuit seams, diagonal chest strap, dark gloves and boots, slim emerald-edged katana (scabbard at left hip) — every piece on the same side in every frame. No scarf.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (26 sprites), left to right:
-Row 1 - stand, looping (6): seen from the side, hands behind the back, looking up at something high above, the blade sheathed.
-Row 2 - salute (6): drawing the blade, raising it upright in front of the face, lowering it.
-Row 3 - turn_away (8): standing up from one knee, brushing off a sleeve, turning his back, walking two steps away. The last two frames show his back.
-Row 4 - talk, looping (6): upright, one open hand turning over slowly as he explains something obvious.
+Row 1 - stand, looping (6): high-born stance, hands clasped behind his back, chin tilted up inspecting the frozen rain above him, blade sheathed, smug and completely unbothered.
+Row 2 - salute (6): drawing the emerald katana smoothly, raising the blade upright past his visor in a theatrical mocking fencer's salute with a slight dip of the chin, then flicking it low.
+Row 3 - turn_away (8): pushing up cleanly from one knee, brushing dust off his sleeve with aristocratic disdain, turning his back and striding two unhurried steps away. The last two frames show his back and high coat collar.
+Row 4 - talk, looping (6): upright with chin lifted, one gloved hand gesturing with cool, condescending flourish as if lecturing children.
 ```

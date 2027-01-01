@@ -76,6 +76,7 @@ plain and even, with all ornament in the corners.
 | `ui_glyphs.png` | 4:3 | 8 x 6 | 24 px | 192 x 144 | gamepad and keyboard prompts |
 | `ui_numbers.png` | 21:9 | 12 x 5 | 16 px | 192 x 80 | damage number fonts |
 | `ui_banners.png` | 16:9 | 2 x 4 | 160 x 45 px | 320 x 180 | LEVEL UP, WARNING and so on |
+| `ui_quest_wayfinder.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | character quest tracker plate, directional pill, map beacon and minimap edge chevrons |
 
 Text for names, descriptions and stats stays a real font drawn by the game
 (AI-drawn letters can't be edited). Only short fixed words are drawn into the
@@ -423,6 +424,38 @@ letters.
 
 ---
 
+## 13. Character Quest Wayfinder: `ui_quest_wayfinder.png`
+
+4:3. Final 256 x 192. Art for the character quest HUD tracker
+(`scripts/ui/hero_quest_tracker.gd`) and directional map/minimap markers
+(`scripts/ui/map_art.gd`, `scripts/ui/minimap.gd`, `scripts/ui/ward_map.gd`).
+
+Paste the **Style block** first (keep the magenta background rule for Nano
+Banana 2.1, or swap to transparent alpha for Nano Banana 3), then this layout.
+Attach your finished `ui_hud.png` so the gunmetal bevels, pixel size and wear
+match.
+
+```text
+EXACT LAYOUT: a plain flat magenta canvas with the pieces below. Each piece is described with the area of the canvas it sits in (percent across from the left, percent down from the top). Pieces fill roughly their area but leave a wide magenta gap on every side. Pieces:
+- [area 4-96% across, 6-30% down] tracker_plate (9-SLICE): a wide, slim horizontal gunmetal HUD plate for the top-centre character quest objective tracker, matching hud_plate's worn bevelled steel border, corner rivets, and cut-off bottom-right corner. Interior is flat near-black navy (#120f1f) with plain uniform top and bottom edges so it stretches cleanly. Along the inner left edge sits a crisp 3-pixel-wide vertical neutral pale-silver strip (kept greyscale so the game tints it in Sakura's, Kuro's or Volt's accent colour). No text, no icons inside.
+- [area 4-48% across, 36-56% down] dir_badge_plate (9-SLICE): a compact recessed gunmetal pill frame for the directional distance or doorway cue inside the tracker, dark navy interior (#120f1f), thin bevelled steel rim, slightly chamfered right corners, plain horizontal sides. No text.
+- [area 56-76% across, 36-56% down] hero_beacon: a bold, chunky pixel-art diamond waypoint emblem for the ward map and minimap. Pure neutral bright silver-white fill with a lighter top-left facet and a crisp 2-pixel near-black navy (#120f1f) outer outline (kept neutral white/silver so the game tints it in each hero's colour).
+- [area 78-96% across, 36-56% down] hero_beacon_ring: a hollow pixel-art diamond pulse ring slightly larger than hero_beacon, 1-2 pixels thick, bright neutral white-silver with a crisp dark pixel edge, for the expanding beacon pulse animation.
+- [area 6-26% across, 64-88% down] minimap_chevron_left: a chunky, sharp pixel-art directional arrow chevron pointing LEFT for the minimap edge indicator. Neutral bright silver-white with a bevelled highlight and thick 1-pixel near-black navy outline (tinted in the hero's accent colour at runtime).
+- [area 28-48% across, 64-88% down] minimap_chevron_right: the exact matching pixel-art directional chevron pointing RIGHT.
+- [area 50-70% across, 64-88% down] minimap_chevron_up: the exact matching pixel-art directional chevron pointing UP.
+- [area 72-92% across, 64-88% down] minimap_chevron_down: the exact matching pixel-art directional chevron pointing DOWN.
+- [area 4-24% across, 89-99% down] door_wayfinder_icon: a tiny, bold pixel-art doorway frame with a small right-pointing arrow inside it, bright neutral silver-white with dark outline, used next to doorway labels when a quest step is in another area.
+- [area 30-50% across, 89-99% down] here_marker: a tiny, bold pixel-art four-point star / target pip, bright neutral silver-white with dark outline, shown when the hero is standing at the objective.
+```
+
+Save as `art_source/ui/ui_quest_wayfinder.png`. Because the beacon, chevrons,
+accent strip and micro-icons are drawn in neutral bright silver-white, Godot can
+modulate them into Sakura's, Kuro's or Volt's accent colour without needing
+separate sheets per hero.
+
+---
+
 ## Where each sheet ends up
 
 | Sheet | Replaces | Code that will use it |
@@ -436,6 +469,7 @@ letters.
 | `ui_numbers.png` | default font numbers | `scripts/ui/damage_number.gd` |
 | `ui_banners.png` | the toast line | `hud.gd` toasts, level-up, boss warning |
 | `ui_font.png` | the plain pixel font for titles, names and numbers | `assets/fonts/painted.fnt` (cut by `tools/slice_font.py`) |
+| `ui_quest_wayfinder.png` | procedural HUD tracker box, map beacon diamond and minimap edge chevrons | `scripts/ui/hero_quest_tracker.gd`, `scripts/ui/map_art.gd`, `scripts/ui/minimap.gd`, `scripts/ui/ward_map.gd` |
 
 Bindings the glyphs need to cover today (from `project.godot`): jump A /
 Space, light attack X / J, heavy attack Y / L, dodge B / O, guard LB / U,

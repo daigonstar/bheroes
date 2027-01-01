@@ -30,7 +30,7 @@ def solid(b, s, n):
         b.box(x0, x1, -0.6, 0.2, z0, z1 - 0.12, BRIGHT, "tex_quay_face")
         x = x0 + 3.0
         while x < x1:
-            b.box(x - 0.2, x + 0.2, -0.7, -0.6, -0.8, -0.68, hexcol(SODIUM), "neon")
+            cw.bulkhead_lamp(b, x, -0.6, -0.75, hexcol(SODIUM))
             b.lamp(x, -2.0, -1.2, SODIUM, 5.5, 1.0)
             x += 6.4
     elif k == "ledge":
@@ -102,10 +102,10 @@ def dress(b, layout):
     b.box(-20.0, 80.0, 16.0, 26.0, TOP - 0.2, TOP, COOL, "tex_quay_slab")
     x = 3.0
     while x < 60.0:
-        b.box(x - 0.25, x + 0.25, 12.2, 12.4, 3.0, 3.3, hexcol(SODIUM), "neon")
+        cw.bulkhead_lamp(b, x, 12.3, 3.1, hexcol(SODIUM))
         b.lamp(x, 10.4, 3.2, SODIUM, 7.5, 1.7)
         b.lamp(x + 3.0, 11.0, 10.4, SODIUM if int(x) % 2 else TEAL, 8.0, 1.4)
-        b.box(x + 2.8, x + 3.2, 13.4, 13.6, 10.2, 10.5, hexcol(SODIUM if int(x) % 2 else TEAL), "neon")
+        cw.bulkhead_lamp(b, x + 3.0, 13.5, 10.3, hexcol(SODIUM if int(x) % 2 else TEAL))
         x += 6.2
     # The caisson at the seaward end, weeping.
     b.box(56.4, 60.0, 3.0, 12.4, 0.0, TOP - 1.0, WARM, "tex_hull_red")

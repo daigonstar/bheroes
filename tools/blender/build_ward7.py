@@ -24,6 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
+import ref_props_ward7 as made  # noqa: E402
 from build_cinder_ward import C, TEXEL_M, WHITE, X, Z, depth_scale, hexcol, strip  # noqa: E402
 
 ROOT = cw.ROOT
@@ -49,8 +50,22 @@ WALL_Y = -0.55  # front faces of building masses, just ahead of the hero's line
 
 # ---------------------------------------------------------------- pictures at one scale
 
+PARAPET = (0.5, 0.45, 0.5)  # behind the hero, so darker than the floor
+# Loose things that must not stand in front of a door, and the doors of the set being built.
+LOOSE = {"planter", "bench", "cargo", "crates", "trash_can", "cabinets"}
+DOOR_ROOM = 2.2
+DOORS = []
+
+
+def keep_doors_clear(layout):
+    """Call when a layout is read, so place() leaves its doorways empty."""
+    DOORS[:] = [(X(d["x"]), Z(d["y"])) for key in ("doors", "exits") for d in layout.get(key, ()) if "x" in d and "y" in d]
+
+
 def place(b, piece, cx, zb, y, mode="cut", col=WHITE, flip=False):
     """One picture, centred on cx with its bottom at zb, at the right size for depth y."""
+    if piece in LOOSE and any(abs(cx - x) < DOOR_ROOM and abs(zb - z) < 1.0 for x, z in DOORS):
+        return None  # nobody leaves a crate in a doorway
     return cw.card_at(b, piece, cx, zb, y, scale=depth_scale(y), mode=mode, col=col, flip=flip)
 
 
@@ -164,7 +179,7 @@ def solid(b, s):
     elif k == "ac":
         b.box(x0, x1, -0.6, 1.6, z0, z1 - 0.08, BRIGHT, "tex_plat_beam")
         b.box(x0 - 0.05, x1 + 0.05, -0.65, 1.66, z1 - 0.08, z1, GRATE, "tex_plat_grate")
-        edge(b, "plat_ac", x0 + 0.1, x1 - 0.1, max(z0, z1 - 0.1 - tall("plat_ac", -0.62)), z1 - 0.1, -0.62, col=STEEL)
+        made.fan_bank(b, x0, x1, z0, z1 - 0.08, -0.62, -0.5)
     elif k == "catwalk":
         base = {"catwalk_k": Z(200), "catwalk_s": Z(-40), "crown_walk": Z(-620), "catwalk_a": 0.0, "catwalk_c": 0.0}
         catwalk(b, x0, x1, z1, next((v for p, v in base.items() if sid.startswith(p)), None))
@@ -225,10 +240,13 @@ def solid(b, s):
 # ---------------------------------------------------------------- dressing
 
 def work_lamp(b, x, z, col):
-    b.box(x - 0.05, x + 0.05, 1.1, 1.2, z, z + 2.9, C["steel_dk"])
-    b.box(x - 0.35, x + 0.35, 0.9, 1.15, z + 2.75, z + 2.95, C["steel_dk"])
-    b.box(x - 0.3, x + 0.3, 0.88, 0.92, z + 2.78, z + 2.92, hexcol(col), "neon")
-    b.lamp(x, -0.4, z + 2.3, col, 6.5, 1.1)
+    # Every lamp lights the hero, but only one in a while shows its post, or the roofs
+    # turn into a fence of red lamps.
+    seen = b.__dict__.setdefault("floodlights", [])
+    if all(abs(x - a) > 20.0 or abs(z - c) > 3.0 for a, c in seen):
+        seen.append((x, z))
+        made.floodlight(b, x, 1.5, z, 3.0, light=None, col=(0.5, 0.46, 0.5))
+    b.lamp(x, -0.6, z + 2.3, "ff9468" if col == AMBER else col, 6.5, 1.1)
 
 
 def stairhead(b, x, z):
@@ -239,8 +257,23 @@ def stairhead(b, x, z):
     w, h = (v * TEXEL_M * depth_scale(y - 0.1) for v in cw.piece_size("door3d_ticket"))
     b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y - 0.08, y, z, z + h + 0.16, BRIGHT, "tex_concrete")
     place(b, "door3d_ticket", x, z, y - 0.1, col=(0.6, 0.55, 0.55))
+    cw.doorstep(b, x, y - 0.1, z, w)
     b.box(x - 0.5, x + 0.5, y - 0.3, y - 0.1, z + h + 0.25, z + h + 0.33, hexcol(AMBER), "neon")
     b.lamp(x, y - 1.2, z + 2.2, AMBER, 5.0, 0.9)
+
+
+def roof_piece(b, piece, x, z, y, col=STEEL):
+    """Roof furniture: Ward-7's own models where Robb's sheets have one, else the painted piece."""
+    if piece == "smoke_vent":
+        made.chimney(b, x, y - 0.4, z, 1.7)
+    elif piece == "cabinets":
+        made.fan_unit(b, x, y - 0.6, z, 1.5)
+    elif piece == "crates":
+        made.chained_crate(b, x, y - 0.5, z, 1.15)
+    elif piece == "trash_can":
+        made.waste_skip(b, x, y - 0.6, z, 1.9)
+    else:
+        place(b, piece, x, z, y, col=col)
 
 
 def dress_tenements(b, layout):
@@ -250,20 +283,22 @@ def dress_tenements(b, layout):
         stairhead(b, x, Z(0))
     for x, y, sc in ((4.5, 4.4, 1), (20.0, 4.6, 1), (57.0, 4.4, 1)):
         z = Z(0)
-        cw.water_tank(b, x, z, y)
+        made.riveted_tank(b, x, z, y, 4.6)
         b.lamp(x, 1.0, z + 3.0, AMBER, 6.0, 1.0)
     # Parapets behind the play line, with a gap so the skyline reads.
     for x0, x1, z in ((0.3, 9.0, 0.0), (12.0, 22.8, 0.0), (25.6, 36.0, 0.7), (42.0, 47.0, 0.7), (51.4, 63.0, 0.0), (66.0, 74.6, 0.0)):
         for door in [d for d in stairs if x0 < d < x1]:  # leave the doorway open
             if door - 1.3 - x0 > 0.5:
-                edge(b, "parapet_b", x0, door - 1.3, z - 0.05, z + 0.9, 1.4)
+                edge(b, "parapet_b", x0, door - 1.3, z - 0.05, z + 0.9, 1.4, col=PARAPET)
             x0 = door + 1.3
-        edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4)
+        edge(b, "parapet_b", x0, x1, z - 0.05, z + 0.9, 1.4, col=PARAPET)
     for piece, x, z, y in (("antenna_b", 2.0, 0.0, 3.5), ("dish_a", 11.2, 0.0, 2.6), ("antenna_c", 16.6, 0.0, 3.6),
                                ("tarp", 27.5, 0.7, 2.4), ("dish_b", 31.0, 0.7, 2.8), ("smoke_vent", 44.8, 0.7, 2.0),
-                               ("antenna_a", 46.4, 0.7, 3.6), ("cabinets", 53.0, 0.0, 1.8), ("smoke_vent", 63.6, 0.0, 2.0),
+                               ("antenna_a", 46.4, 0.7, 3.6), ("smoke_vent", 72.0, 0.0, 2.0),
                                ("dish_c", 68.0, 0.0, 2.8), ("antenna_d", 72.6, 0.0, 3.6)):
-        place(b, piece, x, z, y, col=STEEL)
+        roof_piece(b, piece, x, z, y)
+    for x, z, model in ((22.4, 0.0, made.winch), (60.4, 0.0, made.waste_skip)):
+        model(b, x, 0.7, z)
     for x, z in ((18.6, 0.0), (38.2, 0.7), (65.0, 0.0)):
         place(b, "laundry_poles", x, z, 1.9, col=(0.55, 0.51, 0.56))
     # Work lamps on poles: these light the hero, not just the walls.
@@ -340,8 +375,8 @@ def dress_slaughter_roof(b, layout):
         mast(b, x, z, zl + 0.1, 1.6)
         b.box(x - 0.6, x + 0.6, -0.3, 1.8, zl + 0.1, zl + 0.3, BRIGHT, "tex_plat_beam")
         b.cyl((x, 0.0, zl + 0.05), 0.35, 0.5, "z", C["steel"], 8)
-    place(b, "smoke_vent", 137.6, z, 1.8)
-    place(b, "cabinets", 154.6, z, 1.8)
+    made.chimney(b, 137.9, 1.3, z, 1.7)
+    made.waste_skip(b, 151.6, 1.0, z)
 
 
 def dress_killing_floor(b, layout):
@@ -363,13 +398,19 @@ def dress_killing_floor(b, layout):
     x = 172.6
     while x < 214.0:
         if not 193.0 < x < 197.5:
-            piece = "cold_slab" if int(x * 3) % 4 else "hook"
+            if int(x * 3) % 4 == 0:
+                made.rail_hook(b, x, zc - 0.45, 2.27, 2.6, (0.6, 0.56, 0.6))
+                x += 1.55
+                continue
+            piece = "cold_slab"
             place(b, piece, x, zc - 0.6 - tall(piece, 2.1), 2.1, col=(0.42, 0.38, 0.42), flip=int(x) % 2 == 0)
         x += 1.55
     ways_down = [X(d["x"]) for d in layout.get("doors", []) if X(d["x"]) > 166.0]  # to the Cold Store
     for x in [175.0, 187.0, 201.0] + ways_down:
-        place(b, "freezer_door", x, zf, back - 0.12, col=(0.45, 0.48, 0.52))
-        b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
+        made.freezer_door(b, x, back, zf, 2.9, col=(0.62, 0.65, 0.7))
+        if x in ways_down:  # only a door you can use is lit and has a step
+            b.lamp(x, 2.4, zf + 2.4, COLD, 4.0, 0.9)
+            cw.doorstep(b, x, back - 0.12, zf, 1.7)
     # Pens where the Hollows stand.
     for x in (212.0, 215.2):
         place(b, "pen_bars", x, zf, 1.4, col=STEEL)
@@ -406,9 +447,7 @@ def dress_crown(b, layout):
         place(b, "beacons_red", x, z + 11.0, 4.9, mode="glow")
     row(b, ("fence_barbed",), 228.4, 271.0, z, 2.4, col=(0.8, 0.75, 0.8))
     for i, x in enumerate((230.5, 236.0, 241.5, 247.0, 252.5, 258.0, 263.5, 269.0)):
-        b.box(x - 0.08, x + 0.08, 1.5, 1.66, z, z + 2.8, C["steel_dk"])
-        b.box(x - 0.3, x + 0.3, 1.3, 1.5, z + 2.7, z + 2.85, hexcol(AMBER if i % 2 else RED), "neon")
-        b.lamp(x, -0.3, z + 2.3, AMBER if i % 2 else RED, 6.0, 1.2)
+        work_lamp(b, x, z, AMBER if i % 2 else RED)
     cw.relay_mast(b, X(relay["x"]), z)
     place(b, "relay_screen", X(relay["x"]) - 2.1, z, 1.3, mode="glow")
     for dx, piece, col in ((2.2, "coil_red", RED),):

@@ -8,6 +8,8 @@ One mission each for Sakura, Kuro and Volt. Each is offered only when that hero 
 | Kuro | Thirty-Two | Ward-7 | built |
 | Volt | Good Morning, Nine | City Centre | built |
 
+While in a cleared ward with a waiting or active character quest, `WardAtlas.hero_quest_target()` resolves the next objective directly from the live scene and routes through `BuildingDoor` links when the target sits in another area. `HeroQuestTracker` shows the current step with a live directional arrow and distance or next doorway label, `Minimap` clamps a pulsing chevron to its border when off-screen, and `WardMap` marks the target with a pulsing hero-accent beacon. Test: `hero_quest_direction_test`.
+
 ## The Lamp at the Gate
 
 Finish Cinder Ward, bring Sakura back, and walk past the market to the stone stair at the far end (x 16340). Sakura stops there.

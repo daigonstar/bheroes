@@ -80,7 +80,7 @@ ambient = Color(0.78, 0.68, 0.6, 1)
 rain = false
 
 [node name="VaultDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(110, 0)
+position = Vector2(165, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../NightMarket/Stage/Doors/VaultDoor")
 label = "BACK TO THE MARKET"
@@ -160,7 +160,7 @@ ambient = Color(0.54, 0.62, 0.72, 1)
 rain = false
 
 [node name="PumphouseDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(1310, 0)
+position = Vector2(1365, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../BuriedRiver/Stage/Doors/PumpHouseDoor")
 label = "BACK TO THE RIVER"
@@ -191,6 +191,6 @@ mark_id = &"cache_centre_pumphouse"
 
 [node name="Set" parent="Set3D" instance=ExtResource("glb")]
 script = ExtResource("set")
-light_energy_scale = 0.85
+light_energy_scale = 1.36
 own_textures = "res://assets/textures/centre"
 more_textures = PackedStringArray("res://assets/textures/ward7")

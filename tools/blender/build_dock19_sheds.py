@@ -33,7 +33,7 @@ def solid(b, s, n):
         dock.edge(b, "hazard_edge", x0, x1, -0.4, -0.1, -0.64)
         x = x0 + 3.0
         while x < x1:
-            b.box(x - 0.3, x + 0.3, -0.7, -0.6, -0.72, -0.62, hexcol(TEAL), "neon")
+            cw.bulkhead_lamp(b, x, -0.6, -0.68, hexcol(TEAL))
             b.lamp(x, -2.0, -1.2, TEAL, 5.5, 1.0)
             x += 6.2
     elif k == "ceiling":

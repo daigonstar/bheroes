@@ -70,7 +70,7 @@ const BOB_SPEED := 3.2
 ## Metres the wreck slides back from the track, so nothing stands in the way.
 @export var wreck_depth := 2.6
 ## Share of the van's hits that armour can't take away (see HitInfo).
-@export_range(0.0, 1.0, 0.05) var bite := 0.6
+@export_range(0.0, 1.0, 0.05) var bite := 0.45
 
 ## Where the van may go (its centre), set by the arena.
 var min_x := 3900.0

@@ -31,7 +31,7 @@ def solid(b, s, n):
         x = x0 + 2.0
         while x < x1:
             b.cyl((x, -0.3, -1.4), 0.5, 0.3, "y", C["steel_dk"], 12, "tex_metal")
-            b.box(x + 1.6, x + 2.2, -0.7, -0.6, -0.55, -0.42, hexcol(VIOLET), "neon")
+            cw.bulkhead_lamp(b, x + 1.9, -0.6, -0.5, hexcol(VIOLET))
             b.lamp(x + 1.9, -1.9, -0.9, VIOLET, 5.0, 1.0)
             x += 5.0
     elif k == "car_roof":

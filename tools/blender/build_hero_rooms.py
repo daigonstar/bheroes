@@ -35,14 +35,14 @@ EMERALD = "34d399"  # the Time Scar's light
 LOOKS = {
     "loft": ("timber", "brick_wall", "brick_wall", 4.0, (WARM, AMBER, PINK), 0.6),
     "lockup": ("concrete_slab", "concrete_wall", "concrete_wall", 4.2, (BLUE, WHITE, CYAN), 0.55),
-    "signal": ("timber", "metal", "tunnel_tiles", 4.0, (GREEN, WARM, GREEN), 0.6),
-    "ward7_rack": ("abattoir_floor", "abattoir_tile", "abattoir_tile", 4.2, (RED, WHITE, PINK), 0.5),
+    "signal": ("timber", "metal", "tunnel_tiles", 4.0, (GREEN, WARM, GREEN), 0.36),
+    "ward7_rack": ("abattoir_floor", "abattoir_tile", "abattoir_tile", 4.2, (RED, WHITE, PINK), 0.32),
     "vestry": ("nave_floor", "nave_wall", "nave_wall", 4.0, (VIOLET, WARM, WARM), 0.6),
     "metro_rack": ("plate", "metal", "pump_wall", 4.4, (CYAN, BLUE, CYAN), 0.5),
     "bonded": ("shed_floor", "corrugated", "corrugated_sheet", 4.2, (AMBER, WARM, RED), 0.6),
     "container": ("deck_plate", "corrugated", "container_teal", 2.6, (BLUE, WHITE, BLUE), 0.5),
     "vault": ("marble", "metal", "gala_wall", 4.0, (WARM, RED, WARM), 0.5),
-    "pumphouse": ("concrete", "brick_wall", "brick_wall", 4.2, (CYAN, WHITE, CYAN), 0.6),
+    "pumphouse": ("concrete", "brick_wall", "brick_wall", 4.2, (CYAN, WHITE, CYAN), 0.38),
     "lockbox": ("clinic_floor", "ward_panel", "ward_panel", 4.2, (EMERALD, WHITE, EMERALD), 0.45),
     "bay": ("concrete", "corrugated", "brick_wall", 4.6, (AMBER, WARM, AMBER), 0.6),
 }
@@ -84,6 +84,7 @@ def room(b, ox, solids, look):
     b.box(ox + 2.0, ox + 3.7, back - 0.14, back, 0.0, 2.6, SHADE, "tex_metal")
     b.box(ox + 2.15, ox + 3.55, back - 0.18, back - 0.14, 0.0, 2.4, (0.03, 0.03, 0.05), "neon")
     b.box(ox + 2.15, ox + 3.55, back - 0.2, back - 0.14, 2.45, 2.53, hexcol(lights[1]), "neon")
+    cw.doorstep(b, ox + 2.85, back - 0.18, 0.0, 1.4)
     # Tube lights, and the pools they throw.
     z = roof - 0.5
     for i in range(4):
@@ -168,7 +169,7 @@ def signal(b, o, back, roof):
     for k in range(5):
         b.box(o + 12.0 + k * 0.9, o + 12.12 + k * 0.9, back - 0.14, back - 0.1, 3.2 + k * 0.1, 3.4 + k * 0.1, tuple(c * (0.7 - k * 0.12) for c in hexcol(WARM)), "neon")
     b.cyl((o + 15.4, back - 0.16, 4.3), 0.2, 0.06, "y", hexcol(GREEN), 10, "neon")
-    b.lamp(o + 15.4, back - 1.4, 4.2, GREEN, 6.0, 1.6)
+    b.lamp(o + 15.4, back - 1.4, 4.2, GREEN, 5.0, 0.8)
     b.box(o + 13.0, o + 15.4, 1.8, 2.7, 0.0, 1.0, WOOD, "tex_timber")
     b.box(o + 13.5, o + 14.2, 2.0, 2.4, 1.0, 1.06, (0.6, 0.56, 0.48), "lit")
 
@@ -282,7 +283,11 @@ def pumphouse(b, o, back, roof):
         for e in (-1.24, 1.16):
             b.box(o + x + e, o + x + e + 0.1, back - 2.3, back - 0.1, 0.2, 2.4, STEEL, "tex_metal")
         b.cyl((o + x, back - 1.2, 3.8), 0.24, 3.2, "z", (0.3, 0.38, 0.42), 10, "tex_metal")
-        b.cyl((o + x, back - 2.26, 1.6), 0.26, 0.08, "y", hexcol(CYAN if x < 14 else RED), 12, "neon")
+        # a dial, its needle in the red on the last one
+        b.cyl((o + x, back - 2.24, 1.6), 0.32, 0.08, "y", STEEL, 12, "tex_metal")
+        b.cyl((o + x, back - 2.3, 1.6), 0.25, 0.04, "y", (0.52, 0.5, 0.42), 12, "neon")
+        cw.rod(b, o + x, 1.6, o + x + (0.17 if x > 14 else -0.1), 1.7 if x > 14 else 1.78, back - 2.36, 0.035, (0.08, 0.05, 0.06))
+        b.box(o + x - 0.06, o + x + 0.06, back - 2.27, back - 2.22, 2.02, 2.1, hexcol(CYAN if x < 14 else RED), "neon")
     b.cyl((o + 10.0, back - 1.2, 5.4), 0.26, 19.6, "x", (0.3, 0.38, 0.42), 10, "tex_metal")
     # The other way out: a pipe with its grille on the floor.
     b.cyl((o + 18.2, back - 0.2, 1.0), 0.7, 0.4, "y", STEEL, 16, "tex_metal")

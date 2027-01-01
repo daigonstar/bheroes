@@ -21,8 +21,16 @@ var _hurt_shape: CollisionShape2D
 var _body_shape: CollisionShape2D
 
 
+var _model: StageModel
+
+
 func _ready() -> void:
 	_rebuild()
+	StageModel.on(self, func(m: StageModel) -> void:
+		_model = m
+		for y: float in [0.0, size.y - 6.0]:
+			m.block(Rect2(-3, y, size.x + 6, 6), -0.14, 0.4, "metal", Color(0.42, 0.46, 0.6))
+			m.block(Rect2(-1, y + 1.5, size.x + 2, 3), -0.17, 0.0, "metal", Color(1.0, 0.56, 0.22)))
 
 
 func _process(delta: float) -> void:
@@ -114,10 +122,11 @@ func reset_gate() -> void:
 func _draw() -> void:
 	var post_col := Color(0.18, 0.2, 0.28)
 	var trim_col := Color(0.95, 0.5, 0.18) if not broken else Color(0.35, 0.28, 0.25)
-	draw_rect(Rect2(0, 0, size.x, 6), post_col)
-	draw_rect(Rect2(0, size.y - 6, size.x, 6), post_col)
-	draw_rect(Rect2(2, 2, size.x - 4, 2), trim_col)
-	draw_rect(Rect2(2, size.y - 4, size.x - 4, 2), trim_col)
+	if _model == null:
+		draw_rect(Rect2(0, 0, size.x, 6), post_col)
+		draw_rect(Rect2(0, size.y - 6, size.x, 6), post_col)
+		draw_rect(Rect2(2, 2, size.x - 4, 2), trim_col)
+		draw_rect(Rect2(2, size.y - 4, size.x - 4, 2), trim_col)
 	if broken:
 		# Melted emitter stubs at top and bottom so the opened doorway still reads.
 		draw_rect(Rect2(size.x * 0.5 - 2, 6, 4, 5), Color(0.55, 0.26, 0.16))

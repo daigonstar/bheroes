@@ -7,6 +7,10 @@ extends Street2D
 const HERO_SHARE := 0.55
 
 
+func _init() -> void:
+	wet_road = false  # indoors, or a floor seen side on; a real street turns it on in its scene
+
+
 func _build_foreground() -> void:
 	for child in get_children():
 		if child is PointLight2D:

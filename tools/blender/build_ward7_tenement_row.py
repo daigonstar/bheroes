@@ -15,9 +15,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
+import ref_props_ward7 as made  # noqa: E402
 from build_cinder_ward import C, X, Z, hexcol  # noqa: E402
 from build_ward7 import (AMBER, BRIGHT, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, WARM,  # noqa: E402
-                         catwalk, door_x, edge, place, row, sign, tall, work_lamp)
+                         catwalk, door_x, edge, place, roof_piece, row, sign, tall, work_lamp)
 
 LAYOUT = os.path.join(ROOT, "levels", "ward7_tenement_row", "layout.json")
 WALL = 2.4  # the house fronts, behind the hero
@@ -28,9 +29,8 @@ PAPER = "ffb060"  # paper lantern light
 # ---------------------------------------------------------------- blocks
 
 def crates(b, x0, x1, z0, z1):
-    b.box(x0, x1, -0.5, 0.9, z0, z1 - 0.06, WOOD, "tex_metal")
+    made.crate_block(b, x0, x1, z0, z1 - 0.06, -0.52, 0.9)
     b.box(x0 - 0.03, x1 + 0.03, -0.54, 0.94, z1 - 0.06, z1, GRATE, "tex_plat_grate")
-    edge(b, "plat_crate", x0, x1, max(z0, z1 - 0.06 - tall("plat_crate", -0.52)), z1 - 0.06, -0.52, col=STEEL)
 
 
 def stall(b, x0, x1, z, i):
@@ -96,7 +96,7 @@ def solid(b, s, n, gap=None):
         b.box(x0, x1, 1.1, 1.3, 0.0, z0, BRIGHT, "tex_wall_rust")
         b.box(x0 - 0.1, x1 + 0.1, -0.6, WALL, z0, z1, BRIGHT, "tex_plat_beam")
         b.box(x0 - 0.1, x1 + 0.1, -0.64, WALL, z1 - 0.07, z1, GRATE, "tex_plat_grate")
-        place(b, "cabinets", (x0 + x1) / 2, 0.0, 1.0)
+        made.fan_unit(b, (x0 + x1) / 2, 0.5, 0.0, 1.4)
         b.lamp((x0 + x1) / 2, -0.4, 1.5, PAPER, 4.5, 1.3)
     elif k == "backroom_wall":
         b.box(x0, x1, -0.55, WALL, z0, z1, BRIGHT, "tex_wall_rust")
@@ -132,7 +132,7 @@ def doorway(b, x, z=0.0, piece="door3d_tenement", light=AMBER):
     w, h = (v * cw.TEXEL_M * cw.depth_scale(y) for v in cw.piece_size(piece))
     b.box(x - w / 2 - 0.14, x + w / 2 + 0.14, y + 0.02, WALL + 0.1, z, z + h + 0.16, BRIGHT, "tex_concrete")
     place(b, piece, x, z, y, col=(0.5, 0.46, 0.46))
-    b.box(x - w / 2 - 0.2, x + w / 2 + 0.2, y - 0.5, y, z - 0.04, z + 0.03, BRIGHT, "tex_slab")
+    cw.doorstep(b, x, y, z, w)
     b.lamp(x, y - 0.9, z + h * 0.6, light, 3.6, 0.45)
 
 
@@ -167,7 +167,7 @@ def dress(b, layout):
         b.box(x0, x1, WALL + 7.0, WALL + 7.3, 0.0, 14.0, COOL, "tex_facade_slate")
         b.box(x0, x1, WALL, WALL + 7.0, -0.05, 0.0, BRIGHT, "tex_paving")
         b.lamp((x0 + x1) / 2, WALL + 3.0, 2.6, col, 7.0, 2.0)
-        place(b, "sign_neon_red_cyan", (x0 + x1) / 2, 3.2, WALL + 6.8, mode="glow")
+        place(b, "sign_vent_pink", (x0 + x1) / 2, 3.2, WALL + 6.8, mode="glow")
     # The night market: lanterns over the stalls, signs on the walls behind.
     lantern_string(b, 38.0, 76.0, 4.3)
     for piece, x, z, col in (("sign_kanji_orange", 17.5, 3.6, AMBER), ("sign_cyan_pink", 36.0, 3.7, "ff5cb8"),
@@ -182,7 +182,7 @@ def dress(b, layout):
     for piece, x, y in (("trash_can", 5.6, 1.3), ("crates", 12.6, 1.5), ("junction_box", 16.0, 2.2), ("trash_can", 34.6, 1.4),
                         ("crates", 50.6, 1.5), ("smoke_vent", 62.4, 1.8), ("crates", 73.0, 1.4), ("trash_can", 87.6, 1.4),
                         ("cabinets", 92.0, 1.8), ("crates", 111.6, 1.5)):
-        place(b, piece, x, 0.0, y, col=STEEL)
+        roof_piece(b, piece, x, 0.0, y)
     for piece, x, z in (("graffiti_a", 11.4, 0.6), ("graffiti_c", 86.0, 0.7), ("graffiti_b", 93.6, 0.8)):
         place(b, piece, x, z, WALL - 0.14)
     for x in (4.0, 13.4, 32.0, 86.0, 97.0, 110.0):
