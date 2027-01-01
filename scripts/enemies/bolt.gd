@@ -33,13 +33,13 @@ var _glow: PointLight2D
 
 static func fire(parent: Node, from: Vector2, vel: Vector2, props: Dictionary = {}) -> Bolt:
 	var b := Bolt.new()
-	b.position = from
 	b.velocity = vel
 	for key: String in props:
 		b.set(key, props[key])
 	b.z_index = 15
 	b.add_to_group(GROUP)
 	parent.add_child(b)
+	b.global_position = from
 	if b.sfx != &"":
 		Sfx.play_at(b.sfx, from)
 	if not b.ground:

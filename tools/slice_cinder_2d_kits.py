@@ -1,6 +1,5 @@
 """Build 32-bit PS1 1x textures (0.05 m/texel = 2 game px/texel) for 3D platforms
-and 3D wall-recessed doors/windows in assets/textures/cinder_ward/, plus 2x-pixel
-cutaway room interiors in assets/tiles/cinder_ward/rooms/.
+and 3D wall-recessed doors/windows in assets/textures/cinder_ward/.
 
 Needs only Pillow (`pip install pillow`):
     python3 tools/slice_cinder_2d_kits.py
@@ -12,7 +11,6 @@ from PIL import Image, ImageEnhance
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SRC = os.path.join(ROOT, "art_source", "tilesets", "cinder_ward")
-OUT_ROOM = os.path.join(ROOT, "assets", "tiles", "cinder_ward", "rooms")
 OUT_TEX = os.path.join(ROOT, "assets", "textures", "cinder_ward")
 PIECES_JSON = os.path.join(ROOT, "assets", "tiles", "cinder_ward", "pieces.json")
 
@@ -207,25 +205,6 @@ def process_3d_door_textures(extra_pieces: dict):
         print(f"  3D portal {name}.png -> 1x {out.size}")
 
 
-def process_rooms_2x():
-    """Downscale interior rooms to 1x art pixels (32 colours) then scale 2x NEAREST
-    so every room pixel matches the 2x2 game-pixel density of the tileset and 3D set."""
-    os.makedirs(OUT_ROOM, exist_ok=True)
-    room_specs = [
-        ("room_noodle.jpg", "noodle_room.png", (0.02, 0.02, 0.98, 0.89), (210, 115)),
-        ("room_ticket.jpg", "ticket_room.png", (0.02, 0.05, 0.98, 0.88), (230, 105)),
-        ("room_apt.jpg", "apt_room.png", (0.02, 0.04, 0.98, 0.93), (230, 105)),
-    ]
-    for src_fn, dst_fn, (fx0, fy0, fx1, fy1), sz_1x in room_specs:
-        im = Image.open(os.path.join(SRC, src_fn))
-        w, h = im.size
-        crop = im.crop((round(w * fx0), round(h * fy0), round(w * fx1), round(h * fy1)))
-        art_1x = shrink_opaque(crop, sz_1x, colours=36, contrast=1.08, brightness=0.92)
-        game_2x = art_1x.resize((sz_1x[0] * 2, sz_1x[1] * 2), Image.NEAREST)
-        game_2x.save(os.path.join(OUT_ROOM, dst_fn))
-        print(f"  2x room {dst_fn} -> {game_2x.size} (from 1x {sz_1x})")
-
-
 def process_cityscape():
     im = Image.open(os.path.join(SRC, "cityscape_atlas.jpg"))
     w, h = im.size
@@ -250,7 +229,6 @@ def main():
     process_3d_door_textures(manifest)
     with open(PIECES_JSON, "w") as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
-    process_rooms_2x()
     process_cityscape()
 
 

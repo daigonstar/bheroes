@@ -13,6 +13,8 @@ signal supply_found(item: ConsumableData)
 ## Touched a healing item with no room left for it.
 signal supply_full(item: ConsumableData)
 signal material_found(material: MaterialData, amount: int)
+signal weapon_upgraded(hero_id: StringName, slot: StringName, tier: int)
+signal weapon_part_found(part: WeaponPartData)
 signal consumable_used(item: ConsumableData, hero_id: StringName)
 signal hero_fell(hero: HeroData, replacement: HeroData)
 signal xp_changed(hero_id: StringName)
@@ -31,6 +33,10 @@ signal pair_changed
 
 ## Levelling: each hero has a level, fed from a shared pool. The lead gets
 ## full XP, benched heroes BENCH_XP_SHARE of it. The cap rises each season.
+## Volt introduces herself by her number, and the player picks one of these in
+## the bunker (scenes/hub/safehouse.tscn, Scenes/NamingNine).
+const VOLT_NUMBER := "Nine"
+const VOLT_NAMES := {&"volt": "Volt", &"kyu": "Kyu", &"rai": "Rai", &"hikari": "Hikari"}
 const LEVEL_CAP := 40
 const BENCH_XP_SHARE := 0.75
 ## Each level costs this much XP times the level you're leaving: 200, 400, 600...
@@ -122,6 +128,18 @@ const BOSS_CORE := &"boss_core"
 var materials := {}
 var salvage := {}
 
+## Weapon Upgrade Bench: craftable part tiers (Hilt, Blade, Core) per hero, plus
+## non-craftable build-defining parts (Charm, Guard/Vambrace) found in story
+## wards and Time Fractures.
+const WEAPON_PARTS_DIR := "res://data/weapon_parts"
+var weapon_parts := {}
+## Craftable part tiers by hero: {&"renji": {&"blade": 2, &"hilt": 1}}.
+var weapon_upgrades := {}
+## Found Charms and Guards (unique, never craftable).
+var owned_weapon_parts: Array[StringName] = []
+## Fitted Charms and Guards by hero: {&"renji": {&"charm": &"ember_tassel"}}.
+var equipped_weapon_parts := {}
+
 ## Ward lore entries loaded from data/lore/. lore_found stores ids discovered.
 const LORE_DIR := "res://data/lore"
 var lore_items := {}
@@ -154,9 +172,14 @@ var opened_missions: Array[StringName] = []
 ## What's been seen of each ward's map, by mission id. WardAtlas fills it in.
 var explored: Dictionary = {}
 
+## What the player called Volt in the bunker: a key of VOLT_NAMES, or empty while
+## she's still just Nine. See with_names().
+var volt_name: StringName = &""
+
 ## Ids from a save that this version of the game doesn't know, by list. They
 ## wait here and go back into the next save, so nothing a player had is lost.
 var _unknown := {}
+var _volt_word: RegEx
 
 
 func _ready() -> void:
@@ -176,6 +199,11 @@ func _ready() -> void:
 		var stuff := load(MATERIALS_DIR.path_join(file)) as MaterialData
 		if stuff:
 			materials[stuff.id] = stuff
+	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(WEAPON_PARTS_DIR)):
+		for file in ResourceLoader.list_directory(WEAPON_PARTS_DIR):
+			var part := load(WEAPON_PARTS_DIR.path_join(file)) as WeaponPartData
+			if part:
+				weapon_parts[part.id] = part
 	for file in ResourceLoader.list_directory(LORE_DIR):
 		var entry := load(LORE_DIR.path_join(file)) as LoreData
 		if entry:
@@ -189,6 +217,63 @@ func _ready() -> void:
 		if thing:
 			collectables[thing.id] = thing
 	reset()
+	if OS.is_debug_build():
+		apply_playtest_file()
+
+
+## One-shot debug override written by Creator Studio's Play Tester. Deletes the
+## file immediately after reading so normal runs and real saves stay untouched.
+func apply_playtest_file(path := "user://creator_studio_playtest.json") -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var raw := FileAccess.get_file_as_string(path)
+	DirAccess.remove_absolute(path)
+	var data: Variant = JSON.parse_string(raw)
+	if not (data is Dictionary):
+		return false
+	var d: Dictionary = data
+	var next_unlocked: Array[StringName] = []
+	for h in d.get("unlocked", ["renji"]):
+		var hid := StringName(h)
+		if hid != &"" and not next_unlocked.has(hid):
+			next_unlocked.append(hid)
+	if next_unlocked.is_empty():
+		next_unlocked.append(STORY_LEAD)
+	unlocked = next_unlocked
+	var next_pair: Array[StringName] = []
+	for h in d.get("pair", []):
+		var hid := StringName(h)
+		if unlocked.has(hid) and not next_pair.has(hid):
+			next_pair.append(hid)
+	if not next_pair.is_empty():
+		main_hero = next_pair[0]
+	else:
+		main_hero = unlocked[0]
+	reset()
+	if not next_pair.is_empty():
+		set_pair(next_pair)
+	var lvl := clampi(int(d.get("level", 1)), 1, LEVEL_CAP)
+	for hero in roster:
+		levels[hero.id] = lvl
+	credits = maxi(0, int(d.get("credits", 0)))
+	for m in d.get("cleared_missions", []):
+		var mid := StringName(m)
+		if not cleared_missions.has(mid):
+			cleared_missions.append(mid)
+		if not opened_missions.has(mid):
+			opened_missions.append(mid)
+	for q in d.get("quests_done", []):
+		var qid := StringName(q)
+		if not quests_done.has(qid):
+			quests_done.append(qid)
+	for q in d.get("quests_active", []):
+		var qid := StringName(q)
+		if not quests_active.has(qid) and not quests_done.has(qid):
+			quests_active.append(qid)
+	for mk in d.get("marks", []):
+		mark(StringName(mk))
+	restore_hp()
+	return true
 
 
 ## A brand new game: starting heroes only, Renji in the lead.
@@ -214,6 +299,9 @@ func reset() -> void:
 	meal_buff = &""
 	soaked = false
 	salvage.clear()
+	weapon_upgrades.clear()
+	owned_weapon_parts.clear()
+	equipped_weapon_parts.clear()
 	lore_found.clear()
 	keepsakes.clear()
 	boss_progress.clear()
@@ -223,6 +311,7 @@ func reset() -> void:
 	cleared_missions.clear()
 	opened_missions.clear()
 	explored.clear()
+	name_volt(&"")
 	_unknown.clear()
 	for hero_id in unlocked:
 		_bring_along(hero_id)
@@ -351,6 +440,26 @@ func hero_quest(hero_id: StringName, ward: StringName) -> QuestData:
 	return null
 
 
+## A hero's side mission in this ward that they have mentioned in the bunker
+## (or that is already active / has no known_mark), and isn't finished yet.
+func known_hero_quest(hero_id: StringName, ward: StringName) -> QuestData:
+	var quest := hero_quest(hero_id, ward)
+	if quest and (quest.known_mark == &"" or has_mark(quest.known_mark) or quests_active.has(quest.id)):
+		return quest
+	return null
+
+
+## Any hero side mission waiting in this cleared ward that the crew has talked
+## about in the bunker (or already started) and hasn't finished yet.
+func ward_hero_quest(ward: StringName) -> QuestData:
+	for quest: QuestData in quests.values():
+		if quest.hero != &"" and quest.ward == ward and not quests_done.has(quest.id) \
+				and cleared_missions.has(ward) and unlocked.has(quest.hero) \
+				and (quest.known_mark == &"" or has_mark(quest.known_mark) or quests_active.has(quest.id)):
+			return quest
+	return null
+
+
 ## Whether whoever gives this quest will talk about it: always, unless it
 ## belongs to one hero. Then that hero has to be here, in a ward they've
 ## finished. Once started, anybody can carry it on.
@@ -378,6 +487,10 @@ func clear_mission(scene_path: String) -> void:
 			reach(m.id)
 			add_material(BOSS_CORE)
 			mission_finished.emit(m.id)
+			for quest_id in quests_active:
+				var quest := get_quest(quest_id)
+				if quest and quest.steps[-1].needs.has(m.id) and quest_ready(quest_id):
+					quest_advanced.emit(quest)
 	clear_hub_buffs()
 
 
@@ -435,6 +548,37 @@ func _reach_from_old_save() -> void:
 			reach(quest.ward)
 
 
+# --- Volt's name ---------------------------------------------------------
+
+## Gives Volt the name the player picked. Anything not in VOLT_NAMES: Nine again.
+func name_volt(id: StringName) -> void:
+	volt_name = id if VOLT_NAMES.has(id) else &""
+	var hero := get_hero(&"volt")
+	if hero:
+		hero.display_name = volt_called()
+
+
+func volt_called() -> String:
+	return VOLT_NAMES.get(volt_name, VOLT_NUMBER)
+
+
+## Text as the player should read it. Write "Volt" (or VOLT) in every line, quest
+## and sign; whatever shows it passes it through here, and it comes out as the
+## name she has by now.
+func with_names(text: String) -> String:
+	if _volt_word == null:
+		_volt_word = RegEx.create_from_string("\\b(Volt|VOLT)\\b")
+	if volt_name == &"volt" or not text.containsn("volt"):
+		return text
+	var out := ""
+	var at := 0
+	for found in _volt_word.search_all(text):
+		var called := volt_called()
+		out += text.substr(at, found.get_start() - at) + (called.to_upper() if found.get_string() == "VOLT" else called)
+		at = found.get_end()
+	return out + text.substr(at)
+
+
 # --- Saving (docs/dev/saving.md) ----------------------------------------
 
 ## Everything about the party that a save keeps. A new variable that should
@@ -457,6 +601,9 @@ func save_state() -> Dictionary:
 		"meal_buff": meal_buff,
 		"soaked": soaked,
 		"salvage": salvage.duplicate(),
+		"weapon_upgrades": weapon_upgrades.duplicate(true),
+		"owned_weapon_parts": owned_weapon_parts + _set_aside("owned_weapon_parts"),
+		"equipped_weapon_parts": equipped_weapon_parts.duplicate(true),
 		"lore_found": lore_found + _set_aside("lore_found"),
 		"keepsakes": keepsakes.duplicate(),
 		"boss_progress": boss_progress.duplicate(true),
@@ -466,6 +613,7 @@ func save_state() -> Dictionary:
 		"cleared_missions": cleared_missions.duplicate(),
 		"opened_missions": opened_missions.duplicate(),
 		"explored": explored.duplicate(true),
+		"volt_name": volt_name,
 	}
 
 
@@ -509,6 +657,8 @@ func load_state(data: Dictionary) -> void:
 		if not unlocked.has(hero_id) and (cleared_missions.has(&"ward7") or keepsakes.has(StringName(hero_id + "_joined"))):
 			unlocked.append(hero_id)
 			_catch_up(hero_id)
+	# Saves from before she could be named: she stays Volt.
+	name_volt(StringName(str(data.get("volt_name", "volt" if unlocked.has(&"volt") else ""))))
 	for hero_id in unlocked:
 		_bring_along(hero_id)
 	if data.get("supplies") is Dictionary:
@@ -521,6 +671,25 @@ func load_state(data: Dictionary) -> void:
 	_load_numbers(data, "salvage", salvage)
 	if not data.has("salvage") and not cleared_missions.is_empty():  # from before there were materials
 		salvage[BOSS_CORE] = cleared_missions.size()
+	var saved_upgrades: Variant = data.get("weapon_upgrades")
+	if saved_upgrades is Dictionary:
+		for hero_id: String in saved_upgrades:
+			if saved_upgrades[hero_id] is Dictionary:
+				var hid := StringName(hero_id)
+				weapon_upgrades[hid] = {}
+				for slot_name: String in saved_upgrades[hero_id]:
+					var sk := StringName(slot_name)
+					if WeaponUpgrades.is_craftable(sk):
+						weapon_upgrades[hid][sk] = clampi(_whole(saved_upgrades[hero_id][slot_name], 0), 0, WeaponUpgrades.MAX_TIER)
+	for id in _known(data, "owned_weapon_parts", weapon_parts):
+		if not owned_weapon_parts.has(id):
+			owned_weapon_parts.append(id)
+	var saved_parts: Variant = data.get("equipped_weapon_parts")
+	if saved_parts is Dictionary:
+		for hero_id: String in saved_parts:
+			if saved_parts[hero_id] is Dictionary:
+				for slot_name: String in saved_parts[hero_id]:
+					equip_weapon_part(StringName(hero_id), StringName(slot_name), StringName(str(saved_parts[hero_id][slot_name])))
 	quick_item = StringName(str(data.get("quick_item", quick_item)))
 	var worn: Variant = data.get("weapons")
 	if worn is Dictionary:
@@ -832,6 +1001,131 @@ func add_material(material_id: StringName, amount := 1) -> bool:
 	return true
 
 
+# --- Weapon Upgrade Bench -----------------------------------------------
+
+func get_weapon_part(part_id: StringName) -> WeaponPartData:
+	return weapon_parts.get(part_id)
+
+
+## Add a found Charm or Guard to the crew's pool. Non-craftable; unique.
+func give_weapon_part(part_id: StringName) -> bool:
+	var part := get_weapon_part(part_id)
+	if part == null or owned_weapon_parts.has(part_id):
+		return false
+	owned_weapon_parts.append(part_id)
+	weapon_part_found.emit(part)
+	return true
+
+
+## Current craft tier (0..WeaponUpgrades.MAX_TIER) of a hero's Hilt, Blade or Core.
+func weapon_part_tier(hero_id: StringName, slot: StringName) -> int:
+	if not WeaponUpgrades.is_craftable(slot):
+		return 0
+	var per_hero: Dictionary = weapon_upgrades.get(hero_id, {})
+	return clampi(int(per_hero.get(slot, 0)), 0, WeaponUpgrades.MAX_TIER)
+
+
+func can_upgrade_weapon_part(hero_id: StringName, slot: StringName) -> bool:
+	if get_hero(hero_id) == null or not WeaponUpgrades.is_craftable(slot):
+		return false
+	var next_tier := weapon_part_tier(hero_id, slot) + 1
+	if next_tier > WeaponUpgrades.MAX_TIER:
+		return false
+	var cost := WeaponUpgrades.cost_for(slot, next_tier)
+	if cost.is_empty() or credits < int(cost.get("credits", 0)):
+		return false
+	var mats: Dictionary = cost.get("materials", {})
+	for mat_id: StringName in mats:
+		if material_count(mat_id) < int(mats[mat_id]):
+			return false
+	return true
+
+
+## Upgrade a hero's craftable weapon part (Hilt, Blade or Core) by one tier.
+## Refuses non-craftable slots (Charm, Guard) or unaffordable / maxed tiers.
+func upgrade_weapon_part(hero_id: StringName, slot: StringName) -> bool:
+	if not can_upgrade_weapon_part(hero_id, slot):
+		return false
+	var next_tier := weapon_part_tier(hero_id, slot) + 1
+	var cost := WeaponUpgrades.cost_for(slot, next_tier)
+	credits -= int(cost.get("credits", 0))
+	var mats: Dictionary = cost.get("materials", {})
+	for mat_id: StringName in mats:
+		var left := material_count(mat_id) - int(mats[mat_id])
+		if left <= 0:
+			salvage.erase(mat_id)
+		else:
+			salvage[mat_id] = left
+	if not weapon_upgrades.has(hero_id):
+		weapon_upgrades[hero_id] = {}
+	weapon_upgrades[hero_id][slot] = next_tier
+	weapon_upgraded.emit(hero_id, slot, next_tier)
+	equipment_changed.emit()
+	consumables_changed.emit()
+	return true
+
+
+func equipped_weapon_part(hero_id: StringName, slot: StringName) -> WeaponPartData:
+	if not WeaponUpgrades.is_findable(slot):
+		return null
+	var fitted: Dictionary = equipped_weapon_parts.get(hero_id, {})
+	return get_weapon_part(fitted.get(slot, &""))
+
+
+func weapon_part_wearer(part_id: StringName) -> HeroData:
+	for hero in roster:
+		var fitted: Dictionary = equipped_weapon_parts.get(hero.id, {})
+		if fitted.values().has(part_id):
+			return hero
+	return null
+
+
+## All owned Charms or Guards for a slot, Rare (Fracture) first, then by name.
+func weapon_part_options(slot: StringName) -> Array[WeaponPartData]:
+	var out: Array[WeaponPartData] = []
+	if not WeaponUpgrades.is_findable(slot):
+		return out
+	for id: StringName in owned_weapon_parts:
+		var part := get_weapon_part(id)
+		if part and part.slot_key() == slot:
+			out.append(part)
+	out.sort_custom(func(a: WeaponPartData, b: WeaponPartData) -> bool:
+		if a.rarity != b.rarity:
+			return a.rarity > b.rarity
+		return a.display_name < b.display_name)
+	return out
+
+
+## Fit a found Charm or Guard onto a hero's weapon, or pass &"" to clear it.
+## Like gear, each found part is unique and moves off whoever held it before.
+func equip_weapon_part(hero_id: StringName, slot: StringName, part_id: StringName) -> bool:
+	if get_hero(hero_id) == null or not WeaponUpgrades.is_findable(slot):
+		return false
+	if part_id == &"":
+		if equipped_weapon_parts.has(hero_id):
+			(equipped_weapon_parts[hero_id] as Dictionary).erase(slot)
+	else:
+		var part := get_weapon_part(part_id)
+		if part == null or not owned_weapon_parts.has(part_id) or part.slot_key() != slot:
+			return false
+		for fitted: Dictionary in equipped_weapon_parts.values():
+			for other_slot: StringName in fitted.keys():
+				if fitted[other_slot] == part_id:
+					fitted.erase(other_slot)
+		if not equipped_weapon_parts.has(hero_id):
+			equipped_weapon_parts[hero_id] = {}
+		equipped_weapon_parts[hero_id][slot] = part_id
+	equipment_changed.emit()
+	return true
+
+
+func _apply_weapon_bench(hero_id: StringName, stats: EquipStats) -> void:
+	for slot: StringName in WeaponUpgrades.CRAFTABLE_SLOTS:
+		WeaponUpgrades.apply_craft_tier(stats, slot, weapon_part_tier(hero_id, slot))
+	for slot: StringName in WeaponUpgrades.FINDABLE_SLOTS:
+		stats.add_weapon_part(equipped_weapon_part(hero_id, slot))
+
+
 # --- Equipment ----------------------------------------------------------
 
 func get_item(item_id: StringName) -> EquipmentData:
@@ -935,6 +1229,7 @@ func growth_for(hero_id: StringName) -> EquipStats:
 func stats_for(hero_id: StringName) -> EquipStats:
 	var stats := growth_for(hero_id)
 	stats.add(equipped(hero_id, &"weapon"))
+	_apply_weapon_bench(hero_id, stats)
 	for slot_key in GEAR_SLOTS:
 		stats.add(equipped(hero_id, slot_key))
 	_apply_hub_buffs(stats)
@@ -950,6 +1245,7 @@ func stats_with(hero_id: StringName, slot_key: StringName, item: EquipmentData) 
 			stats.add(item)
 		elif worn != item:  # it can't be in two slots at once
 			stats.add(worn)
+	_apply_weapon_bench(hero_id, stats)
 	_apply_hub_buffs(stats)
 	return stats
 
@@ -1137,7 +1433,7 @@ func objective_open(id: StringName) -> bool:
 
 ## How many of a step's marks the party has: (done, needed).
 func step_progress(step: QuestStep) -> Vector2i:
-	return Vector2i(step.needs.filter(has_mark).size(), step.needs.size())
+	return Vector2i(step.needs.filter(happened).size(), step.needs.size())
 
 
 ## The first step still to do, or null once they're all done.
@@ -1153,6 +1449,14 @@ func current_step(quest: QuestData) -> QuestStep:
 func quest_ready(quest_id: StringName) -> bool:
 	var quest := get_quest(quest_id)
 	return quest != null and not quests_done.has(quest_id) and current_step(quest) == null
+
+
+## Everything is done but the last step, which waits for the ward's relay. A
+## Hollow can't wake while the Loom still holds the ward.
+func only_relay_left(quest_id: StringName) -> bool:
+	var quest := get_quest(quest_id)
+	var step := current_step(quest) if quest else null
+	return step != null and step == quest.steps[-1] and step.needs == [quest.ward]
 
 
 ## Finish a quest and hand over its reward. False if it isn't ready.

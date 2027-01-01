@@ -39,6 +39,14 @@ The first version put a new prop on every bare stretch of street, and it looked 
 
 To check doors, run `tools/godot/capture_doors.gd`.
 
+## Put it where it belongs
+
+- Nothing stands in front of the heroes, not even pipes or bins at the edge of the screen.
+- Doors, signs and notice boards stay clear of lamps, ledges, rods and each other. Check both
+  the picture on the ground and the one from the ledge above: things further back shift.
+- Everything stands on the floor, hangs from something you can see, or is fixed to a wall.
+- Cinder Ward's three small rooms are in `tools/blender/build_cinder_rooms.py`.
+
 ## Windows, lamps and signs
 
 - **No blank coloured boxes.** A flat `"neon"` box as big as a window turns into a real one, with curtains, blinds or shelves. Pick the picture with `pane="pane_shop_1"`, or keep it plain with `pane=""`.

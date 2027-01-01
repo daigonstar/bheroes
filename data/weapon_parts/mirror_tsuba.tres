@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mirror_tsuba"
+display_name = "Mirror Guard"
+volt_name = "Reflex Vambrace"
+description = "Polished relay brass balanced for snap deflections. Widens the parry window and sharpens the counter edge."
+kind = 1
+rarity = 0
+source = "City Centre"
+icon_color = Color(1, 0.86, 0.48, 1)
+parry_window_bonus = 0.08
+parry_edge_bonus = 0.2

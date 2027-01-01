@@ -3,6 +3,9 @@
 Read this before you write a line for anyone. If you cover the names and can't tell who is
 speaking, the line isn't finished.
 
+Who these people are and what happens to them is in the Story bible, which is private
+([AGENTS.md](../../AGENTS.md)). This page only says how they talk.
+
 ## Four rules for every line
 
 1. **One habit each.** A habit belongs to one person. If two people in a scene are both dry and
@@ -18,9 +21,7 @@ Lines are written `NAME: what they say`. Over the radio it's `NAME (COMM): ...`.
 ## The crew
 
 ### Renji
-Answers the smallest part of the question, or a different question. Drops the subject: "Didn't
-sleep." Talks about things (doors, boots, rain, food) when he means feelings. Kindness comes out
-as something practical, and he never explains it.
+Angry, guarded, and bitter at the start — he has lost trust in people (Takeda was everything to him; Ignis running off felt like a betrayal; Chrono walked out on the runners, and in Ward-3 Renji learns that he killed Oda, which makes him as low as Voss). His arc is regaining trust and letting go of that bitterness. Answers the smallest part of the question, or a different question. Drops the subject: "Didn't sleep." Talks about things (doors, boots, rain, food) when he means feelings. Kindness comes out as something practical, and he never explains it.
 - **Never:** exclamation marks, speeches, jokes on purpose, "I feel", "thank you" without a pause
   first.
 - **Over the story:** in Cinder Ward he says "I". By the City Centre he says "we" and doesn't
@@ -55,6 +56,9 @@ plainly doing. Stops using contractions when he's annoyed, which is often.
 - Afterwards: "There was a draught." (There wasn't. He wanted to sit with them.) / "...Keep a bowl."
 
 ### Volt
+Called Nine until the player names her in the bunker. Always write Volt: the game swaps the name in
+([how](../dev/hub.md#naming-nine)). So no line may joke about the word "Volt" itself.
+
 Full sentences, no contractions, level voice. Cold and calculating first: she reports, and people
 are part of the sum. Now and then something she can't measure catches her out, and she files it like
 a fault. Takes sayings literally. The hint of warmth comes from her time with Lantern.
@@ -100,9 +104,11 @@ Four rules for all three:
   hungry. Sorry."
 - **Bitter:** her sentences get shorter. She stops asking the third question, then the second. The
   jokes get an edge, and she is hardest on herself. She is still kind to strangers, but expects less.
+  Early on, Renji's bitterness annoys her: she helped him with the van, so he should trust her. Time with
+  Ignis, who talks about Renji like a big brother, helps her understand him.
 - **Balanced, after the event:** the questions and the names come back. She still hopes, and now she
   also asks what it will cost and who pays. She is not the girl from chapter 1 again.
-- The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the design doc.
+- The event is chosen, and it's in Act 2. It is a big spoiler, so it's only written in the Story bible.
   Read it there before you write her past "bitter", or write a line for her parents.
 
 ### Kuro: the mentor
@@ -124,8 +130,7 @@ Four rules for all three:
 
 ## People who come and go
 
-- **Ignis**: LOUD. Teases, brags, swears mildly ("damn"), then says one sincere thing far too fast
-  and shouts over it. "You got SLOW! ...You look thin. Shut up! Fight me!"
+- **Ignis**: LOUD, cocky, reckless fool, whose heart is always in the right place. Talks about Renji a lot with real big-brother energy (having watched over him for years), which is what helps Sakura understand Renji's bitterness. Teases, brags, swears mildly ("damn"), then says one sincere thing far too fast and shouts over it. Likes Sakura and hides it badly. "You got SLOW! ...You look thin. Shut up! Fight me!"
 - **Astrella**: very old and very calm. Talks about people as if they were weather or water, and
   asks odd, exact questions. She sees straight through everybody, and says what she sees as a plain
   fact: "You do not sleep, little spark." No jokes, no comfort.
@@ -136,6 +141,7 @@ Four rules for all three:
     denies it, or finds something that needs checking, badly.
   - **Afterwards:** he stays, and tells her Suzu's name himself. She is truly happy for him, and a bit
     surprised by it. From then on they are at ease. She never says that she saw or heard Suzu.
+- **Chrono (Ward-3 temporal field)**: smug, aristocratic, theatrical, short. Used to work with Renji for Lantern before losing it over the slow progress, **killing Oda, the runner he went out with**, and causing mayhem. Nobody knew about Oda until he mocks them with it here, and from then on Renji sees him as being as low as Voss. If the party falls to him he remembers it, in one small line that nobody questions (`again` on the fight). Inside his temporal field he speaks to the crew from anywhere without being near them, mocking them throughout the ward — zeroing in on **Renji** and snapping back with a sharp personal jab whenever another party member speaks up (`any_pair` / `||` branches). Feeds them the Hollowing truth (mandatory birth neuralware) and how to break it in mocking riddles, branching on `lamp_at_gate` and `good_morning_nine`.
 - **Voss**: courteous, tired, "we" and "us". Always sounds reasonable. Never threatens, never
   raises his voice, never says anything about Renji he couldn't have learned from a camera.
 - **Takeda** (memories): short lessons, said to somebody's hands. Warm underneath.
@@ -157,7 +163,8 @@ anybody in her quest**, and Renji says less than usual.
   Renji lost the same thing in the same fire, and that is all the player gets in Act 1.
 - **Containment Warden**: has stood too near the Scar. Gives today's orders for the wrong day.
 - **Dr. Shirane**: means well. Hospital voice, calls people "the bed by the window".
-- **Glass Choir**: speaks in calls and answers, always offering to take something off you.
+- **Glass Choir**: speaks in calls and answers, always offering to take something off you. The
+  Arch-Cantor runs the shrine. Above them is somebody they only ever call "the high bishop".
 - **Archon screens and staff**: friendly notices. Nothing is ever anybody's fault.
 - **Newsreader and conductor** (the intro): pleasant and practical. Trains, weather, blinds. The
   Hollowing comes in between, in the same voice.
@@ -206,15 +213,15 @@ Each one has a job, a want and a way of talking.
 | Bun stall | Generous, never admits to it. |
 | Nao (gate steps) | Picks up mid-sentence from three years ago. Quick and trusting, then very quiet. |
 | Itsuki (behind the gate) | Sakura's brother. Kind to Sakura, and only to Sakura. Short, low, through wood. |
-| Mother (behind the gate) | Sakura's mother. Perfect manners, complete sentences, nothing given away. After a pause, one small remark about coats or weather. Only heard, never seen, in Act 1. Read the design doc before you write her. |
-| The Tailor | A good shop: polite, proud of the work, chatty about sizes. Talks about people as fabric. Never raises their voice, and has no idea that any of it is cruel, not even two years of taking a girl apart. |
-| Tam | 15, polite, frightened of their own feet. Short bursts. Funny again once it is over. |
+| Mother (behind the gate) | Sakura's mother. Perfect manners, complete sentences, nothing given away. After a pause, one small remark about coats or weather. Only heard, never seen, in Act 1. Read the Story bible before you write her. |
+| The Tailor | A good shop: polite, proud of the work, chatty about fits and stitches. Stitches ripped-out Broken Skulls implants incorrectly onto skin (hence the name), wearing the ones he cracks and selling off the ones he gets bored with. Never raises his voice, and has no idea that any of it is cruel, not even two years of ripping a girl apart for her encrypted cybernetics. |
+| Tam | 15, polite, frightened of his own body after letting the Tailor stitch Suzu's ankle accelerator onto him for higher delivery pay—the implant's AI core (Kuro's training) hijacked his nervous system. Short bursts. Funny again once it is over. |
 | Lio | Tam's little cousin. Blunt, practical, not going to cry in front of you. |
 | Suzu | Kuro's little sister, about 15 in the long hall and 17 on the night of the raid. Quick, funny, argues every point, isn't scared of Kuro at all. Only ever heard in Kuro's memory: what the Tailor did to her is told, never shown. In the goodbye on the roof she is exactly the same: she still argues, and she still teases. |
 | Mrs. Oyama (walkways) | Runs the building by list. Everything is counted, shared out and slightly your fault. |
 | Tomoe (exchange) | Operator's phrases for everything: "go ahead, caller", "holding". Drops them when it matters. |
 | Mrs. Hane (school) | Caretaker. Gentle, formal, says children's names as if they were in the room. |
-| Edda | Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
+| Edda | Sister of the clinic patient whose brain powers Volt. Neither knows it at first, and they have never met. Says good morning to objects. Calls people love. Teases, then says the serious thing quickly. |
 | Ten | Volt's voice with nobody in it. Announcements, times, no contractions. Her questions come out as if by accident. |
 | The lift and the school (the works) | Bright, pleased with you, recorded years ago. |
 | The Shepherd | A polite recorded announcement. "Thank you" for everything. Never angry. |
@@ -229,5 +236,8 @@ a warning, and never a clue.
 
 - Nothing that links Chrono with Voss, and nothing about what is ahead for Ignis.
 - Who Lantern is. Everybody can wonder, nobody can guess right.
+- Commercial or everyday androids. Androids are strictly military-grade (only ten prototypes ever built)—Polite Company publicly sells legal civic cyberware/implants as a front for Voss's black-site android program, which uses Cure Clinic patients' brains as biological processing hardware for Voss's AI. Volt was stolen and repurposed/freed by Lantern to use against Voss.
+- **How the Hollowing works (held for Chrono):** the Hollowing attacks mandatory birth neural cyberware (for ID and monitoring), which is why purely organic people (Renji, Ignis) (and Kuro, who carries his clan's implants) were unaffected. Nobody knows why Sakura wasn't, and no line may guess. The unhollowing outside Kurogane Gate was a fluke and nobody understands how it worked yet. Chrono has known for months, mocks the crew, and feeds them the answers and how to break it in riddles. His encounter must branch on `?lamp_at_gate` / `!lamp_at_gate` (mocking their fluke at the gate if Sakura's quest is done, or mocking them for never having woken anyone if it isn't).
 - "Taking a relay wakes people up." It doesn't. It lets go of the ward: nothing more is pulled
-  out of the people there. Waking somebody takes something of their own.
+  out of the people there. Waking somebody takes two things: they have to be cut off from the Loom,
+  and then given something deeply personal. Before Ward-3 the crew only ever does it by luck.

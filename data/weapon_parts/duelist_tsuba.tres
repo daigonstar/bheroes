@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"duelist_tsuba"
+display_name = "Duelist Guard"
+volt_name = "Overclock Vambrace"
+description = "A razor-thin Fracture handguard built for gamblers. Massive parry window and brutal Parry Edge, but misses hurt."
+kind = 1
+rarity = 1
+source = "Time Fracture"
+icon_color = Color(1, 0.44, 0.72, 1)
+defense = -2
+parry_window_bonus = 0.12
+parry_edge_bonus = 0.4

@@ -135,6 +135,52 @@ func _test_hero() -> void:
 	check(not grabbed, "a ledge 10 px away sideways is not grabbed")
 	await _reset()
 
+	# Grabbing with a small gap snaps flush to the wall edge and climbs smoothly onto the top.
+	await _test_climb(top)
+	await _reset()
+
+
+func _test_climb(top_y: float) -> void:
+	var h := hero.hero
+	var reach := h.get_ledge_reach()
+	var wall := SolidBlock.new()
+	wall.size = Vector2(120, floor_y - top_y)
+	var wall_x := start.x + 60.0
+	wall.position = Vector2(wall_x, top_y)
+	room.add_child(wall)
+	hero.global_position = start + Vector2(0, -200)
+	hero.velocity = Vector2.ZERO
+	await frames(2)
+	hero._enter(HeroController.State.MOVE)
+	hero._regrab_block = 0.0
+	hero.facing = 1
+	hero.global_position = Vector2(wall_x - h.body_size.x * 0.5 - 1.5, top_y + reach - 2.0)
+	hero.velocity = Vector2(0, 60.0)
+	input.axis = 1.0
+	var grabbed := false
+	for i in 15:
+		await get_tree().physics_frame
+		if hero.state == HeroController.State.LEDGE:
+			grabbed = true
+			break
+	input.axis = 0.0
+	var want_x := wall_x - h.body_size.x * 0.5
+	check(grabbed and absf(hero.global_position.x - want_x) <= 0.5,
+		"grabbing snaps flush to the wall edge (x=%.1f, want %.1f)" % [hero.global_position.x, want_x])
+	var hang_y := hero.global_position.y
+	input.tap(&"jump")
+	var mid_rose := false
+	for i in 16:
+		await get_tree().physics_frame
+		if hero.state == HeroController.State.CLIMB and hero.global_position.y < hang_y - 20.0:
+			mid_rose = true
+			break
+	check(mid_rose, "climbing lifts the hero smoothly during climb_up")
+	await frames(30)
+	check(hero.state == HeroController.State.MOVE and hero.global_position.y <= top_y and hero.global_position.x > wall_x,
+		"climbing finishes standing on the ledge (pos=%.1f, %.1f)" % [hero.global_position.x, hero.global_position.y])
+	wall.queue_free()
+
 
 func _reset() -> void:
 	input.axis = 0.0

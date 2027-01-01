@@ -52,7 +52,7 @@
     {"id":"gangway_2","kind":"gangway","x":9200,"y":-28,"w":82,"h":8,"one_way":true}
   ],
   "checkpoints": [
-    {"x":870,"spawn":[900,0]},
+    {"x":802,"spawn":[832,0]},
     {"x":1870,"spawn":[1900,0]},
     {"x":2470,"spawn":[2480,-20]},
     {"x":4280,"spawn":[4310,0]},
@@ -105,7 +105,7 @@
     {"id":"freight_gate","x":190,"y":0,"ward":"ward7"}
   ],
   "lore": [
-    {"id":"lore_gate_order","lore_id":"dock19_gate_order","x":720,"y":0},
+    {"id":"lore_gate_order","lore_id":"dock19_gate_order","x":676,"y":0},
     {"id":"lore_crane_book","lore_id":"dock19_crane_book","x":3450,"y":-240},
     {"id":"lore_burn_order","lore_id":"dock19_burn_order","x":5880,"y":0},
     {"id":"lore_hold_one","lore_id":"dock19_hold_one","x":6720,"y":200},

@@ -268,6 +268,9 @@ func _connected() -> void:
 	check(Party.has_mark(&"wick_father_shipped"), "the register says where Wick's father went")
 	await fight(sheds, "BayFight", "the loading bay")
 	use(sheds, "IlseQuest")
+	check(not sheds.get_node("People/Ama").awake, "Ama can't wake while the relay is up")
+	Party.cleared_missions.append(&"dock19")
+	use(sheds, "IlseQuest")
 	done(&"dock19_left_behind")
 	check(sheds.get_node("People/Ama").awake, "Ama wakes")
 

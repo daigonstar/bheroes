@@ -118,9 +118,7 @@ def great_gate(b, cx, z):
     _, h = mp.size("gate_doors", k)
     b.box(cx - 2.62, cx + 2.62, y, y + 0.14, z + h - 0.1, z + 4.75, (0.6, 0.5, 0.5), "tex_gate_wood")
     b.card(cx - 2.62, cx + 2.62, z, z + h, y - 0.04, "gate_doors", "cut")
-    # the House's flower, over the doors
-    k = 1.7 / mp.size("gate_crest")[0]
-    b.card(cx - 0.85, cx + 0.85, z + 4.15, z + 4.15 + mp.size("gate_crest", k)[1], y - 0.5, "gate_crest", "cut")
+    # the House's flower is on the lamp that hangs here; a second one behind it only got in its way
     eave(b, cx - 4.9, cx + 4.9, y - 0.6, y + 1.2, z + 6.0, 1.7, over=0.9)
     # the arm the lamp hangs from
     b.box(cx - 0.09, cx + 0.09, -0.3, y - 0.3, z + 5.92, z + 6.08, dark, "tex_planks_dark")

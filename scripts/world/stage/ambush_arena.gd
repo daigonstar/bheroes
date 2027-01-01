@@ -106,6 +106,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	queue_redraw()
+	_gather_strays()
 	if not _has_living_enemies():
 		_clear_arena()
 
@@ -124,7 +125,8 @@ func _gather_strays() -> void:
 		if not is_instance_valid(e) or e.state == Enemy.State.DEAD:
 			continue
 		var x := e.global_position.x - global_position.x
-		if x < 0.0 or x > width or e.global_position.y > global_position.y + 40.0:
+		var dy := e.global_position.y - global_position.y
+		if x < 0.0 or x > width or dy > 40.0 or dy < -340.0:
 			var lift := 0.0 if e.uses_gravity else -90.0
 			e.global_position = global_position + Vector2(clampf(x, 32.0, width - 32.0), lift)
 			e.velocity = Vector2.ZERO
@@ -139,9 +141,9 @@ func _lock_arena() -> void:
 		wall.collision_mask = 0
 		var shape := CollisionShape2D.new()
 		var rect := RectangleShape2D.new()
-		rect.size = Vector2(16, 360)
+		rect.size = Vector2(16, 640)
 		shape.shape = rect
-		shape.position = Vector2(8, -180)
+		shape.position = Vector2(8, -320)
 		wall.add_child(shape)
 		wall.position = Vector2(x_local, 0)
 		add_child(wall)

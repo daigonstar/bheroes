@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glass_fang"
+display_name = "Glass Fang"
+volt_name = "Overvolt Pin"
+description = "A sliver of Phase-Weave glass hung by copper wire. Cuts like a razor, leaves your guard thin."
+kind = 0
+rarity = 0
+source = "Ward-7"
+icon_color = Color(0.45, 0.92, 1, 1)
+attack = 6
+defense = -2

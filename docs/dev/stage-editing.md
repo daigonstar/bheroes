@@ -86,9 +86,7 @@ From scratch: right-click `Level` → **Add Child Node** → search
 
 For stairs, search **StairBlock** instead. The box is the whole flight, climbing
 to the right (or to the left with **Down Right** on). Keep it at least twice as
-wide as it is tall. The hero walks up it without jumping. Turn **Walk Past** on
-for a stair in the middle of a room with one hero, like the one to the bunker's
-loft: the floor in front stays open, and Up at the foot takes the stairs.
+wide as it is tall. The hero walks up it without jumping.
 
 To delete a block, select it and press **Delete**.
 

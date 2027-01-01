@@ -164,7 +164,7 @@ style = "door"
 [node name="MrsOyama" type="Node2D" parent="People"]
 position = Vector2(1440, -208)
 script = ExtResource("npc")
-sheet_id = &"metro_marn"
+sheet_id = &"ward3_oyama"
 depth = 0.9
 flip = true
 

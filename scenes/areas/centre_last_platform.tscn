@@ -125,7 +125,7 @@ script = ExtResource("area")
 title = "MERIDIAN STATION"
 subtitle = "No trains on this line"
 size = Vector2(2600, 620)
-ambient = Color(0.72, 0.74, 0.88, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_underpass"
 

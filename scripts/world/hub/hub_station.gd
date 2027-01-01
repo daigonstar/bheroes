@@ -5,7 +5,7 @@ extends Area2D
 ## does with Action, then fill in the matching fields. Drag it anywhere in the
 ## 2D view; Size is the area the hero has to stand in.
 
-enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER }
+enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER, BENCH }
 
 @export var action := Action.TALK
 ## The word shown next to the Up prompt, e.g. "Talk".
@@ -34,10 +34,6 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER
 @export var follows := false
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
-
-## The StairBlock (Walk Past on) this stands at the foot of. Up then takes the
-## stairs, and the rest of the station isn't used.
-@export var stairs: NodePath
 
 @export_group("Lore")
 ## The id of an entry in data/lore/. It's read out after Lines, and kept in the
@@ -82,7 +78,7 @@ func _process(delta: float) -> void:
 	if follows and not Engine.is_editor_hint():
 		var who := get_node_or_null(speaker) as Node2D
 		if who:
-			global_position.x = who.global_position.x
+			global_position = who.global_position
 	if not Engine.is_editor_hint() and (unread() or news() or has_alert()):
 		_t += delta
 		queue_redraw()
@@ -111,6 +107,8 @@ func words() -> PackedStringArray:
 	if talks == null:
 		return lines
 	var fresh := news()
+	if fresh == null and usable():
+		fresh = talks.personal_news(name)
 	if fresh:
 		talks.hear(name, fresh)
 		queue_redraw()
@@ -125,15 +123,21 @@ func catch_up() -> void:
 		return
 	var who := get_node_or_null(speaker) as HubNpc
 	for t in talks.reached():
-		if t.move_to > 0.0:
-			position.x = t.move_to
+		if t.keep_news:
+			continue
+		if t.move_to > 0.0 or t.change_floor:
+			var nx := t.move_to if t.move_to > 0.0 else position.x
+			var ny := t.move_to_y if t.change_floor else position.y
+			position = Vector2(nx, ny)
 			if who:
-				who.place(t.move_to)
+				who.place(nx, ny)
 		if who:
 			if not t.routine.is_empty():
 				who.routine = t.routine
 			if t.strolls != 0.0:
 				who.strolls = t.strolls
+			if t.stroll_y != 0.0:
+				who.stroll_y = t.stroll_y
 			who.quiet = t.quiet
 
 
@@ -143,8 +147,6 @@ func gift_ready() -> bool:
 
 
 func usable() -> bool:
-	if not stairs.is_empty() and (get_node(stairs) as StairBlock).in_use:
-		return false
 	if not Party.happened(appears_after):
 		return false
 	var who := get_node_or_null(speaker) as HubNpc
@@ -185,9 +187,21 @@ func _draw() -> void:
 	if not active:
 		return
 	var font := ThemeDB.get_project_theme().default_font
-	var text := "UP  " + prompt
-	var w := ceilf(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x) + 12.0
-	var box := Rect2(roundf(-w / 2.0), -prompt_height - 8.0, w, 14)
+	var icon := InteractIcons.get_icon(InteractIcons.station_icon(self))
+	var icon_w := 14.0 if icon else 0.0
+	var text := Party.with_names(prompt)
+	var text_w := ceilf(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x)
+	var w := icon_w + 18.0 + text_w + 14.0
+	var box := Rect2(roundf(-w / 2.0), -prompt_height - 10.0, w, 17.0)
 	draw_rect(box, Color(0.04, 0.03, 0.07, 0.92))
 	draw_rect(box, Color(c, 0.8), false, 1.0)
-	draw_string(font, box.position + Vector2(6, 10), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.92, 0.75))
+	var x := box.position.x + 4.0
+	if icon:
+		draw_texture_rect(icon, Rect2(x, box.position.y + 2.0, 12.0, 12.0), false)
+		x += icon_w
+	var key_rect := Rect2(x, box.position.y + 2.5, 14.0, 12.0)
+	draw_rect(key_rect, Color(0.9, 0.85, 0.82))
+	var tip := key_rect.position + Vector2(7.0, 2.0)
+	draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(3.5, 4.5), tip + Vector2(-3.5, 4.5)]), Color(0.04, 0.03, 0.07))
+	draw_rect(Rect2(tip + Vector2(-1.0, 4.5), Vector2(2.0, 3.0)), Color(0.04, 0.03, 0.07))
+	draw_string(font, Vector2(x + 18.0, box.position.y + 12.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.92, 0.75))

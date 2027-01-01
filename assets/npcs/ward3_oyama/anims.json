@@ -1,0 +1,109 @@
+{
+ "id": "ward3_oyama",
+ "source": "borrowed: ward3_sato in other clothes (tools/make_painted_people.py), until ward3_oyama has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "scale": 0.97,
+ "cell_w": 80,
+ "cell_h": 96,
+ "anchor_x": 40,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 1.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     31,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     62,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     93,
+     0,
+     31,
+     68,
+     25,
+     24
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     68,
+     39,
+     68,
+     21,
+     24
+    ],
+    [
+     39,
+     68,
+     37,
+     68,
+     22,
+     24
+    ],
+    [
+     76,
+     68,
+     38,
+     68,
+     21,
+     24
+    ],
+    [
+     114,
+     68,
+     25,
+     67,
+     28,
+     25
+    ],
+    [
+     139,
+     68,
+     34,
+     67,
+     23,
+     25
+    ],
+    [
+     173,
+     68,
+     31,
+     68,
+     25,
+     24
+    ]
+   ]
+  }
+ }
+}

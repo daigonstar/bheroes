@@ -45,13 +45,13 @@
   "doors": [
     {"id":"hall_hatch","x":60,"y":-860,"style":"hatch","label":"THE DROWNED PLATFORM","inside":false},
     {"id":"concourse_hatch","x":180,"y":-860,"style":"door","label":"THE DRY CONCOURSE","inside":false},
-    {"id":"halt_tunnel","x":1720,"y":0,"style":"door","label":"MERIDIAN HALT","inside":false}
+    {"id":"halt_tunnel","x":1640,"y":0,"style":"door","label":"MERIDIAN HALT","inside":false}
   ],
   "side_areas": [
     {"id":"area","x":0,"y":-1060,"w":1800,"h":1170}
   ],
   "lore": [
     {"id":"lore_pump_log","lore_id":"metro_pump_log","x":240,"y":-860},
-    {"id":"lore_drain","lore_id":"metro_deep_drain","x":1570,"y":0}
+    {"id":"lore_drain","lore_id":"metro_deep_drain","x":1560,"y":0}
   ]
 }

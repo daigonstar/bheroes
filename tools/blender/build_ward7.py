@@ -433,7 +433,6 @@ def dress_tower(b):
         b.box(217.2, 217.3, 1.9, 2.0, z - 0.5, z + 0.5, hexcol((AMBER, RED)[i % 2]), "neon")
     sign(b, "sign_red_circuit", 226.3, Z(-250), 1.95, RED)
     sign(b, "sign_arrow", 224.6, Z(60), 1.95, RED)
-    sign(b, "relay_screen", 219.2, Z(200), 1.95, "3ff0ff")
 
 
 def dress_crown(b, layout):

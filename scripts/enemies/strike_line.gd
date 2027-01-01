@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	if _age >= wait:
 		var from_boss := source as BossBody if is_instance_valid(source) else null
 		var hurts := roundi(damage * from_boss.power) if from_boss else damage
-		RailBeam.fire(get_parent(), position, dir, length, from_boss, hurts, color, bite, unblockable)
+		RailBeam.fire(get_parent(), global_position, dir, length, from_boss, hurts, color, bite, unblockable)
 		queue_free()
 	queue_redraw()
 

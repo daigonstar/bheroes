@@ -8,6 +8,8 @@ const DIR := "res://data/missions"
 @export var id: StringName = &""
 @export var title := ""
 @export var place := ""
+## Name of the halfway drop-in zone shown when returning to a cleared ward.
+@export var midpoint_name := ""
 @export_multiline var briefing := ""
 @export_file("*.tscn") var scene := ""
 @export var order := 0

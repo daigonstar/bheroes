@@ -43,7 +43,7 @@ def solid(b, s, n):
         b.box(x0, x1, 1.1, 1.3, 0.0, z0, WARM, "tex_loft_front")
         b.box(x0 - 0.1, x1 + 0.1, -0.6, WALL, z0, z1, BRIGHT, "tex_plat_beam")
         b.box(x0 - 0.1, x1 + 0.1, -0.64, WALL, z1 - 0.07, z1, GRATE, "tex_plat_grate")
-        place(b, "cargo", (x0 + x1) / 2, 0.0, 1.0)
+        place(b, "cargo", (x0 + x1) / 2, 0.0, 1.0, col=STEEL)
         b.lamp((x0 + x1) / 2, -0.4, 1.5, OIL, 4.5, 1.2)
     elif k == "backroom_wall":
         b.box(x0, x1, -0.55, WALL, z0, z1, BRIGHT, "tex_loft_front")
@@ -99,14 +99,14 @@ def dress(b, layout):
             dock.door(b, x, 2.3)
         else:
             dock.door(b, x, WALL - 0.08, 0.0, "door3d_tenement")
-    for x in (28.0, 57.4, 66.6, 88.6):  # homes with nobody left to answer
+    for x in (28.0, 58.6, 66.6, 86.0):  # homes with nobody left to answer
         dock.door(b, x, WALL - 0.08, 0.0, "door3d_tenement", OIL)
     # The open net yard, with the drying poles.
     for x in (36.4, 41.4):
         place(b, "nets", x, 0.0, 3.2, col=(0.85, 0.82, 0.8))
     moored_boat(b, 39.5, 11.0)
     moored_boat(b, 44.6, 13.0, 0.1, False)
-    for x in (31.8, 52.0):
+    for x in (31.8, 48.4):
         place(b, "fish_rack", x, 0.0, 1.7, col=(0.85, 0.82, 0.8))
     # Marek's canteen: the only warm door on the Row.
     sign(b, "sign_canteen", 50.2, 3.4, WALL - 0.2, FIRE)
@@ -116,7 +116,7 @@ def dress(b, layout):
     b.box(52.0, 56.2, WALL - 0.7, WALL, 0.92, 1.04, WOOD, "tex_dark_boards")
     cw.awning3d(b, 51.6, 56.6, 3.0, y_front=0.9, y_wall=WALL)
     b.lamp(54.0, 0.6, 1.8, OIL, 7.0, 2.2)
-    b.cyl((56.9, 1.7, 0.45), 0.4, 0.9, "z", (0.2, 0.2, 0.24), 10, "tex_metal")  # the stock pot
+    b.cyl((51.3, 1.7, 0.45), 0.4, 0.9, "z", (0.2, 0.2, 0.24), 10, "tex_metal")  # the stock pot
     # The slip: boats hauled out, one never finished.
     for x, y in ((73.6, 6.4), (81.0, 7.4)):
         place(b, "boat", x, 0.0, y, col=(0.7, 0.66, 0.66))
@@ -132,9 +132,9 @@ def dress(b, layout):
     dock.ship(b, 10.0, 60.0, 34.0, 7.0)
     for x, y in ((44.0, 2.9), (76.6, 3.4), (98.8, 3.2)):
         dock.floodlight(b, x, y)
-    for x in (4.6, 24.6, 46.4, 61.9, 83.2, 95.0):
+    for x in (1.9, 24.6, 46.4, 61.9, 83.2, 95.0):
         dock.work_lamp(b, x, 0.0, SODIUM)
-    for piece, x, y in (("cargo", 6.6, 1.6), ("cargo", 60.4, 1.6), ("cargo", 94.0, 1.6), ("cargo", 104.0, 2.6)):
+    for piece, x, y in (("cargo", 7.2, 1.6), ("cargo", 91.6, 1.6), ("cargo", 104.0, 2.6)):
         place(b, piece, x, 0.0, y, col=STEEL)
     for x in (34.9, 72.0, 98.9):
         b.box(x - 0.06, x + 0.06, 1.95, 2.05, 0.0, 2.3, C["steel_dk"], "tex_metal")

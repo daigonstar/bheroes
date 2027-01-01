@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fracture_prism"
+display_name = "Fracture Prism"
+volt_name = "Chrono Relay"
+description = "Split light trapped in a cracked crystal from a Time Fracture. Floods your meter and turns glancing blows critical, if you can avoid being hit."
+kind = 0
+rarity = 1
+source = "Time Fracture"
+icon_color = Color(0.76, 0.56, 1, 1)
+defense = -2
+crit_bonus = 0.15
+ember_gain_mult = 1.3

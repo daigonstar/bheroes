@@ -125,7 +125,7 @@ script = ExtResource("area")
 title = "THE INTERCHANGE"
 subtitle = "Meridian Line, all wards"
 size = Vector2(3000, 830)
-ambient = Color(0.7, 0.68, 0.84, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_interchange"
 

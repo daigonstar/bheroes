@@ -69,10 +69,10 @@ Robb's direction after the 2D test: the environment is 3D and has to look 32-bit
 |---|---|
 | ![Fire escapes](images/cinder_ward/08_fire_escape.png) | ![Skybridge](images/cinder_ward/02_skybridge.png) |
 
-- **The tile set.** Robb's four sheets live in `art_source/tilesets/cinder_ward/` (street, industrial, tunnel, rooftop). `python tools/slice_cinder_tiles.py` removes the guide grid and scales each sheet so one art pixel is one pixel. It writes every piece at 1x into `assets/textures/cinder_ward/` (textures for the 3D set) and at 2x into `assets/tiles/cinder_ward/` (2D foreground sprites), plus tiling textures for walls, pavement, kerb and road, and `pieces.json` with sizes. Add a piece by naming its cells in `PIECES` and rerunning. `python tools/make_cinder_size_variants.py` then makes the taller doors and half-size insulators.
+- **The tile set.** Robb's four sheets live in `art_source/tilesets/cinder_ward/` (street, industrial, tunnel, rooftop). `python tools/slice_cinder_tiles.py` removes the guide grid and scales each sheet so one art pixel is one pixel. It writes every piece at 1x into `assets/textures/cinder_ward/` (textures for the 3D set) and at 2x into `assets/tiles/cinder_ward/` (2D pieces), plus tiling textures for walls, pavement, kerb and road, and `pieces.json` with sizes. Add a piece by naming its cells in `PIECES` and rerunning. `python tools/make_cinder_size_variants.py` then makes the taller doors and half-size insulators.
 - **How the 3D uses it.** Texture density is fixed at 0.05 m per art pixel (2 game pixels on the play plane, so the set matches the 72 px heroes). Walls, pavement, kerb and road use tiling textures (`tex_<name>` materials, box-projected UVs). Shutters, the noodle counter, railings, catwalks, ladders, AC fronts, crates and bins are tile-set pieces fitted onto 3D quads and solid bodies (`cut_<piece>`, clear pixels cut out). Signs and lanterns glow (`glow_<piece>`), each with a light in front so the walls pick up their colour. Contact shading is baked into the vertex colours near the ground.
 - **Detail.** Shopfronts sit 0.6 m behind the play plane, so the awning, the AC unit (on L brackets) and the fire escapes (on wall braces) really hang off the walls. Buildings have pilasters, framed and recessed windows with sills, string courses, stepped cornices, parapets and drainpipes.
-- **2D foreground.** `scripts/world/street_2d.gd` adds cables overhead and dark clutter along the bottom edge from the 2D tiles, and a `PointLight2D` for every 3D lamp near the play plane, so heroes and enemies are lit by the same colours as the walls. Street lamps also get a soft light cone.
+- **Light on the heroes.** `scripts/world/street_2d.gd` adds a `PointLight2D` for every 3D lamp near the play plane, so heroes and enemies are lit by the same colours as the walls. Street lamps also get a soft light cone.
 - **Lighting.** Per-pixel 3D lighting, fog and glow from the `WorldEnvironment`; a `CanvasModulate` night tint on the 2D layer (`ambient` in the zone entry); a cool rim light on heroes and enemies from `hit_flash.gdshader`.
 
 ## The rest of the ward: yard, tunnel, shaft and rooftop
@@ -89,7 +89,7 @@ The whole level now uses the tile set the same way as Noodle Street. `art_zones`
 - **Maglev tunnel** (`dress_tunnel3d`): arch ribs, tiled walls, vault and hazard doors, graffiti and leak stains, cage and red lamps, rail track and pipe runs along the floor, fluorescent strips in the ceiling. Steps get hazard edges.
 - **Mag-van wreck**: riveted plate body and armour bands, hazard trim, rubble either side, a work lamp over it.
 - **Service shaft** (`dress_shaft3d`) and **rooftop** (`dress_rooftop3d`): framed catwalk platforms, parapets and roof edges, antennas, dishes, tarps, cabinets, smoke vents and the Tesla coils either side of the Beacon relay.
-- Each zone has its own `ambient` tint for the 2D layer, and `street_2d.gd` picks foreground pieces by zone `style`.
+- Each zone has its own `ambient` tint for the 2D layer.
 
 ## Change the level
 

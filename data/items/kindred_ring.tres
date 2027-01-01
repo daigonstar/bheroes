@@ -9,4 +9,4 @@ display_name = "Kindred Ring"
 description = "A ring shared between old friends. Drinks a little life from every hit."
 slot = 3
 icon_color = Color(0.8784314, 0.3529412, 0.47843137, 1)
-lifesteal = 0.1
+lifesteal = 0.02

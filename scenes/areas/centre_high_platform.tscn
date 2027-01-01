@@ -108,7 +108,7 @@ script = ExtResource("area")
 title = "THE HIGH PLATFORM"
 subtitle = "Residents of the terraces only"
 size = Vector2(2200, 720)
-ambient = Color(0.74, 0.72, 0.92, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_heights"
 

@@ -144,7 +144,7 @@ script = ExtResource("area")
 title = "SILVER ARCADE"
 subtitle = "Four floors. One more go."
 size = Vector2(1600, 740)
-ambient = Color(0.9, 0.84, 1, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_arcade"
 

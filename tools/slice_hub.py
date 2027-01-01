@@ -64,6 +64,16 @@ SHEETS = {
         "pieces": [("bath_stool", 14), ("bath_bucket", 12), ("towel_pile", 12), ("rubber_duck", 7), ("slippers_pair", 7),
                    ("laundry_basket", 20), ("kit_bag", 24), ("guitar", 42), ("card_game", 9), ("tin_radio", 14),
                    ("mop_and_pail", 52), ("fire_bucket", 18), ("candle_jars", 11), ("foreground_bunk", 60)]},
+    # interactive bunker stations (2D HubProps so the 3D set stays strictly the stage)
+    "hub_stations_1": {
+        "out": DECOR, "rows": [3, 3, 3], "trim": 0.0,
+        "pieces": [("station_workbench", 74), ("station_map_table", 76), ("station_save_terminal", 78),
+                   ("station_comms_desk", 78), ("station_drinks_machine", 86), ("station_lift", 104),
+                   ("station_vault_hatch", 82), ("station_case_wall", 68), ("station_courier_board", 62)]},
+    "hub_stations_2": {
+        "out": DECOR, "rows": [4, 4], "trim": 0.0,
+        "pieces": [("station_jukebox", 74), ("station_bunk_bed", 86), ("station_soak_tub", 46), ("station_keepsake", 56),
+                   ("station_plans", 38), ("station_rota", 46), ("station_runner_wall", 64), ("station_washroom_rules", 32)]},
     # the city map screen
     "map_icons": {
         "out": CITY_MAP, "rows": [5], "trim": 0.0,

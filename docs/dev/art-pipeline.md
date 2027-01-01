@@ -176,6 +176,11 @@ call `SpriteSheet.keep_step(sprite, speed)` after `play(&"walk")`, and set
 
 Volt and Ten float, so they have no steps. The stray cat's painted walk is fine.
 
+### Stand-in people
+
+Ward people without a painted sheet of their own borrow one from `tools/make_painted_people.py`,
+which makes them from people already painted. When a real sheet arrives, give it the same name.
+
 ## The Cinder Ward tile set
 
 Your four sheets (street, industrial, tunnel, rooftop) are in
@@ -306,6 +311,29 @@ Screenshots of the level without playing it:
 ```
 godot --path . --script res://tools/godot/capture_level.gd -- /tmp/shots 260,0 4350,150
 ```
+
+### Walls belong to their ward
+
+Each ward has its own concrete, metal and brick in `assets/textures/<ward>/`. A
+wall whose picture isn't there falls back on Cinder Ward's, which is how rusty
+Cinder concrete once ended up in Ward-3's town hall. So:
+
+- a new ward needs its own `concrete`, `metal` and `plate`, and any other
+  `tex_<name>` its build script uses;
+- `tools/make_wall_textures.py` makes them from paintings we have. Add a function
+  for the ward, run the script, then open Godot once (Mipmaps > Generate on). No 3D
+  set needs rebuilding, because the names stay the same;
+- the untouched paintings it reads are in `art_source/walls/`. The slicing scripts
+  write the plain, small version of some of these walls, so run
+  `make_wall_textures.py` after them;
+- a stain, poster or pipe shouldn't come back on the same screen. One screen is 16
+  metres wide, or 320 texture pixels, so aim for about 200 or more, or leave it out;
+- a coloured stripe goes round a room once, above head height. The bottom edge of
+  the picture is the floor;
+- pipes, cables and stripes must meet where the picture starts again. Put two copies
+  side by side and look at the join. Cut a pipe from clamp to clamp, and make the
+  picture a whole number of those lengths wide;
+- walls stay darker and flatter than the hero, enemies, doors and ledges.
 
 ### Doors stand on the floor
 

@@ -9,6 +9,5 @@ extends Interactable
 func _use() -> void:
 	StoryCaption.hush(get_tree())
 	Party.restore_hp()
-	Saves.request()
 	Sfx.play(&"ui_accept")
 	StoryCaption.say(get_tree(), lines)

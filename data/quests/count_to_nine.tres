@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
@@ -13,6 +13,11 @@ script = ExtResource("2")
 text = "Find the class register at the Line 3 siding"
 needs = Array[StringName]([&"mem_register"])
 
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Take Cinder Ward's relay, so that she can wake"
+needs = Array[StringName]([&"cinder_ward"])
+
 [resource]
 script = ExtResource("1")
 id = &"count_to_nine"
@@ -21,7 +26,7 @@ ward = &"cinder_ward"
 giver = "the teacher"
 place = "Market Row"
 summary = "A teacher counts to nine and starts again. The class drew on the market wall before they left, and a Beacon runner took somebody out through the old Line 3 siding."
-steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
 reward_item = &""
 reward_credits = 200
 reward_xp = 120

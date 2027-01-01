@@ -17,6 +17,13 @@ extends Node2D
 const CAMERA_DISTANCE := 12.0
 const RIM := Color(0.54, 0.82, 1.0, 0.82)
 const PLATFORM_2D := preload("res://scripts/world/platform_2d.gd")
+## Horizontal / vertical jitter applied to enemies on returning visits to a cleared ward.
+const RETURN_JITTER_X := 110.0
+const RETURN_JITTER_Y := 24.0
+const RETURN_HERO_CLEARANCE := 160.0
+
+## Optional fixed seed for returning-visit enemy randomisation (used by tests; < 0 randomises each visit).
+static var return_enemy_seed := -1
 
 ## Show the level blocks while playing (F1 toggles them too).
 @export var show_collision := false
@@ -159,8 +166,36 @@ func _ready() -> void:
 	var place := Saves.take_place(_mission_id())
 	if not place.is_empty():
 		_resume(place)
-	Saves.request()
+	if Party.cleared_missions.has(_mission_id()):
+		_randomize_return_enemies()
+		_announce_hero_quest(place)
 	_sync_3d_camera()
+
+
+## Gives story-based direction on arrival when the player brings a hero back to
+## a cleared ward after hearing their bunker conversation, before the quest starts.
+func _announce_hero_quest(place: Dictionary) -> void:
+	if _inside_building or str(place.get("checkpoint", "")) != "" or str(place.get("arrive", "")) != "":
+		return
+	var ward := _mission_id()
+	if ward == &"":
+		return
+	for hero_id: StringName in Party.pair:
+		var quest := Party.known_hero_quest(hero_id, ward)
+		if quest == null or Party.quests_active.has(quest.id):
+			continue
+		var lines := quest.arrive_halfway if place.get("halfway") == true else quest.arrive_start
+		if lines.is_empty():
+			continue
+		_queue_arrival_chat(lines)
+		return
+
+
+func _queue_arrival_chat(lines: PackedStringArray) -> void:
+	await get_tree().create_timer(0.6).timeout
+	if not is_inside_tree():
+		return
+	StoryCaption.chat(get_tree(), lines)
 
 
 ## Where a save made right now puts the player back (see Saves). Once the
@@ -197,6 +232,8 @@ func _resume(place: Dictionary) -> void:
 			item.add_to_group(ItemPickup.DROPPED)
 			add_child(item)
 	var at := get_node_or_null(str(place.get("checkpoint", ""))) as Node2D
+	if at == null and place.get("halfway") == true:
+		at = midpoint_checkpoint()
 	if at:
 		hero.global_position = at.global_position
 		_update_progress()  # the light, rain and music here
@@ -303,7 +340,7 @@ func _find_solids() -> void:
 
 
 ## Zones listed under art_zones in the layout are detailed 3D (from the
-## Blender build); Street2D adds the 2D foreground and lights the heroes with
+## Blender build); Street2D lights the heroes with
 ## the set's lamps.
 func _build_art_zones() -> void:
 	var ward := $Set3D/Ward as Ps1Set
@@ -320,15 +357,14 @@ func _build_art_zones() -> void:
 		move_child(street, level_root.get_index())
 
 
-## Draws 2D pixel-art skins over climbable platforms and interior room shells.
+## Lights the heroes in the rooms you can walk into.
 func _build_platforms_2d() -> void:
 	var plat: Node2D = PLATFORM_2D.new()
 	plat.name = "Platform2D"
-	plat.blocks = _blocks
 	for spec in [
-		["NoodleIntFloor", "NoodleIntCeil", "room_noodle", Color.html("ffb468")],
-		["TicketIntFloor", "TicketIntCeil", "room_ticket", Color.html("7fe8ff")],
-		["Apt3BIntFloor", "Apt3BIntCeil", "room_apt", Color.html("ffbe78")],
+		["NoodleIntFloor", "NoodleIntCeil", Color.html("ffb468")],
+		["TicketIntFloor", "TicketIntCeil", Color.html("7fe8ff")],
+		["Apt3BIntFloor", "Apt3BIntCeil", Color.html("ffbe78")],
 	]:
 		var fl := level_root.get_node_or_null(NodePath(spec[0])) as SolidBlock
 		var cl := level_root.get_node_or_null(NodePath(spec[1])) as SolidBlock
@@ -337,8 +373,7 @@ func _build_platforms_2d() -> void:
 			var bot_y := fl.global_position.y
 			plat.rooms.append({
 				"rect": Rect2(fl.global_position.x, top_y, fl.size.x, bot_y - top_y),
-				"tex": spec[2],
-				"light": spec[3],
+				"light": spec[2],
 			})
 	add_child(plat)
 	move_child(plat, level_root.get_index() + 1)
@@ -373,8 +408,7 @@ func _setup_boss() -> void:
 			else:
 				Music.play_from(boss_music, from, 0.25))
 	boss.beaten.connect(func() -> void:
-		Music.play(zone_music, 2.0)
-		Saves.request())
+		Music.play(zone_music, 2.0))
 	boss.fight_reset.connect(func() -> void:
 		if not mission_cleared:
 			Music.play(zone_music, 1.5))
@@ -513,7 +547,6 @@ func _set_side_checkpoint(at: Node2D) -> void:
 	_side_spawn = at.global_position
 	if at != _side_checkpoint:
 		_side_checkpoint = at
-		Saves.request()
 
 
 func _on_lore_examined(entry: LoreData) -> void:
@@ -564,7 +597,6 @@ func _update_progress() -> void:
 		spawn = passed.global_position
 		if passed != _checkpoint:
 			_checkpoint = passed
-			Saves.request()
 	var zi := -1
 	for i in _zones.size():
 		if x >= float(_zones[i]["x"]):
@@ -623,6 +655,8 @@ func _on_relay_entered(body: Node) -> void:
 	if mission_cleared or body != hero:
 		return
 	mission_cleared = true
+	Party.clear_mission(scene_file_path)
+	Saves.request()
 	StoryCaption.hush(get_tree())  # the panel comes up where people talk
 	hero.play_action(&"victory")
 	var hud := get_node_or_null(^"UI/HUD")
@@ -668,6 +702,150 @@ func _can_go_on() -> bool:
 ## chapter is done, or while testing with every ward open.
 func can_leave() -> bool:
 	return Settings.all_wards_open or Party.cleared_missions.has(_mission_id())
+
+
+## The main-route checkpoint closest to the horizontal middle of this ward.
+func midpoint_checkpoint() -> StageCheckpoint:
+	if _checkpoints.is_empty():
+		return null
+	var left := float(_default_bounds.get("left", 0.0))
+	var right := float(_default_bounds.get("right", 6400.0))
+	var mid_x := (left + right) * 0.5
+	var best: StageCheckpoint = _checkpoints[0]
+	var best_dist := absf(best.global_position.x - mid_x)
+	for cp in _checkpoints:
+		var d := absf(cp.global_position.x - mid_x)
+		if d < best_dist:
+			best = cp
+			best_dist = d
+	return best
+
+
+## Shifts non-passive enemies a little on returning visits so repeat runs feel fresh,
+## while keeping grounded foes on their supporting block, inside any ambush arena,
+## clear of walls, and away from the hero's starting position.
+func _randomize_return_enemies() -> void:
+	var rng := RandomNumberGenerator.new()
+	if return_enemy_seed >= 0:
+		rng.seed = return_enemy_seed
+	else:
+		rng.randomize()
+
+	var arenas: Array[AmbushArena] = []
+	for node in find_children("*", "AmbushArena", true, false):
+		if node is AmbushArena:
+			arenas.append(node as AmbushArena)
+
+	var hero_pos := hero.global_position
+	var stage_left := float(_default_bounds.get("left", 0.0))
+	var stage_right := float(_default_bounds.get("right", 6400.0))
+	var stage_top := float(_default_bounds.get("top", -700.0))
+	var stage_bottom := float(_default_bounds.get("bottom", 260.0))
+
+	for node in get_tree().get_nodes_in_group(&"cinder_enemy"):
+		if not (node is Enemy):
+			continue
+		var enemy := node as Enemy
+		if enemy.passive:
+			continue
+		var orig := enemy.global_position
+		var area := area_at(orig)
+		var bound_left := area.rect().position.x + 24.0 if area else stage_left + 24.0
+		var bound_right := area.rect().end.x - 24.0 if area else stage_right - 24.0
+		var bound_top := area.rect().position.y + 32.0 if area else stage_top + 32.0
+		var bound_bottom := area.rect().end.y - 32.0 if area else stage_bottom - 32.0
+
+		var min_x := maxf(orig.x - RETURN_JITTER_X, bound_left)
+		var max_x := minf(orig.x + RETURN_JITTER_X, bound_right)
+		for arena in arenas:
+			if arena._enemies.has(enemy):
+				min_x = maxf(min_x, arena.global_position.x + 32.0)
+				max_x = minf(max_x, arena.global_position.x + arena.width - 32.0)
+				break
+
+		if enemy.uses_gravity:
+			var floor_block := _supporting_block(orig)
+			if floor_block == null:
+				continue
+			min_x = maxf(min_x, floor_block.global_position.x + 24.0)
+			max_x = minf(max_x, floor_block.global_position.x + floor_block.size.x - 24.0)
+			var blocked := false
+			for b in _blocks:
+				if b.one_way or b == floor_block:
+					continue
+				if b.global_position.y >= orig.y - 4.0 or b.global_position.y + b.size.y <= orig.y - 52.0:
+					continue
+				var b_left := b.global_position.x
+				var b_right := b_left + b.size.x
+				if b_left <= orig.x and b_right >= orig.x:
+					blocked = true
+					break
+				if b_left > orig.x:
+					max_x = minf(max_x, b_left - 20.0)
+				elif b_right < orig.x:
+					min_x = maxf(min_x, b_right + 20.0)
+			if blocked or max_x <= min_x + 4.0:
+				continue
+			var chosen_x := _pick_clear_x(rng, min_x, max_x, orig.y, hero_pos)
+			if is_nan(chosen_x):
+				continue
+			enemy.relocate(Vector2(chosen_x, orig.y))
+		else:
+			var min_y := maxf(orig.y - RETURN_JITTER_Y, bound_top)
+			var max_y := minf(orig.y + RETURN_JITTER_Y, bound_bottom)
+			if max_x <= min_x + 4.0 or max_y <= min_y + 2.0:
+				continue
+			for _attempt in 6:
+				var candidate := Vector2(rng.randf_range(min_x, max_x), rng.randf_range(min_y, max_y))
+				if absf(candidate.y - hero_pos.y) < 120.0 and absf(candidate.x - hero_pos.x) < RETURN_HERO_CLEARANCE:
+					continue
+				if _overlaps_solid(candidate, 20.0):
+					continue
+				enemy.relocate(candidate)
+				break
+
+
+func _supporting_block(pos: Vector2) -> SolidBlock:
+	var best: SolidBlock = null
+	var best_dy := INF
+	for b in _blocks:
+		if pos.x < b.global_position.x - 4.0 or pos.x > b.global_position.x + b.size.x + 4.0:
+			continue
+		var top := b.global_position.y
+		if top < pos.y - 8.0 or top > pos.y + 32.0:
+			continue
+		var dy := absf(top - pos.y)
+		if dy < best_dy:
+			best_dy = dy
+			best = b
+	return best
+
+
+func _pick_clear_x(rng: RandomNumberGenerator, min_x: float, max_x: float, y: float, hero_pos: Vector2) -> float:
+	if absf(y - hero_pos.y) >= 120.0:
+		return rng.randf_range(min_x, max_x)
+	var avoid_l := hero_pos.x - RETURN_HERO_CLEARANCE
+	var avoid_r := hero_pos.x + RETURN_HERO_CLEARANCE
+	if max_x <= avoid_l or min_x >= avoid_r:
+		return rng.randf_range(min_x, max_x)
+	var spans: Array[Vector2] = []
+	if min_x < avoid_l - 4.0:
+		spans.append(Vector2(min_x, avoid_l))
+	if max_x > avoid_r + 4.0:
+		spans.append(Vector2(avoid_r, max_x))
+	if spans.is_empty():
+		return NAN
+	var span := spans[rng.randi_range(0, spans.size() - 1)]
+	return rng.randf_range(span.x, span.y)
+
+
+func _overlaps_solid(pos: Vector2, pad: float) -> bool:
+	for b in _blocks:
+		if b.one_way:
+			continue
+		if Rect2(b.global_position, b.size).grow(pad).has_point(pos):
+			return true
+	return false
 
 
 ## Which mission this stage is, by its scene. Quests and collectables name it as their ward.

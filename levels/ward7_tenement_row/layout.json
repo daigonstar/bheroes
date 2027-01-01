@@ -33,7 +33,7 @@
   ],
   "checkpoints": [
     {"x":120,"spawn":[160,0]},
-    {"x":1520,"spawn":[1560,0]},
+    {"x":1468,"spawn":[1508,0]},
     {"x":3400,"spawn":[3440,0]}
   ],
   "zones": [],
@@ -45,6 +45,9 @@
     {"id":"block_9_roof_door","x":4393,"y":-336,"style":"window","label":"UP TO THE ROOFS","inside":false},
     {"id":"cellar_door","x":3960,"y":0,"style":"door","label":"BLOCK 9 CELLAR","inside":false},
     {"id":"freight_gate","x":4540,"y":0,"style":"door","label":"THE FREIGHT CANYON","inside":false}
+  ],
+  "side_areas": [
+    {"id":"row","x":0,"y":-700,"w":4640,"h":810}
   ],
   "lore": [
     {"id":"lore_rent","lore_id":"ward7_rent_notice","x":500,"y":0},
