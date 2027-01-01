@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/hub_safehouse_set.glb" id="3"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/kit/shelf_door.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/3d/hub/kit/bar_stool.glb" id="stool"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7"]
@@ -138,6 +139,9 @@ own_textures = "res://assets/textures/hub"
 light_energy_scale = 2.4
 
 [node name="SafehouseSet" parent="Set3D/Rooms" instance=ExtResource("3")]
+
+[node name="IgnisStool" parent="Set3D/Rooms" instance=ExtResource("stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0, -0.45)
 
 [node name="Doors" type="Node3D" parent="Set3D"]
 
@@ -918,7 +922,8 @@ stand_in_anim = &"idle"
 position = Vector2(692, 0)
 script = ExtResource("14")
 sheet_id = &"ignis_hub"
-depth = 0.4
+depth = 0.5
+lift = 0.33
 flip = true
 tint = Color(1, 0.94, 0.88, 1)
 stand_in = "res://assets/enemies/ignis_rival/anims.json"
@@ -1377,7 +1382,7 @@ script = ExtResource("scene")
 after = &"dock19"
 ends_visit = NodePath("../../IgnisVisits")
 mark_id = &"hub_scene_ignis"
-lines = PackedStringArray("@hero 100", "@camera 190 66 1.2", "SAKURA: ...so now I'm not allowed near the crane. Oh! Renji! Look who's here! He came down the lift and everything!", "IGNIS: I was PASSING!", "RENJI: How'd you find it.", "IGNIS: I followed the noodle kid! You've got NO guards! None! I could've been ANYBODY!", "SUBARU: You could have wiped your feet, is what you could have done. Look at my floor.", "IGNIS: ...Sorry, chef.", "SAKURA: He says my shoulder looked bad on the pier. I never told anybody about my shoulder! How did you even see that?", "IGNIS: I didn't SAY bad, I said STUPID! You were holding it STUPID! ...So is it alright, or what?", "SAKURA: It's just a bruise. It's nearly gone. That's really nice of you to come all this way and...", "IGNIS: GREAT! GOOD! Then I'm OFF!", "RENJI: There's more soup.", "@wait 1.1", "IGNIS: ...Can't. Got a thing. Big thing. LOUD thing.", "IGNIS: She drops her left, Renji! Did you know she drops her left?!", "RENJI: I know. We're working on it.", "IGNIS: Well, work FASTER! See you, kid!", "@act IGNIS spoon", "@wait 1.8", "@walk IGNIS -400 230", "SAKURA: He came all the way down here to shout at my shoulder.", "RENJI: Yeah.", "SUBARU: And he's gone off with my good spoon! Leave him, leave him. Go on through, you two. Lantern's asking for you.", "@fade out 0.4")
+lines = PackedStringArray("@hero 100", "@camera 190 66 1.2", "SAKURA: ...so now I'm not allowed near the crane. Oh! Renji! Look who's here! He came down the lift and everything!", "IGNIS: I was PASSING!", "RENJI: How'd you find it.", "IGNIS: I followed the noodle kid! You've got NO guards! None! I could've been ANYBODY!", "SUBARU: You could have wiped your feet, is what you could have done. Look at my floor.", "IGNIS: ...Sorry, chef.", "SAKURA: He says my shoulder looked bad on the pier. I never told anybody about my shoulder! How did you even see that?", "IGNIS: I didn't SAY bad, I said STUPID! You were holding it STUPID! ...So is it alright, or what?", "SAKURA: It's just a bruise. It's nearly gone. That's really nice of you to come all this way and...", "IGNIS: GREAT! GOOD! Then I'm OFF!", "RENJI: There's more soup.", "@wait 1.1", "IGNIS: ...Can't. Got a thing. Big thing. LOUD thing.", "IGNIS: She drops her left, Renji! Did you know she drops her left?!", "RENJI: I know. We're working on it.", "IGNIS: Well, work FASTER! See you, kid!", "@act IGNIS spoon", "@wait 1.6", "@walk IGNIS -400 230", "SAKURA: He came all the way down here to shout at my shoulder.", "RENJI: Yeah.", "SUBARU: And he's gone off with my good spoon! Leave him, leave him. Go on through, you two. Lantern's asking for you.", "@fade out 0.4")
 
 [node name="NamingNine" type="Node2D" parent="Scenes"]
 position = Vector2(400, 0)

@@ -545,6 +545,9 @@ func _carry_on() -> void:
 	if not sprite.sprite_frames.has_animation(next):
 		next = StringName(sprite.sprite_frames.get_animation_names()[0])
 	_doing = next
+	if position == home and not _on_the_way and _raised != lift:
+		_raised = lift
+		_sync_sprite()
 	if _borrowed and next == stand_in_anim and not sprite.sprite_frames.get_animation_loop(next):
 		sprite.stop()
 		sprite.animation = next
@@ -614,6 +617,9 @@ func act(what: StringName) -> void:
 	if sprite and sprite.sprite_frames.has_animation(what):
 		_loops = 0
 		_hold = 0.0
+		if sitting() and not SEATED.has(what):
+			_raised = 0.0  # off the stool
+			_sync_sprite()
 		_doing = what
 		sprite.stop()
 		sprite.speed_scale = 1.0
