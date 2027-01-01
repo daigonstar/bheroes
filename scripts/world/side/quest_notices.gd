@@ -5,9 +5,9 @@ extends CanvasLayer
 ## that extends CinderWardLevel adds one.
 
 const SHOW := 3.4
-## Cards for the crew growing.
+## Cards for the crew growing. %s: the buttons for it, as the player has them.
 const JOINED := {
-	&"sakura_joined": ["SAKURA JOINS THE PARTY", "Tab / RB to switch between heroes", Color(1.0, 0.66, 0.85)],
+	&"sakura_joined": ["SAKURA JOINS THE PARTY", "%s to switch between heroes", Color(1.0, 0.66, 0.85)],
 	&"kuro_joined": ["KURO JOINS THE CREW", "Pick who goes out at the city map", Color(0.72, 0.6, 1.0)],
 	&"volt_joined": ["VOLT JOINS THE CREW", "Pick who goes out at the city map", Color(0.4, 0.95, 1.0)],
 }
@@ -40,7 +40,7 @@ func pair_changed() -> void:
 
 func _on_marked(id: StringName) -> void:
 	if JOINED.has(id):
-		_add(JOINED[id][0], JOINED[id][1], JOINED[id][2])
+		_add(JOINED[id][0], String(JOINED[id][1]).replace("%s", ButtonMap.words(&"switch_hero")), JOINED[id][2])
 		return
 	var c := Party.get_collectable(id)
 	if c == null:

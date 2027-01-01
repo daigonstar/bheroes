@@ -27,6 +27,8 @@ var _hitstop_until_ms := 0
 var _jolts: Array[Dictionary] = []
 ## The controller last used, or -1 while the player is on the keyboard.
 var _pad := -1
+var using_pad: bool:
+	get: return _pad >= 0
 
 
 ## Milliseconds by the wall clock, or by the film's while one is being made.

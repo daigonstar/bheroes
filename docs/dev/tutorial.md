@@ -45,7 +45,7 @@ screen. They also stay away once Cinder Ward has been finished.
 3. Drag it along the street, or change it in the Inspector:
    - **Text**: the words next to the button. Keep it short.
    - **Buttons**: names from the input map (Project > Project Settings > Input Map). The
-     right picture for a keyboard or a controller is chosen while playing.
+     right picture is chosen while playing, also when the player has changed the button.
    - **When**: what has to be going on, such as Shot Coming or Hurt.
    - **Length** and **Height**: how far it reaches, in pixels.
    - **Enemy**: only while this enemy is still standing.
@@ -59,7 +59,7 @@ For something that is already in the **Teaches** list, duplicate a lesson (Ctrl+
 change it. For a new control:
 
 1. Add its name to the list in `scripts/world/tutorial/lesson.gd`.
-2. In `scripts/world/tutorial/lesson_guide.gd`, add its button to `GLYPHS`, and call
+2. In `scripts/world/tutorial/lesson_guide.gd`, call
    `learn("your_name")` in `_watch()` when the hero does it.
 3. If it's on the row at the bottom of the screen, add it to `CONTROLS` too.
 

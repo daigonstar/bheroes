@@ -84,6 +84,8 @@ func _value(event: InputEvent) -> float:
 		return maxf(Input.get_joy_axis(device, event.axis) * signf(event.axis_value), 0.0)
 	if event is InputEventJoypadButton:
 		return 1.0 if Input.is_joy_button_pressed(device, event.button_index) else 0.0
+	if event is InputEventMouseButton:
+		return 1.0 if Input.is_mouse_button_pressed(event.button_index) else 0.0
 	if event is InputEventKey:
 		var down := Input.is_physical_key_pressed(event.physical_keycode) if event.physical_keycode != KEY_NONE \
 			else Input.is_key_pressed(event.keycode)

@@ -13,6 +13,10 @@ const HP_TROUGH := Rect2(53.5, 20, 111.5, 9.7)
 const XP_TROUGH := Rect2(52.0, 34.0, 115.0, 8.0)
 const EMBER_TROUGH := Rect2(66, 47.5, 62, 7.5)
 const SLOT_POS := Vector2(6, 70)
+## The row at the bottom of the screen: which button does what.
+const LEGEND := [[&"move_left", "MOVE"], [&"jump", "JUMP"], [&"attack_light", "LIGHT"], [&"attack_heavy", "HEAVY"],
+	[&"dash", "DASH"], [&"dodge", "DODGE"], [&"guard", "GUARD"], [&"super", "SUPER"], [&"use_item", "ITEM"],
+	[&"cycle_item", "NEXT"], [&"map", "MAP"], [&"pause", "MENU"]]
 
 var _hero: HeroController
 var _combo := 0
@@ -317,36 +321,11 @@ func _draw_banner() -> void:
 
 func _draw_control_legend() -> void:
 	var items: Array[Dictionary] = []
-	if _using_pad:
-		items = [
-			{"glyph": "pad_lstick_h", "key": "", "text": "MOVE"},
-			{"glyph": "pad_a", "key": "", "text": "JUMP"},
-			{"glyph": "pad_x", "key": "", "text": "LIGHT"},
-			{"glyph": "pad_y", "key": "", "text": "HEAVY"},
-			{"glyph": "pad_rt", "key": "", "text": "DASH"},
-			{"glyph": "pad_b", "key": "", "text": "DODGE"},
-			{"glyph": "pad_lb", "key": "", "text": "GUARD"},
-			{"glyph": "pad_lt", "key": "", "text": "SUPER"},
-			{"glyph": "pad_r3", "key": "", "text": "ITEM"},
-			{"glyph": "pad_l3", "key": "", "text": "NEXT"},
-			{"glyph": "pad_back", "key": "", "text": "MAP"},
-			{"glyph": "pad_start", "key": "", "text": "MENU"},
-		]
-	else:
-		items = [
-			{"glyph": "key_blank", "key": "A/D", "text": "MOVE"},
-			{"glyph": "key_space", "key": "", "text": "JUMP"},
-			{"glyph": "key_blank", "key": "J", "text": "LIGHT"},
-			{"glyph": "key_blank", "key": "L", "text": "HEAVY"},
-			{"glyph": "key_shift", "key": "", "text": "DASH"},
-			{"glyph": "key_blank", "key": "O", "text": "DODGE"},
-			{"glyph": "key_blank", "key": "U", "text": "GUARD"},
-			{"glyph": "key_blank", "key": "H", "text": "SUPER"},
-			{"glyph": "key_blank", "key": "E", "text": "ITEM"},
-			{"glyph": "key_blank", "key": "C", "text": "NEXT"},
-			{"glyph": "key_blank", "key": "M", "text": "MAP"},
-			{"glyph": "key_esc", "key": "", "text": "MENU"},
-		]
+	for entry: Array in LEGEND:
+		var looks: Array = [ButtonMap.glyph(entry[0], _using_pad)]
+		if entry[0] == &"move_left":
+			looks = _move_glyphs()
+		items.append({"glyphs": looks, "text": entry[1]})
 	# While the tutorial runs, controls appear here as they come up.
 	var guide := get_tree().get_first_node_in_group(LessonGuide.GROUP) as LessonGuide
 	if guide:
@@ -354,24 +333,41 @@ func _draw_control_legend() -> void:
 	var font := ThemeDB.fallback_font
 	var total := 0.0
 	for item in items:
-		var glyph := _piece(GLYPH_DIR + item.glyph + ".png")
-		var glyph_width := 13.0 * glyph.get_width() / maxf(float(glyph.get_height()), 1.0) if glyph else 0.0
-		var text_width := font.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
-		total += glyph_width + 3.0 + text_width + 7.0
-	var x := maxf((size.x - total) * 0.5, 4.0)
-	var y := size.y - 17.0
+		for look: Array in item.glyphs:
+			total += _legend_glyph_width(look) + 3.0
+		total += font.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x + 7.0
+	# Keys with long names can make the row too wide: then all of it shrinks.
+	var fit := minf((size.x - 8.0) / maxf(total, 1.0), 1.0)
+	draw_set_transform(Vector2(maxf((size.x - total * fit) * 0.5, 4.0), size.y - 4.0 - 13.0 * fit), 0.0, Vector2(fit, fit))
+	var x := 0.0
 	for item in items:
-		var glyph := _piece(GLYPH_DIR + item.glyph + ".png")
-		if glyph:
-			var h := 13.0
-			var w := h * glyph.get_width() / maxf(float(glyph.get_height()), 1.0)
-			draw_texture_rect(glyph, Rect2(x, y, w, h), false)
-			if item.key != "":
-				draw_string(font, Vector2(x, y + 9), item.key, HORIZONTAL_ALIGNMENT_CENTER, w, 6, Color(0.85, 0.9, 0.95))
+		for look: Array in item.glyphs:
+			var glyph := _piece(GLYPH_DIR + look[0] + ".png")
+			var w := _legend_glyph_width(look)
+			if glyph:
+				draw_texture_rect(glyph, Rect2(x, 0, w, 13), false)
+			if look[1] != "":
+				draw_string(font, Vector2(x, 9), look[1], HORIZONTAL_ALIGNMENT_CENTER, w, 6, Color(0.85, 0.9, 0.95))
 			x += w + 3.0
-		var text_width := font.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
-		draw_string(font, Vector2(x, y + 10), item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.72, 0.72, 0.82))
-		x += text_width + 7.0
+		draw_string(font, Vector2(x, 10), item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.72, 0.72, 0.82))
+		x += font.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x + 7.0
+	draw_set_transform(Vector2.ZERO)
+
+
+func _legend_glyph_width(look: Array) -> float:
+	var glyph := _piece(GLYPH_DIR + look[0] + ".png")
+	return 13.0 * glyph.get_width() / maxf(float(glyph.get_height()), 1.0) if glyph else 0.0
+
+
+## Left and right: one stick, one keycap with two letters, or two keycaps.
+func _move_glyphs() -> Array:
+	if _using_pad:
+		return [["pad_lstick_h", ""]]
+	var left := ButtonMap.glyph(&"move_left", false)
+	var right := ButtonMap.glyph(&"move_right", false)
+	if left[1].length() == 1 and right[1].length() == 1:
+		return [["key_blank", left[1] + "/" + right[1]]]
+	return [left, right]
 
 
 ## Draw `strip` inside a trough, cropped (not squashed) to `frac` of its length.
@@ -432,7 +428,7 @@ func _draw_quick_item() -> void:
 				draw_texture(icon, origin + (slot.get_size() - icon.get_size()) / 2.0, Color.WHITE if n_have > 0 else Color(0.4, 0.4, 0.45, 0.8))
 			var c := cons.icon_color.lightened(0.3) if n_have > 0 else Color(0.5, 0.5, 0.55)
 			_draw_text(origin + Vector2(31, 10), "%s x%d" % [cons.display_name, n_have], c)
-			_draw_text(origin + Vector2(31, 20), "R3 use  L3 next" if _using_pad else "E use  C next", Color(0.6, 0.58, 0.7))
+			_draw_text(origin + Vector2(31, 20), "%s use  %s next" % [ButtonMap.word(&"use_item", _using_pad), ButtonMap.word(&"cycle_item", _using_pad)], Color(0.6, 0.58, 0.7))
 		var coin := _piece(UI_DIR + "credit_icon.png")
 		var cy := origin.y + 30
 		if coin:
@@ -444,5 +440,5 @@ func _draw_quick_item() -> void:
 		var c2 := cons.icon_color if n > 0 else Color(0.35, 0.35, 0.4)
 		draw_rect(Rect2(origin, Vector2(8, 8)).grow(1), Color(0.02, 0.02, 0.05))
 		draw_rect(Rect2(origin, Vector2(8, 8)), c2)
-		_draw_text(origin + Vector2(13, 8), "%s x%d   E use  C next" % [cons.display_name, n], c2.lightened(0.3))
+		_draw_text(origin + Vector2(13, 8), "%s x%d   %s use  %s next" % [cons.display_name, n, ButtonMap.word(&"use_item", _using_pad), ButtonMap.word(&"cycle_item", _using_pad)], c2.lightened(0.3))
 	_draw_text(origin + Vector2(0, 19), "%d cr" % Party.credits, Color(0.8, 0.8, 0.6))

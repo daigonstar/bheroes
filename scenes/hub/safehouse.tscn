@@ -453,7 +453,7 @@ height = 100.0
 position = Vector2(1200, 0)
 script = ExtResource("lesson")
 teaches = "hub_crew"
-text = "Menu: press Tab / RB to equip teammates"
+text = "Menu: equip your teammates too"
 buttons = Array[StringName]([&"pause"])
 when = 11
 length = 640.0
@@ -481,7 +481,7 @@ height = 90.0
 position = Vector2(40, 0)
 script = ExtResource("lesson")
 teaches = "hub_talk"
-text = "Up to interact. Amber = news, cyan = lore"
+text = "Interact. Amber = news, cyan = lore"
 buttons = Array[StringName]([&"move_up"])
 length = 170.0
 height = 100.0

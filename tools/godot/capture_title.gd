@@ -1,5 +1,5 @@
 extends SceneTree
-## Saves screenshots of the title screen (intro, press start, menu, options)
+## Saves screenshots of the title screen (intro, press start, menu, options, controls)
 ## for reviewing it without playing. Needs a real renderer (add
 ## --resolution 1920x1080 for bigger pictures, and --fixed-fps 4 on a slow one):
 ##   godot --path . --rendering-driver opengl3 --script res://tools/godot/capture_title.gd -- out_dir
@@ -26,6 +26,10 @@ func _run() -> void:
 	title._set_state(title.State.OPTIONS)
 	await _frames(60)  # let the fade finish
 	_save(out + "/title_options.png")
+	title.open_controls()
+	await _frames(10)
+	_save(out + "/title_controls.png")
+	title._controls.visible = false
 	title.time = 50.0
 	title._set_state(title.State.MENU)
 	await _frames(10)

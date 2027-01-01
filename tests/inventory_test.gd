@@ -109,7 +109,7 @@ func check_menu() -> void:
 	await press(&"pause")
 	check(menu.is_open and menu.gear.visible and menu.gear.hero == Party.lead, "it opens on the leader's gear")
 	var lead := Party.lead
-	await press(&"switch_hero")
+	await press(&"menu_tab_next")
 	check(menu.gear.hero.id == &"sakura" and Party.lead == lead, "RB shows Sakura's gear without changing who leads")
 	await press(&"ui_down")
 	await press(&"ui_accept")
@@ -128,11 +128,11 @@ func check_menu() -> void:
 			seen += 1 if entry.has("item") else 0
 		if menu.inventory.tab == InventoryPage.Tab.MATERIALS:
 			check(menu.inventory.entries.size() == 1 and menu.inventory.entries[0].count == 5, "materials are listed with how many")
-		await press(&"switch_hero")
+		await press(&"menu_tab_next")
 	var shown := Party.owned.filter(func(id: StringName) -> bool: return not menu.inventory._is_secret(Party.get_item(id))).size()
 	check(seen == shown, "every piece of gear is in one of the tabs (%d of %d)" % [seen, shown])
 	check(menu.inventory.tab == InventoryPage.Tab.WEAPONS, "the tabs go round")
-	await press(&"switch_hero")
+	await press(&"menu_tab_next")
 	for i in TRY:
 		if menu.inventory.entries[menu.inventory.index].item == coat:
 			break

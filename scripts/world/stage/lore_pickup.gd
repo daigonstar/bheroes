@@ -24,6 +24,8 @@ var _shape: CollisionShape2D
 func _ready() -> void:
 	add_to_group(&"cinder_lore")
 	z_index = 30  # the prompt sits over people and their speech
+	if not Engine.is_editor_hint():
+		Settings.changed.connect(queue_redraw)  # it shows the button for Up
 	collision_layer = 0
 	collision_mask = 2  # hero body layer
 	monitoring = true
@@ -126,12 +128,7 @@ func _draw() -> void:
 			draw_texture_rect(icon, Rect2(x + 1.0, top + 2.5, 12.0, 12.0), false)
 			x += icon_w
 		var key_rect := Rect2(x, top + 2.0, 16.0, 12.0)
-		draw_rect(key_rect, Color(0.9, 0.85, 0.82))
-		draw_rect(key_rect, Color(0.22, 0.2, 0.3), false, 1.0)
-		# An up arrow: the action is Up (W, the up arrow, the stick or the d-pad).
-		var tip := key_rect.position + Vector2(8, 2)
-		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(4, 5), tip + Vector2(-4, 5)]), Color(0.04, 0.03, 0.07))
-		draw_rect(Rect2(tip + Vector2(-1, 5), Vector2(2, 3)), Color(0.04, 0.03, 0.07))
+		ButtonMap.draw_up(self, key_rect)
 		var pos := Vector2(x + 20.0, top + 12.0)
 		draw_string(font, pos + Vector2(1, 1), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0, 0, 0, 0.85))
 		draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)

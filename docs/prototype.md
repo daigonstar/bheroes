@@ -13,29 +13,31 @@ dummy and an Archon Syndicate trooper. Renji and Sakura both use their full 32-b
 
 ## Controls
 
+These are the defaults. Players can change them under Controls, in the pause menu or the title screen's Options: [controls.md](dev/controls.md).
+
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | Move | A / D or arrows | Left stick, d-pad |
-| Jump (hold for higher; Sakura can **Petal Jump** once in mid-air) | Space or K | A |
+| Jump (hold for higher; Sakura can **Petal Jump** once in mid-air) | Space | A |
 | Crouch (ducks under rifle shots and high swings) | Hold S or Down | Hold down |
 | Drop through a thin ledge | Down + Jump | Down + A |
-| Light attack | J | X |
-| Heavy attack | L | Y |
-| Rising flame (launch up) | Up + L | Up + Y |
-| Falling ember (dive) | L in the air | Y in the air |
-| Special: Renji's Flame Dash, Sakura's Sakura Wave (once in the air) | Shift or I | RT |
-| Dodge roll | O | B |
-| Guard (tap just before a hit to parry, then light to counter) | Hold U | Hold LB |
-| Ashfall (super, when the ember meter is full) | H | LT |
-| Switch hero | Tab or Q | RB |
-| Use the quick-use item (healing) | E | Right stick click |
-| Next quick-use item | C | Left stick click |
-| Map (the city map in the bunker) | M | Select |
+| Light attack | Left click or J | X |
+| Heavy attack | Right click or K | Y |
+| Rising flame (launch up) | Up + heavy | Up + Y |
+| Falling ember (dive) | Heavy in the air | Y in the air |
+| Special: Renji's Flame Dash, Sakura's Sakura Wave (once in the air) | E or I | RT |
+| Dodge roll | Shift or L | B |
+| Guard (tap just before a hit to parry, then light to counter) | Hold F or U | Hold LB |
+| Ashfall (super, when the ember meter is full) | R or O | LT |
+| Switch hero | Q | RB |
+| Use the quick-use item (healing) | C or H | Right stick click |
+| Next quick-use item | V or N | Left stick click |
+| Map (the city map in the bunker) | Tab or M | Select |
 | Pause / equip menu | Esc or P | Start |
-| Menu: move, choose, back | Arrows, Enter, Esc | D-pad or stick, A, B |
-| Menu: turn the page | Z / X | LT / RT |
-| Menu: change hero or tab | U / Tab | LB / RB |
-| Reset room | R | Back |
+| Menu: move, choose, back | Arrows or WASD, Enter, Esc | D-pad or stick, A, B |
+| Menu: turn the page | Q / E | LT / RT |
+| Menu: change hero or tab | Z / X | LB / RB |
+| Reset room (testing only) | F2 | |
 | Show hitboxes | F1 | |
 
 Moves: falling against a wall's top edge grabs it; press jump or up to climb,
@@ -62,7 +64,7 @@ Three items are hidden in the test room: **Stormfang**, a lightning katana for R
 
 ## Healing items
 
-Consumables are shared by the whole crew and live in `data/consumables/` as `ConsumableData` resources (every file there is picked up automatically). The HUD shows the quick-use item under the bars; **E** uses it on the lead hero, **C** moves to the next item you carry. Using one at full health does nothing and costs nothing.
+Consumables are shared by the whole crew and live in `data/consumables/` as `ConsumableData` resources (every file there is picked up automatically). The HUD shows the quick-use item under the bars; **C** uses it on the lead hero, **V** moves to the next item you carry. Using one at full health does nothing and costs nothing.
 
 - **Ember Tonic**: heals 30 HP plus 15% of the hero's full health. You start with two; common enemy drop.
 - **Phase Draught**: heals 50% of max HP. Rare drop.

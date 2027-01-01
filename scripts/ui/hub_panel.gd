@@ -155,9 +155,9 @@ func _process(delta: float) -> void:
 		close()
 	elif Input.is_action_just_pressed(&"ui_accept"):
 		accept()
-	elif _pages.is_empty() and not _tabs.is_empty() and (Input.is_action_just_pressed(&"ui_right") or Input.is_action_just_pressed(&"switch_hero")):
+	elif _pages.is_empty() and not _tabs.is_empty() and (Input.is_action_just_pressed(&"ui_right") or Input.is_action_just_pressed(&"menu_tab_next")):
 		_switch_tab(1)
-	elif _pages.is_empty() and not _tabs.is_empty() and (Input.is_action_just_pressed(&"ui_left") or Input.is_action_just_pressed(&"guard")):
+	elif _pages.is_empty() and not _tabs.is_empty() and (Input.is_action_just_pressed(&"ui_left") or Input.is_action_just_pressed(&"menu_tab_prev")):
 		_switch_tab(-1)
 	elif not rows.is_empty() and Input.is_action_just_pressed(&"ui_down"):
 		_move(1)

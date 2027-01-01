@@ -38,11 +38,12 @@ that step needs.
 | [cutscenes.md](cutscenes.md) | Dialogue, banter and cutscenes: how to write and stage them. How each character talks: [voices.md](../story/voices.md) |
 | [story-editor.md](story-editor.md) | The desktop app for dialogue, cutscenes, the Story bible and story mistakes: drag people about instead of typing numbers |
 | [tutorial.md](tutorial.md) | The lessons in Noodle Street: how they work, how to change one or add your own |
+| [controls.md](controls.md) | The default buttons and why, how players change them, and how to show the right button in a prompt |
 | [side-quests.md](side-quests.md) | Side quests, collectables, alleys and memory scenes: what's there and how to add your own |
 | [metro.md](metro.md) | The Flooded Metro ward: its areas, quests, the Glass Choir, and Astral Sight |
 | [city-centre.md](city-centre.md) | The City Centre ward: its areas, the crowd and big screens, Chiyo's quest, Director Shirane |
 | [ward3.md](ward3.md) | Ward-3: its areas, the Time Scar's pieces, quests, contracts, Chrono |
-| [ward-map.md](ward-map.md) | The map on M / Select and the minimap: what shows on them and what new places need |
+| [ward-map.md](ward-map.md) | The map on Tab / Select and the minimap: what shows on them and what new places need |
 | [ward-connections.md](ward-connections.md) | How the wards join up, and how to add a way from one to another |
 | [hub.md](hub.md) | The bunker hub: moving things, people, shop, city map and missions, adding your art |
 | [saving.md](saving.md) | What the game saves, what to do when you add something, and keeping old saves working after an update |
@@ -97,8 +98,7 @@ On your laptop the repo is already at `~/projects/bheroes` and Godot is at
   - `scenes/levels/cinder_ward.tscn`: the level, skipping the title.
   - `scenes/rooms/test_room.tscn`: a small room with a training dummy and one
     trooper. The fastest place to try a new move.
-- In game: **F1** shows hitboxes and collision, **R** (or Back on a pad)
-  resets, **Esc / P** opens the equip menu.
+- In game: **F1** shows hitboxes and collision, **F2** resets, **Esc / P** opens the equip menu.
 
 Full control list: [prototype.md](../prototype.md#controls).
 

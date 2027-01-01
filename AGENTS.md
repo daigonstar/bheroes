@@ -52,6 +52,7 @@ If two documents disagree, the master wins. Fix the other one or say so. Don't s
 | A stage or its 3D set | `docs/dev/stage-editing.md`, `docs/dev/art-pipeline.md` |
 | Dialogue, banter, cutscenes | `docs/story/voices.md`, `docs/dev/cutscenes.md` |
 | The story editor app | `docs/dev/story-editor.md` |
+| Buttons, prompts, menus | `docs/dev/controls.md` |
 | A boss | `docs/dev/boss-fights.md` |
 | Hits, jumps, movement | `docs/dev/combat-feel.md` |
 | Heroes, who goes on a mission | `docs/dev/party.md`, `docs/dev/hero-secrets.md` |
@@ -64,7 +65,7 @@ If two documents disagree, the master wins. Fix the other one or say so. Don't s
 - 640 x 360 native, whole-number scaling, GL Compatibility renderer.
 - Heroes and human bosses are 72 px tall. Only machines and monsters are bigger.
 - Every action needs a keyboard key and a gamepad button.
-- Interact is Up. `E` uses a healing item.
+- Interact is Up. Players can change every button, so never write a key or button name into a prompt: ask `ButtonMap`.
 - Switching hero must stay instant.
 - Volt floats. She never runs or walks.
 - In the bunker the player only controls Renji.

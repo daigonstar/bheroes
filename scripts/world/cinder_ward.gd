@@ -95,7 +95,7 @@ var zone_music: StringName = &""
 @onready var clear_panel: Control = $UI/ClearPanel
 @onready var clear_label: Label = $UI/ClearPanel/Text
 @onready var ambient: CanvasModulate = $Ambient
-## What's been explored, for the map (M / Select) and the minimap.
+## What's been explored, for the map (Tab / Select) and the minimap.
 var atlas: WardAtlas
 ## The boss fight: the StageBoss placed directly under the stage's root.
 @onready var boss: StageBoss = _find_boss()
@@ -306,7 +306,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		Saves.visit(next_stage)
 		get_tree().change_scene_to_file(next_stage)
-	elif (event.is_action_pressed(&"reset_room") and (mission_cleared or OS.is_debug_build())) or _pad_again(event):
+	elif _again(event) or (event.is_action_pressed(&"reset_room") and OS.is_debug_build() and not ButtonMap.in_use(event)):
 		# Run the stage again. The party keeps everything; before the end it's only for testing.
 		Engine.time_scale = 1.0
 		Party.restore_hp()
@@ -316,9 +316,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		set_collision_visible(Combat.debug_draw)
 
 
-## Y on a controller runs the stage again, but only from the clear panel.
-func _pad_again(event: InputEvent) -> bool:
-	return mission_cleared and _clear_age > 0.8 and event is InputEventJoypadButton and event.is_action_pressed(&"attack_heavy")
+## R or Y runs the stage again, but only from the clear panel.
+func _again(event: InputEvent) -> bool:
+	return mission_cleared and _clear_age > 0.8 and event.is_action_pressed(&"menu_extra")
 
 
 func set_collision_visible(on: bool) -> void:

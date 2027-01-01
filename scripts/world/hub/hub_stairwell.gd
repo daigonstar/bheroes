@@ -288,7 +288,7 @@ func _draw() -> void:
 	var font := ThemeDB.get_project_theme().default_font
 	var text_w := ceilf(font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x)
 	var keys := 2 if _zone == 1 else 1
-	var keys_w := keys * 14.0 + (2.0 if keys == 2 else 0.0)
+	var keys_w := keys * 16.0 + (2.0 if keys == 2 else 0.0)
 	var w := 4.0 + keys_w + 4.0 + text_w + 6.0
 	var box := Rect2(roundf(anchor.x - w * 0.5), roundf(anchor.y - PROMPT_HEIGHT - 10.0), w, 17.0)
 	var c := Color(1, 0.78, 0.45)
@@ -296,22 +296,9 @@ func _draw() -> void:
 	draw_rect(box, Color(c, 0.8), false, 1.0)
 	var x := box.position.x + 4.0
 	if _zone == 0 or _zone == 1:
-		_draw_arrow_key(Rect2(x, box.position.y + 2.5, 14.0, 12.0), true)
-		x += 16.0
+		ButtonMap.draw_up(self, Rect2(x, box.position.y + 2.5, 16.0, 12.0))
+		x += 18.0
 	if _zone == 2 or _zone == 1:
-		_draw_arrow_key(Rect2(x, box.position.y + 2.5, 14.0, 12.0), false)
-		x += 16.0
+		ButtonMap.draw_down(self, Rect2(x, box.position.y + 2.5, 16.0, 12.0))
+		x += 18.0
 	draw_string(font, Vector2(x + 2.0, box.position.y + 12.0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.92, 0.75))
-
-
-func _draw_arrow_key(key_rect: Rect2, up: bool) -> void:
-	draw_rect(key_rect, Color(0.9, 0.85, 0.82))
-	var dark := Color(0.04, 0.03, 0.07)
-	if up:
-		var tip := key_rect.position + Vector2(7.0, 2.0)
-		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(3.5, 4.5), tip + Vector2(-3.5, 4.5)]), dark)
-		draw_rect(Rect2(tip + Vector2(-1.0, 4.5), Vector2(2.0, 3.0)), dark)
-	else:
-		var tip := key_rect.position + Vector2(7.0, 10.0)
-		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(3.5, -4.5), tip + Vector2(-3.5, -4.5)]), dark)
-		draw_rect(Rect2(tip + Vector2(-1.0, -7.5), Vector2(2.0, 3.0)), dark)
