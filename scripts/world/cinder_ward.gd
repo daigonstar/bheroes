@@ -303,7 +303,7 @@ func _find_solids() -> void:
 
 
 ## Zones listed under art_zones in the layout are detailed 3D (from the
-## Blender build); Street2D adds the 2D foreground and lights the heroes with
+## Blender build); Street2D lights the heroes with
 ## the set's lamps.
 func _build_art_zones() -> void:
 	var ward := $Set3D/Ward as Ps1Set

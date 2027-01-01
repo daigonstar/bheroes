@@ -172,7 +172,7 @@ stand_in = "res://assets/enemies/hollow/anims.json"
 stand_in_anim = &"idle_c"
 
 [node name="Inga" type="Node2D" parent="People"]
-position = Vector2(1000, 0)
+position = Vector2(1045, 0)
 script = ExtResource("npc")
 sheet_id = &"dock19_inga"
 depth = 0.8
@@ -323,7 +323,7 @@ finish = PackedStringArray("NELL: Oh. It's lit. Is that the boat?", "TOVE: No, l
 after = PackedStringArray("TOVE: She's had two cups of tea and told me off about my curtains. They're perfectly good curtains.")
 
 [node name="IngaTalk" type="Area2D" parent="Stage/Quests"]
-position = Vector2(960, 0)
+position = Vector2(1005, 0)
 script = ExtResource("talk")
 lines = PackedStringArray("INGA: Mind the nets, I've only just done those.", "INGA: That man on the news says they've nearly cured it. I do hope so. He's got such a tired face. Somebody should feed him.")
 

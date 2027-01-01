@@ -472,7 +472,7 @@ ambient = Color(0.84, 0.84, 0.94, 1)
 music = &"dock19_quay"
 
 [node name="CpGateYard" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(900, 0)
+position = Vector2(832, 0)
 script = ExtResource("cp")
 trigger_offset = -30.0
 
@@ -714,7 +714,7 @@ target_path = NodePath("../../../Areas/HeroRooms/Stage/Doors/ContainerDoor")
 label = "THE LAST CONTAINER"
 
 [node name="LoreGateOrder" type="Area2D" parent="Stage/Lore"]
-position = Vector2(720, 0)
+position = Vector2(676, 0)
 script = ExtResource("lore")
 lore_id = &"dock19_gate_order"
 
@@ -1021,7 +1021,7 @@ aegis_max = 24
 position = Vector2(1080, -230)
 
 [node name="GateRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
-position = Vector2(1380, 0)
+position = Vector2(1450, 0)
 
 [node name="GantryTrooper" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
 position = Vector2(1560, -150)

@@ -792,7 +792,7 @@ stand_in_anim = &"idle"
 flip = false
 
 [node name="Kneeler4" type="Node2D" parent="People"]
-position = Vector2(6790, 200)
+position = Vector2(6842, 200)
 script = ExtResource("npc")
 sheet_id = &"metro_kneeler_1"
 depth = 1.85

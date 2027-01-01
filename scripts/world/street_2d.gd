@@ -1,16 +1,13 @@
 class_name Street2D
 extends Node2D
-## The 2D part of a detailed 3D zone: only the foreground, plus the light the
-## 2D heroes need.
-##  - Foreground: dark clutter along the bottom edge, below anyone's feet, from
-##    Robb's tile set, scrolling faster than the play plane. Each style
-##    (STYLES below) picks its own pieces. Nothing hangs overhead: it would
-##    float in front of the heroes as soon as the camera climbs.
-##  - Lights: a PointLight2D for every 3D lamp near the play plane, so heroes
-##    and enemies pick up the same colours as the walls; soft cones under the
-##    street lamps.
+## The light the 2D heroes need in a detailed 3D zone: a PointLight2D for every
+## 3D lamp near the play plane, so heroes and enemies pick up the same colours as
+## the walls, soft cones under the street lamps, and their shine on a wet road.
+##
+## It used to hang cables and clutter in front of the picture too. They floated
+## across the heroes wherever the camera climbed or dropped, so scenery now all
+## stands behind the play plane, in the 3D set.
 
-const TILES := "res://assets/tiles/cinder_ward/"
 const PPM := 40.0
 ## Only lamps this close to the play plane (metres) light the 2D layer.
 const LAMP_DEPTH := 2.0
@@ -21,24 +18,12 @@ const WET: Array[String] = ["street", "residential", "yard"]
 
 @export var x_start := -64.0
 @export var x_end := 1500.0
-## Which set of foreground pieces to use: one of the names in STYLES.
+## What kind of zone it is. The ones listed in WET have a road.
 @export var style := "street"
-## Floor height of the zone (game pixels); foreground pieces sit around it.
+## Floor height of the zone (game pixels); the road lies just under it.
 @export var ground := 0.0
 ## Lights shine on the road in front of the kerb, when the style has one (WET).
 @export var wet_road := true
-
-## The pieces along the bottom edge, for each style.
-const STYLES := {
-	"street": ["trash_can", "crates", "debris", "fence_chain", "crates"],
-	"residential": ["trash_can", "crates", "fence_chain", "debris"],
-	"yard": ["fence_barbed", "crates", "debris", "insulators_b"],
-	"tunnel": ["rubble_a", "rubble_b", "rubble_c", "rubble_d"],
-	"rooftop": ["cabinets", "smoke_vent"],
-	"crane": [],  # open drop below: nothing to hide it
-	"bare": [],  # only the light on the heroes
-	"slaughterhouse": ["trash_can", "crates"],
-}
 
 var lamps: Array = []
 
@@ -53,7 +38,7 @@ func _ready() -> void:
 	_glow_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_light_tex = _radial(128, 1.6)
 	_build_lights()
-	_build_foreground()
+	_tune_lights()
 
 
 # ------------------------------------------------------------------ lights
@@ -134,41 +119,14 @@ static func _streak_texture() -> Texture2D:
 	return _streak
 
 
-# ------------------------------------------------------------------ foreground
+# ------------------------------------------------------------------ after the lights
 
-func _build_foreground() -> void:
-	var fg := Parallax2D.new()
-	fg.name = "Foreground"
-	fg.scroll_scale = Vector2(1.25, 1.1)
-	fg.z_index = 20
-	add_child(fg)
-	var bottom: Array = STYLES.get(style, STYLES["street"])
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(style)
-	# The foreground layer scrolls 1.25x, so its x range is scaled to match.
-	var fx0 := x_start * 1.25
-	var fx1 := x_end * 1.25
-	var x := fx0 + 120.0
-	var i := 0
-	var y_off := 232.0 if style == "rooftop" else 196.0
-	while not bottom.is_empty() and x < fx1 - 40.0:
-		var spr := _sprite(bottom[i % bottom.size()])
-		spr.position = Vector2(x, ground * 1.1 + y_off - spr.texture.get_height() * 0.8).round()
-		spr.flip_h = rng.randf() < 0.5
-		spr.modulate = Color(0.16, 0.15, 0.2)
-		fg.add_child(spr)
-		x += rng.randf_range(340, 560) if style == "rooftop" else rng.randf_range(260, 480)
-		i += 1
+## For a place that wants its lights softer or stronger (HubLights).
+func _tune_lights() -> void:
+	pass
 
 
 # ------------------------------------------------------------------ helpers
-
-func _sprite(name: String) -> Sprite2D:
-	var spr := Sprite2D.new()
-	spr.texture = load(TILES + name + ".png")
-	spr.centered = false
-	return spr
-
 
 func _radial(size: int, falloff: float) -> Texture2D:
 	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)

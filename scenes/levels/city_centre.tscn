@@ -1271,7 +1271,7 @@ sight_range = 280.0
 position = Vector2(8300, -800)
 
 [node name="ZeroRiot" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
-position = Vector2(9700, 0)
+position = Vector2(9760, 0)
 
 [node name="ZeroTrooper1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
 position = Vector2(9820, 0)

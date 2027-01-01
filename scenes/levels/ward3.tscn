@@ -1102,7 +1102,7 @@ range_max = 340.0
 position = Vector2(3240, -360)
 
 [node name="Escort1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
-position = Vector2(4360, 0)
+position = Vector2(4420, 0)
 
 [node name="Escort2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
 position = Vector2(4480, 0)
@@ -1125,7 +1125,7 @@ position = Vector2(5260, 0)
 position = Vector2(5180, -190)
 
 [node name="Escort8" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
-position = Vector2(5500, 0)
+position = Vector2(5440, 0)
 range_max = 420.0
 
 [node name="RimUnit" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("containment_unit")]

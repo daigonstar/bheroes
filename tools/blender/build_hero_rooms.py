@@ -181,8 +181,11 @@ def ward7_rack(b, o, back, roof):
         b.box(o + x, o + x + 0.12, 1.9, 2.8, 0.0, 0.86, STEEL)
     for k in range(6):
         x = o + 5.0 + k * 0.86
-        b.box(x, x + 0.34, 2.2, 2.5, 1.0, 1.5, tuple(c * 0.55 for c in hexcol((RED, VIOLET)[k % 2])), "neon")
-        b.box(x - 0.03, x + 0.37, 2.17, 2.53, 1.5, 1.58, STEEL)
+        glow = hexcol((RED, VIOLET)[k % 2])
+        b.cyl((x + 0.17, 2.35, 1.25), 0.19, 0.5, "z", tuple(c * 0.28 for c in glow), 10, "neon")  # the fluid
+        b.gem((x + 0.17, 2.16, 1.26), 0.07, 0.3, tuple(c * 0.8 for c in glow))  # and what's in it
+        for z in (1.02, 1.54):
+            b.cyl((x + 0.17, 2.35, z), 0.22, 0.07, "z", STEEL, 10, "tex_metal")
     # Blades on the wall, one gap.
     b.box(o + 12.2, o + 18.6, back - 0.12, back, 1.2, 4.6, (0.16, 0.13, 0.16), "tex_metal")
     for k in range(7):

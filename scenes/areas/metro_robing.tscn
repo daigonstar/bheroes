@@ -219,7 +219,7 @@ script = ExtResource("lore")
 lore_id = &"metro_novice_diary"
 
 [node name="LoreVestry" type="Area2D" parent="Stage/Lore"]
-position = Vector2(1520, 0)
+position = Vector2(1562, 0)
 script = ExtResource("lore")
 lore_id = &"metro_vestry_list"
 

@@ -803,7 +803,7 @@ needs_hero_until = &"thirty_two"
 [node name="Lore" type="Node2D" parent="Stage"]
 
 [node name="LoreCrewTag" type="Area2D" parent="Stage/Lore"]
-position = Vector2(800, -140)
+position = Vector2(815, -140)
 script = ExtResource("lore")
 lore_id = &"red_circuit_oath"
 
@@ -818,17 +818,17 @@ script = ExtResource("lore")
 lore_id = &"slaughterhouse_notice"
 
 [node name="LoreInvoice" type="Area2D" parent="Stage/Lore"]
-position = Vector2(7460, 94)
+position = Vector2(7425, 94)
 script = ExtResource("lore")
 lore_id = &"reflex_invoice"
 
 [node name="LorePenTally" type="Area2D" parent="Stage/Lore"]
-position = Vector2(8600, 200)
+position = Vector2(8700, 200)
 script = ExtResource("lore")
 lore_id = &"pen_tally"
 
 [node name="LoreDossier" type="Area2D" parent="Stage/Lore"]
-position = Vector2(9300, -620)
+position = Vector2(9340, -620)
 script = ExtResource("lore")
 lore_id = &"observer_dossier"
 
@@ -1077,7 +1077,7 @@ position = Vector2(4440, -170)
 position = Vector2(4700, -250)
 
 [node name="CraneLancer2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("rail_lancer")]
-position = Vector2(5080, -80)
+position = Vector2(5112, -80)
 range_max = 360.0
 
 [node name="SlaughterSamurai1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
@@ -1103,7 +1103,7 @@ position = Vector2(7480, 20)
 position = Vector2(8200, 200)
 
 [node name="KillBruiser1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("bruiser")]
-position = Vector2(8330, 200)
+position = Vector2(8262, 200)
 
 [node name="KillSamurai2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("red_samurai")]
 position = Vector2(8450, 200)
@@ -1147,7 +1147,7 @@ boss_subtitle = "Red Circuit"
 [node name="Items" type="Node2D" parent="."]
 
 [node name="EmberTonicA" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(780, -140)
+position = Vector2(735, -140)
 item_id = &"ember_tonic"
 
 [node name="AshweaveCloak" parent="Items" groups=["cinder_item"] instance=ExtResource("pickup")]
@@ -1167,19 +1167,19 @@ position = Vector2(6070, -182)
 item_id = &"watcher_lens"
 
 [node name="TonicK" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(7480, 94)
+position = Vector2(7505, 94)
 item_id = &"ember_tonic"
 
 [node name="AshVeilCharm" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(7850, 40)
+position = Vector2(7785, 40)
 item_id = &"ash_veil_charm"
 
 [node name="TonicCrown" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(9260, -620)
+position = Vector2(9230, -620)
 item_id = &"ember_tonic"
 
 [node name="DraughtCrown" parent="Items" instance=ExtResource("pickup")]
-position = Vector2(9320, -620)
+position = Vector2(9285, -620)
 item_id = &"phase_draught"
 
 [node name="Relay" type="Area2D" parent="."]

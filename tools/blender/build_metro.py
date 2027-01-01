@@ -406,6 +406,12 @@ def dress_drowned(b, layout):
     top = Z(-470)
     back_wall(b, x0, x1, WATER - 1.0, top, 8.4, pillars=7.4)
     water(b, X(2560) - 0.2, x1 + 0.2, WATER)
+    # This hall is deeper than the ones either side: walls that close the corners between them.
+    b.box(x0 - 0.4, x0 + 0.01, 0.4, 6.0, Z(120) - 1.0, -0.12, COOL, "tex_station_tile")  # the side of the hall's floor
+    b.box(x0, x0 + 0.5, 5.9, 8.5, WATER - 1.0, top, COOL, "tex_station_tile")
+    b.box(x0, X(2070), 5.9, 8.5, Z(120) - 5.0, Z(60), COOL, "tex_station_tile")
+    b.box(x1 - 0.1, x1 + 0.4, 5.5, 8.6, WATER - 1.0, top, COOL, "tex_station_tile")
+    b.box(x1 - 0.1, x1 + 0.3, 0.5, 8.6, WATER - 1.0, Z(80) - 0.02, COOL, "tex_station_tile")
     b.box(X(2070), X(2560), 5.0, 8.4, Z(120) - 0.1, Z(120), BRIGHT, "tex_platform_slab")
     b.box(X(1960), X(2620), 6.0, 8.4, Z(120) - 5.0, Z(120), COOL, "tex_station_tile")
     strip_lights(b, x0, X(2620), top - 1.6, 2.0, dead=3)
@@ -422,10 +428,7 @@ def dress_drowned(b, layout):
         b.lamp(x, -0.6, WATER + 1.3, col, 6.5, 1.1)
         glint(b, x, 2.2, WATER, col, 0.5)
         b.lamp(x + 1.5, 5.6, 3.6, col, 8.0, 0.8)
-    sign(b, "sign_line3", X(2520), Z(120) + 3.6, 5.6, CYAN)
-    place(b, "line_map", X(2440), Z(120) + 1.4, 7.9, col=(0.7, 0.7, 0.7))
-    for x in (X(2400),):
-        place(b, "cargo", x, Z(120), 3.8, col=(0.95, 0.9, 0.86))
+    place(b, "line_map", X(2482), Z(120) + 1.4, 7.9, col=(0.7, 0.7, 0.7))
     for d in layout["doors"]:
         if d["id"] == "pump_hatch":
             x = X(d["x"])
@@ -443,7 +446,7 @@ def dress_tunnel(b, layout):
     i = 0
     while x < x1:
         b.box(x - 0.35, x + 0.35, 4.7, 5.6, zf, top, STEEL, "tex_concrete")
-        if i % 2 == 0:
+        if i % 2 == 0 and x + 3.2 < X(6000):
             place(b, "candles", x + 1.8, zf, 4.6, mode="glow")
             b.lamp(x + 1.8, 3.4, zf + 0.9, VIOLET, 5.5, 1.1)
         else:
