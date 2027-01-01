@@ -61,7 +61,7 @@ first, townspeople last.
 | Tam (3 sheets), the last stand-in enemy in Ward-7 | [hero missions](../hero_missions_art_prompts.md), 19 to 21 |
 | Ten (5) and the Shepherd (2) | [hero missions](../hero_missions_art_prompts.md), 12 to 18 |
 | Ignis redone from his new reference (6). Keep the old one until sheets 1 to 4 are all in | [Ignis](../ignis_sprite_prompts.md) |
-| Choir zealot, Choir chanter, Astrella, and the Arch-Cantor's sheets 2 and 3 | [metro](../metro_art_prompts.md) |
+| Choir zealot and Choir chanter | [metro](../metro_art_prompts.md) |
 | Syndicate burner and cargo loader | [Dock 19](../dock19_art_prompts.md) |
 | Sakura in the bunker, still in her old pink look. The prompt needs updating to her new reference first | [bunker](../hub_sprite_prompts.md), 5 |
 | Dr. Shirane's reference sheet | [characters](../character_sheet_prompts.md) |

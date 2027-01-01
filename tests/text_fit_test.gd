@@ -51,7 +51,7 @@ func _hud() -> void:
 	var label: Label = hud.combo_label
 	for hits in [2, 10, 88, 128, 999, 2000]:
 		hud._combo = hits - 1
-		hud._on_hit_landed(null, null)
+		hud._on_hit_landed(null, HitInfo.new())
 		var size := label.get_theme_font(&"font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size(&"font_size"))
 		var window := Rect2(hud._combo_plate_at() + hud.COMBO_WINDOW.position, hud.COMBO_WINDOW.size)
 		check(label.position.x >= window.position.x - 1.0 and label.position.x + size.x <= window.end.x + 1.0, "the combo counter stays in its plate: %s" % label.text)
