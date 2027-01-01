@@ -1,0 +1,114 @@
+{
+  "id": "edda",
+  "output": "assets/npcs/edda",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 64,
+  "colours": 32,
+  "accents": [
+    "#4a78a8",
+    "#8fb0d0"
+  ],
+  "sheets": [
+    {
+      "file": "edda_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 3,
+            "loop": true,
+            "order": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              5,
+              5,
+              3,
+              3,
+              4,
+              4,
+              3,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 6,
+            "loop": true,
+            "order": [
+              0,
+              2,
+              3,
+              4,
+              3,
+              2,
+              0,
+              3,
+              4,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 9,
+            "loop": true,
+            "speed": 50
+          }
+        ],
+        [
+          {
+            "name": "paint",
+            "frames": 8,
+            "fps": 4,
+            "loop": true,
+            "order": [
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2,
+              2,
+              3,
+              4,
+              5,
+              6,
+              5,
+              4,
+              3,
+              7
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

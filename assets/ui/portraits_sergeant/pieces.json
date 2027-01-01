@@ -1,0 +1,34 @@
+{
+ "sergeant_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "sergeant_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "sergeant_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "sergeant_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "sergeant_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "sergeant_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "sergeant_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "sergeant_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}

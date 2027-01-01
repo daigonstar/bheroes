@@ -24,7 +24,7 @@ The walls, floors and props of the new places are in [environment_art_prompts.md
 | 4 ✓ | The Shepherd (reference) | `shepherd.png` |
 | 5 ✓ | Tam (reference) | `tam.png` |
 | 6 ✓ | Nao (reference) | `nao.png` |
-| 7 | Edda (reference) | `edda.png` |
+| 7 ✓ | Edda (reference) | `edda.png` |
 | 8 ✓ | Suzu 1: standing, running, quick cuts | `suzu_01.png` |
 | 9 ✓ | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
 | 10 ✓ | The Tailor 1: standing, walking, cuts | `tailor_01.png` |
@@ -39,13 +39,13 @@ The walls, floors and props of the new places are in [environment_art_prompts.md
 | 19 ✓ | Tam 1: standing, running, jumping | `tam_01.png` |
 | 20 ✓ | Tam 2: attacks | `tam_02.png` |
 | 21 ✓ | Tam 3: the dash cut, the bow, sitting down | `tam_03.png` |
-| 22 | Nao and Teo | `nao_teo.png` |
-| 23 | Edda | `edda_01.png` |
-| 24 | Faces for Kuro's mission | `portraits_thirty_two.png` |
-| 25 | Faces for Sakura's and Volt's missions | `portraits_steps_and_works.png` |
-| 26 | Item icons | `ui_icons_3.png` |
-| 27 | Lio | `lio_01.png` |
-| 28 | The blank unit | `unit_01.png` |
+| 22 ✓ | Nao and Teo | `nao_teo.png` |
+| 23 ✓ | Edda | `edda_01.png` |
+| 24 ✓ | Faces for Kuro's mission | `portraits_thirty_two.png` |
+| 25 ✓ | Faces for Sakura's and Volt's missions | `portraits_steps_and_works.png` |
+| 26 ✓ | Item icons (made as part of `ui_icons_3`, see [ui_art_prompts.md](ui_art_prompts.md)) | `ui_icons_3.png` |
+| 27 ✓ | Lio | `lio_01.png` |
+| 28 ✓ | The blank unit | `unit_01.png` |
 
 # Step 1. Reference sheets
 
@@ -746,7 +746,8 @@ Row 4 - paint, looping (8): leaning in close with the brush up at face height, o
 
 # Step 3. Talking portraits
 
-One calm face each: it's the only one the dialogue box can show for now. Until these are in, faces are cut from the stand-ins.
+One calm face each: it's the only one the dialogue box can show for now. Both sheets are done.
+`tools/slice_ui.py portraits_thirty_two` (or `portraits_steps_and_works`) cuts them up.
 
 ## 24. Faces for Kuro's mission
 
@@ -822,7 +823,7 @@ RULES:
 
 # Step 5. If you still have quota
 
-Small parts, seen briefly. The stand-ins do the job until then.
+Small parts, seen briefly. Both are done.
 
 ## 27. Lio
 

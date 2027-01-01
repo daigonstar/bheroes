@@ -257,6 +257,7 @@ line = "—is it nearly us, Nao, is it nearly—"
 position = Vector2(3180, -720)
 sprite_sheet = "res://assets/npcs/gate_nao/anims.json"
 drained = true
+face_left = true
 line = "—you have my coat, Teo, I'm not even co—"
 
 [node name="AtTheFoot" type="Node2D" parent="Stage/Story"]

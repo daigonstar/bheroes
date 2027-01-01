@@ -1,53 +1,14 @@
 {
- "id": "gate_teo",
- "source": "borrowed: centre_crowd_03 in other clothes (tools/make_painted_people.py), until gate_teo has their own",
- "sheet": "sheet.png",
- "density": 3,
- "scale": 0.66,
- "cell_w": 120,
- "cell_h": 96,
- "anchor_x": 60,
- "anchor_y": 92,
- "animations": {
-  "idle": {
-   "row": 0,
-   "frames": 2,
-   "fps": 0.5,
-   "loop": true,
-   "boxes": [
-    [
-     0,
-     0,
-     22,
-     68,
-     49,
-     25
-    ],
-    [
-     22,
-     0,
-     22,
-     68,
-     49,
-     25
-    ]
-   ]
-  },
-  "look": {
-   "row": 1,
-   "frames": 1,
-   "fps": 1,
-   "loop": true,
-   "boxes": [
-    [
-     0,
-     68,
-     23,
-     69,
-     49,
-     24
-    ]
-   ]
+  "id": "gate_teo",
+  "source": "art_source/npcs/gate_teo/manifest.json (built by tools/pack_hero_sheets.py)",
+  "sheet": "sheet.png",
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
+  "animations": {
+    "idle": {"row": 0, "frames": 2, "fps": 1, "loop": true, "boxes": [[0, 0, 30, 43, 45, 50], [30, 0, 30, 43, 45, 50]]},
+    "hang": {"row": 1, "frames": 2, "fps": 1, "loop": true, "boxes": [[60, 0, 32, 44, 44, 49], [92, 0, 32, 43, 44, 50]]}
   }
- }
 }

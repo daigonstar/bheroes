@@ -31,6 +31,7 @@ assets/ui/portraits_hud: normal, hurt, down and super.
 
 Ward people share sheets (portraits_cast_<n>.png): four people, calm along the
 top and a second mood along the bottom. PORTRAIT_CASTS says who is on which.
+The hero missions' people have one calm face each, in one row: PORTRAIT_ROWS.
 """
 import json
 import os
@@ -102,6 +103,13 @@ SHEETS = {
             "borrowed_reflex", "cold_core", "customs_gloves", "eddas_brush", "green_lamp", "hand_drill", "lot_forty", "metro_gaiters",
             "naos_clip", "suzus_bell", "wing_pin", "collect_memory", "collect_echo_shard", "collect_capsule_toy", "collect_station_stamp", "collect_meridian_ticket",
             "collect_dojo_tag", "collect_paper_charm", "collect_postcard", "collect_docker_tally", "collect_return_ticket", "collect_glass_reed", "lore_terminal", "lore_terminal_read")],
+    },
+    "ui_icons_4": {
+        "dilate": 18,
+        "rows": [3, 3],
+        "fit": 24,
+        "names": [(n, 0) for n in (
+            "arrester_gauntlet", "chrono_visor_shard", "holdout_quilt", "operators_headset", "register_ribbon", "stopped_ninjato")],
     },
     "ui_glyphs": {
         "dilate": 9,
@@ -334,8 +342,17 @@ PORTRAIT_CASTS = {
     "cast_11": ("joss", "broker", "little_sakura", "trooper"),
 }
 
+# The people of the hero missions share sheets too: one calm face each, in a single row.
+PORTRAIT_ROWS = {
+    "thirty_two": ("suzu", "tailor", "tam", "lio"),
+    "steps_and_works": ("nao", "shepherd", "ten", "nine", "edda"),
+}
+
 
 def portrait_spec(hero):
+    if hero in PORTRAIT_ROWS:
+        people = PORTRAIT_ROWS[hero]
+        return {"dilate": 9, "rows": [len(people)], "names": [(f"{who}_neutral", ("h", 128)) for who in people]}
     if hero in PORTRAIT_CASTS:
         people = PORTRAIT_CASTS[hero]
         return {"dilate": 9, "rows": [4, 4], "names": [(f"{who}_{m}", ("h", 128)) for m in ("neutral", "moved") for who in people]}
@@ -353,6 +370,9 @@ HUD_FACES = {
     "kuro": {"head": (0.23, 0.04, 0.62), "accent": "f5405e"},
     "ignis": {"head": (0.21, 0.04, 0.64), "accent": "ff5a1e", "talk": (0.12, 0.0, 0.80)},
 }
+# How far down the dialogue box's square starts, as a part of the portrait's width, for
+# people whose portrait is taller than most and has room above the head.
+TALK_FROM = {"suzu": 0.12, "tailor": 0.14, "tam": 0.16, "lio": 0.24, "nao": 0.1, "shepherd": 0.1, "ten": 0.1, "nine": 0.1, "edda": 0.1}
 # Which painted mood each health bar face comes from.
 HUD_MOODS = {"normal": "neutral", "hurt": "pained", "down": "pained", "super": "angry"}
 # The window shows three real pixels per game pixel at 1080p, so faces are made three
@@ -367,7 +387,8 @@ def portrait_busts(sheet, names):
     img = load_sheet(os.path.join(SRC, f"portraits_{sheet}.png"))
     solid = np.array(img)[..., 3] > 128
     boxes = sorted(components(np.array(img)[..., 3], 9), key=lambda o: o[0].start + o[0].stop)
-    boxes = [o for i in (0, 4) for o in sorted(boxes[i:i + 4], key=lambda o: o[1].start)]
+    across = len(names) if sheet in PORTRAIT_ROWS else 4
+    boxes = [o for i in range(0, len(names), across) for o in sorted(boxes[i:i + across], key=lambda o: o[1].start)]
     busts = {}
     for name, o in zip(names, boxes):
         rows = np.nonzero(solid[o].mean(axis=1) > 0.5)[0]
@@ -402,7 +423,7 @@ def slice_portrait_faces(who, busts):
     """The calm bust, cropped square for the dialogue box, and the health bar faces."""
     look = HUD_FACES.get(who, {})
     os.makedirs(os.path.join(OUT, "portraits_talk"), exist_ok=True)
-    talk = square(busts[f"{who}_neutral"], look.get("talk", (0, 0, 1)))
+    talk = square(busts[f"{who}_neutral"], look.get("talk", (0, TALK_FROM.get(who, 0), 1)))
     talk.resize((TALK_SIZE, TALK_SIZE), Image.BOX).save(os.path.join(OUT, "portraits_talk", who + ".png"))
     if not look:
         return
@@ -437,7 +458,7 @@ if __name__ == "__main__":
             spec = portrait_spec(hero)
             slice_sheet(s, spec)
             busts = portrait_busts(hero, [n for n, _ in spec["names"]])
-            for who in PORTRAIT_CASTS.get(hero, (hero,)):
+            for who in PORTRAIT_CASTS.get(hero, PORTRAIT_ROWS.get(hero, (hero,))):
                 slice_portrait_faces(who, busts)
         else:
             raise SystemExit(f"unknown sheet {s}")
