@@ -33,6 +33,7 @@ play out with a window; the results are printed in the Output panel.
 | Test | Scene it loads | Checks |
 |---|---|---|
 | `smoke_test` | test room | walk, jump, short hop, both combos and an air attack on the dummy, taking a hit, beating the trooper, picking up and equipping gear (damage and lifesteal), XP sharing, level-ups and the cap, switching heroes |
+| `wall_run_test` | test room | nobody runs on the spot: every hero, a trooper and Ignis stand still when pushing against a wall, and move off again when they turn away. Add `--fixed-fps 60` |
 | `moves_test` | test room | Renji's specials: Flame Dash, dodge, guard and parry into the counter, ledge grab and climb, rising flame, falling ember, Ashfall, death |
 | `combos_test` | test room | for all four heroes: mixed light/heavy branches (`L-H`, `L-L-H`, `L-L-L-H`, `H-L-*`), pause/delay combos (`L-L-pause-L`), air `L-H` dive cancels, and sprite frame validity. Add `--fixed-fps 60` |
 | `combat_feel_test` | test room | for every hero: jumps are quick but as high and far as the levels need, and swings link into jumps, running and the next hit. Hits freeze and shudder, thrown enemies splat on walls and bowl others over. Add `--fixed-fps 60` |
