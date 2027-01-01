@@ -160,3 +160,14 @@ godot --path . --rendering-driver opengl3 --script res://tools/godot/capture_tit
 ```
 
 The numbers are hero positions (x,y in game pixels) to take a shot from.
+
+To look over a whole ward, photograph every screen of it, side areas included, with its
+people, enemies and pickups standing where they start:
+
+```bash
+godot --path . --fixed-fps 60 --script res://tools/godot/capture_ward.gd -- ward7 /tmp/ward
+```
+
+`tools/godot/audit_placement.gd` measures instead of drawing. It lists things in thin air,
+inside something solid or on top of each other, and ledges too low to walk under. Drones and
+presses are in the list too, so look at the place before you move anything.

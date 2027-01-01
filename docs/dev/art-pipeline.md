@@ -176,6 +176,11 @@ call `SpriteSheet.keep_step(sprite, speed)` after `play(&"walk")`, and set
 
 Volt and Ten float, so they have no steps. The stray cat's painted walk is fine.
 
+### Stand-in people
+
+Ward people without a painted sheet of their own borrow one from `tools/make_painted_people.py`,
+which makes them from people already painted. When a real sheet arrives, give it the same name.
+
 ## The Cinder Ward tile set
 
 Your four sheets (street, industrial, tunnel, rooftop) are in

@@ -29,9 +29,6 @@
 [ext_resource type="Texture2D" path="res://assets/decor/hub/counter_bowls.png" id="p3"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/floor_cushion.png" id="p4"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/floor_lamp.png" id="p5"]
-[ext_resource type="Texture2D" path="res://assets/decor/hub/foreground_beam.png" id="p6"]
-[ext_resource type="Texture2D" path="res://assets/decor/hub/foreground_crates.png" id="p7"]
-[ext_resource type="Texture2D" path="res://assets/decor/hub/foreground_pipes.png" id="p8"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/hanging_ladles.png" id="p9"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/hanging_plant.png" id="p10"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/lucky_cat.png" id="p11"]
@@ -54,7 +51,6 @@
 [ext_resource type="Texture2D" path="res://assets/decor/hub/laundry_basket.png" id="q_laundry_basket"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/mop_and_pail.png" id="q_mop_and_pail"]
 [ext_resource type="Texture2D" path="res://assets/decor/hub/candle_jars.png" id="q_candle_jars"]
-[ext_resource type="Texture2D" path="res://assets/decor/hub/foreground_bunk.png" id="q_foreground_bunk"]
 [ext_resource type="Resource" path="res://data/hub/lantern.tres" id="talk_lantern"]
 [ext_resource type="Resource" path="res://data/hub/subaru.tres" id="talk_subaru"]
 [ext_resource type="Resource" path="res://data/hub/sakura.tres" id="talk_sakura"]
@@ -859,26 +855,6 @@ script = ExtResource("prop")
 texture = ExtResource("p13")
 depth = 2.0
 
-[node name="FrontCrates" type="Node2D" parent="Props"]
-position = Vector2(400, 34)
-script = ExtResource("prop")
-texture = ExtResource("p7")
-depth = -1.8
-
-[node name="FrontBeam" type="Node2D" parent="Props"]
-repeat = 4
-position = Vector2(620, -162)
-script = ExtResource("prop")
-texture = ExtResource("p6")
-depth = -1.6
-
-[node name="FrontPipes" type="Node2D" parent="Props"]
-repeat = 5
-position = Vector2(2180, -160)
-script = ExtResource("prop")
-texture = ExtResource("p8")
-depth = -1.4
-
 [node name="Guitar" type="Node2D" parent="Props"]
 position = Vector2(1975, 0)
 script = ExtResource("prop")
@@ -965,12 +941,6 @@ script = ExtResource("prop")
 texture = ExtResource("q_candle_jars")
 depth = 3.5
 tint = Color(1, 0.92, 0.8, 1)
-
-[node name="FrontBunk" type="Node2D" parent="Props"]
-position = Vector2(1790, 34)
-script = ExtResource("prop")
-texture = ExtResource("q_foreground_bunk")
-depth = -1.8
 
 [node name="LineMap" type="Node2D" parent="Props"]
 position = Vector2(1194, -86)

@@ -64,7 +64,7 @@ func _run() -> void:
 		for o in only:
 			if "," in o:
 				var at := Vector2(o.get_slice(",", 0).to_float(), o.get_slice(",", 1).to_float())
-				if r.has_point(at) and (p[2] != null or level.area_at(at) == null):
+				if r.has_point(at) and (p[2] != null or ward == "hub" or level.area_at(at) == null):
 					spots.append(at)
 		if only.is_empty() or String(p[0]) in only or (p[2] and p[2].district() and String(p[2].district().name) in only):
 			var n := maxi(1, ceili((r.size.x - 40.0) / 600.0))

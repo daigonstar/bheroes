@@ -1102,7 +1102,7 @@ range_max = 340.0
 position = Vector2(3240, -360)
 
 [node name="Escort1" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("riot_trooper")]
-position = Vector2(4420, 0)
+position = Vector2(4450, 0)
 
 [node name="Escort2" parent="Enemies" groups=["cinder_enemy"] instance=ExtResource("trooper")]
 position = Vector2(4480, 0)

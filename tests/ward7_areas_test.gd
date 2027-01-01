@@ -164,10 +164,11 @@ func _connected() -> void:
 	check(row.get_node("Set3D").visible and not stage.get_node("Set3D/Ward").visible, "only the street's 3D is drawn")
 	check(is_equal_approx(row.get_node("Set3D").global_position.y, -row.global_position.y / stage.px_per_metre), "the 3D sits at the street's depth")
 	check(row.get_node("Set3D").find_children("*", "AnimatedSprite3D", true, false).size() == 4, "the market people are there")
-	hero.global_position = row.to_global(Vector2(1560, 0))
+	var market: Node2D = row.get_node("Stage/Checkpoints/Market")
+	hero.global_position = market.global_position
 	hero.velocity = Vector2.ZERO
 	await frames(20)
-	check(stage._side_spawn.is_equal_approx(row.to_global(Vector2(1560, 0))), "the market checkpoint counts")
+	check(stage._side_spawn.is_equal_approx(market.global_position), "the market checkpoint counts")
 
 	for pair in [["InesQuest", ""], ["MotherQuest", "Kite"]]:
 		var giver: QuestGiver = row.get_node("Stage/Quests/" + pair[0])

@@ -220,9 +220,9 @@ size = Vector2(56, 50)
 kind = "crate"
 
 [node name="AlleyAwning" type="StaticBody2D" parent="Level"]
-position = Vector2(3062, -102)
+position = Vector2(3076, -102)
 script = ExtResource("10_solid")
-size = Vector2(78, 8)
+size = Vector2(64, 8)
 one_way = true
 kind = "awning"
 
@@ -1726,7 +1726,7 @@ script = ExtResource("31_lore")
 lore_id = &"sector4_siphon"
 
 [node name="LoreCoolingMemo" type="Area2D" parent="Stage/Lore"]
-position = Vector2(8110, -272)
+position = Vector2(8055, -272)
 script = ExtResource("31_lore")
 lore_id = &"cooling_memo"
 

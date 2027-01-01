@@ -149,7 +149,7 @@ def interchange(b, layout):
     b.lamp(10.8, back - 1.4, 2.0, CYAN, 4.0, 0.7)
     place(b, "bench", 14.0, 0.0, 1.5, col=CARD)
     place(b, "cabinets", 18.0, 0.0, 2.4, col=CARD)
-    glow_card(b, "sign_station", 19.8, 5.2, back - 0.3, WHITE, 5.0, 0.9)
+    glow_card(b, "sign_station", 19.8, 5.2, 0.55, WHITE, 5.0, 0.7)  # hung from the ceiling, in front of the rods that hold the steps
     out = exits(layout)
     x, z = out["line_three"]
     carriage(b, x - 5.6, x + 6.0, z)

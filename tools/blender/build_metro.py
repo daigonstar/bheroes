@@ -374,7 +374,7 @@ def dress_hall(b, layout):
     back_wall(b, -1.0, 49.2, 0.0, top, 6.0, pillars=6.2)
     strip_lights(b, 0.0, 49.0, top - 1.4, 1.6)
     sign(b, "sign_line3", 9.2, 3.3, 5.0, CYAN)
-    sign(b, "sign_way_out", 32.6, 4.2, 5.0, LAMP)
+    sign(b, "sign_way_out", 20.8, 4.2, 5.0, LAMP)  # clear of the rods that hold the two beams
     sign(b, "sign_line3", 46.6, 3.3, 5.0, CYAN)
     place(b, "station_clock", 14.6, 3.7, 4.0)
     b.lamp(14.6, 2.6, 4.4, LAMP, 5.0, 1.0)
