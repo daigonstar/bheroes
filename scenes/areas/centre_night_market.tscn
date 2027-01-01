@@ -103,7 +103,7 @@ script = ExtResource("area")
 title = "THE NIGHT MARKET"
 subtitle = "Closed for refurbishment since spring"
 size = Vector2(2200, 540)
-ambient = Color(0.84, 0.72, 0.8, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_night_market"
 
@@ -139,7 +139,7 @@ style = "door"
 opens_from_other_side = &"centre_market_open"
 
 [node name="VaultDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(2000, 0)
+position = Vector2(1848, 0)
 script = ExtResource("hero_door")
 gate_id = &"centre_vault"
 seal = "lasers"
@@ -292,7 +292,7 @@ flip = true
 [node name="BunSeller" type="Node2D" parent="People"]
 position = Vector2(1730, 0)
 script = ExtResource("npc")
-sheet_id = &"centre_stall_1"
+sheet_id = &"centre_bun_seller"
 anim = &"idle"
 depth = 1.0
 tint = Color(0.95, 0.92, 0.98, 1)

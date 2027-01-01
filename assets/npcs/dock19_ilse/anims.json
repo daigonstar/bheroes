@@ -1,0 +1,108 @@
+{
+ "id": "dock19_ilse",
+ "source": "borrowed: centre_receptionist in other clothes (tools/make_painted_people.py), until dock19_ilse has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     22,
+     71,
+     49,
+     22
+    ],
+    [
+     22,
+     0,
+     24,
+     71,
+     48,
+     22
+    ],
+    [
+     46,
+     0,
+     22,
+     71,
+     49,
+     22
+    ],
+    [
+     68,
+     0,
+     24,
+     71,
+     48,
+     22
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 7,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     71,
+     46,
+     70,
+     37,
+     23
+    ],
+    [
+     46,
+     71,
+     46,
+     70,
+     37,
+     23
+    ],
+    [
+     92,
+     71,
+     46,
+     70,
+     37,
+     23
+    ],
+    [
+     138,
+     71,
+     44,
+     71,
+     38,
+     22
+    ],
+    [
+     182,
+     71,
+     22,
+     71,
+     49,
+     22
+    ],
+    [
+     204,
+     71,
+     24,
+     71,
+     48,
+     22
+    ]
+   ]
+  }
+ }
+}

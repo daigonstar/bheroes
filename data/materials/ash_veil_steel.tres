@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_mat")
 id = &"ash_veil_steel"
-display_name = "Ash-Veil Steel"
+display_name = "Broken Skull Steel"
 description = "Grey steel folded the old temple way. The Red Circuit melts it down and doesn't ask where it came from."
 source = "Red Circuit samurai"
 icon_color = Color(0.72, 0.76, 0.84, 1)

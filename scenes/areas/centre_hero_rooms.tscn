@@ -76,7 +76,7 @@ script = ExtResource("area")
 title = "THE VAULT"
 subtitle = "By invitation"
 size = Vector2(800, 380)
-ambient = Color(0.78, 0.68, 0.6, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 
 [node name="VaultDoor" type="Area2D" parent="Stage/Doors"]
@@ -156,7 +156,7 @@ script = ExtResource("area")
 title = "THE PUMP HOUSE"
 subtitle = "Sealed by order"
 size = Vector2(800, 380)
-ambient = Color(0.54, 0.62, 0.72, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 
 [node name="PumphouseDoor" type="Area2D" parent="Stage/Doors"]

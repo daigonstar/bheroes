@@ -30,6 +30,7 @@ func _ready() -> void:
 	var sheet := SpriteSheet.load_sheet(sprite_sheet)
 	if sheet:
 		sheet.apply_to(sprite)
+		sprite.scale = Vector2.ONE * sheet.scale  # a stand-in borrowed from somebody taller
 		sprite.play(anim if sheet.frames.has_animation(anim) else &"idle")
 	sprite.flip_h = face_left
 	sprite.self_modulate = Color(0.8, 0.8, 0.9)

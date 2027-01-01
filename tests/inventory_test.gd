@@ -169,8 +169,41 @@ func check_menu() -> void:
 	menu.free()
 
 
+## Ward-3's gear hasn't been painted yet, so it shows as a coloured square. Take
+## each one out of here when its icon is in.
+const AWAITING_ART: Array[StringName] = [&"arrester_gauntlet", &"chrono_visor_shard", &"holdout_quilt",
+	&"operators_headset", &"register_ribbon", &"stopped_ninjato"]
+
+
+func check_pickup_icons() -> void:
+	print("Pickup icons")
+	var missing_items: Array[String] = []
+	for id: StringName in Party.items:
+		if MenuPage.icon_art(String(id)) == null and not id in AWAITING_ART:
+			missing_items.append(String(id))
+	check(missing_items.is_empty(), "every equipment item has an icon (%s)" % ", ".join(missing_items))
+	var missing_cons: Array[String] = []
+	for id: StringName in Party.consumables:
+		if MenuPage.icon_art(String(id)) == null:
+			missing_cons.append(String(id))
+	check(missing_cons.is_empty(), "every consumable has an icon (%s)" % ", ".join(missing_cons))
+	var missing_mats: Array[String] = []
+	for id: StringName in Party.materials:
+		if MenuPage.icon_art(String(id)) == null:
+			missing_mats.append(String(id))
+	check(missing_mats.is_empty(), "every material has an icon (%s)" % ", ".join(missing_mats))
+	var missing_colls: Array[String] = []
+	for c: CollectableData in Party.collectables.values():
+		var icon_id := MenuPage.collectable_icon_id(c)
+		if MenuPage.icon_art(icon_id) == null:
+			missing_colls.append("%s->%s" % [c.id, icon_id])
+	check(missing_colls.is_empty(), "every collectable resolves a set icon (%s)" % ", ".join(missing_colls))
+	check(MenuPage.icon_art("lore_terminal") != null and MenuPage.icon_art("lore_terminal_read") != null, "lore pickup icons load")
+
+
 func _run() -> void:
 	check_gear()
+	check_pickup_icons()
 	await check_materials()
 	await check_menu()
 	print("%d failure(s)" % failures.size())

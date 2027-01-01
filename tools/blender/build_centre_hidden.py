@@ -135,7 +135,7 @@ def interchange(b, layout):
     strips(b, 0.0, 23.0, 3.4, top, (WHITE, WARM, WHITE, CYAN))
     strips(b, 24.0, 47.5, 9.4, top, (WARM, WHITE, GOLD))
     strips(b, 54.0, right, low + 5.6, top, (BLUE, WHITE, CYAN))
-    for x in (19.2, 34.6, 43.4, 50.6, 63.0, 67.4):  # pillars
+    for x in (50.6, 63.0, 67.4):  # pillars; the gallery stands on its own
         z = low if x > 54 else 0.0
         b.box(x - 0.35, x + 0.35, 3.4, 4.1, z, top, PALE, "tex_station_tile")
         b.box(x - 0.37, x + 0.37, 3.36, 3.4, z + 1.6, z + 1.75, hexcol(CYAN), "neon")
@@ -149,7 +149,7 @@ def interchange(b, layout):
     b.lamp(10.8, back - 1.4, 2.0, CYAN, 4.0, 0.7)
     place(b, "bench", 14.0, 0.0, 1.5, col=CARD)
     place(b, "cabinets", 18.0, 0.0, 2.4, col=CARD)
-    glow_card(b, "sign_station", 21.6, 5.2, back - 0.3, WHITE, 5.0, 0.9)
+    glow_card(b, "sign_station", 19.8, 5.2, 0.55, WHITE, 5.0, 0.7)  # hung from the ceiling, in front of the rods that hold the steps
     out = exits(layout)
     x, z = out["line_three"]
     carriage(b, x - 5.6, x + 6.0, z)
@@ -262,7 +262,8 @@ def night_market(b, layout):
     # Shut shops upstairs and down, from when this was an ordinary arcade.
     for i in range(9):
         x = 4.0 + i * 5.8
-        place(b, "shutter_%d" % (i % 4 + 1), x, 0.0, back - 0.1, col=(0.4, 0.38, 0.42))
+        if i != 7:  # the vault stands here
+            place(b, "shutter_%d" % (i % 4 + 1), x, 0.0, back - 0.1, col=(0.4, 0.38, 0.42))
         if 23.0 < x < 42.0:
             place(b, "shutter_%d" % ((i + 2) % 4 + 1), x, up, back - 0.1, col=(0.34, 0.32, 0.38))
     # The stalls people have put up in front of them.
@@ -297,10 +298,10 @@ def night_market(b, layout):
     for i, x in enumerate((23.6, 28.4, 33.2, 38.0, 42.6)):
         b.lamp(x, 0.0, up - 1.0, (WARM, GOLD)[i % 2], 5.0, 0.9)
         b.lamp(x, -0.4, up + 2.2, (PINK, VIOLET)[i % 2], 6.0, 1.0)
-    for piece, x, z, col in (("blade_ramen", 15.4, 1.6, WARM), ("blade_bar", 23.6, up + 0.6, PINK), ("blade_books", 40.8, up + 0.4, GOLD)):
+    for piece, x, z, col in (("blade_ramen", 15.4, 4.5, WARM), ("blade_bar", 30.1, up + 1.2, PINK), ("blade_books", 35.9, up + 0.7, GOLD)):
         glow_card(b, piece, x, z, back - 0.4, col, 4.5, 0.9)
     # The vault nobody here has ever opened: a HeroDoor in the scene draws it.
-    b.lamp(50.0, back - 1.6, 1.6, "ff4a58", 4.0, 0.9)
+    b.lamp(46.2, back - 1.6, 1.6, "ff4a58", 4.0, 0.9)
     doors(b, layout, "door_service", back - 0.35, 2200.0, WARM)
 
 
@@ -382,7 +383,7 @@ def hidden_rooms(b, layout):
     for x in (f + 8.1, f + 10.85, f + 13.6):
         b.box(x, x + 0.12, 4.16, 4.3, 1.2, 5.7, BRASS, "tex_metal")
     b.box(f + 8.0, f + 13.8, 4.0, 4.3, 1.14, 1.3, SHADE, "tex_marble")
-    for x0, x1, h in ((f + 4.6, f + 7.2, 1.1), (f + 14.4, f + 16.8, 0.9)):
+    for x0, x1, h in ((f + 5.5, f + 7.9, 1.1), (f + 14.4, f + 16.8, 0.9)):
         b.box(x0, x1, 2.2, 3.4, 0.0, h, SHADE, "tex_pale_stone")
         b.box(x0 + 0.2, x1 - 0.2, 3.0, 3.5, h, h + 0.6, SHADE, "tex_pale_stone")
     b.box(f + 17.4, f + 17.5, 2.4, 2.5, 0.0, 1.9, STEEL)

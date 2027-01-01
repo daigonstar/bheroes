@@ -149,18 +149,28 @@ func _mashing() -> void:
 	while hits < 12 and foe.current_move == null:
 		jab(foe)
 		hits += 1
-	check(hits == 4 and foe.current_move != null and foe.current_move.id == BossBody.COUNTER, "the hit after %d in a row is turned aside" % (hits - 1))
+	check(hits == 6 and foe.current_move != null and foe.current_move.id == BossBody.COUNTER, "the hit after %d in a row is turned aside" % (hits - 1))
 	check(hero.state == HeroController.State.HURT and hero.hp == Party.max_hp_of(hero.hero.id), "which throws the hero off, unhurt")
 	check(jab(foe) == 0, "nothing gets through while the answer comes")
+	var first_counter_damage := foe.current_move.damage
 	var before := hero.hp
 	await until(func() -> bool: return hero.hp < before, 90)
 	check(hero.hp < before, "and the answer hits whoever just stands there")
 	check(foe.reads.fooled >= 1, "it remembers who fell for it")
+	# Even after repeated counters, the floor allows a 3-hit string before turning aside.
+	await until(func() -> bool: return foe.state == Enemy.State.IDLE, 120)
+	foe.reads.fooled = 6
+	var floor_hits := 0
+	while floor_hits < 12 and foe.current_move == null:
+		jab(foe)
+		floor_hits += 1
+	check(floor_hits == 4 and foe.current_move != null and foe.current_move.id == BossBody.COUNTER, "even at minimum patience, 3 hits land before the 4th is turned aside")
+	check(foe.current_move.damage > first_counter_damage, "repeat counters hit harder than the first")
 	foe.queue_free()
 	# Again, with a parry.
 	await settle()
 	foe = await bring("relay_captain")
-	for i in 4:
+	for i in 6:
 		jab(foe)
 	await until(func() -> bool: return foe.state == Enemy.State.WINDUP and foe.current_move.windup - foe._state_time < 0.07, 90)
 	hero.facing = 1
@@ -172,11 +182,11 @@ func _mashing() -> void:
 	# With a breath in between.
 	await settle()
 	foe = await bring("relay_captain")
-	for i in 9:
+	for i in 15:
 		jab(foe)
-		if i % 3 == 2:
+		if i % 5 == 4:
 			await frames(roundi(BossRead.BREATH * 60.0) + 20)
-	check(foe.current_move == null, "three hits at a time are never too many")
+	check(foe.current_move == null, "five hits at a time are never too many")
 	foe.queue_free()
 
 

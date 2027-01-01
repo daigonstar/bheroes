@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"dock19"
 title = "Old fire, same scars"
 place = "Dock 19, from the harbour gate to the barge"
+midpoint_name = "The Burning Quay"
 briefing = "A Syndicate barge is loading at Dock 19. Get its manifest, in one piece."
 scene = "res://scenes/levels/dock19.tscn"
 order = 40

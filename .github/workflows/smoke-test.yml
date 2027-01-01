@@ -125,3 +125,25 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/dock19_fights_test.tscn
       - name: Run safehouse hub test
         run: timeout 300 ./godot --headless --path . res://tests/hub_test.tscn
+      - name: Bunker tutorial test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/bunker_tutorial_test.tscn
+      - name: Combo test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/combos_test.tscn
+      - name: Hero styles test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/hero_styles_test.tscn
+      - name: Return visits test (starting halfway)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/return_visit_test.tscn
+      - name: Hero quest directions test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/hero_quest_direction_test.tscn
+      - name: Creator Studio test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/creator_studio_test.tscn
+      - name: Cutscene director test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/cutscene_director_test.tscn
+      - name: Dialogue editor test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/dialogue_editor_test.tscn
+      - name: Weapon bench test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/weapon_bench_test.tscn
+      - name: Boss editor test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/boss_editor_test.tscn
+      - name: City polish test
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/city_polish_test.tscn

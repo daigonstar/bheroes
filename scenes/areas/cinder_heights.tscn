@@ -788,7 +788,7 @@ position = Vector2(260, 14100)
 script = ExtResource("cp")
 
 [node name="HeightsCheckpoint7" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(1330, 16718)
+position = Vector2(1280, 16718)
 script = ExtResource("cp")
 
 [node name="HeightsCheckpoint8" type="Node2D" parent="Stage/Checkpoints"]
@@ -988,8 +988,9 @@ needs_cleared = Array[StringName]([&"cinder_ward"])
 
 [node name="MagsHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(400, 11000)
+sprite_sheet = "res://assets/npcs/cinder_mags/anims.json"
+drained = true
 line = "—six o'clock whistle, or nobody knows when to come ho—"
-anim = &"idle_b"
 
 [node name="Mags" type="Area2D" parent="Quests"]
 position = Vector2(400, 11000)
@@ -1000,6 +1001,7 @@ hollow = NodePath("../MagsHollow")
 awake_line = "Six o'clock. Dead on."
 offer = PackedStringArray("MAGS: —six o'clock whistle, or nobody knows when to come ho—", "RENJI: That's Mags. Ran the furnaces. The whole ward went home on her whistle.", "SAKURA: Can we blow it? We could blow it! What does it need, steam? | LANTERN (COMM): Would it still work? It'd want steam, I suppose.", "RENJI: Three valves on the way up. Then the pull, at the top.")
 remind = PackedStringArray("MAGS: —or nobody knows when to come—", "RENJI: Three valves, then the whistle.")
+held = PackedStringArray("MAGS: ...Four minutes l— —six o'clock whistle, or nobody knows when to—", "RENJI: She heard it. The relay didn't let her keep it.", "RENJI: We'll come back when it's down.")
 finish = PackedStringArray("MAGS: WHO'S BEEN AT MY VALVES?", "RENJI: Sorry, Mags.", "MAGS: SPEAK UP! Four minutes late, that was! Four! They'll have heard it in the Yard, though.", "SAKURA: I think they heard it at sea! | RENJI: They'll have heard it at the docks.", "MAGS: Eh? Tea? No, no time. Here, have my gloves. You've never had any sense near hot metal.")
 after = PackedStringArray("MAGS: SIX O'CLOCK TOMORROW! I'll do it myself! On time!")
 
@@ -1052,8 +1054,9 @@ after = PackedStringArray("WICK: It's Dock 19. You mustn't bend them.")
 
 [node name="LundHollow" parent="Quests" instance=ExtResource("hollow")]
 position = Vector2(330, 17000)
+sprite_sheet = "res://assets/npcs/cinder_lund/anims.json"
+drained = true
 line = "—thirty-one, sign here please, number thirty-on—"
-anim = &"idle"
 
 [node name="MrLund" type="Area2D" parent="Quests"]
 position = Vector2(330, 17000)
@@ -1064,11 +1067,12 @@ hollow = NodePath("../LundHollow")
 awake_line = "Round done. Feet up."
 offer = PackedStringArray("MR. LUND: —thirty-one, sign here please, number thirty-on—", "SAKURA: He's a postman! He's still doing his round! Where's his bag? | LANTERN (COMM): That's a postman's jacket. I can't see a bag on him.", "RENJI: He'd have put it down where he stopped. Up there.", "SAKURA: Up the tower. With no lift. Okay! Post! | RENJI: Hope the stairs hold.")
 remind = PackedStringArray("MR. LUND: —number thirty-on—", "SAKURA: The bag's up there, and then it's three doors. Twelve, twenty-three and thirty-one. | RENJI: Bag first. Then twelve, twenty-three and thirty-one.")
+held = PackedStringArray("MR. LUND: ...Thirty-one? Did... —sign here please, number thirty-on—", "SAKURA: He stopped! For a whole second, he stopped! | RENJI: He stopped. For a second.", "RENJI: Relay first, then. We'll tell him again.")
 finish = PackedStringArray("SAKURA: It's all delivered, Mr. Lund! Twelve, twenty-three and thirty-one! | RENJI: Post's done, Mr. Lund. All three.", "MR. LUND: ...Thirty-one? Did thirty-one sign?", "RENJI: Door was open. Left it on the table.", "MR. LUND: Thirty-one, that's the girl with the exams. She'd been at that window all week. Nobody told you this, but did she pass?", "SAKURA: We didn't open it! But it had a gold stamp on the back. | RENJI: Didn't open it. Gold stamp on the back.", "MR. LUND: Gold's a pass! Oh, her mother'll be unbearable. Here, you keep the strap, my shoulder's had it.")
 after = PackedStringArray("MR. LUND: Number twelve's got a birthday, too. You didn't hear it from me.")
 
 [node name="Door12" type="Area2D" parent="Quests"]
-position = Vector2(1360, 16718)
+position = Vector2(1414, 16718)
 script = ExtResource("switch")
 prompt = "POST IT"
 mark_id = &"post_12"
@@ -1079,7 +1083,7 @@ lines = PackedStringArray("SAKURA: Number twelve! It feels like a birthday card.
 sound = &"pickup"
 
 [node name="Door23" type="Area2D" parent="Quests"]
-position = Vector2(600, 16136)
+position = Vector2(656, 16136)
 script = ExtResource("switch")
 prompt = "POST IT"
 mark_id = &"post_23"
@@ -1090,7 +1094,7 @@ lines = PackedStringArray("RENJI: Twenty-three. Electricity bill.", "SAKURA: Do 
 sound = &"pickup"
 
 [node name="Door31" type="Area2D" parent="Quests"]
-position = Vector2(1660, 15736)
+position = Vector2(1716, 15736)
 script = ExtResource("switch")
 prompt = "POST IT"
 mark_id = &"post_31"

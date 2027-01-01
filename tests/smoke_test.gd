@@ -206,22 +206,41 @@ func _run() -> void:
 	await press_ui(&"pause")
 	await frames(3)  # it stays paused until the closing press has passed
 	check(not menu.is_open and not get_tree().paused, "menu closes and unpauses")
-	check(hero.stats.attack == 4 and hero.stats.lifesteal > 0.0, "equipment changes the hero's stats")
+	check(hero.stats.attack == 4 and is_equal_approx(hero.stats.lifesteal, 0.02), "equipment changes the hero's stats (lifesteal %.2f)" % hero.stats.lifesteal)
 	var mat := hero.sprite.material as ShaderMaterial
 	check(mat.get_shader_parameter(&"blade_tint").a > 0.0, "Stormfang recolours the blade")
 
-	# Stronger hits, and the ring drains life.
+	# Stronger hits, and the ring drains life proportionally without a 1 HP floor.
 	HeroController.crits = false  # a lucky critical would change the numbers
-	party.set_hp(&"renji", 50)
-	hero.hp = 50
 	hero.global_position = dummy.global_position + Vector2(-34, 0)
 	hero.facing = 1
 	await frames(90)
+	# Only now: a swing left over from the trooper can still land here and heal.
+	party.set_hp(&"renji", 50)
+	hero.hp = 50
+	var dealt := [0]
+	var count_dealt := func(_t: Node, h: HitInfo) -> void: dealt[0] += h.damage
+	hero.hit_landed.connect(count_dealt)
+	# A half-healed dummy would heal between the two looks at its health.
+	for i in 600:
+		if dummy.hp >= dummy.max_hp:
+			break
+		await frames(1)
 	var dummy_hp := dummy.hp
 	input.tap(&"attack_light")
 	await frames(16)
 	check(dummy_hp - dummy.hp == 10, "Stormfang light hit deals 6 + 4 (%d)" % (dummy_hp - dummy.hp))
-	check(hero.hp == 51, "Kindred Ring heals on hit (hp %d)" % hero.hp)
+	check(hero.hp == 50, "a single 10-damage hit at 2%% drain does not heal 1 HP (hp %d)" % hero.hp)
+	for i in 12:
+		if dealt[0] >= 50:
+			break
+		hero.global_position = dummy.global_position + Vector2(-34, 0)
+		hero.facing = 1
+		input.tap(&"attack_light")
+		await frames(16)
+	hero.hit_landed.disconnect(count_dealt)
+	var expected_hp := 50 + int(floorf(dealt[0] * 0.02))
+	check(dealt[0] >= 50 and hero.hp == expected_hp and hero.hp >= 51, "Kindred Ring heals proportionally across hits (%d dmg -> hp %d, expected %d)" % [dealt[0], hero.hp, expected_hp])
 	await frames(60)
 
 	# Levelling: the trooper's XP went to the lead in full, 75% to the bench.

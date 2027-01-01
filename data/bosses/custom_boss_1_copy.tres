@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="BossData" format=3 uid="uid://dhtkgipkhydhb"]
+
+[ext_resource type="Script" uid="uid://d0kuxd84itm2q" path="res://scripts/enemies/boss_move_data.gd" id="1_ctbhe"]
+[ext_resource type="Script" uid="uid://de6o1tm3wyncg" path="res://scripts/enemies/boss_data.gd" id="2_6nlv0"]
+
+[sub_resource type="Resource" id="Resource_4uyb6"]
+script = ExtResource("1_ctbhe")
+id = &"quick_slash"
+anim = &"sweep_1"
+recovery = 0.45
+cooldown = 0.65
+hitbox = Rect2(0, -56, 64, 24)
+max_range = 90.0
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_3ya35"]
+script = ExtResource("1_ctbhe")
+id = &"guard_breaker"
+anim = &"pommel"
+windup = 0.6
+active = 0.2
+recovery = 0.8
+cooldown = 1.0
+damage = 18
+hitbox = Rect2(0, -54, 48, 42)
+unblockable = true
+armour = true
+stuck = 1.4
+max_range = 100.0
+weight = 0.9
+
+[sub_resource type="Resource" id="Resource_vcl0s"]
+script = ExtResource("1_ctbhe")
+id = &"pulse_burst"
+anim = &"draw_cut"
+is_special = true
+special_kind = 1
+windup = 0.55
+active = 0.2
+recovery = 0.65
+cooldown = 1.2
+min_range = 95.0
+max_range = 420.0
+special_count = 2
+special_speed = 290.0
+special_spread = 16.0
+
+[resource]
+script = ExtResource("2_6nlv0")
+id = &"custom_boss_1_copy"
+display_name = "Custom Boss 1 Copy"
+subtitle = "Custom Encounter"
+sprite_sheet = "res://assets/enemies/tailor/anims.json"
+answer_mashing = &"quick_slash"
+answer_guarding = &"guard_breaker"
+moves = Array[ExtResource("1_ctbhe")]([SubResource("Resource_4uyb6"), SubResource("Resource_3ya35"), SubResource("Resource_vcl0s")])
+choruses = PackedFloat32Array()
+meeting = PackedStringArray()
+weakness_hint = PackedStringArray()

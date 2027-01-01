@@ -121,6 +121,8 @@ func start_fight() -> void:
 	_close_arena()
 	_recall()
 	_fill_bag()
+	if not introduced:
+		Saves.request()
 	_begin_fight()
 	if part > 0:
 		_pick_up()
@@ -223,7 +225,6 @@ func reach(next: int, health: float) -> void:
 	part = next
 	part_health = health
 	Party.boss_progress[_key()] = [part, part_health]
-	Saves.request()
 
 
 ## Every try starts with the healing items the first one did: what was used up in
@@ -248,7 +249,6 @@ func _forget() -> void:
 	part_health = 1.0
 	Party.boss_progress.erase(_key())
 	Party.boss_bags.erase(_key())
-	Saves.request()
 
 
 ## What this fight is called in a save: its class name.
@@ -372,4 +372,3 @@ func _on_hero_died() -> void:
 	if phase in [1, 2]:
 		reset_fight()
 		_fill_bag()
-		Saves.request()

@@ -3,10 +3,36 @@
 ![The main room of the bunker](../images/hub/safehouse.png)
 
 `scenes/hub/safehouse.tscn` is the first hub: the crew's underground bunker
-below Cinder-Ward, with Subaru's noodle shop inside it. From left to right:
-the lift landing, the noodle shop, the bookshelf door, the main room (Lantern,
-the map table, air shaft fan, sofa, loft, workbench), the barracks and the
-washroom. Open the scene and press **F6** to play just this.
+below Cinder-Ward, with Subaru's noodle shop inside it. The lift landing and
+Subaru's noodle shop sit on the left (`y = 0`), followed by the bookshelf door
+and a switchback stairwell (`Stairwell` / `HubStairwell`) connecting two floors.
+Stand at the foot, mid-landing, or top of the stairs (where an `Upstairs` /
+`Stairs` / `Downstairs` prompt appears) and hold **Up** or **Down** to walk
+smoothly up and down both flights; walking **Left** or **Right** passes straight
+past without snagging, and **Jump** dismounts mid-climb:
+
+The stairs themselves are drawn by `switchback_stairs()` in
+`tools/blender/build_hub.py`: the lower flight is further back, the upper one is
+nearer and comes up through a gap in the floor. People step back to where the
+flight is drawn, so their feet land on the steps. If you move the stairs, change
+`STAIR_TURN`, `STAIR_END`, `LOWER_Y`, `UPPER_Y` and the `GAP` numbers there, the
+matching constants at the top of `hub_stairwell.gd`, and the `stairs_*` points on
+the SafehouseHub node, then rebuild the set.
+
+Renji is a flat picture on top of the 3D room, so the near railing can't cover him
+by itself. The stairs are a model of their own (`hub_stairs.glb`, `Set3D/Stairs`),
+and while he's on them `hub_stairwell.gd` films them with a second camera that sees
+only as far back as he stands, and lays that picture over him.
+
+- **Ground floor (`y = 0`) — Operations**: comms desk, server rack, Volt,
+  Lantern, the city map table, air shaft fan, save terminal, weapon rack,
+  workbench, training post, and the sealed vault hatch.
+- **First floor (`y = -192`) — Living quarters**: the lounge (sofa, TV stack,
+  jukebox, Sakura, the cat, Kuro), the barracks (bunks, mess table, duty rota,
+  lockers, Renji's shrine), the washroom (basins, soak tub, cubicle, showers),
+  and the hidden runners' room behind the washroom end wall.
+
+Open the scene and press **F6** to play just this.
 
 In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 
@@ -15,7 +41,7 @@ In the game you reach it by clearing Cinder Ward: press Up on the clear screen.
 | Node | What it holds |
 |---|---|
 | `Level` | The solid blocks: floor, walls, loft, stairs. Same as any stage ([stage editing](stage-editing.md)) |
-| `Stage` | Camera bounds, zone names and music |
+| `Stage` | Camera bounds, zone names, music and `Lessons` (the bunker tutorial, see [tutorial.md](tutorial.md)) |
 | `Stations` | Things you can use with **Up**: Subaru, Lantern, the map table, the bunks |
 | `People` | Who's standing around |
 | `Items` | Pickups |
@@ -61,7 +87,27 @@ The nodes under `Scenes` are cutscenes, written the same way as in the stages
 The people in the room are the actors, so there's no need for `@cast`: `@walk`,
 `@act` and `@face` work on them by name. **After** is the point in the story it
 waits for. When several wait at the same spot, only the newest plays. Use
-`@camera x 66 seconds`: the 66 leaves room for the caption box under the floor.
+`@camera x 66 seconds` on the ground floor (the 66 leaves room for the caption
+box under the floor) and `@camera x 0 seconds` on the first floor (where the
+bottom clamp does not apply). Actors relocated via **Starts** automatically
+stand (`idle` / `talk_stand`) instead of playing their home furniture routine.
+**Starts** puts somebody elsewhere for the scene, and **Depths** nearer or further from us.
+
+**One debrief between wards.** What happened and what's next is one scene with
+Lantern, at 1260 (the map table), after each ward. Every other scene in here is about the people,
+not the plot. `hub_test` counts the debriefs, so a new ward needs one.
+
+### Naming Nine
+
+Volt introduces herself as Nine. The first time home after Ward-7, the scene
+`NamingNine` lets the player pick a name with `@name_nine`: Volt, Kyu, Rai or
+Hikari. It can't be skipped, and old saves keep Volt.
+
+**Write Volt in every line, quest and sign**, and `VOLT:` when she speaks.
+`Party.with_names()` turns it into the right name as it's shown. A line has to
+fit with the longest name too, which `story_test` checks. If you draw text in a
+new place, pass it through `Party.with_names()`. The names are `VOLT_NAMES` in
+`scripts/heroes/party.gd`, and Sakura's reasons are in `hub_scene.gd`.
 
 ### Ignis drops in
 
@@ -73,11 +119,16 @@ scene `IgnisDropsIn`. After that he's there on about one visit in three:
 `data/hub/ignis_visits.tres`. Each visit picks one that hasn't been heard, and
 newer chapters come first. To add one, give it an **Id** of its own.
 
+Talk to him again on the same visit and he has a new excuse about Subaru's spoon.
+Those are in `data/hub/ignis_spoon.tres`, told in the order written, one a visit.
+To add one, copy another, give it its own **Id** and leave **Keep News** ticked.
+A visit whose talk is ticked **Quiet** has no joke in it.
+
 ## Change what something says or does
 
 Click a node under `Stations` and look at the inspector.
 
-- **Action**: Talk, Shop, Map, Rest, Travel, Save, Jukebox or Soak.
+- **Action**: Talk, Shop, Map, Rest, Travel, Save, Jukebox, Soak, Board, Courier or Bench.
 - **Prompt**: the word next to "UP".
 - **Lines**: one entry per page of talk. `Sakura: Hello` puts her name on the box.
 - **Size**: how close the hero has to be.
@@ -111,14 +162,15 @@ it has been read, and it stays in the pause menu under Ward Lore.
 **Add one.** Duplicate a file in `data/lore/`, change its id and text, then put
 that id in a station's **Lore Id**. The station says its **Lines** first, if it
 has any. Long text is cut into pages by itself. Season 1 lore must not give
-away later seasons, so check it against the design doc.
+away later seasons, so check it against the Story bible.
 
 ## Secrets (spoilers)
 
-1. **The air duct** over the noodle shop hides the Lucky Coin. Climb from the
-   loft and over the bookshelf wall.
-2. **The runners' room** is behind the washroom's end wall. Wet footprints walk
-   into it. Inside: Oda's letter and the Runner's Pin.
+1. **The air duct** over the noodle shop hides the Lucky Coin. Take the
+   stairwell up to the first floor, then hop left over the sill above the
+   bookshelf wall.
+2. **The runners' room** is behind the first-floor washroom's end wall. Wet
+   footprints walk into it. Inside: Oda's letter and the Runner's Pin.
 3. **The drinks machine** in the noodle shop takes the Lucky Coin, gives it
    back, and drops a Hot Can. Oda's letter hints at it.
 
@@ -142,8 +194,12 @@ together, and both must be finished before the next one opens. Picking a ward
 that's too far on says which ward comes first.
 
 **Going back.** A finished ward opens to walk around in: its boss stays beaten,
-and the pause menu has **Back to the bunker**. To fight the boss again, reach
-the relay and choose "run it again" (while testing, R does it at once).
+and the pause menu has **Back to the bunker**. Before leaving, the city map asks
+whether to start **At the start** or **Halfway in** (at the ward's midpoint
+checkpoint, labelled by `midpoint_name` in `data/missions/`), and enemies along
+the route are shifted slightly on each returning visit so repeat runs feel fresh.
+To fight the boss again, reach the relay and choose "run it again" (while
+testing, R does it at once).
 
 **Testing a ward further on.** On the title screen, set **Options > All wards
 (test)** to On. Every ward is then open on the map, and every pause menu has
@@ -195,6 +251,15 @@ Credits come from enemies.
 - **Soak tub**: shows the sign-up sheet, heals the crew, and adds a light
   defence and speed bonus until the next mission finishes (stacks with Subaru's
   noodle specials).
+- **Weapon upgrade bench**: displays the selected hero's weapon (or Volt's
+  Valkyrie arms) with five parts. **Hilt / Cuff**, **Blade / Emitter** and
+  **Core / Power Core** are upgraded with credits and salvage; **Charm** and
+  **Guard / Vambrace** are non-craftable, build-defining parts found in story
+  wards (Basic) and Time Fractures (Rare). Weapons never grant Max HP.
+
+All interactive bunker stations are rendered as 2D `HubProp` sprites
+(`assets/decor/hub/station_*.png`, generated by `tools/make_hub_stations.py`)
+so `hub_safehouse_set.glb` stays focused on the 3D stage architecture.
 
 ## Add a person
 
@@ -209,11 +274,15 @@ Credits come from enemies.
 Leave it empty to just loop **Anim**. **After Talk** is a row they do once when
 you stop talking: Lantern points at the map. **Walks** lets someone with a
 `walk` row stroll that many pixels either way when `walk` comes up in their
-routine, like the cat. **Strolls** is for someone with a place of their own: the
-first `walk` in their routine takes them that many pixels away (minus is left),
-the next one brings them home. Sakura goes to see what's on the map table and
-comes back to the sofa. Write `walk` in pairs, with what they do there in between. Tick
-**Follows** on their station either way, so you can talk to them wherever they are.
+routine, like the cat. **Strolls** and **Stroll Y** are for someone with a place of their own: the
+first `walk` in their routine takes them to `(home.x + strolls, home.y + stroll_y)`,
+and the next one brings them home. When **Stroll Y** is non-zero (or when
+`walk_to_point()` targets another floor), `HubNpc` automatically routes through
+the stairwell waypoints (`stairs_bottom`, `stairs_mid`, `stairs_top` on
+`SafehouseHub`). Sakura walks downstairs from the first-floor lounge to check
+the map table in Operations and climbs back up. Write `walk` in pairs, with
+what they do there in between. Tick **Follows** on their station either way, so
+you can talk to them on either floor or on the stairs.
 
 The bunker walks for Sakura, Kuro and Lantern are the built `_01b_walk.png` sheets
 ([art-pipeline.md](art-pipeline.md), "Walk cycles"). The painted ones
@@ -275,11 +344,12 @@ Every piece is also its own model in `assets/3d/hub/kit/`, so you can drag a
 sofa or a jukebox into another stage.
 
 If you move blocks under `Level`, saving the scene updates
-`levels/hub_safehouse/layout.json`. The room edges (`S0`, `M0`, `B0`, `W0`, `W1`, `B1` near
-the top of the drawing code) have to follow if you move a wall between rooms.
+`levels/hub_safehouse/layout.json`. The room edges (`S0`, `M0`, `OPS0`, `OPS1`,
+`B0`, `W0`, `W1`, `B1` and floor heights `F1`, `C0`, `C1` in `build_hub.py`)
+have to follow if you move a wall or floor slab.
 
 ## Not built yet
 
-- The workbench, lockers, training post and hatch are only for show.
+- The lockers, training post and hatch are only for show.
 - The inner levels behind the locked hatch in the barracks (Lantern's lab and
   the rest), which open in Episode 7.

@@ -17,6 +17,7 @@ const SLOT_POS := Vector2(6, 70)
 var _hero: HeroController
 var _combo := 0
 var _combo_timer := 0.0
+var _combo_move := ""
 var _toast_timer := 0.0
 var _banner_name := ""
 var _banner_timer := 0.0
@@ -87,6 +88,7 @@ func _process(delta: float) -> void:
 		_combo_timer -= delta
 		if _combo_timer <= 0.0:
 			_combo = 0
+			_combo_move = ""
 			combo_label.visible = false
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
@@ -185,9 +187,11 @@ func _can_switch() -> bool:
 	return _hero == null or _hero.can_switch
 
 
-func _on_hit_landed(_target: Node, _hit: HitInfo) -> void:
+func _on_hit_landed(_target: Node, hit: HitInfo) -> void:
 	_combo += 1
 	_combo_timer = 1.2
+	if hit.move_name != "":
+		_combo_move = hit.move_name
 	combo_label.visible = _combo >= 2
 	combo_label.text = "%d HITS" % _combo
 	combo_label.offset_top = _combo_top() + 8.0
@@ -270,6 +274,11 @@ func _draw() -> void:
 		var combo_plate := _piece(UI_DIR + "combo_plate.png")
 		if combo_plate:
 			draw_texture(combo_plate, Vector2(size.x - combo_plate.get_width() - 8, 6 + _combo_top()))
+	if _combo_move != "":
+		var move_font := get_theme_default_font()
+		var move_pos := Vector2(size.x - 148.0, _combo_top() + 34.0)
+		draw_string_outline(move_font, move_pos, _combo_move, HORIZONTAL_ALIGNMENT_RIGHT, 140.0, 7, 2, Color(0.03, 0.02, 0.06))
+		draw_string(move_font, move_pos, _combo_move, HORIZONTAL_ALIGNMENT_RIGHT, 140.0, 7, lead.accent.lightened(0.25))
 	if toast_label.visible:
 		var ribbon := _piece(UI_DIR + "toast_ribbon.png")
 		if ribbon:

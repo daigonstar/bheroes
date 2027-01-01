@@ -109,9 +109,9 @@ def dress(b, layout):
     b.box(50.4, 54.8, 0.84, 0.9, 1.5, 1.62, hexcol(CYAN), "neon")
     for x in (51.0, 53.4):
         b.box(x, x + 0.7, 0.86, 1.2, 0.0, 0.65, C["steel_dk"])
-    for piece, x in (("smoke_vent", 18.6), ("crates", 24.4), ("crates", 39.4), ("cabinets", 58.0)):
+    for piece, x in (("smoke_vent", 18.6), ("crates", 24.4), ("crates", 40.2), ("cabinets", 58.0)):
         place(b, piece, x, 0.0, 1.4, col=CARD)
-    for piece, x, z, col in (("blade_ramen", 5.0, 3.4, WARM), ("blade_bar", 16.6, 3.2, PINK), ("blade_books", 39.0, 4.2, GOLD)):
+    for piece, x, z, col in (("blade_ramen", 5.0, 3.4, WARM), ("blade_bar", 14.9, 3.3, PINK), ("blade_books", 40.25, 3.3, GOLD)):
         glow_card(b, piece, x, z, BACK - 0.3, col, 4.5, 0.9)
     # The crossing's towers, over the roofs.
     tower(b, 10.0, 24.0, 18.0, 0.0, 24.0, "tower_violet", crown=PINK)

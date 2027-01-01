@@ -14,21 +14,40 @@ func reached() -> Array[HubTalk]:
 
 
 ## The newest point with something not said yet, or null. Older news that was
-## missed is dropped: nobody repeats last month's.
+## missed is dropped: nobody repeats last month's. Personal talks (keep_news)
+## wait quietly for the player to chat rather than lighting the news diamond.
 func news(who: StringName) -> HubTalk:
 	var all := reached()
 	all.reverse()
 	for t in all:
+		if t.keep_news:
+			continue
 		if not t.first.is_empty() and not Party.has_mark(heard_mark(who, t)):
 			return t
 	return null
 
 
-## Remembers that this news, and anything older, has been said.
-func hear(who: StringName, news_said: HubTalk) -> void:
+## An unheard personal conversation waiting for the player to chat.
+func personal_news(who: StringName) -> HubTalk:
 	for t in reached():
-		if not t.first.is_empty():
+		if t.keep_news and not t.first.is_empty() and not Party.has_mark(heard_mark(who, t)):
+			return t
+	return null
+
+
+## Remembers that this news, and anything older, has been said.
+## Personal talks (keep_news) are only marked when actually heard themselves.
+func hear(who: StringName, news_said: HubTalk) -> void:
+	if news_said.keep_news:
+		Party.mark(heard_mark(who, news_said))
+		if news_said.gives_mark != &"":
+			Party.mark(news_said.gives_mark)
+		return
+	for t in reached():
+		if not t.keep_news and not t.first.is_empty():
 			Party.mark(heard_mark(who, t))
+			if t.gives_mark != &"":
+				Party.mark(t.gives_mark)
 		if t == news_said:
 			return
 

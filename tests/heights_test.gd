@@ -239,6 +239,9 @@ func _run() -> void:
 	for id: StringName in [&"stack_valve_1", &"stack_valve_2", &"stack_valve_3", &"stack_whistle"]:
 		switch(id).use()
 	giver("Mags").use()
+	check(not Party.quests_done.has(&"six_oclock") and not side.get_node("Quests/MagsHollow").awake, "Mags can't wake while the relay is up")
+	Party.cleared_missions.append(&"cinder_ward")
+	giver("Mags").use()
 	check(Party.quests_done.has(&"six_oclock") and Party.owned.has(&"stoker_gloves") and side.get_node("Quests/MagsHollow").awake, "three valves and the whistle wake Mags")
 	giver("WickQuest").use()
 	giver("WickQuest").use()

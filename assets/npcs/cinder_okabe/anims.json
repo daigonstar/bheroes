@@ -1,0 +1,68 @@
+{
+ "id": "cinder_okabe",
+ "source": "borrowed: hollow in other clothes (tools/make_painted_people.py), until cinder_okabe has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 80,
+ "cell_h": 88,
+ "anchor_x": 40,
+ "anchor_y": 84,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     42,
+     71,
+     19,
+     14
+    ],
+    [
+     42,
+     0,
+     42,
+     71,
+     19,
+     14
+    ],
+    [
+     84,
+     0,
+     42,
+     71,
+     19,
+     14
+    ],
+    [
+     126,
+     0,
+     42,
+     71,
+     19,
+     14
+    ],
+    [
+     168,
+     0,
+     42,
+     71,
+     19,
+     14
+    ],
+    [
+     210,
+     0,
+     42,
+     71,
+     19,
+     14
+    ]
+   ]
+  }
+ }
+}

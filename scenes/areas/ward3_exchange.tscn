@@ -146,7 +146,7 @@ lore_id = &"ward3_night_log"
 [node name="Tomoe" type="Node2D" parent="People"]
 position = Vector2(1010, 0)
 script = ExtResource("npc")
-sheet_id = &"ward3_kenji"
+sheet_id = &"ward3_tomoe"
 depth = 0.9
 flip = false
 

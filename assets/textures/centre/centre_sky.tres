@@ -1,11 +1,11 @@
-[gd_resource type="Sky" load_steps=3 format=3]
+[gd_resource type="Sky" format=3 uid="uid://caj7lsw5kra0d"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/centre/centre_sky.png" id="1_sky"]
+[ext_resource type="Texture2D" uid="uid://dmecug6v8vowh" path="res://assets/textures/centre/centre_sky.png" id="1_sky"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_centre"]
 panorama = ExtResource("1_sky")
 filter = false
 
 [resource]
-radiance_size = 2
 sky_material = SubResource("PanoramaSkyMaterial_centre")
+radiance_size = 2

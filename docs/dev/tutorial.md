@@ -68,3 +68,26 @@ To use lessons in another stage, add a node with `lesson_guide.gd` to it and put
 
 What has been learned is saved as marks: `lesson/dodge`, `lesson/guard` and so on. Starting a new
 game starts the tutorial again. The test is `tutorial_test` ([testing.md](testing.md)).
+
+## The bunker tutorial
+
+`scenes/hub/safehouse.tscn` has its own `Stage/Lessons` (`LessonGuide` with
+`show_all_controls = true`, so the HUD bar is left unfiltered). Its lessons teach
+every bunker system on your first walk through:
+
+| Lesson | Teaches | Clears when |
+|---|---|---|
+| `HubTalk` | `UP` to interact, amber diamonds (news/quests), cyan glints (lore) | Using any bunker station |
+| `HubLore` | Reading cyan lore glints (saved to Ward Lore) | Reading any lore entry |
+| `HubBoard` | Pinning contracts on the Courier Board and turning them in | Opening the board or turning in a contract |
+| `HubShop` | Subaru's tonics, Hot Noodle Specials and ward-unlocked gear | Opening Subaru's shop |
+| `HubMap` | City map (`UP` at the table or `M` anywhere) and crew selection | Opening the city map |
+| `HubCrew` | Pause menu (`Tab` / `RB`) to equip teammates once a partner joins | Opening the pause menu |
+| `HubJukebox` | Playing unlocked ward and boss music | Opening the jukebox |
+| `HubSave` | Manual saving at the terminal | Using the save terminal |
+| `HubRest` | Resting at the bunks to heal and refresh visitors | Resting at the bunks |
+| `HubSoak` | Soaking in the tub for a defence/speed buff that stacks with noodles | Soaking in the tub |
+
+Bunker lessons hide automatically whenever a `HubPanel`, `WorldMap`, `PauseMenu` or
+cutscene is open, and respect the **Tutorial hints** toggle. The test is
+`bunker_tutorial_test` ([testing.md](testing.md)).

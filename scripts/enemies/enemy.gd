@@ -15,7 +15,7 @@ signal aegis_broken(enemy: Node)
 enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, HURT, STAGGER, LAUNCHED, DOWN, DEAD }
 
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
-const PICKUP_SCENE := preload("res://scenes/items/item_pickup.tscn")
+const PICKUP_SCENE_PATH := "res://scenes/items/item_pickup.tscn"
 const GRAVITY := 1000.0
 ## A body that has been hit drops faster than one that jumps, so it's thrown and
 ## slammed instead of drifting. THROW speeds up the launch to match: it goes as
@@ -130,6 +130,12 @@ func _ready() -> void:
 	sprite.material = mat
 	sprite.self_modulate = tint
 	_play(&"idle")
+
+
+## Moves the enemy and updates its remembered home spot (used on returning visits).
+func relocate(pos: Vector2) -> void:
+	global_position = pos
+	_spawn = pos
 
 
 func _physics_process(delta: float) -> void:
@@ -578,13 +584,19 @@ func _die(hit: HitInfo) -> void:
 		_drop_salvage()
 
 
+func _make_pickup(id: StringName, at: Vector2) -> Node2D:
+	# Loaded lazily to avoid a compile-time cycle with ItemPickup -> CinderWard -> BossBody -> Enemy.
+	var pickup := (load(PICKUP_SCENE_PATH) as PackedScene).instantiate() as Node2D
+	pickup.set(&"item_id", id)
+	pickup.position = at
+	return pickup
+
+
 func _drop() -> void:
 	if drop_item == &"" or Party.owned.has(drop_item):
 		return
-	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
-	pickup.item_id = drop_item
-	pickup.position = position
-	pickup.add_to_group(ItemPickup.DROPPED)
+	var pickup := _make_pickup(drop_item, position)
+	pickup.add_to_group(&"dropped_item")
 	_place_drop.call_deferred(pickup, get_parent())
 	drop_item = &""
 
@@ -601,9 +613,7 @@ func _drop_supply() -> void:
 	for id in Party.consumables:
 		var cons: ConsumableData = Party.consumables[id]
 		if cons.drop_weight > 0.0 and randf() < cons.drop_weight * supply_drop_mult:
-			var pickup := PICKUP_SCENE.instantiate() as ItemPickup
-			pickup.item_id = id
-			pickup.position = position
+			var pickup := _make_pickup(id, position)
 			_place_drop.call_deferred(pickup, get_parent())
 			return
 
@@ -772,7 +782,5 @@ func _drop_salvage() -> void:
 	var id := salvage if salvage != &"" or aegis_max <= 0 else &"aegis_glass"
 	if id == &"" or randf() >= salvage_chance:
 		return
-	var pickup := PICKUP_SCENE.instantiate() as ItemPickup
-	pickup.item_id = id
-	pickup.position = position - Vector2(12.0 * facing, 0)
+	var pickup := _make_pickup(id, position - Vector2(12.0 * facing, 0))
 	_place_drop.call_deferred(pickup, get_parent())

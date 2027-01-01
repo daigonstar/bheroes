@@ -1,42 +1,109 @@
 {
-  "id": "metro_folk_1",
-  "source": "stand-in (tools/make_metro_people.py)",
-  "sheet": "sheet.png",
-  "cell_w": 56,
-  "cell_h": 84,
-  "anchor_x": 27,
-  "anchor_y": 81,
-  "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 8,
-      "fps": 7,
-      "loop": true
-    },
-    "talk": {
-      "row": 1,
-      "frames": 8,
-      "fps": 8,
-      "loop": true
-    },
-    "walk": {
-      "row": 2,
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "speed": 50
-    },
-    "look": {
-      "row": 3,
-      "frames": 8,
-      "fps": 5,
-      "loop": true
-    },
-    "phone": {
-      "row": 4,
-      "frames": 8,
-      "fps": 6,
-      "loop": true
-    }
+ "id": "metro_folk_1",
+ "source": "borrowed: ward3_sato in other clothes (tools/make_painted_people.py), until metro_folk_1 has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "scale": 0.98,
+ "cell_w": 80,
+ "cell_h": 96,
+ "anchor_x": 40,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 1.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     31,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     62,
+     0,
+     31,
+     68,
+     25,
+     24
+    ],
+    [
+     93,
+     0,
+     31,
+     68,
+     25,
+     24
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     68,
+     39,
+     68,
+     21,
+     24
+    ],
+    [
+     39,
+     68,
+     37,
+     68,
+     22,
+     24
+    ],
+    [
+     76,
+     68,
+     38,
+     68,
+     21,
+     24
+    ],
+    [
+     114,
+     68,
+     25,
+     67,
+     28,
+     25
+    ],
+    [
+     139,
+     68,
+     34,
+     67,
+     23,
+     25
+    ],
+    [
+     173,
+     68,
+     31,
+     68,
+     25,
+     24
+    ]
+   ]
   }
+ }
 }

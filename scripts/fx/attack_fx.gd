@@ -257,6 +257,124 @@ static func pulse(parent: Node, at: Vector2, color: Color, radius: float) -> voi
 		_ring(parent, at, color, radius * (0.55 + 0.22 * i), 0.28 + 0.06 * i)
 
 
+## A tinted silhouette ghost trailing behind a fast lunge or combo finisher.
+static func afterimage(parent: Node, source: AnimatedSprite2D, tint: Color, duration := 0.22) -> void:
+	if not enabled or parent == null or source == null or not parent.is_inside_tree() or source.sprite_frames == null:
+		return
+	var tex := source.sprite_frames.get_frame_texture(source.animation, source.frame)
+	if tex == null:
+		return
+	var ghost := Sprite2D.new()
+	ghost.texture = tex
+	ghost.centered = source.centered
+	ghost.offset = source.offset
+	ghost.flip_h = source.flip_h
+	ghost.flip_v = source.flip_v
+	ghost.modulate = Color(tint.lightened(0.2), 0.6)
+	ghost.material = _additive()
+	ghost.z_index = 18
+	ghost.add_to_group(&"afterimage")
+	parent.add_child(ghost)
+	ghost.global_transform = source.global_transform
+	var tw := ghost.create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(ghost, "modulate:a", 0.0, duration).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(ghost.queue_free)
+
+
+## Signature visual effect for character-specific combo branches and finishers.
+static func combo_finisher(parent: Node, style: StringName, rect: Rect2, origin: Vector2, facing: int, color: Color) -> void:
+	if not enabled or parent == null or not parent.is_inside_tree():
+		return
+	var centre := rect.get_center()
+	match style:
+		&"flame_vortex":
+			flash_light(parent, centre, color.lightened(0.15), 2.4, 96.0, 0.3)
+			_slash_arc(parent, centre, color, maxf(rect.size.x, rect.size.y) * 0.62, facing, -0.85, 0.22)
+			_ring(parent, origin + Vector2(0, -10), color, 34.0, 0.22)
+			var pillar := _particles(parent, origin + Vector2(facing * 12, -12), 20, 0.38)
+			pillar.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+			pillar.emission_rect_extents = Vector2(18, 12)
+			pillar.direction = Vector2(facing * 0.2, -1)
+			pillar.spread = 28.0
+			pillar.gravity = Vector2(0, -120)
+			pillar.initial_velocity_min = 120.0
+			pillar.initial_velocity_max = 260.0
+			pillar.scale_amount_min = 2.5
+			pillar.scale_amount_max = 4.5
+			pillar.color_ramp = _fade(color)
+			pillar.emitting = true
+		&"forge_slam":
+			flash_light(parent, centre, color.lightened(0.25), 2.8, 112.0, 0.32)
+			_slash_arc(parent, centre, color, rect.size.x * 0.7, facing, 0.35, 0.24)
+			_ring(parent, origin + Vector2(facing * 26, -8), color, 44.0, 0.24)
+			_ring(parent, origin + Vector2(facing * 26, -8), color.lightened(0.4), 26.0, 0.16)
+			var embers := _particles(parent, origin + Vector2(facing * 24, -8), 22, 0.45)
+			embers.direction = Vector2(facing * 0.5, -1)
+			embers.spread = 65.0
+			embers.gravity = Vector2(0, 380)
+			embers.initial_velocity_min = 120.0
+			embers.initial_velocity_max = 280.0
+			embers.scale_amount_min = 2.0
+			embers.scale_amount_max = 4.0
+			embers.color_ramp = _fade(color)
+			embers.emitting = true
+		&"petal_cyclone":
+			flash_light(parent, centre, color.lightened(0.3), 2.1, 92.0, 0.26)
+			_slash_arc(parent, centre, color, maxf(rect.size.x, rect.size.y) * 0.65, facing, -0.35, 0.2)
+			_slash_arc(parent, centre + Vector2(facing * 6, -6), color.lightened(0.4), maxf(rect.size.x, rect.size.y) * 0.5, facing, 0.45, 0.18)
+			var petals := _particles(parent, centre, 18, 0.55)
+			petals.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+			petals.emission_rect_extents = rect.size * 0.45
+			petals.direction = Vector2(facing, -0.5)
+			petals.spread = 80.0
+			petals.gravity = Vector2(0, 60)
+			petals.initial_velocity_min = 60.0
+			petals.initial_velocity_max = 180.0
+			petals.angular_velocity_min = -180.0
+			petals.angular_velocity_max = 180.0
+			petals.scale_amount_min = 2.0
+			petals.scale_amount_max = 3.5
+			petals.color_ramp = _fade(color.lightened(0.2))
+			petals.emitting = true
+		&"shadow_echo":
+			flash_light(parent, centre, color, 2.2, 88.0, 0.24)
+			smoke(parent, origin + Vector2(-facing * 8, -28), 10)
+			_slash_arc(parent, centre, color, maxf(rect.size.x, rect.size.y) * 0.68, facing, -0.65, 0.2)
+			_slash_arc(parent, centre, color.lightened(0.35), maxf(rect.size.x, rect.size.y) * 0.62, facing, 0.65, 0.22)
+		&"arc_discharge":
+			flash_light(parent, centre, color.lightened(0.3), 2.5, 108.0, 0.28)
+			_lightning_arc(parent, origin + Vector2(0, -34), centre + Vector2(facing * rect.size.x * 0.45, -rect.size.y * 0.25), color, 0.22)
+			_lightning_arc(parent, origin + Vector2(0, -34), centre + Vector2(facing * rect.size.x * 0.35, rect.size.y * 0.25), color.lightened(0.35), 0.18)
+			_ring(parent, centre, color, maxf(rect.size.x, rect.size.y) * 0.48, 0.22)
+
+
+static func _slash_arc(parent: Node, at: Vector2, color: Color, radius: float, facing: int, tilt: float, duration: float) -> void:
+	var arc := _SlashArc.new()
+	arc.position = at
+	arc.color = color
+	arc.radius = maxf(radius, 22.0)
+	arc.facing = facing
+	arc.tilt = tilt
+	arc.duration = duration
+	arc.z_index = 22
+	arc.material = _additive()
+	arc.add_to_group(&"combo_fx")
+	parent.add_child(arc)
+
+
+static func _lightning_arc(parent: Node, from_pt: Vector2, to_pt: Vector2, color: Color, duration: float) -> void:
+	var bolt := _LightningArc.new()
+	bolt.from_pt = from_pt
+	bolt.to_pt = to_pt
+	bolt.color = color
+	bolt.duration = duration
+	bolt.z_index = 22
+	bolt.material = _additive()
+	bolt.add_to_group(&"combo_fx")
+	parent.add_child(bolt)
+
+
 ## The white-hot star where a blow lands. It stands still through the hit-stop, so
 ## it's what the eye catches while everything is frozen.
 static func _burst(parent: Node, at: Vector2, color: Color, size: float, facing: int) -> void:
@@ -345,3 +463,69 @@ class _Ring extends Node2D:
 	func _draw() -> void:
 		var k := _t / duration
 		draw_arc(Vector2.ZERO, radius * (0.3 + k), 0.0, TAU, 16, Color(color, 1.0 - k), 2.0 * (1.0 - k) + 0.5)
+
+
+## Sweeping glowing blade crescent drawn across a finisher's hitbox.
+class _SlashArc extends Node2D:
+	var color := Color.WHITE
+	var radius := 36.0
+	var facing := 1
+	var tilt := 0.0
+	var duration := 0.2
+	var _t := 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= duration:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := _t / duration
+		var fade := 1.0 - k
+		var r := radius * (0.75 + 0.35 * k)
+		var base := (0.0 if facing > 0 else PI) + tilt * facing
+		var span := 1.15
+		draw_arc(Vector2.ZERO, r, base - span, base + span, 14, Color(color, 0.85 * fade), 5.5 * fade + 1.0)
+		draw_arc(Vector2.ZERO, r * 0.92, base - span * 0.85, base + span * 0.85, 12, Color(1, 1, 1, 0.9 * fade), 2.2 * fade + 0.5)
+
+
+## Jagged procedural lightning bolt crackling between two points (Volt).
+class _LightningArc extends Node2D:
+	var from_pt := Vector2.ZERO
+	var to_pt := Vector2.RIGHT * 40.0
+	var color := Color.CYAN
+	var duration := 0.2
+	var _t := 0.0
+	var _pts: PackedVector2Array = PackedVector2Array()
+
+	func _ready() -> void:
+		_rebuild()
+
+	func _rebuild() -> void:
+		_pts.clear()
+		var steps := 6
+		var dir := to_pt - from_pt
+		var perp := dir.normalized().orthogonal()
+		_pts.append(from_pt)
+		for i in range(1, steps):
+			var frac := float(i) / float(steps)
+			_pts.append(from_pt.lerp(to_pt, frac) + perp * randf_range(-10.0, 10.0))
+		_pts.append(to_pt)
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= duration:
+			queue_free()
+			return
+		if int(_t * 60.0) % 3 == 0:
+			_rebuild()
+		queue_redraw()
+
+	func _draw() -> void:
+		if _pts.size() < 2:
+			return
+		var fade := 1.0 - _t / duration
+		draw_polyline(_pts, Color(color, 0.85 * fade), 3.2 * fade + 0.8)
+		draw_polyline(_pts, Color(1, 1, 1, 0.95 * fade), 1.4 * fade + 0.4)

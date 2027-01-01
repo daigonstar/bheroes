@@ -36,6 +36,8 @@ const COMM := Color(0.42, 0.92, 1.0)
 ## Banter never waits longer than this for a fight to end.
 const PATIENCE := 25.0
 const LOG_LENGTH := 120
+## Lines have to fit whichever name the player gives Volt.
+const LONGEST_NAME := "Hikari"
 const COLORS := {
 	"RENJI": Color(1.0, 0.62, 0.3), "SAKURA": Color(1.0, 0.66, 0.85), "KURO": Color(0.72, 0.6, 1.0),
 	"VOLT": Color(0.4, 0.95, 1.0), "CAPTAIN": Color(1.0, 0.4, 0.36), "IGNIS": Color(1.0, 0.46, 0.26), "TAKEDA": Color(0.95, 0.88, 0.7),
@@ -58,12 +60,20 @@ const COLORS := {
 const SHEETS := {
 	"RENJI": "heroes/renji", "SAKURA": "heroes/sakura", "KURO": "heroes/kuro", "VOLT": "heroes/volt", "IGNIS": "heroes/ignis",
 	"ASTRELLA": "heroes/astrella", "LANTERN": "npcs/lantern", "TAKEDA": "npcs/takeda", "SUBARU": "npcs/subaru",
-	"CHRONO": "enemies/chrono", "MRS. OYAMA": "npcs/metro_marn", "TOMOE": "npcs/ward3_kenji", "MRS. HANE": "npcs/ward3_sato",
+	"CHRONO": "enemies/chrono", "MRS. OYAMA": "npcs/ward3_oyama", "TOMOE": "npcs/ward3_tomoe", "MRS. HANE": "npcs/ward3_sato",
 	"VOLUNTEER": "npcs/ward3_volunteer", "NEIGHBOUR": "npcs/ward3_taro",
 	"SHOPPER": "npcs/centre_crowd_01", "OFFICE WORKER": "npcs/centre_crowd_02",
 	"NAO": "npcs/gate_nao", "SHEPHERD": "enemies/loader_mech", "TAM": "npcs/tam", "LIO": "npcs/lio", "TAILOR": "enemies/tailor", "SUZU": "npcs/suzu", "EDDA": "npcs/edda", "TEN": "enemies/ten", "NINE": "heroes/volt", "CHIYO": "npcs/centre_chiyo", "LITTLE SAKURA": "npcs/centre_sakura_child",
 	"TROOPER": "enemies/trooper", "SERGEANT": "enemies/escort_sergeant", "CAPTAIN": "enemies/relay_captain", "SAMURAI": "enemies/red_samurai",
 	"SHIRANE": "enemies/clinic_director", "CANTOR": "enemies/arch_cantor", "CHOIR": "enemies/choir_chanter",
+	"HANA": "npcs/cinder_hana", "MISS IMAI": "npcs/cinder_imai", "MR. OKABE": "npcs/cinder_okabe", "MAGS": "npcs/cinder_mags", "WICK": "npcs/cinder_wick", "MR. LUND": "npcs/cinder_lund",
+	"NADIA": "npcs/cinder_nadia", "INES": "npcs/ward7_ines", "DOV": "npcs/ward7_dov", "MINA": "npcs/ward7_mina", "JIRO": "npcs/ward7_jiro", "SATO": "npcs/ward7_sato",
+	"KID": "npcs/ward7_kid", "OTTA": "npcs/metro_otta", "REMY": "npcs/metro_remy", "IVES": "npcs/metro_ives", "PELL": "npcs/metro_pell", "MARN": "npcs/metro_marn",
+	"DAVI": "npcs/metro_davi", "BRAM": "npcs/dock19_bram", "MAREK": "npcs/dock19_marek", "TOVE": "npcs/dock19_tove", "NELL": "npcs/dock19_nell", "INGA": "npcs/dock19_inga",
+	"SEFA": "npcs/dock19_sefa", "ILSE": "npcs/dock19_ilse", "AGDA": "npcs/dock19_agda", "RUY": "npcs/dock19_ruy", "AMA": "npcs/ward3_folk_2", "KIT": "npcs/centre_kit",
+	"REI": "npcs/centre_rei", "MIKI": "npcs/centre_miki", "JUNO": "npcs/centre_juno", "MR. ARISUGAWA": "npcs/centre_arisugawa", "HARUTO": "npcs/centre_haruto", "NOZOMI": "npcs/centre_nozomi",
+	"GRAN": "npcs/centre_nozomi_gran", "JOSS": "npcs/centre_joss", "PATIENT": "npcs/centre_joss", "BROKER": "npcs/centre_broker", "STALL": "npcs/centre_bun_seller", "FLOWER SELLER": "npcs/centre_florist",
+	"COMMUTER": "npcs/centre_crowd_02", "GUARD": "npcs/centre_guard", "RECEPTIONIST": "npcs/centre_receptionist", "COLLECTOR": "npcs/centre_crowd_09", "GUEST": "npcs/centre_guest", "WAITER": "npcs/centre_waiter",
 }
 const PORTRAIT_DIR := "res://assets/ui/portraits_talk/"
 
@@ -177,6 +187,8 @@ static func speaker_of(line: String) -> String:
 ## Drops whatever is showing or waiting (a fight started over). With keep_chat,
 ## banter that hasn't been said yet still comes afterwards.
 static func hush(tree: SceneTree, keep_chat := false) -> void:
+	if tree == null:  # asked while the stage was closing
+		return
 	var box := tree.get_first_node_in_group(GROUP) as StoryCaption
 	if box:
 		var kept: Array[Dictionary] = []
@@ -191,6 +203,8 @@ static func hush(tree: SceneTree, keep_chat := false) -> void:
 
 ## Cutscenes hold banter back until they are over.
 static func hold_chat(tree: SceneTree, on: bool) -> void:
+	if tree == null:  # asked while the stage was closing
+		return
 	var box := tree.get_first_node_in_group(GROUP) as StoryCaption
 	if box:
 		box._held = on
@@ -265,7 +279,7 @@ func _start(item: Dictionary) -> void:
 	var head := line.get_slice(":", 0) if ":" in line else ""
 	_comm = head.contains("(COMM)")
 	_speaker = speaker_of(line)
-	_text = line.substr(line.find(":") + 1).strip_edges()
+	_text = Party.with_names(line.substr(line.find(":") + 1).strip_edges())
 	_polite = item.polite
 	_age = 0.0
 	_left = _shown_for()
@@ -289,13 +303,18 @@ func _line() -> String:
 	return "%s%s: %s" % [_speaker, " (COMM)" if _comm else "", _text]
 
 
+## The name over the box. _speaker stays VOLT for her picture and colour.
+static func name_of(who: String) -> String:
+	return Party.with_names(who)
+
+
 static func color_of(who: String) -> Color:
 	return COLORS.get(who, Color(0.85, 0.85, 0.95))
 
 
 ## Does a line fit the box? Used by the tests.
 static func fits(line: String) -> bool:
-	var text := line.substr(line.find(":") + 1).strip_edges()
+	var text := line.substr(line.find(":") + 1).strip_edges().replace("Volt", LONGEST_NAME)
 	return FONT.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, TEXT_SIZE).y <= FONT.get_height(TEXT_SIZE) * 2.2
 
 
@@ -329,11 +348,11 @@ func _draw() -> void:
 		draw_circle(mid + Vector2(0, -4), 7.0, shade)
 		draw_rect(Rect2(mid.x - 12, mid.y + 7, 24, face_at.end.y - mid.y - 7), shade)
 	if art:
-		var tag_w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12
+		var tag_w := NAME_FONT.get_string_size(name_of(_speaker), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12
 		UiKit.fill(self, "ui_dialogue", "name_plate_enemy" if _is_enemy(_speaker) else "name_plate", Rect2(x - 5, box.position.y + 3, tag_w, 17), Color(1, 1, 1, 0.9 * a))
-	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), _speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
+	draw_string(NAME_FONT, Vector2(x, box.position.y + 17), name_of(_speaker), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(col, a))
 	if _comm:
-		var w := NAME_FONT.get_string_size(_speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		var w := NAME_FONT.get_string_size(name_of(_speaker), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		draw_string(get_theme_default_font(), Vector2(x + w + 8, box.position.y + 15), "ON COMM", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(COMM, 0.8 * a))
 	draw_multiline_string(FONT, Vector2(x, box.position.y + 34), _text, HORIZONTAL_ALIGNMENT_LEFT,
 		TEXT_W, TEXT_SIZE, 2, Color(0.97, 0.95, 1.0, a))
@@ -386,6 +405,9 @@ static func _find_face(who: String) -> Texture2D:
 	var whole := sheet.frames.get_frame_texture(anim, 0) as AtlasTexture
 	var img := whole.atlas.get_image().get_region(Rect2i(whole.region.position * sheet.density, whole.region.size * sheet.density))
 	var used := img.get_used_rect()
+	# Tove's lighting pole stands taller than Tove: start where somebody begins.
+	while used.size.y > 40 and img.get_region(Rect2i(used.position, Vector2i(used.size.x, 12))).get_used_rect().size.x < 14:
+		used = Rect2i(used.position + Vector2i(0, 12), used.size - Vector2i(0, 12))
 	var side := int(used.size.y * 0.36)
 	var head := img.get_region(Rect2i(used.position, Vector2i(used.size.x, side))).get_used_rect()
 	# Weapons stick out: the head is where the most is drawn.

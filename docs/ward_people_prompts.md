@@ -223,7 +223,7 @@ ART STYLE: match the drawing style of the attached Renji and Volt reference shee
 
 THE FOUR CHARACTERS, left to right, each one filling a quarter of the width:
 1. MARN: a worn-out person around forty, dark hair in a loose bun going grey at the front, a long rust-red coat, a folded blanket held to the chest. Expression: crying with relief.
-2. DAVI: Marn's partner, around forty, waking from a long trance, gentle hollow face, short brown hair flat on one side, a plain undyed Choir robe with Marn's rust-red scarf round the neck, bare feet. Expression: surprised by the next word.
+2. DAVI: Marn's brother, around forty, waking from a long trance, gentle hollow face, short brown hair flat on one side, a plain undyed Choir robe with Marn's rust-red scarf round the neck, bare feet. Expression: surprised by the next word.
 3. CHOIR: a Glass Choir chanter: tall hood, a wide pale collar with a small grille at the throat, very long sleeves that hide the hands, near-black violet robe wet to the knee; the side of the face on the viewer's right is smooth mirrored chrome, the other half an ordinary tired human face; violet light behind the throat grille. Expression: singing, throat grille glowing.
 4. SAMURAI: a Red Circuit samurai: lean and fast, charcoal armour plates laced with dull red cord over a black undersuit, a smooth faceplate with one thin red visor line, a short tattered waist cloth, a katana with a red edge. Expression: visor flaring red.
 
@@ -526,7 +526,7 @@ EXACT LAYOUT: 8 portraits, 4 along the top and 4 along the bottom, showing FOUR 
 
 PEOPLE, left to right, the same order along the top and along the bottom:
 1. Marn: a worn-out person around forty, dark hair in a loose bun going grey at the front, a long rust-red coat, a folded blanket held to the chest. Expression for the bottom: crying with relief.
-2. Davi: Marn's partner, around forty, waking from a long trance, gentle hollow face, short brown hair flat on one side, a plain undyed Choir robe with Marn's rust-red scarf round the neck, bare feet. Expression for the bottom: surprised by the next word.
+2. Davi: Marn's brother, around forty, waking from a long trance, gentle hollow face, short brown hair flat on one side, a plain undyed Choir robe with Marn's rust-red scarf round the neck, bare feet. Expression for the bottom: surprised by the next word.
 3. Choir: a Glass Choir chanter: tall hood, a wide pale collar with a small grille at the throat, very long sleeves that hide the hands, near-black violet robe wet to the knee; the side of the face on the viewer's right is smooth mirrored chrome, the other half an ordinary tired human face; violet light behind the throat grille. Expression for the bottom: singing, throat grille glowing.
 4. Samurai: a Red Circuit samurai: lean and fast, charcoal armour plates laced with dull red cord over a black undersuit, a smooth faceplate with one thin red visor line, a short tattered waist cloth, a katana with a red edge. Expression for the bottom: visor flaring red.
 TOP: each of the four, calm.

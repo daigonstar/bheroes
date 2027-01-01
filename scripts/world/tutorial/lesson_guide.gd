@@ -39,6 +39,8 @@ const CONTROLS := {
 
 ## Everything on the row at the bottom shows once the hero is this far along.
 @export var ends_at := 3200.0
+## Keep the HUD control row unfiltered (used in the bunker hub).
+@export var show_all_controls := false
 
 ## The lesson showing now.
 var current: Lesson
@@ -59,6 +61,8 @@ var _pictures := {}
 
 
 func _ready() -> void:
+	# Run even when paused so prompts clear immediately when a panel or menu opens.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group(GROUP)
 	for child in get_children():
 		if child is Lesson:
@@ -104,14 +108,14 @@ func active() -> bool:
 
 ## Whether the row at the bottom of the screen shows this control yet.
 func shows_control(control: String) -> bool:
-	if not active() or not CONTROLS.has(control) or learned("done"):
+	if show_all_controls or not active() or not CONTROLS.has(control) or learned("done"):
 		return true
 	return CONTROLS[control].any(func(what: String) -> bool: return learned(what) or _met.has(what))
 
 
 func _physics_process(delta: float) -> void:
 	hero = get_tree().get_first_node_in_group(&"hero") as HeroController
-	if hero == null or not active():
+	if hero == null or not active() or get_tree().paused:
 		current = null
 		return
 	_connect_hero()
@@ -126,6 +130,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if get_tree().paused:
+		current = null
+		_alpha = move_toward(_alpha, 0.0, delta * 6.0)
+		_front.queue_redraw()
+		return
 	if _slow_left > 0.0:
 		_slow_left -= delta / maxf(Engine.time_scale, 0.01)
 		if current == null or not current.slow_down or _slow_left <= 0.0:
@@ -204,7 +213,7 @@ func _watch(_delta: float) -> void:
 		learn("drop")
 	if hero.input.just_pressed(&"map") or Input.is_action_just_pressed(&"map"):
 		learn("map")
-	if at.x > ends_at and absf(at.y - global_position.y) < 500.0:
+	if ends_at > 0.0 and at.x > ends_at and absf(at.y - global_position.y) < 500.0:
 		learn("done")
 
 
@@ -221,6 +230,8 @@ func _wears_found_gear() -> bool:
 
 func _pick() -> Lesson:
 	if StoryScene.showing or hero.state in [HeroController.State.DEAD, HeroController.State.KNOCKDOWN]:
+		return null
+	if owner is SafehouseHub and not (owner as SafehouseHub).is_free():
 		return null
 	for lesson in _lessons:
 		if lesson.reaches(hero.global_position) and not learned(lesson.teaches) and _useful(lesson):
@@ -254,7 +265,25 @@ func _useful(lesson: Lesson) -> bool:
 			return hero.ember >= HeroController.EMBER_MAX and StoryCaption.fighting(get_tree())
 		Lesson.When.NEW_GEAR:
 			return Party.fresh_for(hero.hero.id) != null and not StoryCaption.fighting(get_tree())
+		Lesson.When.UNREAD_LORE:
+			return _near_unread_lore()
+		Lesson.When.HAS_PARTNER:
+			return Party.unlocked.size() > 1
 	return true
+
+
+## Standing close to an unread lore station in the bunker.
+func _near_unread_lore() -> bool:
+	var stations := owner.get_node_or_null(^"Stations") if owner else null
+	if stations == null:
+		return false
+	for child in stations.get_children():
+		if child is HubStation:
+			var s := child as HubStation
+			if s.usable() and s.unread() and absf(s.global_position.x - hero.global_position.x) <= 56.0 \
+					and absf(s.global_position.y - hero.global_position.y) <= 60.0:
+				return true
+	return false
 
 
 ## A bolt that gets here in under half a second.
@@ -269,7 +298,7 @@ func _shot_coming() -> bool:
 # ------------------------------------------------------------------ the prompt
 
 func _draw_prompt() -> void:
-	if _alpha <= 0.0 or _shown == null or hero == null or StoryScene.showing:
+	if _alpha <= 0.0 or _shown == null or hero == null or StoryScene.showing or get_tree().paused:
 		return
 	var parts: Array = []  # [texture, letter, width]
 	var wide := 0.0

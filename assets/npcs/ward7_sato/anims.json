@@ -1,0 +1,52 @@
+{
+ "id": "ward7_sato",
+ "source": "borrowed: centre_crowd_06 in other clothes (tools/make_painted_people.py), until ward7_sato has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 120,
+ "cell_h": 96,
+ "anchor_x": 60,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 0.5,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     23,
+     65,
+     49,
+     28
+    ],
+    [
+     23,
+     0,
+     30,
+     64,
+     47,
+     29
+    ]
+   ]
+  },
+  "look": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     65,
+     31,
+     66,
+     47,
+     27
+    ]
+   ]
+  }
+ }
+}

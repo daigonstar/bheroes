@@ -90,7 +90,7 @@ script = ExtResource("area")
 title = "RECOVERY"
 subtitle = "Please do not wake them"
 size = Vector2(2140, 360)
-ambient = Color(0.8, 0.86, 0.98, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_clinic"
 
@@ -155,7 +155,7 @@ prompt = "FEED VALVE"
 style = "valve"
 
 [node name="Valve2" type="Area2D" parent="Stage/Quests"]
-position = Vector2(940, 0)
+position = Vector2(810, 0)
 script = ExtResource("switch")
 mark_id = &"centre_valve_2"
 lines = PackedStringArray("RENJI: Two. Light over his bed just changed.")

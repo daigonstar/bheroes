@@ -6,7 +6,12 @@ extends Node2D
 
 signal struck(bell: ChoirBell)
 
+const SHEET := "res://assets/textures/metro/choir_bell.png"
+const FRAMES := 3
+const DENSITY := 3.0
 const SIPHON := Color(0.74, 0.5, 1.0)
+
+static var _sheet: Texture2D
 
 ## Ringing with the chant: a hit counts now.
 var ringing := false:
@@ -21,6 +26,7 @@ var _shake := 0.0
 
 func _ready() -> void:
 	z_index = 1
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var box := Hurtbox.new()
 	box.collision_layer = Combat.LAYER_ENEMY_HURTBOX
 	box.collision_mask = 0
@@ -64,29 +70,24 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var steel := Color(0.3, 0.3, 0.4)
-	var dark := Color(0.09, 0.08, 0.14)
-	for x in [-22, 18]:
-		draw_rect(Rect2(x, -78, 5, 78), dark)
-		draw_rect(Rect2(x + 1, -78, 2, 78), steel)
-	draw_rect(Rect2(-24, -82, 48, 6), dark)
-	draw_rect(Rect2(-23, -81, 46, 2), steel)
-	if broken:
-		for p: Vector2 in [Vector2(-12, -3), Vector2(-3, -5), Vector2(7, -3)]:
-			draw_colored_polygon(PackedVector2Array([p, p + Vector2(6, 3), p + Vector2(1, 4)]), Color(0.7, 0.66, 0.9))
-		return
-	var sway := sin(_t * 26.0) * 5.0 * _shake
-	var glass := Color(0.62, 0.6, 0.86, 0.75)
+	if _sheet == null:
+		_sheet = load(SHEET)
 	if ringing:
 		var beat := 0.5 + 0.5 * sin(_t * 11.0)
-		glass = Color(0.86, 0.66, 1.0, 0.95)
 		for k in 2:
-			draw_arc(Vector2(0, -44), 30.0 + 8.0 * beat + k * 9.0, 0.0, TAU, 30, Color(SIPHON, 0.7 - k * 0.3), 2.0)
+			draw_arc(Vector2(0, -48), 30.0 + 8.0 * beat + k * 9.0, 0.0, TAU, 30, Color(SIPHON, 0.7 - k * 0.3), 2.0)
 		# An arrow over it, so the eye finds it from across the hall.
-		var y := -100.0 - 4.0 * beat
+		var y := -104.0 - 4.0 * beat
 		draw_colored_polygon(PackedVector2Array([Vector2(-7, y - 9), Vector2(7, y - 9), Vector2(0, y)]), Color(1, 0.95, 1.0))
-	draw_line(Vector2(0, -78), Vector2(sway * 0.4, -66), steel, 2.0)
-	draw_colored_polygon(PackedVector2Array([Vector2(-6 + sway * 0.5, -66), Vector2(6 + sway * 0.5, -66),
-		Vector2(11 + sway, -36), Vector2(15 + sway, -24), Vector2(-15 + sway, -24), Vector2(-11 + sway, -36)]), glass)
-	draw_line(Vector2(-4 + sway * 0.6, -62), Vector2(-9 + sway, -32), Color(1, 1, 1, 0.8), 1.0)
-	draw_rect(Rect2(-15 + sway, -25, 30, 2), Color(1, 1, 1, 0.55))
+	if _sheet:
+		var fw := _sheet.get_width() / float(FRAMES)
+		var fh := float(_sheet.get_height())
+		var frame := 2 if broken else (1 if ringing else 0)
+		var sway := sin(_t * 28.0) * 3.0 * _shake if not broken else 0.0
+		var gw := fw / DENSITY
+		var gh := fh / DENSITY
+		draw_texture_rect_region(
+			_sheet,
+			Rect2(-gw * 0.5 + sway, -gh + 1.0, gw, gh),
+			Rect2(frame * fw, 0.0, fw, fh)
+		)

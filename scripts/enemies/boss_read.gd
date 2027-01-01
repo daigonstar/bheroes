@@ -19,12 +19,12 @@ const JUMPING := &"jumping"
 const ROLLING := &"rolling"
 
 ## A pause this long (seconds) between hits ends a flurry.
-const BREATH := 0.7
+const BREATH := 0.55
 ## Closer than this (px) counts as fighting the boss.
 const NEAR := 120.0
 ## A hit while the boss recovers from its own move counts this much: that's when
 ## the player is meant to hit.
-const FAIR := 0.5
+const FAIR := 0.35
 const GUARD_TIME := 1.3
 const TIMES := 3.0
 ## How much of a jump or a roll is forgotten each second.
@@ -32,11 +32,11 @@ const FORGETS := 0.3
 
 ## Every time the player falls for it again it takes this many fewer hits, down to
 ## LEAST, until they parry the answer or get behind it.
-const SHORTER := 0.75
-const LEAST := 1.5
+const SHORTER := 0.5
+const LEAST := 3.0
 
 ## Hits in a row it puts up with.
-var patience := 4.0
+var patience := 5.5
 ## How often in a row the player has fallen for it.
 var fooled := 0
 

@@ -7,6 +7,11 @@ extends Node2D
 const FLASH_SHADER := preload("res://shaders/hit_flash.gdshader")
 
 var sprite := AnimatedSprite2D.new()
+## Who this is: the anims.json it was made from.
+var sheet := ""
+## Goes home as soon as this has happened: for a scene that puts everybody on
+## stage itself, or there would be two of them.
+var until: StringName = &""
 var facing := 1:
 	set(v):
 		facing = v
@@ -15,10 +20,11 @@ var _fall_to := INF
 var _speed := 0.0
 
 
-## sheet: an anims.json. The actor falls from 220 px above `at` and lands there.
-static func drop_in(parent: Node, sheet: String, at: Vector2, p_facing := 1, rim := Color.WHITE) -> CrewCameo:
+## p_sheet: an anims.json. The actor falls from 220 px above `at` and lands there.
+static func drop_in(parent: Node, p_sheet: String, at: Vector2, p_facing := 1, rim := Color.WHITE) -> CrewCameo:
 	var c := CrewCameo.new()
-	var loaded := SpriteSheet.load_sheet(sheet)
+	c.sheet = p_sheet
+	var loaded := SpriteSheet.load_sheet(p_sheet)
 	if loaded:
 		loaded.apply_to(c.sprite)
 	# A coloured edge light, so dark clothes stand out from a dark roof.
@@ -43,6 +49,11 @@ func play(anim: StringName) -> void:
 
 func has_landed() -> bool:
 	return position.y >= _fall_to
+
+
+func _process(_delta: float) -> void:
+	if until != &"" and Party.has_mark(until):
+		queue_free()
 
 
 func _physics_process(delta: float) -> void:

@@ -17,6 +17,10 @@ static var forced := -1
 ## How often they're there after that: 0.35 is about one visit in three.
 @export_range(0.0, 1.0) var chance := 0.35
 @export var talks: HubTalks
+## A running joke: one new one each visit, in the order written, the next time you
+## talk after the visit's own talk. Tick Keep News on every one. It's left out on
+## visits whose talk is Quiet.
+@export var running_joke: HubTalks
 @export_group("The visitor")
 @export var guest: NodePath
 @export var guest_station: NodePath
@@ -39,12 +43,16 @@ func decide() -> void:
 	if not on:
 		return
 	var who := get_node(friend) as HubNpc
-	_friend_was = {"at": who.position.x, "depth": who.depth, "lift": who.lift, "flip": who.flip, "strolls": who.strolls}
-	_sit({"at": seat.x, "depth": seat.y, "lift": seat.z, "flip": seat_flip, "strolls": 0.0})
+	_friend_was = {"at": who.position.x, "y": who.position.y, "depth": who.depth, "lift": who.lift, "flip": who.flip, "strolls": who.strolls, "stroll_y": who.stroll_y}
+	_sit({"at": seat.x, "y": 0.0, "depth": seat.y, "lift": seat.z, "flip": seat_flip, "strolls": 0.0, "stroll_y": 0.0})
 	var now := HubTalks.new()
 	var topic := _topic()
 	if topic:
 		now.talks = [topic]
+	if running_joke and not (topic and topic.quiet):
+		var joke := running_joke.personal_news(get_node(guest_station).name)
+		if joke:
+			now.talks.push_front(joke)
 	(get_node(guest_station) as HubStation).talks = now
 
 
@@ -64,6 +72,7 @@ func _topic() -> HubTalk:
 		# What has just happened comes up first; otherwise in the order written.
 		var latest: StringName = fresh.back().after
 		return fresh.filter(func(t: HubTalk) -> bool: return t.after == latest).front()
+	known = known.filter(func(t: HubTalk) -> bool: return not t.quiet)
 	return known.pick_random() if not known.is_empty() else null
 
 
@@ -90,5 +99,7 @@ func _sit(how: Dictionary) -> void:
 	who.lift = how["lift"]
 	who.flip = how["flip"]
 	who.strolls = how["strolls"]
-	who.place(how["at"])
-	(get_node(friend_station) as Node2D).position.x = how["at"]
+	who.stroll_y = how.get("stroll_y", 0.0)
+	var ny: float = how.get("y", who.position.y)
+	who.place(how["at"], ny)
+	(get_node(friend_station) as Node2D).position = Vector2(how["at"], ny)
