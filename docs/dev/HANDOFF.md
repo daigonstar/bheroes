@@ -65,10 +65,9 @@ first, townspeople last.
 | Syndicate burner and cargo loader | [Dock 19](../dock19_art_prompts.md) |
 | Sakura in the bunker, still in her old pink look. The prompt needs updating to her new reference first | [bunker](../hub_sprite_prompts.md), 5 |
 | Renji, Kuro and Volt in the bunker | [bunker](../hub_sprite_prompts.md), 6, 10 and 11 |
-| Dr. Shirane's and Edda's reference sheets | [characters](../character_sheet_prompts.md), [hero missions](../hero_missions_art_prompts.md), 7 |
-| 13 sheets of dialogue faces. Renji, Sakura, Volt, Kuro and Ignis are done | [portraits](../portrait_prompts.md) |
-| Icons for 15 newer items | [hero missions](../hero_missions_art_prompts.md), 26 |
-| Edda, Nao, Teo, Lio, the blank unit, Takeda, and the people of the wards | the ward and mission files above |
+| Dr. Shirane's reference sheet | [characters](../character_sheet_prompts.md) |
+| Dialogue faces for Voss, Arch-Cantor, Dr. Shirane, Vex and Seraphine | [portraits](../portrait_prompts.md) |
+| The people of the wards | the ward and mission files above |
 
 To list every sprite that is still a stand-in, run this from the project folder:
 
