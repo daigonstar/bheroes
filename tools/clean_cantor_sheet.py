@@ -16,11 +16,9 @@ On sheet 1:
 
 It also cuts the face shown beside the Cantor's lines (assets/ui/portraits_talk).
 
-Sheet 2 is painted (tools/build_cantor_sheet_2.py puts it together). Sheet 3 is made
-of poses from sheet 1, in the rows and frame counts the prompts ask for. When the
-real one is painted, put it in originals/ under
-the same name: this script then tidies that instead of making a stand-in. Set its
-"ref_ratio" in the manifest again at the same time.
+Sheets 2 and 3 are painted too: tools/build_cantor_sheets.py gets them ready in
+originals/, and this script tidies them. If one is missing there, it makes a
+stand-in from sheet 1's poses instead, in the same rows and frame counts.
 """
 from pathlib import Path
 

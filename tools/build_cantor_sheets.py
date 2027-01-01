@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Put the Arch-Cantor's painted sheet 2 together from two paintings.
+"""Get the Arch-Cantor's painted sheets 2 and 3 ready.
 
-The first painting had a good charge and mirror shards, but its other rows ran into
-each other. The second has the sinking, rising and singing. This cuts the best rows
-out, brings them to one size and writes originals/arch_cantor_02.png:
+Sheet 2 comes from two paintings. The first had a good charge and mirror shards, but its other rows ran into
+each other. The second has
+the sinking, rising and singing. This cuts the best rows out, brings them to one
+size and writes originals/arch_cantor_02.png. In sheet 3 the fallen fork lay lower than
+the knees, which would lift the kneeling figure off the floor, so it is moved up.
 
-    python3 tools/build_cantor_sheet_2.py      (needs Pillow, numpy and scipy)
+    python3 tools/build_cantor_sheets.py      (needs Pillow, numpy and scipy)
     python3 tools/clean_cantor_sheet.py
     python3 tools/pack_hero_sheets.py art_source/enemies/arch_cantor/manifest.json
 
@@ -33,6 +35,8 @@ RISE = (1021, 470, 0.95, [(121, 320, 160), (487, 728, 573), (862, 1098, 970), (1
                           (2001, 2291, 2127), (2405, 2663, 2498)])
 REFRAIN = (1516, 1150, 1.0, [(35, 309, 181), (374, 649, 518), (715, 990, 859), (1053, 1330, 1199), (1390, 1671, 1534),
                              (1730, 2010, 1879), (2071, 2345, 2217), (2411, 2685, 2556)])
+FLOOR_3 = 1505  # anything on sheet 3 that reaches below this is the fallen fork
+FORK_UP = 26
 SINK_FLOOR = 361  # where the painting cuts the sinking figure off
 SINK = (0, 62, 125, 185, 238, 280)  # how far down each frame is
 
@@ -63,7 +67,27 @@ def sinking(img):
     return out
 
 
+def fallen_fork(img):
+    """Sheet 3 with the fork (and the crown beside it) level with the knees."""
+    a = np.asarray(img)
+    marks, _ = ndimage.label(a[..., 3] > 40, structure=np.ones((3, 3)))
+    out = a.copy()
+    lifted = Image.new("RGBA", img.size)
+    for i, (ys, _xs) in enumerate(ndimage.find_objects(marks), 1):
+        if ys.stop > FLOOR_3:
+            near = ndimage.binary_dilation(marks == i, iterations=3) & ((marks == i) | (marks == 0))
+            piece = a.copy()
+            piece[~near] = 0
+            out[near] = 0
+            lifted.paste(Image.fromarray(piece), (0, -FORK_UP), Image.fromarray(near))
+    out = Image.fromarray(out)
+    out.alpha_composite(lifted)
+    return out
+
+
 def main():
+    fallen_fork(Image.open(FOLDER / "arch_cantor_03_painting.png").convert("RGBA")).save(
+        FOLDER / "arch_cantor_03_reactions.png", optimize=True)
     first = Image.open(FOLDER / "arch_cantor_02_painting_1.png").convert("RGBA")
     second = Image.open(FOLDER / "arch_cantor_02_painting_2.png").convert("RGBA")
     rows = [row_of(first, CHARGE), row_of(first, SHARDS), sinking(second), row_of(second, RISE), row_of(second, REFRAIN)]
