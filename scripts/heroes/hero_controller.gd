@@ -87,7 +87,7 @@ const EMBER_PER_PARRY := 25.0
 @export var hero: HeroData
 ## Follow Party.lead and switch when it changes.
 @export var follow_party := true
-## Off in the hub: Tab / RB does nothing and the HUD hides the bench.
+## Off in the hub: Q / RB does nothing and the HUD hides the bench.
 @export var can_switch := true
 ## Off in the hub: attacks, supers, dashes, dodges and guard do nothing.
 @export var can_attack := true

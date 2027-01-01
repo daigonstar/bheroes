@@ -1,6 +1,6 @@
 # The ward map and the minimap
 
-**M** or **Select** opens a map of the ward you're in and pauses the game. A
+**Tab** (or M) or **Select** opens a map of the ward you're in and pauses the game. A
 small map of the place around the hero sits in the top right corner while you
 play. In the bunker the same button opens the [city map](hub.md) instead.
 
@@ -30,7 +30,7 @@ with it.
 | Mast with a light | The relay |
 
 On the open map: move with the direction keys or the stick, **Enter / A** zooms,
-**L / Y** turns the minimap on or off, **Esc / B** (or M / Select again) closes.
+**R / Y** turns the minimap on or off, **Esc / B** (or Tab / Select again) closes.
 
 ## I added something. Is it on the map?
 

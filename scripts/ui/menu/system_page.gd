@@ -1,6 +1,6 @@
 class_name SystemPage
 extends MenuPage
-## The way out: back to the game, the ward map, the bunker or the title screen.
+## The way out: back to the game, the ward map, the controls, the bunker or the title screen.
 
 signal chosen(id: StringName)
 
@@ -8,6 +8,7 @@ const ROW_H := 40.0
 const ROWS := {
 	&"resume": ["Resume", "Back to the game."],
 	&"map": ["Ward map", "Where you've been in this ward."],
+	&"controls": ["Controls", "Change the keys and the controller buttons."],
 	&"bunker": ["Back to the bunker", "Leave the ward and go home. Come back any time from the city map."],
 	&"quit": ["Save and quit", "Back to the title screen. Continue starts at your last checkpoint."],
 }
@@ -32,6 +33,7 @@ func rows() -> Array[StringName]:
 	var out: Array[StringName] = [&"resume"]
 	if get_tree().get_first_node_in_group(&"ward_map"):
 		out.append(&"map")
+	out.append(&"controls")
 	var level := get_tree().current_scene as CinderWardLevel
 	if level and level.can_leave():
 		out.append(&"bunker")
@@ -64,6 +66,6 @@ func _draw() -> void:
 			if i == index:
 				cursor(rect, accent)
 		heading(rect.position + Vector2(14, 18), String(ROWS[ids[i]][0]).to_upper(), Color.WHITE if i == index else DIM)
-		text(rect.position + Vector2(14, 32), ROWS[ids[i]][1], DIM)
+		text(rect.position + Vector2(14, 30), ROWS[ids[i]][1], DIM)
 	if notice != "":
 		text(at + Vector2(0, ids.size() * (ROW_H + 6) + 14), notice, BAD)

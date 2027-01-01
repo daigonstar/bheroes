@@ -21,6 +21,9 @@ the game's look and feel; the rest keep the code easy to come back to.
   foreground detail and characters are 2D sprites.
 - **GL Compatibility renderer**, so it runs on older PCs and integrated graphics.
   Check new shaders and effects work in it.
+- **Words stay inside their box.** For a name or number in a painted plate, pick the
+  font size with `UiKit.fit_size()`. `text_fit_test` measures the game's words; if it
+  fails after you add an item or a quest, shorten the words.
 
 ## Controller first
 
@@ -30,9 +33,10 @@ the game's look and feel; the rest keep the code easy to come back to.
 - Gameplay reads input through the hero's `HeroInput`
   (`input.just_pressed(&"jump")`), never `Input` directly, so tests and future
   co-op can drive heroes.
-- Menus use `ui_*` actions and must work with d-pad, stick and A/B.
+- Menus use `ui_*` and `menu_*` actions, which players can't change, and must work with d-pad, stick and A/B.
 - Where a screen shows button prompts, switch between key and pad labels on
   the last device used (see `using_pad` in `title_screen.gd`).
+- Never write a game button's name into a prompt: ask `ButtonMap` ([controls.md](controls.md)).
 - Update the controls table in [prototype.md](../prototype.md#controls)
   whenever bindings change.
 

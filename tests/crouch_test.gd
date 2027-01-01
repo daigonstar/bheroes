@@ -108,6 +108,8 @@ func _test_hero(id: String) -> void:
 	check(not await _shot_hits("trooper", &"_burst", true), "a trooper's shots pass over a crouch")
 	check(await _shot_hits("choir_zealot", &"_pulse", false), "a zealot's pulse hits a standing hero")
 	check(not await _shot_hits("choir_zealot", &"_pulse", true), "a zealot's pulse passes over a crouch")
+	check(await _drone_hits(false), "a drone's shot hits a standing hero")
+	check(not await _drone_hits(true), "a drone's shot passes over a crouch")
 	check(await _beam_hits(48.0, false), "a beam at chest height hits a standing hero")
 	check(not await _beam_hits(48.0, true), "a beam at chest height passes over a crouch")
 	check(await _beam_hits(12.0, true), "a beam along the floor hits a crouch")
@@ -139,6 +141,35 @@ func _beam_hits(height: float, crouch: bool) -> bool:
 	var hp := hero.hp
 	RailBeam.fire(room, start + Vector2(-40, -height), Vector2.RIGHT, 80.0, null, 1)
 	return hero.hp < hp
+
+
+## Has a real drone fire from where it hovers, at the top and bottom of its
+## bob and from a little closer in; true if any shot did damage.
+func _drone_hits(crouch: bool) -> bool:
+	var hits := 0
+	for away: float in [110.0, 90.0]:
+		for bob: float in [-6.0, 6.0]:
+			await settle()
+			input.down = 1.0 if crouch else 0.0
+			var drone: CombatDrone = load("res://scenes/enemies/combat_drone.tscn").instantiate()
+			drone.position = start + Vector2(away, -drone.hover_height + bob)
+			room.add_child(drone)
+			await frames(8)
+			hero.hp = Party.get_hp(hero.hero.id)
+			var hp := hero.hp
+			drone.facing = -1
+			drone.start_move(drone._shot)
+			for i in 120:
+				await get_tree().physics_frame
+				drone._cooldown = 9.0
+				if hero.hp < hp:
+					hits += 1
+					break
+			drone.queue_free()
+			get_tree().call_group(Bolt.GROUP, &"queue_free")
+			Party.restore_hp()
+	check(hits in [0, 4], "...the same every time (%d of 4)" % hits)
+	return hits > 0
 
 
 ## Has a real enemy fire its move at the hero; true if it did damage.

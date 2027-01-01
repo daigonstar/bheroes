@@ -76,7 +76,7 @@ Goal: open a script and change something that isn't exposed to the Inspector.
 
    That's how much the super meter (the bar under the health bar) fills per hit.
 3. Change it to `25.0` and save.
-4. **F6**, hit the dummy four times, then press **H** (or LT) for Renji's
+4. **F6**, hit the dummy four times, then press **R** (or LT) for Renji's
    Ashfall super.
 5. Put it back to `5.0` afterwards. It's a fun test, not a balance change.
 

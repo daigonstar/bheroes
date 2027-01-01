@@ -40,7 +40,7 @@ If your version can't make a transparent background, swap that rule for `Everyth
 | 17 | Vex | `portraits_vex.png` | `references/characters/vex.png` |
 | 18 | Seraphine | `portraits_seraphine.png` | `references/characters/seraphine.png` |
 
-**1 to 5 are done** (Renji, Sakura, Volt, Kuro and Ignis are in the game). Attach one of them, such as `art_source/ui/portraits_renji.png`, with every new sheet so the cast matches.
+**1 to 9, 11 to 13 and 16 are done** and in the game. Still to make: Voss, Arch-Cantor, Dr. Shirane, Vex and Seraphine. Attach one of them, such as `art_source/ui/portraits_renji.png`, with every new sheet so the cast matches.
 
 Everyone except Dr. Shirane can be made now, because their reference sheets exist.
 
@@ -250,14 +250,14 @@ RULES:
 
 ## 9. `portraits_astrella`: Astrella
 
-Attach: `references/characters/astrella.png`
+Attach: `references/characters/astrella.png` and `art_source/npcs/astrella/astrella_01.png`
 
 ```text
 Create a 16:9 sheet of dialogue portraits for a dark cyberpunk action Metroidvania, in detailed 32-bit era pixel art (late-90s PlayStation 1 / Sega Saturn action game talk portraits), at the largest resolution available.
 
 EXACT LAYOUT: 8 portraits of ONE character, 4 along the top and 4 along the bottom. Every portrait is an upright rectangle, a little taller than wide, all exactly the same size, with a wide empty transparent gap on all sides. Inside each rectangle: head, shoulders and upper chest, three-quarter view facing RIGHT, the head near the top and centred left to right, the same scale and crop every time, over a plain dark navy-black backdrop (#120f1f).
 
-CHARACTER: Astrella, the last Astral Mage: calm, ancient, serene, looks like a young woman. Very long flowing lavender-violet hair, a glowing golden crescent-moon ornament above the brow on the viewer's left, violet eyes. A deep midnight-indigo hooded cloak with gold filigree embroidery and tiny stars in its lining, over a layered indigo tunic-dress with gold trim, dark leggings, slim indigo-and-gold boots. A slender silver-lavender staff topped with an eight-pointed crystal star. She floats: both feet hang a little above the ground, toes down, in every full-body view. No machinery, no grime.
+CHARACTER: Astrella, the last Astral Mage: calm, ancient, serene, looks like a young woman. Long deep purple hair in loose waves, swept back at the crown, with a large pale gold crescent moon standing on top of her head (take hair and moon from her sprite sheet, not from the model sheet), violet eyes. A deep midnight-indigo hooded cloak with gold filigree embroidery and tiny stars in its lining, over a layered indigo tunic-dress with gold trim, dark leggings, slim indigo-and-gold boots. A slender silver-lavender staff topped with an eight-pointed crystal star. She floats: both feet hang a little above the ground, toes down, in every full-body view. No machinery, no grime.
 Match the attached reference sheet exactly for face, hair, clothes and colours, redrawn as pixel art.
 LIGHT: soft light from the front, a crisp rim light in violet and pale gold (#c084fc) along the back edge.
 

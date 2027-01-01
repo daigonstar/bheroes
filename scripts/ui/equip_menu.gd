@@ -3,7 +3,8 @@ extends Control
 ## The pause menu: a frame with six pages, each its own script in
 ## scripts/ui/menu/. Built for a controller first: LT / RT turns the page, LB /
 ## RB changes hero or tab, d-pad or stick moves, A chooses, B goes back and
-## Start closes. Keyboard: Z / X, U / Tab, arrows, Enter, Esc.
+## Start closes. Keyboard: Q / E, Z / X, arrows or WASD,
+## Enter, Esc.
 
 signal opened
 signal closed
@@ -22,6 +23,8 @@ var quest_log := QuestLog.new()
 var lore := LorePage.new()
 var comms := CommsPage.new()
 var system := SystemPage.new()
+## Opened from the System page, in its place. It has no tab of its own.
+var controls := ControlsPage.new()
 var pages: Array[MenuPage] = [gear, inventory, quest_log, lore, comms, system]
 var page_index := 0
 var _using_pad := false
@@ -31,13 +34,14 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	for page in pages:
+	for page: MenuPage in pages + [controls]:
 		add_child(page)
 		page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	inventory.gear_chosen.connect(func(item: EquipmentData) -> void:
 		show_page(gear)
 		gear.show_item(item))
 	system.chosen.connect(_on_system_chosen)
+	controls.done.connect(show_page.bind(system, false))
 	closed.connect(func() -> void: get_tree().set_group(COVERED, &"visible", true))
 
 
@@ -55,6 +59,9 @@ func _process(_delta: float) -> void:
 			open()
 		return
 	queue_redraw()
+	if controls.visible:
+		controls.handle_input()
+		return
 	if Input.is_action_just_pressed(&"menu_page_next") or Input.is_action_just_pressed(&"menu_page_prev"):
 		var step := 1 if Input.is_action_just_pressed(&"menu_page_next") else -1
 		Sfx.play(&"ui_move")
@@ -102,11 +109,13 @@ func close() -> void:
 		get_tree().paused = false
 
 
-func show_page(page: MenuPage) -> void:
+func show_page(page: MenuPage, from_top := true) -> void:
+	controls.visible = false
 	page_index = pages.find(page)
 	for p in pages:
 		p.visible = p == page
-	page.enter()
+	if from_top:
+		page.enter()
 	queue_redraw()
 
 
@@ -120,6 +129,10 @@ func _on_system_chosen(id: StringName) -> void:
 			get_tree().paused = false  # the map pauses for itself
 			closed.emit()
 			get_tree().get_first_node_in_group(&"ward_map").open()
+		&"controls":
+			system.visible = false
+			controls.visible = true
+			controls.enter()
 		&"bunker":
 			go_to_bunker()
 		&"quit":
@@ -166,7 +179,14 @@ func _draw() -> void:
 		draw_rect(PANEL, page.accent.darkened(0.3), false, 1.0)
 		draw_rect(Rect2(PANEL.position, Vector2(PANEL.size.x, 2)), page.accent)
 	var x := PANEL.position.x + 12
-	x = _draw_glyph("pad_lt", "Z", Vector2(x, 16)) + 6
+	if controls.visible:  # no turning the page from there
+		x += 23
+	else:
+		x = _draw_glyph("pad_lt", "Q", Vector2(x, 16)) + 6
+	# All the names in one size, the one that fits the longest inside its tab.
+	var tab_font := 12
+	for page_tab in pages:
+		tab_font = UiKit.fit_size(MenuPage.DISPLAY_FONT, page_tab.title, TAB_W - 18.0, tab_font)
 	for i in pages.size():
 		var on := i == page_index
 		var tab := Rect2(x, 15, TAB_W - 4, 20)
@@ -177,13 +197,10 @@ func _draw() -> void:
 		var ink := MenuPage.DIM
 		if on:
 			ink = MenuPage.ON_TAB_TEXT if plated else Color.WHITE
-		# Shrink the label until it fits inside its tab (long names like INVENTORY used to spill out).
-		var size := 16
-		while size > 8 and MenuPage.DISPLAY_FONT.get_string_size(pages[i].title, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > TAB_W - 12:
-			size -= 1
-		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 28 + (16 - size) / 4), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, size, ink)
+		draw_string(MenuPage.DISPLAY_FONT, Vector2(x, 29), pages[i].title, HORIZONTAL_ALIGNMENT_CENTER, TAB_W - 4, tab_font, ink)
 		x += TAB_W
-	_draw_glyph("pad_rt", "X", Vector2(x + 2, 16))
+	if not controls.visible:
+		_draw_glyph("pad_rt", "E", Vector2(x + 2, 16))
 	draw_rect(Rect2(PANEL.position.x + 1, 36, PANEL.size.x - 2, 1), MenuPage.LINE)
 	var font := get_theme_default_font()
 	var coin := MenuPage.picture("res://assets/ui/ui_hud/credit_icon.png")
@@ -193,7 +210,7 @@ func _draw() -> void:
 	if coin:
 		draw_texture(coin, Vector2(598 - w, 17))
 	x = PANEL.position.x + 12
-	for hint: Array in page.hints() + [["pad_b", "key_esc", "BACK"]]:
+	for hint: Array in (controls.hints() if controls.visible else page.hints()) + [["pad_b", "key_esc", "BACK"]]:
 		x = _draw_glyph(hint[0], hint[1], Vector2(x, 330)) + 4
 		draw_string(font, Vector2(x, 341), hint[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, MenuPage.DIM)
 		x += font.get_string_size(hint[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 14

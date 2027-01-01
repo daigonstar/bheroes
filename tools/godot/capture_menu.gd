@@ -24,4 +24,14 @@ func _run() -> void:
 		var img := root.get_texture().get_image()
 		img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
 		img.save_png("%s/menu_%02d_%s.png" % [out_dir, i, menu.pages[i].title.to_lower()])
+	menu.show_page(menu.system)
+	for f in 8:
+		await process_frame
+	menu._on_system_chosen(&"controls")
+	menu.controls.row = 5
+	for f in 8:
+		await process_frame
+	var last := root.get_texture().get_image()
+	last.resize(last.get_width() * 2, last.get_height() * 2, Image.INTERPOLATE_NEAREST)
+	last.save_png("%s/menu_controls.png" % out_dir)
 	quit()

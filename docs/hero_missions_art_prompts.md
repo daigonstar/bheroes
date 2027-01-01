@@ -24,28 +24,28 @@ The walls, floors and props of the new places are in [environment_art_prompts.md
 | 4 ✓ | The Shepherd (reference) | `shepherd.png` |
 | 5 ✓ | Tam (reference) | `tam.png` |
 | 6 ✓ | Nao (reference) | `nao.png` |
-| 7 | Edda (reference) | `edda.png` |
+| 7 ✓ | Edda (reference) | `edda.png` |
 | 8 ✓ | Suzu 1: standing, running, quick cuts | `suzu_01.png` |
 | 9 ✓ | Suzu 2: the hop, the late cut, falling over | `suzu_02.png` |
 | 10 ✓ | The Tailor 1: standing, walking, cuts | `tailor_01.png` |
 | 11 ✓ | The Tailor 2: charge, stamp, needles, defeat | `tailor_02.png` |
-| 12 | Ten 1: standing and floating | `ten_01.png` |
-| 13 | Ten 2: strikes | `ten_02.png` |
-| 14 | Ten 3: beam and pulse | `ten_03.png` |
-| 15 | Ten 4: hurt and defeat | `ten_04.png` |
-| 16 | Ten 5: the list, the question, stopping | `ten_05.png` |
+| 12 ✓ | Ten 1: standing and floating | `ten_01.png` |
+| 13 ✓ | Ten 2: strikes | `ten_02.png` |
+| 14 ✓ | Ten 3: beam and pulse | `ten_03.png` |
+| 15 ✓ | Ten 4: hurt and defeat | `ten_04.png` |
+| 16 ✓ | Ten 5: the list, the question, stopping | `ten_05.png` |
 | 17 ✓ | The Shepherd 1: standing, walking, herding | `shepherd_01.png` |
 | 18 ✓ | The Shepherd 2: swing, slam, defeat | `shepherd_02.png` |
 | 19 ✓ | Tam 1: standing, running, jumping | `tam_01.png` |
 | 20 ✓ | Tam 2: attacks | `tam_02.png` |
 | 21 ✓ | Tam 3: the dash cut, the bow, sitting down | `tam_03.png` |
-| 22 | Nao and Teo | `nao_teo.png` |
-| 23 | Edda | `edda_01.png` |
-| 24 | Faces for Kuro's mission | `portraits_thirty_two.png` |
-| 25 | Faces for Sakura's and Volt's missions | `portraits_steps_and_works.png` |
-| 26 | Item icons | `ui_icons_3.png` |
-| 27 | Lio | `lio_01.png` |
-| 28 | The blank unit | `unit_01.png` |
+| 22 ✓ | Nao and Teo | `nao_teo.png` |
+| 23 ✓ | Edda | `edda_01.png` |
+| 24 ✓ | Faces for Kuro's mission | `portraits_thirty_two.png` |
+| 25 ✓ | Faces for Sakura's and Volt's missions | `portraits_steps_and_works.png` |
+| 26 ✓ | Item icons (made as part of `ui_icons_3`, see [ui_art_prompts.md](ui_art_prompts.md)) | `ui_icons_3.png` |
+| 27 ✓ | Lio | `lio_01.png` |
+| 28 ✓ | The blank unit | `unit_01.png` |
 
 # Step 1. Reference sheets
 
@@ -282,7 +282,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic proportions. This is smooth illustration, NOT pixel art. Use the attached sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Edda Marsh, in her sixties, a face-painter at an android factory. Small and round-shouldered, brown hair going grey in a loose bun with a thin paintbrush stuck through it, reading glasses pushed up on the forehead, a warm, tired face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
+CHARACTER: Edda Marsh, 25 years old, a face-painter at an android factory. Small and slight, warm brown hair in a loose, messy bun with a thin paintbrush stuck through it and strands falling round the face, round glasses pushed up on the forehead, a warm, tired young face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
 You are drawing this character for the first time: follow the description closely.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -718,7 +718,7 @@ Row 6 - Teo (4): 1-2 standing still, one hand up as if holding somebody's hand; 
 
 ## 23. Edda
 
-Save as `edda_01.png`. Attach: `renji_01_locomotion.png`, `edda.png`
+Save as `edda_01.png`. Attach: `renji_01_locomotion.png`, `edda.png`, `nao_teo.png` (for her build)
 
 ```text
 Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet, at the largest resolution available (4K), for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), matching the EXACT pixel density, crisp dark outlines, shading contrast and relative character scale of the attached pixel-art sheet `renji_01_locomotion.png`. Edda is a head shorter than Renji. Use that sheet ONLY for pixel style and size: do not copy its character, clothes, weapon or effects.
@@ -734,7 +734,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Edda Marsh, exactly as on the attached reference sheet `edda.png`: in her sixties, a face-painter at an android factory. Small and round-shouldered, brown hair going grey in a loose bun with a thin paintbrush stuck through it, reading glasses pushed up on the forehead, a warm, tired face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
+CHARACTER: Edda Marsh, exactly as on the attached reference sheet `edda.png`: 25 years old, a face-painter at an android factory. Small and slight, warm brown hair in a loose, messy bun with a thin paintbrush stuck through it and strands falling round the face, round glasses pushed up on the forehead, a warm, tired young face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (28 sprites), left to right:
@@ -742,11 +742,16 @@ Row 1 - idle, looping (6): hands in the smock pockets, breathing, one glance ove
 Row 2 - talk, looping (6): one hand going, as if the brush were still in it.
 Row 3 - walk, looping (8): short steps, in no hurry.
 Row 4 - paint, looping (8): leaning in close with the brush up at face height, one tiny stroke, leaning back, wiping it off on the smock.
+
+The THIRD attached picture is a sheet of Nao, another young woman of the same game: use it for BUILD and pixel style only. Edda has the SAME slim, slight young body as Nao: small head, narrow shoulders, slender arms, long slim legs, about 6 heads tall, and she is about as tall. Never draw Nao's face, hair or clothes. Edda's hip-length cream smock hangs straight and narrow on her. Her face is 25: big eyes, smooth cheeks, no lines. GLASSES: one single pair, pushed up on top of her hair in EVERY sprite, and nothing at all in front of her eyes. In row 2 her gesturing hand is EMPTY in all 6 sprites.
+
+LAYOUT CARE: rows of exactly 6, 6, 8 and 8 sprites, 28 in all. Edda's standing height is the same in all four rows, about 16% of the canvas height. Leave a tall band of completely empty space between every two rows and wide empty columns between sprites: no sprite, hand or brush may touch or overlap another. In looping rows the change from sprite to sprite is small. In row 4 she holds the brush in her hand in every sprite. NO floor line, no text. Count the sprites in each row before finishing.
 ```
 
 # Step 3. Talking portraits
 
-One calm face each: it's the only one the dialogue box can show for now. Until these are in, faces are cut from the stand-ins.
+One calm face each: it's the only one the dialogue box can show for now. Both sheets are done.
+`tools/slice_ui.py portraits_thirty_two` (or `portraits_steps_and_works`) cuts them up.
 
 ## 24. Faces for Kuro's mission
 
@@ -786,7 +791,7 @@ CHARACTERS, left to right:
 2) The Shepherd, as on `shepherd.png`: the smooth white head tilted, the one round pale-blue lamp lit. Rim light pale blue (#a8d8ff).
 3) Unit Ten, as on `ten.png`: level, red visor lit. Rim light red (#ff4040).
 4) Unit Nine, the same person as Volt on `volt.jpg` on her very first day: the same face and blue hair, armour brand new without one scratch, visor OFF so the blue eyes show, surprised and curious. Rim light cyan (#59c8ff).
-5) Edda, as on `edda.png`: tired, warm, in the middle of a sentence. Rim light paint blue (#6aa0e0).
+5) Edda, 25, as on `edda.png` but slimmer: big hazel eyes, smooth cheeks, glasses pushed up on her hair, warm, in the middle of a sentence. Rim light paint blue (#6aa0e0).
 Where a reference sheet is attached for a character, match it exactly for face, hair, clothes and colours, redrawn as pixel art. Never mix features between two characters.
 LIGHT: soft light from the front, and a crisp rim light along the back edge in the colour named for each character.
 
@@ -822,7 +827,7 @@ RULES:
 
 # Step 5. If you still have quota
 
-Small parts, seen briefly. The stand-ins do the job until then.
+Small parts, seen briefly. Both are done.
 
 ## 27. Lio
 

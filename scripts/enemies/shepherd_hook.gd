@@ -9,11 +9,14 @@ const LAMP := Color(0.62, 0.86, 1.0)
 ## The hook hangs this far under the rail, and the person's feet this far under the hook.
 const DROP := 26.0
 const HANG := 74.0
+## The same for a child, who has a picture of hanging by the collar (`hang`) and is shorter.
+const CHILD_HANG := 52.0
 
 var person: Hollow
 ## Where on the rail it runs: the fight moves this every frame.
 var rail_point := Vector2.ZERO
 
+var _hang := HANG
 var _home := Vector2.ZERO
 var _z := 0
 var _t := 0.0
@@ -30,7 +33,10 @@ static func take(who: Hollow, rail_at: Vector2, parent: Node) -> ShepherdHook:
 	hook._home = who.global_position
 	hook._z = who.z_index
 	hook.rail_point = rail_at
-	hook.position = who.global_position - Vector2(0, HANG)
+	if who.sprite.sprite_frames.has_animation(&"hang"):
+		who.sprite.play(&"hang")
+		hook._hang = CHILD_HANG
+	hook.position = who.global_position - Vector2(0, hook._hang)
 	hook.z_index = 7
 	parent.add_child(hook)
 	return hook
@@ -73,6 +79,8 @@ func let_down(at_once := false) -> void:
 	_gone = true
 	if is_instance_valid(person):
 		person.rotation = 0.0
+		if person.sprite.animation == &"hang":
+			person.sprite.play(person.anim)
 		person.z_index = _z
 		if at_once:
 			person.global_position = _home
@@ -93,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	# People on a line lag behind it, and go on swinging after it stops.
 	_speed += (-(position.x - before) * 0.5 - _swing * 9.0 - _speed * 1.6) * delta
 	_swing = clampf(_swing + _speed * delta * 4.0, -0.5, 0.5)
-	person.global_position = global_position + Vector2(0, HANG).rotated(_swing)
+	person.global_position = global_position + Vector2(0, _hang).rotated(_swing)
 	person.rotation = _swing
 	queue_redraw()
 

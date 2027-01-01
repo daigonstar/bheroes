@@ -208,7 +208,7 @@ func _draw() -> void:
 	var icon_w := 14.0 if icon else 0.0
 	var text := Party.with_names(prompt)
 	var text_w := ceilf(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x)
-	var w := icon_w + 18.0 + text_w + 14.0
+	var w := icon_w + 20.0 + text_w + 14.0
 	var box := Rect2(roundf(-w / 2.0), -prompt_height - 10.0, w, 17.0)
 	draw_rect(box, Color(0.04, 0.03, 0.07, 0.92))
 	draw_rect(box, Color(c, 0.8), false, 1.0)
@@ -216,9 +216,6 @@ func _draw() -> void:
 	if icon:
 		draw_texture_rect(icon, Rect2(x, box.position.y + 2.0, 12.0, 12.0), false)
 		x += icon_w
-	var key_rect := Rect2(x, box.position.y + 2.5, 14.0, 12.0)
-	draw_rect(key_rect, Color(0.9, 0.85, 0.82))
-	var tip := key_rect.position + Vector2(7.0, 2.0)
-	draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(3.5, 4.5), tip + Vector2(-3.5, 4.5)]), Color(0.04, 0.03, 0.07))
-	draw_rect(Rect2(tip + Vector2(-1.0, 4.5), Vector2(2.0, 3.0)), Color(0.04, 0.03, 0.07))
-	draw_string(font, Vector2(x + 18.0, box.position.y + 12.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.92, 0.75))
+	var key_rect := Rect2(x, box.position.y + 2.5, 16.0, 12.0)
+	ButtonMap.draw_up(self, key_rect)
+	draw_string(font, Vector2(x + 20.0, box.position.y + 12.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.92, 0.75))

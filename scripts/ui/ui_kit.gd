@@ -20,6 +20,14 @@ static func piece(sheet: String, piece_name: String) -> Texture2D:
 	return _held[path]
 
 
+## The biggest font size, from `size` down to `smallest`, at which one line of
+## text is no wider than `width`. For names and numbers in a painted plate.
+static func fit_size(font: Font, line: String, width: float, size: int, smallest := 7) -> int:
+	while size > smallest and font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+		size -= 1
+	return size
+
+
 ## A panel whose corners keep their size while the sides and middle stretch.
 static func nine(item: CanvasItem, sheet: String, piece_name: String, rect: Rect2, margin: int, tint := Color.WHITE) -> bool:
 	var tex := piece(sheet, piece_name)

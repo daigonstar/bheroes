@@ -5,6 +5,9 @@ extends Enemy
 ## and lies sparking for a moment: the moment to finish it. Air attacks and
 ## launchers reach it where it hovers.
 
+## How high up the hero it aims: the head, so the bolt comes down over a crouch.
+const AIM_Y := -48.0
+
 @export var hover_height := 86.0
 @export var hover_side := 110.0
 @export var fly_speed := 90.0
@@ -74,7 +77,7 @@ func _move_started(move: EnemyMove) -> void:
 	var t := find_target()
 	if move == _shot and t:
 		var muzzle := global_position + Vector2(facing * 8, 2)
-		var aim := (t.global_position + Vector2(0, -28) - muzzle).normalized()
+		var aim := (t.global_position + Vector2(0, AIM_Y) - muzzle).normalized()
 		Bolt.fire(get_parent(), muzzle, aim * 120.0, {"damage": 7, "source": self, "life": 4.0, "size": Vector2(8, 5)})
 	elif move == _dive:
 		if _dive_dir == Vector2.ZERO:

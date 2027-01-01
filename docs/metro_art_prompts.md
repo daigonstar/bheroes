@@ -1,12 +1,12 @@
 # Flooded metro art prompts (Nano Banana 3)
 
-What Chapter 3 still needs from you. The ward is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. **The Arch-Cantor's sheets 2 and 3 first** make the biggest difference: sheet 1 is in the game, and the rest of the boss's moves borrow poses from it.
+What Chapter 3 still needs from you. The ward is playable now with stand-ins from the Lodestone references, so do these in any order; each one drops in on its own. The Arch-Cantor is finished: all three sheets are in the game.
 
 Your Arch-Cantor sheet 1 set the look of the Glass Choir: cream robes with gold edging and purple trim. The prompts below now ask for that instead of near-black violet.
 
 | Character | id | Height | Sheets | Frames | Stand-in today |
 |---|---|---|---|---|---|
-| The Arch-Cantor (boss) | `arch_cantor` | 112 px | 2 left of 3 | 48 left | poses borrowed from your sheet 1 |
+| The Arch-Cantor (boss) | `arch_cantor` | 112 px | 3, all done | 0 left | none, painted and in the game |
 | Choir zealot | `choir_zealot` | 72 px | 2 | 40 | `s1_choir.png` |
 | Choir chanter | `choir_chanter` | 70 px | 2 | 43 | `s1_choir.png` |
 | Astrella (story scene) | `astrella` | 72 px | 1 | 22 | `astrella.png` |
@@ -47,7 +47,7 @@ BACKGROUND AND TECHNICAL RULES:
 
 ## The Arch-Cantor (`arch_cantor`, 112 px)
 
-Attach: your finished sheet 1, `art_source/enemies/arch_cantor/originals/arch_cantor_01.png`. Sheet 1 (idle, walk and the two tolls) is done.
+Attach: your finished sheet 1, `art_source/enemies/arch_cantor/originals/arch_cantor_01.png`. Sheet 1 (idle, walk and the two tolls) is done. So are sheets 2 and 3, which `tools/build_cantor_sheets.py` gets ready from the paintings. Their prompts stay here in case one needs redoing.
 
 ```text
 CHARACTER: the Arch-Cantor, exactly as on the attached sheet. The WHOLE face is one smooth mirrored chrome mask with no eyes, mouth or features at all, inside a cream hood. A tall crown of gold and purple crystal. Long cream robes with patterned gold edging, a purple collar, belt and centre panel, and a loose purple sash. Purple gloves, dark boots. Carries a great two-pronged tuning fork of violet crystal on a dark staff, with one thin ring of light round the prongs. The staff is always gripped in a closed hand unless a row says otherwise: it never floats beside an open hand. Calm, gentle, wrong. Accent colour: violet light on the fork only, with no soft glow around it.
@@ -130,10 +130,10 @@ The chanter has no staff, so in sheet 2 leave the staff out.
 
 ## Astrella (`astrella`, 72 px)
 
-She is on screen for about a minute, and has to look like she belongs to a different world from everybody else. Attach: `references/lodestone-beacon/games/sprites/astrella.png`, `references/lodestone-beacon/games/portraits/astrella.png` and `references/lodestone-beacon/story/images/ep3b-astrella-descent.jpg`.
+She is on screen for about a minute, and has to look like she belongs to a different world from everybody else. Attach: `references/characters/astrella.png`.
 
 ```text
-CHARACTER: Astrella, the last Astral Mage. Match the attached references exactly for face, hair and outfit: a cloak of deep violet with starlight in its lining. No chrome, no wires, no grime: she is the only clean thing in the picture. Ancient, calm, not unkind. Her feet never touch the ground. Accent colour: pale gold and violet starlight in the lining of the cloak only.
+CHARACTER: Astrella, the last Astral Mage, a tall grown woman with a full, hourglass figure, her tunic closed to the neck. Match the attached model sheet exactly for face and outfit: long deep purple hair in loose waves, swept back at the crown, with a large pale gold crescent moon standing on top of her head (Robb's choice: take hair and moon from `art_source/npcs/astrella/originals/astrella_01_older.png`, not from the model sheet), a midnight-indigo hooded cloak with gold filigree edging and starlight in its lining, a violet tunic, dark leggings, violet boots. She holds a slim silver staff with an eight-pointed crystal star in the hand away from the viewer, upright and close to her body. That hand grips it in every sprite: the staff never floats. No chrome, no wires, no grime: she is the only clean thing in the picture. Ancient, calm, not unkind. Her feet never touch the ground. Accent colour: pale gold and violet starlight in the lining of the cloak only.
 ```
 
 **Sheet 1** (`astrella_01.png`)

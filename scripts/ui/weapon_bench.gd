@@ -125,9 +125,9 @@ func _process(delta: float) -> void:
 			close()
 	elif Input.is_action_just_pressed(&"ui_accept"):
 		accept()
-	elif not _picking and (Input.is_action_just_pressed(&"ui_right") or Input.is_action_just_pressed(&"switch_hero")):
+	elif not _picking and (Input.is_action_just_pressed(&"ui_right") or Input.is_action_just_pressed(&"menu_tab_next")):
 		switch_hero(1)
-	elif not _picking and (Input.is_action_just_pressed(&"ui_left") or Input.is_action_just_pressed(&"guard")):
+	elif not _picking and (Input.is_action_just_pressed(&"ui_left") or Input.is_action_just_pressed(&"menu_tab_prev")):
 		switch_hero(-1)
 	elif Input.is_action_just_pressed(&"ui_down"):
 		_move(1)
@@ -272,7 +272,9 @@ func _draw() -> void:
 
 	# Footer: notice and controls.
 	var foot := FRAME.position + Vector2(14, FRAME.size.y - 10)
-	var hint := "UP/DOWN select  A fit  B back" if _picking else "UP/DOWN part  LEFT/RIGHT hero  A upgrade/fit  B leave"
+	var yes := "A" if GameFeel.using_pad else "ENTER"
+	var no := "B" if GameFeel.using_pad else "ESC"
+	var hint := "UP/DOWN select  %s fit  %s back" % [yes, no] if _picking else "UP/DOWN part  LEFT/RIGHT hero  %s upgrade/fit  %s leave" % [yes, no]
 	var hint_w := get_theme_default_font().get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	_say(foot, _notice, AMBER, HORIZONTAL_ALIGNMENT_LEFT, maxf(FRAME.size.x - 28.0 - hint_w - 8.0, 40.0))
 	_say(foot, hint, DIM, HORIZONTAL_ALIGNMENT_RIGHT, FRAME.size.x - 28.0)

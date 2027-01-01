@@ -7,9 +7,15 @@ extends MenuPage
 const ROW_H := 14.0
 const ROWS := 18
 const LIST_W := 212.0
+const DETAILS_W := AREA.size.x - LIST_W - 38.0
+## Room for a set's items, between the heading and the bottom of the box.
+const DETAILS_H := AREA.size.y - 58.0
 
 var index := 0
 var _rows: Array[Dictionary] = []
+## Which page of a long set of collectables is showing, and where each page starts.
+var _leaf := 0
+var _leaves: Array[int] = [0]
 
 
 func _init() -> void:
@@ -20,7 +26,7 @@ func _init() -> void:
 func enter() -> void:
 	_rows = rows()
 	index = clampi(index, 0, maxi(_rows.size() - 1, 0))
-	queue_redraw()
+	_open_row()
 
 
 ## What the list shows: {"quest": QuestData}, {"set": name, "ward": id}
@@ -53,8 +59,53 @@ func handle_input() -> bool:
 	if step_y() != 0 and not _rows.is_empty():
 		index = wrapi(index + step_y(), 0, _rows.size())
 		Sfx.play(&"ui_move")
+		_open_row()
+	elif step_group() != 0 and _leaves.size() > 1:
+		_leaf = wrapi(_leaf + step_group(), 0, _leaves.size())
+		Sfx.play(&"ui_move")
 		queue_redraw()
 	return false
+
+
+func hints() -> Array:
+	return [["pad_rb", "X", "MORE"]] if _leaves.size() > 1 else []
+
+
+func _open_row() -> void:
+	_leaf = 0
+	_leaves = [0]
+	if not _rows.is_empty() and _rows[index].has("set"):
+		_leaves = leaves(set_items(_rows[index]))
+	queue_redraw()
+
+
+## The collectables of a list row, in order.
+func set_items(row: Dictionary) -> Array[CollectableData]:
+	var out: Array[CollectableData] = []
+	for c: CollectableData in Party.collectables.values():
+		if c.set_name == row.set and c.ward == row.ward and c.kind != CollectableData.Kind.MEMORY:
+			out.append(c)
+	return out
+
+
+## Cuts a set into pages that fit the box: the index each page starts at.
+func leaves(items: Array[CollectableData]) -> Array[int]:
+	var out: Array[int] = [0]
+	var y := 0.0
+	for i in items.size():
+		var h := item_height(items[i])
+		if y + h > DETAILS_H and y > 0.0:
+			out.append(i)
+			y = 0.0
+		y += h
+	return out
+
+
+## How far down the next one starts.
+func item_height(c: CollectableData) -> float:
+	if not Party.has_mark(c.id):
+		return 14.0
+	return 16.0 + get_theme_default_font().get_multiline_string_size(c.body, HORIZONTAL_ALIGNMENT_LEFT, DETAILS_W, 8).y
 
 
 func _draw() -> void:
@@ -136,12 +187,14 @@ func _draw_details(row: Dictionary, at: Vector2, width: float) -> void:
 			y += 16.0
 	else:
 		text(Vector2(at.x, y), row.set, GOLD, width)
+		if _leaves.size() > 1:
+			text(Vector2(at.x, y), "%d / %d" % [_leaf + 1, _leaves.size()], DIM, width, HORIZONTAL_ALIGNMENT_RIGHT)
 		text(Vector2(at.x, y + 12), row.place, DIM, width)
 		draw_rect(Rect2(at.x, y + 18, width, 1), Color(1, 1, 1, 0.12))
 		y += 32.0
-		for c: CollectableData in Party.collectables.values():
-			if c.set_name != row.set or c.ward != row.ward or c.kind == CollectableData.Kind.MEMORY:
-				continue
+		var items := set_items(row)
+		var end: int = _leaves[_leaf + 1] if _leaf + 1 < _leaves.size() else items.size()
+		for c in items.slice(_leaves[_leaf], end):
 			var found := Party.has_mark(c.id)
 			text(Vector2(at.x, y), c.title if found else "?  ?  ?", c.color.lightened(0.2) if found else DIM, width)
 			y = paragraph(c.body, Vector2(at.x, y + 11), width) + 5.0 if found else y + 14.0

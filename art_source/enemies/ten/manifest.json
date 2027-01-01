@@ -1,0 +1,599 @@
+{
+  "id": "ten",
+  "output": "assets/enemies/ten",
+  "cell": [
+    160,
+    112
+  ],
+  "anchor": [
+    80,
+    108
+  ],
+  "height": 75,
+  "density": 3,
+  "colours": 64,
+  "effect_palette_weight": 3,
+  "accents": [
+    "#4fb0ee",
+    "#8fd0f8",
+    "#c4ecff"
+  ],
+  "sheets": [
+    {
+      "file": "ten_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 10,
+            "fps": 10,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              6,
+              8,
+              9
+            ],
+            "loop": true
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 3
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 10,
+            "fps": 18,
+            "align": "row",
+            "lift": 5,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              5,
+              8,
+              8,
+              9
+            ],
+            "loop": true
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 4
+          }
+        ],
+        [
+          {
+            "name": "turn",
+            "frames": 3,
+            "fps": 22
+          }
+        ]
+      ],
+      "scale_fix": 0.978
+    },
+    {
+      "file": "ten_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 10
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 3
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 10,
+            "fps": 18,
+            "align": "row",
+            "lift": 5,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              5,
+              8,
+              8,
+              9
+            ],
+            "loop": true
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 4
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 3
+          }
+        ]
+      ],
+      "scale_fix": 0.978
+    },
+    {
+      "file": "ten_02.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "light1",
+            "frames": 5,
+            "fps": 26
+          },
+          {
+            "name": "light2",
+            "frames": 5,
+            "fps": 26
+          }
+        ],
+        [
+          {
+            "name": "light3",
+            "frames": 9,
+            "fps": 24,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              5,
+              7,
+              8
+            ]
+          }
+        ],
+        [
+          {
+            "name": "heavy",
+            "frames": 9,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ]
+      ],
+      "scale_fix": 1.058
+    },
+    {
+      "file": "ten_03.png",
+      "ref": [
+        3,
+        8
+      ],
+      "erase": [
+        [
+          [
+            1317,
+            890
+          ],
+          [
+            1362,
+            890
+          ],
+          [
+            1362,
+            900
+          ],
+          [
+            1345,
+            896
+          ]
+        ],
+        [
+          [
+            1317,
+            910
+          ],
+          [
+            1362,
+            910
+          ],
+          [
+            1362,
+            900
+          ],
+          [
+            1345,
+            904
+          ]
+        ],
+        [
+          [
+            1588,
+            890
+          ],
+          [
+            1633,
+            890
+          ],
+          [
+            1633,
+            902
+          ],
+          [
+            1616,
+            897
+          ]
+        ],
+        [
+          [
+            1588,
+            915
+          ],
+          [
+            1633,
+            915
+          ],
+          [
+            1633,
+            902
+          ],
+          [
+            1616,
+            907
+          ]
+        ],
+        [
+          [
+            1861,
+            884
+          ],
+          [
+            1906,
+            884
+          ],
+          [
+            1906,
+            904
+          ],
+          [
+            1889,
+            895
+          ]
+        ],
+        [
+          [
+            1861,
+            925
+          ],
+          [
+            1906,
+            925
+          ],
+          [
+            1906,
+            904
+          ],
+          [
+            1889,
+            913
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 10
+          }
+        ],
+        [
+          {
+            "name": "arc_slam",
+            "frames": 7,
+            "fps": 22
+          }
+        ],
+        [
+          {
+            "name": "plasma_beam",
+            "frames": 10,
+            "fps": 24
+          }
+        ],
+        [
+          {
+            "name": "emp_pulse",
+            "frames": 9,
+            "fps": 22
+          }
+        ]
+      ],
+      "scale_fix": 1.067
+    },
+    {
+      "file": "ten_03.png",
+      "ref": [
+        3,
+        8
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 10
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 7
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 10
+          }
+        ],
+        [
+          {
+            "name": "block",
+            "frames": 3,
+            "fps": 10,
+            "order": [
+              0,
+              1
+            ],
+            "loop": true
+          },
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ]
+      ],
+      "scale_fix": 1.067
+    },
+    {
+      "file": "ten_04.png",
+      "ref": [
+        2,
+        4
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 3,
+            "fps": 5
+          },
+          {
+            "skip": true,
+            "frames": 3
+          }
+        ],
+        [
+          {
+            "name": "knockdown",
+            "frames": 6,
+            "fps": 10,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 5
+          }
+        ],
+        [
+          {
+            "name": "death",
+            "frames": 8,
+            "fps": 10
+          }
+        ]
+      ],
+      "scale_fix": 1.031
+    },
+    {
+      "file": "ten_04.png",
+      "ref": [
+        2,
+        4
+      ],
+      "rows": [
+        [
+          {
+            "name": "stagger",
+            "frames": 3,
+            "fps": 5,
+            "order": [
+              0,
+              1,
+              2,
+              1
+            ],
+            "loop": true
+          },
+          {
+            "skip": true,
+            "frames": 3
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 5
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ]
+      ],
+      "scale_fix": 1.031
+    },
+    {
+      "file": "ten_05.png",
+      "ref": [
+        1,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "name": "hover",
+            "frames": 6,
+            "fps": 12,
+            "align": "row",
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "interact",
+            "frames": 6,
+            "fps": 4.1,
+            "order": [
+              0,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "name": "rise",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          },
+          {
+            "name": "fall",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "kneel",
+            "frames": 2,
+            "fps": 1,
+            "order": [
+              1
+            ],
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "kneel_off",
+            "frames": 2,
+            "fps": 2,
+            "loop": true
+          }
+        ]
+      ],
+      "scale_fix": 0.98
+    },
+    {
+      "file": "ten_05.png",
+      "ref": [
+        1,
+        5
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "name": "apex",
+            "frames": 2,
+            "fps": 14,
+            "loop": true
+          },
+          {
+            "skip": true,
+            "frames": 2
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 2
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 2
+          }
+        ]
+      ],
+      "scale_fix": 0.98
+    }
+  ]
+}

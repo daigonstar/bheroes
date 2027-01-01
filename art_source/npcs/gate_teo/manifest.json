@@ -1,0 +1,73 @@
+{
+  "id": "gate_teo",
+  "output": "assets/npcs/gate_teo",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 40,
+  "colours": 32,
+  "accents": [
+    "#e8b820",
+    "#c8302c"
+  ],
+  "sheets": [
+    {
+      "file": "../gate_nao/nao_teo.png",
+      "ref": [
+        5,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 4
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 2
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 5
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 2
+          }
+        ],
+        [
+          {
+            "name": "idle",
+            "frames": 2,
+            "fps": 1,
+            "loop": true
+          },
+          {
+            "name": "hang",
+            "frames": 2,
+            "fps": 1,
+            "loop": true
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -153,7 +153,7 @@ func choose() -> void:
 func hints() -> Array:
 	var out := [["pad_a", "key_enter", "EQUIP" if choosing else "CHOOSE"]]
 	if heroes().size() > 1:
-		out.append(["pad_rb", "key_tab", "NEXT HERO"])
+		out.append(["pad_rb", "X", "NEXT HERO"])
 	return out
 
 

@@ -22,15 +22,6 @@ const RUN_TO_LEARN := 140.0
 const CLOSE := 150.0
 const HURT_BELOW := 0.6
 
-## The pictures for each button: [controller, keyboard, letter on the key].
-const GLYPHS := {
-	&"move_left": ["pad_lstick_h", "key_blank", "A"], &"move_right": ["", "key_blank", "D"],
-	&"move_up": ["pad_dpad_up", "key_up", ""], &"move_down": ["pad_dpad_down", "key_down", ""],
-	&"jump": ["pad_a", "key_space", ""], &"attack_light": ["pad_x", "key_blank", "J"], &"attack_heavy": ["pad_y", "key_blank", "L"],
-	&"dash": ["pad_rt", "key_shift", ""], &"dodge": ["pad_b", "key_blank", "O"], &"guard": ["pad_lb", "key_blank", "U"],
-	&"super": ["pad_lt", "key_blank", "H"], &"use_item": ["pad_r3", "key_blank", "E"], &"map": ["pad_back", "key_blank", "M"],
-	&"pause": ["pad_start", "key_esc", ""],
-}
 ## Which lessons put which controls in the row at the bottom of the screen.
 const CONTROLS := {
 	"MOVE": ["move"], "JUMP": ["jump"], "LIGHT": ["light"], "HEAVY": ["heavy"], "DASH": ["dash", "shield", "gate"], "DODGE": ["dodge"],
@@ -85,7 +76,7 @@ func _exit_tree() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.45):
 		_using_pad = true
-	elif event is InputEventKey:
+	elif event is InputEventKey or event is InputEventMouseButton:
 		_using_pad = false
 
 
@@ -250,7 +241,7 @@ func _useful(lesson: Lesson) -> bool:
 		Lesson.When.QUIET:
 			return not StoryCaption.fighting(get_tree())
 		Lesson.When.SHOT_COMING:
-			return _shot_coming()
+			return _shot_coming(lesson.teaches == "crouch")
 		Lesson.When.SWING_COMING:
 			return foe != null and gap < CLOSE and foe.state == Enemy.State.WINDUP
 		Lesson.When.SHIELD_UP:
@@ -286,13 +277,27 @@ func _near_unread_lore() -> bool:
 	return false
 
 
-## A bolt that gets here in under half a second.
-func _shot_coming() -> bool:
+## A bolt that gets here in under half a second. over: only one that a crouch
+## really gets under, so the prompt never promises what isn't true.
+func _shot_coming(over := false) -> bool:
 	for bolt: Bolt in get_tree().get_nodes_in_group(Bolt.GROUP):
 		var gap := hero.global_position + Vector2(0, -30) - bolt.global_position
 		if absf(gap.y) < 50.0 and gap.x * bolt.velocity.x > 0.0 and absf(gap.x) < absf(bolt.velocity.x) * 0.45:
+			if over and not _goes_over(bolt):
+				continue
 			return true
 	return false
+
+
+## Does this bolt pass above a crouching hero, all the way across?
+func _goes_over(bolt: Bolt) -> bool:
+	var half := hero.hero.body_size.x / 2.0 + 3.0 + bolt.size.x / 2.0
+	var top := hero.global_position.y - hero.hero.crouch_height - bolt.size.y / 2.0
+	for side: float in [-half, half]:
+		var time := (hero.global_position.x + side - bolt.global_position.x) / bolt.velocity.x
+		if bolt.global_position.y + bolt.velocity.y * time > top:
+			return false
+	return true
 
 
 # ------------------------------------------------------------------ the prompt
@@ -303,16 +308,18 @@ func _draw_prompt() -> void:
 	var parts: Array = []  # [texture, letter, width]
 	var wide := 0.0
 	for button in _shown.buttons:
-		var look: Array = GLYPHS.get(button, ["", "", ""])
-		var file: String = look[0] if _using_pad else look[1]
-		if file == "":
-			continue
+		var look := ButtonMap.glyph(button, _using_pad)
+		if _using_pad and button in [&"move_left", &"move_right"]:  # one stick for both
+			if button == &"move_right":
+				continue
+			look = ["pad_lstick_h", ""]
+		var file: String = look[0]
 		# Kept: a texture nobody holds is freed after the draw and drawn blank.
 		if not _pictures.has(file):
 			_pictures[file] = load(GLYPH_DIR + file + ".png") as Texture2D
 		var picture: Texture2D = _pictures[file]
 		var w := GLYPH_HEIGHT * picture.get_width() / picture.get_height()
-		parts.append([picture, "" if _using_pad else look[2], w])
+		parts.append([picture, look[1], w])
 		wide += w + 3.0
 	var words := FONT.get_string_size(_shown.text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
 	var box := Vector2(wide + words + 16.0, 24.0)

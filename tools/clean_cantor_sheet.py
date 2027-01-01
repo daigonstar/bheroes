@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tidy Robb's Arch-Cantor sheet, and draw stand-in poses for the two sheets still to come.
+"""Tidy Robb's Arch-Cantor sheet, and draw stand-in poses for any sheet still to come.
 
 Reads art_source/enemies/arch_cantor/originals/arch_cantor_01.png and writes the
 sheets the packer uses beside its manifest. Then pack them:
@@ -16,10 +16,9 @@ On sheet 1:
 
 It also cuts the face shown beside the Cantor's lines (assets/ui/portraits_talk).
 
-Sheets 2 and 3 are made of poses from sheet 1, in the rows and frame counts the
-prompts ask for. When Robb has painted the real one, put it in originals/ under
-the same name: this script then tidies that instead of making a stand-in. Set its
-"ref_ratio" in the manifest again at the same time.
+Sheets 2 and 3 are painted too: tools/build_cantor_sheets.py gets them ready in
+originals/, and this script tidies them. If one is missing there, it makes a
+stand-in from sheet 1's poses instead, in the same rows and frame counts.
 """
 from pathlib import Path
 

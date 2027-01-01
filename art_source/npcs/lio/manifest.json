@@ -1,0 +1,71 @@
+{
+  "id": "lio",
+  "output": "assets/npcs/lio",
+  "cell": [
+    120,
+    96
+  ],
+  "anchor": [
+    60,
+    92
+  ],
+  "height": 52,
+  "colours": 32,
+  "sheets": [
+    {
+      "file": "lio_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 3,
+            "loop": true,
+            "order": [
+              0,
+              0,
+              1,
+              1,
+              3,
+              3,
+              5,
+              5,
+              0,
+              0,
+              2,
+              2,
+              2,
+              0,
+              4,
+              4,
+              5,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "name": "talk",
+            "frames": 6,
+            "fps": 5,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "run",
+            "frames": 8,
+            "fps": 14,
+            "loop": true,
+            "align": "row",
+            "speed": 120
+          }
+        ]
+      ]
+    }
+  ]
+}

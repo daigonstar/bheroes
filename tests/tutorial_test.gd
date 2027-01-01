@@ -163,6 +163,19 @@ func _lessons() -> void:
 	only("StreetDrone1")
 	await at(1100, 0, "heavy", "the drone")
 	guide.learn("heavy")
+	# Its shot is the first one most players see: what the prompt says has to be true.
+	hero._invulnerable = 0.0
+	Party.mark(&"lesson/dodge")
+	check(await until(func() -> bool: return guide.current != null and guide.current.teaches == "crouch", 12.0), "the drone's shot (crouch)")
+	var before := hero.hp
+	input.press(&"move_down")
+	await frames(120)
+	check(hero.hp == before, "...and it goes over")
+	input.release(&"move_down")
+	await frames(20)  # back on their feet, or it counts as learned again
+	Party.keepsakes.erase(&"lesson/dodge")
+	Party.keepsakes.erase(&"lesson/crouch")
+	guide._slowed.clear()
 
 	only("StreetTrooper2")
 	hero._invulnerable = 0.0

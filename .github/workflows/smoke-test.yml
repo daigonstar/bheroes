@@ -73,6 +73,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . res://tests/save_test.tscn
       - name: Run story test
         run: timeout 300 ./godot --headless --path . res://tests/story_test.tscn
+      - name: Text fit test
+        run: timeout 300 ./godot --headless --path . res://tests/text_fit_test.tscn
       - name: Run damage test (armour, and beaten enemies staying down)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/damage_test.tscn
       - name: Run leveling test (the level each ward ends at)
@@ -103,6 +105,8 @@ jobs:
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/kuro_volt_test.tscn
       - name: Input test (RT and the other real buttons, for every hero)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/input_test.tscn
+      - name: Controls test (changing the buttons, and the prompts that follow)
+        run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/controls_test.tscn
       - name: Ward doors test (every way between wards, both directions)
         run: timeout 300 ./godot --headless --path . --fixed-fps 60 res://tests/ward_doors_test.tscn
       - name: Story order test (wards open one by one and stay open)

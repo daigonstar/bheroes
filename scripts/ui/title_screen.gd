@@ -17,7 +17,7 @@ extends Node2D
 ##   assets/sfx/ui_move.wav, ui_accept.wav, ui_back.wav  menu sounds (played
 ##                                                   through the Sfx autoload)
 
-enum State { INTRO, PRESS_START, MENU, OPTIONS, SLOTS, LEAVING }
+enum State { INTRO, PRESS_START, MENU, OPTIONS, SLOTS, LEAVING, CONTROLS }
 
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const FOREGROUND_PATH := "res://assets/ui/title_foreground.png"
@@ -37,16 +37,18 @@ const DIM := Color(0.45, 0.42, 0.55)
 
 const MENU := [&"new_game", &"continue", &"options", &"quit"]
 const MENU_TEXT := {&"new_game": "New Game", &"continue": "Continue", &"options": "Options", &"quit": "Quit"}
-const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"hints": "Tutorial hints", &"screen_shake": "Screen shake", &"rumble": "Rumble", &"music": "Music volume", &"sfx": "Sound volume", &"back": "Back"}
+const OPTIONS_TEXT := {&"all_wards": "All wards (test)", &"fullscreen": "Fullscreen", &"hints": "Tutorial hints", &"screen_shake": "Screen shake", &"rumble": "Rumble", &"music": "Music volume", &"sfx": "Sound volume", &"controls": "Controls", &"back": "Back"}
 
 ## The rows on the Options screen. "All wards" is for testing, so a released
 ## game doesn't have it.
-var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"screen_shake", &"rumble", &"hints", &"back"]
+var options: Array[StringName] = [&"fullscreen", &"music", &"sfx", &"screen_shake", &"rumble", &"hints", &"controls", &"back"]
 
 ## The save slot screen: one card per slot.
 const SLOT_CARD: Texture2D = preload("res://assets/ui/ui_shop_save/save_card.png")
 const SLOT_BOX := Rect2(150, 74, 340, 76)  ## the first card; the rest go below it
 const SLOT_STEP := 84.0
+
+const CONTROLS_BOX := Rect2(14, 10, 612, 326)
 
 const INTRO_TIME := 3.2
 const CAMERA_FROM := Vector3(10.0, 3.0, 32.0)  ## metres; the street plane is z = 0
@@ -67,6 +69,7 @@ var slot_cursor := 0
 var slots_for_new := false
 var slot_confirm := false
 
+var _controls := ControlsPage.new()
 var _logo_tex: Texture2D
 var _foreground_tex: Texture2D
 var _letters_on: Array[float] = []  ## per-letter "lit" time for the neon flicker
@@ -84,6 +87,10 @@ func _ready() -> void:
 		options.insert(3, &"all_wards")
 	foreground.draw.connect(_draw_foreground)
 	ui.draw.connect(_draw_ui)
+	ui.add_child(_controls)
+	_controls.done.connect(func() -> void:
+		_controls.visible = false
+		_set_state(State.OPTIONS))
 	if ResourceLoader.exists(LOGO_PATH):
 		_logo_tex = load(LOGO_PATH)
 	if ResourceLoader.exists(FOREGROUND_PATH):
@@ -120,6 +127,8 @@ func _process(delta: float) -> void:
 			_options_input()
 		State.SLOTS:
 			_slots_input()
+		State.CONTROLS:
+			_controls.handle_input()
 		State.LEAVING:
 			fade.modulate.a = clampf(state_time / 0.9, 0.0, 1.0)
 	_update_camera()
@@ -305,10 +314,19 @@ func _options_input() -> void:
 	elif _pressed_accept():
 		if item == &"back":
 			_close_options()
+		elif item == &"controls":
+			open_controls()
 		else:
 			change_option(item, 1, true)
 	elif Input.is_action_just_pressed(&"ui_cancel"):
 		_close_options()
+
+
+func open_controls() -> void:
+	_play(&"accept")
+	_set_state(State.CONTROLS)
+	_controls.visible = true
+	_controls.enter()
 
 
 func change_option(item: StringName, step: int, wrap := false) -> void:
@@ -346,23 +364,23 @@ func _close_options() -> void:
 
 
 func _pressed_up() -> bool:
-	return Input.is_action_just_pressed(&"ui_up") or Input.is_action_just_pressed(&"move_up")
+	return Input.is_action_just_pressed(&"ui_up")
 
 
 func _pressed_down() -> bool:
-	return Input.is_action_just_pressed(&"ui_down") or Input.is_action_just_pressed(&"move_down")
+	return Input.is_action_just_pressed(&"ui_down")
 
 
 func _pressed_left() -> bool:
-	return Input.is_action_just_pressed(&"ui_left") or Input.is_action_just_pressed(&"move_left")
+	return Input.is_action_just_pressed(&"ui_left")
 
 
 func _pressed_right() -> bool:
-	return Input.is_action_just_pressed(&"ui_right") or Input.is_action_just_pressed(&"move_right")
+	return Input.is_action_just_pressed(&"ui_right")
 
 
 func _pressed_accept() -> bool:
-	return Input.is_action_just_pressed(&"ui_accept") or Input.is_action_just_pressed(&"jump")
+	return Input.is_action_just_pressed(&"ui_accept")
 
 
 # --- Audio ------------------------------------------------------------------
@@ -443,6 +461,13 @@ func _draw_placeholder_rooftop() -> void:
 func _draw_ui() -> void:
 	if state == State.SLOTS:
 		_draw_slots()
+		_draw_footer()
+		return
+	if state == State.CONTROLS:
+		ui.draw_rect(Rect2(0, 0, 640, 360), Color(INK, 0.72))
+		if not MenuPage.nine_on(ui, "menu_frame", CONTROLS_BOX, 16):
+			ui.draw_rect(CONTROLS_BOX, INK)
+		_text_centered("CONTROLS", Vector2(320, 42), 16, AMBER)
 		_draw_footer()
 		return
 	_draw_logo(Vector2(320, 92))
@@ -672,11 +697,15 @@ func _marker(pos: Vector2, facing: int) -> void:
 func _draw_footer() -> void:
 	var version := "v" + str(ProjectSettings.get_setting("application/config/version", ""))
 	ui.draw_string(FONT, Vector2(8, 352), version, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(DIM, 0.7))
-	if state not in [State.MENU, State.OPTIONS, State.SLOTS]:
+	if state not in [State.MENU, State.OPTIONS, State.SLOTS, State.CONTROLS]:
 		return
 	var hints: Array = [["A", "ENTER", "Select"], ["B", "ESC", "Back"]]
 	if state == State.OPTIONS:
 		hints.push_front(["<>", "<>", "Change"])
+	elif state == State.CONTROLS:
+		hints = [["START" if using_pad else "", "ESC", "Keep"]] if _controls.listening else [["B", "ESC", "Back"]]
+		for hint: Array in _controls.hints():
+			hints.push_front([String(hint[0]).trim_prefix("pad_").to_upper(), String(hint[1]).trim_prefix("key_").to_upper(), hint[2]])
 	var x := 632.0
 	for i in range(hints.size() - 1, -1, -1):
 		var h: Array = hints[i]

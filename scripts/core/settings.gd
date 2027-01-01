@@ -1,5 +1,5 @@
 extends Node
-## Player settings: fullscreen and volume. Saved to user://settings.cfg and
+## Player settings: fullscreen, volume and the player's own buttons (ButtonMap). Saved to user://settings.cfg and
 ## applied on boot, so they hold whether the game starts at the title screen
 ## or straight in a level. Also makes sure the Music and SFX buses exist, so
 ## Robb's tracks and sound effects always have somewhere to go.
@@ -79,6 +79,7 @@ func load_settings() -> void:
 	music_volume = clampi(cfg.get_value("audio", "music", music_volume), 0, STEPS)
 	all_wards_open = OS.is_debug_build() and cfg.get_value("testing", "all_wards_open", all_wards_open)
 	sfx_volume = clampi(cfg.get_value("audio", "sfx", sfx_volume), 0, STEPS)
+	ButtonMap.load_from(cfg)
 
 
 func save_settings() -> void:
@@ -90,6 +91,7 @@ func save_settings() -> void:
 	cfg.set_value("game", "rumble", rumble)
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("audio", "sfx", sfx_volume)
+	ButtonMap.save_to(cfg)
 	if OS.is_debug_build():
 		cfg.set_value("testing", "all_wards_open", all_wards_open)
 	cfg.save(PATH)
