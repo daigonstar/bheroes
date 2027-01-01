@@ -26,6 +26,7 @@
 script = ExtResource("district")
 layout_path = "res://levels/ward7_tenement_row/layout.json"
 blender_script = "res://tools/blender/build_ward7_tenement_row.py"
+wet_road = true
 
 [node name="Level" type="Node2D" parent="."]
 

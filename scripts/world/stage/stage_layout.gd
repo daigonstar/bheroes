@@ -34,6 +34,8 @@ static func collect(root: Node, px_per_metre := 40.0) -> Dictionary:
 	for z in _children(root, ^"Stage/ArtZones", "StageArtZone"):
 		var x0: float = z.global_position.x
 		art.append({"x0": _num(x0), "x1": _num(x0 + z.width), "style": z.style, "ground": _num(z.global_position.y)})
+		if not z.wet_road:
+			art[-1]["wet_road"] = false
 	art.sort_custom(func(a, b): return a["x0"] < b["x0"])
 	out["art_zones"] = art
 

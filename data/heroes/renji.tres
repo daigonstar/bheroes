@@ -71,6 +71,7 @@ lunge = 140.0
 next_heavy = &"rising"
 cancel_frame = 8
 breaks_aegis = true
+armour = true
 
 [sub_resource type="Resource" id="Resource_nerde"]
 resource_name = "rising"
@@ -158,6 +159,7 @@ airborne = true
 next_heavy = &"falling_ember"
 cancel_frame = 6
 breaks_aegis = true
+armour = true
 
 [sub_resource type="Resource" id="Resource_ecounter"]
 resource_name = "ember_counter"
@@ -214,6 +216,9 @@ script = ExtResource("3_4jlsk")
 accent = Color(1, 0.5176471, 0.14901961, 1)
 portrait = ExtResource("2_58xd6")
 field_note = "Dashes through fire"
+max_hp = 112
+parry_window = 0.22
+parry_edge_scale = 1.35
 body_size = Vector2(18, 54)
 crouch_frames = PackedStringArray("land:0", "land:1")
 ledge_reach = 78.0

@@ -104,7 +104,7 @@ far = 700.0
 
 [node name="Ward" type="Node3D" parent="Set3D"]
 script = ExtResource("set")
-light_energy_scale = 0.75
+light_energy_scale = 1.2
 own_textures = "res://assets/textures/centre"
 more_textures = PackedStringArray("res://assets/textures/ward7")
 

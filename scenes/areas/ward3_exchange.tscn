@@ -154,8 +154,8 @@ flip = false
 position = Vector2(1010, 0)
 script = ExtResource("giver")
 quest_id = &"ward3_ringing_box"
-offer = PackedStringArray("TOMOE: Exchange, which line, please? Oh! You're standing in front of me. Nobody does that.", "TOMOE: Eleven boxes still work out there. Somebody rings them, every night, from outside. I've never been able to answer.", "RENJI: Why not?", "TOMOE: It only comes in. There are two junctions down: one on the tenement roof, one in the school's top corridor.", "TOMOE: Mend those and I can put a call out. I've got a voice that I'd very much like to say good evening to.")
-remind = PackedStringArray("TOMOE: The tenement roof, and the school's top corridor. Then come and patch it through. Third row, the green jack.")
+offer = PackedStringArray("TOMOE: Exchange, which line, please? Oh! You're standing in front of me. Nobody does that.", "TOMOE: Eleven boxes still work out there. Somebody rings them, every night, from outside. I've never been able to answer.", "RENJI: Why not?", "TOMOE: It only comes in. There are two junctions down: one on the tenement roof, one on the school's.", "TOMOE: Mend those and I can put a call out. I've got a voice that I'd very much like to say good evening to.")
+remind = PackedStringArray("TOMOE: The tenement roof, and the school roof. Then come and patch it through. Third row, the green jack.")
 finish = PackedStringArray("TOMOE: Go ahead, caller. You're connected.", "LANTERN (COMM): ...Hello? Who's that?", "TOMOE: It's Ward-3. Good evening. You ring ten times, and then you say good night. I've been on shift for all of them.", "LANTERN (COMM): ...I didn't know that anybody could hear that.", "TOMOE: I'm not supposed to listen.")
 after = PackedStringArray("TOMOE: They rang at two. Properly rang, I mean, and I properly answered. We talked about soup. I don't know why I cried.")
 

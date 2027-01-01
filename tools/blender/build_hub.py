@@ -45,13 +45,13 @@ class Builder(cw.Builder):
     """The shared Builder, but long boxes (walls, floors) are cut into chunk
     lengths, so every stretch is lit by the lamps next to it."""
 
-    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08):
+    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, pane=None):
         if not self.chunked or x1 - x0 <= cw.CHUNK * 1.5:
-            return super().box(x0, x1, y0, y1, z0, z1, col, mat, grime)
+            return super().box(x0, x1, y0, y1, z0, z1, col, mat, grime, pane=pane)
         a = x0
         while a < x1 - 0.001:
             c = min(x1, (math.floor(a / cw.CHUNK + 0.001) + 1) * cw.CHUNK)
-            super().box(a, c, y0, y1, z0, z1, col, mat, grime)
+            super().box(a, c, y0, y1, z0, z1, col, mat, grime, pane=pane)
             a = c
 
 

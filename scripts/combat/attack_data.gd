@@ -26,6 +26,16 @@ extends Resource
 @export var power := 1.0
 ## Goes off all around the hero: draws rings of light as it lands (EMP Pulse).
 @export var pulse := false
+## Light super-armour: non-launching hits still hurt but don't interrupt this swing.
+@export var armour := false
+## Marks the target on hit so a follow-up backstab or ambush pops it (Kuro).
+@export var marks_target := false
+## Applies a Static charge to the target on hit (Volt).
+@export var applies_static := false
+## Detonates an existing Static charge for bonus damage and Aegis break (Volt).
+@export var pops_static := false
+## Cancels into dash_move on Dash press from cancel_frame onward (Sakura).
+@export var dash_cancel := false
 @export var hitstop := 0.06
 @export var shake := 1.5
 @export_group("Movement")

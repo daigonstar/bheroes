@@ -83,6 +83,13 @@ static func draw_mark(on: CanvasItem, kind: WardAtlas.Mark, at: Vector2, color: 
 			on.draw_rect(Rect2(at + Vector2(0, -7), Vector2(1, 7)), color)
 			on.draw_rect(Rect2(at + Vector2(-2, -1), Vector2(5, 1)), color)
 			on.draw_rect(Rect2(at + Vector2(-1, -10), Vector2(3, 3)), color.lightened(0.4 if fmod(time, 1.2) < 0.6 else 0.0))
+		WardAtlas.Mark.HERO_QUEST:
+			var pulse := fmod(time, 1.1) / 1.1
+			var centre := at + Vector2(0, -6)
+			on.draw_arc(centre, 3.0 + pulse * 6.0, 0.0, TAU, 16, Color(color, (1.0 - pulse) * 0.85), 1.0)
+			_diamond(on, centre, 4.5, DARK)
+			_diamond(on, centre, 3.5, color)
+			_diamond(on, centre, 1.5, color.lightened(0.65))
 
 
 static func _door(on: CanvasItem, at: Vector2, color: Color) -> void:
@@ -102,3 +109,28 @@ static func draw_hero(on: CanvasItem, at: Vector2, color: Color, time: float) ->
 	on.draw_rect(Rect2(at + Vector2(-2, -6), Vector2(5, 6)), DARK)
 	on.draw_rect(Rect2(at + Vector2(-1, -5), Vector2(3, 4)), Color.WHITE)
 	on.draw_rect(Rect2(at + Vector2(-1, -2), Vector2(3, 1)), color)
+
+
+## Clamps a pulsing chevron onto the inner border of `box` when `target` is off-screen.
+static func draw_edge_arrow(on: CanvasItem, box: Rect2, target: Vector2, color: Color, time: float) -> void:
+	var inner := box.grow(-6.0)
+	if inner.has_point(target):
+		return
+	var centre := inner.get_center()
+	var delta := target - centre
+	if delta.length_squared() < 1.0:
+		return
+	var half := inner.size * 0.5
+	var sx := absf(delta.x) / maxf(half.x, 1.0)
+	var sy := absf(delta.y) / maxf(half.y, 1.0)
+	var tip := (centre + delta / maxf(sx, sy)).round()
+	var dir := delta.normalized()
+	var perp := Vector2(-dir.y, dir.x)
+	var pulse := 0.78 + 0.22 * sin(time * 6.0)
+	var fill := color.lightened(0.25)
+	fill.a = pulse
+	var back := tip - dir * 5.0
+	var outline := PackedVector2Array([tip + dir * 1.0, back - dir * 1.0 + perp * 4.0, back - dir * 1.0 - perp * 4.0])
+	var tri := PackedVector2Array([tip, back + perp * 3.0, back - perp * 3.0])
+	on.draw_colored_polygon(outline, DARK)
+	on.draw_colored_polygon(tri, fill)

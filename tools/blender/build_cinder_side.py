@@ -42,11 +42,11 @@ DOJO_BACK = 4.2  # the hall's back wall
 class Builder(hub.Builder):
     """The bunker's Builder, which also takes a texture scale for far buildings."""
 
-    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0):
+    def box(self, x0, x1, y0, y1, z0, z1, col, mat="lit", grime=0.08, uv_scale=1.0, pane=None):
         if uv_scale == 1.0:
-            super().box(x0, x1, y0, y1, z0, z1, col, mat, grime)
+            super().box(x0, x1, y0, y1, z0, z1, col, mat, grime, pane=pane)
         else:
-            cw.Builder.box(self, x0, x1, y0, y1, z0, z1, col, mat, grime, uv_scale)
+            cw.Builder.box(self, x0, x1, y0, y1, z0, z1, col, mat, grime, uv_scale, pane)
 
 
 def load_pieces():
@@ -97,6 +97,7 @@ def doorway(b, cx, y, w=1.5, h=2.5, col=WOOD, tex="tex_planks_dark", lamp=WARM):
     b.box(cx - 0.3, cx + 0.3, y - 0.34, y - 0.16, h + 0.28, h + 0.36, C["steel_dk"])
     b.box(cx - 0.24, cx + 0.24, y - 0.32, y - 0.18, h + 0.23, h + 0.28, hexcol(lamp), "neon")
     b.lamp(cx, y - 1.0, h - 0.2, lamp, 5.5, 1.3)
+    cw.doorstep(b, cx, y - 0.18, 0.0, w)
 
 
 def alley_mouth(b, cx, back=7.0, lamp="ffc46b"):
@@ -111,6 +112,7 @@ def alley_mouth(b, cx, back=7.0, lamp="ffc46b"):
         s = 0.62 - i * 0.17
         b.box(cx - s, cx + s, y - 0.19 - i * 0.01, y - 0.17 - i * 0.01, 0.0, 2.5 - i * 0.35, tuple(v * k for v in hexcol(lamp)), "neon")
     b.lamp(cx, y - 1.1, 1.8, lamp, 5.5, 1.1)
+    cw.doorstep(b, cx, y - 0.2, 0.0, w)
 
 
 def side_wall(b, s):
@@ -553,8 +555,8 @@ def siding(b, w):
     for x in (34.2, 36.6):
         b.box(x, x + 0.22, 1.6, 1.86, 0.0, 2.8, N(1.0), "tex_planks")
     b.box(33.9, 37.1, 1.56, 1.88, 2.8, 3.04, N(1.0), "tex_planks")
-    for i, p in enumerate(("rubble_a", "rubble_c", "rubble_b")):
-        place(b, p, 33.6 + i * 1.7, 0.0, 1.5 - (i % 2) * 0.3)
+    for i in range(3):
+        cw.ref_props.rubble_heap(b, 33.6 + i * 1.7, 0.7 - (i % 2) * 0.3, 0.0, 1.9, i)
     for i in range(9):  # nine small pairs of prints going in
         b.box(33.0 + i * 0.32, 33.12 + i * 0.32, 0.4 + (i % 2) * 0.18, 0.5 + (i % 2) * 0.18, 0.0, 0.012, hexcol("8a8478"))
     paper_lantern(b, 34.9, 1.2, 3.3, "ffc070", r=0.18, drop=0.1)

@@ -17,7 +17,7 @@ const MAIN := "main"
 const GAP := Vector2(160, 80)
 const NAME_ROOM := 320.0
 
-enum Mark { DOOR, DOOR_NEW, DOOR_SHUT, EXIT, EXIT_SHUT, QUEST, QUEST_READY, FIND, RELAY, LOCKED }
+enum Mark { DOOR, DOOR_NEW, DOOR_SHUT, EXIT, EXIT_SHUT, QUEST, QUEST_READY, FIND, RELAY, LOCKED, HERO_QUEST }
 
 var places: Array[WardPlace] = []
 var main: WardPlace
@@ -32,6 +32,10 @@ var _doors: Array[Dictionary] = []
 var _known: Dictionary[String, bool] = {}
 var _finds: Array[Node2D] = []
 var _dirty := false
+## Cached target resolution for the current (quest_id, started, mark) key.
+var _hero_target_key := ""
+var _hero_target_pos := Vector2.ZERO
+var _hero_target_found := false
 
 
 func _init(stage: CinderWardLevel, mission: StringName) -> void:
@@ -91,6 +95,143 @@ func found() -> int:
 
 func hero_at() -> Vector2:
 	return here.to_map(_stage.hero.global_position)
+
+
+func hero_world_pos() -> Vector2:
+	return _stage.hero.global_position if is_instance_valid(_stage) and is_instance_valid(_stage.hero) else Vector2.ZERO
+
+
+func mission_id() -> StringName:
+	return _mission
+
+
+## Live wayfinding target for the active or waiting character quest in this ward,
+## or {} when none applies. Routes through the door graph when the objective
+## sits in another area of the ward.
+func hero_quest_target() -> Dictionary:
+	if _mission == &"" or here == null or not is_instance_valid(_stage):
+		return {}
+	var entry := HeroQuestTracker.entry_for(_mission)
+	if entry.is_empty():
+		return {}
+	var quest: QuestData = entry.quest
+	var started: bool = entry.started
+	var target_pos := _resolve_hero_quest_pos(quest, started)
+	if not _hero_target_found:
+		return {}
+	var target_place := place_at(target_pos)
+	var via_door: BuildingDoor = null
+	var door_label := ""
+	var next_pos := target_pos
+	if target_place != here:
+		via_door = _next_door_to(here, target_place)
+		if via_door == null:
+			return {}
+		next_pos = via_door.global_position
+		door_label = via_door.label
+		if door_label == "":
+			var next_place := _door_dest_place(via_door)
+			door_label = next_place.title if next_place else ""
+	return {
+		"quest": quest,
+		"hero_name": entry.hero_name,
+		"accent": entry.accent,
+		"started": started,
+		"target_place": target_place,
+		"target_pos": target_pos,
+		"next_place": here,
+		"next_pos": next_pos,
+		"map_pos": here.to_map(next_pos),
+		"via_door": via_door,
+		"door_label": door_label,
+	}
+
+
+func _resolve_hero_quest_pos(quest: QuestData, started: bool) -> Vector2:
+	var need_mark: StringName = &""
+	if started and not Party.quest_ready(quest.id):
+		var step := Party.current_step(quest)
+		if step:
+			for m: StringName in step.needs:
+				if not Party.has_mark(m):
+					need_mark = m
+					break
+	var key := "%s|%d|%s" % [String(quest.id), 1 if started else 0, String(need_mark)]
+	if key == _hero_target_key and _hero_target_found:
+		return _hero_target_pos
+	_hero_target_key = key
+	_hero_target_found = false
+	if need_mark == &"":
+		for giver: QuestGiver in get_tree().get_nodes_in_group(&"quest_giver"):
+			if giver.quest_id == quest.id:
+				_hero_target_pos = giver.global_position
+				_hero_target_found = true
+				return _hero_target_pos
+		return Vector2.ZERO
+	var found := _find_mark_pos(need_mark)
+	if found.size() == 1:
+		_hero_target_pos = found[0]
+		_hero_target_found = true
+		return _hero_target_pos
+	return Vector2.ZERO
+
+
+func _find_mark_pos(mark: StringName) -> Array[Vector2]:
+	var mark_str := String(mark)
+	var fallback: Array[Vector2] = []
+	for node in _stage.find_children("*", "Node2D", true, false):
+		if node is StageBoss:
+			var boss := node as StageBoss
+			var boss_mark: Variant = boss.get(&"mark_id")
+			if boss_mark is StringName and boss_mark == mark:
+				return [Vector2(boss.trigger_x, boss.floor_y)]
+		elif node is StoryScene:
+			var scene := node as StoryScene
+			if scene.mark_id == mark or _lines_set_mark(scene.lines, mark_str):
+				return [scene.global_position]
+		elif fallback.is_empty():
+			var prop: Variant = node.get(&"mark_id")
+			if prop is StringName and prop == mark:
+				fallback.append((node as Node2D).global_position)
+	return fallback
+
+
+static func _lines_set_mark(lines: PackedStringArray, mark_str: String) -> bool:
+	for line: String in lines:
+		if not "@mark" in line:
+			continue
+		var parts := line.strip_edges().split(" ", false)
+		for i in parts.size() - 1:
+			if parts[i] == "@mark" and parts[i + 1] == mark_str:
+				return true
+	return false
+
+
+func _next_door_to(from: WardPlace, goal: WardPlace) -> BuildingDoor:
+	var visited := {from: true}
+	var queue: Array[Array] = [[from, null]]
+	while not queue.is_empty():
+		var item: Array = queue.pop_front()
+		var cur: WardPlace = item[0]
+		var first_door: BuildingDoor = item[1]
+		for d in _doors:
+			if d.place != cur or d.to == null or d.to == cur or not (d.node is BuildingDoor):
+				continue
+			if visited.has(d.to):
+				continue
+			var first: BuildingDoor = first_door if first_door != null else (d.node as BuildingDoor)
+			if d.to == goal:
+				return first
+			visited[d.to] = true
+			queue.append([d.to, first])
+	return null
+
+
+func _door_dest_place(door: BuildingDoor) -> WardPlace:
+	for d in _doors:
+		if d.node == door:
+			return d.to
+	return null
 
 
 func ward_title() -> String:
@@ -164,6 +305,12 @@ func marks() -> Array[Dictionary]:
 		if node is Node2D and not (node.has_method(&"map_open") and node.call(&"map_open")):
 			_add_if_seen(out, Mark.LOCKED, node, Color(0.8, 0.7, 1.0))
 	_add_if_seen(out, Mark.RELAY, _stage.get_node(^"Relay") as Node2D, Color(1.0, 0.6, 0.26))
+	var hq := hero_quest_target()
+	if not hq.is_empty():
+		var hq_label: String = hq.door_label if hq.via_door != null else hq.hero_name
+		out.append({"kind": Mark.HERO_QUEST, "at": hq.map_pos, "place": hq.next_place, "color": hq.accent, "text": hq_label})
+		if hq.via_door != null and (hq.target_place as WardPlace).visited():
+			out.append({"kind": Mark.HERO_QUEST, "at": (hq.target_place as WardPlace).to_map(hq.target_pos), "place": hq.target_place, "color": hq.accent, "text": hq.hero_name})
 	return out
 
 

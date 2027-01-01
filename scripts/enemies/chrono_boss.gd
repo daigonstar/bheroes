@@ -22,6 +22,10 @@ extends BossBody
 
 ## He has left a mark he will come back to.
 signal marked(at: Vector2)
+## He has anchored the player to a spot and will rewind them back there.
+signal hero_marked(at: Vector2)
+signal hero_rewound(to: Vector2)
+signal hero_slipped
 ## The arena changes: the pockets open (the second half) or the rift does.
 signal pockets_open
 signal rift_open
@@ -30,6 +34,10 @@ const EMERALD := StasisPocket.EMERALD
 const GHOST_FOR := 0.45
 ## How long the mark lies there before he is back on it.
 const MARK_WAITS := 3.2
+## How long a player-rewind anchor waits before snapping them back.
+const HERO_MARK_WAITS := 3.2
+const LEASH_SLOW := 1.4
+const ECHO_SLOW := 1.2
 const LANDS_OPEN := 1.5
 const WAVE_SPEED := 300.0
 const SLOWED_FOR := 2.6
@@ -38,10 +46,13 @@ const SLOWED_FOR := 2.6
 
 ## Where the mark is (level position), while there is one.
 var echo := Vector2.INF
+## Where the player is anchored (world position), while a Time Leash is active.
+var hero_echo := Vector2.INF
 ## The arena's edges, so that he never blinks into a wall. The fight sets them.
 var arena := Vector2(-INF, INF)
 
 var _echo_left := 0.0
+var _hero_echo_left := 0.0
 var _last_pick: StringName = &""
 var _shots := 0
 var _shot_clock := 0.0
@@ -80,6 +91,9 @@ var _pockets := EnemyMove.make(&"pockets", {
 var _mark := EnemyMove.make(&"mark", {
 	"anim": &"cast", "windup": 0.3, "active": 0.12, "recovery": 0.1, "cooldown": 0.0,
 })
+var _leash := EnemyMove.make(&"leash", {
+	"anim": &"cast", "windup": 0.42, "active": 0.14, "recovery": 0.35, "cooldown": 0.5,
+})
 var _rewind := EnemyMove.make(&"rewind", {
 	"anim": &"slash_2", "windup": 0.42, "active": 0.2, "recovery": 0.6, "cooldown": 0.9, "armour": true,
 	"hitbox": Rect2(-44, -78, 100, 78), "damage": 15, "knockback": Vector2(200, -240),
@@ -102,10 +116,18 @@ func _physics_process(delta: float) -> void:
 			_ghosts.remove_at(i)
 	if has_mark() and not frozen and state != State.DEAD:
 		_echo_left -= delta
+	if has_hero_mark() and not frozen and state != State.DEAD:
+		_hero_echo_left -= delta
+		if _hero_echo_left <= 0.0:
+			_rewind_hero()
 
 
 func has_mark() -> bool:
 	return echo != Vector2.INF
+
+
+func has_hero_mark() -> bool:
+	return hero_echo != Vector2.INF
 
 
 func _think(delta: float) -> void:
@@ -139,6 +161,8 @@ func _pick(dx: float) -> EnemyMove:
 	var pick := _echoes
 	if desperate and _last_pick != &"time_rift" and (_rifts == 0 or randf() < 0.3):
 		pick = _time_rift
+	elif not has_hero_mark() and _last_pick != &"leash" and randf() < (0.38 if turned else 0.24):
+		pick = _leash
 	elif turned and not has_mark() and _last_pick != &"mark" and randf() < 0.45:
 		pick = _mark
 	elif dx <= close_range + 14.0:
@@ -198,6 +222,41 @@ func _leave_mark() -> void:
 	marked.emit(echo)
 
 
+## Anchors the player's current spot and briefly slows them; when the ring closes,
+## they are rewound straight back unless they dodge-roll the snap.
+func _mark_hero() -> void:
+	var target := find_target() as HeroController
+	if target == null or target.state == HeroController.State.DEAD:
+		return
+	hero_echo = target.global_position
+	_hero_echo_left = HERO_MARK_WAITS * (0.8 if desperate else 1.0)
+	target.slow_down(0.58, LEASH_SLOW)
+	Sfx.play_at(&"small_bell", hero_echo)
+	AttackFx.pulse(get_parent(), hero_echo + Vector2(0, -34), EMERALD, 54.0)
+	hero_marked.emit(hero_echo)
+
+
+func _rewind_hero() -> void:
+	var to := hero_echo
+	hero_echo = Vector2.INF
+	_hero_echo_left = 0.0
+	var target := find_target() as HeroController
+	if target == null or target.state == HeroController.State.DEAD:
+		return
+	if target.state == HeroController.State.DODGE or target._invulnerable > 0.0:
+		Sfx.play_at(&"parry", target.global_position)
+		AttackFx.pulse(get_parent(), target.global_position + Vector2(0, -34), Color(0.85, 1.0, 0.94), 48.0)
+		hero_slipped.emit()
+		return
+	AttackFx.pulse(get_parent(), target.global_position + Vector2(0, -34), EMERALD, 56.0)
+	target.global_position = Vector2(clampf(to.x, arena.x + 24.0, arena.y - 24.0), to.y)
+	target.velocity = Vector2.ZERO
+	Sfx.play_at(&"bell_toll", target.global_position)
+	AttackFx.pulse(get_parent(), target.global_position + Vector2(0, -34), EMERALD, 72.0)
+	GameFeel.shake(3.0, 0.22)
+	hero_rewound.emit(to)
+
+
 ## Back to the mark, whether he likes it or not. The cue is the mark itself: its
 ## ring has closed.
 func _go_back() -> void:
@@ -232,6 +291,8 @@ func _move_started(move: EnemyMove) -> void:
 			_shot_clock = 0.0
 		&"mark":
 			_leave_mark()
+		&"leash":
+			_mark_hero()
 		&"pockets":
 			pace = 0.9
 			Sfx.play(&"overcharge")
@@ -274,7 +335,8 @@ func _throw_echo() -> void:
 		aim = (target.global_position + Vector2(0, -34) - muzzle).normalized()
 		if signf(aim.x) != facing:
 			aim = Vector2(facing, 0)
-	Bolt.fire(get_parent(), muzzle, aim * 260.0, {"damage": 7, "source": self, "color": EMERALD, "size": Vector2(20, 4)})
+	var bolt := Bolt.fire(get_parent(), muzzle, aim * 260.0, {"damage": 7, "source": self, "color": EMERALD, "size": Vector2(20, 4)})
+	bolt.add_to_group(&"chrono_echo")
 
 
 func _move_ended(move: EnemyMove) -> void:
@@ -290,6 +352,8 @@ func drag_down(who: HeroController) -> void:
 func stagger(time: float) -> void:
 	super(time)
 	echo = Vector2.INF  # knocked off his count: that way back is gone
+	hero_echo = Vector2.INF
+	_hero_echo_left = 0.0
 
 
 func _on_last_stand() -> void:
@@ -318,6 +382,20 @@ func _draw() -> void:
 		draw_line(at, at + Vector2(0, -72), Color(0.85, 1.0, 0.94, 0.8), 1.5)
 		draw_arc(at + Vector2(0, -36), 12.0 + 34.0 * t, 0.0, TAU, 32, EMERALD, 2.0)
 		draw_line(at + Vector2(-22, -1), at + Vector2(22, -1), EMERALD, 2.0)
+	if has_hero_mark():
+		var hat := hero_echo - here
+		var ht := clampf(_hero_echo_left / HERO_MARK_WAITS, 0.0, 1.0)
+		draw_circle(hat + Vector2(0, -34), 10.0, Color(EMERALD, 0.18))
+		draw_arc(hat + Vector2(0, -34), 10.0 + 36.0 * ht, 0.0, TAU, 32, Color(0.85, 1.0, 0.94, 0.9), 2.0)
+		draw_line(hat + Vector2(-24, -1), hat + Vector2(24, -1), EMERALD, 2.5)
+		for i in 12:
+			var w := Vector2.from_angle(TAU * i / 12.0 - PI / 2.0)
+			draw_line(hat + Vector2(0, -34) + w * 14.0, hat + Vector2(0, -34) + w * 19.0, Color(EMERALD, 0.7), 1.0)
+		var target := find_target() as HeroController
+		if target:
+			var hpos := target.global_position - here + Vector2(0, -34)
+			draw_dashed_line(hat + Vector2(0, -34), hpos, Color(EMERALD, 0.55), 1.5, 6.0)
+			draw_arc(hpos, 18.0 + 18.0 * ht, 0.0, TAU, 24, Color(EMERALD, 0.75), 1.5)
 	if current_move and state == State.WINDUP and current_move.id == &"time_rift":
 		# The ring that says how long is left before it runs out along the floor.
 		var t := clampf(_state_time / current_move.windup, 0.0, 1.0)

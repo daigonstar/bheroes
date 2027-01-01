@@ -98,7 +98,7 @@ far = 300.0
 
 [node name="Ward" type="Node3D" parent="Set3D"]
 script = ExtResource("set")
-light_energy_scale = 0.85
+light_energy_scale = 1.36
 own_textures = "res://assets/textures/ward3"
 more_textures = PackedStringArray("res://assets/textures/centre", "res://assets/textures/ward7", "res://assets/textures/metro", "res://assets/textures/dock19", "res://assets/textures/cinder_side")
 
@@ -371,12 +371,14 @@ position = Vector2(-64, 0)
 script = ExtResource("art")
 style = "street"
 width = 1864.0
+wet_road = false
 
 [node name="Avenue" type="Node2D" parent="Stage/ArtZones"]
 position = Vector2(1800, 0)
 script = ExtResource("art")
 style = "street"
 width = 2000.0
+wet_road = false
 
 [node name="Intake" type="Node2D" parent="Stage/ArtZones"]
 position = Vector2(3800, 0)
@@ -818,7 +820,7 @@ x_range = 400.0
 [node name="IntakeDone" type="Node2D" parent="Stage/Story"]
 position = Vector2(5480, 0)
 script = ExtResource("beat")
-lines = PackedStringArray("RENJI: That's the last of them. Nobody gets in a van tonight.", "SAKURA: They still want the blankets. | LANTERN (COMM): Leave them the blankets. A blanket's a blanket.", "SAKURA: ...That's fair. It's cold. || RENJI: Fair enough. It's cold.", "LANTERN (COMM): There's food in those vans as well. Somebody ought to hand it round. It doesn't have to be you.")
+lines = PackedStringArray("RENJI: That's the last of them. Nobody gets in a van tonight.", "SAKURA: They still want the blankets.", "LANTERN (COMM): Leave them the blankets. A blanket's a blanket.", "SAKURA: ...That's fair. It's cold. || RENJI: Fair enough. It's cold.", "LANTERN (COMM): There's food in those vans as well. Somebody ought to hand it round. It doesn't have to be you.")
 x_range = 300.0
 
 [node name="TimeScar" type="Node2D" parent="Stage/Story"]
@@ -931,15 +933,15 @@ script = ExtResource("phone")
 until_mark = &"ward3_phone"
 
 [node name="StationClock" type="Node2D" parent="Stage/Quests"]
-position = Vector2(300, -96)
+position = Vector2(300, -150)
 script = ExtResource("clock")
-radius = 12.0
+radius = 18.0
 z_index = -1
 
 [node name="SquareClock" type="Node2D" parent="Stage/Quests"]
-position = Vector2(10040, 12)
+position = Vector2(10040, -60)
 script = ExtResource("clock")
-radius = 12.0
+radius = 23.0
 glowing = true
 z_index = -1
 
@@ -987,7 +989,7 @@ depth = 1.35
 tint = Color(0.82, 0.9, 0.95, 1)
 
 [node name="Resident2" type="Node2D" parent="People"]
-position = Vector2(1470, 0)
+position = Vector2(1530, 0)
 script = ExtResource("npc")
 sheet_id = &"centre_crowd_03"
 depth = 1.6
@@ -1155,7 +1157,7 @@ position = Vector2(8800, 0)
 [node name="ChronoFight" type="Node2D" parent="."]
 script = ExtResource("fight")
 song_kicks_in = 14.7
-choruses = PackedFloat32Array(72, 146, 237)
+choruses = PackedFloat32Array(90.5, 159.6, 237.9)
 weakness_hint = PackedStringArray("LANTERN (COMM): That dash takes everything he has. Let it go by, and then hit him. And he always comes back to his own mark.")
 boss_title = "CHRONO"
 boss_subtitle = "The Stopped Hour"

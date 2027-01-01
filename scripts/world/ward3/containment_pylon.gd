@@ -8,7 +8,8 @@ extends Node2D
 signal struck
 
 const STEEL := Color(0.5, 0.54, 0.6)
-const SPRITE := preload("res://assets/textures/ward3/scar_pylon.png")
+## How tall the model is, in game pixels.
+const MODEL_HEIGHT := 116.0
 
 @export var mark_id: StringName = &""
 @export var platforms: Array[NodePath] = []
@@ -19,6 +20,7 @@ const SPRITE := preload("res://assets/textures/ward3/scar_pylon.png")
 
 var whole := true
 var _t := 0.0
+var _model: Ps1Set
 
 
 func _ready() -> void:
@@ -36,6 +38,7 @@ func _ready() -> void:
 	shape.position = Vector2(0, -height / 2.0)
 	box.add_child(shape)
 	add_child(box)
+	_add_model.call_deferred()
 	if mark_id != &"" and Party.has_mark(mark_id):
 		_let_go.call_deferred()
 
@@ -52,8 +55,24 @@ func take_hit(hit: HitInfo) -> bool:
 	return true
 
 
+func _add_model() -> void:
+	_model = Ward3Model.add(self, "pylon")
+	if _model:
+		_model.scale = Vector3.ONE * height / MODEL_HEIGHT
+		Ward3Model.move(_model, global_position)
+		_show_light()
+
+
+## Its ring of light is the only glowing part of the model.
+func _show_light() -> void:
+	for part: MeshInstance3D in _model.find_children("*neon*", "MeshInstance3D", true, false):
+		part.visible = whole
+
+
 func _let_go() -> void:
 	whole = false
+	if _model:
+		_show_light()
 	for path in platforms:
 		var slab := get_node_or_null(path) as DebrisPlatform
 		if slab:
@@ -69,9 +88,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var glow := StasisPocket.EMERALD
-	var w := height * (float(SPRITE.get_width()) / float(SPRITE.get_height()))
-	var tint := Color.WHITE if whole else Color(0.42, 0.45, 0.48, 0.85)
-	draw_texture_rect(SPRITE, Rect2(-w * 0.5, -height, w, height), false, tint)
+	if _model == null:
+		draw_rect(Rect2(-8, -height, 16, height), STEEL if whole else STEEL.darkened(0.5))
 	if whole:
 		var beat := 0.5 + 0.5 * sin(_t * 6.0)
 		draw_circle(Vector2(0, -height * 0.84), 8.0 + beat * 3.0, Color(glow, 0.22))

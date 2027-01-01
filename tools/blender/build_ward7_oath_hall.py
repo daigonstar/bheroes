@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cinder_ward as cw  # noqa: E402
 from build_cinder_ward import C, X, Z  # noqa: E402
-from build_ward7 import AMBER, BRIGHT, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, door_x, place, sign  # noqa: E402
+from build_ward7 import AMBER, BRIGHT, COOL, DIM, GRATE, OUT_DIR, RED, ROOT, STEEL, door_x, place, roof_piece, sign  # noqa: E402
 
 LAYOUT = os.path.join(ROOT, "levels", "ward7_oath_hall", "layout.json")
 BACK = 4.2
@@ -142,7 +142,7 @@ def dress(b, layout):
     # Back room: swords on a rack, and a closed platform behind glass.
     for i in range(6):
         b.box(70.0, 73.2, 1.3, 1.36, 0.35 + i * 0.16, 0.4 + i * 0.16, C["steel"] if i % 2 else LACQUER, "lit")
-    b.box(73.4, right, BACK - 0.5, BACK, 0.0, 5.4, STEEL, "tex_tunnel_tiles")
+    b.box(73.4, right, BACK - 0.5, BACK, 0.0, 5.4, (0.24, 0.21, 0.23), "tex_tunnel_tiles")
     place(b, "door_hazard_tall", 74.75, 0.0, BACK - 0.62, col=STEEL)
     sign(b, "sign_arrow", 74.8, 3.4, BACK - 0.62, RED)
     for d in layout.get("doors", []):
@@ -150,8 +150,9 @@ def dress(b, layout):
         x = door_x(d, y, 3300.0)
         place(b, "door3d_noodle", x, 0.0, y, col=(0.7, 0.62, 0.58))
         b.lamp(x, 1.8, 2.0, PAPER, 4.5, 1.0)
+        cw.doorstep(b, x, y, 0.0, 1.7)
     for piece, x, y in (("crates", 6.0, 3.0), ("cabinets", 16.0, 3.4), ("trash_can", 66.2, 3.2), ("crates", 77.0, 2.8)):
-        place(b, piece, x, 0.0, y, col=STEEL)
+        roof_piece(b, piece, x, 0.0, y)
 
 
 def main():

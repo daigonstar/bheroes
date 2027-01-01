@@ -50,7 +50,7 @@ def dress(b, layout):
     cradles(b, 7.6, 40.0, 0.0, 3.9, TOP, 3.8, PALE)
     for d in layout["doors"]:
         door(b, "clinic_doors" if d["id"] == "ward_door" else "door_service", door_x(d, BACK - 0.12, WIDTH), 0.0, BACK - 0.12, CYAN)
-    door(b, "door_ward", X(1700), 0.0, 1.9, BLUE)  # bed twelve
+    door(b, "door_ward", X(1700), 0.0, 1.9, BLUE, step=False)  # bed twelve
     b.box(X(1700) - 1.5, X(1700) + 3.6, 2.2, BACK, 0.0, 3.2, CLINIC, "tex_clinic_tile")
     b.box(X(1800) - 0.3, X(1800) + 0.3, 2.12, 2.18, 1.5, 1.9, hexcol(WHITE), "neon")
     glow_card(b, "sign_recovery", 6.0, 3.6, BACK - 0.2, CYAN, 5.0, 0.8)

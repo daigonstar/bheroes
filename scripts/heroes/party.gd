@@ -42,9 +42,10 @@ const XP_PER_LEVEL := 200
 ## A kill pays its written XP in a ward made for this level (MissionData.hero_level),
 ## and more in later wards: one made for level 8 pays double.
 const KILL_XP_LEVEL := 4.0
-## Heroes above the ward's level get this much less from its kills for each level
-## they're ahead, so replaying a ward doesn't run away with the levels...
-const AHEAD_XP_LOSS := 0.25
+## Heroes above the ward's level get this much less from its kills and ward side
+## quests for each level they're ahead, so clearing side areas or replaying a
+## ward doesn't run away with the levels...
+const AHEAD_XP_LOSS := 0.75
 ## ...but never less than this share.
 const AHEAD_XP_LEAST := 0.1
 var levels := {}
@@ -1221,7 +1222,12 @@ func finish_quest(quest_id: StringName) -> bool:
 	if quest.reward_item != &"":
 		give(quest.reward_item)
 	add_credits(quest.reward_credits)
-	gain_xp(quest.reward_xp)
+	var ward_level := 0
+	if quest.ward != &"" and quest.hero == &"":
+		var mission := MissionData.find(quest.ward)
+		if mission:
+			ward_level = mission.hero_level
+	gain_xp(quest.reward_xp, ward_level)
 	return true
 
 

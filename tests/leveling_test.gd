@@ -16,7 +16,7 @@ const BOSS_SCENES := {
 const BOSS_HELPERS := {&"cinder_ward": 20, &"ward7": 30, &"flooded_metro": 60, &"dock19": 0, &"city_centre": 20, &"ward3": 0}
 ## How far from a ward's hero_level the main path may end, and doing everything.
 const MAIN_SLACK := 1
-const ALL_SLACK := 2
+const ALL_SLACK := 1
 
 var failures: Array[String] = []
 
@@ -50,18 +50,20 @@ func _rules() -> void:
 	Party.gain_kill_xp(10, 8)
 	check(Party.get_xp(&"renji") == 120, "a ward made for level 8 pays double")
 	Party.reset()
+	Party.levels[&"renji"] = 5
+	Party.gain_kill_xp(100, 4)
+	check(Party.get_xp(&"renji") == 25, "one level ahead of the ward, a kill pays a quarter")
 	Party.levels[&"renji"] = 6
 	Party.gain_kill_xp(100, 4)
-	check(Party.get_xp(&"renji") == 50, "two levels ahead of the ward, a kill pays half")
-	Party.levels[&"renji"] = 30
-	Party.gain_kill_xp(100, 4)
-	check(Party.get_xp(&"renji") == 60, "far ahead of it, a tenth")
+	check(Party.get_xp(&"renji") == 35, "two levels ahead of it, a tenth")
 	Party.gain_xp(100)
-	check(Party.get_xp(&"renji") == 160, "quest XP is always paid in full")
+	check(Party.get_xp(&"renji") == 135, "hero and board quest XP is paid in full")
+	Party.gain_xp(100, 4)
+	check(Party.get_xp(&"renji") == 145, "ward side quest XP tapers when ahead of the ward")
 
 
 func _count(mission: MissionData) -> Dictionary:
-	var out := {"mission": mission, "main": [], "side": [], "boss": [], "quests": 0}
+	var out := {"mission": mission, "main": [], "side": [], "boss": [], "quests": []}
 	var stage: Node = (load(mission.scene) as PackedScene).instantiate()
 	for node in stage.find_children("*", "", true, false):
 		if node is Enemy and not node.passive:
@@ -82,7 +84,7 @@ func _count(mission: MissionData) -> Dictionary:
 	check(BOSS_SCENES.has(mission.id), "%s: its boss is listed in this test" % mission.id)
 	for quest: QuestData in Party.quests.values():
 		if quest.ward == mission.id and quest.hero == &"":
-			out.quests += quest.reward_xp
+			out.quests.append(quest.reward_xp)
 	return out
 
 
@@ -91,11 +93,14 @@ func _play(wards: Array, everything: bool) -> void:
 	Party.reset()
 	for ward: Dictionary in wards:
 		var mission: MissionData = ward.mission
-		var kills: Array = ward.main + (ward.side if everything else []) + ward.boss
+		var kills: Array = ward.main + (ward.side if everything else [])
 		for amount: int in kills:
 			Party.gain_kill_xp(amount, mission.hero_level)
 		if everything:
-			Party.gain_xp(ward.quests)
+			for amount: int in ward.quests:
+				Party.gain_xp(amount, mission.hero_level)
+		for amount: int in ward.boss:
+			Party.gain_kill_xp(amount, mission.hero_level)
 		var level := Party.get_level(&"renji")
 		var slack := ALL_SLACK if everything else MAIN_SLACK
 		check(absi(level - mission.hero_level) <= slack, "%s ends at level %d (made for %d)" % [mission.id, level, mission.hero_level])

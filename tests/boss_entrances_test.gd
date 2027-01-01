@@ -299,7 +299,15 @@ func _boss_rules() -> void:
 	h.source = null
 	var before := hero.hp
 	hero.take_hit(h)
-	check(before - hero.hp == 18, "60%% of a boss hit gets past any armour (%d of 30)" % (before - hero.hp))
+	check(before - hero.hp == 18, "60%% of a 0.6-bite hit gets past any armour (%d of 30)" % (before - hero.hp))
+	hero._invulnerable = 0.0
+	hero._enter(HeroController.State.MOVE)
+	var h2 := hit(30)
+	h2.bite = boss.bite
+	h2.source = null
+	before = hero.hp
+	hero.take_hit(h2)
+	check(before - hero.hp == 14, "45%% of a default boss hit gets past any armour (%d of 30)" % (before - hero.hp))
 	hero.stats.defense = stats
 	# The roll: far, safe, and rewarded when it's late.
 	await until(func() -> bool: return hero.state == HeroController.State.MOVE and hero.is_on_floor(), 200)

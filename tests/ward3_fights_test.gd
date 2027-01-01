@@ -195,6 +195,41 @@ func _chrono() -> void:
 	check(await until(func() -> bool: return him.weak_left > 0.0, 400), "he comes back to his mark, wide open")
 	check(absf(him.position.x - mark.x) < 40.0, "exactly there")
 
+	# Player rewind (Time Leash): marks hero's spot, slows them, then rewinds them back.
+	await calm()
+	await stand(-140.0)
+	var leash_spot := hero.global_position
+	him.start_move(him._leash)
+	check(await until(func() -> bool: return him.has_hero_mark(), 80), "he marks the player's position")
+	check(hero.is_slowed(), "marking the player slows them")
+	hero.global_position.x = clampf(leash_spot.x + 220.0, fight.arena_left + 40.0, fight.arena_right - 40.0)
+	hero._invulnerable = 0.0
+	check(await until(func() -> bool:
+		him._cooldown = 5.0
+		return not him.has_hero_mark(), 320, false), "the player mark runs out")
+	check(absf(hero.global_position.x - leash_spot.x) < 16.0, "and rewinds the player back to the marked spot")
+
+	# Dodge-rolling at the snap slips the rewind.
+	await calm()
+	await stand(-140.0)
+	var slip_spot := hero.global_position
+	him._mark_hero()
+	var far_x := clampf(slip_spot.x + 220.0, fight.arena_left + 40.0, fight.arena_right - 40.0)
+	hero.global_position.x = far_x
+	him._hero_echo_left = 0.08
+	(hero.input as ScriptedInput).tap(&"dodge")
+	check(await until(func() -> bool:
+		him._cooldown = 5.0
+		return not him.has_hero_mark(), 40, false), "the rewind fires during a dodge")
+	check(absf(hero.global_position.x - slip_spot.x) > 100.0, "dodge-rolling slips the rewind")
+
+	# Staggering Chrono breaks an active player mark.
+	await calm()
+	him._mark_hero()
+	check(him.has_hero_mark(), "player mark is active before stagger")
+	him.stagger(0.6)
+	check(not him.has_hero_mark(), "staggering Chrono breaks the player mark")
+
 	# The rift: on the ground it slows you, in the air it goes by.
 	await calm()
 	await stand(-120.0)

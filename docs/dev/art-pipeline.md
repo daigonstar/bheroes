@@ -307,6 +307,20 @@ Screenshots of the level without playing it:
 godot --path . --script res://tools/godot/capture_level.gd -- /tmp/shots 260,0 4350,150
 ```
 
+### Doors stand on the floor
+
+The back wall is 2 to 5 m behind the line the hero walks on, so a door placed
+there on its own looks like it floats. Every door you can use needs:
+
+- **a step**: `doorstep()` in `build_cinder_ward.py` lays a slab from the door to
+  the hero's feet. The `door()` helpers call it for you;
+- **the right spot**: `door_x()` works out where to draw it, because things at
+  the back slide sideways near the ends of an area;
+- **a lamp**. A door that's only for show gets `step=False` and no lamp;
+- **a clear front**: no crates, benches or planters across it.
+
+`tools/godot/capture_doors.gd` photographs every door in a ward so you can check.
+
 ## In-game UI art
 
 Prompts for the HUD, menus, dialogue, boss bar, shop, save, icons, button
@@ -391,3 +405,10 @@ letters. `python3 tools/slice_font.py` cuts it into `assets/fonts/painted.png`
 and `painted.fnt`; Godot imports the `.fnt` as a normal font. A bitmap font
 doesn't resize, so cut it at the size you will draw it (`--cap 14` is the
 capital height in game pixels). Check it with `tools/godot/capture_font.gd`.
+
+## The rail-lancer's gun
+
+The sniper's gun turns with its laser. While it aims, the game draws two pieces from
+`assets/enemies/rail_lancer/aim.png`: the kneeling body, and the head, arms and gun. After packing a
+new rail-lancer sheet, run `python tools/make_lancer_aim.py preview.png` and look at the preview. If the
+cut is off, change the shapes at the top of that script.

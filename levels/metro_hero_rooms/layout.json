@@ -19,8 +19,8 @@
   "checkpoints": [],
   "zones": [],
   "doors": [
-    {"id":"vestry_door","x":110,"y":0,"style":"door","label":"BACK TO THE PLATFORM","inside":true},
-    {"id":"rack_door","x":1310,"y":0,"style":"door","label":"BACK TO THE LOBBY","inside":true}
+    {"id":"vestry_door","x":165,"y":0,"style":"door","label":"BACK TO THE PLATFORM","inside":true},
+    {"id":"rack_door","x":1365,"y":0,"style":"door","label":"BACK TO THE LOBBY","inside":true}
   ],
   "side_areas": [
     {"id":"vestry","x":0,"y":-280,"w":800,"h":380},

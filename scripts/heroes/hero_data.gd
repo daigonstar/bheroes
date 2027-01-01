@@ -90,7 +90,23 @@ extends Resource
 @export var can_dodge := true
 ## Speed of the roll. 440 covers about 135 px, nearly two hero heights.
 @export var dodge_speed := 440.0
+## Seconds after a roll begins that still count as a perfect dodge.
+@export var perfect_dodge_window := 0.2
+## Seconds after a roll ends before another may start.
+@export var dodge_cooldown := 0.16
 @export var can_guard := true
+## Seconds after raising guard that count as a parry.
+@export var parry_window := 0.16
+## Scales the PARRY_EDGE bonus per stack (1.0 is the baseline 30/50/70%).
+@export var parry_edge_scale := 1.0
+## Scales chip damage taken through a non-parry guard on boss/bite hits.
+@export var guard_chip_mult := 1.0
+## Upward speed bump applied when an airborne hit lands (Sakura's air juggling).
+@export var air_hit_lift := 0.0
+## Landing an air finisher or dive refunds one air jump (once per jump).
+@export var air_jump_on_dive_hit := false
+## Move usable on Dash while hovering without losing hover lift (Volt).
+@export var hover_attack_move: StringName = &""
 @export var can_grab_ledges := true
 ## How far above the feet (px) the hands are in the last ledge_grab frame.
 ## The hero hangs so the hands sit on the ledge's top edge, and only grabs

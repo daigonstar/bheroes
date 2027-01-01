@@ -86,7 +86,6 @@ func _draw() -> void:
 		return
 	var c := accent if open() else Color(0.6, 0.6, 0.7)
 	_draw_sign(c)
-	draw_rect(Rect2(-14.0, -2.0, 28.0, 2.0), Color(c, 0.75 if _hero else 0.35))
 	if _hero and usable() and not StoryScene.showing:
 		draw_prompt(self, prompt if open() else shut_prompt, prompt_y(), c)
 

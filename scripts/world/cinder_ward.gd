@@ -314,6 +314,7 @@ func _build_art_zones() -> void:
 		street.x_end = float(z["x1"])
 		street.style = String(z.get("style", "street"))
 		street.ground = float(z.get("ground", 0.0))
+		street.wet_road = bool(z.get("wet_road", true))
 		street.lamps = ward.lamps if ward else []
 		add_child(street)
 		move_child(street, level_root.get_index())

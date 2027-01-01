@@ -71,17 +71,29 @@ func is_warning() -> bool:
 	return not sealed and super.is_warning()
 
 
+func _build_model(m: StageModel) -> void:
+	_model = m
+	for y: float in [-4.0, -height]:
+		m.block(Rect2(-3, y, width + 6, 4), -0.12, 0.35, "metal", Color(0.44, 0.38, 0.46))
+	var n := maxi(int(width / 8.0), 2)
+	for i in n:
+		var x := roundf(lerpf(3.0, width - 3.0, float(i) / (n - 1)))
+		m.block(Rect2(x - 2, -7, 4, 3), -0.04, 0.08, "metal", Color(1.0, 0.26, 0.28))
+		m.block(Rect2(x - 2, -height + 4, 4, 3), -0.04, 0.08, "metal", Color(1.0, 0.26, 0.28))
+
+
 func _draw() -> void:
 	# Emitter plates on the floor and ceiling.
-	for y in [-4.0, -height]:
+	for y in ([] if _model else [-4.0, -height]):
 		draw_rect(Rect2(0, y, width, 4), Color(0.2, 0.18, 0.24))
 		draw_rect(Rect2(0, y, width, 1), Color(0.5, 0.42, 0.48))
 	var editor := Engine.is_editor_hint()
 	var n := maxi(int(width / 8.0), 2)
 	for i in n:
 		var x := roundf(lerpf(3.0, width - 3.0, float(i) / (n - 1)))
-		draw_rect(Rect2(x - 2, -6, 4, 3), Color(0.75, 0.2, 0.22))
-		draw_rect(Rect2(x - 2, -height + 3, 4, 3), Color(0.75, 0.2, 0.22))
+		if _model == null:
+			draw_rect(Rect2(x - 2, -6, 4, 3), Color(0.75, 0.2, 0.22))
+			draw_rect(Rect2(x - 2, -height + 3, 4, 3), Color(0.75, 0.2, 0.22))
 		if editor or is_active():
 			var flicker := 0.85 + 0.15 * sin(_clock * 40.0 + i)
 			draw_line(Vector2(x, -6), Vector2(x, -height + 6), Color(BEAM, 0.28), 5.0)

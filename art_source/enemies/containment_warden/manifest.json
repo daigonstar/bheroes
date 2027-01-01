@@ -1,0 +1,239 @@
+{
+  "id": "containment_warden",
+  "output": "assets/enemies/containment_warden",
+  "cell": [
+    192,
+    128
+  ],
+  "anchor": [
+    96,
+    122
+  ],
+  "height": 84,
+  "colours": 96,
+  "sheets": [
+    {
+      "file": "containment_warden_01.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "idle",
+            "frames": 6,
+            "fps": 7,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "walk",
+            "frames": 8,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "cleave",
+            "frames": 6,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "anchor_drop",
+            "frames": 6,
+            "fps": 12
+          }
+        ]
+      ]
+    },
+    {
+      "file": "containment_warden_02_reactions.png",
+      "ref": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "name": "hurt",
+            "frames": 2,
+            "fps": 12
+          }
+        ],
+        [
+          {
+            "name": "stagger",
+            "frames": 5,
+            "fps": 10,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "launched",
+            "frames": 2,
+            "fps": 8,
+            "loop": true,
+            "align": "row"
+          }
+        ],
+        [
+          {
+            "name": "ko",
+            "frames": 5,
+            "fps": 10
+          }
+        ]
+      ]
+    }
+  ],
+  "reuse": {
+    "sweep_windup": {
+      "fps": 8,
+      "from": [
+        [
+          "cleave",
+          0
+        ]
+      ]
+    },
+    "sweep": {
+      "fps": 14,
+      "from": [
+        [
+          "cleave",
+          0
+        ],
+        [
+          "walk",
+          3
+        ],
+        [
+          "cleave",
+          5
+        ]
+      ]
+    },
+    "charge_windup": {
+      "fps": 5,
+      "from": [
+        [
+          "cleave",
+          5
+        ],
+        [
+          "cleave",
+          4
+        ],
+        [
+          "walk",
+          0
+        ]
+      ]
+    },
+    "charge": {
+      "fps": 16,
+      "loop": true,
+      "from": [
+        [
+          "walk",
+          0
+        ],
+        [
+          "walk",
+          1
+        ],
+        [
+          "walk",
+          2
+        ],
+        [
+          "walk",
+          3
+        ],
+        [
+          "walk",
+          4
+        ],
+        [
+          "walk",
+          5
+        ],
+        [
+          "walk",
+          6
+        ],
+        [
+          "walk",
+          7
+        ]
+      ]
+    },
+    "throw_windup": {
+      "fps": 5,
+      "from": [
+        [
+          "idle",
+          0
+        ],
+        [
+          "hurt",
+          0
+        ]
+      ]
+    },
+    "throw": {
+      "fps": 10,
+      "from": [
+        [
+          "idle",
+          1
+        ],
+        [
+          "idle",
+          2
+        ],
+        [
+          "idle",
+          3
+        ]
+      ]
+    },
+    "seal_windup": {
+      "fps": 6,
+      "loop": true,
+      "from": [
+        [
+          "anchor_drop",
+          0
+        ],
+        [
+          "anchor_drop",
+          1
+        ]
+      ]
+    },
+    "seal": {
+      "fps": 8,
+      "from": [
+        [
+          "anchor_drop",
+          2
+        ],
+        [
+          "anchor_drop",
+          3
+        ],
+        [
+          "anchor_drop",
+          3
+        ]
+      ]
+    }
+  }
+}

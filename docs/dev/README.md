@@ -31,6 +31,7 @@ that step needs.
 | **This page** | Setting up, running the game, the daily loop, where everything lives |
 | [architecture.md](architecture.md) | How the code fits together: scenes, autoloads, the hero state machine, combat, input, party and gear, levels, the 3D-behind-2D trick |
 | [stage-editing.md](stage-editing.md) | Editing a stage visually: blocks, checkpoints, zones, decoration, the 3D rebuild |
+| [props-3d.md](props-3d.md) | The 3D props: painted sheet to model to ward, and how to keep a street calm |
 | [party.md](party.md) | Who goes on a mission: the two-hero rule, the "Who goes?" cards, what each hero can do, side missions for one hero |
 | [hero-missions.md](hero-missions.md) | The side missions that belong to one hero, and the pieces they add |
 | [hero-secrets.md](hero-secrets.md) | Places only some heroes can reach: what's where, how they open for a new hero, and how to add one |

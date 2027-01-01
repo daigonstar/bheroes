@@ -60,7 +60,7 @@ def dress(b, layout):
         cw.arch_rib(b, x, 0.0, 3.4, 9.6, BACK, 14)
         if min(abs(x - X(s)) for s in SIGNS) > 4.6:
             b.box(x - 0.04, x + 0.04, 3.6, 3.68, 6.2, top, STEEL, "tex_metal")
-            b.cyl((x, 3.64, 5.9), 0.4, 0.4, "z", tuple(c * 0.8 for c in hexcol(BRASS)), 10, "neon")
+            cw.paper_lantern(b, x, 3.64, 6.2, hexcol(BRASS), 0.34, 0.9)
         b.lamp(x, 2.4, 6.4, BRASS, 9.0, 1.1)
         b.lamp(x, 4.0, 2.6, LAMP, 6.5, 0.7)
         x += 7.2
@@ -74,7 +74,7 @@ def dress(b, layout):
     for x in (X(2230), X(2420), X(2600)):
         b.lamp(x, 2.4, 1.9, LAMP, 6.0, 1.0)
     for x in (X(700), X(1240), X(2060)):
-        place(b, "cargo", x, 0.0, 3.4, col=(0.5, 0.46, 0.44))
+        place(b, "cargo", x, 0.0, 3.4, col=(0.95, 0.9, 0.86))
     for d in layout["doors"]:
         light = {"shrine_stair": "a878ff", "pump_tunnel": "8af0c0"}.get(d["id"], COLD)
         metro.door(b, d, 5.4, WIDTH, light=light)

@@ -44,6 +44,9 @@ func _begin_fight() -> void:
 	chrono.arena = Vector2(arena_left, arena_right)
 	get_parent().add_child(chrono)
 	chrono.pockets_open.connect(_on_pockets_open)
+	chrono.hero_marked.connect(func(_at: Vector2) -> void: bar.say("TIME MARKED — REWIND"))
+	chrono.hero_rewound.connect(func(_to: Vector2) -> void: bar.say("REWOUND"))
+	chrono.hero_slipped.connect(func() -> void: bar.say("TIME SLIPPED"))
 	chrono.defeated.connect(_on_defeated)
 	tear = RiftTear.new()
 	tear.open_at_start = false
@@ -126,16 +129,23 @@ func _physics_process(delta: float) -> void:
 				and hero.state != HeroController.State.DODGE and hero._invulnerable <= 0.0 and not hero.is_slowed():
 			chrono.drag_down(hero)
 			bar.say("SLOWED")
+	# Phase 1+ emerald echo blades also apply a short temporal drag on contact.
+	for bolt: Node2D in get_tree().get_nodes_in_group(&"chrono_echo"):
+		if bolt.global_position.distance_to(hero.global_position + Vector2(0, -34)) < 24.0 \
+				and hero.state != HeroController.State.DODGE and hero._invulnerable <= 0.0 and not hero.is_slowed():
+			hero.slow_down(0.68, ChronoBoss.ECHO_SLOW)
 
 
 func _on_defeated(_e: Node) -> void:
 	phase = 3
+	if is_instance_valid(chrono):
+		chrono.hero_echo = Vector2.INF
 	StrikeLine.clear(get_tree())
 	clear_shots()
 	_close_pockets()
 	bar.say("CHRONO STEPS BACK")
 	StoryCaption.hush(get_tree())
-	StoryCaption.say(get_tree(), parting)
+	StoryCaption.say(get_tree(), StoryCaption.for_crew(parting))
 	var take := _take
 	var him := chrono
 	await get_tree().create_timer(2.6, false).timeout
