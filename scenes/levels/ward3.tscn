@@ -691,7 +691,7 @@ width = 820.0
 trigger_offset = 160.0
 
 [node name="TenementDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(2100, 0)
+position = Vector2(1790, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../Areas/Tenements/Stage/Doors/StreetDoor")
 label = "THE TENEMENT WALKWAYS"

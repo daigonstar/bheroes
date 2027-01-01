@@ -139,7 +139,7 @@ style = "door"
 opens_from_other_side = &"centre_market_open"
 
 [node name="VaultDoor" type="Area2D" parent="Stage/Doors"]
-position = Vector2(2000, 0)
+position = Vector2(1848, 0)
 script = ExtResource("hero_door")
 gate_id = &"centre_vault"
 seal = "lasers"

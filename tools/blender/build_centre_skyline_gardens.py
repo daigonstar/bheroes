@@ -80,7 +80,7 @@ def dress(b, layout):
             b.lamp(x, -0.6, z + 2.2, (WARM, WHITE)[i % 2], 5.5, 0.9)
     door(b, "glass_doors", door_x(layout["doors"][0], BACK - 0.12, WIDTH), 0.0, BACK - 0.12, GOLD)
     glow_card(b, "sign_gardens", 9.4, 3.2, BACK - 0.3, GOLD, 5.0, 0.9)
-    for x in (8.0, 16.6, 25.4):
+    for x in (8.0, 16.6, 28.2):
         place(b, "planter", x, 0.0, 2.4, col=CARD)
     for x in (13.0, 21.4):
         place(b, "bench", x, 0.0, 2.0, col=CARD)
@@ -96,13 +96,14 @@ def dress(b, layout):
     place(b, "cabinets", 6.0, GALLERY, 2.6, col=CARD)
     for x in (10.0, 18.0, 24.0):
         place(b, "planter", x, GALLERY, 2.6, col=CARD)
-    # The party: tables with glasses, one long banner of a man they admire.
+    # The party: tables with glasses.
     for x in (16.4, 21.6, 27.6):
         b.box(x - 0.8, x + 0.8, 1.7, 2.5, GALA + 0.55, GALA + 1.0, SHADE, "tex_marble")  # a cloth over it
         b.box(x - 0.1, x + 0.1, 2.0, 2.2, GALA, GALA + 0.9, BRASS, "tex_metal")
         for k in range(5):
             b.quad(x - 0.64 + k * 0.28, x - 0.46 + k * 0.28, GALA + 1.0, GALA + 1.3, 1.9, "pane_glassware", "glow", (0.9, 0.72, 0.4))
-    glow_card(b, "tall_voss", 32.6, GALA + 0.2, BACK - 0.3, BLUE, 5.0, 0.9)
+    # One long banner of a man they admire, in the lobby: the only room tall enough for it.
+    glow_card(b, "tall_voss", 24.4, 0.6, BACK - 0.3, BLUE, 5.0, 0.7)
     # The lift's rails.
     lift = layout["platforms"][0]
     for x in (X(lift["x"]) - 0.1, X(lift["x"] + lift["w"])):

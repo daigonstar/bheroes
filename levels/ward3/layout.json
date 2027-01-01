@@ -82,7 +82,7 @@
     {"id":"second_escort","left":4760,"right":5580,"trigger_x":4920,"floor":0}
   ],
   "doors": [
-    {"id":"tenement_door","x":2100,"y":0,"style":"door","label":"THE TENEMENT WALKWAYS","inside":false},
+    {"id":"tenement_door","x":1790,"y":0,"style":"door","label":"THE TENEMENT WALKWAYS","inside":false},
     {"id":"exchange_door","x":3620,"y":0,"style":"door","label":"THE TELEPHONE EXCHANGE","inside":false},
     {"id":"school_door","x":5520,"y":0,"style":"door","label":"WARD-3 PRIMARY","inside":false},
     {"id":"walkway_door","x":5700,"y":0,"style":"door","label":"THE TENEMENT WALKWAYS","inside":false},
