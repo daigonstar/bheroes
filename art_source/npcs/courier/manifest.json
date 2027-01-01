@@ -132,14 +132,14 @@
           {
             "name": "walk",
             "frames": 12,
-            "fps": 20.8,
+            "fps": 15.1,
             "loop": true,
             "align": "row",
             "pitch": [
-              300,
+              282,
               155
             ],
-            "speed": 55
+            "speed": 45
           }
         ]
       ]
