@@ -282,7 +282,7 @@ Create a professional character reference sheet (model sheet) for a video game, 
 
 ART STYLE: match the drawing style of the attached Renji and Volt reference sheets exactly: clean modern anime / comic line art, bold even black ink outlines, flat cel shading with one soft shadow tone, crisp edges, realistic proportions. This is smooth illustration, NOT pixel art. Use the attached sheets ONLY for drawing style and presentation: do not copy their faces, hair, clothes or bodies.
 
-CHARACTER: Edda Marsh, in her sixties, a face-painter at an android factory. Small and round-shouldered, brown hair going grey in a loose bun with a thin paintbrush stuck through it, reading glasses pushed up on the forehead, a warm, tired face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
+CHARACTER: Edda Marsh, 25 years old, a face-painter at an android factory. Small and slight, warm brown hair in a loose, messy bun with a thin paintbrush stuck through it and strands falling round the face, round glasses pushed up on the forehead, a warm, tired young face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
 You are drawing this character for the first time: follow the description closely.
 The design is IDENTICAL in every drawing on the sheet: same face, hair, clothes, colours, proportions, and every item worn on the same side of the body.
 
@@ -734,7 +734,7 @@ BACKGROUND AND TECHNICAL RULES:
 - SOLO character only: never draw an opponent, target or duplicate.
 - No ground shadows, text, numbers, labels or UI. Between the sprites there is only empty background.
 
-CHARACTER: Edda Marsh, exactly as on the attached reference sheet `edda.png`: in her sixties, a face-painter at an android factory. Small and round-shouldered, brown hair going grey in a loose bun with a thin paintbrush stuck through it, reading glasses pushed up on the forehead, a warm, tired face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
+CHARACTER: Edda Marsh, exactly as on the attached reference sheet `edda.png`: 25 years old, a face-painter at an android factory. Small and slight, warm brown hair in a loose, messy bun with a thin paintbrush stuck through it and strands falling round the face, round glasses pushed up on the forehead, a warm, tired young face made for talking. A pale work smock covered in fine flecks of blue and skin-tone paint, with two big front pockets, a blue scarf, plain dark trousers, flat shoes.
 Take only the character from the reference sheet, not its background, notes or drawing style.
 
 EXACT LAYOUT: 4 HORIZONTAL ROWS (28 sprites), left to right:
