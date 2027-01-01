@@ -130,10 +130,10 @@ The chanter has no staff, so in sheet 2 leave the staff out.
 
 ## Astrella (`astrella`, 72 px)
 
-She is on screen for about a minute, and has to look like she belongs to a different world from everybody else. Attach: `references/lodestone-beacon/games/sprites/astrella.png`, `references/lodestone-beacon/games/portraits/astrella.png` and `references/lodestone-beacon/story/images/ep3b-astrella-descent.jpg`.
+She is on screen for about a minute, and has to look like she belongs to a different world from everybody else. Attach: `references/characters/astrella.png`.
 
 ```text
-CHARACTER: Astrella, the last Astral Mage. Match the attached references exactly for face, hair and outfit: a cloak of deep violet with starlight in its lining. No chrome, no wires, no grime: she is the only clean thing in the picture. Ancient, calm, not unkind. Her feet never touch the ground. Accent colour: pale gold and violet starlight in the lining of the cloak only.
+CHARACTER: Astrella, the last Astral Mage. Match the attached model sheet exactly for face, hair and outfit: very long lavender hair, a gold crescent-moon ornament at the brow, a midnight-indigo hooded cloak with gold filigree edging and starlight in its lining, a violet tunic, dark leggings, violet boots. She holds a slim silver staff with an eight-pointed crystal star in the hand away from the viewer, upright and close to her body. No chrome, no wires, no grime: she is the only clean thing in the picture. Ancient, calm, not unkind. Her feet never touch the ground. Accent colour: pale gold and violet starlight in the lining of the cloak only.
 ```
 
 **Sheet 1** (`astrella_01.png`)

@@ -1,36 +1,14 @@
 {
   "id": "takeda",
-  "source": "references/lodestone-beacon/games/sprites/takeda.png (placeholder art)",
+  "source": "art_source/npcs/takeda/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "density": 2,
-  "cell_w": 86,
-  "cell_h": 83,
-  "anchor_x": 35,
-  "anchor_y": 81,
+  "density": 3,
+  "cell_w": 120,
+  "cell_h": 96,
+  "anchor_x": 60,
+  "anchor_y": 92,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 4,
-      "fps": 5,
-      "loop": true
-    },
-    "stand": {
-      "row": 1,
-      "frames": 1,
-      "fps": 6,
-      "loop": true
-    },
-    "block": {
-      "row": 2,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "kneel": {
-      "row": 3,
-      "frames": 1,
-      "fps": 6,
-      "loop": true
-    }
+    "stand": {"row": 0, "frames": 18, "fps": 3, "loop": true, "boxes": [[0, 0, 32, 74, 44, 19], [32, 0, 32, 74, 44, 19], [64, 0, 32, 75, 44, 18], [96, 0, 32, 75, 44, 18], [128, 0, 32, 74, 44, 19], [160, 0, 32, 74, 44, 19], [192, 0, 32, 75, 44, 18], [224, 0, 32, 75, 44, 18], [256, 0, 32, 74, 44, 19], [288, 0, 32, 74, 44, 19], [320, 0, 32, 75, 44, 18], [352, 0, 32, 75, 44, 18], [384, 0, 32, 73, 44, 20], [416, 0, 32, 72, 44, 21], [448, 0, 32, 72, 44, 21], [480, 0, 32, 73, 44, 20], [512, 0, 32, 75, 44, 18], [544, 0, 32, 74, 44, 19]]},
+    "kneel": {"row": 1, "frames": 6, "fps": 6, "loop": true, "boxes": [[576, 0, 58, 56, 31, 37], [634, 0, 58, 56, 31, 37], [692, 0, 58, 56, 31, 37], [750, 0, 58, 56, 31, 37], [808, 0, 58, 56, 31, 37], [866, 0, 58, 56, 31, 37]]}
   }
 }

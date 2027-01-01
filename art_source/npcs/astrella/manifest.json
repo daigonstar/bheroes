@@ -39,10 +39,31 @@
             "name": "victory",
             "frames": 6,
             "fps": 6,
-            "loop": true
+            "loop": true,
+            "order": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
           }
         ]
       ]
     }
+  ],
+  "accents": [
+    "#f0c040",
+    "#fbe38a",
+    "#8fb4ff"
   ]
 }

@@ -1,120 +1,15 @@
 {
   "id": "astrella",
-  "source": "references/lodestone-beacon/games/sprites/astrella.png (placeholder art)",
+  "source": "art_source/npcs/astrella/manifest.json (built by tools/pack_hero_sheets.py)",
   "sheet": "sheet.png",
-  "density": 2,
+  "density": 3,
   "cell_w": 180,
-  "cell_h": 85,
+  "cell_h": 120,
   "anchor_x": 90,
-  "anchor_y": 83,
+  "anchor_y": 112,
   "animations": {
-    "idle": {
-      "row": 0,
-      "frames": 4,
-      "fps": 7,
-      "loop": true
-    },
-    "run": {
-      "row": 1,
-      "frames": 6,
-      "fps": 12,
-      "loop": true
-    },
-    "jump_squat": {
-      "row": 2,
-      "frames": 1,
-      "fps": 30,
-      "loop": false
-    },
-    "rise": {
-      "row": 3,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "apex": {
-      "row": 4,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "fall": {
-      "row": 5,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "land": {
-      "row": 6,
-      "frames": 1,
-      "fps": 20,
-      "loop": false
-    },
-    "light": {
-      "row": 7,
-      "frames": 3,
-      "fps": 16,
-      "loop": false
-    },
-    "heavy": {
-      "row": 8,
-      "frames": 4,
-      "fps": 12,
-      "loop": false
-    },
-    "special": {
-      "row": 9,
-      "frames": 4,
-      "fps": 12,
-      "loop": false
-    },
-    "block": {
-      "row": 10,
-      "frames": 1,
-      "fps": 10,
-      "loop": true
-    },
-    "hurt": {
-      "row": 11,
-      "frames": 2,
-      "fps": 10,
-      "loop": false
-    },
-    "knockdown": {
-      "row": 12,
-      "frames": 2,
-      "fps": 8,
-      "loop": false
-    },
-    "air": {
-      "row": 13,
-      "frames": 3,
-      "fps": 14,
-      "loop": false
-    },
-    "sweep": {
-      "row": 14,
-      "frames": 4,
-      "fps": 16,
-      "loop": false
-    },
-    "special2": {
-      "row": 15,
-      "frames": 4,
-      "fps": 12,
-      "loop": false
-    },
-    "super": {
-      "row": 16,
-      "frames": 5,
-      "fps": 10,
-      "loop": false
-    },
-    "victory": {
-      "row": 17,
-      "frames": 2,
-      "fps": 4,
-      "loop": true
-    }
+    "idle": {"row": 0, "frames": 8, "fps": 7, "loop": true, "boxes": [[0, 0, 62, 74, 59, 39], [62, 0, 62, 74, 59, 39], [124, 0, 62, 75, 59, 38], [186, 0, 62, 74, 59, 39], [248, 0, 62, 74, 59, 39], [310, 0, 62, 74, 59, 39], [372, 0, 62, 75, 59, 38], [434, 0, 60, 74, 60, 39]]},
+    "super": {"row": 1, "frames": 8, "fps": 10, "loop": false, "boxes": [[494, 0, 62, 75, 59, 38], [556, 0, 64, 75, 58, 38], [620, 0, 64, 74, 58, 39], [684, 0, 58, 74, 61, 39], [742, 0, 60, 74, 60, 39], [802, 0, 64, 75, 58, 38], [866, 0, 62, 75, 59, 38], [928, 0, 62, 75, 59, 38]]},
+    "victory": {"row": 2, "frames": 14, "fps": 6, "loop": true, "boxes": [[990, 0, 62, 75, 59, 38], [1052, 0, 62, 75, 59, 38], [1114, 0, 62, 75, 59, 38], [1176, 0, 62, 75, 59, 38], [1238, 0, 62, 75, 59, 38], [1300, 0, 62, 75, 59, 38], [0, 75, 62, 75, 59, 38], [62, 75, 62, 75, 59, 38], [124, 75, 62, 75, 59, 38], [186, 75, 62, 75, 59, 38], [248, 75, 62, 75, 59, 38], [310, 75, 62, 75, 59, 38], [372, 75, 62, 75, 59, 38], [434, 75, 62, 75, 59, 38]]}
   }
 }
