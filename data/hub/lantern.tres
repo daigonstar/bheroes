@@ -28,7 +28,7 @@ after = &"flooded_metro"
 first = PackedStringArray("Lantern: I lost you for eleven minutes down there. I kept calling. I expect I sounded a bit foolish.", "Lantern: Whatever it was, you can tell me when you're ready. I won't bring it up over supper.", "Renji: ...Okay.", "Lantern: Now, the drive. Nine trucks a night go to Dock 19 with their headlights off. Would you find out what's in them?")
 lines = PackedStringArray("Lantern: There's a barge at berth four, and it will have a manifest. That's the list of what's on board. Bring me that, and bring yourselves back.")
 more = Array[PackedStringArray]([PackedStringArray("Lantern: The metro's relay is off. Three people walked out of Meridian Halt this morning and asked what day it was. That's a start."), PackedStringArray("Lantern: Take dry boots if you're heading to Dock 19. The sea air gets into everything, and the salt eats the joints."), PackedStringArray("Lantern: You don't have to explain what happened in the nave, Renji. Just tell me if it happens again.")])
-routine = PackedStringArray("listen", "idle", "table", "walk", "idle", "walk")
+routine = PackedStringArray("listen", "idle", "table", "go 1054", "back 4", "home", "idle", "go Volt", "chat Volt", "home")
 
 [sub_resource type="Resource" id="dock19"]
 script = ExtResource("2")
@@ -36,7 +36,7 @@ after = &"dock19"
 first = PackedStringArray("Lantern: I've read that list all the way through, twice. Two hundred and twelve people. I wanted somebody to have read it properly.", "Lantern: They're being sent to a Cure Clinic in the city centre. The form has a space for how many come home again. Somebody typed 'none'.")
 lines = PackedStringArray("Lantern: The next transport leaves at eleven tonight. You can ride in behind it. Take pictures of everything, and eat before you go, please.")
 more = Array[PackedStringArray]([PackedStringArray("Lantern: Ignis stopped by the top of the stairs earlier. He didn't come down. He just asked if you were still stubborn. I said yes."), PackedStringArray("Lantern: The city centre's brighter than the outer wards. Don't let the clean paint fool you—the locks are heavier there."), PackedStringArray("Lantern: Volt's been going through the manifest for hours. Remind her to step away from the board now and then, would you?")])
-routine = PackedStringArray("table", "idle", "walk", "listen", "walk")
+routine = PackedStringArray("table", "idle", "go Volt", "chat Volt", "home", "listen", "go 1054", "back 4", "home")
 
 [sub_resource type="Resource" id="city_centre"]
 script = ExtResource("2")
@@ -44,7 +44,7 @@ after = &"city_centre"
 first = PackedStringArray("Lantern: I need to say something, and I'd like you to listen. You did that right. All of it.", "Lantern: Voss had that speech written before we ever sent a picture. I should have thought of that, and I didn't. That part is mine.")
 lines = PackedStringArray("Lantern: The clinic's vans are going to Ward-3 next, and I don't know anybody inside. I'm working on it. Will you please go to bed?")
 more = Array[PackedStringArray]([PackedStringArray("Lantern: Three small pirate frequencies popped up in the city centre after the broadcast. They're replaying your footage. Voss didn't catch all of it."), PackedStringArray("Lantern: Keep an eye on Sakura. She's taking the crowd's reaction harder than she's saying."), PackedStringArray("Lantern: You're all still here, and nobody's in a cell. On a night like this, I'll take that. Get some rest.")])
-routine = PackedStringArray("listen", "table", "walk", "listen", "walk")
+routine = PackedStringArray("listen", "table", "go 1054", "back 5", "home", "idle", "go 944 left", "listen", "home")
 
 [sub_resource type="Resource" id="lamp_at_gate"]
 script = ExtResource("2")

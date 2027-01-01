@@ -5,7 +5,7 @@ extends Area2D
 ## does with Action, then fill in the matching fields. Drag it anywhere in the
 ## 2D view; Size is the area the hero has to stand in.
 
-enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER }
+enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER, SIT }
 
 @export var action := Action.TALK
 ## The word shown next to the Up prompt, e.g. "Talk".
@@ -32,6 +32,18 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER
 @export var speaker: NodePath
 ## Moves along with the speaker, for someone who strolls about.
 @export var follows := false
+## What Renji does as he uses it: a row of his bunker sheet. Empty: reaches out
+## for things with buttons, and turns to look at things on the wall.
+@export var hero_anim: StringName = &""
+@export_group("Seat")
+## Where Renji sits (Sit): metres back and metres up, and which way he faces.
+@export var seat_depth := 0.45
+@export var seat_lift := 0.0
+@export var seat_faces_left := false
+## Somebody who shuffles along to make room, and where to, in pixels from the left.
+@export var makes_room: NodePath
+@export var makes_room_at := 0.0
+@export_group("")
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
 

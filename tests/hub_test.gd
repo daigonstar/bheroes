@@ -329,6 +329,7 @@ func _run() -> void:
 	await press(&"ui_cancel")
 	await frames(15)
 	cat.position.x = cat_home + cat.walks - 1.0
+	cat._step = cat.routine.find("walk")
 	cat._heading = 1.0
 	cat.act(&"walk")
 	await frames(30)
@@ -486,6 +487,87 @@ func _who_goes() -> void:
 	await frames(5)
 
 
+# ------------------------------------------------------------------ company
+
+## Talking on their feet or sitting down, chats, and Renji's seats.
+func _company() -> void:
+	print("Company")
+	await _visit(3, true)
+	var sakura: HubNpc = hub.get_node("People/SakuraAtHome")
+	var cat: HubNpc = hub.get_node("People/Cat")
+	var subaru: HubNpc = hub.get_node("People/Subaru")
+	var regular: HubNpc = hub.get_node("People/OldRegular")
+	sakura.talk(true, 1270.0)
+	check(sakura.sprite.animation == &"talk", "on the sofa, Sakura talks sitting down")
+	sakura.listen(true)
+	check(sakura.sprite.animation == &"sit", "...and listens when it's Renji's turn")
+	sakura.talk(false)
+	check(sakura.sprite.animation == &"laugh", "...and laughs afterwards")
+	sakura._step = Array(sakura.routine).find("go 1396 right")
+	sakura._carry_on()
+	await frames(30)
+	sakura.talk(true, 1200.0)
+	check(sakura.sprite.animation == &"talk_stand" and sakura.sprite.flip_h, "stopped on the way, Sakura talks standing up, facing you")
+	var stopped := sakura.position.x
+	await frames(20)
+	check(sakura.position.x == stopped, "...and stands still for it")
+	sakura.talk(false)
+	await frames(20)
+	check(sakura.position.x > stopped and sakura.sprite.animation == &"walk", "...then goes on")
+	cat.position.x = 1480.0
+	sakura.place(1400.0)
+	sakura.home_x = 1290.0
+	sakura._step = Array(sakura.routine).find("go Cat")
+	sakura._carry_on()
+	await frames(150)
+	check(sakura.sprite.animation == &"kneel" and cat._host == sakura, "the cat waits to be stroked")
+	cat.away = true
+	sakura._step = Array(sakura.routine).find("go Cat")
+	sakura._part()
+	sakura._hold = 0.0
+	sakura._carry_on()
+	await frames(10)
+	check(sakura.routine[sakura._step] == "home", "...and if it's gone, Sakura goes home")
+	cat.away = false
+	subaru._step = Array(subaru.routine).find("chat OldRegular")
+	subaru._carry_on()
+	await frames(5)
+	check(subaru.sprite.animation == &"talk" and regular.sprite.animation == &"sit", "Subaru has a word with the old regular")
+	await frames(140)
+	check(subaru.sprite.animation == &"idle" and regular.sprite.animation == &"talk", "...who answers")
+	await stand_at(Vector2(496, 0))
+	await press(&"move_up")
+	check(regular.sprite.animation == &"talk" and subaru._company == null, "...until you come and talk")
+	await frames(12)
+	await press(&"ui_cancel")
+	await frames(15)
+	check(regular._host == null and not regular._talking, "...and then everybody gets on with things")
+
+	sakura.place(1290.0)
+	sakura.new_routine(["sit"])
+	await stand_at(Vector2(1252, 0))
+	check(hub.station == station("Sofa"), "there's room on the sofa")
+	await press(&"move_up")
+	await frames(40)
+	check(hub.seat == station("Sofa") and not hero.visible and hub.sitter.sprite.animation == &"sit", "Renji sits down")
+	check(is_equal_approx(sakura.position.x, 1308.0), "...and Sakura moves up")
+	check(hub.station == station("Sakura"), "...close enough to talk")
+	input.axis = 1.0
+	await frames(4)
+	input.axis = 0.0
+	await frames(40)
+	check(hub.seat == null and hero.visible and is_equal_approx(sakura.position.x, 1290.0), "a step, and he's up again")
+	await stand_at(Vector2(576, 0))
+	Party.credits = 1000
+	hub.open_shop()
+	hub.buy_meal(Party.MEAL_ORDER[0])
+	hub.panel.close()
+	await frames(60)
+	check(hub.seat == station("BarStool") and hub.sitter.sprite.animation == &"eat", "a bowl from Subaru is eaten at the bar")
+	hub.stand_up()
+	await _visit(3, true)
+
+
 # ------------------------------------------------------------------ the story
 
 const CHAPTERS: Array[StringName] = [&"cinder_ward", &"ward7", &"flooded_metro", &"dock19", &"city_centre"]
@@ -568,7 +650,7 @@ func _ignis() -> void:
 			check(_shown("People/Ignis") and hub.station == station("Ignis"), "another day he's back, and you can talk to him")
 			await press(&"move_up")
 			var ignis: HubNpc = hub.get_node("People/Ignis")
-			check(hub.panel.is_open and ignis.sprite.animation == ignis.talk_anim and ignis.talk_anim == &"talk", "...and he answers with his mouth full")
+			check(hub.panel.is_open and ignis.sprite.animation == &"talk" and ignis.sitting(), "...and he answers with his mouth full")
 			heard[hub.panel._pages[0] if "_pages" in hub.panel else ""] = true
 			await frames(12)
 			await press(&"ui_cancel")
@@ -645,21 +727,26 @@ func _story() -> void:
 	print("Walks")
 	HubNpc.stay_home = false
 	await _visit(3, true)
-	for who: String in ["Lantern", "SakuraAtHome", "Kuro"]:
+	for who: String in ["Lantern", "SakuraAtHome", "Kuro", "Volt"]:
 		var npc: HubNpc = hub.get_node("People/" + who)
 		var place := station(who.trim_suffix("AtHome"))
 		var home := npc.home_x
+		var trip := Array(npc.routine).find_custom(func(step: String) -> bool: return step.begins_with("go ") and step.get_slice(" ", 1).is_valid_float())
+		var goal := npc.routine[trip].get_slice(" ", 1).to_float()
 		npc.place(home)
-		npc._step = npc.routine.find("walk")
+		npc._step = trip
 		npc._carry_on()
 		await frames(30)
-		check(npc.sprite.animation == &"walk" and npc.position.x != home, "%s goes for a walk" % who)
-		check(npc.sprite.flip_h == (npc.strolls < 0.0) and absf(place.position.x - npc.position.x) < 2.0, "...facing the way they go, and you can talk to them on the way")
-		await frames(int(absf(npc.strolls) / npc.walk_speed * 60.0))
-		check(npc.sprite.animation != &"walk" and is_equal_approx(npc.position.x, home + npc.strolls), "...stops at the other end")
-		npc._next()
-		await frames(int(absf(npc.strolls) / npc.walk_speed * 60.0) + 30)
-		check(npc.sprite.animation != &"walk" and is_equal_approx(npc.position.x, home) and npc.sprite.flip_h == npc.flip, "...and comes home again")
+		check(npc.sprite.animation == npc.travel_anim and npc.position.x != home, "%s goes off to do something" % who)
+		check(npc.sprite.flip_h == (goal < home) and absf(place.position.x - npc.position.x) < 2.0, "...facing the way they go, and you can talk to them on the way")
+		await frames(int(absf(goal - home) / npc.walk_speed * 60.0) - 15)
+		check(npc.sprite.animation != npc.travel_anim and is_equal_approx(npc.position.x, goal), "...does it at the other end (%s)" % npc.sprite.animation)
+		npc._step = Array(npc.routine).find("home", trip)
+		npc._hold = 0.0
+		npc._carry_on()
+		await frames(int(absf(goal - home) / npc.walk_speed * 60.0) + 15)
+		check(npc.sprite.animation != npc.travel_anim and is_equal_approx(npc.position.x, home) and npc.sprite.flip_h == npc.flip, "...and comes home again")
+	await _company()
 	var walker: HubNpc = hub.get_node("People/Kuro")
 	var at := walker.position.x
 	walker.walk_to(at - 100.0, 60.0, func() -> bool: return false)
@@ -669,7 +756,7 @@ func _story() -> void:
 	await frames(10)
 	check(walker.sprite.animation == &"run", "...and hurry them")
 	walker.place(at)
-	walker._step = walker.routine.find("walk")
+	walker._step = Array(walker.routine).find("go 2366 right")
 	walker._carry_on()
 	await frames(60)
 	walker.busy = true
@@ -677,7 +764,7 @@ func _story() -> void:
 	check(walker.position.x == at and walker.sprite.animation != &"walk", "...whoever is out comes home when one starts")
 	for i in walker.routine.size():
 		walker._next()
-		check(walker.sprite.animation != &"walk" and walker.sprite.animation != &"lean", "...and stays (%s)" % walker.sprite.animation)
+		check(walker.sprite.animation != &"walk" and walker.position.x == at, "...and stays (%s)" % walker.sprite.animation)
 	walker.busy = false
 	HubVisit.forced = 1
 	await _visit(4, true)
@@ -685,7 +772,7 @@ func _story() -> void:
 	var guest: HubNpc = hub.get_node("People/SakuraAtHome")
 	for i in guest.routine.size():
 		guest._next()
-		check(guest.sprite.animation in [&"sit", &"polish"], "Sakura stays on the stool while Ignis is here (%s)" % guest.sprite.animation)
+		check(guest.sprite.animation in [&"sit", &"polish", &"talk", &"laugh"] and guest.position.x == guest.home_x, "Sakura stays on the stool while Ignis is here (%s)" % guest.sprite.animation)
 	HubNpc.stay_home = true
 
 	print("Cutscenes")

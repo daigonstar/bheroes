@@ -27,6 +27,11 @@ static var forced := -1
 @export var seat := Vector3(648, 0.5, 0.33)
 @export var seat_flip := false
 
+## What the friend and the visitor do in turn at the bar. Not when the friend's
+## talk is Quiet: then they just sit.
+@export var friend_routine: PackedStringArray = ["sit", "chat Ignis", "polish", "sit", "chat Ignis", "laugh"]
+@export var guest_routine: PackedStringArray = ["sit"]
+
 var on := false
 var _friend_was := {}
 
@@ -39,8 +44,10 @@ func decide() -> void:
 	if not on:
 		return
 	var who := get_node(friend) as HubNpc
-	_friend_was = {"at": who.position.x, "depth": who.depth, "lift": who.lift, "flip": who.flip, "strolls": who.strolls}
-	_sit({"at": seat.x, "depth": seat.y, "lift": seat.z, "flip": seat_flip, "strolls": 0.0})
+	_friend_was = {"at": who.position.x, "depth": who.depth, "lift": who.lift, "flip": who.flip, "strolls": who.strolls, "routine": who.routine, "stays_put": who.stays_put}
+	_sit({"at": seat.x, "depth": seat.y, "lift": seat.z, "flip": seat_flip, "strolls": 0.0,
+		"routine": who.routine if who.quiet else friend_routine, "stays_put": true})
+	(get_node(guest) as HubNpc).routine = guest_routine
 	var now := HubTalks.new()
 	var topic := _topic()
 	if topic:
@@ -90,5 +97,7 @@ func _sit(how: Dictionary) -> void:
 	who.lift = how["lift"]
 	who.flip = how["flip"]
 	who.strolls = how["strolls"]
+	who.stays_put = how["stays_put"]
+	who.new_routine(how["routine"])
 	who.place(how["at"])
 	(get_node(friend_station) as Node2D).position.x = how["at"]

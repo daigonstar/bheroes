@@ -474,3 +474,195 @@ Names and heights in game pixels, in reading order: `bath_stool` (14), `bath_buc
 - **Lantern without the mask, the med-bay and Volt's lab** belong to the bunker's inner levels, behind the locked hatch, which open in Episode 7.
 - **Ignis** at the noodle bar is sheet 5 in [ignis_sprite_prompts.md](ignis_sprite_prompts.md). **Astrella** only visits, so has no spot here.
 - **Dialogue portraits, menu and shop frames** are already in `docs/ui_art_prompts.md`.
+
+---
+
+## 17 to 22. Company: sitting and talking
+
+These fill the gaps left in the bunker: people who can sit but have no way of
+talking while they do, and a few more things to do. Until they're painted,
+people hold their pose while they speak sitting down. One picture per person, at 2K.
+
+| # | Sheet | Who | Adds |
+|---|---|---|---|
+| 17 | `renji_company` | Renji | `talk_sit`, `listen_sit`, `tea` |
+| 18 | `kuro_company` | Kuro | `talk_sit`, `meditate`, `tea` |
+| 19 | `volt_company` | Volt | `talk_sit`, `float`, `puzzled` |
+| 20 | `lantern_company` | Lantern | `sit`, `talk_sit`, `write` |
+| 21 | `courier_company` | The courier | `walk`, `sit`, `talk_sit`, `pin` |
+| 22 | `ignis_company` | Ignis | `idle`, `talk_stand`, `laugh_sit`, `spoon` |
+
+Save each one as `art_source/npcs/<folder>/<sheet>.png` (the folder is named
+above each prompt), add its rows to that folder's `manifest.json` like the
+sheets already there, then pack it. The rows named `talk_sit` start working by
+themselves. The others need adding to the person's **Routine** ([guide](dev/hub.md)).
+
+## 17. `renji_company`: Renji, sitting and talking
+
+Folder: `renji_hub`. Attach: `art_source/npcs/renji_hub/renji_hub.png`, `references/characters/renji.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
+
+CHARACTER: Renji exactly as in the attached sheets, off duty: long black coat, scarf, katana sheathed at the hip, never drawn. Guarded. Any warmth is small.
+
+EXACT LAYOUT: 3 HORIZONTAL ROWS (20 sprites), left to right:
+Row 1 - talk_sit, looping (6): sitting on a seat, elbows on knees, says a few quiet words, one hand turning over on frames 3 and 4, mouth moving.
+Row 2 - listen_sit, looping (6): the same seat, head turned slightly to the right, listening, one slow nod on frame 4.
+Row 3 - tea, plays once (8): the same seat, lifts a small cup with both hands, drinks, lowers it again. The cup is there in every frame.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, the same ones as the attached sheet.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge. Leave at least half a sprite's height empty between rows.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D).
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```
+
+## 18. `kuro_company`: Kuro, sitting and talking
+
+Folder: `kuro_hub`. Attach: `art_source/npcs/kuro_hub/kuro_hub.png`, `references/characters/kuro.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
+
+CHARACTER: Kuro exactly as in the attached sheets: matte-black hood and face mask showing only the eyes, long crimson scarf, dark layered shinobi suit, blades sheathed on the back, never drawn. Economical and still; the scarf moves more than Kuro does.
+
+EXACT LAYOUT: 3 HORIZONTAL ROWS (20 sprites), left to right:
+Row 1 - talk_sit, looping (6): sitting cross-legged on the floor, head turned a little to the right, one small hand movement on frames 3 and 4.
+Row 2 - meditate, looping (6): sitting cross-legged, hands resting on the knees, eyes closed, slow breathing.
+Row 3 - tea, plays once (8): sitting cross-legged, lifts a small cup, turns it once, lowers it again. The mask stays on.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, the same ones as the attached sheet.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge. Leave at least half a sprite's height empty between rows.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D).
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```
+
+## 19. `volt_company`: Volt, sitting and talking
+
+Folder: `volt_hub`. Attach: `art_source/npcs/volt_hub/volt_hub.png`, `references/characters/volt.jpg`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
+
+CHARACTER: Volt exactly as in the attached sheets: blue bobbed hair, pointed blue-and-white antennae, cyan visor, white-and-blue armoured suit with cyan seams. An android who floats instead of walking.
+
+EXACT LAYOUT: 3 HORIZONTAL ROWS (18 sprites), left to right:
+Row 1 - talk_sit, looping (6): in the same floating sitting pose as the attached sheet, without the screen, talking, one open hand explaining something.
+Row 2 - float, looping (6): upright, gliding gently to the right a hand above the floor, legs together and trailing slightly, small cyan flames at the boots, arms relaxed.
+Row 3 - puzzled, plays once (6): standing, tilts the head to one side, holds it, straightens up.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, the same ones as the attached sheet.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge. Leave at least half a sprite's height empty between rows.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D).
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```
+
+## 20. `lantern_company`: Lantern, sitting and talking
+
+Folder: `lantern`. Attach: `art_source/npcs/lantern/lantern.png`, `references/characters/lantern.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
+
+CHARACTER: Lantern exactly as in the attached sheets: long worn coat, deep hood, mask with a small amber flame, gloves. The face and bare hands are never visible.
+
+EXACT LAYOUT: 3 HORIZONTAL ROWS (20 sprites), left to right:
+Row 1 - sit, looping (6): sitting on a seat, tired, hands clasped between the knees, slow breathing.
+Row 2 - talk_sit, looping (6): the same seat, leaning forward and talking gently, one gloved hand open.
+Row 3 - write, looping (8): standing, writing in a small notebook held in one hand, looking up once on frame 6.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, the same ones as the attached sheet.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge. Leave at least half a sprite's height empty between rows.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D).
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```
+
+## 21. `courier_company`: The courier, on the move
+
+Folder: `courier`. Attach: `art_source/npcs/courier/courier.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
+
+CHARACTER: the courier exactly as in the attached sheet: scuffed mustard rain jacket, knee pads, cycle helmet pushed back, big square insulated delivery backpack.
+
+EXACT LAYOUT: 4 HORIZONTAL ROWS (26 sprites), left to right:
+Row 1 - walk, looping (8): a brisk, bouncy walk to the right. A full cycle of two steps: the left leg leads in frames 1 to 4, the right leg in frames 5 to 8.
+Row 2 - sit, looping (6): sitting on a stool, one heel bouncing, backpack still on.
+Row 3 - talk_sit, looping (6): the same seat, telling a story fast with both hands.
+Row 4 - pin, plays once (6): standing, takes a folded note from the jacket, pins it up at head height, steps back.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, the same ones as the attached sheet.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge. Leave at least half a sprite's height empty between rows.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D).
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```
+
+## 22. `ignis_company`: Ignis, standing around
+
+Folder: `ignis_hub` (new). Attach: `art_source/enemies/ignis_rival/ignis_rival_05_story.png`, `references/characters/ignis.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+Match the EXACT character design, colours, sprite height, pixel size, outline weight and shading of the attached sprite sheet.
+
+CHARACTER: Ignis exactly as in the attached sheets: spiky orange hair, sleeveless red gi with a black belt, dark trousers, white wraps on forearms and shins, barefoot. Loud and proud, secretly kind. No fire.
+
+EXACT LAYOUT: 4 HORIZONTAL ROWS (24 sprites), left to right:
+Row 1 - idle, looping (6): standing at ease, hands on hips, breathing.
+Row 2 - talk_stand, looping (6): standing, talking loudly with big arm gestures.
+Row 3 - laugh_sit, plays once (6): sitting on a seat, head back in a big laugh, slaps one knee.
+Row 4 - spoon, plays once (6): standing, hides a spoon behind his back, looks left and right, innocent.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, the same ones as the attached sheet.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge. Leave at least half a sprite's height empty between rows.
+- Every sprite faces RIGHT, keeps the exact same height and proportions, and rests on one shared horizontal baseline per row.
+- Smooth, small, calm movements. Each row is a continuous sequence; looping rows end one step before frame 1.
+- SOLO character only: never draw a second person or a duplicate.
+- Draw NO furniture: no chair, stool, counter, wall or floor (the game has those in 3D).
+- No grid lines, ground shadows, text, numbers, labels or UI.
+```

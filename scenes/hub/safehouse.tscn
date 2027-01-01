@@ -468,6 +468,7 @@ size = Vector2(44, 60)
 prompt_height = 92.0
 lines = PackedStringArray()
 talks = ExtResource("talk_volt")
+follows = true
 appears_after = &"volt_joined"
 speaker = NodePath("../../People/Volt")
 
@@ -639,13 +640,33 @@ lines = PackedStringArray("Twelve hooks. Eleven brass pins, polished lately.")
 lore_id = &"runner_letter"
 glint = Vector2(0, -52)
 
+[node name="BarStool" type="Area2D" parent="Stations"]
+position = Vector2(544, 0)
+script = ExtResource("13")
+action = 10
+prompt = "Sit"
+size = Vector2(12, 60)
+prompt_height = 92.0
+seat_lift = 0.33
+
+[node name="Sofa" type="Area2D" parent="Stations"]
+position = Vector2(1266, 0)
+script = ExtResource("13")
+action = 10
+prompt = "Sit"
+size = Vector2(20, 60)
+prompt_height = 88.0
+seat_depth = 1.6
+makes_room = NodePath("../../People/SakuraAtHome")
+makes_room_at = 1308.0
+
 [node name="People" type="Node2D" parent="."]
 
 [node name="Subaru" type="Node2D" parent="People"]
 position = Vector2(576, 0)
 script = ExtResource("14")
 sheet_id = &"subaru"
-routine = PackedStringArray("wipe", "idle", "cook", "idle")
+routine = PackedStringArray("wipe", "idle", "chat OldRegular", "cook", "idle")
 lift = 0.2
 depth = 2.2
 tint = Color(1.0, 0.88, 0.76, 1)
@@ -654,9 +675,8 @@ tint = Color(1.0, 0.88, 0.76, 1)
 position = Vector2(1110, 0)
 script = ExtResource("14")
 sheet_id = &"lantern"
-routine = PackedStringArray("table", "idle", "walk", "listen", "walk")
+routine = PackedStringArray("table", "idle", "go 1054", "back 4", "home", "listen", "go Volt", "chat Volt", "home")
 walk_speed = 30.0
-strolls = 45.0
 after_talk = &"point"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
@@ -666,6 +686,7 @@ flip = true
 position = Vector2(876, 0)
 script = ExtResource("14")
 sheet_id = &"edda"
+routine = PackedStringArray("idle", "look", "idle", "chat Volt", "phone")
 appears_after = &"good_morning_nine"
 tint = Color(1, 0.94, 0.88, 1)
 depth = 0.9
@@ -677,6 +698,7 @@ script = ExtResource("14")
 sheet_id = &"old_regular"
 anim = &"sit"
 routine = PackedStringArray("sit", "drink")
+sit_talk_anim = &"talk"
 depth = 0.5
 lift = 0.33
 tint = Color(1, 0.9, 0.8, 1)
@@ -706,10 +728,11 @@ position = Vector2(1290, 0)
 script = ExtResource("14")
 sheet_id = &"sakura_hub"
 anim = &"sit"
-routine = PackedStringArray("sit", "polish", "walk", "idle", "walk")
+routine = PackedStringArray("sit", "polish", "go 1396 right", "back 2.5", "relieved 1", "home", "sit", "go Cat", "kneel 3", "home", "polish", "go Lantern", "chat Lantern", "home")
 walk_speed = 36.0
-strolls = -72.0
 after_talk = &"laugh"
+talk_anim = &"talk_stand"
+sit_talk_anim = &"talk"
 depth = 1.6
 flip = true
 appears_after = &"sakura_joined"
@@ -719,9 +742,8 @@ stand_in = "res://assets/heroes/sakura/anims.json"
 position = Vector2(1790, 0)
 script = ExtResource("14")
 sheet_id = &"kuro_hub"
-routine = PackedStringArray("idle", "whittle", "walk", "lean", "walk")
+routine = PackedStringArray("idle", "whittle", "go 2366 right", "light1", "light2", "light3", "idle", "light1", "heavy 0.4", "idle", "go 2120 left", "back 3", "home", "lean")
 walk_speed = 32.0
-strolls = -110.0
 depth = 0.5
 flip = true
 tint = Color(1, 0.94, 0.9, 1)
@@ -733,9 +755,12 @@ stand_in_anim = &"idle"
 position = Vector2(996, 0)
 script = ExtResource("14")
 sheet_id = &"volt_hub"
-routine = PackedStringArray("work", "idle", "sit", "work")
+routine = PackedStringArray("work", "idle", "go 944 left", "comm 3", "home", "sit", "go 1716 right", "work", "look_up 1.5", "home")
 depth = 0.9
 flip = false
+travel_anim = &"hover"
+walk_speed = 46.0
+talk_anim = &"talk_stand"
 tint = Color(1, 0.94, 0.9, 1)
 appears_after = &"volt_joined"
 stand_in = "res://assets/heroes/volt/anims.json"
@@ -750,7 +775,8 @@ flip = true
 tint = Color(1, 0.94, 0.88, 1)
 stand_in = "res://assets/enemies/ignis_rival/anims.json"
 stand_in_anim = &"sit"
-talk_anim = &"talk"
+talk_anim = &"crossed"
+sit_talk_anim = &"talk"
 
 [node name="Props" type="Node2D" parent="."]
 

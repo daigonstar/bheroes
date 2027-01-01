@@ -5,6 +5,8 @@ extends Control
 ## Up / down to move, A or Enter to choose, B or Esc to leave.
 
 signal closed
+## A page of talk has come up, and this is whose it is ("" for nobody's).
+signal page_turned(who: String)
 
 const BOX := Rect2(60, 262, 520, 74)
 const LIST := Rect2(120, 56, 400, 226)
@@ -73,6 +75,8 @@ func talk(pages: PackedStringArray, then := Callable(), heading := "") -> void:
 	_page = 0
 	_shown = 0.0
 	_then = then
+	if not _pages.is_empty():
+		page_turned.emit(_speaker())
 
 
 ## Shows a list. make_rows() is asked again after each choice, so prices and
@@ -183,6 +187,7 @@ func accept() -> void:
 		elif _page < _pages.size() - 1:
 			_page += 1
 			_shown = 0.0
+			page_turned.emit(_speaker())
 			Sfx.play(&"ui_move")
 		elif _then.is_valid():
 			_then.call()
