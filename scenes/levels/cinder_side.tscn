@@ -696,7 +696,7 @@ training = PackedStringArray("TAKEDA: Again.", "IGNIS: We've done it a hundred t
 names = PackedStringArray("TAKEDA: There. Now the house knows who to wait up for.", "IGNIS: You spelled mine right! Renji, look! He spelled it right!", "RENJI: I'm looking.")
 night = PackedStringArray("IGNIS: Renji! The roof's going! MOVE!", "RENJI: Not without him!", "TAKEDA: Stay back. Both of you. Stay... back.")
 taken = PackedStringArray("RENJI: Get away from him!", "TAKEDA: Look after each other. That's the whole lesson. There isn't another one.")
-after = PackedStringArray("RENJI: Couldn\'t get to him.", "LANTERN (COMM): ...I\'m still here, Renji. You don\'t have to say anything.", "RENJI: ...Yeah.", "RENJI: Another day.")
+after = PackedStringArray("RENJI: Couldn't get to him.", "LANTERN (COMM): ...I'm still here, Renji. You don't have to say anything.", "RENJI: ...Yeah.", "RENJI: Another day.")
 
 [node name="MemoryPlace" type="Marker2D" parent="Quests"]
 position = Vector2(4220, 2400)
