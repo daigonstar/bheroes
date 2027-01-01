@@ -111,6 +111,7 @@ func _run() -> void:
 		input.axis = 0.0
 		check(not stairwell.climbing and hero.global_position.x < 1000.0 and absf(hero.global_position.y) < 3.0,
 			"walking left past the stairwell on the ground floor stays on the ground floor")
+		check(not stairwell._near_picture.visible, "...in front of the railings")
 
 		# Prompt at bottom and smooth climb all the way up holding Up
 		await stand_at(Vector2(1120, 0))
@@ -170,6 +171,7 @@ func _run() -> void:
 		input.release(&"move_up")
 		var mid_y := hero.global_position.y
 		check(stairwell.climbing and mid_y < -20.0, "hero climbs mid-way up the stairs")
+		check(stairwell._near_picture.visible and stairwell._near_picture.z_index > hero.z_index, "...behind the near railing")
 		await frames(12)
 		check(stairwell.climbing and absf(hero.global_position.y - mid_y) < 0.5, "releasing Up pauses cleanly on the stairs")
 		input.press(&"move_down")

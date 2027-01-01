@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world/hub/safehouse_hub.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/hub_safehouse_set.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/3d/hub/hub_stairs.glb" id="3_stairs"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/kit/shelf_door.glb" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="6"]
@@ -138,6 +139,12 @@ own_textures = "res://assets/textures/hub"
 light_energy_scale = 2.4
 
 [node name="SafehouseSet" parent="Set3D/Rooms" instance=ExtResource("3")]
+
+[node name="Stairs" type="Node3D" parent="Set3D"]
+script = ExtResource("2")
+own_textures = "res://assets/textures/hub"
+
+[node name="StairsSet" parent="Set3D/Stairs" instance=ExtResource("3_stairs")]
 
 [node name="Doors" type="Node3D" parent="Set3D"]
 

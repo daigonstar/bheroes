@@ -19,6 +19,11 @@ flight is drawn, so their feet land on the steps. If you move the stairs, change
 matching constants at the top of `hub_stairwell.gd`, and the `stairs_*` points on
 the SafehouseHub node, then rebuild the set.
 
+Renji is a flat picture on top of the 3D room, so the near railing can't cover him
+by itself. The stairs are a model of their own (`hub_stairs.glb`, `Set3D/Stairs`),
+and while he's on them `hub_stairwell.gd` films them with a second camera that sees
+only as far back as he stands, and lays that picture over him.
+
 - **Ground floor (`y = 0`) — Operations**: comms desk, server rack, Volt,
   Lantern, the city map table, air shaft fan, save terminal, weapon rack,
   workbench, training post, and the sealed vault hatch.

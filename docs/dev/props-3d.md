@@ -41,7 +41,7 @@ To check doors, run `tools/godot/capture_doors.gd`.
 
 ## Put it where it belongs
 
-- Nothing stands in front of the heroes, not even pipes or bins at the edge of the screen.
+- Nothing stands in front of the heroes, not even pipes or bins at the edge of the screen. The one exception is the near railing of the bunker stairs, while Renji is on them.
 - Doors, signs and notice boards stay clear of lamps, ledges, rods and each other. Check both
   the picture on the ground and the one from the ledge above: things further back shift.
 - Everything stands on the floor, hangs from something you can see, or is fixed to a wall.

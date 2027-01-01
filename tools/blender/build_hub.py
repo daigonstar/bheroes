@@ -1018,7 +1018,7 @@ def solid(b, s):
             b.box(x, x + 0.14, FRONT + 0.05, BACK, z0 - 0.16, z0, GIRDER)
             x += 1.6
     elif k == "stair_landing":
-        stair_landing(b, x0, x1, z0, z1)
+        pass  # drawn with the stairs, in build_stairs()
     elif k == "stair":
         pass  # drawn cleanly as continuous diagonal steps in switchback_stairs()
     elif k == "roof":
@@ -1030,76 +1030,6 @@ def solid(b, s):
         trim(b, "pipe_run", x0 + 0.1, x1, z0 + 0.55, z0 + 1.52, FRONT - 0.05, col=(0.45, 0.42, 0.45))
     else:
         b.box(x0, x1, FRONT, 1.0, z0, z1, C["concrete"], "tex_concrete")
-
-
-def rail(b, x0, x1, y, z, h=0.8):
-    x = x0 + 0.1
-    while x < x1:
-        b.box(x, x + 0.05, y, y + 0.05, z, z + h, IRON)
-        x += 0.9
-    b.box(x0, x1, y - 0.02, y + 0.07, z + h, z + h + 0.06, WOOD)
-    b.box(x0, x1, y, y + 0.04, z + h * 0.5, z + h * 0.5 + 0.03, IRON)
-
-
-def floors(b, x0, x1, z0, z1):
-    """Ground-floor surfaces: lift landing, noodle shop, stairwell, Operations."""
-    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, x1, "tex_floor_plate", 0.9)):
-        a, c = max(a, x0), min(c, x1)
-        if c <= a:
-            continue
-        b.box(a, c, FRONT, BACK, z1 - 0.06, z1, N(k), tex)
-        b.box(a, c, FRONT - 0.04, FRONT, z1 - 0.3, z1, N(1.0), "tex_bunker_wall")
-        b.box(a, c, FRONT - 0.06, FRONT - 0.04, z1 - 0.06, z1, GIRDER)
-    b.box(x0, x1, FRONT, BACK, z0, z1 - 0.06, N(0.98), "tex_rock")
-    trim(b, "pipe_run", x0, x1, z1 - 1.45, z1 - 0.48, FRONT - 0.03, col=(0.5, 0.48, 0.5))
-
-
-def upper_floors(b, x0, x1, z0, z1):
-    """1st-floor Living Quarters deck: lounge, barracks (tatami), washroom (tile), runners' room."""
-    for a, c, tex, k in ((M0, B0, "tex_floor_plate", 0.92), (B0, W0, "tex_tatami", 0.95),
-                         (W0, W1, "tex_wall_tiles", 0.75), (W1, B1, "tex_floor_plate", 0.6)):
-        a, c = max(a, x0), min(c, x1)
-        if c <= a:
-            continue
-        b.box(a, c, FRONT, BACK, z1 - 0.08, z1, N(k), tex)
-        b.box(a, c, FRONT, BACK, z0, z1 - 0.08, N(0.7), "tex_bunker_wall")
-        b.box(a, c, FRONT - 0.04, FRONT, z0, z1, GIRDER)
-    x = x0 + 1.0
-    while x < x1 - 0.5:
-        b.box(x, x + 0.14, FRONT + 0.1, BACK, z0 - 0.18, z0, GIRDER)
-        x += 3.2
-
-
-# The stairs. Two flights side by side, turning on a landing: the lower one is
-# further back, the upper one nearer and straight under the gap in the floor.
-# hub_stairwell.gd has the same numbers in game pixels (1 m = 40 px).
-STAIR_TURN, STAIR_END = 24.0, 28.0
-LOWER_Y, UPPER_Y = (1.08, 1.98), (0.12, 1.02)
-GAP0, GAP1, GAP_BACK = 24.55, 28.0, 1.06
-
-
-def switchback_stairs(b):
-    """The steel stairs between Operations and the Living Quarters."""
-    half = F1 / 2
-    steel_stair(b, STAIR_TURN, STAIR_END, 0.0, half, True, *LOWER_Y)
-    steel_stair(b, STAIR_TURN, STAIR_END, half, F1, False, *UPPER_Y)
-
-
-def stair_landing(b, x0, x1, z0, z1):
-    """Where the two flights turn: a plate on four braced posts, railed at the back."""
-    y0, y1 = UPPER_Y[0], LOWER_Y[1]
-    b.box(x0, x1, y0, y1, z1 - 0.07, z1, N(1.1), "tex_floor_plate")
-    for y in (y0, y1 - 0.08):
-        b.box(x0, x1, y, y + 0.08, z0 - 0.02, z1 - 0.07, STEEL)
-    b.box(x0, x1, y0 - 0.02, y0, z1 - 0.05, z1 + 0.004, EDGE)
-    for x in (x0 + 0.04, x1 - 0.18):
-        b.box(x, x + 0.08, y0, y1, z0 - 0.02, z1 - 0.07, STEEL)
-        for y in (y0 + 0.02, y1 - 0.14):
-            b.box(x, x + 0.12, y, y + 0.12, 0.0, z0, STEEL)
-            b.box(x - 0.06, x + 0.18, y - 0.06, y + 0.18, 0.0, 0.05, IRON)
-    for y in (y0 + 0.05, y1 - 0.11):                       # a brace across each pair of posts
-        b.hull([(x, yy, z + dz) for x, z in ((x0 + 0.1, 0.35), (x1 - 0.12, z0 - 0.3)) for yy in (y, y + 0.05) for dz in (0.0, 0.07)], IRON)
-    rail(b, x0, x1, y1 - 0.06, z1)
 
 
 def rail(b, x0, x1, y, z, h=0.8):
@@ -1149,14 +1079,15 @@ GAP0, GAP1, GAP_BACK = 24.55, 28.0, 1.06
 
 
 def switchback_stairs(b):
-    """The steel stairs between Operations and the Living Quarters."""
+    """The steel stairs between Operations and the Living Quarters. They are a model
+    of their own (hub_stairs.glb), so the game can draw their near side over Renji."""
     half = F1 / 2
     steel_stair(b, STAIR_TURN, STAIR_END, 0.0, half, True, *LOWER_Y)
     steel_stair(b, STAIR_TURN, STAIR_END, half, F1, False, *UPPER_Y)
 
 
 def stair_landing(b, x0, x1, z0, z1):
-    """Where the two flights turn: a plate on four braced posts, railed at the back."""
+    """Where the two flights turn: a plate on four braced posts, railed front and back."""
     y0, y1 = UPPER_Y[0], LOWER_Y[1]
     b.box(x0, x1, y0, y1, z1 - 0.07, z1, N(1.1), "tex_floor_plate")
     for y in (y0, y1 - 0.08):
@@ -1169,12 +1100,13 @@ def stair_landing(b, x0, x1, z0, z1):
             b.box(x - 0.06, x + 0.18, y - 0.06, y + 0.18, 0.0, 0.05, IRON)
     for y in (y0 + 0.05, y1 - 0.11):                       # a brace across each pair of posts
         b.hull([(x, yy, z + dz) for x, z in ((x0 + 0.1, 0.35), (x1 - 0.12, z0 - 0.3)) for yy in (y, y + 0.05) for dz in (0.0, 0.07)], IRON)
-    rail(b, x0, x1, y1 - 0.06, z1)
+    for y in (y0 + 0.01, y1 - 0.06):
+        rail(b, x0, x1, y, z1)
 
 
 def steel_stair(b, x0, x1, z0, z1, down_right, y0=0.15, y1=1.07):
     """An open steel flight from z1 to z0. The middle of each step touches the line
-    people climb, and its handrail is on the far side."""
+    people climb, and it has a handrail on each side."""
     top, foot = (x0, x1) if down_right else (x1, x0)
     way = 1.0 if down_right else -1.0
     run, rise = x1 - x0, z1 - z0
@@ -1194,13 +1126,13 @@ def steel_stair(b, x0, x1, z0, z1, down_right, y0=0.15, y1=1.07):
     for y in (y0, y1 - 0.06):          # the two side beams, and their feet
         slanted(y, y + 0.06, -0.34, 0.02, GIRDER)
         box(foot - way * 0.3, foot + way * 0.12, y - 0.03, y + 0.09, z0, z0 + 0.05, IRON)
-    y = y1 - 0.06
-    for i in range(7):
-        x = top + way * (0.1 + i * (run - 0.25) / 6)
-        z = z1 - abs(x - top) * rise / run
-        b.box(x, x + 0.05, y, y + 0.05, z, z + 0.82, IRON)
-    slanted(y - 0.02, y + 0.07, 0.8, 0.86, WOOD)
-    slanted(y, y + 0.04, 0.4, 0.43, IRON)
+    for y in (y0 + 0.01, y1 - 0.06):
+        for i in range(7):
+            x = top + way * (0.1 + i * (run - 0.25) / 6)
+            z = z1 - abs(x - top) * rise / run
+            b.box(x, x + 0.05, y, y + 0.05, z, z + 0.82, IRON)
+        slanted(y - 0.02, y + 0.07, 0.8, 0.86, WOOD)
+        slanted(y, y + 0.04, 0.4, 0.43, IRON)
 
 
 def pipe(b, x0, x1, y, z, r, col):
@@ -1272,7 +1204,6 @@ def shell(b):
     b.ao_ground = None
     rib(b, 22.45, C1)
     rib(b, 28.65, C1)
-    switchback_stairs(b)
 
     # ground floor: Operations (OPS0..OPS1, z = 0..C0) with air-shaft fan behind the map table
     wx0, wx1, wz0, wz1 = 34.5, 38.5, 0.65, C0
@@ -1420,6 +1351,17 @@ def build_kit(names):
     print(f"kit: {len(names)} pieces in {KIT_DIR}")
 
 
+def build_stairs(layout):
+    cw.clear_scene()
+    b = Builder("hub_stairs", chunked=False)
+    for s in layout["solids"]:
+        if s["kind"] == "stair_landing":
+            stair_landing(b, X(s["x"]), X(s["x"] + s["w"]), Z(s["y"] + s["h"]), Z(s["y"]))
+    switchback_stairs(b)
+    b.to_objects(cw.make_materials())
+    cw.export_glb(os.path.join(OUT_DIR, "hub_stairs.glb"))
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     load_pieces()
@@ -1442,10 +1384,12 @@ def main():
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs if o.type == "MESH")
     cw.export_glb(os.path.join(OUT_DIR, "hub_safehouse_set.glb"))
     if "--no-kit" in argv:
+        build_stairs(layout)
         return
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(cw.BLEND_DIR, "hub_safehouse_set.blend"), compress=True)
     print(f"set: {len([o for o in objs if o.type == 'MESH'])} meshes, {tris} triangles, "
           f"{len([o for o in objs if o.type == 'EMPTY'])} lamps")
+    build_stairs(layout)
     build_kit(list(PIECES))
 
 
