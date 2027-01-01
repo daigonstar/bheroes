@@ -37,17 +37,15 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -140.0
+offset_left = -76.0
 offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 28.0
-grow_horizontal = 0
+offset_right = -32.0
+offset_bottom = 24.0
 theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.06, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
 text = "2 HITS"
-horizontal_alignment = 2
 
 [node name="HelpLabel" type="Label" parent="."]
 layout_mode = 1

@@ -74,6 +74,7 @@ play out with a window; the results are printed in the Output panel.
 | `save_test` | every stage and the bunker | everything the party has comes back, continuing at checkpoints and in side areas, damaged, newer and older saves, the slot screen, and that a new variable in `party.gd` isn't forgotten |
 | `tutorial_test` | Cinder Ward | the film at the start and how it's skipped, every lesson in Noodle Street, the row of controls filling up, and the Hints option. Add `--fixed-fps 60` |
 | `story_test` | every stage | every line of dialogue fits its box, stage directions make sense, nobody talks before joining, and both mid-fight arrivals play and can be skipped |
+| `text_fit_test` | every menu and panel | every item, quest, note, collectable, area and boss name fits the box it's drawn in, and so does the combo counter |
 | `sfx_test` | test room | every sound effect has a file, the Sound volume option reaches them, and jumping, landing, attacking, Flame Dash, blocking, getting hurt, respawning and the equipment menu play their sounds |
 | `music_test` | title screen, Cinder Ward | crossfades on the Music bus, missing tracks are silent, loops and jingles, the title and every zone and the boss fight pick the right track, and the music comes back after dying in the quiet stretch before a boss |
 | `hub_test` | the bunker hub | every room can be walked to, the climb to the hidden crawlspace, the hidden room, the drinks machine, everything that can be read, the shop, resting, who's at home, no hero switching, Lantern, the city map, picking who goes |

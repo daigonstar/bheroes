@@ -320,7 +320,10 @@ func _draw_list() -> void:
 	var foot := LIST.position + Vector2(14, LIST.size.y - 10)
 	var hint := "LEFT/RIGHT tab   A choose   B back" if not _tabs.is_empty() else "A / ENTER choose   B / ESC leave"
 	var hint_w := get_theme_default_font().get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	_say(foot, _notice, AMBER, HORIZONTAL_ALIGNMENT_LEFT, maxf(LIST.size.x - 28.0 - hint_w - 8.0, 40.0))
+	# Beside the hint if there's room, or else on a line of its own over it.
+	var notice_w := get_theme_default_font().get_string_size(_notice, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	var above := notice_w > LIST.size.x - 28.0 - hint_w - 8.0
+	_say(foot - Vector2(0, 13.0 if above else 0.0), _notice, AMBER, HORIZONTAL_ALIGNMENT_LEFT, LIST.size.x - 28.0)
 	_say(foot, hint, DIM, HORIZONTAL_ALIGNMENT_RIGHT, LIST.size.x - 28)
 
 

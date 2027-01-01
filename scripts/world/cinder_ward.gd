@@ -656,6 +656,10 @@ func _on_relay_entered(body: Node) -> void:
 		lines.append("Enter / A  %s %s" % [verb, next_stage_name])
 	lines.append("R / Y  run it again")
 	clear_label.text = "\n".join(lines)
+	# Under the line across the top of the painted frame, and off its bottom edge.
+	clear_label.add_theme_constant_override(&"line_spacing", 2)
+	clear_label.offset_top = 15.0
+	clear_label.offset_bottom = -9.0
 	clear_panel.visible = true
 
 

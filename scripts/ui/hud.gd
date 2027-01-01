@@ -12,6 +12,9 @@ const PORTRAIT := Rect2(11, 11, 33, 33)
 const HP_TROUGH := Rect2(53.5, 20, 111.5, 9.7)
 const XP_TROUGH := Rect2(52.0, 34.0, 115.0, 8.0)
 const EMBER_TROUGH := Rect2(66, 47.5, 62, 7.5)
+## The dark window in the combo plate, clear of its slanted ends.
+const COMBO_WINDOW := Rect2(28, 4, 44, 13)
+const COMBO_SIZE := 12
 const SLOT_POS := Vector2(6, 70)
 ## The row at the bottom of the screen: which button does what.
 const LEGEND := [[&"move_left", "MOVE"], [&"jump", "JUMP"], [&"attack_light", "LIGHT"], [&"attack_heavy", "HEAVY"],
@@ -66,8 +69,6 @@ func _ready() -> void:
 	add_child(_minimap)
 	add_child(_quest_tracker)
 	combo_label.visible = false
-	combo_label.offset_left = -112.0
-	combo_label.offset_right = -8.0
 	toast_label.visible = false
 	help_label.visible = false
 	_refresh()
@@ -109,6 +110,10 @@ func show_banner(key: String, seconds := 1.6) -> void:
 ## How far down the combo counter starts.
 func _combo_top() -> float:
 	return Minimap.SIZE.y + 10.0 if _minimap.visible else 0.0
+
+
+func _combo_plate_at() -> Vector2:
+	return Vector2(size.x - 104.0, 6.0 + _combo_top())
 
 
 func _on_ember_changed(value: float) -> void:
@@ -171,7 +176,7 @@ func _refresh() -> void:
 	if lead == null:
 		return
 	var art := _piece(UI_DIR + "hud_plate.png") != null
-	name_label.position = Vector2(58, 5) if art else Vector2(8, 6)
+	name_label.position = Vector2(58, 7) if art else Vector2(8, 6)
 	name_label.add_theme_font_size_override(&"font_size", 8 if art else 16)
 	name_label.add_theme_constant_override(&"outline_size", 1 if art else 2)
 	bench_label.position = Vector2(29, 117) if art else Vector2(8, 33)
@@ -194,8 +199,11 @@ func _on_hit_landed(_target: Node, _hit: HitInfo) -> void:
 	_combo_timer = 1.2
 	combo_label.visible = _combo >= 2
 	combo_label.text = "%d HITS" % _combo
-	combo_label.offset_top = _combo_top() + 8.0
-	combo_label.offset_bottom = _combo_top() + 28.0
+	var font := combo_label.get_theme_font(&"font")
+	var font_size := UiKit.fit_size(font, combo_label.text, COMBO_WINDOW.size.x, COMBO_SIZE)
+	combo_label.add_theme_font_size_override(&"font_size", font_size)
+	var words := font.get_string_size(combo_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+	combo_label.position = (_combo_plate_at() + COMBO_WINDOW.get_center() - words * 0.5).round()
 
 
 var _tex_cache := {}
@@ -273,7 +281,7 @@ func _draw() -> void:
 	if _combo >= 2:
 		var combo_plate := _piece(UI_DIR + "combo_plate.png")
 		if combo_plate:
-			draw_texture(combo_plate, Vector2(size.x - combo_plate.get_width() - 8, 6 + _combo_top()))
+			draw_texture(combo_plate, _combo_plate_at())
 	if toast_label.visible:
 		var ribbon := _piece(UI_DIR + "toast_ribbon.png")
 		if ribbon:
