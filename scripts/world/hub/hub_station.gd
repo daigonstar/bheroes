@@ -35,6 +35,10 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
 
+## The StairBlock (Walk Past on) this stands at the foot of. Up then takes the
+## stairs, and the rest of the station isn't used.
+@export var stairs: NodePath
+
 @export_group("Lore")
 ## The id of an entry in data/lore/. It's read out after Lines, and kept in the
 ## pause menu. A small light blinks here until it has been read.
@@ -139,6 +143,8 @@ func gift_ready() -> bool:
 
 
 func usable() -> bool:
+	if not stairs.is_empty() and (get_node(stairs) as StairBlock).in_use:
+		return false
 	if not Party.happened(appears_after):
 		return false
 	var who := get_node_or_null(speaker) as HubNpc

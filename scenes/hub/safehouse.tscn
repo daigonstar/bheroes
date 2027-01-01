@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/hub/safehouse_hub.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/ps1_set.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/stair_block.gd" id="stair_block"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/hub_safehouse_set.glb" id="3"]
 [ext_resource type="PackedScene" path="res://assets/3d/hub/kit/shelf_door.glb" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/heroes/hero.tscn" id="5"]
@@ -242,19 +243,13 @@ size = Vector2(320, 12)
 kind = "loft"
 one_way = true
 
-[node name="StairHigh" type="StaticBody2D" parent="Level"]
-position = Vector2(1510, -100)
-script = ExtResource("10")
-size = Vector2(60, 8)
+[node name="LoftStairs" type="StaticBody2D" parent="Level"]
+position = Vector2(1500, -150)
+script = ExtResource("stair_block")
+down_right = true
+walk_past = true
+size = Vector2(200, 150)
 kind = "stair"
-one_way = true
-
-[node name="StairLow" type="StaticBody2D" parent="Level"]
-position = Vector2(1580, -50)
-script = ExtResource("10")
-size = Vector2(60, 8)
-kind = "stair"
-one_way = true
 
 [node name="BunkWall" type="StaticBody2D" parent="Level"]
 position = Vector2(1840, -180)
@@ -435,7 +430,7 @@ speaker = NodePath("../../People/Courier")
 talks = ExtResource("talk_courier")
 
 [node name="Cat" type="Area2D" parent="Stations"]
-position = Vector2(1580, 0)
+position = Vector2(1530, 0)
 script = ExtResource("13")
 action = 0
 prompt = "Pet"
@@ -445,6 +440,13 @@ lines = PackedStringArray("It allows this.")
 speaker = NodePath("../../People/Cat")
 follows = true
 talks = ExtResource("talk_cat")
+
+[node name="LoftStairs" type="Area2D" parent="Stations"]
+position = Vector2(1706, 0)
+script = ExtResource("13")
+prompt = "Climb"
+size = Vector2(28, 40)
+stairs = NodePath("../../Level/LoftStairs")
 
 [node name="Kuro" type="Area2D" parent="Stations"]
 position = Vector2(1790, 0)
@@ -691,13 +693,13 @@ depth = 0.8
 flip = true
 
 [node name="Cat" type="Node2D" parent="People"]
-position = Vector2(1580, 0)
+position = Vector2(1530, 0)
 script = ExtResource("14")
 sheet_id = &"stray_cat"
 anim = &"sit"
 routine = PackedStringArray("sit", "walk", "groom", "sleep", "walk")
 after_talk = &"groom"
-walks = 110.0
+walks = 85.0
 depth = 0.3
 tint = Color(1.35, 1.25, 1.2, 1)
 
@@ -842,7 +844,7 @@ texture = ExtResource("p12")
 depth = 2.2
 
 [node name="CableCase" type="Node2D" parent="Props"]
-position = Vector2(1660, 0)
+position = Vector2(1580, 0)
 script = ExtResource("prop")
 texture = ExtResource("p0")
 depth = 1.2
@@ -1023,7 +1025,7 @@ depth = 0.9
 appears_after = &"ward7"
 
 [node name="RedCircuitSign" type="Node2D" parent="Props"]
-position = Vector2(1560, -96)
+position = Vector2(1672, -104)
 script = ExtResource("prop")
 texture = ExtResource("q_wall_red_circuit")
 depth = 3.8

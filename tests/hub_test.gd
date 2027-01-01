@@ -61,6 +61,56 @@ func jump(dir: float, land_y: float, what: String) -> void:
 		"%s (feet at %d, wanted %d)" % [what, hero.global_position.y, land_y])
 
 
+## Walks until x is passed. Returns how many frames were spent off the ground.
+func walk_to(x: float) -> int:
+	var dir := signf(x - hero.global_position.x)
+	var air := 0
+	input.axis = dir
+	for i in 400:
+		await frames(1)
+		if not hero.is_on_floor():
+			air += 1
+		if (hero.global_position.x - x) * dir >= 0.0:
+			break
+	input.axis = 0.0
+	return air
+
+
+## The stair to the loft: open floor in front of it, up takes it, down+jump drops.
+func _stairs() -> void:
+	await stand_at(Vector2(1760, 0))
+	await walk_to(1450)
+	check(absf(hero.global_position.y) < 2.0 and hero.global_position.x <= 1450, "the floor is open past the stairs, going left")
+	await walk_to(1760)
+	check(absf(hero.global_position.y) < 2.0 and hero.global_position.x >= 1760, "...and going right")
+	await stand_at(Vector2(1704, 0))
+	check(hub.station == station("LoftStairs"), "the foot of the stairs says how to climb them")
+	input.press(&"move_up")
+	await frames(3)
+	input.release(&"move_up")
+	var air := await walk_to(1440)
+	check(absf(hero.global_position.y + 150) < 2.0 and air == 0, "up at the foot, then a walk to the loft (feet at %d, %d frames in the air)" % [hero.global_position.y, air])
+	air = await walk_to(1760)
+	check(absf(hero.global_position.y) < 2.0 and air <= 4, "...and a walk back down (%d frames in the air)" % air)
+	await stand_at(Vector2(1600, -80))
+	check(hero.is_on_floor() and hero.global_position.y < -60, "you can stand still half way")
+	var steps: StairBlock = hub.get_node("Level/LoftStairs")
+	check(absf(hero.global_position.y - steps.surface_y(hero.global_position.x)) < 2.0, "...with their feet on the steps")
+	var snap := hero.floor_snap_length
+	input.press(&"move_down")
+	input.press(&"jump")
+	await frames(2)
+	input.release(&"jump")
+	input.release(&"move_down")
+	await frames(40)
+	check(hero.is_on_floor() and absf(hero.global_position.y) < 2.0, "down and jump drops to the floor")
+	check(snap > hero.floor_snap_length, "...and the hero's own floor grip comes back")
+	await stand_at(Vector2(1650, 0))
+	await jump(0.0, -37, "a jump from the floor lands on the stairs")
+	var cat: HubNpc = hub.get_node("People/Cat")
+	check(cat.home_x + cat.walks < 1650, "the cat never sits where up means climb")
+
+
 func station(at: String) -> HubStation:
 	return hub.get_node("Stations/" + at)
 
@@ -97,12 +147,7 @@ func _run() -> void:
 	check(door.open == 0.0, "...and shuts again behind")
 
 	# --- The climb to the hidden crawlspace -------------------------------
-	await stand_at(Vector2(1625, 0))
-	await jump(0.0, -50, "floor to the first stair")
-	await stand_at(Vector2(1590, -50))
-	await jump(-1.0, -100, "first stair to the second")
-	await stand_at(Vector2(1520, -100))
-	await jump(-1.0, -150, "second stair to the loft")
+	await _stairs()
 	await stand_at(Vector2(1196, -150))
 	await jump(-1.0, -172, "loft to the lamp beam")
 	await stand_at(Vector2(975, -172))

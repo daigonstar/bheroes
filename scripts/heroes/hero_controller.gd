@@ -558,6 +558,11 @@ func _hover(delta: float, on_floor: bool) -> void:
 	_hovering = on
 
 
+## True just after down + jump: falling through whatever they stood on.
+func is_dropping() -> bool:
+	return _drop_timer > 0.0
+
+
 func _on_platform() -> bool:
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)

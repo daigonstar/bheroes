@@ -122,6 +122,15 @@ away later seasons, so check it against the design doc.
 3. **The drinks machine** in the noodle shop takes the Lucky Coin, gives it
    back, and drops a Hot Can. Oda's letter hints at it.
 
+## The stairs to the loft
+
+`LoftStairs` under `Level` is a StairBlock with **Walk Past** on, so the floor in
+front of it stays open to the bunks. Up at its foot takes the stairs, and so does
+landing on them or walking on from the loft. Down + jump drops through. The
+`LoftStairs` station at the foot only shows the prompt: if you move the stairs,
+move it too, and keep the cat's walk away from it, since Up also pets the cat.
+The steps themselves are `steel_stair()` in `build_hub.py`.
+
 ## The city map
 
 Press Up at the glowing table. After choosing a ward the player picks who goes

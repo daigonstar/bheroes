@@ -73,6 +73,7 @@ def N(k=1.0):
 WOOD, WOOD_DK, WOOD_LT = hexcol("6b4a32"), hexcol("3f2a1e"), hexcol("8a6242")
 BRASS, CREAM, RED = hexcol("9a7434"), hexcol("a89a78"), hexcol("8a2f2a")
 GIRDER = hexcol("4e565c")  # painted steel: ribs, frames, the loft
+EDGE = hexcol("b8862a")    # worn yellow on the edge of each step
 BLACK, IRON = C["black"], C["steel_dk"]
 
 
@@ -1013,11 +1014,7 @@ def solid(b, s):
             x += 1.4
         rail(b, x0, x1, 1.0, z1)
     elif k == "stair":
-        b.box(x0, x1, FRONT + 0.15, 1.1, z1 - 0.08, z1, N(1.1), "tex_floor_plate")
-        b.box(x0, x1, FRONT + 0.13, FRONT + 0.15, z1 - 0.12, z1, GIRDER)
-        for x in (x0 + 0.06, x1 - 0.14):
-            b.box(x, x + 0.08, 0.9, 1.0, 0.0, z1 - 0.08, GIRDER)
-        b.box(x0 + 0.06, x1 - 0.06, 0.93, 0.97, z1 * 0.45, z1 * 0.45 + 0.06, GIRDER)
+        steel_stair(b, x0, x1, z0, z1, s["stair"] == "down")
     elif k == "beam":         # a steel lighting beam on chains
         b.box(x0, x1, -0.25, 0.35, z0, z1, C["rust"], "tex_metal")
         b.box(x0, x1, -0.32, 0.42, z1 - 0.05, z1, GIRDER)
@@ -1033,6 +1030,38 @@ def solid(b, s):
         trim(b, "pipe_run", x0 + 0.1, x1, z0 + 0.55, z0 + 1.52, FRONT - 0.05, col=(0.45, 0.42, 0.45))
     else:
         b.box(x0, x1, FRONT, 1.0, z0, z1, C["concrete"], "tex_concrete")
+
+
+def steel_stair(b, x0, x1, z0, z1, down_right, y0=0.15, y1=1.07):
+    """An open steel stair from z1 to z0, just behind where people walk past it.
+    The middle of each step touches the slope Godot walks on, and its handrail is
+    on the far side, in line with the loft's."""
+    top, foot = (x0, x1) if down_right else (x1, x0)
+    way = 1.0 if down_right else -1.0
+    run, rise = x1 - x0, z1 - z0
+
+    def box(xa, xb, *rest):
+        b.box(min(xa, xb), max(xa, xb), *rest)
+
+    def slanted(ya, yb, lo, hi, col):  # a beam along the slope, lo to hi above it
+        b.hull([(x, y, z + dz) for x, z in ((top, z1), (foot, z0)) for y in (ya, yb) for dz in (lo, hi)], col)
+
+    n = round(rise / 0.22)
+    dx, dz = run / n, rise / n
+    for i in range(1, n):
+        z, xa = z1 - i * dz, top + way * (i - 0.5) * dx
+        box(xa - way * 0.02, xa + way * (dx + 0.04), y0 + 0.06, y1 - 0.06, z - 0.05, z, N(1.15), "tex_floor_plate")
+        box(xa + way * dx, xa + way * (dx + 0.05), y0 + 0.05, y1 - 0.06, z - 0.06, z + 0.004, EDGE)
+    for y in (y0, y1 - 0.06):          # the two side beams, and their feet
+        slanted(y, y + 0.06, -0.34, 0.02, GIRDER)
+        box(foot - way * 0.3, foot + way * 0.12, y - 0.03, y + 0.09, z0, z0 + 0.05, IRON)
+    y = y1 - 0.06
+    for i in range(7):
+        x = top + way * (0.1 + i * (run - 0.25) / 6)
+        z = z1 - abs(x - top) * rise / run
+        b.box(x, x + 0.05, y, y + 0.05, z, z + 0.82, IRON)
+    slanted(y - 0.02, y + 0.07, 0.8, 0.86, WOOD)
+    slanted(y, y + 0.04, 0.4, 0.43, IRON)
 
 
 def rail(b, x0, x1, y, z, h=0.8):

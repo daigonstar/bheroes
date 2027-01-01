@@ -178,6 +178,8 @@ func _find_station() -> void:
 # ------------------------------------------------------------------ stations
 
 func use(s: HubStation) -> void:
+	if not s.stairs.is_empty():
+		return  # the stairs watch for up themselves
 	hero.velocity.x = 0.0
 	_speaker = s.get_node_or_null(s.speaker) as HubNpc
 	if _speaker:
