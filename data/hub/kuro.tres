@@ -53,7 +53,7 @@ first = PackedStringArray("Kuro: Thirty-two. I had been leaving one out.", "Renj
 lines = PackedStringArray("!dock19 Kuro: There is a bell on the nail by my mat. Nobody is to move it. The cat may ring it.", "?dock19 !city_centre Kuro: Your friend Ignis bowed to me again. He fell over. I may have laughed. It was a short one.", "?city_centre Kuro: Sit, if you are going to sit. ...You do not need a reason.")
 more = Array[PackedStringArray]([PackedStringArray("Kuro: There was a draught by the far wall. That is the only reason I moved my mat closer to the sofa.", "Renji: Sure."), PackedStringArray("Kuro: Tam had the right stance. He just did not want it. That is not a fault. ...Keep an eye on the boy if we pass Ward-7."), PackedStringArray("Kuro: Suzu used to steal my whetstone and hide it in my boots. I found myself checking my boots this morning. Out of habit."), PackedStringArray("Kuro: ...Keep a bowl for me. When you go to Subaru's. No egg. ...One egg is acceptable.")])
 move_to = 1430.0
-strolls = 75.0
+routine = PackedStringArray("idle", "chat SakuraAtHome", "tea", "meditate", "go Cat", "kneel 3", "home", "whittle", "go downstairs 2264 left", "light1", "light2", "heavy 0.4", "idle", "home")
 quiet = true
 
 [sub_resource type="Resource" id="roof_hint"]

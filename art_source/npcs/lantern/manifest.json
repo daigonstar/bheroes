@@ -135,6 +135,77 @@
           }
         ]
       ]
+    },
+    {
+      "file": "lantern_company.png",
+      "ref": [
+        2,
+        0
+      ],
+      "scale_fix": 0.92,
+      "rows": [
+        [
+          {
+            "name": "sit",
+            "frames": 6,
+            "fps": 4,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "talk_sit",
+            "frames": 6,
+            "fps": 6,
+            "loop": true,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              3,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 8
+          }
+        ]
+      ]
+    },
+    {
+      "file": "lantern_company.png",
+      "ref": [
+        2,
+        0
+      ],
+      "rows": [
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "skip": true,
+            "frames": 6
+          }
+        ],
+        [
+          {
+            "name": "write",
+            "frames": 8,
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      ]
     }
   ],
   "effect_palette_weight": 6

@@ -128,7 +128,8 @@ A visit whose talk is ticked **Quiet** has no joke in it.
 
 Click a node under `Stations` and look at the inspector.
 
-- **Action**: Talk, Shop, Map, Rest, Travel, Save, Jukebox, Soak, Board, Courier or Bench.
+- **Action**: Talk, Shop, Map, Rest, Travel, Save, Jukebox, Soak, Board,
+  Courier, Bench or Sit.
 - **Prompt**: the word next to "UP".
 - **Lines**: one entry per page of talk. `Sakura: Hello` puts her name on the box.
 - **Size**: how close the hero has to be.
@@ -137,6 +138,12 @@ Click a node under `Stations` and look at the inspector.
 - **Lore Id**: something to read, see below.
 - **Gift Item**, **Needs Item**, **Gift Lines**, **Done Lines**: hands over an
   item once, if the crew owns another one. The drinks machine works this way.
+
+- **Hero Anim**: what Renji does as he uses it. Empty picks by itself.
+- **Seat**: for **Sit**, how far back and how high the seat is. **Makes Room** is
+  somebody who moves up. Renji sits until you press a direction or jump, and
+  can talk to whoever is beside him. A bowl bought from Subaru is eaten at
+  `BarStool`.
 
 To add one, duplicate a station (Ctrl+D), drag it somewhere and change these.
 
@@ -270,19 +277,34 @@ so `hub_safehouse_set.glb` stays focused on the 3D stage architecture.
    behind the counter, so the counter hides their legs. **Lift** raises someone
    onto a stool.
 
-**Routine** lists the rows they do in turn, like Subaru's wipe, idle, cook.
-Leave it empty to just loop **Anim**. **After Talk** is a row they do once when
-you stop talking: Lantern points at the map. **Walks** lets someone with a
-`walk` row stroll that many pixels either way when `walk` comes up in their
-routine, like the cat. **Strolls** and **Stroll Y** are for someone with a place of their own: the
-first `walk` in their routine takes them to `(home.x + strolls, home.y + stroll_y)`,
-and the next one brings them home. When **Stroll Y** is non-zero (or when
-`walk_to_point()` targets another floor), `HubNpc` automatically routes through
-the stairwell waypoints (`stairs_bottom`, `stairs_mid`, `stairs_top` on
-`SafehouseHub`). Sakura walks downstairs from the first-floor lounge to check
-the map table in Operations and climbs back up. Write `walk` in pairs, with
-what they do there in between. Tick **Follows** on their station either way, so
-you can talk to them on either floor or on the stairs.
+**Routine** lists what they do in turn, like Subaru's wipe, idle, cook. Leave it
+empty to just loop **Anim**. Each line is a row of their sheet, or one of these:
+
+| Write | What happens |
+|---|---|
+| `back 3` | a row that plays once, then holds its last frame for 3 seconds |
+| `go 1396 right` | they walk to 1396 pixels from the left, and face right there |
+| `go upstairs 1540` | the same on the other floor, by the stairs. `downstairs` works too |
+| `go Sofa` | they sit down on a free seat: any station whose Action is Sit. Follow it with `sit` |
+| `go Cat` | they walk up to somebody, who waits. If that person is busy or far off, they skip it |
+| `home` | back to their own spot. End every trip with this |
+| `chat Lantern` | a few words with somebody within 150 pixels. They take turns to speak |
+
+So Sakura's `go 1536 right`, `back 2.5`, `relieved 1`, `home` is choosing a song
+on the jukebox. Names are the node names under `People`. Tick **Follows** on
+the person's station, so you can talk to them wherever they are.
+
+**After Talk** is a row they do once when you stop talking: Lantern points at
+the map. **Walks** is for the cat: it strolls that many pixels either way when
+`walk` comes up in its routine.
+
+Keep people away from the stairs: 1070 to 1170 on both floors, and 910 to 1010
+on the landing. Up and Down use the stairs there.
+
+**Talking.** People turn to face you. They use **Talk Anim** on their feet and
+**Sit Talk Anim** sitting down, and stop moving their mouth while Renji speaks.
+Which rows count as sitting is the `SEATED` list at the top of `hub_npc.gd`.
+**Travel Anim** is the row they move with: Volt floats, so it's `float`.
 
 The bunker walks for Sakura, Kuro and Lantern are the built `_01b_walk.png` sheets
 ([art-pipeline.md](art-pipeline.md), "Walk cycles"). The painted ones

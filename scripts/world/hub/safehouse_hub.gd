@@ -61,6 +61,12 @@ var _toast := 0.0
 var _ambient_target := Color.WHITE
 var _busy := false
 var _speaker: HubNpc
+## The seat Renji is on, or null.
+var seat: HubStation
+## Renji while he's sitting: in among the furniture, like everybody else.
+var sitter: HubNpc
+## A bowl bought from Subaru, to be eaten at the bar.
+var _hungry := false
 ## At home the player is always Renji. This is who was leading outside.
 var _led_before: HeroData
 var _blocks: Array[SolidBlock] = []
@@ -107,6 +113,8 @@ func _ready() -> void:
 		hub_sheet.apply_to(hero.sprite)
 	if hero.sprite.material is ShaderMaterial:
 		(hero.sprite.material as ShaderMaterial).set_shader_parameter(&"rim_color", RIM)
+	hero.sprite.process_mode = Node.PROCESS_MODE_ALWAYS  # he moves while a talk box pauses the game
+	panel.page_turned.connect(_on_page_turned)
 	panel.closed.connect(_on_panel_closed)
 	world_map.closed.connect(_on_panel_closed)
 	weapon_bench.closed.connect(_on_panel_closed)
@@ -146,6 +154,8 @@ func _process(delta: float) -> void:
 			if cover.hides(s.global_position + Vector2(0, -20)):
 				s.modulate.a = 1.0 - cover.modulate.a  # no lights giving the secret away
 	_find_station()
+	if seat and not _busy and not get_tree().paused and _wants_up():
+		stand_up()
 	if station and not panel.is_open and not weapon_bench.is_open and Input.is_action_just_pressed(&"move_up"):
 		use(station)
 	elif Input.is_action_just_pressed(&"map") and not _busy and not get_tree().paused:
@@ -173,11 +183,17 @@ func in_scene() -> bool:
 ## Waypoint path from `from` to `to`, routing through the stairwell whenever
 ## the two points are on different floors.
 func route_between(from: Vector2, to: Vector2) -> Array[Vector2]:
-	if absf(from.y - to.y) < 8.0:
+	if is_equal_approx(from.y, to.y):
 		return [to]
-	if from.y > to.y:
-		return [stairs_bottom, stairs_mid, stairs_top, to]
-	return [stairs_top, stairs_mid, stairs_bottom, to]
+	var way: Array[Vector2] = [stairs_bottom, stairs_mid, stairs_top]
+	# Part of the way up already? Then only what's left of the stairs.
+	if to.y < from.y:
+		way = way.filter(func(p: Vector2) -> bool: return p.y < from.y or is_equal_approx(from.y, stairs_bottom.y))
+	else:
+		way = way.filter(func(p: Vector2) -> bool: return p.y > from.y or is_equal_approx(from.y, stairs_top.y))
+		way.reverse()
+	way.append(to)
+	return way
 
 
 ## The nearest station the hero is standing in, if they're free to use it.
@@ -187,12 +203,17 @@ func _find_station() -> void:
 	var on_stairs := stairwell != null and stairwell.climbing
 	if not on_stairs and hero.state == HeroController.State.MOVE and hero.is_on_floor() and is_free():
 		for s: HubStation in $Stations.get_children():
-			if s.usable() and s.overlaps_body(hero) and (best == null or \
+			if s != seat and s.usable() and (s.overlaps_body(hero) or _beside(s)) and (best == null or \
 					s.global_position.distance_squared_to(hero.global_position) < best.global_position.distance_squared_to(hero.global_position)):
 				best = s
 	station = best
 	for s: HubStation in $Stations.get_children():
 		s.active = s == best
+
+
+## Sitting down, he can talk to whoever is on the next seat.
+func _beside(s: HubStation) -> bool:
+	return seat != null and s.speaker != ^"" and s.global_position.distance_to(seat.global_position) < 50.0
 
 
 # ------------------------------------------------------------------ stations
@@ -202,13 +223,20 @@ func use(s: HubStation) -> void:
 	hero.velocity.x = 0.0
 	_speaker = s.get_node_or_null(s.speaker) as HubNpc
 	if _speaker:
-		_speaker.talk(true)
+		_speaker.talk(true, hero.global_position.x)
+		if seat == null and absf(_speaker.global_position.x - hero.global_position.x) > 6.0:
+			hero.facing = -1 if _speaker.global_position.x < hero.global_position.x else 1
+			hero.sprite.flip_h = hero.facing < 0
 		if _speaker.sheet_id == &"stray_cat" and hero.has_anim(&"pet_cat"):
 			var dir := -1 if _speaker.global_position.x < hero.global_position.x else 1
 			hero.facing = dir
 			hero.global_position.x = _speaker.global_position.x - dir * 18.0
 			hero.play_action(&"pet_cat")
+	elif seat == null:
+		_handle(s)
 	match s.action:
+		HubStation.Action.SIT:
+			sit_down(s)
 		HubStation.Action.TALK:
 			_talk_at(s)
 		HubStation.Action.SHOP:
@@ -231,6 +259,83 @@ func use(s: HubStation) -> void:
 			open_courier(s)
 		HubStation.Action.BENCH:
 			open_bench()
+
+
+## Renji reaches for the thing he's using, or turns to look at it.
+func _handle(s: HubStation) -> void:
+	var anim := s.hero_anim
+	if anim == &"":
+		match s.action:
+			HubStation.Action.JUKEBOX, HubStation.Action.SAVE, HubStation.Action.MAP:
+				anim = &"interact"
+			HubStation.Action.BOARD, HubStation.Action.TALK:
+				anim = &"back"
+	if hero.has_anim(anim):
+		hero.sprite.speed_scale = 1.0
+		hero.sprite.play(anim)
+
+
+## Whose line it is: they speak, and the other one listens.
+func _on_page_turned(who: String) -> void:
+	if _speaker == null or _speaker.sheet_id == &"stray_cat":
+		return
+	var mine := who.to_lower() == "renji"
+	_speaker.listen(mine)
+	if seat == null:
+		hero.sprite.speed_scale = 1.0
+		hero.sprite.play(&"talk_stand" if mine else &"idle")
+	else:
+		sitter.speak(mine)
+
+
+# ------------------------------------------------------------------ sitting down
+
+## Renji walks over to a seat and sits until a direction, jump or dodge is pressed.
+func sit_down(s: HubStation) -> void:
+	if _busy or seat:
+		return
+	_busy = true
+	hero.velocity = Vector2.ZERO
+	hero.set_physics_process(false)
+	var to := s.global_position.x
+	var from := hero.global_position.x
+	if absf(to - from) > 2.0:
+		hero.sprite.flip_h = to < from
+		hero.sprite.play(&"run")
+		SpriteSheet.keep_step(hero.sprite, 110.0)
+		var t := create_tween()
+		t.tween_property(hero, ^"global_position:x", to, absf(to - from) / 110.0)
+		await t.finished
+	seat = s
+	hero.facing = -1 if s.seat_faces_left else 1
+	sitter = HubNpc.new()
+	sitter.sheet_id = &"renji_hub"
+	sitter.depth = s.seat_depth
+	sitter.lift = s.seat_lift
+	sitter.flip = s.seat_faces_left
+	sitter.anim = &"eat" if _hungry else &"listen_sit"
+	sitter.routine = [] if _hungry else s.seat_routine
+	sitter.position = Vector2(to, s.global_position.y)
+	add_child(sitter)
+	sitter.build($Set3D)
+	hero.visible = false
+	_hungry = false
+	_busy = false
+
+
+func stand_up() -> void:
+	if seat == null:
+		return
+	sitter.sprite.queue_free()
+	sitter.queue_free()
+	sitter = null
+	seat = null
+	hero.visible = true
+	hero.set_physics_process(true)
+
+
+func _wants_up() -> bool:
+	return absf(hero.input.move_axis()) > 0.5 or hero.input.is_held(&"jump") or hero.input.is_held(&"move_down")
 
 
 ## Where a save made in here puts the player back.
@@ -294,6 +399,12 @@ func _on_panel_closed() -> void:
 	if _speaker:
 		_speaker.talk(false)
 		_speaker = null
+	if _hungry and seat:
+		_hungry = false
+		sitter.new_routine([])
+		sitter.anim = &"eat"
+	elif _hungry and ($Stations/BarStool as HubStation).usable():
+		sit_down($Stations/BarStool as HubStation)
 
 
 func _say_then(lines: PackedStringArray, then: Callable) -> void:
@@ -349,6 +460,7 @@ func buy_meal(id: StringName) -> void:
 	if Party.buy_meal(id):
 		($People/Subaru as HubNpc).act(&"serve")
 		Sfx.play(&"heal")
+		_hungry = true
 		panel.notice("Hot bowl served. %d credits left." % Party.credits)
 
 

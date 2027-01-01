@@ -5,7 +5,7 @@ extends Area2D
 ## does with Action, then fill in the matching fields. Drag it anywhere in the
 ## 2D view; Size is the area the hero has to stand in.
 
-enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER, BENCH }
+enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER, BENCH, SIT }
 
 @export var action := Action.TALK
 ## The word shown next to the Up prompt, e.g. "Talk".
@@ -32,6 +32,17 @@ enum Action { TALK, SHOP, MAP, REST, TRAVEL, SAVE, JUKEBOX, SOAK, BOARD, COURIER
 @export var speaker: NodePath
 ## Moves along with the speaker, for someone who strolls about.
 @export var follows := false
+## What Renji does as he uses it: a row of his bunker sheet. Empty: reaches out
+## for things with buttons, and turns to look at things on the wall.
+@export var hero_anim: StringName = &""
+@export_group("Seat")
+## Where Renji sits (Sit): metres back and metres up, and which way he faces.
+@export var seat_depth := 0.45
+@export var seat_lift := 0.0
+@export var seat_faces_left := false
+## What Renji does in turn there: rows of his bunker sheet. Empty: just sits.
+@export var seat_routine: PackedStringArray = []
+@export_group("")
 ## Where to go (Travel).
 @export_file("*.tscn") var scene := ""
 
@@ -134,10 +145,6 @@ func catch_up() -> void:
 		if who:
 			if not t.routine.is_empty():
 				who.routine = t.routine
-			if t.strolls != 0.0:
-				who.strolls = t.strolls
-			if t.stroll_y != 0.0:
-				who.stroll_y = t.stroll_y
 			who.quiet = t.quiet
 
 
@@ -147,10 +154,20 @@ func gift_ready() -> bool:
 
 
 func usable() -> bool:
-	if not Party.happened(appears_after):
+	if not Party.happened(appears_after) or action == Action.SIT and not free_for(null):
 		return false
 	var who := get_node_or_null(speaker) as HubNpc
 	return who == null or who.here()
+
+
+## Whether nobody else is sitting here (Sit).
+func free_for(who: HubNpc) -> bool:
+	var hub := owner as SafehouseHub
+	if hub == null:
+		return true
+	if hub.seat == self:
+		return false
+	return hub.get_node(^"People").get_children().all(func(npc: HubNpc) -> bool: return npc == who or not npc.sits_on(self))
 
 
 func _rebuild() -> void:

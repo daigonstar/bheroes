@@ -216,6 +216,50 @@
           }
         ]
       ]
+    },
+    {
+      "file": "volt_company.png",
+      "ref": [
+        2,
+        0
+      ],
+      "scale_fix": 1.05,
+      "rows": [
+        [
+          {
+            "name": "talk_sit",
+            "frames": 6,
+            "fps": 8,
+            "loop": true
+          }
+        ],
+        [
+          {
+            "name": "float",
+            "frames": 6,
+            "fps": 8,
+            "loop": true,
+            "lift": 3
+          }
+        ],
+        [
+          {
+            "name": "puzzled",
+            "frames": 6,
+            "fps": 6,
+            "loop": false,
+            "order": [
+              0,
+              1,
+              2,
+              2,
+              2,
+              1,
+              0
+            ]
+          }
+        ]
+      ]
     }
   ]
 }
