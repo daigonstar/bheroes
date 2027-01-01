@@ -377,19 +377,19 @@ func _test_custom_boss_fight() -> void:
 	check(fight.boss_title == "IRON WARDEN", "CustomBossFight syncs boss_title from BossData")
 	check(fight.boss_subtitle == "Test Foundry", "CustomBossFight syncs boss_subtitle from BossData")
 
-	var started_count := 0
-	var beaten_count := 0
-	fight.started.connect(func() -> void: started_count += 1)
-	fight.beaten.connect(func() -> void: beaten_count += 1)
+	var started_count := [0]  # a lambda only changes what it shares, so these are arrays
+	var beaten_count := [0]
+	fight.started.connect(func() -> void: started_count[0] += 1)
+	fight.beaten.connect(func() -> void: beaten_count[0] += 1)
 
 	fight.start_fight()
 	await get_tree().physics_frame
-	check(started_count == 1 and fight.boss != null, "CustomBossFight spawns CustomBoss on start_fight")
+	check(started_count[0] == 1 and fight.boss != null, "CustomBossFight spawns CustomBoss on start_fight")
 	check(fight.boss.arena == Vector2(100.0, 900.0), "CustomBossFight passes arena bounds to CustomBoss")
 
 	fight.boss.defeated.emit(fight.boss)
 	await get_tree().physics_frame
-	check(beaten_count == 1 and fight.phase == 3, "CustomBossFight marks fight beaten when CustomBoss is defeated")
+	check(beaten_count[0] == 1 and fight.phase == 3, "CustomBossFight marks fight beaten when CustomBoss is defeated")
 
 	holder.queue_free()
 	await get_tree().physics_frame

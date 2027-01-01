@@ -168,14 +168,15 @@ func _test_save_roundtrip() -> void:
 	Party.join(&"volt")
 	Party.credits = 2000
 	Party.add_material(&"aegis_glass", 10)
-	Party.upgrade_weapon_part(&"renji", &"blade")
-	Party.upgrade_weapon_part(&"volt", &"hilt")
+	Party.add_material(&"loom_filament", 10)
+	check(Party.upgrade_weapon_part(&"renji", &"blade") and Party.upgrade_weapon_part(&"volt", &"hilt"), "both upgrades can be paid for")
 	Party.give_weapon_part(&"ember_tassel")
 	Party.give_weapon_part(&"mirror_tsuba")
 	Party.equip_weapon_part(&"renji", &"charm", &"ember_tassel")
 	Party.equip_weapon_part(&"volt", &"guard", &"mirror_tsuba")
 
-	var snapshot := Party.save_state()
+	# Through JSON, as it is in a save file.
+	var snapshot: Dictionary = JSON.parse_string(JSON.stringify(Party.save_state()))
 	Party.start_over()
 	check(Party.weapon_part_tier(&"renji", &"blade") == 0 and Party.owned_weapon_parts.is_empty(),
 		"start_over clears weapon upgrades and parts")

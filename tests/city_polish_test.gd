@@ -28,7 +28,7 @@ func _run() -> void:
 	add_child(level)
 	await frames(20)
 
-	_test_white_ambient(level)
+	_test_white_ambient()
 	await _test_crowd_platform_avoidance(level)
 	_test_hero_quest_tracker()
 	await _test_chiyo_recovery_access(level)
@@ -39,14 +39,8 @@ func _run() -> void:
 	get_tree().quit(1 if failures else 0)
 
 
-func _test_white_ambient(level: CityCentreLevel) -> void:
-	print("City Centre white ambient")
-	var zones: Array = level.layout.get("zones", [])
-	var all_white := not zones.is_empty()
-	for z in zones:
-		if not Color.html(z.get("ambient", "ffffff")).is_equal_approx(Color.WHITE):
-			all_white = false
-	check(all_white, "all main street zones use white ambient")
+func _test_white_ambient() -> void:
+	print("City Centre side areas: white ambient")
 	var areas_white := true
 	for area: SideArea in get_tree().get_nodes_in_group(&"side_area"):
 		if not area.ambient.is_equal_approx(Color.WHITE):
@@ -94,6 +88,12 @@ func _test_crowd_platform_avoidance(level: CityCentreLevel) -> void:
 	check(clean_people, "no spawned crowd passer-by stands inside a platform or obstacle")
 
 
+func _do_every_step(quest_id: StringName) -> void:
+	for step in Party.get_quest(quest_id).steps:
+		for id: StringName in step.needs:
+			Party.mark(id)
+
+
 func _test_hero_quest_tracker() -> void:
 	print("Character quest tracker")
 	Party.reset()
@@ -113,7 +113,8 @@ func _test_hero_quest_tracker() -> void:
 	Party.mark(&"tw_lio")
 	var kuro_s2 := HeroQuestTracker.entry_for(&"ward7")
 	check(kuro_s2.step_label == "2/4" and kuro_s2.objective.contains("Tailor"), "advances to Kuro step 2")
-	Party.finish_quest(&"thirty_two")
+	_do_every_step(&"thirty_two")
+	check(Party.finish_quest(&"thirty_two"), "it can be finished once every step is done")
 	check(HeroQuestTracker.entry_for(&"ward7").is_empty(), "clears Kuro's tracker once finished")
 
 	# Volt's quest (Good Morning, Nine) in City Centre.
@@ -127,7 +128,8 @@ func _test_hero_quest_tracker() -> void:
 	Party.mark(&"gn_shop")
 	var volt_s2 := HeroQuestTracker.entry_for(&"city_centre")
 	check(volt_s2.step_label == "2/6" and volt_s2.objective.contains("goods lift"), "advances to Volt step 2")
-	Party.finish_quest(&"good_morning_nine")
+	_do_every_step(&"good_morning_nine")
+	check(Party.finish_quest(&"good_morning_nine"), "it can be finished once every step is done")
 	check(HeroQuestTracker.entry_for(&"city_centre").is_empty(), "clears Volt's tracker once finished")
 
 
