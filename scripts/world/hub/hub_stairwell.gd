@@ -18,6 +18,8 @@ const BEHIND_GAP := 1.3
 const GAP := Vector2(982.0, 1120.0)
 ## Metres per second when stepping forwards or back.
 const STEP_SPEED := 5.0
+## The 3D layer (1 to 20) the stairs are also on, so a second camera can see only them.
+const STAIRS_LAYER := 20
 
 @export var climb_speed := 150.0
 
@@ -33,6 +35,10 @@ var _mid_t := 0.5
 ## Which entry zone the hero is currently standing in: -1 none, 0 bottom, 1 mid, 2 top.
 var _zone := -1
 var _depth := 0.0
+## The near side of the stairs, seen by a second camera and laid over the hero.
+var _near_view: SubViewport
+var _near_camera: Camera3D
+var _near_picture: Sprite2D
 
 
 func _ready() -> void:
@@ -41,6 +47,52 @@ func _ready() -> void:
 	if _hub:
 		_hero = _hub.get_node_or_null(^"Hero") as HeroController
 		_recompute_lengths()
+		_build_near_view()
+
+
+## The hero is a flat picture on top of the whole 3D room, so nothing in the room
+## can cover them by itself. This films the stairs once more, only as far back as
+## the hero stands, and lays that over them: the near railing goes in front.
+func _build_near_view() -> void:
+	for mesh: MeshInstance3D in _hub.get_node(^"Set3D/Stairs").find_children("*", "MeshInstance3D", true, false):
+		mesh.set_layer_mask_value(STAIRS_LAYER, true)
+	_near_view = SubViewport.new()
+	_near_view.transparent_bg = true
+	_near_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_near_camera = Camera3D.new()
+	_near_camera.cull_mask = 1 << (STAIRS_LAYER - 1)
+	_near_camera.near = 0.5
+	var air: Environment = (_hub.get_node(^"Set3D/WorldEnvironment") as WorldEnvironment).environment.duplicate()
+	air.glow_enabled = false  # it would fill in the clear part of the picture
+	_near_camera.environment = air
+	_near_view.add_child(_near_camera)
+	add_child(_near_view)
+	_near_picture = Sprite2D.new()
+	_near_picture.texture = _near_view.get_texture()
+	_near_picture.z_as_relative = false
+	_near_picture.z_index = 20  # over the hero, under the prompts
+	_near_picture.visible = false
+	var plain := CanvasItemMaterial.new()  # the 3D lamps have lit it already
+	plain.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_near_picture.material = plain
+	add_child(_near_picture)
+
+
+func _update_near_view(middle: Vector2) -> void:
+	var on := _depth > 0.01
+	_near_picture.visible = on
+	_near_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
+	if not on:
+		return
+	var screen := get_viewport_rect().size
+	var sharp := get_viewport().get_screen_transform().get_scale()
+	_near_view.size = Vector2i((screen * sharp).round())
+	_near_view.scaling_3d_scale = get_viewport().scaling_3d_scale
+	_near_camera.global_transform = _hub.camera_3d.global_transform
+	_near_camera.fov = _hub.camera_3d.fov
+	_near_camera.far = CAMERA_DISTANCE + _depth
+	_near_picture.global_position = middle
+	_near_picture.scale = screen / Vector2(_near_view.size)
 
 
 func _recompute_lengths() -> void:
@@ -119,6 +171,7 @@ func _process(delta: float) -> void:
 	# The same shift the 3D camera gives anything that far back.
 	var middle := _hub.camera.get_screen_center_position()
 	_hero.visual.position = (middle - _hero.global_position) * (_depth / (CAMERA_DISTANCE + _depth))
+	_update_near_view(middle)
 
 
 func _hero_depth() -> float:
