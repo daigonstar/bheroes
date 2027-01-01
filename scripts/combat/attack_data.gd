@@ -5,6 +5,10 @@ extends Resource
 
 @export var id: StringName = &"light"
 @export var animation: StringName = &"light"
+## Name shown briefly under the HUD combo counter when a signature branch lands.
+@export var display_name := ""
+## Playback speed for this attack's animation (1.0 is normal).
+@export var speed_scale := 1.0
 @export_group("Hit")
 @export var damage := 10
 ## Hitbox relative to the feet, facing right (x forward, y up is negative).
@@ -26,6 +30,11 @@ extends Resource
 @export var power := 1.0
 ## Goes off all around the hero: draws rings of light as it lands (EMP Pulse).
 @export var pulse := false
+## Signature visual effect style for combo branches: flame_vortex, forge_slam,
+## petal_cyclone, shadow_echo, or arc_discharge. Empty for ordinary swings.
+@export var fx_style: StringName = &""
+## Leaves glowing silhouette afterimages trailing behind the hero during the move.
+@export var afterimages := false
 ## Light super-armour: non-launching hits still hurt but don't interrupt this swing.
 @export var armour := false
 ## Marks the target on hit so a follow-up backstab or ambush pops it (Kuro).
@@ -62,9 +71,13 @@ extends Resource
 ## The wave's hitbox, centred on it.
 @export var projectile_size := Vector2(36, 44)
 @export_group("Chaining")
-## Attack that light can chain into, and the frame from which it may.
+## Attack that light or heavy chains into, and the frame from which it may.
 @export var next_light: StringName = &""
 @export var next_heavy: StringName = &""
+## Pause-combo branches: taken when pressed in the post-swing window after the
+## animation finishes rather than buffered mid-swing.
+@export var delay_light: StringName = &""
+@export var delay_heavy: StringName = &""
 @export var cancel_frame := 2
 
 
@@ -80,4 +93,5 @@ func make_hit(facing: int, source: Node2D) -> HitInfo:
 	hit.source = source
 	hit.field_move = field_move
 	hit.facing = facing
+	hit.move_name = display_name
 	return hit

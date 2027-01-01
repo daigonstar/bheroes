@@ -59,12 +59,19 @@ func _on_advanced(quest: QuestData) -> void:
 	var step := Party.current_step(quest)
 	if step == null:
 		_add(quest.title.to_upper(), "Go back to %s" % quest.giver, Color(1.0, 0.78, 0.4))
+	elif Party.only_relay_left(quest.id):
+		_add(quest.title.to_upper(), step.text, Color(1.0, 0.78, 0.4))
 	elif step.needs.size() > 1:
 		var p := Party.step_progress(step)
 		_add(quest.title.to_upper(), "%s  %d / %d" % [step.text, p.x, p.y], Color(1.0, 0.78, 0.4))
+	elif quest.hero != &"":
+		var hero := Party.get_hero(quest.hero)
+		_add(quest.title.to_upper(), step.text, hero.accent if hero else Color(1.0, 0.78, 0.4))
 
 
 func _add(head: String, text: String, color: Color) -> void:
+	head = Party.with_names(head)
+	text = Party.with_names(text)
 	# A newer count replaces one still waiting for the same thing.
 	for item in _queue:
 		if item.head == head:

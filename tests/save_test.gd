@@ -14,10 +14,11 @@ const OLD_SAVES := "res://tests/saves"
 ## you here: should your new variable still be there after quitting? If yes, add
 ## it to save_state() and load_state() in party.gd. If no, add its name here.
 const NOT_SAVED: Array[String] = [
-	"roster", "items", "consumables", "lore_items", "quests", "collectables", "materials",  # loaded from data/
+	"roster", "items", "consumables", "lore_items", "quests", "collectables", "materials", "weapon_parts",  # loaded from data/
 	"_hp",  # everyone is healed on loading
 	"fresh",  # only marks gear as NEW until the game is closed
 	"_unknown",  # goes back into the lists it came from
+	"_volt_word",  # only finds her name in text
 ]
 
 var failures: Array[String] = []
@@ -93,6 +94,9 @@ func fill_party() -> void:
 	Party.equip(&"renji", &"body", &"ward_coat")
 	Party.equip(&"sakura", &"acc2", &"lucky_egg")
 	Party.add_material(&"aegis_glass", 7)
+	Party.upgrade_weapon_part(&"renji", &"blade")
+	Party.give_weapon_part(&"ember_tassel")
+	Party.equip_weapon_part(&"renji", &"charm", &"ember_tassel")
 	Party.quick_item = &"phoenix_ampoule"
 	Party.set_main(&"sakura")
 	Party.lead = Party.get_hero(&"sakura")
@@ -264,13 +268,38 @@ func check_asking() -> void:
 	clean()
 	Party.reset()
 	Saves.slot = 0
-	Party.mark(&"nobody_is_playing")
+	Saves.request()
 	await get_tree().create_timer(1.2).timeout
 	check(DirAccess.get_files_at(DIR).is_empty(), "with no slot open nothing is written")
 	Saves.new_game(1)
+	var level: CinderWardLevel = load("res://scenes/levels/cinder_ward.tscn").instantiate()
+	add_child(level)
+	await frames(3)
 	Party.mark(&"found_something")
+	Party.give(&"stormfang", false)
+	level.hero.global_position = level._checkpoints[1].global_position
+	for f in 3:
+		await get_tree().process_frame
 	await get_tree().create_timer(1.2).timeout
-	check(Saves.info(1).state == Saves.Slot.OK, "finding something saves a moment later")
+	check(Saves.info(1).state == Saves.Slot.EMPTY, "entering a stage, marks, items and checkpoints don't autosave")
+	Party.credits = 44
+	level.boss.start_fight()
+	await get_tree().create_timer(1.2).timeout
+	check(Saves.info(1).state == Saves.Slot.OK, "starting a boss fight autosaves")
+	level.boss.reset_fight()
+	Party.credits = 77
+	level.boss.start_fight()
+	await get_tree().create_timer(1.2).timeout
+	Saves.load_game(1)
+	check(Party.credits == 44, "retrying a boss fight doesn't autosave again")
+	clean()
+	Saves.new_game(1)
+	Party.credits = 88
+	level._on_relay_entered(level.hero)
+	await get_tree().create_timer(1.2).timeout
+	check(Saves.info(1).state == Saves.Slot.OK and Saves.load_game(1) == Saves.HUB_SCENE and Party.credits == 88, "finishing a stage autosaves")
+	level.free()
+	await frames(2)
 	Party.credits = 55
 	Saves.notification(NOTIFICATION_WM_CLOSE_REQUEST)
 	Saves.load_game(1)

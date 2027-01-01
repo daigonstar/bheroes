@@ -25,6 +25,8 @@ The game runs without any of them: plain shapes on the city map, and Renji borro
 | 14 | `map_wards` | 12 small ward pictures for the city map | `art_source/hub/map_wards.png` | `python3 tools/slice_hub.py` |
 | 15 | `hub_rooms` | 4 pictures for the barracks, washroom and hidden room | `art_source/hub/hub_rooms.png` | `python3 tools/slice_hub.py` |
 | 16 | `hub_props_2` | 14 loose props for those rooms | `art_source/hub/hub_props_2.png` | `python3 tools/slice_hub.py` |
+| 17 | `hub_stations_1` | 9 ground-floor bunker stations (workbench, map table, terminal, etc.) | `art_source/hub/hub_stations_1.png` | `python3 tools/slice_hub.py hub_stations_1` |
+| 18 | `hub_stations_2` | 8 first-floor & wall bunker stations (jukebox, bunks, tub, etc.) | `art_source/hub/hub_stations_2.png` | `python3 tools/slice_hub.py hub_stations_2` |
 
 **Done and in the game (23 December 2026):** 1 to 5, 7 to 9, 12, 15 and 16. Next most visible: 6, `renji_hub`, Renji at home. 10 and 11 can wait until Kuro and Volt join the crew.
 
@@ -466,6 +468,55 @@ BACKGROUND AND TECHNICAL RULES:
 ```
 
 Names and heights in game pixels, in reading order: `bath_stool` (14), `bath_bucket` (12), `towel_pile` (12), `rubber_duck` (7), `slippers_pair` (7), `laundry_basket` (20), `kit_bag` (24), `guitar` (42), `card_game` (9), `tin_radio` (14), `mop_and_pail` (52), `fire_bucket` (18), `candle_jars` (11), `foreground_bunk` (60).
+
+## 17. `hub_stations_1`: ground-floor bunker stations
+
+Interactive stations for the lift landing, noodle shop and Operations, drawn as 2D sprites so the 3D set stays strictly the stage.
+
+Attach: your finished `hub_props.png` (for pixel size, shading and palette).
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet of interactive bunker stations for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 3 HORIZONTAL ROWS of 3 separate stations (9 in total), left to right, resting on one baseline per row:
+Row 1 (3 stations): 1 a heavy weapon-upgrade workbench with a worn timber worktop over steel drawers, a clamped vice, a slim glowing cyan calibration pad on the bench, a dark steel pegboard behind it holding a mounted katana and tools, and a warm overhead strip lamp; 2 a round steel holographic city-map table on a heavy pedestal, glowing amber wireframe miniature skyline with one tall spire rising above its rim and tiny amber/cyan rim buttons; 3 a Beacon save terminal: a dark steel pedestal with a small slanted cyan console screen and two curved steel arms cradling a bright floating cyan crystal.
+Row 2 (3 stations): 1 Lantern's communications desk: a scarred timber desk on steel legs stacked with three mismatched boxy CRT monitors (one showing a green waveform, one amber lines, one dim cyan map), a squat radio receiver with dials and thin bent antennae, and a battered keyboard; 2 a dented vintage red drinks vending machine with three rows of brightly lit cans behind glass, a worn coin slot and a dark dispense tray; 3 an industrial freight-lift cage gate: heavy dark steel posts, vertical iron lattice bars, a bright cyan strip sign across the top beam, and a small amber call switch on the right post.
+Row 3 (3 stations): 1 a heavy sealed steel bulkhead vault hatch set in a square iron frame, large spoked circular locking wheel in the centre, faded amber-and-black hazard markings along the bottom edge; 2 a wide timber-framed cork case wall with two green-shaded clip lamps on top, a dark ward map in the middle linked by red string and pins, and four pinned paper notes around it; 3 a smaller timber-framed cork courier noticeboard with one green clip lamp on top, five pinned contract slips linked by red thread and a narrow chalk tray along the bottom.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, gritty and lived-in: warm worn wood, tarnished brass, scuffed dark steel, faded crimson and near-black, with crisp hard-edged neon amber and cyan accents.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge.
+- Seen straight-on from the front at eye level, like a side-scrolling game, no perspective from above.
+- Every station is one connected piece. No people, no readable text, letters, numbers, logos, floors or ground shadows.
+```
+
+Names and heights in game pixels, in reading order: `station_workbench` (74), `station_map_table` (76), `station_save_terminal` (78), `station_comms_desk` (78), `station_drinks_machine` (86), `station_lift` (104), `station_vault_hatch` (82), `station_case_wall` (68), `station_courier_board` (62).
+
+## 18. `hub_stations_2`: first-floor & wall bunker stations
+
+Interactive stations for the lounge, barracks, washroom, hidden runners' room and wall lore spots.
+
+Attach: your finished `hub_props.png` or `hub_stations_1.png` (for pixel size, shading and palette).
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art sprite sheet of interactive bunker stations for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS of 4 separate stations (8 in total), left to right, resting on one baseline per row:
+Row 1 (4 stations): 1 a retro-cyber arched jukebox with dark wood cabinet, violet and amber light tubes around the arch, a small vinyl window, coloured track buttons and a brass speaker grille; 2 a two-tier steel bunker bunk bed with a narrow side ladder, rumpled cream mattresses and pillows, a faded crimson blanket on top and a navy blanket on the bottom; 3 a wide round cedar-wood Japanese soak tub bound with two tarnished brass hoops, calm cyan-tinted steaming bathwater visible at the rim; 4 a small dojo keepsake shrine: a narrow hanging cream scroll with a single dark ink brush stroke above a timber wall shelf holding a cracked wooden practice sword and a tiny brass incense bowl with one amber ember.
+Row 2 (4 stations): 1 a wide timber-framed architectural blueprint of bunker rooms in white lines on dark Prussian blue paper; 2 a wooden clipboard duty rota with a steel clip at the top and neat horizontal rows of tiny red and dark marks suggesting a schedule; 3 a dark timber memorial wall board with two rows of six tiny metal hooks, eleven of them holding gleaming polished brass pins and the last hook empty; 4 a small pinned paper notice sheet with a red thumbtack at the top and neat dark lines suggesting rules.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across the whole sheet. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Limited palette of about 32 colours, gritty and lived-in: warm worn wood, tarnished brass, scuffed dark steel, faded crimson and near-black, with crisp hard-edged neon amber, cyan and violet accents.
+- Generous empty space between every sprite and every row: nothing touches a neighbour or the canvas edge.
+- Seen straight-on from the front at eye level, like a side-scrolling game, no perspective from above.
+- Every station is one connected piece. No people, no readable text, letters, numbers, logos, floors or ground shadows.
+```
+
+Names and heights in game pixels, in reading order: `station_jukebox` (74), `station_bunk_bed` (86), `station_soak_tub` (46), `station_keepsake` (56), `station_plans` (38), `station_rota` (46), `station_runner_wall` (64), `station_washroom_rules` (32).
 
 ---
 

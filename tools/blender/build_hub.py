@@ -73,6 +73,8 @@ def N(k=1.0):
 WOOD, WOOD_DK, WOOD_LT = hexcol("6b4a32"), hexcol("3f2a1e"), hexcol("8a6242")
 BRASS, CREAM, RED = hexcol("9a7434"), hexcol("a89a78"), hexcol("8a2f2a")
 GIRDER = hexcol("4e565c")  # painted steel: ribs, frames, the loft
+STEEL = hexcol("46505e")   # the stairs' beams, lighter than the building's
+EDGE = hexcol("b8862a")    # worn yellow on the edge of each step
 BLACK, IRON = C["black"], C["steel_dk"]
 
 
@@ -974,18 +976,33 @@ def ceiling_fan(b, x, y, z):
 
 # ---------------------------------------------------------------- the building itself
 
-# shop, main room, barracks, washroom, its end wall, the end of the hidden store (metres)
-S0, M0, B0, W0, W1, B1 = 9.0, 22.0, 46.0, 63.0, 72.0, 76.4
+# Left wing (unchanged): shop, bookshelf wall (metres)
+S0, M0 = 9.0, 22.0
+# Ground floor Operations: stairwell ends at OPS0, Operations ends at OPS1
+OPS0, OPS1 = 29.0, 61.0
+# 1st floor Living Quarters (z = F1): lounge (OPS0..B0), barracks (B0..W0), washroom (W0..W1), hidden store (W1..B1)
+F1, C0, C1 = 4.8, 4.45, 9.3
+B0, W0, W1, B1 = 44.0, 59.0, 68.6, 73.0
 
 
 def solid(b, s):
     """Geometry for one block of the layout, so it is always where the collider is.
     Nothing above the top of the camera's view is built."""
     x0, x1 = X(s["x"]), X(s["x"] + s["w"])
-    z1, z0 = min(Z(s["y"]), 9.0), Z(s["y"] + s["h"])
+    z1, z0 = min(Z(s["y"]), 12.0), Z(s["y"] + s["h"])
     k = s["kind"]
     if k == "floor":
         floors(b, x0, x1, z0, z1)
+    elif k == "upper_floor":
+        upper_floors(b, x0, x1, z0, z1)
+    elif k == "upper_stairwell":   # the floor round the top of the stairs, with the gap they come up through
+        for a, c, y in ((x0, GAP0, FRONT), (GAP0, GAP1, GAP_BACK), (GAP1, x1, FRONT)):
+            b.box(a, c, y, BACK, z1 - 0.08, z1, N(0.92), "tex_floor_plate")
+            b.box(a, c, y, BACK, z0, z1 - 0.08, N(0.7), "tex_bunker_wall")
+            b.box(a, c, y - 0.04, y, z0, z1, GIRDER)
+        trim(b, "hazard_edge", GAP0, GAP1, z0 + 0.02, z1, GAP_BACK - 0.05, col=(0.62, 0.62, 0.62))
+        b.box(GAP0 - 0.04, GAP0, FRONT, GAP_BACK, z0, z1, GIRDER)
+        b.box(GAP1, GAP1 + 0.04, FRONT, GAP_BACK, z0, z1, GIRDER)
     elif k == "divider":      # an inside wall, cut open towards the camera
         b.box(x0, x1, FRONT, BACK, z0, z1, N(0.75), "tex_bunker_wall")
         b.box(x0 - 0.06, x1 + 0.06, FRONT - 0.02, BACK, z0 - 0.1, z0, GIRDER)
@@ -1000,33 +1017,13 @@ def solid(b, s):
         while x < x1:         # ribs under it
             b.box(x, x + 0.14, FRONT + 0.05, BACK, z0 - 0.16, z0, GIRDER)
             x += 1.6
-    elif k == "loft":
-        b.box(x0, x1, FRONT + 0.1, BACK, z0, z1, N(0.95), "tex_floor_plate")
-        b.box(x0, x1, FRONT + 0.08, FRONT + 0.1, z0 - 0.06, z1, GIRDER)
-        trim(b, "hazard_edge", x0, x1, z0, z1, FRONT + 0.07, col=(0.6, 0.6, 0.6))
-        for x in (x0 + 0.1, x1 - 0.26):
-            b.box(x, x + 0.16, 0.5, 0.66, 0.0, z0, GIRDER)
-            b.box(x, x + 0.16, FRONT + 0.15, BACK, z0 - 0.2, z0, GIRDER)
-        x = x0 + 1.4
-        while x < x1 - 0.6:
-            b.box(x, x + 0.1, FRONT + 0.15, BACK, z0 - 0.14, z0, GIRDER)
-            x += 1.4
-        rail(b, x0, x1, 1.0, z1)
+    elif k == "stair_landing":
+        stair_landing(b, x0, x1, z0, z1)
     elif k == "stair":
-        b.box(x0, x1, FRONT + 0.15, 1.1, z1 - 0.08, z1, N(1.1), "tex_floor_plate")
-        b.box(x0, x1, FRONT + 0.13, FRONT + 0.15, z1 - 0.12, z1, GIRDER)
-        for x in (x0 + 0.06, x1 - 0.14):
-            b.box(x, x + 0.08, 0.9, 1.0, 0.0, z1 - 0.08, GIRDER)
-        b.box(x0 + 0.06, x1 - 0.06, 0.93, 0.97, z1 * 0.45, z1 * 0.45 + 0.06, GIRDER)
-    elif k == "beam":         # a steel lighting beam on chains
-        b.box(x0, x1, -0.25, 0.35, z0, z1, C["rust"], "tex_metal")
-        b.box(x0, x1, -0.32, 0.42, z1 - 0.05, z1, GIRDER)
-        b.box(x0, x1, -0.32, 0.42, z0, z0 + 0.05, GIRDER)
-        for x in (x0 + 0.3, x1 - 0.36):
-            b.box(x, x + 0.05, 0.02, 0.07, z1, 7.1, C["steel"])
+        pass  # drawn cleanly as continuous diagonal steps in switchback_stairs()
     elif k == "roof":
         b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, N(0.6), "tex_bunker_wall")
-    elif k == "mass":         # solid ground over the lower rooms, seen cut through
+    elif k == "mass":         # solid ground around rooms, seen cut through
         b.box(x0, x1, FRONT, BACK + 0.4, z0, z1, N(0.98), "tex_rock")
         b.box(x0, x1, FRONT - 0.03, FRONT, z0, z0 + 0.35, N(1.0), "tex_bunker_wall")  # the lining
         b.box(x0, x1, FRONT - 0.06, FRONT - 0.03, z0, z0 + 0.06, GIRDER)
@@ -1045,9 +1042,8 @@ def rail(b, x0, x1, y, z, h=0.8):
 
 
 def floors(b, x0, x1, z0, z1):
-    """Each room's floor, and the ground it's dug into."""
-    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, B0, "tex_floor_plate", 0.9), (B0, W0, "tex_tatami", 0.95),
-                         (W0, W1, "tex_wall_tiles", 0.75), (W1, x1, "tex_floor_plate", 0.6)):
+    """Ground-floor surfaces: lift landing, noodle shop, stairwell, Operations."""
+    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, x1, "tex_floor_plate", 0.9)):
         a, c = max(a, x0), min(c, x1)
         if c <= a:
             continue
@@ -1056,6 +1052,155 @@ def floors(b, x0, x1, z0, z1):
         b.box(a, c, FRONT - 0.06, FRONT - 0.04, z1 - 0.06, z1, GIRDER)
     b.box(x0, x1, FRONT, BACK, z0, z1 - 0.06, N(0.98), "tex_rock")
     trim(b, "pipe_run", x0, x1, z1 - 1.45, z1 - 0.48, FRONT - 0.03, col=(0.5, 0.48, 0.5))
+
+
+def upper_floors(b, x0, x1, z0, z1):
+    """1st-floor Living Quarters deck: lounge, barracks (tatami), washroom (tile), runners' room."""
+    for a, c, tex, k in ((M0, B0, "tex_floor_plate", 0.92), (B0, W0, "tex_tatami", 0.95),
+                         (W0, W1, "tex_wall_tiles", 0.75), (W1, B1, "tex_floor_plate", 0.6)):
+        a, c = max(a, x0), min(c, x1)
+        if c <= a:
+            continue
+        b.box(a, c, FRONT, BACK, z1 - 0.08, z1, N(k), tex)
+        b.box(a, c, FRONT, BACK, z0, z1 - 0.08, N(0.7), "tex_bunker_wall")
+        b.box(a, c, FRONT - 0.04, FRONT, z0, z1, GIRDER)
+    x = x0 + 1.0
+    while x < x1 - 0.5:
+        b.box(x, x + 0.14, FRONT + 0.1, BACK, z0 - 0.18, z0, GIRDER)
+        x += 3.2
+
+
+# The stairs. Two flights side by side, turning on a landing: the lower one is
+# further back, the upper one nearer and straight under the gap in the floor.
+# hub_stairwell.gd has the same numbers in game pixels (1 m = 40 px).
+STAIR_TURN, STAIR_END = 24.0, 28.0
+LOWER_Y, UPPER_Y = (1.08, 1.98), (0.12, 1.02)
+GAP0, GAP1, GAP_BACK = 24.55, 28.0, 1.06
+
+
+def switchback_stairs(b):
+    """The steel stairs between Operations and the Living Quarters."""
+    half = F1 / 2
+    steel_stair(b, STAIR_TURN, STAIR_END, 0.0, half, True, *LOWER_Y)
+    steel_stair(b, STAIR_TURN, STAIR_END, half, F1, False, *UPPER_Y)
+
+
+def stair_landing(b, x0, x1, z0, z1):
+    """Where the two flights turn: a plate on four braced posts, railed at the back."""
+    y0, y1 = UPPER_Y[0], LOWER_Y[1]
+    b.box(x0, x1, y0, y1, z1 - 0.07, z1, N(1.1), "tex_floor_plate")
+    for y in (y0, y1 - 0.08):
+        b.box(x0, x1, y, y + 0.08, z0 - 0.02, z1 - 0.07, STEEL)
+    b.box(x0, x1, y0 - 0.02, y0, z1 - 0.05, z1 + 0.004, EDGE)
+    for x in (x0 + 0.04, x1 - 0.18):
+        b.box(x, x + 0.08, y0, y1, z0 - 0.02, z1 - 0.07, STEEL)
+        for y in (y0 + 0.02, y1 - 0.14):
+            b.box(x, x + 0.12, y, y + 0.12, 0.0, z0, STEEL)
+            b.box(x - 0.06, x + 0.18, y - 0.06, y + 0.18, 0.0, 0.05, IRON)
+    for y in (y0 + 0.05, y1 - 0.11):                       # a brace across each pair of posts
+        b.hull([(x, yy, z + dz) for x, z in ((x0 + 0.1, 0.35), (x1 - 0.12, z0 - 0.3)) for yy in (y, y + 0.05) for dz in (0.0, 0.07)], IRON)
+    rail(b, x0, x1, y1 - 0.06, z1)
+
+
+def rail(b, x0, x1, y, z, h=0.8):
+    x = x0 + 0.1
+    while x < x1:
+        b.box(x, x + 0.05, y, y + 0.05, z, z + h, IRON)
+        x += 0.9
+    b.box(x0, x1, y - 0.02, y + 0.07, z + h, z + h + 0.06, WOOD)
+    b.box(x0, x1, y, y + 0.04, z + h * 0.5, z + h * 0.5 + 0.03, IRON)
+
+
+def floors(b, x0, x1, z0, z1):
+    """Ground-floor surfaces: lift landing, noodle shop, stairwell, Operations."""
+    for a, c, tex, k in ((x0, S0, "tex_floor_plate", 0.8), (S0, M0, "tex_wall_tiles", 0.55), (M0, x1, "tex_floor_plate", 0.9)):
+        a, c = max(a, x0), min(c, x1)
+        if c <= a:
+            continue
+        b.box(a, c, FRONT, BACK, z1 - 0.06, z1, N(k), tex)
+        b.box(a, c, FRONT - 0.04, FRONT, z1 - 0.3, z1, N(1.0), "tex_bunker_wall")
+        b.box(a, c, FRONT - 0.06, FRONT - 0.04, z1 - 0.06, z1, STEEL)
+    b.box(x0, x1, FRONT, BACK, z0, z1 - 0.06, N(0.98), "tex_rock")
+    trim(b, "pipe_run", x0, x1, z1 - 1.45, z1 - 0.48, FRONT - 0.03, col=(0.5, 0.48, 0.5))
+
+
+def upper_floors(b, x0, x1, z0, z1):
+    """1st-floor Living Quarters deck: lounge, barracks (tatami), washroom (tile), runners' room."""
+    for a, c, tex, k in ((M0, B0, "tex_floor_plate", 0.92), (B0, W0, "tex_tatami", 0.95),
+                         (W0, W1, "tex_wall_tiles", 0.75), (W1, B1, "tex_floor_plate", 0.6)):
+        a, c = max(a, x0), min(c, x1)
+        if c <= a:
+            continue
+        b.box(a, c, FRONT, BACK, z1 - 0.08, z1, N(k), tex)
+        b.box(a, c, FRONT, BACK, z0, z1 - 0.08, N(0.7), "tex_bunker_wall")
+        b.box(a, c, FRONT - 0.04, FRONT, z0, z1, STEEL)
+    x = x0 + 1.0
+    while x < x1 - 0.5:
+        b.box(x, x + 0.14, FRONT + 0.1, BACK, z0 - 0.18, z0, STEEL)
+        x += 3.2
+
+
+# The stairs. Two flights side by side, turning on a landing: the lower one is
+# further back, the upper one nearer and straight under the gap in the floor.
+# hub_stairwell.gd has the same numbers in game pixels (1 m = 40 px).
+STAIR_TURN, STAIR_END = 24.0, 28.0
+LOWER_Y, UPPER_Y = (1.08, 1.98), (0.12, 1.02)
+GAP0, GAP1, GAP_BACK = 24.55, 28.0, 1.06
+
+
+def switchback_stairs(b):
+    """The steel stairs between Operations and the Living Quarters."""
+    half = F1 / 2
+    steel_stair(b, STAIR_TURN, STAIR_END, 0.0, half, True, *LOWER_Y)
+    steel_stair(b, STAIR_TURN, STAIR_END, half, F1, False, *UPPER_Y)
+
+
+def stair_landing(b, x0, x1, z0, z1):
+    """Where the two flights turn: a plate on four braced posts, railed at the back."""
+    y0, y1 = UPPER_Y[0], LOWER_Y[1]
+    b.box(x0, x1, y0, y1, z1 - 0.07, z1, N(1.1), "tex_floor_plate")
+    for y in (y0, y1 - 0.08):
+        b.box(x0, x1, y, y + 0.08, z0 - 0.02, z1 - 0.07, STEEL)
+    b.box(x0, x1, y0 - 0.02, y0, z1 - 0.05, z1 + 0.004, EDGE)
+    for x in (x0 + 0.04, x1 - 0.18):
+        b.box(x, x + 0.08, y0, y1, z0 - 0.02, z1 - 0.07, STEEL)
+        for y in (y0 + 0.02, y1 - 0.14):
+            b.box(x, x + 0.12, y, y + 0.12, 0.0, z0, STEEL)
+            b.box(x - 0.06, x + 0.18, y - 0.06, y + 0.18, 0.0, 0.05, IRON)
+    for y in (y0 + 0.05, y1 - 0.11):                       # a brace across each pair of posts
+        b.hull([(x, yy, z + dz) for x, z in ((x0 + 0.1, 0.35), (x1 - 0.12, z0 - 0.3)) for yy in (y, y + 0.05) for dz in (0.0, 0.07)], IRON)
+    rail(b, x0, x1, y1 - 0.06, z1)
+
+
+def steel_stair(b, x0, x1, z0, z1, down_right, y0=0.15, y1=1.07):
+    """An open steel flight from z1 to z0. The middle of each step touches the line
+    people climb, and its handrail is on the far side."""
+    top, foot = (x0, x1) if down_right else (x1, x0)
+    way = 1.0 if down_right else -1.0
+    run, rise = x1 - x0, z1 - z0
+
+    def box(xa, xb, *rest):
+        b.box(min(xa, xb), max(xa, xb), *rest)
+
+    def slanted(ya, yb, lo, hi, col):  # a beam along the slope, lo to hi above it
+        b.hull([(x, y, z + dz) for x, z in ((top, z1), (foot, z0)) for y in (ya, yb) for dz in (lo, hi)], col)
+
+    n = round(rise / 0.22)
+    dx, dz = run / n, rise / n
+    for i in range(1, n):
+        z, xa = z1 - i * dz, top + way * (i - 0.5) * dx
+        box(xa - way * 0.02, xa + way * (dx + 0.04), y0 + 0.06, y1 - 0.06, z - 0.05, z, N(1.15), "tex_floor_plate")
+        box(xa + way * dx, xa + way * (dx + 0.05), y0 + 0.05, y1 - 0.06, z - 0.06, z + 0.004, EDGE)
+    for y in (y0, y1 - 0.06):          # the two side beams, and their feet
+        slanted(y, y + 0.06, -0.34, 0.02, GIRDER)
+        box(foot - way * 0.3, foot + way * 0.12, y - 0.03, y + 0.09, z0, z0 + 0.05, IRON)
+    y = y1 - 0.06
+    for i in range(7):
+        x = top + way * (0.1 + i * (run - 0.25) / 6)
+        z = z1 - abs(x - top) * rise / run
+        b.box(x, x + 0.05, y, y + 0.05, z, z + 0.82, IRON)
+    slanted(y - 0.02, y + 0.07, 0.8, 0.86, WOOD)
+    slanted(y, y + 0.04, 0.4, 0.43, IRON)
 
 
 def pipe(b, x0, x1, y, z, r, col):
@@ -1068,9 +1213,9 @@ def pipe(b, x0, x1, y, z, r, col):
         x = c
 
 
-def rib(b, x, top, w=0.24):
+def rib(b, x, top, w=0.24, bottom=0.0):
     """One steel rib of the shell: up the back wall, bent across the ceiling."""
-    b.box(x, x + w, BACK - 0.2, BACK, 0.0, top - 0.9, GIRDER)
+    b.box(x, x + w, BACK - 0.2, BACK, bottom, top - 0.9, GIRDER)
     b.hull([(x, BACK - 0.2, top - 0.9), (x + w, BACK - 0.2, top - 0.9), (x + w, BACK, top - 0.9), (x, BACK, top - 0.9),
             (x, BACK - 1.1, top), (x + w, BACK - 1.1, top), (x + w, BACK - 0.85, top), (x, BACK - 0.85, top)], GIRDER)
     b.box(x, x + w, FRONT + 0.1, BACK - 0.85, top - 0.2, top, GIRDER)
@@ -1099,8 +1244,8 @@ def landing(b):
 
 
 def shell(b):
-    """Back walls, ribs, pipes and the wiring that ties the rooms together."""
-    # noodle shop: a timber stall built into a concrete room
+    """Back walls, ribs, pipes and the wiring that ties both floors together."""
+    # noodle shop: a timber stall built into a concrete room (unchanged)
     b.ao_ground = 0.0
     b.box(S0, M0, BACK, BACK + 0.3, 0.0, 4.3, N(0.8), "tex_bunker_wall")
     b.box(S0, M0, BACK - 0.06, BACK, 0.14, 2.3, N(0.75), "tex_wall_tiles")
@@ -1114,88 +1259,104 @@ def shell(b):
             b.box(x0 + i * 0.4, x0 + 0.12 + i * 0.4, 0.9, 3.6, 3.42, 3.48, WOOD_LT)
         for x in (x0, x1 - 0.12):
             b.box(x, x + 0.12, 1.0, 1.12, 0.0, 3.3, WOOD_DK)
-    # main room: a tall concrete vault with the air shaft's fan in the end wall
-    wx0, wx1, wz0, wz1 = 24.3, 28.3, 2.9, 6.8
-    b.ao_ground = 0.0
-    for x0, x1, z0, z1 in ((M0, wx0, 0.0, 7.1), (wx1, B0, 0.0, 7.1), (wx0, wx1, 0.0, wz0), (wx0, wx1, wz1, 7.1)):
-        b.box(x0, x1, BACK, BACK + 0.3, z0, z1, N(0.85), "tex_bunker_wall")
-    b.box(M0, B0, BACK - 0.03, BACK, 1.15, 1.3, hexcol("a8662a"))
-    b.ao_ground = None
-    for x in (22.45, 29.0, 33.4, 37.6, 41.4, 45.3):
-        rib(b, x, 7.1)
-    pipe(b, 28.6, B0, BACK - 0.4, 6.0, 0.2, hexcol("5a6a62"))
-    pipe(b, 28.6, B0, BACK - 0.35, 5.55, 0.09, hexcol("6a4a3a"))
-    pipe(b, M0, B0, 2.2, 6.75, 0.13, C["steel_dk"])
-    # inside the air duct over the shop
-    b.box(S0, M0, BACK, BACK + 0.3, 4.3, 7.1, N(0.6), "tex_steel")
+    # inside the air duct over the shop (unchanged)
+    b.box(S0, M0, BACK, BACK + 0.3, 4.3, 7.6, N(0.6), "tex_steel")
     for x in (10.5, 13.5, 16.5, 19.5):
-        b.box(x, x + 0.18, BACK - 0.12, BACK, 4.75, 7.1, GIRDER)
-    # barracks: matting, plank panels, and the concrete showing above them
+        b.box(x, x + 0.18, BACK - 0.12, BACK, 4.75, 7.6, GIRDER)
+
+    # stairwell hall (M0..OPS0, full height 0..C1)
     b.ao_ground = 0.0
-    b.box(B0, B1, BACK, BACK + 0.3, 0.0, 4.5, N(0.85), "tex_bunker_wall")
-    b.box(B0, W0, BACK - 0.05, BACK, 0.0, 1.0, N(0.85), "tex_planks_dark")
-    b.box(B0, W0, BACK - 0.09, BACK, 1.0, 1.07, WOOD)
-    # washroom: tiled to the ceiling pipes, a painted view of a mountain over the tub
-    b.box(W0, W1, BACK - 0.06, BACK, 0.0, 2.9, N(0.95), "tex_wall_tiles")
-    b.box(W0, W1, BACK - 0.1, BACK, 2.9, 3.0, hexcol("3a6a6a"))
-    # its end wall. In front of it there's a gap, and wet footprints go through.
-    b.box(W1, W1 + 0.3, 0.7, BACK, 0.0, 4.5, N(0.8), "tex_wall_tiles")
+    b.box(M0, OPS0, BACK, BACK + 0.3, 0.0, C1, N(0.82), "tex_bunker_wall")
+    b.box(M0, OPS0, BACK - 0.03, BACK, 1.15, 1.3, hexcol("a8662a"))
+    b.box(M0, OPS0, BACK - 0.03, BACK, F1 + 1.15, F1 + 1.3, hexcol("a8662a"))
     b.ao_ground = None
-    for x in (46.5, 49.3, 53.9, 58.5, 62.55, 68.0):
-        rib(b, x, 4.5, 0.18)
-    for i in range(7):                                    # the footprints
-        fx, fy = 70.2 + i * 0.36, -0.12 + 0.2 * (i % 2)
-        b.box(fx, fx + 0.2, fy, fy + 0.08, 0.0, 0.006, hexcol("9fc6c8"))
-    pipe(b, B0, B1, BACK - 0.3, 4.05, 0.1, hexcol("6a4a3a"))
-    cable(b, [(M0 + 0.3, 3.8, 5.2), (29.0, 3.8, 4.9), (34.0, 3.8, 5.1), (B0 - 0.2, 3.8, 4.8)], 0.03)
+    rib(b, 22.45, C1)
+    rib(b, 28.65, C1)
+    switchback_stairs(b)
+
+    # ground floor: Operations (OPS0..OPS1, z = 0..C0) with air-shaft fan behind the map table
+    wx0, wx1, wz0, wz1 = 34.5, 38.5, 0.65, C0
+    b.ao_ground = 0.0
+    for x0, x1, z0, z1 in ((OPS0, wx0, 0.0, C0), (wx1, OPS1, 0.0, C0), (wx0, wx1, 0.0, wz0)):
+        b.box(x0, x1, BACK, BACK + 0.3, z0, z1, N(0.85), "tex_bunker_wall")
+    b.box(OPS0, OPS1, BACK - 0.03, BACK, 1.15, 1.3, hexcol("a8662a"))
+    b.ao_ground = None
+    for x in (33.6, 39.2, 44.8, 50.4, 56.0, 60.4):
+        rib(b, x, C0)
+    pipe(b, 39.0, OPS1, BACK - 0.4, 3.85, 0.16, hexcol("5a6a62"))
+    pipe(b, 39.0, OPS1, BACK - 0.35, 3.45, 0.08, hexcol("6a4a3a"))
+    pipe(b, OPS0, OPS1, 2.2, 4.15, 0.11, C["steel_dk"])
+
+    # 1st floor: Living Quarters (OPS0..B1, z = F1..C1)
+    b.ao_ground = F1
+    b.box(OPS0, B1, BACK, BACK + 0.3, F1, C1, N(0.86), "tex_bunker_wall")
+    # lounge & barracks wooden dado
+    b.box(OPS0, W0, BACK - 0.05, BACK, F1, F1 + 1.0, N(0.85), "tex_planks_dark")
+    b.box(OPS0, W0, BACK - 0.09, BACK, F1 + 1.0, F1 + 1.07, WOOD)
+    # washroom: tiled to the ceiling pipes
+    b.box(W0, W1, BACK - 0.06, BACK, F1, F1 + 2.9, N(0.95), "tex_wall_tiles")
+    b.box(W0, W1, BACK - 0.1, BACK, F1 + 2.9, F1 + 3.0, hexcol("3a6a6a"))
+    # washroom end wall with gap in front for wet footprints
+    b.box(W1, W1 + 0.3, 0.7, BACK, F1, C1, N(0.8), "tex_wall_tiles")
+    b.ao_ground = None
+    for x in (33.5, 38.8, 44.4, 49.0, 53.8, 58.6, 63.4):
+        rib(b, x, C1, 0.18, bottom=F1)
+    for i in range(7):                                    # wet footprints into the hidden room
+        fx, fy = W1 - 1.8 + i * 0.36, -0.12 + 0.2 * (i % 2)
+        b.box(fx, fx + 0.2, fy, fy + 0.08, F1, F1 + 0.006, hexcol("9fc6c8"))
+    pipe(b, B0, B1, BACK - 0.3, F1 + 4.05, 0.1, hexcol("6a4a3a"))
+    cable(b, [(OPS0 + 0.3, 3.8, 3.6), (39.0, 3.8, 3.4), (48.0, 3.8, 3.5), (OPS1 - 0.2, 3.8, 3.3)], 0.03)
 
 
 # What stands where: (piece, x, y, z, extra arguments). x runs along the level
 # (metres; 1 m = 40 game pixels), y is how far back it stands, z is the floor.
+# Interactive stations are 2D HubProp sprites in scenes/hub/safehouse.tscn so
+# the 3D set stays strictly the stage architecture and non-station set dressing.
 FURNITURE = [
     # lift landing
-    ("freight_lift", 1.5, 1.5, 0.0), ("bicycle", 6.1, 1.9, 0.0), ("generator", 6.6, 3.0, 0.0),
+    ("bicycle", 6.1, 1.9, 0.0), ("generator", 6.6, 3.0, 0.0),
     ("noodle_sign", 8.0, 3.4, 2.35), ("gas_bottles", 8.2, 2.9, 0.0),
     # noodle bar
     ("drinks_fridge", 10.1, 2.9, 0.0), ("goods_shelf", 11.4, 3.3, 0.0), ("stove_range", 15.0, 3.0, 0.0),
     ("goods_shelf", 17.6, 3.3, 0.0, "shelf_bottles", 1.5, 1.6), ("noodle_counter", 14.9, 1.1, 0.0, 6.6),
     ("bar_stool", 12.5, 0.45, 0.0), ("bar_stool", 13.6, 0.45, 0.0), ("bar_stool", 14.9, 0.45, 0.0), ("bar_stool", 16.2, 0.45, 0.0),
-    ("vending_machine", 20.2, 2.4, 0.0),
     ("noodle_crate", 9.6, 1.4, 0.0), ("noodle_crate", 9.65, 1.45, 0.42),
-    # safehouse: planning
-    ("mission_board", 26.3, 3.8, 0.75), ("holo_table", 26.2, 1.0, 0.0), ("comms_rig", 23.6, 2.7, 0.0), ("server_rack", 22.75, 3.1, 0.0),
-    # lounge, under the loft
-    ("sofa", 32.3, 1.7, 0.0), ("low_table", 32.2, 0.7, 0.0), ("tv_stack", 30.4, 2.6, 0.0), ("jukebox", 34.9, 2.4, 0.0),
-    ("goods_shelf", 33.9, 3.4, 0.0, "shelf_books", 1.5, 1.5),
-    # right side: gear and saves
-    ("save_terminal", 36.4, 1.6, 0.0), ("weapon_rack", 39.6, 3.75, 0.3), ("workbench", 43.0, 2.6, 0.0), ("water_heater", 44.9, 2.9, 0.0),
-    # loft
-    ("goods_shelf", 35.6, 3.2, 3.75, "shelf_books", 1.4, 1.9), ("low_table", 33.2, 2.2, 3.75),
-    # bunk room
-    ("bunk_bed", 48.0, 2.5, 0.0), ("bunk_bed", 50.75, 2.5, 0.0), ("bunk_bed", 55.4, 2.5, 0.0), ("rota", 53.0, 3.9, 1.05),
-    ("footlocker", 47.6, 1.7, 0.0), ("footlocker", 50.4, 1.75, 0.0, "5a4632"), ("footlocker", 55.0, 1.7, 0.0, "3a4a5a"), ("mess_table", 53.0, 1.3, 0.0),
-    ("lockers", 57.6, 3.2, 0.0), ("shrine_shelf", 59.4, 3.55, 0.1), ("training_post", 60.0, 1.5, 0.0), ("vault_hatch", 61.2, 3.5, 0.0),
-    # washroom
-    ("washing_machine", 63.9, 2.9, 0.0), ("basins", 66.0, 3.2, 0.0), ("cubicle", 68.05, 2.7, 0.0), ("shower_stall", 69.5, 2.7, 0.0),
-    ("shower_stall", 70.85, 2.7, 0.0, False), ("soak_tub", 66.2, 0.75, 0.0), ("towel_rail", 64.0, 3.85, 0.0),
-    # the hidden store behind it
-    ("runner_wall", 74.2, 3.7, 0.0), ("low_table", 75.3, 2.2, 0.0), ("noodle_crate", 73.0, 2.4, 0.0), ("noodle_crate", 73.05, 2.45, 0.42), ("footlocker", 73.1, 1.4, 0.0, "6a4a2a"),
-    # attic
-    ("noodle_crate", 11.2, 2.0, 4.75), ("noodle_crate", 11.9, 2.3, 4.75), ("noodle_crate", 11.5, 2.1, 5.17), ("goods_shelf", 16.0, 3.4, 4.75, "shelf_books", 1.4, 1.3), ("noodle_crate", 19.0, 2.4, 4.75),
+    # ground floor: Operations (z = 0.0) — stations are 2D HubProps
+    ("server_rack", 29.65, 3.1, 0.0),
+    ("weapon_rack", 47.5, 3.75, 0.3),
+    ("water_heater", 53.6, 2.9, 0.0),
+    ("training_post", 55.5, 1.5, 0.0),
+    # 1st floor: Lounge (z = F1 = 4.8)
+    ("tv_stack", 31.0, 2.6, F1), ("sofa", 34.0, 1.7, F1), ("low_table", 34.0, 0.7, F1),
+    ("goods_shelf", 36.75, 3.4, F1, "shelf_books", 1.5, 1.5),
+    ("low_table", 41.2, 2.2, F1),
+    # 1st floor: Barracks (z = F1 = 4.8) — bunks, rota & shrine are 2D HubProps
+    ("footlocker", 45.7, 1.7, F1), ("footlocker", 48.4, 1.75, F1, "5a4632"),
+    ("footlocker", 52.9, 1.7, F1, "3a4a5a"), ("mess_table", 51.0, 1.3, F1),
+    ("lockers", 55.5, 3.2, F1),
+    # 1st floor: Washroom (z = F1 = 4.8) — soak tub & rules are 2D HubProps
+    ("washing_machine", 59.75, 2.9, F1), ("basins", 62.45, 3.2, F1), ("cubicle", 64.85, 2.7, F1),
+    ("shower_stall", 66.35, 2.7, F1), ("shower_stall", 67.75, 2.7, F1, False),
+    ("towel_rail", 60.0, 3.85, F1),
+    # 1st floor: Hidden Runners' Room (z = F1 = 4.8) — runner wall is a 2D HubProp
+    ("low_table", 72.0, 2.2, F1),
+    ("noodle_crate", 69.7, 2.4, F1), ("noodle_crate", 69.75, 2.45, F1 + 0.42), ("footlocker", 69.8, 1.4, F1, "6a4a2a"),
+    # attic / crawlspace over noodle shop
+    ("noodle_crate", 11.2, 2.0, 4.75), ("noodle_crate", 11.9, 2.3, 4.75), ("noodle_crate", 11.5, 2.1, 5.17),
+    ("goods_shelf", 16.0, 3.4, 4.75, "shelf_books", 1.4, 1.3), ("noodle_crate", 19.0, 2.4, 4.75),
 ]
 
 
 def dress(b):
     for name, x, y, z, *extra in FURNITURE:
         PIECES[name](b, x, y, z, *extra)
-    vent_fan(b, 26.3, BACK, 2.95)  # its blades turn, so they're a node in the scene
-    # the shelter's old plans, framed by the lift
-    b.box(4.0, 5.2, BACK - 0.14, BACK - 0.08, 1.15, 2.05, WOOD_DK)
-    b.box(4.06, 5.14, BACK - 0.15, BACK - 0.14, 1.21, 1.99, hexcol("24507a"))
-    for px0, px1, pz0, pz1 in ((4.15, 5.05, 1.86, 1.88), (4.15, 5.05, 1.62, 1.64), (4.15, 5.05, 1.38, 1.4), (4.15, 4.17, 1.38, 1.88),
-                               (5.03, 5.05, 1.38, 1.88), (4.5, 4.52, 1.62, 1.88), (4.8, 4.82, 1.38, 1.62)):
-        b.box(px0, px1, BACK - 0.16, BACK - 0.15, pz0, pz1, hexcol("a8d0e8"))
-    # noodle bar: lanterns, menu, curtain, the tab book
+    vent_fan(b, 36.5, BACK, 0.65)  # its blades turn, so they're a node in the scene
+    # Ambient accent lamps where 2D station sprites stand so lighting stays rich
+    b.lamp(36.5, 0.4, 1.3, "ff9a2e", 5.0, 1.2)   # map table glow
+    b.lamp(44.0, 1.3, 1.3, "3ff0ff", 3.6, 1.2)   # save terminal crystal
+    b.lamp(51.5, 1.8, 1.5, "ffc878", 4.2, 1.0)   # weapon workbench lamp
+    b.lamp(38.75, 1.8, F1 + 1.1, "c478ff", 3.8, 1.0)  # jukebox glow
+    # noodle bar: lanterns, menu, curtain, the tab book (unchanged)
     b.box(17.4, 17.72, 1.08, 1.34, 1.02, 1.07, hexcol("7a2f2a"))
     b.box(17.42, 17.7, 1.1, 1.32, 1.07, 1.085, CREAM)
     for i, x in enumerate((11.8, 13.6, 15.4, 17.2)):
@@ -1207,34 +1368,34 @@ def dress(b):
     b.box(19.95, 21.85, 0.5, 0.54, 2.55, 2.6, WOOD_LT)
     cage_bulb(b, 20.6, 1.6, 4.2, 1.0)
     cage_bulb(b, 7.0, 1.6, 5.2, 1.2, rng=7.5, energy=2.4)  # landing
-    # safehouse
-    for x in (25.0, 43.0):
-        cage_bulb(b, x, 1.2, 6.8, 2.1, rng=9.0, energy=3.0)
-    cage_bulb(b, 32.4, 1.6, 3.4, 0.25, rng=6.5, energy=2.2)
-    b.box(30.6, 34.4, 0.2, 3.0, 0.0, 0.02, N(0.95), "tex_rug")
-    panel(b, "poster_fight", 31.1, 1.9, BACK - 0.16, 0.8, col=(0.6, 0.58, 0.58))
-    panel(b, "poster_band", 32.2, 1.85, BACK - 0.16, 0.8)
-    panel(b, "photo_wall", 36.4, 1.6, BACK - 0.16, 1.9, col=(0.56, 0.54, 0.54))
-    # loft: Renji's perch, one lamp, a mat by the rail
-    paper_lantern(b, 34.0, 1.6, 6.8, "ffb868", r=0.22, drop=0.7)
-    b.box(30.2, 32.2, 1.4, 2.6, 3.75, 3.85, N(0.9), "tex_tatami")
-    b.box(30.25, 31.9, 1.45, 2.4, 3.85, 3.95, N(1.0), "tex_quilt")
-    # bunk room
-    for x in (49.4, 53.0, 58.6):
-        cage_bulb(b, x, 1.4, 4.4, 0.8, "ffb868", rng=8.0, energy=2.4)
-    washing_line(b, 46.5, 49.7, 1.9, 3.6)
-    washing_line(b, 54.1, 57.4, 2.1, 3.7)
-    b.box(51.2, 54.8, 0.4, 3.0, 0.0, 0.02, N(0.8), "tex_rug")
-    b.box(58.49, 58.51, 1.99, 2.01, 2.0, 4.5, IRON)      # the punch bag's chain (the bag is a 2D prop)
-    # washroom
-    panel(b, "bath_mural", 66.0, 2.52, BACK - 0.12, 3.6, col=(0.54, 0.54, 0.56))
-    b.box(67.85, 68.2, 2.64, 2.66, 1.42, 1.9, CREAM)     # the rules, on the one door everyone reads
-    for i in range(6):
-        b.box(67.9, 68.12 - 0.03 * (i % 3), 2.63, 2.64, 1.5 + i * 0.06, 1.52 + i * 0.06, IRON)
-    for x in (65.0, 69.8):
-        cage_bulb(b, x, 1.4, 4.4, 0.7, "cfeaff", rng=7.5, energy=2.2)
-    pipe(b, W0, W1, BACK - 0.5, 3.75, 0.09, BRASS)
-    # duct: a little cold light through the grilles
+    # stairwell lamps (both levels)
+    cage_bulb(b, 25.6, 2.9, C0, 0.5, "ffd28a", rng=7.0, energy=2.8)
+    b.lamp(26.8, -0.3, 2.0, "ffcf96", 5.5, 1.5)  # so the steps and whoever is on them can be seen
+    b.lamp(24.2, -0.3, 4.0, "ffcf96", 5.0, 1.3)
+    cage_bulb(b, 25.5, 1.4, C1 - 0.1, 0.8, "ffd28a", rng=7.0, energy=2.2)
+    # ground floor: Operations
+    for x in (32.5, 42.0, 51.5, 58.0):
+        cage_bulb(b, x, 1.4, C0 - 0.1, 0.7, "ffd090", rng=8.5, energy=2.6)
+    panel(b, "photo_wall", 44.0, 1.6, BACK - 0.16, 1.9, col=(0.56, 0.54, 0.54))
+    b.box(54.49, 54.51, 1.99, 2.01, 2.0, C0, IRON)      # the punch bag's chain (the bag is a 2D prop)
+    # 1st floor: Lounge
+    cage_bulb(b, 34.0, 1.6, C1 - 0.1, 0.8, "ffc880", rng=8.0, energy=2.4)
+    paper_lantern(b, 39.5, 1.6, C1 - 0.1, "ffb868", r=0.22, drop=0.7)
+    b.box(32.2, 36.0, 0.2, 3.0, F1, F1 + 0.02, N(0.95), "tex_rug")
+    panel(b, "poster_fight", 32.8, F1 + 1.9, BACK - 0.16, 0.8, col=(0.6, 0.58, 0.58))
+    panel(b, "poster_band", 33.9, F1 + 1.85, BACK - 0.16, 0.8)
+    # 1st floor: Barracks
+    for x in (47.4, 51.0, 56.4):
+        cage_bulb(b, x, 1.4, C1 - 0.1, 0.8, "ffb868", rng=8.0, energy=2.4)
+    washing_line(b, 44.8, 48.0, 1.9, F1 + 3.6)
+    washing_line(b, 52.2, 55.4, 2.1, F1 + 3.7)
+    b.box(49.2, 52.8, 0.4, 3.0, F1, F1 + 0.02, N(0.8), "tex_rug")
+    # 1st floor: Washroom
+    panel(b, "bath_mural", 62.45, F1 + 2.52, BACK - 0.12, 3.6, col=(0.54, 0.54, 0.56))
+    for x in (61.2, 66.4):
+        cage_bulb(b, x, 1.4, C1 - 0.1, 0.7, "cfeaff", rng=7.5, energy=2.2)
+    pipe(b, W0, W1, BACK - 0.5, F1 + 3.75, 0.09, BRASS)
+    # duct: a little cold light through the grilles (unchanged)
     b.lamp(12.5, 1.5, 6.4, "8fb8ff", 5.0, 2.0)
     b.lamp(18.5, 1.5, 6.4, "8fb8ff", 5.0, 1.8)
 

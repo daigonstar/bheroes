@@ -147,7 +147,7 @@ script = ExtResource("area")
 title = "SKYLINE GARDENS"
 subtitle = "Residents and guests"
 size = Vector2(1400, 1460)
-ambient = Color(0.96, 0.92, 0.96, 1)
+ambient = Color(1, 1, 1, 1)
 rain = false
 music = &"centre_gardens"
 

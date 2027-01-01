@@ -93,6 +93,16 @@ SHEETS = {
             "junos_pick", "knocking_stone", "lucky_egg", "lucky_ladle", "paper_lantern", "plum_cord", "post_strap", "star_chart",
             "stationmasters_whistle", "warm_scarf", "aegis_glass", "loom_filament", "ash_veil_steel", "boss_core", "ember_core", "keepsake")],
     },
+    "ui_icons_3": {
+        "dilate": 18,
+        "rows": [8] * 4,
+        "fit": 24,
+        "names": [(n, 0) for n in (
+            "ash_veil_ninjato", "valkyrie_gauntlet", "broth_apron", "evidence_coat", "harbour_grease_coat", "cinder_headband", "practice_mask", "welders_mask",
+            "borrowed_reflex", "cold_core", "customs_gloves", "eddas_brush", "green_lamp", "hand_drill", "lot_forty", "metro_gaiters",
+            "naos_clip", "suzus_bell", "wing_pin", "collect_memory", "collect_echo_shard", "collect_capsule_toy", "collect_station_stamp", "collect_meridian_ticket",
+            "collect_dojo_tag", "collect_paper_charm", "collect_postcard", "collect_docker_tally", "collect_return_ticket", "collect_glass_reed", "lore_terminal", "lore_terminal_read")],
+    },
     "ui_glyphs": {
         "dilate": 9,
         "rows": [8, 8, 8, 8, 4, 4],
@@ -155,6 +165,24 @@ SHEETS = {
             ("boss_emblem", ("h", 24)), ("phase_notch", ("h", 12)), ("warning_strip", ("h", 14)),
             ("boss_card", ("w", 640)),
         ],
+    },
+    "ui_weapon_bench": {
+        "dilate": 9,
+        "rows": [2, 2],
+        "names": [
+            ("weapon_renji", ("w", 268)), ("weapon_sakura", ("w", 268)),
+            ("weapon_kuro", ("w", 252)), ("weapon_volt", ("w", 232)),
+        ],
+    },
+    "ui_weapon_parts": {
+        "dilate": 9,
+        "rows": [8, 8],
+        "fit": 24,
+        "names": [(n, 0) for n in (
+            "ember_tassel", "glass_fang", "leech_bead", "fracture_prism", "crimson_pendulum",
+            "iron_tsuba", "mirror_tsuba", "feather_tsuba",
+            "aegis_tsuba", "duelist_tsuba",
+            "slot_charm", "slot_hilt", "slot_guard", "slot_blade", "slot_core", "bench_icon")],
     },
 }
 

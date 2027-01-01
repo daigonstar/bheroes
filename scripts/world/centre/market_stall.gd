@@ -64,7 +64,6 @@ func _use() -> void:
 		asked = false
 	Sfx.play(&"pickup")
 	GameFeel.spark(get_parent(), global_position + Vector2(0, -44), accent, 14)
-	Saves.request()
 
 
 func _on_body_exited(body: Node) -> void:

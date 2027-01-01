@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crimson_pendulum"
+display_name = "Crimson Pendulum"
+volt_name = "Crimson Shunt"
+description = "Pulled out of a collapsed Fracture. Punishes hesitation and rewards relentless aggression with fierce damage and drain."
+kind = 0
+rarity = 1
+source = "Time Fracture"
+icon_color = Color(1, 0.26, 0.34, 1)
+attack = 10
+defense = -4
+lifesteal = 0.1

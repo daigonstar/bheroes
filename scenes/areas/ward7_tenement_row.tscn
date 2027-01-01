@@ -251,7 +251,7 @@ position = Vector2(160, 0)
 script = ExtResource("cp")
 
 [node name="Market" type="Node2D" parent="Stage/Checkpoints"]
-position = Vector2(1560, 0)
+position = Vector2(1508, 0)
 script = ExtResource("cp")
 
 [node name="Block9" type="Node2D" parent="Stage/Checkpoints"]
@@ -367,6 +367,7 @@ script = ExtResource("giver")
 quest_id = &"ward7_lanterns_on"
 offer = PackedStringArray("RENJI: She's calling a kid in. For dinner.", "SAKURA: There are planks up there, over the stalls. If I was little, that's where I'd be.")
 remind = PackedStringArray("RENJI: Up on the washing planks. Kid might've left something.")
+held = PackedStringArray("WOMAN: ...Twice round. Ren ties... —when the lanterns come on, that's when you come in for—", "RENJI: She knew the knot. The relay pulled her off it.", "RENJI: We'll show her again when it's down.")
 finish = PackedStringArray("RENJI: This was up on the planks. Still tied.", "WOMAN: ...Twice round. Ren ties it twice. I tell him once is plenty, and he ties it twice.", "WOMAN: What's the time? Is it dark already? Has he eaten?")
 after = PackedStringArray("WOMAN: I'll leave the lantern on. He knows the way. He's only slow because he stops to look at things.")
 hollow = NodePath("../../../People/Mother")
@@ -426,7 +427,7 @@ collectable_id = &"ward7_mem_kite"
 position = Vector2(1738, 0)
 script = ExtResource("npc")
 sheet_id = &"ward7_ines"
-depth = 0.8
+depth = 0.1
 tint = Color(0.95, 0.84, 0.74, 1)
 stand_in = "res://assets/enemies/hollow/anims.json"
 stand_in_anim = &"idle_b"
@@ -435,7 +436,7 @@ stand_in_anim = &"idle_b"
 position = Vector2(1968, 0)
 script = ExtResource("npc")
 sheet_id = &"ward7_sato"
-depth = 0.8
+depth = 0.1
 tint = Color(0.95, 0.84, 0.74, 1)
 stand_in = "res://assets/enemies/hollow/anims.json"
 stand_in_anim = &"idle"
@@ -454,7 +455,7 @@ stand_in_anim = &"idle_c"
 position = Vector2(2650, 0)
 script = ExtResource("npc")
 sheet_id = &"ward7_resident"
-depth = 0.8
+depth = 0.1
 tint = Color(0.95, 0.84, 0.74, 1)
 stand_in = "res://assets/enemies/hollow/anims.json"
 stand_in_anim = &"idle"
@@ -462,8 +463,9 @@ flip = true
 
 [node name="Mother" parent="People" instance=ExtResource("hollow")]
 position = Vector2(2830, 0)
+sprite_sheet = "res://assets/npcs/metro_folk_2/anims.json"
+drained = true
 line = "—when the lanterns come on, that's when you come in for—"
-anim = &"idle_b"
 
 [node name="Items" type="Node2D" parent="."]
 

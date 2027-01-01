@@ -53,28 +53,30 @@ func _ready() -> void:
 		return
 	var cons := Party.get_consumable(item_id)
 	if cons:
-		_look(cons.icon_color, cons.display_name, cons.effect_line())
+		_look(cons.icon_color, cons.display_name, cons.effect_line(), "", &"consumable")
 		return
 	var stuff := Party.get_material(item_id)
 	if stuff:
-		_look(stuff.icon_color, stuff.display_name, "Crafting material")
+		_look(stuff.icon_color, stuff.display_name, "Crafting material", "", &"material")
 		return
 	var item := Party.get_item(item_id)
 	if item == null or Party.owned.has(item_id):
 		queue_free()
 		return
 	_gear = true
-	_look(item.icon_color, item.display_name, item.stat_line(), MenuPage.SLOT_ICONS[item.slot])
+	_look(item.icon_color, item.display_name, item.stat_line(), MenuPage.SLOT_ICONS[item.slot], &"gear")
 
 
 ## What it looks like and what it says when the hero comes close.
-func _look(color: Color, label: String, kind: String, fallback := "") -> void:
+func _look(color: Color, label: String, kind: String, fallback := "", category: StringName = &"gear") -> void:
 	_color = color
 	_name = label
 	_kind = kind
 	_art = MenuPage.icon_art(item_id)
 	if _art == null and fallback != "":
 		_art = MenuPage.icon_art(fallback)
+	if _art == null:
+		_art = InteractIcons.get_icon(InteractIcons.pickup_fallback_icon(category))
 
 
 func _process(delta: float) -> void:

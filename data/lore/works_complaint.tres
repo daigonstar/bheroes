@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_lore")
 id = &"works_complaint"
-title = "To the Floor Manager"
+title = "To the Cure Clinic Desk"
 location = "The Works"
 category = "Letters"
-body = "Nine asked me yesterday if the kettle minds. I want it written down that this isn't a fault. I want it written down that I said so. You can send it to whoever you like. My name's on the bottom. E. Marsh, Paint Room."
+body = "My sister Clara was checked into Ward Two three weeks ago and nobody will tell me where she was moved. I know she isn't upstairs. I want it written down that I came looking for her and I am not leaving until I see her. My name's on the bottom. E. Marsh."
 accent = Color(0.98, 0.84, 0.66, 1)

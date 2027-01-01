@@ -290,6 +290,9 @@ func _connected() -> void:
 	for id in ["ReedKitchen", "ReedSong", "ReedName"]:
 		Party.mark(cars.get_node("Stage/Keepsakes/" + id).collectable_id)
 	use(cars, "MarnQuest")
+	check(not cars.get_node("People/Davi").awake, "Davi can't wake while the relay is up")
+	Party.cleared_missions.append(&"flooded_metro")
+	use(cars, "MarnQuest")
 	done(&"metro_what_he_gave")
 	check(cars.get_node("People/Davi").awake, "Davi wakes")
 	await travel(cars.get_node("Stage/Doors/TunnelDoor"), "the station")

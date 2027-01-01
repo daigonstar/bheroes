@@ -151,18 +151,19 @@ item_id = &"ember_tonic"
 [node name="People" type="Node2D" parent="."]
 
 [node name="Ilse" type="Node2D" parent="People"]
-position = Vector2(2360, 0)
+position = Vector2(2438, 0)
 script = ExtResource("npc")
 sheet_id = &"dock19_ilse"
-depth = 0.8
+depth = 0.4
 tint = Color(0.86, 0.96, 1.0, 1)
 stand_in = "res://assets/enemies/hollow/anims.json"
 stand_in_anim = &"idle"
 
 [node name="Ama" parent="People" instance=ExtResource("hollow")]
-position = Vector2(2480, 0)
+position = Vector2(2486, 0)
+sprite_sheet = "res://assets/npcs/ward3_folk_2/anims.json"
+drained = true
 line = "—shoes by the door, and then we can—"
-anim = &"idle_c"
 face_left = true
 
 [node name="Stage" type="Node2D" parent="."]
@@ -258,6 +259,7 @@ hollow = NodePath("../../../People/Ama")
 awake_line = "Ama. A, M, A. Write it on your hand if you like."
 offer = PackedStringArray("ILSE: Stop there. Boots off or stay back. She's had quite enough people in boots.", "SAKURA: We're not with them! We're not. Hi. What's her name?", "ILSE: Nobody's asked that. She wasn't on the list, you see. They took everyone who was on the list.", "ILSE: So I stayed. It's two degrees. There are men with torches in my loading bay. I'd like them gone, and then I'd like the heating.")
 remind = PackedStringArray("ILSE: Men first, heaters second. There's one at each end. Quick as you can, please, her hands are cold.")
+held = PackedStringArray("ILSE: That's better. Warm hands. She squeezed, did you see? And then it went.", "RENJI: The relay's still holding on to her. We're going to stop it.", "ILSE: Go on, then. I'm not going anywhere.")
 finish = PackedStringArray("ILSE: Right. Better. Let's have those hands. There, now. There.", "AMA: ...Ama. I'm Ama. Is there anything to eat?", "ILSE: There's half a bread roll. You'll eat it slowly, and I'm just going to... I'll be back in one minute.")
 after = PackedStringArray("ILSE: Four hundred of them, I nursed. The poster says 'cure'. I'd like to meet one. Just one. Drink some water, you two.")
 

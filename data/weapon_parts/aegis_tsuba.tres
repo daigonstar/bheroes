@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPartData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/weapon_part_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"aegis_tsuba"
+display_name = "Aegis Guard"
+volt_name = "Phase Vambrace"
+description = "Fracture-forged Phase-Weave collar. Turns any guarded blow completely silent — zero chip damage."
+kind = 1
+rarity = 1
+source = "Time Fracture"
+icon_color = Color(0.36, 0.94, 1, 1)
+defense = 5
+guard_chip_mult = 0.0

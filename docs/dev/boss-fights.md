@@ -66,7 +66,7 @@ Keep doing one thing near a boss and it has an answer. `boss_read.gd` does the n
 
 | Habit | What the boss does | The way out |
 |---|---|---|
-| Too many hits in a row from the front | turns the next one aside, throws you off and strikes back | stop after two or three hits, or parry the answer: that leaves it wide open |
+| Too many hits in a row from the front | turns the next one aside, throws you off and strikes back | pause briefly between combos, or parry the answer: that leaves it wide open |
 | A guard held for over a second | a move with a red flash that goes through it | roll |
 | Three jumps close together | a swing that reaches up | stay on the ground |
 | Three rolls close together | holds its next swing until the roll is over | wait for the swing |
@@ -244,8 +244,22 @@ van). The `VanWreck` block in the level only marks the spot.
 - The helpers a boss calls in drop healing two or three times as often (`supply_drop_mult`).
 - A tonic gives 30 HP plus 15% of full health: `data/consumables/ember_tonic.tres`.
 
+## Boss Editor (custom bosses in levels)
+
+The **Boss Editor** plugin (`addons/boss_editor/`) adds a **Bosses** tab in the Godot Editor (also available via **Project > Tools > Open Boss Editor**). It lets you author data-driven bosses without writing a new GDScript per boss:
+
+- **Resources**: bosses are saved as `BossData` `.tres` files under `data/bosses/`, with moves stored as `BossMoveData` entries.
+- **Levels tab**: choose any level or area scene (`scenes/levels/`, `scenes/areas/`), set the arena bounds, trigger offset, and floor Y, and place, update, or remove a `CustomBossFight` node (syncing `Stage/BossArena` automatically).
+- **Sprite Sheet tab**: attach an existing enemy `anims.json` or import a raw `.png` sprite sheet, configure cell size, anchor, and row-based animations, save `anims.json`, and preview animations live with the selected move's hitbox overlay.
+- **Stats & Predictability tab**: tune HP, `power` (damage multiplier), `bite`, poise, Aegis, phase thresholds (`turns_at`, `last_stand_at`), habit counters, and **`predictability_multiplier`** (`0.0` = deterministic rotation with no late swings and forgiving patience; `1.0` = standard boss behaviour; `> 1.0` = higher feint/late-swing frequency and tighter adaptation).
+- **Moves & Specials tab**: add, duplicate, reorder, and edit melee moves and specials (`Projectile Burst`, `Ground Shockwave`, `Strike Lines`, `Arena Dash-Cross`, `Phase Roar / Buff`, `Summon Helpers`), combo follow-ups, hitboxes, timings, and range/phase rules.
+- **Entrance, Music & Rewards tab**: assign music tracks, `song_kicks_in`, choruses, entrance `meeting` lines, `weakness_hint`, XP, credits, and drops.
+
+At runtime, `CustomBossFight` (extends `StageBoss`) spawns `scenes/enemies/custom_boss.tscn` (`CustomBoss extends BossBody`), which `CinderWardLevel._setup_boss()` wires up automatically.
+
 ## Tests
 
+`boss_editor_test` checks `BossData` / `BossMoveData` validation and `.tres` round-trips, `BossSheetBuilder` `anims.json` generation, `CustomBoss` runtime (`predictability_multiplier`, habit answers, specials), `CustomBossFight` lifecycle, and `BossCatalogue` level placement.
 `boss_entrances_test` checks the entrances, the timing, the retry and the basic rules.
 `boss_progress_test` checks starting again from the middle, and the tonics.
 `weakness_test` checks the bonuses, the weak points, finishers, the partner and the chorus. Each

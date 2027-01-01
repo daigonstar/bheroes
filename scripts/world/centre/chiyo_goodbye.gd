@@ -17,7 +17,14 @@ const RENJI := "res://assets/heroes/renji/anims.json"
 
 
 func usable() -> bool:
-	return super() and not Engine.is_editor_hint() and Party.has_mark(needs) and not Party.has_mark(mark_id)
+	var called := Party.has_mark(needs) or (Party.has_mark(ChiyoWalk.BENCH_MARK) and Party.has_mark(ChiyoWalk.CORD))
+	return super() and not Engine.is_editor_hint() and called and not Party.has_mark(mark_id)
+
+
+func play(skip := false) -> void:
+	if not Party.has_mark(needs):
+		Party.mark(needs)
+	await super(skip)
 
 
 func _process(delta: float) -> void:

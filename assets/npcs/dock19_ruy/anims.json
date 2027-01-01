@@ -1,0 +1,108 @@
+{
+ "id": "dock19_ruy",
+ "source": "borrowed: ward3_taro in other clothes (tools/make_painted_people.py), until dock19_ruy has their own",
+ "sheet": "sheet.png",
+ "density": 3,
+ "cell_w": 80,
+ "cell_h": 96,
+ "anchor_x": 40,
+ "anchor_y": 92,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 1.0,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     0,
+     34,
+     70,
+     23,
+     22
+    ],
+    [
+     34,
+     0,
+     34,
+     70,
+     23,
+     22
+    ],
+    [
+     68,
+     0,
+     34,
+     70,
+     23,
+     22
+    ],
+    [
+     102,
+     0,
+     42,
+     70,
+     19,
+     22
+    ]
+   ]
+  },
+  "talk": {
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "boxes": [
+    [
+     0,
+     70,
+     47,
+     68,
+     17,
+     24
+    ],
+    [
+     47,
+     70,
+     45,
+     69,
+     18,
+     23
+    ],
+    [
+     92,
+     70,
+     34,
+     70,
+     23,
+     22
+    ],
+    [
+     126,
+     70,
+     32,
+     68,
+     24,
+     24
+    ],
+    [
+     158,
+     70,
+     42,
+     70,
+     19,
+     22
+    ],
+    [
+     200,
+     70,
+     34,
+     70,
+     23,
+     22
+    ]
+   ]
+  }
+ }
+}

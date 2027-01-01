@@ -21,6 +21,11 @@ const AWAKE := 620.0
 ## How much taller someone gets as they breathe in, and how fast they breathe.
 const BREATH := 0.012
 const BREATH_SPEED := 1.9
+## Vertical space a passer-by occupies above the floor, plus horizontal margin
+## kept clear of low platforms, lockers, bins and steps.
+const PERSON_HEIGHT := 84.0
+const OBSTACLE_MARGIN := 16.0
+const MIN_SPAN := 24.0
 
 @export var width := 800.0:
 	set(v):
@@ -64,6 +69,10 @@ func _build() -> void:
 	var looks := _looks()
 	if looks.is_empty():
 		return
+	var spans := walk_spans()
+	var total_w := 0.0
+	for span in spans:
+		total_w += maxf(span.y - span.x, 1.0)
 	for i in count:
 		var sheet: SpriteSheet = looks[(i * 5 + shuffle) % looks.size()]
 		var depth := lerpf(near, far, (i + _rng.randf()) / count)
@@ -77,15 +86,70 @@ func _build() -> void:
 		spr.modulate = Color(tint.r * dim, tint.g * dim, tint.b * dim)
 		spr.sprite_frames = sheet.frames
 		set_3d.add_child(spr)
+		var span := _pick_span(spans, total_w)
 		var who := {
 			"sprite": spr, "anchor": sheet.anchor, "cell": Vector2(sheet.cell_size), "depth": depth,
-			"x": _rng.randf_range(0.0, width), "dir": 1 if _rng.randf() < 0.5 else -1,
+			"x": _rng.randf_range(span.x, span.y), "min_x": span.x, "max_x": span.y,
+			"dir": 1 if _rng.randf() < 0.5 else -1,
 			"speed": _rng.randf_range(26.0, 48.0), "walks": _rng.randf() < walkers, "left": 0.0,
 			"breath": _rng.randf() * TAU,
 		}
 		_people.append(who)
 		_next(who)
 		_place(who)
+
+
+## Clear local X ranges inside [0, width] that avoid SolidBlocks overlapping a
+## passer-by's height, so nobody spawns inside or walks through platforms.
+func walk_spans() -> Array[Vector2]:
+	var blocked: Array[Vector2] = []
+	var level := _level_node()
+	if level:
+		var floor_y := global_position.y
+		var head_y := floor_y - PERSON_HEIGHT
+		for child in level.get_children():
+			var block := child as SolidBlock
+			if block == null:
+				continue
+			var top := block.global_position.y
+			var bottom := top + block.size.y
+			if top >= floor_y or bottom <= head_y:
+				continue
+			var left := block.global_position.x - global_position.x - OBSTACLE_MARGIN
+			var right := block.global_position.x + block.size.x - global_position.x + OBSTACLE_MARGIN
+			if right <= 0.0 or left >= width:
+				continue
+			blocked.append(Vector2(maxf(left, 0.0), minf(right, width)))
+	if blocked.is_empty():
+		return [Vector2(0.0, width)]
+	blocked.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	var spans: Array[Vector2] = []
+	var cursor := 0.0
+	for b in blocked:
+		if b.x - cursor >= MIN_SPAN:
+			spans.append(Vector2(cursor, b.x))
+		cursor = maxf(cursor, b.y)
+	if width - cursor >= MIN_SPAN:
+		spans.append(Vector2(cursor, width))
+	return spans if not spans.is_empty() else ([Vector2(0.0, width)] as Array[Vector2])
+
+
+func _pick_span(spans: Array[Vector2], total_w: float) -> Vector2:
+	var roll := _rng.randf() * total_w
+	for span in spans:
+		roll -= maxf(span.y - span.x, 1.0)
+		if roll <= 0.0:
+			return span
+	return spans[-1]
+
+
+func _level_node() -> Node2D:
+	var node := get_parent()
+	while node:
+		if node is SideDistrict or node is CinderWardLevel:
+			return node.get_node_or_null(^"Level") as Node2D
+		node = node.get_parent()
+	return null
 
 
 ## The 3D set this crowd belongs in: its district's, or the stage's own.
@@ -130,9 +194,9 @@ func _process(delta: float) -> void:
 		if spr.animation == &"walk":
 			SpriteSheet.keep_step(spr, who["speed"])
 			who["x"] += who["dir"] * who["speed"] * delta
-			if who["x"] < 0.0 or who["x"] > width:
+			if who["x"] < who["min_x"] or who["x"] > who["max_x"]:
 				who["dir"] = -who["dir"]
-				who["x"] = clampf(who["x"], 0.0, width)
+				who["x"] = clampf(who["x"], who["min_x"], who["max_x"])
 		elif mood == Mood.WARY and hero:
 			who["dir"] = 1 if hero.global_position.x > global_position.x + who["x"] else -1
 		who["breath"] += delta * BREATH_SPEED

@@ -40,7 +40,11 @@ def solid(b, s, n):
     elif k == "pipe_walk":
         metro.thin(b, x0, x1, z1, brace=5.0, lamp=GREEN, e=0.9)
         # The pipe each valve is on.
-        b.cyl(((x0 + x1) / 2, 2.6, z1 + 1.1), 0.5, x1 - x0 + 1.0, "x", (0.5, 0.42, 0.36), 10, "tex_wall_rust")
+        px0, px1 = (21.2, 34.2) if x0 < 30.0 else (x0 - 0.5, x1 + 0.5)
+        b.cyl(((px0 + px1) / 2, 2.6, z1 + 1.1), 0.5, px1 - px0, "x", (0.5, 0.42, 0.36), 10, "tex_wall_rust")
+        for x in (px0, px1):  # and where it turns back into the wall
+            b.cyl((x, (2.1 + BACK) / 2, z1 + 1.1), 0.5, BACK - 2.1, "y", (0.44, 0.37, 0.32), 10, "tex_wall_rust")
+            b.cyl((x, BACK - 0.1, z1 + 1.1), 0.72, 0.2, "y", C["steel_dk"], 10, "tex_metal")
         for x in (x0 + 1.6, x1 - 1.6):
             b.cyl((x, 2.6, z1 + 1.1), 0.66, 0.3, "x", C["steel"], 10, "tex_metal")
 
@@ -52,6 +56,9 @@ def pump(b, x, y, h, running):
         b.cyl((x, y, z), 1.9, 0.35, "z", C["steel"], 14, "tex_metal")
     metro.bar(b, x - 2.6, h + 1.4, x + 2.6, h + 0.6, y - 0.3, 0.7, (0.5, 0.42, 0.36), "tex_wall_rust")
     b.box(x - 0.4, x + 0.4, y - 0.4, y + 0.4, h, h + 1.1, STEEL, "tex_metal")
+    for dx, z in ((-2.35, h + 1.35), (2.35, h + 0.65)):  # the rods that tie the beam to the floor
+        b.cyl((x + dx, y - 0.1, z / 2), 0.09, z, "z", C["steel"], 8, "tex_metal")
+        b.cyl((x + dx, y - 0.1, 0.25), 0.3, 0.5, "z", C["steel_dk"], 10, "tex_metal")
     b.box(x - 0.5, x + 0.5, y - 1.86, y - 1.74, 2.0, 2.6, C["steel_dk"], "tex_metal")
     for k in range(3):  # its dials
         b.cyl((x - 0.3 + k * 0.3, y - 1.88, 2.38), 0.11, 0.04, "y", tuple(c * 0.8 for c in hexcol("ffe0a8")), 8, "neon")
@@ -71,10 +78,10 @@ def dress(b, layout):
             b.lamp(x, BACK - 2.6, z, GREEN if i % 3 else CYAN, 8.0, 0.9)
         z += 3.6
         i += 1
-    for x, h, on in ((24.5, 5.0, False), (30.5, 5.0, True), (36.4, 5.0, False)):
+    for x, h, on in ((22.9, 5.0, False), (28.1, 5.0, True), (33.3, 5.0, False)):
         pump(b, x, 4.2, h, on)
         metro.glint(b, x, 2.4, -0.05, GREEN if on else "ff8a6a", 0.6, 3)
-    for x in (12.0, 21.2, 34.2, 42.0):  # risers
+    for x in (12.0, 21.2, 34.2, 44.0):  # risers
         b.cyl((x, 5.4, top / 2), 0.4, top, "z", (0.5, 0.42, 0.36), 10, "tex_wall_rust")
     # The overflow to the aqueduct: a round grating, bolted from the far side.
     x = X(1500)
@@ -87,7 +94,7 @@ def dress(b, layout):
     for d in layout["doors"]:
         low = d["y"] > -100
         metro.door(b, d, 5.2 if not low else 5.0, WIDTH, light=CYAN if d["id"] == "hall_hatch" else LAMP)
-    sign(b, "sign_line4", X(1660), 3.3, 1.8, "ffc46a")
+    sign(b, "sign_line4", metro.door_x({"x": 1640}, 4.8, WIDTH), 3.3, 4.8, "ffc46a")
     b.lamp(6.0, 2.0, Z(-860) + 2.0, LAMP, 7.0, 1.2)
 
 

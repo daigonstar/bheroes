@@ -310,7 +310,7 @@ label = "THE DRY CONCOURSE"
 style = "door"
 
 [node name="HaltTunnel" type="Area2D" parent="Stage/Doors"]
-position = Vector2(1720, 0)
+position = Vector2(1640, 0)
 script = ExtResource("door")
 target_path = NodePath("../../../../MeridianHalt/Stage/Doors/PumpTunnel")
 label = "MERIDIAN HALT"
@@ -322,7 +322,7 @@ script = ExtResource("lore")
 lore_id = &"metro_pump_log"
 
 [node name="LoreDrain" type="Area2D" parent="Stage/Lore"]
-position = Vector2(1570, 0)
+position = Vector2(1560, 0)
 script = ExtResource("lore")
 lore_id = &"metro_deep_drain"
 

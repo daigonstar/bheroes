@@ -66,8 +66,7 @@ def dress(b, layout):
         x += 7.2
     sign(b, "sign_meridian_halt", X(SIGNS[0]), 4.4, 4.8, BRASS)
     sign(b, "sign_line4", X(SIGNS[1]), 4.3, 4.8, BRASS)
-    for x in (X(760), X(1900)):
-        place(b, "line_map", x, 1.5, 5.4, col=(0.5, 0.5, 0.48))
+    place(b, "line_map", X(1900), 1.5, 5.4, col=(0.5, 0.5, 0.48))
     place(b, "station_clock", X(1990), 5.0, 3.0)
     # A Line 4 car at the platform, doors shut, lights low: ready to go.
     metro.car(b, X(2130), X(2130) + 14.0, 0.0, 3.8, tint=(0.95, 0.88, 0.76), lit=True)

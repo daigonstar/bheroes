@@ -73,9 +73,12 @@ plain and even, with all ornament in the corners.
 | `ui_shop_save.png` | 16:9 | 16 x 9 | 40 px | 640 x 360 | shop panel, tags, save terminal |
 | `ui_icons.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | 24 px item and slot icons |
 | `ui_icons_2.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | icons for the newer items and the materials |
+| `ui_icons_3.png` | 16:9 | 8 x 4 | 32 px | 256 x 128 | remaining equipment items, collectable sets, and lore terminals |
 | `ui_glyphs.png` | 4:3 | 8 x 6 | 24 px | 192 x 144 | gamepad and keyboard prompts |
 | `ui_numbers.png` | 21:9 | 12 x 5 | 16 px | 192 x 80 | damage number fonts |
 | `ui_banners.png` | 16:9 | 2 x 4 | 160 x 45 px | 320 x 180 | LEVEL UP, WARNING and so on |
+| `ui_weapon_bench.png` | 16:9 | 2 x 2 | 260 x 90 px | 640 x 360 | Weapon Upgrade Bench showcase weapons (Renji, Sakura, Kuro, Volt) |
+| `ui_weapon_parts.png` | 16:9 | 8 x 2 | 24 px | 256 x 64 | Weapon Upgrade Bench Charm & Guard icons, part slot badges, bench icon |
 | `ui_quest_wayfinder.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | character quest tracker plate, directional pill, map beacon and minimap edge chevrons |
 
 Text for names, descriptions and stats stays a real font drawn by the game
@@ -327,6 +330,18 @@ Row 5 (accessories): 1 bright pink guitar pick, 2 round grey stone worn flat on 
 Row 6 (whistle, scarf, materials, key items): 1 brass whistle on a chain, 2 knitted pink scarf, 3 jagged pane of cyan glass with a faint hexagon pattern, 4 spool of shining violet thread, 5 folded bar of grey layered steel, 6 cracked round machine core glowing orange, 7 small glowing ember in a brass cage, 8 small cloth pouch tied with string.
 ```
 
+## 8c. Pickup & remaining item icons: `ui_icons_3.png`
+
+16:9. Grid 8 x 4. Final 256 x 128 (cells of 32 px, icons fit inside 24 x 24).
+Covers the remaining 19 equipment items, 11 collectable pickup sets (Ember Cores
+already use `ember_core.png` from `ui_icons_2`), and unread/read lore terminals.
+Sliced into `assets/ui/ui_icons_3/`.
+
+- Row 1: `ash_veil_ninjato`, `valkyrie_gauntlet`, `broth_apron`, `evidence_coat`, `harbour_grease_coat`, `cinder_headband`, `practice_mask`, `welders_mask`
+- Row 2: `borrowed_reflex`, `cold_core`, `customs_gloves`, `eddas_brush`, `green_lamp`, `hand_drill`, `lot_forty`, `metro_gaiters`
+- Row 3: `naos_clip`, `suzus_bell`, `wing_pin`, `collect_memory`, `collect_echo_shard`, `collect_capsule_toy`, `collect_station_stamp`, `collect_meridian_ticket`
+- Row 4: `collect_dojo_tag`, `collect_paper_charm`, `collect_postcard`, `collect_docker_tally`, `collect_return_ticket`, `collect_glass_reed`, `lore_terminal`, `lore_terminal_read`
+
 ## 9. Button prompts: `ui_glyphs.png`
 
 4:3. Grid 8 x 6. Final 192 x 144 (cells of 24 px, glyphs about 18 x 18).
@@ -469,7 +484,69 @@ separate sheets per hero.
 | `ui_numbers.png` | default font numbers | `scripts/ui/damage_number.gd` |
 | `ui_banners.png` | the toast line | `hud.gd` toasts, level-up, boss warning |
 | `ui_font.png` | the plain pixel font for titles, names and numbers | `assets/fonts/painted.fnt` (cut by `tools/slice_font.py`) |
+| `ui_weapon_bench.png` + `ui_weapon_parts.png` | procedural weapon blueprint & part icons in the bunker workbench | `scripts/ui/weapon_bench.gd` |
 | `ui_quest_wayfinder.png` | procedural HUD tracker box, map beacon diamond and minimap edge chevrons | `scripts/ui/hero_quest_tracker.gd`, `scripts/ui/map_art.gd`, `scripts/ui/minimap.gd`, `scripts/ui/ward_map.gd` |
+
+---
+
+## `ui_weapon_bench.png` — Weapon Upgrade Bench showcase weapons (16:9, Nano Banana 3)
+
+Attach: your finished `ui_menu.png` or `hub_stations_1.png` (for pixel size, metal shading and palette).
+Save as: `art_source/ui/ui_weapon_bench.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art UI showcase sheet of four horizontal hero weapons for a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS of 2 wide weapons (4 in total), left to right, each laid horizontally pointing right with generous empty space around every weapon:
+Row 1 (2 weapons):
+1 Renji's Ember Katana: a curved cyber-samurai katana seen flat from the side, pommel on the left and blade pointing right — small brass pommel loop for a hanging charm, dark charcoal diamond-wrapped hilt, tarnished brass handguard (tsuba), a bright glowing orange core crystal inlaid near the collar of the blade, and a long brushed-steel curved blade with a fiery orange-gold cutting edge.
+2 Sakura's Kurogane Iaido Blade: a sleek, slim curved iaido katana seen flat from the side, pommel on the left and blade pointing right — small silver pommel loop, crimson-wrapped hilt, delicate floral steel handguard, a glowing neon-magenta core jewel near the collar, and a slender polished-steel blade with a bright neon-magenta cutting edge.
+Row 2 (2 weapons):
+1 Kuro's Ash-Veil Ninjato: a straight, compact tactical stealth ninjato seen flat from the side, pommel on the left and blade pointing right — dark steel pommel ring, tight black-and-slate wrapped hilt, angular gunmetal square guard, a narrow glowing crimson core slit near the collar, and a straight dark-steel blade with a razor-sharp crimson edge glint.
+2 Volt's Valkyrie Gauntlet Arm: a heavy cybernetic armoured forearm and gauntlet seen flat from the side, cuff on the left and fist pointing right — articulated dark-steel forearm cuff with straps and a tiny wrist lug underneath for a charm, layered cobalt-and-steel vambrace shield plating along the top, a bright glowing circular cyan arc-capacitor core set into the side of the forearm, and reinforced dark-steel knuckles with glowing cyan plasma emitter prongs at the front.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp pixel art with one consistent pixel size across all four weapons. Hard edges only: no soft glow, bloom, blur, anti-aliased halos or drop shadows bleeding into the background.
+- Rich 32-bit era shading matching dark cyberpunk steel, warm brass, worn wraps and crisp neon accents.
+- Generous empty space between every weapon and the canvas edges: nothing touches a neighbour.
+- Seen flat from the side, straight-on, zero perspective distortion. No hands, no people, no stands, no text, no labels, no callout lines.
+```
+
+## `ui_weapon_parts.png` — Weapon Bench Charms, Guards & Slot Badges (16:9, Nano Banana 3)
+
+Attach: your finished `ui_icons.png` or `ui_weapon_bench.png` (for 24 px icon style and palette).
+Save as: `art_source/ui/ui_weapon_parts.png`.
+
+```text
+Create a 16:9 widescreen 32-bit era 2D pixel-art icon sheet for a Weapon Upgrade Bench in a dark cyberpunk action Metroidvania (PlayStation 1 / Sega Saturn era), at the largest resolution available.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS of 8 crisp square-ish icons (16 icons in total), left to right, well spaced with wide empty gaps between every icon:
+Row 1 (8 icons — 5 findable Charms + 3 Basic Story Guards):
+1 Ember Tassel charm: braided copper-wire knot with a small glowing orange ember bead;
+2 Glass Fang charm: jagged translucent cyan Phase-Weave glass shard hung on a copper wire loop;
+3 Siphon Bead charm: dark clinic crimson-violet glass capacitor bead with metallic caps;
+4 Fracture Prism charm (rare): cracked luminous violet-and-white crystal prism with tiny geometric shards floating tight to it;
+5 Crimson Pendulum charm (rare): sleek dark-steel pointed pendulum glowing bright crimson at its heart;
+6 Iron Guard: thick hammered dockyard steel oval sword guard (tsuba) with rivets;
+7 Mirror Guard: gleaming polished golden-brass reflective sword guard;
+8 Feather Guard: lightweight hollowed mint-silver aerodynamic sword guard.
+Row 2 (8 icons — 2 Rare Fracture Guards + 5 Part Slot Badges + 1 Bench Interact Icon):
+1 Aegis Guard (rare): hexagonal glowing cyan Phase-Weave energy shield guard;
+2 Duelist Guard (rare): razor-thin black-and-neon-magenta curved duelist handguard;
+3 Charm slot badge: clean tarnished-gold emblem of a hanging charm tassel;
+4 Hilt slot badge: clean steel-and-amber emblem of a wrapped sword grip;
+5 Guard slot badge: clean steel-and-amber emblem of a sword handguard;
+6 Blade slot badge: clean steel-and-cyan emblem of a sharp katana tip;
+7 Core slot badge: clean glowing amber-and-cyan diamond power core emblem;
+8 Weapon Bench interact icon: tiny iron anvil with a glowing cyan katana resting across it.
+
+BACKGROUND AND TECHNICAL RULES:
+- Fully transparent alpha background (0% opacity everywhere, no colour fill, no checkerboard drawn in).
+- Chunky, crisp 24 x 24 style pixel art with dark indigo outlines and one consistent pixel size across all 16 icons. Hard edges only: no soft glow, bloom, blur or drop shadows bleeding into the background.
+- Generous empty space between every icon and row: nothing touches a neighbour or the canvas edge.
+- No frames, no boxes, no text, no letters, no numbers, no labels.
+```
 
 Bindings the glyphs need to cover today (from `project.godot`): jump A /
 Space, light attack X / J, heavy attack Y / L, dodge B / O, guard LB / U,

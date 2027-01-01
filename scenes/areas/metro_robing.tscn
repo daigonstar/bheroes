@@ -183,8 +183,9 @@ stand_in_anim = &"idle"
 
 [node name="Davi" parent="People" instance=ExtResource("hollow")]
 position = Vector2(410, 0)
+sprite_sheet = "res://assets/npcs/metro_davi/anims.json"
+drained = true
 line = "—give the memory. Keep the—"
-anim = &"idle_b"
 face_left = true
 
 [node name="RobingStart" type="Node2D" parent="Stage/Checkpoints"]
@@ -219,7 +220,7 @@ script = ExtResource("lore")
 lore_id = &"metro_novice_diary"
 
 [node name="LoreVestry" type="Area2D" parent="Stage/Lore"]
-position = Vector2(1520, 0)
+position = Vector2(1562, 0)
 script = ExtResource("lore")
 lore_id = &"metro_vestry_list"
 
@@ -259,6 +260,7 @@ hollow = NodePath("../../../People/Davi")
 awake_line = "Marn. Your hair's gone grey at the front. I like it."
 offer = PackedStringArray("MARN: He doesn't bite. He's my brother. He doesn't know that at the moment, so I say it for both of us.", "MARN: We had a fire. He couldn't sleep after. The Choir said, 'Give us the fire,' so he gave it to them, and he slept.", "MARN: So he gave them something else. And then something else. He'd say it got easier. He would say that, if he said things.", "SAKURA: Where do they keep it all? The things they take?", "MARN: In glass. Rows of it, on shelves, like jam. Three are his. I'd know them if I heard them, and so would he. Wouldn't you?")
 remind = PackedStringArray("MARN: Three reeds, somewhere in these cars. You hold them up to your ear. We'll wait here. We're not going anywhere, are we?")
+held = PackedStringArray("MARN: Listen to this one, Davi. It's you. ...He knows it. Look at his hand.", "RENJI: Something's still got hold of him. When the relay's off, play it to him again.", "MARN: We'll wait. We're good at that, aren't we?")
 finish = PackedStringArray("MARN: That's our kitchen. That's Dad's chair, that creak. Davi. Listen to this one, it's you, you're singing.", "DAVI: ...That's not... how the words go.", "MARN: No. We never knew the words, did we?", "DAVI: Marn? How long have I... been kneeling here?", "MARN: A little while. Come on. Up. There's soup.", "SAKURA: ...Give me a minute, Renji.")
 after = PackedStringArray("MARN: He doesn't remember the fire. So I'll remember that one for both of us. I don't mind. He's doing the soup.")
 

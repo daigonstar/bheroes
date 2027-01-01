@@ -96,29 +96,42 @@ func _draw() -> void:
 		if entry and not discovered:
 			col = Color(entry.accent.r, entry.accent.g, entry.accent.b, pulse)
 	var bob := sin(_t * 3.0) * 2.0
-	# Pedestal / wall terminal silhouette
-	draw_rect(Rect2(-6, -18 + bob, 12, 14), Color(0.1, 0.14, 0.2, 0.92))
-	draw_rect(Rect2(-5, -17 + bob, 10, 12), col, false, 1.0)
-	draw_rect(Rect2(-3, -14 + bob, 6, 2), col)
-	draw_rect(Rect2(-3, -10 + bob, 4, 2), col)
 	if not discovered:
-		draw_circle(Vector2(0, -11 + bob), 10.0, Color(col.r, col.g, col.b, 0.14))
+		draw_circle(Vector2(0, -11 + bob), 11.0, Color(col.r, col.g, col.b, 0.16))
+	var pad_icon := MenuPage.icon_art("lore_terminal_read" if discovered else "lore_terminal")
+	if pad_icon == null:
+		pad_icon = InteractIcons.get_icon(&"pickup_lore")
+	if pad_icon:
+		var tint := Color(0.85, 0.9, 0.94, 0.85) if discovered else Color(1, 1, 1, 0.9 + 0.1 * sin(_t * 4.0))
+		draw_texture_rect(pad_icon, Rect2(-9.0, -20.0 + bob, 18.0, 18.0), false, tint)
+	else:
+		# Fallback pedestal / wall terminal silhouette.
+		draw_rect(Rect2(-6, -18 + bob, 12, 14), Color(0.1, 0.14, 0.2, 0.92))
+		draw_rect(Rect2(-5, -17 + bob, 10, 12), col, false, 1.0)
+		draw_rect(Rect2(-3, -14 + bob, 6, 2), col)
+		draw_rect(Rect2(-3, -10 + bob, 4, 2), col)
 	if _hero_inside or Engine.is_editor_hint():
 		var font := ThemeDB.fallback_font
 		var label := prompt + ("*" if discovered else "")
+		var icon := InteractIcons.get_icon(&"lore")
+		var icon_w := 14.0 if icon else 0.0
 		var text_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-		var box_w: float = 20.0 + text_width + 12.0
+		var box_w: float = icon_w + 20.0 + text_width + 12.0
 		var left: float = -box_w * 0.5
 		var top := -size.y - 20.0
 		draw_rect(Rect2(left, top, box_w, 17.0), Color(0.04, 0.04, 0.08, 0.9))
 		draw_rect(Rect2(left, top, box_w, 17.0), Color(col.r, col.g, col.b, 0.72), false, 1.0)
-		var key_rect := Rect2(left + 2.0, top + 2.0, 16.0, 12.0)
+		var x := left + 2.0
+		if icon:
+			draw_texture_rect(icon, Rect2(x + 1.0, top + 2.5, 12.0, 12.0), false)
+			x += icon_w
+		var key_rect := Rect2(x, top + 2.0, 16.0, 12.0)
 		draw_rect(key_rect, Color(0.9, 0.85, 0.82))
 		draw_rect(key_rect, Color(0.22, 0.2, 0.3), false, 1.0)
 		# An up arrow: the action is Up (W, the up arrow, the stick or the d-pad).
 		var tip := key_rect.position + Vector2(8, 2)
 		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(4, 5), tip + Vector2(-4, 5)]), Color(0.04, 0.03, 0.07))
 		draw_rect(Rect2(tip + Vector2(-1, 5), Vector2(2, 3)), Color(0.04, 0.03, 0.07))
-		var pos := Vector2(left + 22.0, top + 12.0)
+		var pos := Vector2(x + 20.0, top + 12.0)
 		draw_string(font, pos + Vector2(1, 1), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0, 0, 0, 0.85))
 		draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)

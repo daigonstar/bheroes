@@ -88,7 +88,6 @@ func _open_box() -> void:
 	Music.stop(1.5)
 	await _box.play(_level.hero)
 	_go(workshop)
-	Saves.request()
 
 
 ## The Tailor's fight stops for the hall, and starts again in red.
@@ -221,7 +220,6 @@ func _finish() -> void:
 	_tam.leave()
 	Party.give(REWARD)
 	Party.finish_quest(QUEST)
-	Saves.request()
 	Music.play((get_node(roof) as SideArea).music, 4.0)
 
 

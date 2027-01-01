@@ -22,8 +22,7 @@ static func move_in(fight: StageBoss, level: CinderWardLevel, area: SideArea, fr
 		else:
 			Music.play_from(music, at, 0.25))
 	fight.beaten.connect(func() -> void:
-		Music.play(area.music, 2.0)
-		Saves.request())
+		Music.play(area.music, 2.0))
 	fight.fight_reset.connect(func() -> void: Music.play(area.music, 1.5))
 
 

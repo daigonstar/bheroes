@@ -10,9 +10,8 @@ to keep old saves working when you release an update.
   and the game asks before it replaces one.
 - **Continue** shows the slots, starting on the newest.
 - A small turning beacon in the bottom right corner means it just saved. That
-  happens at every checkpoint, when you find something, when a quest starts or
-  ends, when the boss or a mission is beaten, when you rest or shop in the
-  bunker, and when you close the window.
+  happens when a boss fight starts, when a stage ends, on manual saves, and when
+  you close the window.
 - The **terminal in the bunker** saves when you ask it to.
 - **Pause > Back to the bunker** is there in a ward whose chapter is finished.
 - **Pause > Save and quit** goes back to the title screen.
@@ -116,8 +115,8 @@ vanish.
 | `scripts/ui/save_light.gd` | The beacon in the corner |
 | `tests/save_test.gd` | Checks all of it |
 
-1. Something calls `Saves.request()`. `Party`'s signals (`marked`,
-   `item_received`, ...) are already connected to it.
+1. Something calls `Saves.request()` (when a boss fight starts or a stage ends)
+   or `Saves.save_now()` (manual terminal, Save and quit, or closing the window).
 2. `Saves` asks the party for its state, and whoever is in the group
    `save_place` (the stage or the bunker) where the player is.
 3. It writes that to `slot_1.json.tmp`, and swaps the files only when that

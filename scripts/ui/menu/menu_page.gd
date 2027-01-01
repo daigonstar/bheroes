@@ -14,9 +14,23 @@ const GOOD := Color(0.5, 1.0, 0.6)
 const BAD := Color(1.0, 0.45, 0.45)
 const LINE := Color(1, 1, 1, 0.12)
 const DISPLAY_FONT := preload("res://assets/fonts/PixelifySans-Regular.woff2")
-const ICON_DIRS: Array[String] = ["res://assets/ui/ui_icons/", "res://assets/ui/ui_icons_2/"]
+const ICON_DIRS: Array[String] = ["res://assets/ui/ui_icons/", "res://assets/ui/ui_icons_2/", "res://assets/ui/ui_icons_3/"]
 const FACE_DIR := "res://assets/ui/portraits_hud/"
 const SLOT_ICONS: Array[String] = ["slot_weapon", "slot_body", "slot_head", "slot_accessory"]
+const COLLECTABLE_SET_ICONS: Dictionary = {
+	"Ember Cores": "ember_core",
+	"Lost memories": "collect_memory",
+	"Echo Shards": "collect_echo_shard",
+	"Capsule toys": "collect_capsule_toy",
+	"Station stamps": "collect_station_stamp",
+	"Meridian tickets": "collect_meridian_ticket",
+	"Dojo name tags": "collect_dojo_tag",
+	"Paper charms": "collect_paper_charm",
+	"Old postcards": "collect_postcard",
+	"Dockers' tallies": "collect_docker_tally",
+	"Return tickets": "collect_return_ticket",
+	"Glass reeds": "collect_glass_reed",
+}
 ## Panels, tabs and rows drawn from assets/ui/ui_menu/ (tools/slice_ui.py). Each
 ## drawing function falls back to plain rectangles when a piece is missing.
 const MENU_DIR := "res://assets/ui/ui_menu/"
@@ -82,20 +96,21 @@ static func first_row(chosen: int, rows: int, total: int) -> int:
 
 ## One line of text with its baseline at `at`. A width cuts it off there.
 func text(at: Vector2, line: String, color := BODY, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	draw_string(get_theme_default_font(), at, line, align, width, 8, color)
+	draw_string(get_theme_default_font(), at, Party.with_names(line), align, width, 8, color)
 
 
 func heading(at: Vector2, line: String, color: Color, font_size := 16) -> void:
-	draw_string(DISPLAY_FONT, at, line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	draw_string(DISPLAY_FONT, at, Party.with_names(line), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 
 func text_width(line: String) -> float:
-	return get_theme_default_font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	return get_theme_default_font().get_string_size(Party.with_names(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 
 
 ## Wrapped text. Returns the baseline for whatever comes after it.
 func paragraph(body: String, at: Vector2, width: float, color := BODY) -> float:
 	var font := get_theme_default_font()
+	body = Party.with_names(body)
 	draw_multiline_string(font, at, body, HORIZONTAL_ALIGNMENT_LEFT, width, 8, -1, color)
 	return at.y + font.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, width, 8).y
 
@@ -153,7 +168,15 @@ func scroll_bar(at: Vector2, height: float, first: int, rows: int, total: int) -
 
 static func picture(path: String) -> Texture2D:
 	if not _pictures.has(path):
-		_pictures[path] = load(path) if ResourceLoader.exists(path) else null
+		var tex: Texture2D = load(path) if ResourceLoader.exists(path) else null
+		if tex == null:
+			# Fallback when PNGs have not yet been imported by the Godot editor.
+			var abs_path := ProjectSettings.globalize_path(path)
+			if FileAccess.file_exists(abs_path):
+				var img := Image.load_from_file(abs_path)
+				if img and not img.is_empty():
+					tex = ImageTexture.create_from_image(img)
+		_pictures[path] = tex
 	return _pictures[path]
 
 
@@ -164,6 +187,17 @@ static func icon_art(id: String) -> Texture2D:
 		if art:
 			return art
 	return null
+
+
+## Icon id for a collectable pickup or key-item entry, matched by kind or set.
+static func collectable_icon_id(data: CollectableData) -> String:
+	if data == null:
+		return "keepsake"
+	if data.kind == CollectableData.Kind.EMBER_CORE:
+		return "ember_core"
+	if data.kind == CollectableData.Kind.MEMORY:
+		return "collect_memory"
+	return COLLECTABLE_SET_ICONS.get(data.set_name, "keepsake")
 
 
 ## Draws an icon by id, or `fallback` in `color` if it has no art yet.

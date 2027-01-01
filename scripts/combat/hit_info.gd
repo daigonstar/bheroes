@@ -31,12 +31,14 @@ var backstab := false
 var crit := false
 ## A word over the damage number ("WEAK POINT"). Empty: worked out from the rest.
 var note := ""
+## Name of a combo finisher or branch, shown briefly under the HUD hit counter.
+var move_name := ""
 
 
 func copy() -> HitInfo:
 	var hit := HitInfo.new()
 	for p in ["damage", "knockback", "hitstun", "launches", "hitstop", "shake", "facing", "source",
 			"breaks_aegis", "unblockable", "ember_drain", "bite", "field_move",
-			"is_super", "backstab", "crit", "note"]:
+			"is_super", "backstab", "crit", "note", "move_name"]:
 		hit.set(p, get(p))
 	return hit

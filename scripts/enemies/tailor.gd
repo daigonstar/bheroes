@@ -1,6 +1,6 @@
 class_name Tailor
 extends BossBody
-## The Tailor, who fits stolen Ash-Veil reflexes to people under Ward-7 (Kuro's
+## The Tailor, who stitches ripped-out Broken Skulls implants to skin under Ward-7 (Kuro's
 ## side mission, "Thirty-Two"), wearing the ones that didn't sell. Each part of
 ## the health bar is somebody from Kuro's family, and each has a way in:
 ##
@@ -242,7 +242,7 @@ func _move_started(move: EnemyMove) -> void:
 	match move.id:
 		&"stamp":
 			for dir in [-1, 1]:
-				Bolt.fire(get_parent(), position + Vector2(dir * 26, 0), Vector2(dir * 230, 0), {
+				Bolt.fire(get_parent(), global_position + Vector2(dir * 26, 0), Vector2(dir * 230, 0), {
 					"ground": true, "size": Vector2(20, 24), "damage": roundi(9 * power), "life": 1.6, "color": THREAD, "bite": bite,
 					"knockback": Vector2(130, -190), "launches": true, "source": self, "sfx": &"shock_slam" if dir == 1 else &"",
 				})
@@ -259,7 +259,7 @@ func _move_started(move: EnemyMove) -> void:
 
 
 func _throw(velocity_: Vector2, height: float) -> void:
-	Bolt.fire(get_parent(), position + Vector2(facing * 26, height), velocity_, {
+	Bolt.fire(get_parent(), global_position + Vector2(facing * 26, height), velocity_, {
 		"size": Vector2(14, 3), "damage": roundi(9 * power), "life": 2.2, "color": THREAD, "bite": bite, "source": self,
 	})
 
