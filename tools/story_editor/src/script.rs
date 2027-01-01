@@ -719,6 +719,7 @@ impl App {
                     }
                 }
                 "hide" => _ = ui.weak("The hero you play disappears until \"Player comes back\"."),
+                "name_nine" => _ = ui.weak("The list of names comes up, and the scene waits for a pick."),
                 "clear" => num(ui, d, 0, "this near", 700.0),
                 "shake" => {
                     let mut v = d.num(0, 2.0);

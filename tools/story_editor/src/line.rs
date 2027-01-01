@@ -233,6 +233,7 @@ pub const VERBS: &[Verb] = &[
     Verb { name: "join", label: "Join the party", help: "A hero is in the party from now on.", person: false, needs: 2, example: &["sakura"] },
     Verb { name: "cue", label: "Tell the fight", help: "The fight that plays this scene does its part now.", person: false, needs: 2, example: &["beam"] },
     Verb { name: "film", label: "Play a film", help: "Shots of other places, from scenes/story.", person: false, needs: 2, example: &["prologue"] },
+    Verb { name: "name_nine", label: "Name Nine", help: "The player picks a name for Nine. Only works in the bunker.", person: false, needs: 1, example: &[] },
 ];
 
 pub fn verb(name: &str) -> Option<&'static Verb> {
