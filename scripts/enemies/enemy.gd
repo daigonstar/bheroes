@@ -95,6 +95,7 @@ var _cooldown := 0.5
 var _since_hit := 99.0
 var _flash := 0.0
 var _flash_color := Color.WHITE
+var _blocked := false  ## walked into something solid on the last tick
 var _hurt_time := 0.3
 var _stagger_time := 1.0
 var _aegis_down := 0.0
@@ -163,7 +164,7 @@ func _physics_process(delta: float) -> void:
 
 	if passive and state == State.IDLE and _since_hit > 1.5 and hp < max_hp:
 		hp = max_hp
-	move_and_slide()
+	_move()
 	if sprite.animation in STEPS:
 		SpriteSheet.keep_step(sprite, velocity.x, sprite.speed_scale)
 	visual.scale.x = facing
@@ -175,6 +176,13 @@ func _physics_process(delta: float) -> void:
 	mat.set_shader_parameter(&"flash", _flash)
 	mat.set_shader_parameter(&"flash_color", _flash_color)
 	queue_redraw()
+
+
+## Move, and note whether something solid stopped it, so it doesn't walk on the spot.
+func _move() -> void:
+	var going := velocity.x
+	move_and_slide()
+	_blocked = is_on_wall() and going * get_wall_normal().x < 0.0
 
 
 func _run_state(delta: float) -> void:
@@ -651,6 +659,8 @@ func _play(anim: StringName, restart := false) -> void:
 	if sprite.sprite_frames == null:
 		return
 	var a := _resolve(anim)
+	if _blocked and a in STEPS:
+		a = _resolve(&"idle")
 	var frames := sprite.sprite_frames
 	if not restart and sprite.animation == a and not sprite.is_playing() \
 			and not frames.get_animation_loop(a) and sprite.frame == frames.get_frame_count(a) - 1:

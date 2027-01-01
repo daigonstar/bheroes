@@ -504,7 +504,7 @@ func _state_move(delta: float) -> void:
 			_play(&"crouch")
 		elif _turn_time > 0.0 and has_anim(&"turn"):
 			_play(&"turn")
-		elif absf(velocity.x) > 12.0:
+		elif absf(velocity.x) > 12.0 and not _pushing_wall():
 			_play(&"idle_to_run" if _start_time > 0.0 and has_anim(&"idle_to_run") else &"run")
 		elif _stop_time > 0.0 and has_anim(&"run_stop"):
 			_play(&"run_stop")
@@ -524,6 +524,12 @@ func _state_move(delta: float) -> void:
 		_play(&"apex")
 	else:
 		_play(&"fall")
+
+
+## Running into something solid. The wall takes the hero's speed away every
+## frame and the stick gives a little back, so speed alone looks like running.
+func _pushing_wall() -> bool:
+	return is_on_wall() and velocity.x * get_wall_normal().x < 0.0
 
 
 func _apply_gravity(delta: float) -> void:
