@@ -11,6 +11,9 @@ extends Interactable
 @export var offer := PackedStringArray()
 ## Said while there are still steps to do.
 @export var remind := PackedStringArray()
+## Said instead of Remind when only the ward's relay is left: the Hollow nearly
+## wakes, and slips back. The quest's last step then Needs the ward's id.
+@export var held := PackedStringArray()
 ## Said when every step is done. Finishes the quest and gives the reward.
 @export var finish := PackedStringArray()
 ## Said after that.
@@ -71,7 +74,7 @@ func _use() -> void:
 		if also_done != &"" and Party.quests_done.has(also_done):
 			_say(finish_extra)
 	else:
-		_say(remind)
+		_say(held if Party.only_relay_left(quest_id) and not held.is_empty() else remind)
 
 
 func _say(lines: PackedStringArray) -> void:

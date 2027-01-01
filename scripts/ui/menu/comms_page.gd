@@ -49,7 +49,7 @@ func _draw() -> void:
 		var top := y + StoryCaption.FONT.get_ascent(TEXT_SIZE)
 		var who := String(line.who)
 		if i == 0 or log[i - 1].who != line.who:
-			draw_string(StoryCaption.NAME_FONT, Vector2(at.x, top), who, HORIZONTAL_ALIGNMENT_LEFT, NAME_W - 6.0, TEXT_SIZE, StoryCaption.color_of(who))
+			draw_string(StoryCaption.NAME_FONT, Vector2(at.x, top), StoryCaption.name_of(who), HORIZONTAL_ALIGNMENT_LEFT, NAME_W - 6.0, TEXT_SIZE, StoryCaption.color_of(who))
 		draw_multiline_string(StoryCaption.FONT, Vector2(at.x + NAME_W, top), line.text, HORIZONTAL_ALIGNMENT_LEFT, width, TEXT_SIZE, -1,
 			Color(0.8, 0.95, 1.0) if line.comm else BODY)
 		y -= 3.0

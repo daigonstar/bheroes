@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="HubTalks" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talks.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/hub/hub_talk.gd" id="2"]
+
+[sub_resource type="Resource" id="fork"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_fork"
+keep_news = true
+first = PackedStringArray("Ignis: WHAT spoon? I've never even SEEN your spoon! I eat soup with a FORK!", "Sakura: You can't eat soup with a fork.", "Ignis: Not with THAT attitude!")
+
+[sub_resource type="Resource" id="seagull"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_seagull"
+keep_news = true
+first = PackedStringArray("Ignis: A SEAGULL took it! Right out of my hand! Huge thing! Wings out to HERE!", "Sakura: You told us that you'd never seen it.", "Ignis: I DIDN'T! The seagull did!")
+
+[sub_resource type="Resource" id="melted"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_melted"
+keep_news = true
+first = PackedStringArray("Ignis: Alright, ALRIGHT! It melted! I got excited and it MELTED!", "Renji: Excited. About a spoon.", "Ignis: It was really good SOUP!")
+
+[sub_resource type="Resource" id="lent"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_lent"
+keep_news = true
+first = PackedStringArray("Ignis: I LENT it to a bloke! He was desperate!", "Sakura: What did he need it for?", "Ignis: ...Soup.")
+
+[sub_resource type="Resource" id="guards"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_guards"
+keep_news = true
+first = PackedStringArray("Ignis: I'm keeping it SAFE for you! You've got no guards down here! ANYBODY could walk in and nick a spoon!", "Renji: Somebody did.")
+
+[sub_resource type="Resource" id="count"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_count"
+keep_news = true
+first = PackedStringArray("Ignis: Has anybody actually COUNTED the spoons? Properly?", "Subaru: Every night for forty years.", "Ignis: Well, count them AGAIN!")
+
+[sub_resource type="Resource" id="scarf"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_scarf"
+keep_news = true
+first = PackedStringArray("Ignis: Have you asked the SCARF fella? He's very quiet! It's always the quiet ones!", "Sakura: Kuro washes his up, dries it and puts it back.", "Ignis: That's EXACTLY what a guilty man would do!")
+
+[sub_resource type="Resource" id="scanner"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_scanner"
+keep_news = true
+first = PackedStringArray("Ignis: That toaster's telling everybody there's a spoon in my jacket! She can see through JACKETS?!", "Sakura: She never said a word, Ignis. You did. Just now.", "Ignis: ...I'm not talking to ANY of you!")
+
+[sub_resource type="Resource" id="drawer"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_drawer"
+keep_news = true
+first = PackedStringArray("Ignis: I put it BACK! In the drawer! When nobody was looking!", "Subaru: I was looking.", "Ignis: Then you SAW me!", "Subaru: I saw you take a dumpling.")
+
+[sub_resource type="Resource" id="wander"]
+script = ExtResource("2")
+after = &"dock19"
+id = &"excuse_wander"
+keep_news = true
+first = PackedStringArray("Ignis: Spoons WANDER! Everybody knows that! You put one down, you turn round, it's GONE!", "Renji: So you put it down.", "Ignis: I never said I'd picked it UP!")
+
+[sub_resource type="Resource" id="polished"]
+script = ExtResource("2")
+after = &"hub_ignis_spoon"
+id = &"excuse_polished"
+keep_news = true
+first = PackedStringArray("Ignis: Look, the one I brought back IS the old one! I just gave it a POLISH!", "Sakura: It's made of wood.", "Ignis: I polished it really HARD!")
+
+[sub_resource type="Resource" id="canteen"]
+script = ExtResource("2")
+after = &"hub_ignis_spoon"
+id = &"excuse_canteen"
+keep_news = true
+first = PackedStringArray("Ignis: I've brought you another TWO! You're UP on spoons! You should be THANKING me!", "Subaru: These say 'Property of Dock 19 Canteen'.", "Ignis: Then they should've had GUARDS!")
+
+[sub_resource type="Resource" id="tower"]
+script = ExtResource("2")
+after = &"city_centre"
+id = &"excuse_tower"
+keep_news = true
+first = PackedStringArray("Ignis: VOSS has got it! It'll be up that tower with everything else he's nicked!", "Sakura: You think that Voss came down here and took one spoon.", "Ignis: I wouldn't put it PAST him!")
+
+[sub_resource type="Resource" id="next_time"]
+script = ExtResource("2")
+after = &"hub_ignis_spoon"
+id = &"excuse_next_time"
+keep_news = true
+first = PackedStringArray("Ignis: I'll bring it NEXT time! Definitely! I SWEAR!", "Subaru: That's what you said last time.", "Ignis: And I came BACK, didn't I?!")
+
+[resource]
+script = ExtResource("1")
+talks = Array[ExtResource("2")]([SubResource("fork"), SubResource("seagull"), SubResource("melted"), SubResource("lent"), SubResource("guards"), SubResource("count"), SubResource("scarf"), SubResource("scanner"), SubResource("drawer"), SubResource("wander"), SubResource("polished"), SubResource("canteen"), SubResource("tower"), SubResource("next_time")])

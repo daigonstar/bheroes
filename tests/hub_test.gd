@@ -421,6 +421,7 @@ func _run() -> void:
 			check(ResourceLoader.exists(s.scene), "%s leads to a real scene" % s.name)
 	check(ResourceLoader.exists(SafehouseTravel.HUB_SCENE), "the way back to the hub is a real scene")
 
+	await _naming()
 	await _story()
 	await _ignis()
 
@@ -488,8 +489,8 @@ func _who_goes() -> void:
 
 # ------------------------------------------------------------------ the story
 
-const CHAPTERS: Array[StringName] = [&"cinder_ward", &"ward7", &"flooded_metro", &"dock19", &"city_centre"]
-const SCENES := ["Arrival", "FourOfUs", "WaterInTheLine", "ReturnsNone", "OnEveryScreen"]
+const CHAPTERS: Array[StringName] = [&"cinder_ward", &"ward7", &"flooded_metro", &"dock19", &"city_centre", &"ward3"]
+const SCENES := ["Arrival", "FourOfUs", "WaterInTheLine", "ReturnsNone", "OnEveryScreen", "OneLine"]
 
 
 ## A fresh bunker with the story as far as this many chapters.
@@ -503,6 +504,7 @@ func _visit(chapters: int, scenes_seen := true) -> void:
 	if chapters > 1:
 		Party.mark(&"kuro_joined")
 		Party.mark(&"volt_joined")
+		Party.name_volt(&"volt")
 	for i in chapters:
 		Party.cleared_missions.append(CHAPTERS[i])
 	hub = HUB.instantiate()
@@ -550,6 +552,7 @@ func _ignis() -> void:
 	await stand_at(Vector2(965, 0))
 	await _seen(hub.get_node("Scenes/ReturnsNone"))
 	var heard := {}
+	var excuses: Array[String] = []
 	HubVisit.forced = 1
 	for i in 7:
 		hub.queue_free()
@@ -574,7 +577,20 @@ func _ignis() -> void:
 			await press(&"ui_cancel")
 			await frames(15)
 			continue
-		heard[station("Ignis").words()[0]] = true
+		var ignis_at := station("Ignis")
+		heard[ignis_at.words()[0]] = true
+		var again: String = ignis_at.words()[0]
+		if i == 5:
+			check(again.begins_with("They're just sitting"), "no spoon jokes on a sad visit")
+		else:
+			check(again not in excuses, "a new excuse about the spoon each visit: %s" % again)
+			excuses.append(again)
+	var spoon: HubTalks = load("res://data/hub/ignis_spoon.tres")
+	for t in spoon.talks:
+		check(t.keep_news and t.id != &"", "%s waits for its turn" % t.id)
+		for line in t.first:
+			check(StoryCaption.fits(line), "it fits: %s" % line)
+	check(excuses.size() >= 5 and excuses.all(func(line: String) -> bool: return spoon.talks.any(func(t: HubTalk) -> bool: return t.first[0] == line)), "...and they come from his list")
 	check(heard.size() >= 6, "every visit is about something else until they've all been heard (%d)" % heard.size())
 	HubVisit.forced = 0
 	hub.queue_free()
@@ -617,10 +633,52 @@ func _ignis() -> void:
 	await frames(5)
 
 
+## She comes in as Nine, and goes out with the name the player picked.
+func _naming() -> void:
+	print("Naming Nine")
+	await _visit(2, false)
+	Party.name_volt(&"")
+	check(Party.with_names("Volt's here. VOLT! 40 volts.") == "Nine's here. NINE! 40 volts.", "until then every Volt reads Nine")
+	var scene: HubScene = hub.get_node("Scenes/NamingNine")
+	await stand_at(Vector2(405, 0))
+	for i in 60:
+		await frames(1)
+		if scene.playing:
+			break
+	check(scene.playing, "the scene starts at the noodle shop")
+	await press(&"pause")
+	for i in 120:
+		await frames(1)
+		if hub.panel.is_open:
+			break
+	check(hub.panel.is_open and hub.panel.rows.size() == 4, "skipping it still asks for a name, out of four")
+	await frames(15)
+	await press(&"ui_cancel")
+	await frames(30)
+	check(hub.panel.is_open and Party.volt_name == &"", "...and backing out asks again")
+	await press(&"ui_down")
+	await press(&"ui_accept")
+	for i in 240:
+		await frames(1)
+		if not scene.playing:
+			break
+	check(Party.volt_name == &"kyu" and not scene.playing and not get_tree().paused and hero.input == input, "she's Kyu, and the scene lets go")
+	check(not scene.due() and Party.get_hero(&"volt").display_name == "Kyu", "...for good, on the HUD too")
+	check(StoryCaption.name_of("VOLT") == "KYU" and StoryCaption.name_of("NINE") == "NINE", "...and over the caption box")
+	var kept := Party.save_state()
+	Party.start_over()
+	check(Party.volt_called() == "Nine", "a new game starts with Nine")
+	Party.load_state(JSON.parse_string(JSON.stringify(kept)))
+	check(Party.volt_called() == "Kyu", "a save keeps the name")
+	kept.erase("volt_name")
+	Party.load_state(JSON.parse_string(JSON.stringify(kept)))
+	check(Party.volt_called() == "Volt", "a save from before there was a choice has Volt")
+
+
 func _story() -> void:
 	print("The bunker as the story moves on")
 	var told := {}
-	for n in 6:
+	for n in 7:
 		await _visit(n)
 		check(_shown("People/SakuraAtHome") == (n > 0) and _shown("People/Kuro") == (n > 1) and _shown("People/Volt") == (n > 1),
 			"chapter %d: the right people are here (Sakura %s, Kuro %s, Volt %s)" % [n, _shown("People/SakuraAtHome"), _shown("People/Kuro"), _shown("People/Volt")])
@@ -679,6 +737,13 @@ func _story() -> void:
 		walker._next()
 		check(walker.sprite.animation != &"walk" and walker.sprite.animation != &"lean", "...and stays (%s)" % walker.sprite.animation)
 	walker.busy = false
+	walker.position.x = at + 0.01
+	walker.flip = not walker.flip
+	walker.busy = true
+	await frames(4)
+	check(walker.position.x == at and walker.sprite.flip_h == walker.flip, "...right to the spot, even from a hair away")
+	walker.flip = not walker.flip
+	walker.busy = false
 	HubVisit.forced = 1
 	await _visit(4, true)
 	HubVisit.forced = 0
@@ -689,7 +754,11 @@ func _story() -> void:
 	HubNpc.stay_home = true
 
 	print("Cutscenes")
-	for n in range(1, 6):
+	# One talk with Lantern after each ward, and nothing else about the plot.
+	for chapter in CHAPTERS:
+		var debriefs := hub.get_node("Scenes").get_children().filter(func(s: HubScene) -> bool: return s.after == chapter and s.position.x == 960.0)
+		check(debriefs.size() == 1, "%s has one debrief" % chapter)
+	for n in range(1, 7):
 		await _visit(n, false)
 		Party.mark(&"hub_scene_ignis")
 		var scene: HubScene = hub.get_node("Scenes/" + SCENES[n - 1])

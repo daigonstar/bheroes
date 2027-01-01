@@ -197,6 +197,10 @@ func _run() -> void:
 	hana.use()
 	check(Party.quests_active.has(&"leave_one_lit"), "Hana gives her quest")
 	hana.use()
+	check(not Party.quests_done.has(&"leave_one_lit") and not side.get_node("Quests/HanaMori").awake, "Hana can't wake while the relay is up")
+	check(Party.only_relay_left(&"leave_one_lit"), "...and the relay is all that's left")
+	Party.cleared_missions.append(&"cinder_ward")
+	hana.use()
 	check(Party.quests_done.has(&"leave_one_lit") and Party.owned.has(&"paper_lantern") and side.get_node("Quests/HanaMori").awake,
 		"four lanterns wake Hana, and she gives the Paper Lantern")
 	board.use()

@@ -73,7 +73,7 @@ Match what's there:
 ## Story and spoilers
 
 Anything players can read (item descriptions, zone names, lore text, NPC
-lines) follows the story canon in the design doc. Season 1 text must not hint
+lines) follows the story canon in the Story bible. Season 1 text must not hint
 at the later-season twists. When unsure, keep it vague.
 
 ## Files and git

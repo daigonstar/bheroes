@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="2"]
@@ -13,6 +13,11 @@ script = ExtResource("2")
 text = "Light the great lamp at the top of the Harbour Light"
 needs = Array[StringName]([&"dock19_great_light"])
 
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2")
+text = "Get the manifest and quiet the dock's relay"
+needs = Array[StringName]([&"dock19"])
+
 [resource]
 script = ExtResource("1")
 id = &"dock19_evening_boat"
@@ -21,7 +26,7 @@ ward = &"dock19"
 giver = "Tove, the lamplighter"
 place = "Harbour Row"
 summary = "Nell has waited at the boat shelter for forty-one evenings. Tove thinks she's waiting for the lights as much as for the boat."
-steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2")])
+steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
 reward_item = &"breakwater_hood"
 reward_credits = 120
 reward_xp = 160

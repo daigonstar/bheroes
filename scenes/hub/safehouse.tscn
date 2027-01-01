@@ -80,6 +80,7 @@
 [ext_resource type="Script" path="res://scripts/world/hub/hub_scene.gd" id="scene"]
 [ext_resource type="Script" path="res://scripts/world/hub/hub_visit.gd" id="visit"]
 [ext_resource type="Resource" path="res://data/hub/ignis_visits.tres" id="talk_ignis"]
+[ext_resource type="Resource" path="res://data/hub/ignis_spoon.tres" id="talk_spoon"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -1098,6 +1099,15 @@ ends_visit = NodePath("../../IgnisVisits")
 mark_id = &"hub_scene_ignis"
 lines = PackedStringArray("@hero 100", "@camera 190 66 1.2", "SAKURA: ...so now I'm not allowed near the crane. Oh! Renji! Look who's here! He came down the lift and everything!", "IGNIS: I was PASSING!", "RENJI: How'd you find it.", "IGNIS: I followed the noodle kid! You've got NO guards! None! I could've been ANYBODY!", "SUBARU: You could have wiped your feet, is what you could have done. Look at my floor.", "IGNIS: ...Sorry, chef.", "SAKURA: He says my shoulder looked bad on the pier. I never told anybody about my shoulder! How did you even see that?", "IGNIS: I didn't SAY bad, I said STUPID! You were holding it STUPID! ...So is it alright, or what?", "SAKURA: It's just a bruise. It's nearly gone. That's really nice of you to come all this way and...", "IGNIS: GREAT! GOOD! Then I'm OFF!", "RENJI: There's more soup.", "@wait 1.1", "IGNIS: ...Can't. Got a thing. Big thing. LOUD thing.", "IGNIS: She drops her left, Renji! Did you know she drops her left?!", "RENJI: I know. We're working on it.", "IGNIS: Well, work FASTER! See you, kid!", "@walk IGNIS -400 230", "SAKURA: He came all the way down here to shout at my shoulder.", "RENJI: Yeah.", "SUBARU: And he's gone off with my good spoon! Leave him, leave him. Go on through, you two. Lantern's asking for you.", "@fade out 0.4")
 
+[node name="NamingNine" type="Node2D" parent="Scenes"]
+position = Vector2(400, 0)
+script = ExtResource("scene")
+after = &"ward7"
+starts = {"KURO": 830.0, "SAKURA": 640.0, "VOLT": 724.0}
+depths = {"SAKURA": 0.5, "VOLT": 0.5}
+mark_id = &"hub_scene_naming"
+lines = PackedStringArray("@hero 150", "@camera 200 66 1.2", "@face SAKURA right", "@face VOLT left", "@face KURO left", "SUBARU: Four of you tonight! And what do I shout when yours is ready?", "VOLT: Nine.", "SUBARU: Nine BOWLS?", "VOLT: One bowl. I am Nine. Also, I do not eat.", "@act SAKURA shock", "SAKURA: Hang on. That's not a name! That's how many there are of something!", "VOLT: It is my unit number. It was printed on the crate.", "@act SAKURA shout", "SAKURA: You came in a CRATE? No. Right. You're getting a proper name, tonight, before the noodles!", "RENJI: She named a couch spring Gerald. Be careful.", "@act KURO quiet", "KURO: A name is answered to for life. It should not be chosen on an empty stomach.", "@act SAKURA idle", "SAKURA: I thought of four in the lift. They're all good! Renji, you pick. You like short words.", "@name_nine", "@act SAKURA relieved", "SAKURA: Volt! Oh, that's you. That's really you. Do you like it? Say it!", "@wait 0.6", "VOLT: Volt.", "@wait 0.8", "VOLT: ...Nobody has asked me to like something before. I will need a moment.", "SUBARU: VOLT! Soup's up!", "VOLT: I do not eat.", "SUBARU: I know. I only wanted to shout it.")
+
 [node name="Arrival" type="Node2D" parent="Scenes"]
 position = Vector2(960, 0)
 script = ExtResource("scene")
@@ -1111,7 +1121,7 @@ script = ExtResource("scene")
 after = &"ward7"
 starts = {"KURO": 1320.0}
 mark_id = &"hub_scene_ward7"
-lines = PackedStringArray("@hero 120", "@camera 190 66 1", "VOLT: Your server rack is upside down.", "LANTERN: Yes. I know.", "VOLT: Would you like it to be the right way up?", "LANTERN: I'd have to turn it off first. I've been scared to.", "@walk+ KURO 830 170", "SAKURA: And that's the cat, and that's Gerald, he's a spring, and there's four kinds of noodles, and Kuro, which... Kuro?", "@camera 830 66 1.2", "KURO: I can hear perfectly well from here.", "SAKURA: You're in a different ROOM!", "KURO: It is the same room. It is the correct end of it.", "@camera 190 66 1.4", "LANTERN: Kuro. I knew some of the Ash-Veil, a little. I'm very sorry.", "KURO: ...They mentioned a Lantern, once. They spoke well. Where is the drive?", "VOLT: Red Circuit carried it into the metro. I followed the signal down four levels, and then it was gone.", "RENJI: We'll go down.", "LANTERN: Not tonight. You're swaying, Renji.", "RENJI: I'm not.", "VOLT: You are. It is quite slow.", "KURO: I should say that I am not staying.", "RENJI: Mat's by the wall.")
+lines = PackedStringArray("@hero 120", "@camera 190 66 1", "VOLT: Your server rack is upside down.", "LANTERN: Yes. I know.", "VOLT: Would you like it to be the right way up?", "LANTERN: I'd have to turn it off first. I've been scared to.", "@walk+ KURO 830 170", "SAKURA: And that's the cat, and that's Gerald, he's a spring, and there's four kinds of noodles, and Kuro, which... Kuro?", "@camera 830 66 1.2", "KURO: I can hear perfectly well from here.", "SAKURA: You're in a different ROOM!", "KURO: It is the same room. It is the correct end of it.", "@camera 190 66 1.4", "LANTERN: Kuro. I knew some of the Broken Skulls, a little. I'm very sorry.", "KURO: ...They mentioned a Lantern, once. They spoke well. Where is the drive?", "VOLT: Red Circuit carried it into the metro. I followed the signal down four levels, and then it was gone.", "RENJI: We'll go down.", "LANTERN: Not tonight. You're swaying, Renji.", "RENJI: I'm not.", "VOLT: You are. It is quite slow.", "KURO: I should say that I am not staying.", "RENJI: Mat's by the wall.")
 
 [node name="WaterInTheLine" type="Node2D" parent="Scenes"]
 position = Vector2(960, 0)
@@ -1136,6 +1146,13 @@ lines = PackedStringArray("@hero 120", "@camera 190 66 1.2", "VOSS (COMM): ...a 
 extra_mark = &"centre_chiyo_gone"
 extra_lines = PackedStringArray("RENJI: Lantern. Sakura lost someone tonight.", "LANTERN: I heard. I'm so sorry, Sakura. I'll leave the light on by the bunks.", "SAKURA: ...Okay. Thanks.")
 
+[node name="OneLine" type="Node2D" parent="Scenes"]
+position = Vector2(960, 0)
+script = ExtResource("scene")
+after = &"ward3"
+mark_id = &"hub_scene_ward3"
+lines = PackedStringArray("@hero 120", "@camera 190 66 1.2", "@act LANTERN quiet", "LANTERN: The relay's quiet, and the vans went home empty. That's forty people. I wanted to say that part first.", "@wait 0.8", "@act SAKURA quiet", "SAKURA: Lantern. About Oda.", "LANTERN: I heard him say it. I've kept a plate back for two winters. Give me a minute, and then I'd like to work.", "@act LANTERN back", "@wait 1.4", "RENJI: He came home that night. He sat down and ate.", "LANTERN: He asked me if there was any more.", "@wait 1.0", "!thirty_two @act KURO back", "!thirty_two KURO: Then he is good at it. Nobody here was careless.", "?thirty_two @act KURO quiet", "?thirty_two KURO: You waited for somebody. That was not foolish. ...I have done it.", "@act LANTERN idle", "@act VOLT point", "VOLT: I have his riddle. A gift for every child. A string. The one thing they could not bear to lose.", "@act VOLT idle", "SAKURA: Was he lying? I don't think he was lying. He was enjoying it too much.", "LANTERN: Don't delete it, please. I'd like to hear it again when it's quiet.", "@act LANTERN table", "LANTERN: The monorail still runs out of Ward-3. I'll find out who's driving it. That's for tomorrow.", "RENJI: I'll do the board.", "@act LANTERN quiet", "LANTERN: No. Thank you, Renji. I've got the ruler.")
+
 [node name="KuroSitsDown" type="Node2D" parent="Scenes"]
 position = Vector2(1150, 0)
 script = ExtResource("scene")
@@ -1148,6 +1165,7 @@ lines = PackedStringArray("@hero 60", "@camera 130 66 1.2", "@walk KURO 200 75",
 script = ExtResource("visit")
 first_scene = NodePath("../Scenes/IgnisDropsIn")
 talks = ExtResource("talk_ignis")
+running_joke = ExtResource("talk_spoon")
 guest = NodePath("../People/Ignis")
 guest_station = NodePath("../Stations/Ignis")
 friend = NodePath("../People/SakuraAtHome")

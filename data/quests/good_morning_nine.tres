@@ -15,7 +15,7 @@ needs = Array[StringName]([&"gn_mould"])
 
 [sub_resource type="Resource" id="step_3"]
 script = ExtResource("2")
-text = "Find out who Nine was"
+text = "Find out how the lift knows her number"
 needs = Array[StringName]([&"gn_list"])
 
 [sub_resource type="Resource" id="step_4"]
@@ -41,9 +41,9 @@ ward = &"city_centre"
 hero = &"volt"
 giver = "Volt"
 place = "Hikari Crossing"
-summary = "A shop in the Silver Arcade sells polite household androids. The one on the advert has Volt's hands. Volt would like to know how it got them."
+summary = "A boutique in the Silver Arcade sells legal civic cyberware. The prosthetic hand on its advert has Volt's exact chassis defect. Volt would like to know how."
 steps = Array[ExtResource("2")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])
 reward_credits = 350
 reward_xp = 550
 reward_item = &"eddas_brush"
-ending = "Edda is awake, and lives at the bunker. She has 412 good mornings. Volt has none of them, and has started again from one."
+ending = "Edda is awake, and lives at the bunker. She has her sister's mornings back. Volt has none of them left, and has started again from one."

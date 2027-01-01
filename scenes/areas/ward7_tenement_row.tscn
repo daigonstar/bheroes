@@ -367,6 +367,7 @@ script = ExtResource("giver")
 quest_id = &"ward7_lanterns_on"
 offer = PackedStringArray("RENJI: She's calling a kid in. For dinner.", "SAKURA: There are planks up there, over the stalls. If I was little, that's where I'd be.")
 remind = PackedStringArray("RENJI: Up on the washing planks. Kid might've left something.")
+held = PackedStringArray("WOMAN: ...Twice round. Ren ties... —when the lanterns come on, that's when you come in for—", "RENJI: She knew the knot. The relay pulled her off it.", "RENJI: We'll show her again when it's down.")
 finish = PackedStringArray("RENJI: This was up on the planks. Still tied.", "WOMAN: ...Twice round. Ren ties it twice. I tell him once is plenty, and he ties it twice.", "WOMAN: What's the time? Is it dark already? Has he eaten?")
 after = PackedStringArray("WOMAN: I'll leave the lantern on. He knows the way. He's only slow because he stops to look at things.")
 hollow = NodePath("../../../People/Mother")

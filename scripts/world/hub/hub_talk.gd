@@ -10,6 +10,12 @@ extends Resource
 ## Only needed when two talks in one list follow the same point: a name for
 ## remembering that this one has been heard. Never change it afterwards.
 @export var id: StringName = &""
+## Stop offering this talk once this mark, mission or quest has happened, or
+## once this quest has started. Empty: it stays.
+@export var until: StringName = &""
+## A personal conversation. Newer news doesn't replace it and it doesn't light
+## the amber diamond: it waits until you chat and there's no other news.
+@export var keep_news := false
 ## The news. Said once, the first time you talk after that point.
 @export var first: PackedStringArray = []
 ## Said every time after that. Empty: what they said before this point.
@@ -30,4 +36,6 @@ extends Resource
 
 
 func happened() -> bool:
-	return Party.happened(after)
+	if not Party.happened(after):
+		return false
+	return until == &"" or not (Party.happened(until) or Party.quests_active.has(until))

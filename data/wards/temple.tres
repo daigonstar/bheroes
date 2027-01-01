@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"temple"
-title = "Ash-Veil temple"
+title = "Broken Skulls temple"
 layer = 2
 at = Vector2(7.4, 4.7)
 links = Array[StringName]([])

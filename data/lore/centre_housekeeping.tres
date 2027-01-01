@@ -8,5 +8,5 @@ id = &"centre_housekeeping"
 title = "Housekeeping Book"
 location = "Flat 40-01"
 category = "Letter"
-body = "The family has not used the flat this year. I dust it on Fridays. I have left the small room as it was, with the curtain open, because she always asked for it open. C. Hanamori."
+body = "My last Friday here before I retire. The house is paying for a room for me by the station, so somebody else will do the dusting. I have left the small room as it was, with the curtain open, because she always asked for it open. C. Hanamori."
 accent = Color(0.86, 0.72, 0.95, 1)

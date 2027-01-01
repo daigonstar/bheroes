@@ -8,6 +8,9 @@ Three nodes do nearly all the talking, and all are edited in the Inspector:
 | `StoryScene` | The game stops and a cutscene plays, with film bars and actors. For big moments. |
 | `StoryFilm` | Shots of other places, in 3D or painted, inside a cutscene. The start of a new game uses one. |
 
+There is also [an app for all of this](story-editor.md), where you drag people about on the stage.
+This page explains what it writes.
+
 Before writing a line, read [how everyone talks](../story/voices.md).
 
 ## Lines

@@ -82,20 +82,21 @@ static func first_row(chosen: int, rows: int, total: int) -> int:
 
 ## One line of text with its baseline at `at`. A width cuts it off there.
 func text(at: Vector2, line: String, color := BODY, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	draw_string(get_theme_default_font(), at, line, align, width, 8, color)
+	draw_string(get_theme_default_font(), at, Party.with_names(line), align, width, 8, color)
 
 
 func heading(at: Vector2, line: String, color: Color, font_size := 16) -> void:
-	draw_string(DISPLAY_FONT, at, line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	draw_string(DISPLAY_FONT, at, Party.with_names(line), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 
 func text_width(line: String) -> float:
-	return get_theme_default_font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	return get_theme_default_font().get_string_size(Party.with_names(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 
 
 ## Wrapped text. Returns the baseline for whatever comes after it.
 func paragraph(body: String, at: Vector2, width: float, color := BODY) -> float:
 	var font := get_theme_default_font()
+	body = Party.with_names(body)
 	draw_multiline_string(font, at, body, HORIZONTAL_ALIGNMENT_LEFT, width, 8, -1, color)
 	return at.y + font.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, width, 8).y
 
