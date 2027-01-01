@@ -5,7 +5,7 @@ What Lantern Row, the old dojo, Laundry Court, Market Row and the Line 3 siding 
 | What | Kind | Stand-in today |
 |---|---|---|
 | Ignis, three years ago | 1 sheet, 32 frames | `references/characters/ignis.png` and Ignis's new sheet 1 |
-| Takeda | 1 sheet, 10 frames | Lodestone `takeda.png` |
+| Takeda | 1 sheet, 10 frames | `references/characters/takeda.png` |
 | Eight textures and signs | 1 sheet each | painted, cut by `tools/slice_alleys.py` |
 | Three music tracks | Suno or Google | silence, or the street's track |
 
@@ -43,10 +43,10 @@ The prompt is sheet 6 in [ignis_sprite_prompts.md](ignis_sprite_prompts.md), so 
 
 ### Takeda (`art_source/npcs/takeda/takeda.png`)
 
-Attach: `references/lodestone-beacon/games/sprites/takeda.png`.
+Attach: `references/characters/takeda.png`. Leave out the practice sword it shows.
 
 ```text
-CHARACTER: Takeda, an old dojo master in his sixties. Straight-backed and calm, short white hair, a lined and kind face that gives little away. A long worn grey-brown coat over a plain charcoal training robe, a cedar-coloured sash, simple sandals. No weapon and no cybernetics. No glowing accent colour.
+CHARACTER: Takeda, an old dojo master in his sixties. Straight-backed and calm, white hair swept back into a short low ponytail, a small pointed white beard, a lined and kind face that gives little away. A long worn grey-brown coat over a plain charcoal training robe, a cedar-coloured sash, straw sandals. No weapon and no visible cybernetics. No glowing accent colour.
 
 EXACT LAYOUT: 2 HORIZONTAL ROWS (10 sprites), left to right:
 Row 1 - stand, looping (6): standing with his arms folded, breathing slowly, one small nod.

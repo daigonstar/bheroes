@@ -88,8 +88,6 @@ PEOPLE = {
     "cinder_okabe": P("../enemies/hollow", 1.0, [R(0, ANY, SKIN, -0.42, 1.3, 0.05, 0.19, 0.0, 1.0, 0.3), R(0, ANY, SKIN, -0.42, 1.3, 0.24, 0.66, 0.0, 1.0, 0.3, right=0.2), R(0, ANY, SKIN, -0.42, 1.3, 0.24, 0.42, 0.0, 1.0, 0.3, left=0.72), R(0, ANY, 26, -0.42, 0.72, 0.17, 0.52, 0.0, 0.3, 0.3)], idle=("idle_b", range(6), 5)),
     "cinder_neighbour": P("centre_crowd_05", 1.0, [R(275, 35, 30, -0.2, 0.7, 0.19), R(285, 55, 24, -0.3, 0.5, 0.0, 0.24, 0.05), R(44, 14, 30, 0.5, 0.6, 0.3, 0.6, 0.4)]),
     # Nao and Teo, on the Gate Steps. Nao gave Teo the coat.
-    "gate_nao": P("centre_crowd_12", 1.02, [R(212, 20, 172, -0.42, 0.85, 0.2, 0.6, 0.3, 1.0, 0.45)]),
-    "gate_teo": P("centre_crowd_03", 0.66, [R(350, 20, 172, -0.4, 0.6, 0.14, 0.5, 0.5), R(38, 18, 172, -0.5, 0.6, 0.2, 1.0, 0.08, 0.55, 0.35)], head=("centre_crowd_04", 44, 1.02, 0, -4, []), neck=40),
     # Ward-7
     "ward7_ines": P("ward3_sato", 1.0, [R(to=42, sat=-0.72, val=0.95, **GRAN_HAIR), R(to=220, sat=-0.08, val=1.35, **GRAN_SLEEVE), R(to=12, sat=-0.62, val=1.3, **GRAN_APRON)], bell="ladle"),
     "ward7_sato": P("centre_crowd_06", 1.0, [R(to=246, sat=-0.42, val=1.05, **MAN_COAT)], glasses=(0.55, 0.9, 0.52)),
@@ -117,15 +115,14 @@ PEOPLE = {
     "ward3_folk_3": P("centre_crowd_09", 1.0, [R(130, 50, 24, -0.32, 0.9, 0.15, 0.55)]),
     "ward3_folk_4": P("centre_crowd_05", 1.0, [R(275, 35, 205, -0.28, 0.75, 0.19), R(285, 55, 24, -0.3, 0.5, 0.0, 0.24, 0.05)]),
     # The works, and the bunker later
-    "edda": P("centre_crowd_08", 0.97, [R(12, 16, 30, -0.1, 1.15, 0.0, 0.42, 0.52), R(0, ANY, 40, -0.1, 0.85, 0.2, 0.75, 0.0, 0.2, 0.45)]),
     # The clinic's guard wears a trooper's armour in the clinic's white
     "centre_guard": P("../enemies/trooper", 1.0, [R(0, ANY, 212, -0.1, 2.5, 0.0, 1.0, 0.0, 0.62, 0.12)]),
 }
 # Moves somebody needs that their borrowed sheet lacks: name -> (the one to use, frames a second)
-EXTRA = {"edda": {"paint": ("phone", 1)}}
+EXTRA = {}
 KEEP = ["idle", "talk", "look"]
 # Anybody who does more than stand and talk
-MORE = {"edda": ["phone", "walk"], "centre_guard": ["walk"], "gate_nao": ["phone", "walk"]}
+MORE = {"centre_guard": ["walk"]}
 # The Choir's kneelers: a chanter's robe in other colours, with the legs folded under it.
 KNEELERS = {"metro_kneeler_1": 262, "metro_kneeler_2": 292, "metro_kneeler_3": 228}
 

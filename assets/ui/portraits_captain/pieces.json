@@ -1,0 +1,34 @@
+{
+ "captain_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "captain_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "captain_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "captain_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "captain_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "captain_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "captain_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "captain_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}

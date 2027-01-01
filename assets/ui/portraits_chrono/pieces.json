@@ -1,0 +1,34 @@
+{
+ "chrono_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "chrono_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "chrono_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "chrono_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "chrono_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "chrono_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "chrono_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "chrono_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}

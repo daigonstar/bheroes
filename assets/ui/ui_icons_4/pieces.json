@@ -1,0 +1,26 @@
+{
+ "arrester_gauntlet": {
+  "w": 24,
+  "h": 24
+ },
+ "chrono_visor_shard": {
+  "w": 24,
+  "h": 24
+ },
+ "holdout_quilt": {
+  "w": 24,
+  "h": 24
+ },
+ "operators_headset": {
+  "w": 24,
+  "h": 24
+ },
+ "register_ribbon": {
+  "w": 24,
+  "h": 24
+ },
+ "stopped_ninjato": {
+  "w": 24,
+  "h": 24
+ }
+}

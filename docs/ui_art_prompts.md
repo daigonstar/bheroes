@@ -74,6 +74,7 @@ plain and even, with all ornament in the corners.
 | `ui_icons.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | 24 px item and slot icons |
 | `ui_icons_2.png` | 4:3 | 8 x 6 | 32 px | 256 x 192 | icons for the newer items and the materials |
 | `ui_icons_3.png` | 16:9 | 8 x 4 | 32 px | 256 x 128 | remaining equipment items, collectable sets, and lore terminals |
+| `ui_icons_4.png` | 16:9 | 3 x 2 | 24 px | 72 x 48 | the six newest equipment items |
 | `ui_glyphs.png` | 4:3 | 8 x 6 | 24 px | 192 x 144 | gamepad and keyboard prompts |
 | `ui_numbers.png` | 21:9 | 12 x 5 | 16 px | 192 x 80 | damage number fonts |
 | `ui_banners.png` | 16:9 | 2 x 4 | 160 x 45 px | 320 x 180 | LEVEL UP, WARNING and so on |
@@ -341,6 +342,25 @@ Sliced into `assets/ui/ui_icons_3/`.
 - Row 2: `borrowed_reflex`, `cold_core`, `customs_gloves`, `eddas_brush`, `green_lamp`, `hand_drill`, `lot_forty`, `metro_gaiters`
 - Row 3: `naos_clip`, `suzus_bell`, `wing_pin`, `collect_memory`, `collect_echo_shard`, `collect_capsule_toy`, `collect_station_stamp`, `collect_meridian_ticket`
 - Row 4: `collect_dojo_tag`, `collect_paper_charm`, `collect_postcard`, `collect_docker_tally`, `collect_return_ticket`, `collect_glass_reed`, `lore_terminal`, `lore_terminal_read`
+
+## 8d. The newest item icons: `ui_icons_4.png`
+
+16:9. 2 rows of 3, icons fit inside 24 x 24. Done. Attach the finished `ui_icons_2.png` for
+the style. Sliced into `assets/ui/ui_icons_4/` with `python3 tools/slice_ui.py ui_icons_4`.
+
+```text
+Create a 16:9 sheet of inventory item icons for a dark cyberpunk action Metroidvania, in 32-bit era pixel art, at the largest resolution available, in the EXACT style, pixel size, outline and shading of the attached icon sheet `ui_icons_2.png`. Use it only for style: do not copy its items.
+
+EXACT LAYOUT: 2 HORIZONTAL ROWS of 3 icons (6 icons), each a single object, centred in its own equal square space, filling about three quarters of it, drawn at a slight top-down three-quarter angle with a dark outline and the light from the top-left. Small, bold and readable: chunky shapes that still read at 24 x 24 pixels.
+Row 1: 1 a heavy armoured gauntlet built from the brake of an old city bus: a round steel brake drum on the back of the hand, worn amber-yellow paint, grey steel fingers; 2 one single splinter of mint-green glass, a sharp curved shard of a broken visor, mint and emerald with a bright edge; 3 a folded patchwork quilt, big mismatched squares in faded red, cream, mustard and blue with visible stitches.
+Row 2: 1 an old telephone operator's headset: one round earpiece on a thin steel headband and a thin microphone arm, black and worn with a small pale-blue light; 2 a red silk bookmark ribbon tied in a small loop with two forked tails; 3 a short straight ninja sword with a plain square guard, a dull steel blade with a pale mint-green shimmer along the edge and a worn grey cloth grip, lying on the diagonal.
+
+RULES:
+- Fully transparent background (0% opacity): no fill, no checkerboard drawn in, no boxes, no grid, no lines.
+- Wide empty space between all icons. Every object is in one piece.
+- Hard edges, no glow, no blur, no ground shadows.
+- No text, letters or numbers on anything.
+```
 
 ## 9. Button prompts: `ui_glyphs.png`
 

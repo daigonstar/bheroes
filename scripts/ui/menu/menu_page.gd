@@ -14,7 +14,8 @@ const GOOD := Color(0.5, 1.0, 0.6)
 const BAD := Color(1.0, 0.45, 0.45)
 const LINE := Color(1, 1, 1, 0.12)
 const DISPLAY_FONT := preload("res://assets/fonts/PixelifySans-Regular.woff2")
-const ICON_DIRS: Array[String] = ["res://assets/ui/ui_icons/", "res://assets/ui/ui_icons_2/", "res://assets/ui/ui_icons_3/"]
+const ICON_DIRS: Array[String] = ["res://assets/ui/ui_icons/", "res://assets/ui/ui_icons_2/", "res://assets/ui/ui_icons_3/",
+		"res://assets/ui/ui_icons_4/"]
 const FACE_DIR := "res://assets/ui/portraits_hud/"
 const SLOT_ICONS: Array[String] = ["slot_weapon", "slot_body", "slot_head", "slot_accessory"]
 const COLLECTABLE_SET_ICONS: Dictionary = {

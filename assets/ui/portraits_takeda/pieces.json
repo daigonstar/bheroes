@@ -1,0 +1,34 @@
+{
+ "takeda_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "takeda_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "takeda_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "takeda_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "takeda_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "takeda_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "takeda_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "takeda_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}

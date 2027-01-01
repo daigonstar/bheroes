@@ -11,6 +11,8 @@ extends Node2D
 const QUEST := &"lamp_at_gate"
 const FOUGHT := &"gate_shepherd"
 const AWAKE := &"gate_nao_awake"
+## Teo's height beside a grown-up's, for his blanket.
+const CHILD := 0.62
 ## Soup left on the steps, the empty bowl taken back, and so on: each one shows
 ## the next time the ward is loaded, not at once.
 const SOUP := &"gate_soup"
@@ -84,6 +86,7 @@ func _set_up() -> void:
 	if finished():
 		_put_out(true)
 		_nao.wake("")
+		_kneel_to_teo()
 	var clip := get_node(clip_item) as ItemPickup
 	if is_instance_valid(clip) and not (_bowl_before and finished()):
 		clip.visible = false
@@ -147,11 +150,14 @@ func _on_cue(what: StringName) -> void:
 				_scene._put("OTHER", String(other), Vector2(-190, 0), &"idle", false)
 		&"wake":
 			_nao.wake("")
+			_pose_nao(&"wake")
 		&"look":
 			_nao.sprite.flip_h = false  # to Sakura
+			_pose_nao(&"wake", true)
 		&"teo":
-			_nao.sprite.flip_h = true
+			_kneel_to_teo()
 		&"lamp":
+			_pose_nao(&"look")  # up at the lamp
 			if not _scene.skipped:
 				_scene._act("SAKURA", &"rising")
 				await get_tree().create_timer(0.25, false).timeout
@@ -161,6 +167,21 @@ func _on_cue(what: StringName) -> void:
 		&"unstage":
 			for who in ["SAKURA", "OTHER"]:
 				_scene._gone(who, false)
+
+
+## Plays one of Nao's animations. `settled` goes straight to its last picture, such as
+## standing awake without waking up all over again.
+func _pose_nao(anim: StringName, settled := false) -> void:
+	if not _nao.sprite.sprite_frames.has_animation(anim):
+		return
+	_nao.sprite.play(anim)
+	if settled:
+		_nao.sprite.frame = _nao.sprite.sprite_frames.get_frame_count(anim) - 1
+
+
+func _kneel_to_teo() -> void:
+	_nao.sprite.flip_h = true
+	_pose_nao(&"kneel")
 
 
 ## Down comes the lamp, and the stair is dark for the first time in three years.
@@ -258,7 +279,7 @@ func _draw_blankets() -> void:
 		i += 1
 		if who == _nao:
 			continue
-		var k := who.scale.y
+		var k := who.scale.y * (CHILD if who == _teo else 1.0)
 		var at := to_local(who.global_position)
 		var c := colors[(i * 7) % colors.size()]
 		var way := -1.0 if who.sprite.flip_h else 1.0
