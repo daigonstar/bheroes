@@ -1,0 +1,34 @@
+{
+ "lantern_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "lantern_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "lantern_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "lantern_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "lantern_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "lantern_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "lantern_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "lantern_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}

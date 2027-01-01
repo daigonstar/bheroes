@@ -1,0 +1,34 @@
+{
+ "chiyo_neutral": {
+  "w": 112,
+  "h": 128
+ },
+ "chiyo_determined": {
+  "w": 112,
+  "h": 128
+ },
+ "chiyo_angry": {
+  "w": 112,
+  "h": 128
+ },
+ "chiyo_amused": {
+  "w": 112,
+  "h": 128
+ },
+ "chiyo_surprised": {
+  "w": 110,
+  "h": 128
+ },
+ "chiyo_pained": {
+  "w": 110,
+  "h": 128
+ },
+ "chiyo_soft": {
+  "w": 110,
+  "h": 128
+ },
+ "chiyo_flustered": {
+  "w": 110,
+  "h": 128
+ }
+}
